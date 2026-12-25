@@ -1,0 +1,67 @@
+/* English on iPad: how the parts of a question stand in the panel. The instruction and its listen
+   button share a row, a short question stands in the middle of the spare height, the meanings
+   stand centred under the board, and the check button leaves once the answer is right. */
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  /* The boards take their sizes from the height of this box (cqh). Its height stays the same
+     through a question: the row of buttons under it keeps its place also while it is empty. The
+     class is doubled to win over the boards that centre themselves on an iPad mini. */
+  .level-layer
+    .english-panel--asking
+    .english-run:has(.english-widget)
+    > .english-run__item.english-run__item {
+    justify-content: flex-start;
+    container-type: size;
+  }
+  .level-layer .english-panel--asking .english-run .english-run__footer {
+    min-height: var(--en-button);
+  }
+  /* The margin is fixed, so no answer moves when the meanings appear. */
+  .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: max(0px, calc((100cqh - 500px) / 2));
+    > * {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+    > .english-cue {
+      flex: 0 1 auto;
+      text-wrap: balance;
+    }
+    > .english-listen {
+      flex: none;
+    }
+  }
+  /* The meanings stand in the middle, as many to a line as fit. (On low screens the boards' own
+     sheets set them in two columns of small print.) */
+  .level-layer .english-panel--asking .english-run .english-widget .english-gloss:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 28px;
+    margin-top: 0;
+    > .english-gloss__line {
+      padding: 0;
+      font-size: var(--en-meaning);
+      line-height: 1.35;
+    }
+    > .english-gloss__line::before {
+      content: none;
+    }
+  }
+  /* Nothing is left to check once the answer is right: the meanings take the button's place. The
+     first-sound board has room for both. */
+  .level-layer
+    .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-widget:not([data-kind="same-initial-sound"])
+    .english-check {
+    display: none;
+  }
+  /* The question stands apart from the text above it and the answers below it where there is room. */
+  .level-layer .english-panel--asking .english-run .english-question {
+    margin-block: clamp(0px, calc((100cqh - 440px) / 8), 16px);
+  }
+}

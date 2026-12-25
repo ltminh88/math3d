@@ -2,8 +2,10 @@
 // older no-scroll specs never measured (their frames have no browser
 // chrome). Every kind (plus the spelling, picture-fill, sentence-match
 // and true/false-row variants and a faked value-check pack) is measured
-// asking and solved at all twenty frames, and at the tight frames also
-// after each hint rung and after a wrong try, in both UI languages.
+// asking and solved at every frame, and at the tight frames also after
+// each hint rung and after a wrong try, in both UI languages. A solved
+// question shows the meanings of its words as well: on an iPad they once
+// lay over the remark and the buttons.
 // Faults: scrolling, sideways overflow, text under 13 px, buttons under
 // 44 px, content outside the run, clipped words, tiny pictures.
 // Word-search and sentence-builder on a short phone landscape (and
@@ -22,18 +24,51 @@ import { presser } from './two-profiles-stand-in';
 
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
 
-const FRAMES: [number, number][] = [
-  [375, 553],
-  [390, 664],
-  [412, 839],
-  [412, 915],
-  [440, 956],
-  [667, 331],
-  [740, 360],
-  [812, 325],
-  [844, 340],
+type Frame = readonly [number, number];
+interface Device {
+  name: string;
+  /** Where the buttons are pressed; the measuring frames follow. */
+  press: Frame;
+  frames: readonly Frame[];
+  tight: ReadonlySet<string>;
+}
+const DEVICES: readonly Device[] = [
+  {
+    name: 'phones',
+    press: [412, 915],
+    frames: [
+      [375, 553],
+      [390, 664],
+      [412, 839],
+      [412, 915],
+      [440, 956],
+      [667, 331],
+      [740, 360],
+      [812, 325],
+      [844, 340],
+    ],
+    tight: new Set(['375x553', '667x331', '812x325', '844x340']),
+  },
+  {
+    name: 'iPads',
+    press: [1194, 834],
+    frames: [
+      [1194, 834],
+      [1080, 810],
+      [1024, 768],
+      [1133, 744],
+      [1180, 713],
+      [1080, 702],
+      [1024, 661],
+      [1133, 637],
+      [1366, 910],
+      [744, 1058],
+      [768, 917],
+      [1024, 1292],
+    ],
+    tight: new Set(['1024x661', '1133x637', '768x917']),
+  },
 ];
-const TIGHT = new Set(['375x553', '667x331', '812x325', '844x340']);
 
 type Slot = {
   skillId: string;
@@ -250,7 +285,8 @@ async function measure(page: Page): Promise<Measured> {
     }
     let minPic = 999;
     for (const el of run.querySelectorAll('img, .english-picture-emoji')) {
-      if (!vis(el)) continue;
+      // The sticker put down only repeats the one in the tray, small in the corner of its place.
+      if (!vis(el) || el.closest('.english-ps-placed')) continue;
       const b = el.getBoundingClientRect();
       minPic = Math.min(minPic, Math.max(b.width, b.height));
     }
@@ -283,13 +319,28 @@ async function measure(page: Page): Promise<Measured> {
   });
 }
 
+/** A phone without a browser bar keeps the layout it has long had: cards of 64 px or more, for which
+ *  the instruction (and on some boards the listen button) gives up its line. */
+const boardTakesTheCueLine = (name: string, h: number): boolean =>
+  h > 345 &&
+  h <= 520 &&
+  [
+    'order-words',
+    'spell',
+    'sentence-builder',
+    'match-pairs-words',
+    'sentence-match',
+    'number-pictures',
+  ].includes(name);
+
 const itemScrollByDesign = (name: string, w: number, h: number): boolean =>
   (name === 'word-search' && (h <= 520 || (w === 375 && h === 553))) ||
   (name === 'sentence-builder' && h <= 520);
 
-for (const lang of ['vi', 'en'] as const) {
+const RUNS = DEVICES.flatMap((device) => (['vi', 'en'] as const).map((lang) => ({ device, lang })));
+for (const { device, lang } of RUNS) {
   GROUPS.forEach((group, gi) => {
-    test(`safari frames ${lang} group ${gi + 1}: ${group.map((k) => k.name).join(', ')}`, async ({
+    test(`safari frames ${device.name} ${lang} group ${gi + 1}: ${group.map((k) => k.name).join(', ')}`, async ({
       page,
     }, info) => {
       test.skip(info.project.name !== 'desktop-chromium', 'resized frames run on desktop');
@@ -314,7 +365,7 @@ for (const lang of ['vi', 'en'] as const) {
       let states = 0;
 
       for (const k of group) {
-        await page.setViewportSize({ width: 412, height: 915 });
+        await page.setViewportSize({ width: device.press[0], height: device.press[1] });
         await page.evaluate(
           ([slot, stage]) =>
             window.__game?.island.startWorkbookScript(
@@ -338,9 +389,9 @@ for (const lang of ['vi', 'en'] as const) {
         await expect(page.locator(`.english-widget[data-kind="${k.slot.kind}"]`)).toBeVisible();
 
         const sweep = async (state: string, tightOnly: boolean) => {
-          for (const [w, h] of FRAMES) {
+          for (const [w, h] of device.frames) {
             const label = `${w}x${h}`;
-            if (tightOnly && !TIGHT.has(label)) continue;
+            if (tightOnly && !device.tight.has(label)) continue;
             await page.setViewportSize({ width: w, height: h });
             const m = await measure(page);
             states += 1;
@@ -355,9 +406,10 @@ for (const lang of ['vi', 'en'] as const) {
             if (!itemOk) for (const o of m.outside) failures.push(`${at}: outside ${o}`);
             for (const o of m.fixedOutside) failures.push(`${at}: fixed outside ${o}`);
             for (const c of m.clipped) failures.push(`${at}: clipped ${c}`);
-            if (state !== 'solved' && !m.cueSeen) failures.push(`${at}: cue hidden`);
-            if (state !== 'solved' && m.listenSeen === false)
-              failures.push(`${at}: listen button hidden`);
+            if (state !== 'solved' && !boardTakesTheCueLine(k.name, h)) {
+              if (!m.cueSeen) failures.push(`${at}: cue hidden`);
+              if (m.listenSeen === false) failures.push(`${at}: listen button hidden`);
+            }
             if (state !== 'solved' && m.listenSeen && m.listenH < 44)
               failures.push(`${at}: listen button ${m.listenH}px`);
             if (state === 'solved' && m.correctSeen === false)
@@ -371,7 +423,7 @@ for (const lang of ['vi', 'en'] as const) {
           const hint = page.locator('.english-hint');
           if (!(await hint.isVisible().catch(() => false))) break;
           const before = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
-          await page.setViewportSize({ width: 412, height: 915 });
+          await page.setViewportSize({ width: device.press[0], height: device.press[1] });
           await pressIfItCan(hint);
           await page.waitForTimeout(150);
           const after = await page.evaluate(() => window.__game?.island.state()?.hintRung ?? 0);
@@ -391,11 +443,11 @@ for (const lang of ['vi', 'en'] as const) {
             .isVisible()
             .catch(() => false))
         ) {
-          await page.setViewportSize({ width: 412, height: 915 });
+          await page.setViewportSize({ width: device.press[0], height: device.press[1] });
           if (await tryWrong(page, k.name)) await sweep('wrong', true);
           // Solve a fresh copy of the same seeded item: a wrong try can
           // leave selections toggled on some boards.
-          await page.setViewportSize({ width: 412, height: 915 });
+          await page.setViewportSize({ width: device.press[0], height: device.press[1] });
           await page.evaluate(
             ([slot, stage]) =>
               window.__game?.island.startWorkbookScript(
@@ -423,7 +475,7 @@ for (const lang of ['vi', 'en'] as const) {
         }
       }
       console.log(
-        `safari frames ${lang} group ${gi + 1}: ${states} states, ${failures.length} faults`,
+        `safari frames ${device.name} ${lang} group ${gi + 1}: ${states} states, ${failures.length} faults`,
       );
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);

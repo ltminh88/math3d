@@ -1,47 +1,7 @@
-/* English boards on iPad landscape: beside layouts and the Safari-bar
-   step-down for english-ipad-boards.css. */
-/* Landscape: number-pictures lines sit beside the pictures and the
-   word-search list beside its grid, so the tall boards fit the frame. */
+/* English boards on iPad landscape: the trace pad beside its instruction
+   and the Safari-bar step-down for english-ipad-boards.css. */
 @media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
-  .level-layer
-    .english-panel--asking
-    .english-run
-    .english-widget[data-kind="number-pictures"]
-    > .english-widget__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px 20px;
-    align-content: start;
-  }
-  .level-layer .english-panel--asking .english-run .english-np-lines {
-    grid-column: 1;
-  }
-  .level-layer .english-panel--asking .english-run .english-np-pictures {
-    grid-column: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .level-layer .english-panel--asking .english-run .english-np-check {
-    grid-column: 2;
-  }
-  .level-layer
-    .english-panel--asking
-    .english-run
-    .english-widget[data-kind="word-search"]
-    > .english-widget__body {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 8px 20px;
-    align-content: start;
-  }
-  .level-layer .english-panel--asking .english-run .english-ws-words {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 0;
-  }
-  .level-layer .english-panel--asking .english-run .english-ws-frame {
-    margin: 0 auto;
-  }
   /* Trace: cue and listen sit beside the pad so it keeps 420 px. */
   .level-layer .english-panel--asking .english-run .english-widget[data-kind="trace-letter"] {
     display: grid;
@@ -58,8 +18,8 @@
   }
 }
 
-/* Landscape with the Safari bar: boards step down one size, floors hold. */
-@media (min-width: 700px) and (min-height: 600px) and (max-height: 699px) and (max-width: 1279px) {
+/* Landscape under Safari's bars (under 740 px tall): boards step down one size, floors hold. */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
   .level-layer .english-panel--asking .english-run .english-tf-sentence {
     font-size: 24px;
   }
@@ -69,27 +29,15 @@
   .level-layer .english-panel--asking .english-run .english-tf-pictures .english-picture-img {
     width: 72px;
   }
-  .level-layer .english-panel--asking .english-run .english-initial-sound-grid .english-choice {
-    min-height: 88px;
-    font-size: 60px;
-  }
-  .level-layer .english-panel--asking .english-run .english-initial-sound-grid img {
-    width: 72px;
-    height: 72px;
-  }
-  .level-layer .english-panel--asking .english-run .english-np-picture {
-    min-height: 124px;
-    font-size: 68px;
-  }
   .level-layer .english-panel--asking .english-run .english-ps-place,
   .level-layer .english-panel--asking .english-run .english-cbt-object {
+    --board-picture: 56px;
     min-height: 104px;
-    font-size: 56px;
   }
   .level-layer .english-panel--asking .english-run .english-ps-sticker,
   .level-layer .english-panel--asking .english-run .english-cbt-swatch {
+    --board-picture: 44px;
     min-height: 64px;
-    font-size: 44px;
   }
   .level-layer .english-panel--asking .english-run .english-cp-big {
     font-size: 72px;
@@ -98,21 +46,17 @@
     min-height: 72px;
     font-size: 44px;
   }
+  .level-layer .english-panel--asking .english-run .english-vc-sentence {
+    font-size: 28px;
+  }
+  .level-layer .english-panel--asking .english-run .english-vc-scenes {
+    max-width: 780px;
+    margin-inline: auto;
+  }
   .level-layer .english-panel--asking .english-run .english-vc-scene {
     min-height: 120px;
   }
   .level-layer .english-panel--asking .english-run .trace-pad {
     width: min(100%, 420px);
-  }
-  .level-layer .english-panel--asking .english-run .english-ws-grid {
-    grid-template-columns: repeat(var(--ws-size), minmax(48px, 56px));
-  }
-  .level-layer .english-panel--asking .english-run .english-ws-cell {
-    min-width: 48px;
-    min-height: 48px;
-    font-size: 28px;
-  }
-  .level-layer .english-panel--asking .english-run .english-ws-word {
-    min-height: 56px;
   }
 }

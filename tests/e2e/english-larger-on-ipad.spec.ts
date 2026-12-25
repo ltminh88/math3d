@@ -1,7 +1,7 @@
-// English exercises on iPad use the screen: every form, asking, at six
-// iPad frames (portrait, landscape with the Safari bar, landscape tall,
-// 13-inch) — English question/answer text at least 22 px (18 px under
-// 700 px tall), the cue at least 16 px, answer cells at least 56 px tall
+// English exercises on iPad use the screen: every form, asking, on
+// iPads held upright and sideways (with and without Safari's bars, 11
+// and 13 inches) — English question/answer text at least 22 px (18 px under
+// 740 px tall), the cue at least 16 px, answer cells at least 56 px tall
 // (word-search cells 44 px), the widget using most of the panel width,
 // nothing scrolling, nothing hidden. A second test walks hint rungs, a
 // wrong tap and the solved state on the choice forms and checks the
@@ -91,6 +91,7 @@ const FRAMES = [
   [834, 1194],
   [1024, 661],
   [1133, 670],
+  [1080, 702],
   [1180, 820],
   [1194, 834],
   [1366, 910],
@@ -152,7 +153,9 @@ async function measure(page: Page): Promise<Measured> {
       if (box.height === 0) continue;
       // A picture choice's font size is the picture, not text.
       if (el.classList.contains('english-picture-choice')) continue;
-      if (!(el.textContent ?? '').trim()) continue;
+      // A cell with a picture and a word sets no letters of its own: its word is measured itself.
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim()))
+        continue;
       const font = parseFloat(getComputedStyle(el).fontSize);
       englishMin = Math.min(englishMin, font);
       small.push(`${el.className.toString().split(' ')[0]} ${font}px`);
@@ -218,7 +221,7 @@ async function startForm(page: Page, form: Form): Promise<void> {
 }
 
 function check(m: Measured, label: string, height: number, failures: string[]): void {
-  const floor = height < 700 ? 18 : 22;
+  const floor = height < 740 ? 18 : 22;
   if (m.scroll > 1 || m.panelScroll > 1)
     failures.push(`${label}: scroll run ${m.scroll} panel ${m.panelScroll}`);
   if (m.sideways > 1) failures.push(`${label}: sideways ${m.sideways}`);
@@ -254,8 +257,8 @@ function check(m: Measured, label: string, height: number, failures: string[]): 
 
 const FRAME_GROUPS = [
   ['portrait', FRAMES.slice(0, 3)],
-  ['landscape with the Safari bar', FRAMES.slice(3, 5)],
-  ['landscape tall and 13-inch', FRAMES.slice(5, 8)],
+  ['landscape with the Safari bar', FRAMES.slice(3, 6)],
+  ['landscape tall and 13-inch', FRAMES.slice(6)],
 ] as const;
 for (const [group, frames] of FRAME_GROUPS) {
   test(`every English form is large on iPad ${group}, asking`, async ({ page }, info) => {

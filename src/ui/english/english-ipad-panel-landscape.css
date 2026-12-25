@@ -22,12 +22,15 @@
   }
 }
 
-/* Landscape with the Safari bar (under 700 px tall): English text keeps an
+/* Landscape with Safari's bars (under 740 px tall): English text keeps an
    18 px floor and pictures shrink just enough that nothing scrolls. */
-@media (min-width: 700px) and (min-height: 600px) and (max-height: 699px) and (max-width: 1279px) {
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
   .level-layer .english-panel--asking .english-run {
     --en-font: 18px;
+    --en-answer: 24px;
+    --en-meaning: 16px;
     --en-pic: 72px;
+    --en-button: 44px;
     gap: 6px;
     padding: 10px 16px;
   }
@@ -40,33 +43,27 @@
   .level-layer .english-panel--asking .english-run .english-question {
     font-size: 28px;
   }
-  .level-layer .english-panel--asking .english-run .english-listen,
-  .level-layer .english-panel--asking .english-run .english-hint,
-  .level-layer .english-panel--asking .english-run .english-next,
-  .level-layer .english-panel--asking .english-run .english-parent-unlock {
-    min-height: 44px;
-  }
   .level-layer .english-panel--asking .english-run .english-run__title {
     font-size: 20px;
   }
   .level-layer .english-panel--asking .english-run .english-feedback {
     min-height: 20px;
   }
-  /* Short frames anchor the widget at the top instead of reserving
-     gloss space, so the gloss grows into the empty bottom. */
-  .level-layer .english-panel--asking .english-run .english-run__item {
-    justify-content: flex-start;
-  }
-  /* The gloss keeps its space while hidden, so centring the spare
-     height does not move the answers when it appears. */
-  .level-layer .english-panel--asking .english-run .english-gloss[hidden] {
+  /* Tracing: the remark stands beside the buttons, and the pad gets the room of its line. */
+  .level-layer .english-panel--asking .english-run:has([data-kind="trace-letter"]) {
     display: grid;
-    visibility: hidden;
-  }
-}
-@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px),
-  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
-  .level-layer .english-panel--asking .english-run .english-run__item .english-widget {
-    margin-top: max(0px, calc((100cqh - 500px) / 2));
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto minmax(0, 1fr);
+    > * {
+      grid-column: 1 / -1;
+    }
+    > .english-feedback {
+      grid-area: 3 / 1;
+      align-self: center;
+      line-height: 1.2;
+      text-align: right;
+    }
+    > .english-run__footer {
+      grid-area: 3 / 2;
+    }
   }
 }
