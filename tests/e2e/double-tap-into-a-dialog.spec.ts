@@ -5,7 +5,12 @@
 // phase is one the game counted; a held tap is stopped on the way down.
 import { type Page, test } from '@playwright/test';
 import { answerRight, islandTotal, nextRound } from './island-run-play-helpers';
-import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import {
+  expect,
+  SLOW_TEST_MS,
+  waitDialogSettled,
+  waitForStoreBoot,
+} from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
@@ -260,6 +265,28 @@ test('a double tap on the cross that leaves a level does not load the page again
       `the same page at ${frame.width}x${frame.height}`,
     ).toBe(true);
   }
+});
+
+test('the same digit twice in a hurry is two digits of the PIN', async ({ page }) => {
+  await page.goto('/');
+  await waitForStoreBoot(page);
+  await page.waitForFunction(() => '__game' in window);
+  await page.evaluate(() => window.__game?.seedProgress({ eCoins: 5000 }));
+  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.locator('#open-shop').tap();
+  await waitDialogSettled(page);
+  await page.locator('#shop-tab-rewards').tap();
+  const reward = page.locator('[data-card="reward-gift-20k"]');
+  await reward.locator('[data-action="ask"]').tap();
+  await reward.locator('[data-action="pin-set-for-buy"]').tap();
+  await watchCounted(page);
+  // The pad is drawn anew after every digit: the second tap meets another button, the same key.
+  await doubleTap(page, '.pin-key[data-digit="5"]');
+  await expect(page.locator('.pin-dot.filled')).toHaveCount(2);
+  await doubleTap(page, '.pin-erase');
+  await expect(page.locator('.pin-dot.filled')).toHaveCount(0);
 });
 
 test('a double tap at the end of an English run does not start another stage', async ({ page }) => {

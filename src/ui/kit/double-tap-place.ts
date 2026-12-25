@@ -81,6 +81,9 @@ export function onTheSpot({ place, click }: Tap, x: number, y: number, fresh: bo
   return fresh && Math.hypot(x - click.clientX, y - click.clientY) <= SLIP_PX;
 }
 
+/** A key of a pad that is drawn anew after every digit (`data-double-tap="again"`). */
+const drawnAnew = (key: Element): boolean => key.matches?.('[data-double-tap="again"]') ?? false;
+
 /** Whether `button` of `screen`, as it is now, is another one than the finger pressed, standing at (x, y) in its place. */
 export function tookThePlace(
   button: Element,
@@ -92,7 +95,8 @@ export function tookThePlace(
   // The same button saying the same thing is pressed again on purpose: a digit typed twice. Not a
   // wrong answer, which would miss twice with one choice, nor a place on a board (it says so).
   const once = button.matches?.('.wrong, .incorrect, [data-double-tap="once"]') ?? false;
-  if (button === tap.button && button.textContent === tap.said && !once) return false;
+  const same = button === tap.button || (drawnAnew(button) && drawnAnew(tap.button));
+  if (same && button.textContent === tap.said && !once) return false;
   if (button !== tap.button && onlyScrolled(button, tap)) return false;
   return onTheSpot(tap, x, y, screen !== tap.screen || !tap.stood.has(button));
 }
