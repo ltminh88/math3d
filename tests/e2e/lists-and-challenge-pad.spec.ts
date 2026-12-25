@@ -54,13 +54,19 @@ test('challenge pad spreads across an upright iPad', async ({ page }, info) => {
         panelHeight: Math.round(panel.getBoundingClientRect().height),
         scroll: panel.scrollHeight - panel.clientHeight,
         firstRow: keys.filter(
-          (k) => Math.abs(k.getBoundingClientRect().top - (keys[0]?.getBoundingClientRect().top ?? 0)) < 2,
+          (k) =>
+            Math.abs(k.getBoundingClientRect().top - (keys[0]?.getBoundingClientRect().top ?? 0)) <
+            2,
         ).length,
         key: Math.round(keys[0]?.getBoundingClientRect().width ?? 0),
       };
     });
-    if (m.pad < m.room - 2) problems.push(`${frame.width}x${frame.height}: pad ${m.pad} of ${m.room}px, ${m.firstRow} keys a row, key ${m.key}px, pad ${m.padHeight}px tall, panel ${m.panelHeight}px, scroll ${m.scroll}`);
-    if (m.firstRow !== 6) problems.push(`${frame.width}x${frame.height}: ${m.firstRow} keys in the first row`);
+    if (m.pad < m.room - 2)
+      problems.push(
+        `${frame.width}x${frame.height}: pad ${m.pad} of ${m.room}px, ${m.firstRow} keys a row, key ${m.key}px, pad ${m.padHeight}px tall, panel ${m.panelHeight}px, scroll ${m.scroll}`,
+      );
+    if (m.firstRow !== 6)
+      problems.push(`${frame.width}x${frame.height}: ${m.firstRow} keys in the first row`);
   }
   expect(problems).toEqual([]);
 });
@@ -88,9 +94,15 @@ test('every English sticker page fits a low iPad frame', async ({ page }, info) 
         scroll: content.scrollHeight - content.clientHeight,
         dialog: Math.round(document.getElementById('dialog')?.getBoundingClientRect().width ?? 0),
         contentH: content.clientHeight,
-        cols: getComputedStyle(document.querySelector('.sticker-grid') ?? content).gridTemplateColumns.split(' ').length,
-        tabsH: Math.round(document.querySelector('.sticker-tabs')?.getBoundingClientRect().height ?? 0),
-        gridH: Math.round(document.querySelector('.sticker-grid')?.getBoundingClientRect().height ?? 0),
+        cols: getComputedStyle(
+          document.querySelector('.sticker-grid') ?? content,
+        ).gridTemplateColumns.split(' ').length,
+        tabsH: Math.round(
+          document.querySelector('.sticker-tabs')?.getBoundingClientRect().height ?? 0,
+        ),
+        gridH: Math.round(
+          document.querySelector('.sticker-grid')?.getBoundingClientRect().height ?? 0,
+        ),
         smallest: names.length
           ? Math.min(...names.map((n) => Number.parseFloat(getComputedStyle(n).fontSize)))
           : null,
@@ -110,64 +122,80 @@ test('every English sticker page fits a low iPad frame', async ({ page }, info) 
 });
 
 for (const lang of ['vi', 'en'] as const)
-test(`lesson titles read whole on sideways phones, ${lang}`, async ({ page }, info) => {
-  await page.addInitScript((l) => { localStorage.setItem('math3d.settings', JSON.stringify({ lang: l })); }, lang);
-  test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
-  await page.setViewportSize({ width: 740, height: 360 });
-  await play(page);
-  await page.locator('#open-lesson').click();
-  await expect(page.locator('#dialog-content')).toContainText(/Chọn bài|Choose/);
-  await waitDialogSettled(page);
-  const problems: string[] = [];
-  for (const frame of [
-    { width: 740, height: 360 },
-    { width: 844, height: 340 },
-  ]) {
-    await page.setViewportSize(frame);
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setSafeAreaInsetsOverride', {
-      insets: { left: frame.width > 800 ? 59 : 0, right: frame.width > 800 ? 59 : 0, bottom: frame.width > 800 ? 21 : 0 },
-    });
-    const found = await page.evaluate(() => {
-      const out: string[] = [];
-      const content = document.getElementById('dialog-content') as HTMLElement;
-      content.scrollTop = 0;
-      const dialog = document.getElementById('dialog') as HTMLElement;
-      const box = dialog.getBoundingClientRect();
-      for (const el of content.querySelectorAll<HTMLElement>(
-        'h2, .dialog-eyebrow, .lesson-topic summary, .lesson-row__title, .lesson-continue',
-      )) {
-        if (!el.checkVisibility()) continue;
-        const r = el.getBoundingClientRect();
-        const cutX = el.scrollWidth > el.clientWidth + 1;
-        const outside = r.left < box.left - 1 || r.right > box.right + 1;
-        if (cutX || outside)
-          out.push(
-            `"${el.textContent?.trim().slice(0, 40)}" scrollW ${el.scrollWidth} clientW ${el.clientWidth} left ${Math.round(r.left)} right ${Math.round(r.right)} dialog ${Math.round(box.left)}-${Math.round(box.right)}`,
-          );
-      }
-      const h2 = content.querySelector('h2')?.getBoundingClientRect();
-      if (h2 && h2.top < box.top - 1) out.push(`h2 top ${Math.round(h2.top)} above dialog top ${Math.round(box.top)}`);
-      const close = dialog.querySelector('.dialog-close')?.getBoundingClientRect();
-      if (close)
-        for (const el of content.querySelectorAll<HTMLElement>('h2, .dialog-eyebrow, .lesson-topic summary, .lesson-continue')) {
+  test(`lesson titles read whole on sideways phones, ${lang}`, async ({ page }, info) => {
+    await page.addInitScript((l) => {
+      localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+    }, lang);
+    test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
+    await page.setViewportSize({ width: 740, height: 360 });
+    await play(page);
+    await page.locator('#open-lesson').click();
+    await expect(page.locator('#dialog-content')).toContainText(/Chọn bài|Choose/);
+    await waitDialogSettled(page);
+    const problems: string[] = [];
+    for (const frame of [
+      { width: 740, height: 360 },
+      { width: 844, height: 340 },
+    ]) {
+      await page.setViewportSize(frame);
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+        insets: {
+          left: frame.width > 800 ? 59 : 0,
+          right: frame.width > 800 ? 59 : 0,
+          bottom: frame.width > 800 ? 21 : 0,
+        },
+      });
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const content = document.getElementById('dialog-content') as HTMLElement;
+        content.scrollTop = 0;
+        const dialog = document.getElementById('dialog') as HTMLElement;
+        const box = dialog.getBoundingClientRect();
+        for (const el of content.querySelectorAll<HTMLElement>(
+          'h2, .dialog-eyebrow, .lesson-topic summary, .lesson-row__title, .lesson-continue',
+        )) {
           if (!el.checkVisibility()) continue;
           const r = el.getBoundingClientRect();
-          const range = document.createRange();
-          range.selectNodeContents(el);
-          for (const line of range.getClientRects())
-            if (line.left < close.right && line.right > close.left && line.top < close.bottom && line.bottom > close.top)
-              out.push(`"${el.textContent?.trim().slice(0, 40)}" under the close button`);
-          void r;
+          const cutX = el.scrollWidth > el.clientWidth + 1;
+          const outside = r.left < box.left - 1 || r.right > box.right + 1;
+          if (cutX || outside)
+            out.push(
+              `"${el.textContent?.trim().slice(0, 40)}" scrollW ${el.scrollWidth} clientW ${el.clientWidth} left ${Math.round(r.left)} right ${Math.round(r.right)} dialog ${Math.round(box.left)}-${Math.round(box.right)}`,
+            );
         }
-      return out;
-    });
-    problems.push(...found.map((f) => `${frame.width}x${frame.height}: ${f}`));
-  }
-  expect(problems).toEqual([]);
-});
+        const h2 = content.querySelector('h2')?.getBoundingClientRect();
+        if (h2 && h2.top < box.top - 1)
+          out.push(`h2 top ${Math.round(h2.top)} above dialog top ${Math.round(box.top)}`);
+        const close = dialog.querySelector('.dialog-close')?.getBoundingClientRect();
+        if (close)
+          for (const el of content.querySelectorAll<HTMLElement>(
+            'h2, .dialog-eyebrow, .lesson-topic summary, .lesson-continue',
+          )) {
+            if (!el.checkVisibility()) continue;
+            const r = el.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            for (const line of range.getClientRects())
+              if (
+                line.left < close.right &&
+                line.right > close.left &&
+                line.top < close.bottom &&
+                line.bottom > close.top
+              )
+                out.push(`"${el.textContent?.trim().slice(0, 40)}" under the close button`);
+            void r;
+          }
+        return out;
+      });
+      problems.push(...found.map((f) => `${frame.width}x${frame.height}: ${f}`));
+    }
+    expect(problems).toEqual([]);
+  });
 
-test('open quest card leaves no guide name between the practice buttons', async ({ page }, info) => {
+test('open quest card leaves no guide name between the practice buttons', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'the frames are set by the test itself');
   await page.setViewportSize({ width: 667, height: 375 });
   await play(page);
@@ -197,10 +225,30 @@ test('open quest card leaves no guide name between the practice buttons', async 
       };
       return {
         text,
-        label: r && { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) },
-        daily: daily && { left: Math.round(daily.left), right: Math.round(daily.right), top: Math.round(daily.top), bottom: Math.round(daily.bottom) },
-        lesson: lesson && { left: Math.round(lesson.left), right: Math.round(lesson.right), top: Math.round(lesson.top), bottom: Math.round(lesson.bottom) },
-        card: cardBox && { left: Math.round(cardBox.left), right: Math.round(cardBox.right), top: Math.round(cardBox.top), bottom: Math.round(cardBox.bottom) },
+        label: r && {
+          left: Math.round(r.left),
+          right: Math.round(r.right),
+          top: Math.round(r.top),
+          bottom: Math.round(r.bottom),
+        },
+        daily: daily && {
+          left: Math.round(daily.left),
+          right: Math.round(daily.right),
+          top: Math.round(daily.top),
+          bottom: Math.round(daily.bottom),
+        },
+        lesson: lesson && {
+          left: Math.round(lesson.left),
+          right: Math.round(lesson.right),
+          top: Math.round(lesson.top),
+          bottom: Math.round(lesson.bottom),
+        },
+        card: cardBox && {
+          left: Math.round(cardBox.left),
+          right: Math.round(cardBox.right),
+          top: Math.round(cardBox.top),
+          bottom: Math.round(cardBox.bottom),
+        },
         centre: r ? seen((r.left + r.right) / 2, (r.top + r.bottom) / 2) : 'no label',
         exposed: r
           ? (() => {
