@@ -44,9 +44,12 @@
   }
 }
 
-/* Two or three of them have a row each, but on a phone as low as a small one under Safari's bars. */
+/* Two or three of them have a row each, but on a phone as low as a small one under Safari's bars. In
+   the garden three stood side by side, up to four lines high, and "bookshop" touched the edge of its
+   button. */
 @media (max-width: 700px) and (min-height: 600px) {
-  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button,
+  .level-layer .garden-panel .kit-choices--long > button {
     flex-basis: 100%;
   }
 }
