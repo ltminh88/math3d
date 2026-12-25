@@ -1,10 +1,11 @@
 // The lent kinds on CEC and the first three LOOK stages: case-pair,
 // spell-letters and true-false generated from the skill's own words must fit
-// without scrolling at the phone frames and both iPad frames, with readable
-// text, touch-sized buttons, and the listen button visible (case-pair is
-// heard, not read). Each kind is opened through the script seam on a real
-// stage, measured at its frames, answered wrong once and then right, and
-// photographed.
+// without scrolling, with readable text, touch-sized buttons, and the listen
+// button visible (case-pair is heard, not read). Each kind is opened through
+// the script seam on a real stage, measured at its frames, answered wrong
+// once and then right, and photographed. A CEC stage is measured at every
+// phone and iPad frame; a LOOK stage draws the same widgets with other words
+// and is measured at the two smallest phones and one iPad.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { presser } from './two-profiles-stand-in';

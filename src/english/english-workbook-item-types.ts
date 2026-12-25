@@ -173,6 +173,6 @@ export interface EnglishScriptSlot {
    * unit's item may take the slot.
    */
   readonly valueCheckUnit?: number;
-  /** A lent kind this slot plays, generated from the stage's own words. */
+  /** A lent kind this slot plays, generated from the skill's own words. */
   readonly extraKind?: ExtraKind;
 }
