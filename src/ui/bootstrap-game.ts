@@ -2,6 +2,7 @@
 // world (synchronously, as the original: world text signs and Math.random order depend on it),
 // then opens the store and hydrates progress (store-boot.ts). Without WebGL the loading card
 // turns into a "could not open the 3D world" notice.
+import { initLanguage } from '../i18n/i18n';
 import { translateDomTree } from '../i18n/legacy-translator';
 import { translatePaddedTextNodes } from '../i18n/translate-padded-text-nodes';
 import { initLevelGates } from '../levels/shared/level-gates';
@@ -71,6 +72,9 @@ function startWorld(): void {
 
 /** Builds the whole game into `#app`. Call once, after the stylesheet is imported. */
 export function bootstrapGame(): Promise<void> {
+  // The page is Vietnamese as it stands on the server: a screen reader would read an English game
+  // in a Vietnamese voice. Changing the language loads the page again, so once is enough.
+  initLanguage(document);
   const app = byId('app');
   app.innerHTML = gameShellHtml();
   translateDomTree(app);
