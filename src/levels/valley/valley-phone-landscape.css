@@ -2,18 +2,35 @@
    the child taps on, is in math-panel-landscape.css. Text and targets keep their sizes, the rows
    give up their spare margins. */
 @media (max-height: 520px) and (max-width: 1000px) {
-  /* What is said about the question on the left, the card and the turn buttons on the right. The
-     card and the remark both span the one row that stretches (0.001fr), so neither column pushes
-     the other one down. */
-  .level-layer .valley-panel {
-    grid-template-rows: auto auto minmax(min-content, 0.001fr) auto 1fr auto;
-    grid-template-areas: "title card" "hint card" "feedback card" "feedback tools" ". ." "next next";
+  /* What is said about the question on the left, under it the story, the hint and turn buttons,
+     then the hint and the remark; the answers on the right. The panel ends where its words end:
+     docked to the bottom it stood half empty under a board action, and its left half stood empty
+     under the prompt while the tools waited under the answers. The answers and the remark both
+     span the one row that stretches (0.001fr), so neither column pushes the other one down. */
+  .level-layer .valley-panel.valley-panel {
+    bottom: auto;
+    max-height: calc(100% - 72px);
+    grid-template-rows: repeat(4, auto) minmax(min-content, 0.001fr) auto;
+    grid-template-areas:
+      "title card" "story card" "tools card" "hint card" "feedback card"
+      "next next";
+  }
+  .level-layer .valley-panel :is(.valley-card, .kit-step-card) {
+    display: contents;
+  }
+  .level-layer .valley-panel .kit-step-card__story {
+    grid-area: story;
+    margin: 0 0 4px;
+  }
+  .level-layer .valley-panel .kit-step-card__steps {
+    grid-area: card;
+    align-self: start;
   }
   /* While the child still taps on the board there is no card: the words take the whole width. */
   .level-layer .valley-panel:has(> .valley-story:not([hidden])) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-template-areas: "title" "story" "hint" "feedback" "tools" "next";
+    grid-template-areas: "title" "story" "tools" "hint" "feedback" "next";
   }
   .level-layer .valley-panel:has(> .valley-story:not([hidden])) > .valley-card {
     display: none;
@@ -28,6 +45,7 @@
   }
   .level-layer .valley-tools {
     grid-area: tools;
+    flex-wrap: wrap;
   }
   /* A solved round needs neither a hint nor another look from the side. */
   .level-layer .valley-panel.answered > :is(.valley-tools, .hint-area) {
@@ -57,19 +75,6 @@
 @media (max-height: 520px) and (max-width: 700px) {
   .level-layer .valley-panel {
     grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: repeat(3, auto) minmax(min-content, 0.001fr) auto 1fr auto;
-    grid-template-areas: "title card" "story card" "hint card" "feedback card" "feedback tools" ". ." "next next";
-  }
-  .level-layer .valley-panel :is(.valley-card, .kit-step-card) {
-    display: contents;
-  }
-  .level-layer .valley-panel .kit-step-card__story {
-    grid-area: story;
-    margin: 0 0 4px;
-  }
-  .level-layer .valley-panel .kit-step-card__steps {
-    grid-area: card;
-    align-self: start;
   }
   .level-layer .valley-panel .kit-step-card .kit-pad {
     grid-template-columns: repeat(4, minmax(44px, 1fr));

@@ -1,0 +1,65 @@
+// Small phone faults in the Valley, the Field and the City: empty panel halves, board
+// figures under the round card, lengths lying on letters. The frames are set by each test.
+import { type Page, test } from '@playwright/test';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { openLevel } from './phone-sideways-panel-faults';
+
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'desktop-chromium', 'the frames are set by the test itself');
+});
+
+const settle = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        const next = (left: number): void => {
+          if (left) requestAnimationFrame(() => next(left - 1));
+          else done();
+        };
+        next(4);
+      }),
+  );
+
+const present = async (page: Page, skill: string, tier: 1 | 2 | 3, seed = 1) => {
+  await page.evaluate(([s, t, n]) => window.__levelSweep?.present(s, n, t), [
+    skill,
+    tier,
+    seed,
+  ] as const);
+  await settle(page);
+};
+
+test('the valley panel hugs its words and its tools stand with the prompt', async ({ page }) => {
+  await openLevel(page, 'valley', 'vi');
+  // A question card at 740x360: no empty half under the prompt, none under the panel.
+  await page.setViewportSize({ width: 740, height: 360 });
+  await present(page, 'geo-shape-classify', 1);
+  const card = await page.evaluate(() => {
+    const box = (sel: string) => document.querySelector(sel)?.getBoundingClientRect();
+    const panel = box('.valley-panel');
+    const prompt = box('.valley-prompt');
+    const tools = box('.valley-tools');
+    const steps = box('.kit-step-card__steps');
+    if (!panel || !prompt || !tools || !steps) throw new Error('valley panel parts missing');
+    return {
+      emptyBelow: panel.bottom - Math.max(tools.bottom, steps.bottom),
+      toolsBelowPrompt: tools.top - prompt.bottom,
+      toolsLeftOfSteps: steps.left - tools.right,
+    };
+  });
+  expect(card.emptyBelow, 'empty panel under the question').toBeLessThanOrEqual(20);
+  expect(card.toolsBelowPrompt, 'tools under the prompt').toBeLessThanOrEqual(90);
+  expect(card.toolsLeftOfSteps, 'tools in the prompt column').toBeGreaterThanOrEqual(-4);
+  // A board action at 667x375: the panel ends where its words end.
+  await page.setViewportSize({ width: 667, height: 375 });
+  await present(page, 'geo-count-right-angles', 1);
+  const action = await page.evaluate(() => {
+    const panel = document.querySelector('.valley-panel')?.getBoundingClientRect();
+    const tools = document.querySelector('.valley-tools')?.getBoundingClientRect();
+    if (!panel || !tools) throw new Error('valley panel parts missing');
+    return panel.bottom - tools.bottom;
+  });
+  expect(action, 'empty panel under the action').toBeLessThanOrEqual(20);
+});
