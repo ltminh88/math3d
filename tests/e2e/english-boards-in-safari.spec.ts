@@ -280,9 +280,7 @@ GROUPS.forEach((group, gi) => {
       await tryRight(page, k.name);
       await sweep(k, 'solved');
     }
-    console.log(
-      `english boards in Safari group ${gi + 1}: ${states} states, ${failures.length} faults`,
-    );
+    expect(states, 'states measured').toBeGreaterThanOrEqual(group.length * 3);
     expect(errors).toEqual([]);
     expect(failures).toEqual([]);
   });
