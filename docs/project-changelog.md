@@ -11,6 +11,7 @@
   group of stages.
 - A second tap that slips just beside the button counts for nothing as well, and so does one that a
   busy iPad gets round to late.
+- The same digit twice in a hurry is two digits of the parents' PIN. The second one was often lost.
 - An English page says that it is English, so a screen reader reads it in an English voice.
 - The pictures of "eleven" and "twelve" are one blue key each. They were two keys that broke into
   two rows in a small cell.
