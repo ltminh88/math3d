@@ -65,6 +65,9 @@ export class ValleyLabels {
   }
 
   setRound(chips: readonly ValleyChip[], targets: readonly ValleyTarget[]): void {
+    // Nothing stands anywhere yet: unplaced, every mark would stack in the top-left corner
+    // until the next frame places it. They show once placed (place()).
+    this.root.style.visibility = 'hidden';
     this.chips = chips.map((chip) => {
       const el = document.createElement('span');
       el.className = `valley-chip valley-chip--${chip.kind}`;
@@ -144,6 +147,7 @@ export class ValleyLabels {
       goal,
       letters,
     );
+    this.root.style.visibility = '';
   }
 
   private onScreen(camera: Camera, x: number, y: number, z: number): Point {
@@ -155,6 +159,7 @@ export class ValleyLabels {
   }
 
   clear(): void {
+    this.root.style.visibility = 'hidden';
     this.chipLayer.replaceChildren();
     this.targetLayer.replaceChildren();
     this.chips = [];

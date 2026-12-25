@@ -123,3 +123,22 @@ test('turned block lengths do not lie on the block letters', async ({ page }) =>
     }
   }
 });
+
+test('no dashed ring waits in the top-left corner for its place', async ({ page }) => {
+  await openLevel(page, 'valley', 'vi');
+  await page.setViewportSize({ width: 740, height: 360 });
+  const stray = await page.evaluate(() => {
+    window.__levelSweep?.present('geo-shape-classify', 1, 1);
+    // Measured in the same task, before the next frame places the board marks.
+    return [...document.querySelectorAll('.valley-target, .valley-chip')]
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        const shown = getComputedStyle(el).visibility !== 'hidden';
+        return shown && r.left < 24 && r.top < 24;
+      })
+      .map((el) => el.textContent?.trim() || el.getAttribute('aria-label'));
+  });
+  expect(stray).toEqual([]);
+  await settle(page);
+  await expect(page.locator('.valley-target').first()).toBeVisible();
+});
