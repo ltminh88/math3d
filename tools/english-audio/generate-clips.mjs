@@ -133,6 +133,16 @@ export function planClips(items, manifest, outDir, prefix = AUDIO_URL_PREFIX, re
   });
 }
 
+/** The clips to record, each once: a sentence listed with and without its full stop is one clip. */
+export function clipsToRecord(plan) {
+  const recorded = new Set();
+  return plan.filter((p) => {
+    if (p.action !== 'generate' || recorded.has(p.id)) return false;
+    recorded.add(p.id);
+    return true;
+  });
+}
+
 /** Map and lookup names per map file (Look sentences get their own file). */
 const MAP_NAMES = {
   cec: { mapName: 'ENGLISH_AUDIO_CLIPS', lookupName: 'englishClipUrl', phase: '2C', note: '' },
@@ -359,10 +369,11 @@ function main() {
         }
       : undefined;
   const plan = planClips(items, manifest, outDir, config.prefix, reuse);
-  const toGenerate = plan.filter((p) => p.action === 'generate');
+  const toGenerate = clipsToRecord(plan);
   const reused = plan.filter((p) => p.action === 'reuse').length;
+  const kept = plan.filter((p) => p.action === 'skip').length;
   console.log(
-    `plan: ${plan.length} clips (${toGenerate.length} to generate, ${reused} reused from CEC, ${plan.length - toGenerate.length - reused} skipped)`,
+    `plan: ${plan.length} clips (${toGenerate.length} to generate, ${reused} reused from CEC, ${kept} skipped)`,
   );
   if (toGenerate.length === 0) {
     console.log('nothing to generate — map, manifest and credits are still rewritten');
