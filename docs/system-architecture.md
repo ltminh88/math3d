@@ -135,7 +135,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
   export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when look-ex has stars); shipped
-  versions never change format. Three small device-only stores sit beside it in
+  versions never change format. Four small device-only stores sit beside it in
   `localStorage`, outside save codes, the outbox and Supabase: `math3d.runStarts`
   (`src/learning/run-start-seed.ts`, start count per scope, so a re-entered run deals a
   new plan) and `math3d.lastRunItems` (`src/learning/last-run-items.ts`, the item
@@ -145,5 +145,9 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   The third is `math3d.lastArea` (`src/ui/last-area.ts`, the area id each profile last
   stood in): the first time a child starts playing on a page the player is put at the
   front of that area's gate (`src/ui/last-area-restore.ts`), never at a stored coordinate.
+  The fourth is `math3d.runsInHand` (`src/ui/run-in-hand.ts`): a level, a practice run and a
+  quick check keep their answers so far there after every one, under the id they will be
+  committed with. Committing removes them; a page that closes first leaves them to the next
+  start (`src/ui/runs-left-behind.ts`), which writes them once and tells the child.
 - **Service worker** (VitePWA, `generateSW`): precaches the app shell; clips are
   excluded and runtime-cached instead. See `docs/deployment-guide.md`.

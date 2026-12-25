@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-26 — What a child has answered is kept when the iPad closes the game
+
+- A run was written only when the child left it by its own button. A reload, a flat battery or an
+  iPad short of memory took every answer of it, and as the stage already counted as played today,
+  playing it again paid half. The answers are kept after each one now. The next start writes them
+  for the child who gave them and says so once; a run that goes on in another tab is left to it.
+- A stage played to its celebration counts as finished at once. A child who left that card by "Back
+  to the world" instead of "Back to the gate" lost the stars, the bonus and the next stage.
+- An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
+  between the two lost it, and the wait between them counted as thinking time.
+
 ## 2026-12-26 — A double tap that opens or leaves a screen counts once
 
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
