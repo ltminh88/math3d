@@ -1,0 +1,34 @@
+/* The narrowest sideways phones (640x360) and the lowest (812x325, under Safari's bars): the
+   challenge panel scrolled up to 20 px with a two-step word problem. The spare margins go; text and
+   keys keep their sizes. */
+@media (max-height: 520px) and (max-width: 700px), (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .reasoning-round {
+    /* Never narrower than four keys: 568 px wide, the last of them ended beyond the screen. */
+    grid-template-columns: minmax(0, 1fr) auto max(48%, 194px);
+    padding-block: 4px;
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+    & :is(.kit-step__prompt, .kit-step__statement) {
+      margin-bottom: 4px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & .kit-pad__display {
+      min-height: 36px;
+      line-height: 36px;
+    }
+    & :is(.reasoning-round__hint-area, .feedback, .reasoning-round__next) {
+      margin-top: 4px;
+    }
+  }
+}
+
+/* 320 px high with 194 px of the panel for the keys: "Thinking challenge" and the farmer's title took
+   the room of the story, and the way on ended below the edge. */
+@media (max-height: 325px) and (max-width: 700px) {
+  .level-layer .reasoning-round :is(.reasoning-round__badge, .reasoning-round__title) {
+    display: none;
+  }
+}

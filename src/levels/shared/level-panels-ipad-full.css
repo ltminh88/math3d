@@ -2,7 +2,7 @@
    400 px right-hand column. Inside that column the pad takes six keys to a
    row, and a picture gives back the height that a hint, a remark or a long list
    of steps needs, so the heaviest questions fit without scrolling. */
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 830px
   ) {
   .garden-panel .kit-pad,
@@ -106,15 +106,18 @@
     }
     /* Four times of day one under another left no room: the clock paid for a hint and a remark, and
        the answers rose under the finger. Two to a row leave the clock its size. */
-    & .market-card .kit-choices--long button {
+    &:has(> .market-scene > svg.dialog-scene--clock) .kit-choices--long button {
       flex: 1 1 calc(50% - 5px);
       min-width: max-content;
       padding-inline: 6px;
       font-size: 17px;
     }
-    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes. */
-    &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
-      flex-basis: 240px;
+    /* A calendar leaves the room of a remark as soon as a hint is open, not when it comes.
+       A 13-inch iPad has the room for all of them. */
+    @media (max-height: 899px) {
+      &:has(> .hint-area:not([hidden])) > .market-scene svg:has(> .ds-cal-cell) {
+        flex-basis: 240px;
+      }
     }
     /* Margins add up in a flex column, they do not fold into one. */
     & > .feedback {
@@ -134,7 +137,7 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
     min-height: 800px
   ) {
   /* Setting a clock: this face leaves room for a hint and a remark, so it keeps its size. */

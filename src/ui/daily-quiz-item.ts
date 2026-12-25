@@ -5,6 +5,7 @@
 import { BRIDGE_SEGMENTS } from '../config/world-constants';
 import { COINS_PER_CORRECT, coinsPopText, questionReward } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
+import { appendRewardPopOn } from '../levels/shared/reward-pop';
 import { hintExhausted } from '../quiz/hint-text';
 import type { Question } from '../quiz/question-types';
 import { tableQuestionFingerprint, tableQuestionSolved } from '../quiz/table-question-forms';
@@ -108,11 +109,9 @@ export function mountQuizItem(
           'success',
         );
         if (reward.coins > 0) {
-          const pop = document.createElement('b');
-          pop.className = 'reward-pop';
-          pop.textContent = coinsPopText(reward.coins);
-          button.append(pop);
-          pop.addEventListener('animationend', () => pop.remove());
+          appendRewardPopOn(button, (pop) => {
+            pop.textContent = coinsPopText(reward.coins);
+          });
         }
         byId('next-question').hidden = false;
         byId('next-question').textContent = isLast ? td('seeResult') : td('next');

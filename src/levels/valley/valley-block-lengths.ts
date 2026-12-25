@@ -9,6 +9,7 @@ import {
   type Point,
   type Point3,
   quarterOf,
+  type StandingChip,
   turnedAbout,
 } from './valley-edge-chips';
 
@@ -50,7 +51,12 @@ export class BlockLengths {
   /** Puts every length beside its edge, on blocks turned by `turn` where they stand (radians,
    *  clockwise seen from above). While they turn to `goal` the lengths are at the edges in view
    *  there: chosen by `turn` they changed sides when the block already looked still. */
-  place(turn: number, onScreen: OnScreen, goal = turn): void {
+  place(
+    turn: number,
+    onScreen: OnScreen,
+    goal = turn,
+    standing: readonly StandingChip[] = [],
+  ): void {
     const quarter = quarterOf(goal);
     for (const [block, lengths] of this.blocks) {
       const turned = (point: Point3) => onScreen(...turnedAbout(block.c, turn, point));
@@ -68,6 +74,7 @@ export class BlockLengths {
           return { x, y, outX: x + dx, outY: y + dy, width, height };
         }),
         blockCorners(block).map(turned),
+        standing,
       );
       for (const [i, { x, y }] of centres.entries()) {
         const { el, width } = lengths[i] as Length;

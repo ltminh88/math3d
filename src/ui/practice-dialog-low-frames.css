@@ -73,3 +73,20 @@
     min-height: 40px;
   }
 }
+
+/* A small iPhone under Safari's bars is only 553 px high, and a wrong answer with a hint open
+   still ran past it. The dialog comes to the edge of the screen; the empty line above the keys
+   and the lines of remark and hint stand closer. The top stays: the close button is there. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 599px) {
+  #dialog:has(> #dialog-content > .daily-steps) {
+    max-height: calc(100dvh - 8px);
+    padding-bottom: 6px;
+  }
+  #dialog-content:has(> .daily-steps) > :is(.daily-hint-area, .feedback) {
+    line-height: 1.25;
+  }
+  #dialog > #dialog-content .kit-step-card .kit-pad__display {
+    min-height: 32px;
+    line-height: 1.2;
+  }
+}

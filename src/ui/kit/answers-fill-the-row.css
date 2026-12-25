@@ -1,0 +1,57 @@
+/* Answer buttons with no picture in the cave, the market and the number fort, on upright phones and
+   on computers: the buttons in a row share the whole width of the card equally, instead of standing
+   as wide as their words at its left end. Four answers come as two pairs (choice-buttons.ts), so
+   they take one row of four or two by two, never three and one; no button gets narrower than its
+   words. On iPads the panel sheets lay them out already, so those widths are left alone, and so
+   does a phone held sideways (math-panel-landscape-sizes.css): in its grid of two columns a pair
+   would stand in one of them, and "19:00" ran over the edge of a button 45 px wide. The garden lays
+   its own out (garden-level.css); only its long answers are here, at the end. */
+@media (max-width: 700px) and (min-height: 521px), (min-width: 1250px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
+    & button {
+      flex: 1 1 0;
+    }
+    & > .kit-choices__pair {
+      display: flex;
+      flex: 1 1 0;
+      gap: inherit;
+    }
+  }
+  .level-layer
+    :is(.cave-panel, .market-panel, .numberfort-panel)
+    .kit-choices:not(.kit-choices--sentences)
+    button {
+    min-width: max-content;
+  }
+}
+
+/* Answers of more than nine letters, or some of them, on an upright phone and in the column 400 px wide
+   at the right of a tall computer screen: each pair has a row, and stands in two where its words need
+   more. Two by two ("7 giờ 25 phút") they leave the clock they are about its room; four rows took it. */
+@media (max-width: 700px) and (min-height: 521px), (min-width: 1250px) and (min-height: 800px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices {
+    &:is(.kit-choices--long, .kit-choices--some-long, .kit-choices--sentences)
+      > .kit-choices__pair {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+    &.kit-choices--long:not(.kit-choices--sentences) button {
+      padding-inline: 8px;
+      white-space: nowrap;
+    }
+    /* Only where one has more than seventeen letters does each get a row, its words wrapping there. */
+    &.kit-choices--long.kit-choices--sentences button {
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* Two or three of them have a row each, but on a phone as low as a small one under Safari's bars. In
+   the garden three stood side by side, up to four lines high, and "bookshop" touched the edge of its
+   button. */
+@media (max-width: 700px) and (min-height: 600px) {
+  :is(.cave-panel, .market-panel, .numberfort-panel) .kit-choices--long > button,
+  .level-layer .garden-panel .kit-choices--long > button {
+    flex-basis: 100%;
+  }
+}

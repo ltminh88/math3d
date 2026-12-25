@@ -21,11 +21,13 @@ function renderCalendar(scene: MonthCalendarScene): SVGElement {
       width / 2,
       24,
       renderTimePrompt({ key: 'monthStory', params: { m: scene.month, y: scene.year } }),
+      'middle',
+      'ds-cal-title',
     ),
   );
   for (let w = 0; w < cols; w++) {
     const x = 4 + w * cellW + cellW / 2;
-    svg.append(dsLabel(x, 58, renderTimePrompt({ key: `wds_${w}` })));
+    svg.append(dsLabel(x, 58, renderTimePrompt({ key: `wds_${w}` }), 'middle', 'ds-cal-weekday'));
   }
   for (let d = 1; d <= days; d++) {
     const slot = scene.firstWeekday + d - 1;
@@ -35,7 +37,7 @@ function renderCalendar(scene: MonthCalendarScene): SVGElement {
     const y = 74 + row * cellH;
     svg.append(
       svgEl('rect', { x, y, width: cellW - 3, height: cellH - 3, class: 'ds-cal-cell' }),
-      dsLabel(x + cellW / 2, y + cellH / 2, String(d)),
+      dsLabel(x + cellW / 2, y + cellH / 2, String(d), 'middle', 'ds-cal-day'),
     );
   }
   return svg;

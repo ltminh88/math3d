@@ -16,6 +16,7 @@ import { planNumberfortRun } from './numberfort-stage-plan';
 import { numberfortStrings } from './numberfort-strings';
 import { installNumberfortTestHook } from './numberfort-test-hook';
 import './numberfort-level.css';
+import './numberfort-small-upright.css';
 import '../shared/level-column-sums.css';
 import '../shared/level-column-sums-small.css';
 

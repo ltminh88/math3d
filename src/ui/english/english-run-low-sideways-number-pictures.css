@@ -86,18 +86,6 @@
   }
 }
 
-/* An iPhone with a notch and enlarged display (693x320) is lower still. */
-@media (min-width: 640px) and (max-height: 324px) and (orientation: landscape) {
-  .english-panel--asking
-    .english-run
-    .english-run__item
-    .english-widget[data-kind="number-pictures"]
-    .english-np-picture {
-    min-height: 44px;
-    height: 44px;
-  }
-}
-
 /* From 360 px on (800x360, 812x375) the board's own sheet fits all but four lines with the
    meanings under them, or with the line that says this order was checked before (the remark says
    the order is wrong): that line goes, and the meanings flow, as many to a row as fit. */

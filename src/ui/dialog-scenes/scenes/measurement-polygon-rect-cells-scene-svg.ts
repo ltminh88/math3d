@@ -11,6 +11,7 @@ import {
   outlinePolygon,
   type Pt,
   shapeOutline,
+  sideLabel,
   svgEl,
 } from '../../../levels/workshop/workshop-shape-svg';
 import type { DialogSceneRenderer } from '../dialog-scene-registry';
@@ -48,7 +49,7 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
       }),
     );
     const text = side.wall ? ws('wall') : sideText(scene, side.length, side.known);
-    g.append(label(fenceLabelPoint(geo, outline, i), text));
+    g.append(sideLabel(outline, i, text, fenceLabelPoint(geo, outline, i)));
     svg.append(g);
   });
   if (scene.kind === 'rect') {

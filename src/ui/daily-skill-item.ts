@@ -10,6 +10,7 @@ import { skillTierOf } from '../learning/skill-tiers';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { trr } from '../levels/shared/reasoning-round-strings';
+import { appendRewardPopOn } from '../levels/shared/reward-pop';
 import {
   dropHintOffer,
   plainWrongSentence,
@@ -22,6 +23,8 @@ import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
 import '../styles/dialog-scene-numbers.css';
 import '../styles/dialog-scene-scale.css';
+import '../styles/picture-labels-workshop.css';
+import '../styles/picture-labels-scenes.css';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { mountItemPicture } from './daily-item-picture';
 import { td } from './daily-practice-strings';
@@ -125,11 +128,9 @@ export function mountSkillItem(
       // setting textContent wipes every child.
       const popText = dailyRewardPopText(outcome);
       if (popText !== null) {
-        const pop = document.createElement('b');
-        pop.className = 'reward-pop';
-        pop.textContent = popText;
-        nextButton.append(pop);
-        pop.addEventListener('animationend', () => pop.remove());
+        appendRewardPopOn(nextButton, (pop) => {
+          pop.textContent = popText;
+        });
       }
     }
     nextButton.focus({ preventScroll: true });

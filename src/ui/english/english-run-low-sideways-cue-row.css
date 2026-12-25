@@ -1,27 +1,19 @@
 /* Phones held sideways under Safari's bars: the kinds whose board takes the whole width
-   (order-words, sentence-builder, match-pairs) get cue and listen in a row of their own above
+   (sentence-builder, match-pairs) get cue and listen in a row of their own above
    the board instead of the left column, which the board sheets' one-column template would stack
    them into. The cue is one 13 px line beside the listen button. */
 @media (min-width: 640px) and (max-height: 359px) and (orientation: landscape) {
   .english-panel--asking
     .english-run
     .english-run__item
-    .english-widget:is(
-      [data-kind="order-words"],
-      [data-kind="sentence-builder"],
-      [data-kind="match-pairs"]
-    ) {
+    .english-widget:is([data-kind="sentence-builder"], [data-kind="match-pairs"]) {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
   .english-panel--asking
     .english-run
     .english-run__item
-    .english-widget:is(
-      [data-kind="order-words"],
-      [data-kind="sentence-builder"],
-      [data-kind="match-pairs"]
-    )
+    .english-widget:is([data-kind="sentence-builder"], [data-kind="match-pairs"])
     > .english-cue {
     grid-column: 1;
     grid-row: 1;
@@ -32,11 +24,7 @@
   .english-panel--asking
     .english-run
     .english-run__item
-    .english-widget:is(
-      [data-kind="order-words"],
-      [data-kind="sentence-builder"],
-      [data-kind="match-pairs"]
-    )
+    .english-widget:is([data-kind="sentence-builder"], [data-kind="match-pairs"])
     > .english-listen {
     grid-column: 2;
     grid-row: 1;
@@ -45,11 +33,7 @@
   .english-panel--asking
     .english-run
     .english-run__item
-    .english-widget:is(
-      [data-kind="order-words"],
-      [data-kind="sentence-builder"],
-      [data-kind="match-pairs"]
-    )
+    .english-widget:is([data-kind="sentence-builder"], [data-kind="match-pairs"])
     > .english-widget__body {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -58,11 +42,7 @@
   .english-panel--asking
     .english-run
     .english-run__item
-    .english-widget:is(
-      [data-kind="order-words"],
-      [data-kind="sentence-builder"],
-      [data-kind="match-pairs"]
-    )
+    .english-widget:is([data-kind="sentence-builder"], [data-kind="match-pairs"])
     > .english-gloss {
     grid-column: 1 / -1;
     grid-row: 3;

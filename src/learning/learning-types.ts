@@ -21,7 +21,7 @@ export interface FactStat {
   recent?: number;
   /** How many first tries `recent` actually records (R133): `attempts` also counts retries and seeded/imported attempts the mask never saw, so it must not be the denominator for `recent`. Device-only, never in a save code. */
   recentCount?: number;
-  /** Last 24 fingerprints of shown items, newest last. Device-only, never in a save code. */
+  /** Fingerprints of the last shown items, newest last: 24, for an English skill 72. Device-only, never in a save code. */
   seen?: number[];
 }
 

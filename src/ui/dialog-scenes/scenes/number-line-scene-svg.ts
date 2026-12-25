@@ -74,7 +74,15 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
         class: 'ds-point',
       }),
     );
-    svg.append(dsLabel(midX, LINE_Y - h / 2 - 15, jump.by >= 0 ? `+${jump.by}` : `${jump.by}`));
+    svg.append(
+      dsLabel(
+        midX,
+        LINE_Y - h / 2 - 15,
+        jump.by >= 0 ? `+${jump.by}` : `${jump.by}`,
+        'middle',
+        'ds-jump-label',
+      ),
+    );
   }
   let missingSeen = 0;
   scene.marks.forEach((mark, i) => {
@@ -86,7 +94,7 @@ function renderNumberLine(scene: NumberLineScene): SVGElement {
       svg.append(dsLabel(x, 34, letter));
       svg.append(dsLabel(x, 102, '?'));
     } else {
-      svg.append(dsLabel(x, 102, formatNumber(mark)));
+      svg.append(dsLabel(x, 102, formatNumber(mark), 'middle', 'ds-mark-label'));
     }
   });
   return svg;

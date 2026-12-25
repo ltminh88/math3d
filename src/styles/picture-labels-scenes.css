@@ -1,0 +1,111 @@
+/* Picture labels, dialog scenes: the larger of the drawn size and
+   --readable (10 px on screen), capped where a drawing is crowded.
+   Content is never dropped: the table keeps its lines, the note keeps
+   its unit word. Pushes grow with the label, never by a fixed amount. */
+:is(.level-layer, #dialog-content) svg .ds-label {
+  font-size: max(15px, min(var(--readable, 0px), 26px));
+}
+:is(.level-layer, #dialog-content) svg .ds-label--small {
+  font-size: max(12px, min(var(--readable, 0px), 24px));
+}
+/* Twelve numerals around one face: past these they meet each other. */
+:is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-number {
+  font-size: max(15px, min(var(--readable, 0px), 15px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--clock .ds-clock-roman {
+  font-size: max(15px, min(var(--readable, 0px), 15px));
+}
+/* A month of day cells and a table of cells cap at their cell width. */
+:is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-label {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-title {
+  transform: translateY(calc(var(--grow) * -0.8));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--month-calendar .ds-cal-weekday {
+  transform: translateY(calc(var(--grow) * -0.7));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-label {
+  font-size: max(15px, min(var(--readable, 0px), 16px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--top {
+  transform: translateY(calc(var(--grow) * -0.7));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--data-table .ds-table-line--bottom {
+  transform: translateY(calc(var(--grow) * 0.7));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-value {
+  font-size: max(20px, min(var(--readable, 0px), 24px));
+  transform: translateY(calc(var(--grow) * -0.7));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-unit {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translateY(calc(var(--grow) * 0.7));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-letter {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+  transform: translateX(calc(var(--grow) * 0.6));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--notes .ds-note-badge {
+  r: calc(12px + var(--grow) * 0.35);
+  transform: translateX(calc(var(--grow) * 0.6));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--place-value .ds-place-head {
+  font-size: max(15px, min(var(--readable, 0px), 19px));
+  transform: translateY(calc(var(--grow) * -0.8));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--number-line .ds-jump-label {
+  transform: translateY(calc(var(--grow) * -1));
+}
+:is(.level-layer, #dialog-content) svg .ds-ladder-arrow {
+  transform: translate(calc(var(--grow) * 2.4), calc(var(--grow) * -1.8));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit {
+  font-size: max(28px, min(var(--readable, 0px), 34px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--column-calc .ds-label.ds-digit--mark {
+  font-size: max(19px, min(var(--readable, 0px), 24px));
+}
+
+/* Letters round a circle move straight out as they grow. */
+:is(.level-layer, #dialog-content) svg .ds-rim-letter {
+  transform: translate(calc(var(--nx) * var(--grow) * 0.6), calc(var(--ny) * var(--grow) * 0.6));
+}
+
+/* Held upright, the market clock and calendar grow into the room the sheet has left over and
+   give it back when a hint opens, down to where their numbers are hard to read. */
+@media (max-width: 700px) and (max-height: 700px) and (min-height: 431px) {
+  :is(.level-layer, #dialog-content)
+    .market-scene:has(svg:is(.dialog-scene--clock, .dialog-scene--month-calendar)) {
+    flex: 0 1 auto;
+    min-height: 130px;
+  }
+  :is(.level-layer, #dialog-content) .market-scene svg.dialog-scene--clock {
+    min-height: 130px;
+    max-height: 185px;
+  }
+  :is(.level-layer, #dialog-content) .market-scene svg.dialog-scene--month-calendar {
+    flex: 0 1 auto;
+    height: 205px;
+    min-height: 130px;
+    max-height: 205px;
+  }
+}
+
+/* A solid's three measures share one cell with its letter: each pushes
+   away from the box as it grows, and the letter caps lower. */
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-label:not(.ds-solid-dim) {
+  font-size: max(15px, min(var(--readable, 0px), 20px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim {
+  font-size: max(15px, min(var(--readable, 0px), 22px));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--w {
+  transform: translateY(calc(var(--grow) * -0.3));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--h {
+  transform: translateX(calc(var(--grow) * -0.5));
+}
+:is(.level-layer, #dialog-content) svg.dialog-scene--solids .ds-solid-dim--d {
+  transform: translateX(calc(var(--grow) * 0.5));
+}

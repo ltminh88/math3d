@@ -16,6 +16,7 @@
 @import "./practice-dialog-scene.css";
 @import "./practice-dialog-picture-beside.css";
 @import "./practice-dialog-answer-rows.css";
+@import "./practice-dialog-picture-labels.css";
 
 /* Daily practice (phase 11): the HUD button in the top bar next to the quest card, and the
    dialog panel's own pieces (the quiz dialog and the step kit bring their own styles). */

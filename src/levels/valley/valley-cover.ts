@@ -24,7 +24,7 @@ export function coverFor(
 ): PanelCover {
   const visible = shown || done;
   const dockedRight =
-    visible && box.left > canvas.left + canvas.width * 0.3 && box.top < canvas.top + 140;
+    visible && box.left > canvas.left + canvas.width * 0.15 && box.top < canvas.top + 140;
   return {
     coverRight: dockedRight ? canvas.right - box.left + 8 : 0,
     coverBottom: visible && !dockedRight ? canvas.bottom - box.top + 8 : 0,

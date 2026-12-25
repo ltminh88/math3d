@@ -27,9 +27,8 @@ export async function itemForRound(
   const { packItems, packRefItems, packGate, usedPack } = ctx;
   const { rng } = ctx.learning;
   const stat = ctx.learning.stats()[`sk:${planned.skillId}`];
-  // 1A: a review round drills an earlier skill from that skill's own unit —
-  // the current unit has no words in the earlier skill's range, so
-  // generating from it would throw on an empty pool.
+  // A review round drills an earlier skill from that skill's own unit: the current unit has no
+  // words in the earlier skill's range, so generating from it would throw on an empty pool.
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);

@@ -33,7 +33,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
         class: highlighted.has(unit) ? 'ds-shape ds-highlight' : 'ds-shape',
       }),
     );
-    svg.append(dsLabel(x + STEP_W / 2, y + STEP_H / 2 + 1, unit));
+    svg.append(dsLabel(x + STEP_W / 2, y + STEP_H / 2 + 1, unit, 'middle', 'ds-ladder-unit'));
     if (!last) {
       const ax = x + STEP_W - 8;
       const ay = y + STEP_H;
@@ -53,7 +53,7 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
           class: 'ds-point',
         }),
       );
-      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start'));
+      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
     }
   });
   return svg;

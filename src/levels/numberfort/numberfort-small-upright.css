@@ -1,0 +1,17 @@
+/* Number fort on the narrowest upright phone (320x568): the progress card stood
+   over the leave button. It keeps to the room right of that button. */
+@media (max-width: 360px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .numberfort-progress.numberfort-progress {
+    max-width: calc(100% - 140px);
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 13px;
+    & .numberfort-rounds {
+      gap: 3px;
+      & li {
+        width: 9px;
+        height: 9px;
+      }
+    }
+  }
+}

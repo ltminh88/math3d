@@ -79,7 +79,7 @@
   /* On an upright iPad the progress card stands at the top (level-panels-ipad-portrait.css), so
      the sum keeps its size up to the guide card. Under the limit above it shrank to a third as
      soon as a hint opened. */
-  @media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) and (
+  @media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
       min-height: 900px
     ) {
     .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]),
