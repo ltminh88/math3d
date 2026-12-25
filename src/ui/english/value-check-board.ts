@@ -58,6 +58,7 @@ export function mountValueCheckBoard(
   listen.classList.add('english-listen', 'english-vc-listen');
   const gloss = doc.createElement('p');
   gloss.className = 'english-vc-gloss';
+  gloss.lang = 'vi';
   gloss.textContent = item.gloss;
   gloss.hidden = true;
   const row = doc.createElement('div');

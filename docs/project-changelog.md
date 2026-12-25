@@ -1,5 +1,22 @@
 # Project changelog
 
+## 2026-12-26 — A double tap that opens or leaves a screen counts once
+
+- A double tap on the cross that leaves a level loaded the whole game again: its second tap landed
+  on the logo, a link to the start page, that comes up under the finger. The second tap counts for
+  nothing now.
+- The same goes for every button that opens another screen: a double tap on "Map" also dropped the
+  place that was chosen there or picked another one, one on "Lessons" started a lesson, one on a
+  child's card pressed the menu behind it, and one at the end of an English run opened or closed a
+  group of stages.
+- A second tap that slips just beside the button counts for nothing as well, and so does one that a
+  busy iPad gets round to late.
+- The same digit twice in a hurry is two digits of the parents' PIN. The second one was often lost.
+- An English page says that it is English, so a screen reader reads it in an English voice.
+- The pictures of "eleven" and "twelve" are one blue key each. They were two keys that broke into
+  two rows in a small cell.
+- After the third miss the meanings under a first-sound board stay in sight on the lowest phones.
+
 ## 2026-12-25 — Questions fit the lowest phones held sideways
 
 - With Safari's bars showing, a phone held sideways is 320 to 352 px high. The questions of the
