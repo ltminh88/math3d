@@ -139,3 +139,19 @@ describe('splitExpressions with comparison and blank boxes', () => {
     expect(exprs('Đồng hồ chỉ 7 giờ 30 phút.')).toEqual([]);
   });
 });
+
+describe('splitExpressions with a lone question mark or box at the end', () => {
+  it('keeps the last two words together so the mark never drops alone', () => {
+    expect(exprs('Chọn dấu thay cho dấu ?')).toEqual(['dấu ?']);
+    expect(exprs('Điền dấu <, = hay > thay cho dấu ?')).toEqual(['dấu ?']);
+    expect(exprs('Đếm 1 bước từ số ngay trước dấu ?.')).toEqual(['dấu ?.']);
+    expect(exprs('Số cần điền vào ô □')).toEqual(['ô □']);
+    expect(exprs('Điền số thích hợp vào □.')).toEqual(['vào □.']);
+  });
+
+  it('leaves a mark with words after it, and a normal question, alone', () => {
+    expect(exprs('thay cho dấu ?: 419 × 2 = 8?8')).toEqual(['419 × 2 = 8?8']);
+    expect(exprs('Số ở dấu ? thứ nhất là bao nhiêu?')).toEqual([]);
+    expect(exprs('Điền vào ô ☐ cho đúng nhé.')).toEqual([]);
+  });
+});
