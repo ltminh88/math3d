@@ -21,7 +21,9 @@ import {
   extraLookAlike,
   TRUE_FALSE_COLOR_WORDS,
 } from './extra-true-false-words';
+import { phonicsInitialPool } from './look/look-phonics';
 import { LOOK_SKILL_WORDS } from './look/look-units';
+import { UNLIKE_CASES } from './look-wb/look-wb-case-pair';
 import { TRUE_FALSE_OBJECT_WORDS } from './look-wb/look-wb-true-false-objects';
 
 export type { ExtraKind };
@@ -104,15 +106,23 @@ export function extraSpellWords(
   );
 }
 
+const LOOK_LETTERS_SKILL: EnglishSkillId = 'en-look-phonics-initial';
+
 /**
- * Case-pair letters for a CEC unit: a single-letter stage drills its own
- * letter (title "C"), a recog/review stage its whole block; distractors
- * come from the block either way. Empty when the unit has no letters skill.
+ * Case-pair letters for a unit. A single-letter CEC stage drills its own
+ * letter (title "C"), a recog/review stage its whole block; a LOOK phonics
+ * stage the letters it teaches whose two cases look unlike, as in the
+ * workbook. Distractors come from the block either way. Empty when the unit
+ * has no letters skill.
  */
 export function extraCasePairLetters(unit: EnglishUnit): {
   readonly targets: readonly string[];
   readonly pool: readonly string[];
 } {
+  if (unit.skillIds.includes(LOOK_LETTERS_SKILL)) {
+    const taught = phonicsInitialPool(unit.stage).map((w) => w.word[0] as string);
+    return { targets: taught.filter((letter) => UNLIKE_CASES.includes(letter)), pool: taught };
+  }
   const skill = unit.skillIds.find((id) => id.startsWith('en-letters-'));
   const block = skill?.replace('en-letters-', '');
   if (!block || !/^[a-z]-[a-z]$/.test(block)) return { targets: [], pool: [] };
@@ -138,8 +148,9 @@ function canTrueFalse(bookId: EnglishBookId, skillId: EnglishSkillId, unit: Engl
  * Extra kinds per skill for one stage. CEC from stage 9: case-pair on the
  * letters skill, true-false on the words skill, spell-letters on the words
  * skill from stage 10. LOOK stages 1–3 and "Từ mới": spell-letters and
- * true-false on each words skill its own pool can fill. Workbook and extra
- * book: nothing — their scripts rule.
+ * true-false on each words skill its own pool can fill, case-pair on the
+ * first-letter skill of stages 2–3, whose eight words alone came back in
+ * most runs. Workbook and extra book: nothing — their scripts rule.
  */
 export function extraKindsForUnit(
   bookId: EnglishBookId,
@@ -166,6 +177,7 @@ export function extraKindsForUnit(
     for (const skillId of unit.skillIds) {
       if (canTrueFalse(bookId, skillId, unit)) add(skillId, 'true-false');
       if (extraSpellWords(bookId, skillId, unit).length >= 3) add(skillId, 'spell-letters');
+      if (skillId === LOOK_LETTERS_SKILL && unit.stage <= 3) add(skillId, 'case-pair');
     }
   }
   return out;
