@@ -16,7 +16,9 @@
 ## 2026-12-25 — Answers fill their row and stay inside their buttons
 
 - In the cave, the market and the number fort the answers share the width of the panel, four in a
-  row or two and two, on upright phones and on computers. Long ones have a line each.
+  row or two and two, on upright phones and on computers. Only whole sentences have a line each.
+- On an iPad held sideways a number read out in words ran up to 67 px past the panel of the number
+  fort. It takes two lines there now.
 - Long words stay whole: "firefighter" and "swimming" broke in the buttons of a small phone.
 
 ## 2026-12-25 — The Valley, the field and the city on small phones
@@ -43,13 +45,15 @@
 - Every page of the English stickers fits an iPad held sideways under Safari's bars.
 - Three skills have the same name on the parents' page as in the sticker book: the child picks the
   right result there, nobody looks for a mistake.
+- Where a device asks for less motion, the "+10 XP" line on a button leaves after a moment. It
+  stayed for good.
 
 ## 2026-12-25 — The forest, the tower and the city keep more of an iPad free
 
 - On an iPad held upright, or sideways with Safari's bars, the question lay in a box of up to
   79 per cent of the screen's height, over the scene it asks about. It lies in a few full-width
-  rows along the bottom now, at most 48 per cent high, with larger sums and keys. Only the
-  challenge rounds keep their own panel.
+  rows along the bottom now, at most 48 per cent high, and its sums are as large as before or
+  larger. Only the challenge rounds keep their own panel.
 - The remark on an answer stands beside the hint button, so the answers stay under the finger.
 
 ## 2026-12-25 — Questions fit 13-inch iPads too
