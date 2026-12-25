@@ -1500,12 +1500,12 @@
     "seed": false
   },
   {
-    "text": "This is a frog",
+    "text": "This is a horse",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "This is a cake",
+    "text": "This is a boat",
     "kind": "sentence",
     "seed": false
   },
@@ -1535,7 +1535,7 @@
     "seed": false
   },
   {
-    "text": "This is a bus",
+    "text": "This is a flower",
     "kind": "sentence",
     "seed": false
   },
@@ -1680,12 +1680,12 @@
     "seed": false
   },
   {
-    "text": "I have a kite",
+    "text": "I have two dogs",
     "kind": "sentence",
     "seed": false
   },
   {
-    "text": "I have a ball",
+    "text": "I have a bird",
     "kind": "sentence",
     "seed": false
   },
@@ -1710,7 +1710,7 @@
     "seed": false
   },
   {
-    "text": "I have an apple",
+    "text": "I have a flower",
     "kind": "sentence",
     "seed": false
   },
@@ -2420,7 +2420,7 @@
     "seed": false
   },
   {
-    "text": "I like lions",
+    "text": "I like lollipops",
     "kind": "sentence",
     "seed": false
   },
@@ -2465,7 +2465,7 @@
     "seed": false
   },
   {
-    "text": "The queen likes quiet",
+    "text": "The queen likes questions",
     "kind": "sentence",
     "seed": false
   },
@@ -2730,7 +2730,7 @@
     "seed": false
   },
   {
-    "text": "I am ten",
+    "text": "I am five",
     "kind": "sentence",
     "seed": false
   },
