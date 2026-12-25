@@ -1,7 +1,7 @@
 /* Valley on phones held sideways: what stands where in its narrow panel. Its dock, beside the board
    the child taps on, is in math-panel-landscape.css. Text and targets keep their sizes, the rows
    give up their spare margins. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* What to do, the hint and turn buttons and the hint on the left, the story and the answers on
      the right, the remark under both, where it needs two lines instead of six. The panel ends
      where its words end: docked to the bottom it stood half empty under a board action. The card
@@ -70,7 +70,7 @@
 /* The round card in one row: wrapped onto two it stood 55 px tall at the board's lower left and
    covered the bottom figures and the front length of the lower blocks. In a narrow upright window
    it stands beside the leave button and wraps to keep clear of it. */
-@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
+@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) and (orientation: landscape) {
   .level-layer .valley-progress.valley-progress {
     max-width: none;
     flex-wrap: nowrap;

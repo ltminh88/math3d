@@ -1,7 +1,7 @@
 /* English questions in the practice dialog on low phones, both shapes: once answered, the meaning, the
    remark and the way on stand whole, and so does the bank of word tiles. What still has room keeps
    its size: the blocks below name the frames that have none. */
-@media (max-height: 520px) and (max-width: 1000px),
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
   (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
   #dialog-content:has(.english-widget) > #dialog-title {
     margin-bottom: 4px;
@@ -58,14 +58,14 @@
 }
 
 /* Held sideways: the dialog is centred in the height that the strip at the lower edge leaves. */
-@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
+@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps .english-widget) {
     bottom: env(safe-area-inset-bottom);
     max-height: calc(100dvh - 8px - env(safe-area-inset-bottom));
   }
 }
 /* The tracing pad is the tallest form: 7 px did not fit on an iPhone 844x390. */
-@media (min-height: 360px) and (max-height: 520px) and (max-width: 1000px) and (
+@media (min-height: 360px) and (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) and (
     orientation: landscape
   ) {
   #dialog:has(> #dialog-content > .daily-steps .english-widget[data-kind="trace-letter"]) {

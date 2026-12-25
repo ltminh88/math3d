@@ -34,7 +34,7 @@
 /* Narrow screens: the done panel may grow past the asking dock's 56% — it
    only has to clear the guide card under the top bar — and the card's medal,
    title and stars shrink so every line fits above the button. */
-@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .island-panel:has(.island-done) {
     max-height: calc(100% - 132px);
   }
@@ -76,7 +76,7 @@
 /* Phone landscape: the panel already docks at full height on the right, so
    the card compacts harder instead — smaller medal and type, tighter lines —
    to fit the ~344 px frame whole. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .island-panel:has(.island-done) {
     max-height: calc(100% - 16px);
     padding: 10px 14px;

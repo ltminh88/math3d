@@ -1,7 +1,7 @@
 /* Field on phones held sideways. The plot the question is about is the 3D scene left of the panel,
    so the panel stays narrow (its dock is in math-panel-landscape.css) and what stands in it stands
    close together. Text stays at least 13 px, everything to tap at least 44 px. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* The question and what is said about it on the left, the answers on the right, the hint below
      both: the left column is 112-130 px wide, a hint would take four to six lines there. The two
      columns grow apart from each other: the answers and the remark both span the one row that

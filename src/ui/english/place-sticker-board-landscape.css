@@ -6,7 +6,7 @@
    ~333 px: both columns and the tray/scene grids must shrink with it
    (minmax(0, …), no hard cell width, words wrap) or the board scrolls
    sideways. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);

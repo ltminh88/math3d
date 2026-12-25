@@ -1,7 +1,7 @@
 /* Math panels on phone landscape: panel docks full height on the right, guide and
    round counter in the left column, panel in two columns (prompt/scene/hint left,
    answer card right). Compact rules live in math-panel-compact.css. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* The zoom group would sit on the panel's top-left corner; it joins the left column. */
   .level-layer .level-zoom {
     top: auto;
@@ -138,7 +138,7 @@
    the pad past the top. The pad keeps its natural height, the family column
    tightens, and the hint/feedback rows compact; keys and buttons stay >= 44 px,
    text stays >= 13 px. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px), (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer :is(.forest-panel, .tower-panel) {
     padding-block: 4px;
   }
