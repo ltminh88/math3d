@@ -45,7 +45,7 @@ function cornerInPage(): Corner {
   const under: string[] = [];
   for (const key of keys) {
     const box = key.getBoundingClientRect();
-    // On a touch screen the button takes taps some px beyond its own edge.
+    // Some px beyond its edge too: a wider touch area would take the taps there.
     const left = Math.max(box.left, at.left - 12);
     const right = Math.min(box.right, at.right + 12);
     const top = Math.max(box.top, at.top - 12, steps.top);
