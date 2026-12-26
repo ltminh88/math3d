@@ -41,3 +41,44 @@ cửa sổ giữa câu đang đo tiếp, sẽ bổ sung vào tệp này.
 | 795×760 | xưởng | meas-perimeter-polygon/square, meas-wp-fence | sai bước 1 | cuộn 34, gợi ý ngoài tầm | |
 
 Chữ nhỏ nhất ở mọi khung: 13 px (0 trạng thái dưới 13). Nút <44 px: 0 ở mọi khung.
+
+## Màn còn lại (bổ sung)
+
+Đo bằng `reports/split-other.mjs` + `reports/split-targeted.mjs` (chạm thật,
+`isMobile + hasTouch`). Hộp luyện tập đo qua câu thật trong hộp luyện tập
+(`openPracticeItem`, đặt tính 456 + 271) vì nút luyện tập hôm nay khoá theo sao
+màn ruộng mà hạt giống không mở được; danh sách ôn theo bài chạm thật ở
+507×694, 590×760, 590×834, 639×950, 694×694 (các khung còn lại nút bị hộp thoại
+che lúc chạm tự động — số cuộn danh sách lấy từ lượt đo hộp, cùng một danh sách).
+
+| màn | kết quả ở mười khung |
+|---|---|
+| tiếng Anh, mỗi dạng 1 câu (hộp thử toàn khung, không phải bảng đảo thật) | `listen-pick-picture` cuộn 200 (694×694), 134 (795×760), 132 (590×760), 115 (507×694), 58 (590×834), 41 (507×768); nút gợi ý dưới mép ở bốn khung đầu. Ảnh `split-shots/english-listen-pick-694x694.jpg`: thẻ đáp án thứ ba bị cắt ở mép dưới, phải cuộn. `trace-letter` cuộn 45 ở 507×694 và 694×694; `word-search` cuộn 14 ở hai khung đó. Các dạng còn lại (gồm same-initial-sound, place-sticker, color-by-text) cuộn 0, không cắt/che, nút ≥44, chữ ≥16 |
+| luyện tập hôm nay (câu đặt tính) | cuộn 0 cả mười khung, nút <44: 0, cắt 0. 981×950 hộp hai cột 943×456, ảnh `split-shots/daily-question-981x950.jpg` |
+| ôn theo bài (danh sách 81 bài) | danh sách cuộn trong hộp 497–743 px tuỳ khung (497 ở 639×950, 743 ở 507×694), bài dưới mép là chuyện danh sách; không cắt ngang, nút ≥44, chữ nhỏ nhất 12 |
+| chọn bé | sạch cả mười khung, chữ ≥13 |
+| màn đầu bé 1 | sạch; nhãn bạn đồng hành 12 px ở khung hẹp |
+| màn đầu bé 2 (trang tiếng Anh lớp 1) | danh sách khối cuộn 290–568 px (568 ở 507×694, 290 ở 639/678×950); chữ nhỏ nhất 11 px (8 chỗ) |
+| bản đồ | cuộn trong 110 (639/678/438×950) tới 230 (795×760); thẻ vùng dưới mép 1 ở khung thấp; vài thẻ vùng bị thẻ khác đè góc khi chưa cuộn (2 ở 507×694, 590×760, 694×694; 3 ở 795×760) — cuộn lên là chạm được. Ảnh `split-shots/map-590x834.jpg` |
+| cửa hàng | danh sách cuộn 527 (795×760) tới 1058 (507×694); 9–14 nút Mua dưới mép, cuộn là thấy; không cắt/che, nút ≥44 |
+| sổ hình dán | cuộn 0 trừ 507×694 cuộn 36; sạch còn lại |
+| cài đặt | cuộn 52 ở 507×694 và 694×694, còn lại 0; hai công tắc vẽ 48×28 ở mọi khung (vùng chạm cao hơn hình vẽ, chưa đo vùng chạm tay) |
+| vào đảo tiếng Anh / đảo Look | chữ hướng dẫn 11 px (đảo tiếng Anh) và 12 px (Look) ở khung hẹp; không cuộn/cắt |
+| vòng thử thách | chặng 6 mọi màn trong lượt quét toán ở trên; vào vườn thử thách cuộn 0 |
+
+## Kéo cửa sổ giữa câu
+
+Vườn, đang hỏi (13 − (3 + 8)): 1194×834 → 590×834 → 981×950 → 1194×834.
+Câu hỏi giữ nguyên từng chữ cả ba lần đổi, bảng cuộn 0, đáp án chạm được;
+ở 590×834 bảng 566×202 nằm dưới, cảnh 3D trên. Ảnh
+`split-shots/resize-mid-590x834.jpg`. Không thấy khung hỏng mới ngoài hai khung
+981×950 và 795×760 đã báo.
+
+## Ảnh mười chỗ nặng nhất
+
+`split-shots/market-981x950.jpg`, `workshop-795x760.jpg`,
+`numberfort-795x760.jpg`, `english-listen-pick-694x694.jpg`,
+`workshop-area-equal-981x950.jpg`, `market-clock-981x950.jpg`,
+`daily-question-981x950.jpg`, `resize-mid-590x834.jpg`,
+`lesson-picker-507x694.jpg`, `map-590x834.jpg`.
+Mỗi chỗ nặng đã chạm tay lại một lần khi đo (chạm thật qua Playwright touch).

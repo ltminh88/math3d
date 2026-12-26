@@ -1,0 +1,253 @@
+[
+ {
+  "frame": "507x694",
+  "surface": "daily-question",
+  "root": "479x472",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "507x694",
+  "surface": "lesson-picker",
+  "root": "479x658",
+  "scrollY": 743,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 72,
+  "text": "Chọn bài để luyện\nHọc tiếp: Bài 1 · Ôn các số đến 1 000\nChủ đề 1 · Ôn tập và bổ sung\n0/8\nBài 1\nÔn các số đến 1 000\n☆☆☆\nB"
+ },
+ {
+  "frame": "507x768",
+  "surface": "daily-question",
+  "root": "479x496",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "507x768",
+  "surface": "error",
+  "missing": "TimeoutError: locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#open-lesson')\n    - locator resolved to <button type=\"button\" id=\"open-lesson\" aria-label=\"Ôn theo bài\" class=\""
+ },
+ {
+  "frame": "590x760",
+  "surface": "daily-question",
+  "root": "560x527",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "590x760",
+  "surface": "lesson-picker",
+  "root": "560x724",
+  "scrollY": 687,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 70,
+  "text": "Chọn bài để luyện\nHọc tiếp: Bài 1 · Ôn các số đến 1 000\nChủ đề 1 · Ôn tập và bổ sung\n0/8\nBài 1\nÔn các số đến 1 000\n☆☆☆\nB"
+ },
+ {
+  "frame": "590x834",
+  "surface": "daily-question",
+  "root": "560x596",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "590x834",
+  "surface": "lesson-picker",
+  "root": "560x798",
+  "scrollY": 613,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 63,
+  "text": "Chọn bài để luyện\nHọc tiếp: Bài 1 · Ôn các số đến 1 000\nChủ đề 1 · Ôn tập và bổ sung\n0/8\nBài 1\nÔn các số đến 1 000\n☆☆☆\nB"
+ },
+ {
+  "frame": "639x950",
+  "surface": "daily-question",
+  "root": "560x596",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "639x950",
+  "surface": "lesson-picker",
+  "root": "560x914",
+  "scrollY": 497,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 52,
+  "text": "Chọn bài để luyện\nHọc tiếp: Bài 1 · Ôn các số đến 1 000\nChủ đề 1 · Ôn tập và bổ sung\n0/8\nBài 1\nÔn các số đến 1 000\n☆☆☆\nB"
+ },
+ {
+  "frame": "678x950",
+  "surface": "daily-question",
+  "root": "560x596",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "678x950",
+  "surface": "error",
+  "missing": "TimeoutError: locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#open-lesson')\n    - locator resolved to <button type=\"button\" id=\"open-lesson\" aria-label=\"Ôn theo bài\" class=\""
+ },
+ {
+  "frame": "694x694",
+  "surface": "daily-question",
+  "root": "560x504",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "694x694",
+  "surface": "lesson-picker",
+  "root": "560x658",
+  "scrollY": 731,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 72,
+  "text": "Chọn bài để luyện\nHọc tiếp: Bài 1 · Ôn các số đến 1 000\nChủ đề 1 · Ôn tập và bổ sung\n0/8\nBài 1\nÔn các số đến 1 000\n☆☆☆\nB"
+ },
+ {
+  "frame": "438x950",
+  "surface": "daily-question",
+  "root": "410x539",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "438x950",
+  "surface": "error",
+  "missing": "TimeoutError: locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#open-lesson')\n    - locator resolved to <button type=\"button\" id=\"open-lesson\" aria-label=\"Ôn theo bài\" class=\""
+ },
+ {
+  "frame": "795x760",
+  "surface": "daily-question",
+  "root": "560x679",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "795x760",
+  "surface": "error",
+  "missing": "TimeoutError: locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#open-lesson')\n    - locator resolved to <button type=\"button\" id=\"open-lesson\" aria-label=\"Ôn theo bài\" class=\""
+ },
+ {
+  "frame": "981x950",
+  "surface": "daily-question",
+  "root": "943x456",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Bài 51 · Câu 2/6\n4\n2\n5\n7\n6\n1\n+\n?\n?\n?\n\nĐặt tính rồi tính: 456 + 271.\n\nHàng đơn vị: 6 + 1. Viết chữ số nào?\n\n1\n2\n3\n4\n5\n6\n7"
+ },
+ {
+  "frame": "981x950",
+  "surface": "error",
+  "missing": "TimeoutError: locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#open-lesson')\n    - locator resolved to <button type=\"button\" id=\"open-lesson\" aria-label=\"Ôn theo bài\" class=\""
+ },
+ {
+  "frame": "1194x834",
+  "surface": "resize-before",
+  "root": "360x241",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Túi hạt giống\n\nTúi hạt giống ghi: 13 − (3 + 8)\n\nPhải tính phần nào trước?\n\n13 − 3\n3 + 8\n💡\nGợi ý"
+ },
+ {
+  "frame": "590x834",
+  "surface": "resize-mid",
+  "root": "566x202",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Túi hạt giống\n\nTúi hạt giống ghi: 13 − (3 + 8)\n\nPhải tính phần nào trước?\n\n13 − 3\n3 + 8\n💡\nGợi ý"
+ },
+ {
+  "frame": "981x950",
+  "surface": "resize-wide",
+  "root": "360x241",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Túi hạt giống\n\nTúi hạt giống ghi: 13 − (3 + 8)\n\nPhải tính phần nào trước?\n\n13 − 3\n3 + 8\n💡\nGợi ý"
+ },
+ {
+  "frame": "1194x834",
+  "surface": "resize-after",
+  "root": "360x241",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Túi hạt giống\n\nTúi hạt giống ghi: 13 − (3 + 8)\n\nPhải tính phần nào trước?\n\n13 − 3\n3 + 8\n💡\nGợi ý"
+ },
+ {
+  "frame": "resize",
+  "surface": "same-question",
+  "sameBeforeMid": true,
+  "sameMidAfter": true
+ },
+ {
+  "frame": "981x950",
+  "surface": "workshop-area-equal",
+  "root": "400x736",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Lát gạch\n\nHình A\n\nHình B\n\nMỗi ô vuông: 1 cm²\n\nĐặt một hàng\n\nHai hình được ghép từ các ô vuông 1 cm².\n\nHình nào có diện t"
+ },
+ {
+  "frame": "981x950",
+  "surface": "market-clock",
+  "root": "400x797",
+  "scrollY": 0,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 0,
+  "text": "Lịch\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nNhìn đồng hồ.\n\nĐồng hồ chỉ mấy giờ kém mấy phút?\n\n1 giờ kém 15 phút\n2 giờ kém 15 phút\n"
+ },
+ {
+  "frame": "694x694",
+  "surface": "english-listen-pick",
+  "root": "694x694",
+  "scrollY": 200,
+  "smallButtons": 0,
+  "clipped": 0,
+  "belowFold": 1,
+  "text": "Đảo Tiếng Anh\n\nCâu 1/1\n\nPhụ huynh\n\nChạm vào hình đúng với từ này.\n\n🔊 Nghe\n\nbrown\n\n🐘\n🟤\n⚫\n\n💡 Gợi ý"
+ }
+]

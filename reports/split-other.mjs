@@ -90,8 +90,8 @@ const ENGLISH_KINDS = [
   ['sentence-builder', 'en-lwb-sentence-builder', 2], ['true-false', 'en-lwb-true-false', 1],
   ['word-search', 'en-lwb-word-search', 13], ['case-pair', 'en-lwb-case-pair', 4],
   ['read-and-answer', 'en-look-read-answer', 4], ['number-pictures', 'en-lwb-picture-order', 8],
-  ['same-initial-sound', 'en-initial-sound-match', 1], ['trace-letter', 'en-trace-lower', 1],
-  ['place-sticker', 'en-lwb-place-sticker', 1], ['color-by-text', 'en-lwb-color-by-text', 1],
+  ['same-initial-sound', 'en-initial-sound-match', 6], ['trace-letter', 'en-trace-lower', 1],
+  ['place-sticker', 'en-lwb-place-sticker', 5], ['color-by-text', 'en-lwb-color-by-text', 5],
 ];
 
 for (const [w, h] of FRAMES) {
@@ -111,7 +111,11 @@ for (const [w, h] of FRAMES) {
     await page.waitForTimeout(600);
     await record(page, frame, `start-child-${i + 1}`, 'body', i === 0);
   }
-  await tap(page, page.locator('#play'));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#profile-picker button')?.offsetParent, null, { timeout: 60_000 }).catch(() => {});
+  await tap(page, page.locator('#profile-picker button').first());
+  await page.waitForTimeout(600);
+  await page.locator('#play').click().catch(async()=>{await tap(page,page.locator('#play'));});
   await page.waitForFunction(() => document.body.classList.contains('playing'), null, { timeout: 30_000 }).catch(() => {});
   await page.evaluate(async () => {
     await window.__game.seedProgress({ bridgeComplete: true, completedLevels: ['field','forest','city','tower','valley','garden','numberfort','market','workshop','cave','island','look'] });
@@ -139,7 +143,7 @@ for (const [w, h] of FRAMES) {
     await page.waitForTimeout(400);
   }
   // lesson review (ôn theo bài): try lesson list entry if present
-  const lessonBtn = page.locator('#open-lessons, [data-open-lessons]').first();
+  const lessonBtn = page.locator('#open-lesson').first();
   if (await lessonBtn.count()) {
     await tap(page, lessonBtn); await page.waitForTimeout(700);
     await record(page, frame, 'lesson-list', '#dialog[open], body', true);
@@ -157,7 +161,7 @@ for (const [w, h] of FRAMES) {
       await page.waitForTimeout(600);
     } else rows.push({ frame, surface: `english-${level}-entry`, missing: 'no interact' });
   }
-  for (const [kind, skillId, stage] of ENGLISH_KINDS) {
+  for (const [kind, skillId, stage] of ENGLISH_KINDS.filter(([k]) => !process.env.SPLIT_DIALOGS || ['same-initial-sound','place-sticker','color-by-text'].includes(k))) {
     await page.evaluate(({ skillId, kind, stage }) => {
       document.getElementById('english-test-run')?.remove();
       window.__game.island.startWorkbookScript([{ skillId, kind }], 3, stage);
@@ -194,7 +198,7 @@ for (const [w, h] of FRAMES) {
   await page.waitForFunction(() => document.querySelector('#profile-picker button')?.offsetParent, null, { timeout: 60_000 }).catch(() => {});
   await tap(page, page.locator('#profile-picker button'));
   await page.waitForTimeout(500);
-  await tap(page, page.locator('#play'));
+  await page.locator('#play').click().catch(async()=>{await tap(page,page.locator('#play'));});
   await page.waitForFunction(() => document.body.classList.contains('playing'), null, { timeout: 30_000 }).catch(() => {});
   await page.evaluate(async () => { await window.__game.seedProgress({ bridgeComplete: true, completedLevels: ['garden'] }); });
   await page.evaluate(() => window.__game.teleportToGate('garden'));
