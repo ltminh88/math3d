@@ -1,7 +1,7 @@
-/* English questions in the practice dialog on the lowest phones held sideways (667x331, 812x325 with a
-   notch, 844x340): the answers, and once answered the meaning, the remark and the way on, stand whole
-   beside each other without scrolling. Other low phones: practice-dialog-english-low.css. */
-@media (max-height: 359px) and (max-width: 1000px) {
+/* English questions in the practice dialog on phones and small tablets held sideways: the answers,
+   and once answered the meaning, the remark and the way on, stand whole beside each other without
+   scrolling, and no answer begins under the close button in the upper right corner. */
+@media (max-height: 520px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog-content:has(.english-widget) > #dialog-title {
     margin-bottom: 0;
   }
@@ -81,6 +81,14 @@
   }
   #dialog-content .english-widget[data-kind="same-initial-sound"] {
     gap: 2px 14px;
+  }
+}
+
+/* The same-initial-sound board keeps its full letters until the frame is
+   truly low; only there do they shrink, and the board is never pushed down
+   below the close button (it begins with words in the middle). */
+@media (max-height: 379px) and (max-width: 1000px) {
+  #dialog-content .english-widget[data-kind="same-initial-sound"] {
     & .english-cue {
       font-size: 15px;
     }

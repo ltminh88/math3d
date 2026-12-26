@@ -29,6 +29,8 @@ import {
   store,
   unsent,
 } from './progress-sync-core';
+import { keepRunInHand } from './run-in-hand';
+import { writeRunsLeftBehind } from './runs-left-behind';
 
 export { type ConnectOptions, connectedStore, connectStore } from './progress-sync-core';
 export { flushProgress };
@@ -70,6 +72,7 @@ export function recordQuizQuestion(
   open.recordQuestion(outcome, reward);
   if (gameState.quizMode === 'bridge')
     open.setLevelProgress(BRIDGE_LEVEL_ID, gameState.progress.bridge);
+  keepRunInHand(open.soFar());
   // A built bridge segment is the progress a child notices missing: commit it right away.
   const bridgeStep = gameState.quizMode === 'bridge' && outcome.correct;
   if (bridgeStep || open.size >= QUIZ_BATCH_SIZE) void flushProgress();
@@ -145,7 +148,10 @@ export async function replaceAllProgress(
  */
 export async function switchPlayer(profileId: string): Promise<boolean> {
   if (!(await flushProgress())) return false;
-  const ok = await enqueue((s) => s.switchProfile(profileId));
+  const ok = await enqueue(async (s) => {
+    await s.switchProfile(profileId);
+    await writeRunsLeftBehind(s);
+  });
   if (ok && store) {
     gameState.progress = progressViewFromSnapshot(store.getSnapshot());
     noteHeldLearner(store);

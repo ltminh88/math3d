@@ -22,7 +22,7 @@ export interface EnglishRunPort {
    * Abort mid-run: the level shell passes this in so leaving the level
    * stops the run instead of stranding its widget.
    * On abort the widget is removed, the run resolves `{completed: false}`,
-   * and the in-progress round is not recorded.
+   * and a question not answered yet is not recorded.
    */
   readonly signal?: AbortSignal;
   /** A round was just answered correctly (k correct of n rounds), called the

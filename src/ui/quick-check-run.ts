@@ -30,6 +30,7 @@ import { commitDailyAnswers, connectedStore } from './progress-sync';
 import { showQuickCheckFinish } from './quick-check-finish';
 import { tq } from './quick-check-strings';
 import { installQuickCheckTestHook, removeQuickCheckTestHook } from './quick-check-test-hook';
+import { keepRunInHand } from './run-in-hand';
 
 export interface QuickCheckRunState {
   readonly store: GameStore;
@@ -98,8 +99,16 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // pick (firstTry): a bug pick followed by the right answer still shows the
   // bug, so it counts as wrong for the walk even though the item is solved.
   run.batch.recordQuestion(outcome, { xp: 0, coins: 0 });
+  keepRunInHand(run.batch.soFar());
   run.lastFirstTry = outcome.firstTry;
   if (outcome.correct) run.correctCount += 1;
+  // Not done yet (no stamp for this child, so the button stays): only the probes not shown yet are
+  // saved, so the next check goes on from here, however this one ends.
+  appSettings.update(
+    quickCheckPatch(appSettings.get(), run.store.getSnapshot().profile, {
+      pending: run.walk.unchecked().map((p) => p.id),
+    }),
+  );
 };
 
 const onNext = (): void => {
@@ -141,7 +150,7 @@ function renderItem(): void {
   run.current = { destroy: () => skill.destroy() };
 }
 
-async function finishRun(): Promise<void> {
+async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
@@ -156,21 +165,16 @@ async function finishRun(): Promise<void> {
       pending: unchecked.map((p) => p.id),
     }),
   );
-  showQuickCheckFinish(store);
+  if (!closed) showQuickCheckFinish(store);
 }
 
 async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
+  // The last probe already has its result: closing counts as done, screen aside.
+  if (run.walk.shown >= QUICK_CHECK_MAX_ITEMS && run.batch.size >= run.walk.shown)
+    return finishRun(true);
   run.committed = true;
-  const { batch, walk, store } = run;
-  if (batch.size > 0) await commitDailyAnswers(batch.finish());
-  // Not done yet (no stamp for this child, so the button stays): only the
-  // unshown probes are saved, so the next check resumes where this one left.
-  appSettings.update(
-    quickCheckPatch(appSettings.get(), store.getSnapshot().profile, {
-      pending: walk.unchecked().map((p) => p.id),
-    }),
-  );
+  if (run.batch.size > 0) await commitDailyAnswers(run.batch.finish());
 }
 
 async function leaveRun(): Promise<void> {

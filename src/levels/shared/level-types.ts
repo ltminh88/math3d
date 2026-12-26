@@ -124,6 +124,11 @@ export interface LevelContext {
    * against the store at commit time.
    */
   readonly firstCompletion: boolean;
+  /**
+   * Every round is played and the celebration comes up: the stage counts as completed from now on,
+   * however the child leaves it. Absent in hand-built test contexts.
+   */
+  finished?(): void;
   /** Ends the run: stops the loop, disposes the scene, commits the result, resumes the world. */
   exit(result: LevelResult): void;
 }

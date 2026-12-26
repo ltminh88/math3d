@@ -179,3 +179,13 @@
     padding: 4px 10px;
   }
 }
+
+/* The note with the coins of an answer rises from the button that leads on. Without a place of its
+   own here it rose from the upper edge of the box, and was out of sight before it could be read. */
+#dialog-content .daily-next {
+  position: relative;
+}
+/* Where a device asks for less motion the note stands still, over the middle of the button. */
+#dialog-content .daily-next .reward-pop {
+  transform: translateX(-50%);
+}
