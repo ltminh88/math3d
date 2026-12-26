@@ -1,4 +1,5 @@
 import './step-kit.css';
+import './wrong-picks.css';
 import { formatNumber } from '../../numbers/numbers-format';
 import {
   isStepAnswerCorrect,

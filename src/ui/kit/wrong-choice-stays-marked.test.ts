@@ -1,112 +1,122 @@
-// A wrong pick stays marked until the step is done, so the child can see what
-// they already tried; tapping it again still counts as a try.
-import { describe, expect, it, vi } from 'vitest';
+// A wrong pick stays marked until its step is done, so the child sees what was tried already. The
+// button can still be pressed, and pressing it again counts as another try.
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { StepAnswer } from '../../reasoning/reasoning-step-answers';
+import type { ReasoningStep } from '../../reasoning/reasoning-types';
+import { createStepWidget } from './step-card-widget';
 
-vi.stubGlobal('requestAnimationFrame', (fn: () => void) => fn());
-
-import { createChoiceButtons } from './choice-buttons';
-import { createNumberPad } from './number-pad';
-import { createVerdictButtons } from './verdict-buttons';
-
-interface FakeEl {
+interface Part {
   className: string;
   textContent: string;
-  dataset: Record<string, string | undefined>;
-  classes: Set<string>;
-  classList: {
-    add(c: string): void;
-    remove(c: string): void;
-    toggle(): void;
-    contains(c: string): boolean;
+  dataset: Record<string, string>;
+  attributes: Record<string, string>;
+  press: () => void;
+  wrong: boolean;
+}
+
+let made: Part[] = [];
+
+/** Just enough of a page for the three widgets. */
+function page(): Document {
+  const createElement = () => {
+    const classes = new Set<string>();
+    const el = {
+      className: '',
+      textContent: '',
+      dataset: {},
+      attributes: {} as Record<string, string>,
+      press: () => {},
+      get wrong() {
+        return classes.has('wrong');
+      },
+      classList: { add: (name: string) => classes.add(name), toggle: () => {} },
+      setAttribute(name: string, value: string) {
+        el.attributes[name] = value;
+      },
+      addEventListener(_type: string, run: () => void) {
+        el.press = run;
+      },
+      append: () => {},
+      appendChild: () => {},
+      remove: () => {},
+    };
+    made.push(el);
+    return el;
   };
-  setAttribute(k: string, v: string): void;
-  removeAttribute(k: string): void;
-  addEventListener(type: string, fn: () => void): void;
-  append(...els: FakeEl[]): void;
-  appendChild(el: FakeEl): void;
-  remove(): void;
-  click(): void;
-  children: FakeEl[];
-}
-
-function fakeDoc(): { doc: Document; made: FakeEl[] } {
-  const made: FakeEl[] = [];
-  const doc = {
-    createElement: () => {
-      const el: FakeEl = {
-        className: '',
-        textContent: '',
-        dataset: {},
-        classes: new Set(),
-        children: [],
-        classList: {
-          add: (c) => el.classes.add(c),
-          remove: (c) => el.classes.delete(c),
-          toggle: () => {},
-          contains: (c) => el.classes.has(c),
-        },
-        setAttribute: (k: string, v: string) => {
-          if (k === 'data-tried') el.dataset.tried = v;
-        },
-        removeAttribute: (k: string) => {
-          if (k === 'data-tried') delete el.dataset.tried;
-        },
-        addEventListener: (_t, fn) => {
-          el.click = fn;
-        },
-        append: (...els) => el.children.push(...els),
-        appendChild: (child) => el.children.push(child),
-        remove: () => {},
-        click: () => {},
-      };
-      made.push(el);
-      return el;
-    },
-    createTextNode: (text: string) => ({ text }),
+  return {
+    createElement,
     addEventListener: () => {},
-    activeElement: null,
     body: { appendChild: () => {} },
-    querySelector: () => null,
   } as unknown as Document;
-  return { doc, made };
 }
 
-describe('wrong choice stays marked', () => {
-  it('choice: markWrong adds class wrong, re-tap still submits', () => {
-    const { doc, made } = fakeDoc();
-    const seen: string[] = [];
-    const w = createChoiceButtons(
-      [
-        { id: 'a', label: 'A' },
-        { id: 'b', label: 'B' },
-      ],
-      (c) => seen.push(c.id),
-      doc,
-    );
-    w.markWrong('b');
-    const btn = made.find((e) => e.textContent === 'B');
-    expect(btn?.classes.has('wrong')).toBe(true);
-    btn?.click();
-    btn?.click();
-    expect(seen).toEqual(['b', 'b']);
+/** The widget of `step` in a card that goes on to the next step after `right` or a third miss. */
+function ask(step: object, right: StepAnswer): StepAnswer[] {
+  const tried: StepAnswer[] = [];
+  let current = 0;
+  createStepWidget(
+    step as ReasoningStep,
+    {
+      renderPrompt: (prompt) => prompt.key,
+      currentStep: () => current,
+      submit: (answer) => {
+        tried.push(answer);
+        if (answer === right || tried.length === 3) current += 1;
+      },
+    },
+    page(),
+  );
+  return tried;
+}
+
+const button = (text: string) => made.find((part) => part.textContent === text) as Part;
+const option = (id: string) => ({ id, label: { key: `answer ${id}` } });
+
+beforeEach(() => {
+  made = [];
+  vi.stubGlobal('requestAnimationFrame', () => 0);
+  return () => vi.unstubAllGlobals();
+});
+
+describe('a wrong pick stays marked', () => {
+  it('among several answers', () => {
+    const tried = ask({ kind: 'choice', options: ['a', 'b', 'c'].map(option) }, 'c');
+    button('answer a').press();
+    expect(button('answer a').wrong).toBe(true);
+    expect(button('answer b').wrong).toBe(false);
+    button('answer a').press();
+    expect(tried).toEqual(['a', 'a']);
+    button('answer c').press();
+    expect(button('answer c').wrong, 'the right answer').toBe(false);
   });
 
-  it('verdict: markWrong adds class wrong', () => {
-    const { doc, made } = fakeDoc();
-    const w = createVerdictButtons(() => {}, doc);
-    w.markWrong(false);
-    expect(made.find((e) => e.dataset.verdict === 'false')?.classes.has('wrong')).toBe(true);
+  it('of Đúng and Sai', () => {
+    ask({ kind: 'verdict' }, true);
+    const verdict = (value: string) => made.find((part) => part.dataset.verdict === value) as Part;
+    verdict('false').press();
+    expect(verdict('false').wrong).toBe(true);
+    verdict('true').press();
+    expect(verdict('true').wrong).toBe(false);
   });
 
-  it('pad: display text empty, data-tried holds the number, next key clears it', () => {
-    const { doc, made } = fakeDoc();
-    const pad = createNumberPad({ onSubmit: () => {} }, doc);
-    pad.markTried(7);
-    const display = made.find((e) => e.className === 'kit-pad__display');
-    expect(display?.textContent).toBe('');
-    expect(display?.dataset.tried).toBe('7');
-    made.find((e) => e.textContent === '3')?.click();
-    expect(display?.dataset.tried).toBeUndefined();
-    expect(display?.textContent).toBe('3');
+  it('on the number pad, where the display itself stays empty', () => {
+    const tried = ask({ kind: 'number' }, 42);
+    const display = made.find((part) => part.className === 'kit-pad__display') as Part;
+    const type = (...keys: string[]) => {
+      for (const key of keys) button(key).press();
+    };
+    expect(display.attributes, 'before the first try').not.toHaveProperty('data-tried');
+    type('3', '6', '✓');
+    expect(display.textContent).toBe('');
+    expect(display.attributes['data-tried']).toBe('36');
+    type('✓');
+    expect(tried, 'an empty display sends nothing').toEqual([36]);
+    expect(display.attributes['data-tried'], 'until the next digit').toBe('36');
+    type('4');
+    expect(display.textContent).toBe('4');
+    expect(display.attributes['data-tried']).toBe('');
+    type('2', '✓');
+    expect(tried).toEqual([36, 42]);
+    expect(display.attributes['data-tried'], 'the right number').toBe('');
   });
 });

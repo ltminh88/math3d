@@ -1,54 +1,86 @@
-// A later step's hints must speak about the calculation in hand, not repeat the
-// previous step's rule or copy the question back.
-import { describe, expect, it } from 'vitest';
-import { defineStrings } from '../../i18n/i18n';
+// A later step's hints speak about the calculation in hand: they neither repeat the rule of the
+// step before nor copy the question back.
+import { afterEach, describe, expect, it } from 'vitest';
+import { defineStrings, setLanguage } from '../../i18n/i18n';
+import type { HintRung } from '../../learning/hint-ladder';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
-import { gardenHintSpec, gardenHintText } from './garden-hints';
+import { gardenHintText } from './garden-hints';
 import { buildGardenItem, GARDEN_SKILLS } from './garden-round-plan';
 import { gardenStrings } from './garden-strings';
 
 const gs = gardenStrings(defineStrings);
 
-describe('hint of the step in hand', () => {
-  it('56 − 9 × 4, step "9 × 4": meaning, then a way to work it out', () => {
-    let found = false;
-    for (let seed = 1; seed <= 400 && !found; seed++) {
-      const item = buildGardenItem('expr-order', mulberry32(seed), 2);
-      const index = playableSteps(item).findIndex(
-        (s) => s.prompt.key === 'askPart' && s.prompt.params?.text === '9 × 4',
-      );
-      if (index < 0) continue;
-      found = true;
-      const rung2 = gardenHintText(gs, 2, item, index);
-      const rung3 = gardenHintText(gs, 3, item, index);
-      expect(rung2).toContain('9');
-      expect(rung2).not.toContain('Nhân, chia làm trước');
-      expect(rung3).toContain('9 × 3');
-      expect(rung3).not.toBe('Làm thử nhé: 9 × 4 = ?');
-      expect(rung2.length).toBeLessThanOrEqual(79);
-      expect(rung3.length).toBeLessThanOrEqual(79);
-    }
-    expect(found, 'a 9 × 4 part in 400 seeds').toBe(true);
+/** Every product and sum a step asks for on its own, with its answer and the hints of rungs 2 to 4. */
+function parts(): Map<string, { answer: number; hints: string[] }> {
+  const found = new Map<string, { answer: number; hints: string[] }>();
+  for (const id of GARDEN_SKILLS)
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 400; seed++) {
+        const item = buildGardenItem(id, mulberry32(seed), tier);
+        playableSteps(item).forEach((step, index) => {
+          if (step.prompt.key !== 'askPart' || step.kind !== 'number') return;
+          found.set(String(step.prompt.params?.text), {
+            answer: step.answer,
+            hints: ([2, 3, 4] as HintRung[]).map((rung) => gardenHintText(gs, rung, item, index)),
+          });
+        });
+      }
+  return found;
+}
+
+afterEach(() => setLanguage('vi'));
+
+describe('the hints of the step in hand', () => {
+  it('say what a product means, then ways to work it out', () => {
+    const all = parts();
+    expect(all.get('9 × 4')?.hints).toEqual([
+      '9 × 4 là 9 được lấy 4 lần.',
+      'Tính 9 × 3 trước, rồi thêm một lần 9.',
+      'Đếm từng bước: 9, 18, 27, ?',
+    ]);
+    expect(all.get('3 × 20')?.hints.slice(1)).toEqual([
+      'Nghĩ: 3 lần 2 chục là mấy chục?',
+      'Đếm từng bước: 20, 40, ?',
+    ]);
+    expect(all.get('2 × 26')?.hints.slice(1)).toEqual([
+      'Tách 26 thành 20 và 6, nhân từng phần rồi cộng lại.',
+      'Tính 2 × 20 và 2 × 6, rồi cộng hai kết quả lại.',
+    ]);
   });
 
-  it('no later step repeats the previous step rung 2 or 3, rung 3 never copies the question', () => {
+  it.each(['vi', 'en'] as const)('differ, stay short and never tell the answer, %s', (lang) => {
+    setLanguage(lang);
+    const all = parts();
+    expect(all.size).toBeGreaterThan(300);
+    for (const [part, { answer, hints }] of all) {
+      expect(new Set(hints).size, part).toBe(3);
+      const asked: string[] = part.match(/\d+/g) ?? [];
+      for (const hint of hints) {
+        expect(hint.length, hint).toBeLessThanOrEqual(79);
+        expect(hint, 'the question, copied').not.toContain(`${part} = ?`);
+        // "lấy 9 4 lần" was read as ninety-four times.
+        expect(hint, 'two numbers side by side').not.toMatch(/\d \d/);
+        const told = (hint.match(/\d+/g) ?? []).filter((n) => !asked.includes(n));
+        expect(told, hint).not.toContain(String(answer));
+      }
+    }
+  });
+
+  it('do not repeat what the step before was told', () => {
     for (const id of GARDEN_SKILLS)
       for (const tier of [1, 2, 3] as const)
         for (let seed = 1; seed <= 40; seed++) {
           const item = buildGardenItem(id, mulberry32(seed), tier);
           const steps = playableSteps(item);
           steps.forEach((step, index) => {
-            if (index === 0 || step.prompt.key === steps[index - 1]?.prompt.key) return; // same form again: same rule is pinned by garden-hints.test
-            for (const rung of [2, 3] as const) {
-              const here = gardenHintText(gs, rung, item, index);
-              const before = gardenHintText(gs, rung, item, index - 1);
-              expect(here, `${id} t${tier} s${seed} step${index} rung${rung}`).not.toBe(before);
-            }
-            const part = step.prompt.params?.text;
-            if (step.prompt.key === 'askPart' && typeof part === 'string')
-              expect(gardenHintText(gs, 3, item, index)).not.toContain(`${part} = ?`);
-            void gardenHintSpec;
+            // Two gaps of one pattern are the same question twice and share their rule.
+            if (index === 0 || step.prompt.key === steps[index - 1]?.prompt.key) return;
+            for (const rung of [2, 3] as const)
+              expect(
+                gardenHintText(gs, rung, item, index),
+                `${id} tier ${tier} seed ${seed} step ${index} rung ${rung}`,
+              ).not.toBe(gardenHintText(gs, rung, item, index - 1));
           });
         }
   });

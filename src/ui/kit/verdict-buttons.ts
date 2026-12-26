@@ -5,6 +5,7 @@ import { tk } from './ui-kit-strings';
 export interface VerdictButtons {
   element: HTMLElement;
   setDisabled(disabled: boolean): void;
+  /** Keeps a wrong pick marked while its step goes on; it can still be pressed. */
   markWrong(value: boolean): void;
   destroy(): void;
 }
@@ -41,7 +42,8 @@ export function createVerdictButtons(
       for (const button of buttons) button.disabled = disabled;
     },
     markWrong: (value) => {
-      buttons[value ? 0 : 1]?.classList.add('wrong');
+      for (const button of buttons)
+        if (button.dataset.verdict === String(value)) button.classList.add('wrong');
     },
     destroy: () => element.remove(),
   };

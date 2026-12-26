@@ -12,6 +12,7 @@ export interface Choice {
 export interface ChoiceButtons {
   element: HTMLElement;
   setDisabled(disabled: boolean): void;
+  /** Keeps a wrong pick marked while its step goes on; it can still be pressed. */
   markWrong(id: string): void;
   destroy(): void;
 }

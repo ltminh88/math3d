@@ -207,40 +207,6 @@
   flex: 1 1 100%;
 }
 
-/* Wrong picks (order/match): the same red as the English widgets. */
-.kit-order__tile.wrong,
-.kit-match__left.wrong,
-.kit-match__right.wrong,
-.kit-choices button.wrong,
-.kit-verdict button.wrong {
-  border-color: #c05050;
-  background: #f6d9d9;
-}
-
-/* The ✗ sits in the corner, drawn over the button: it moves nothing. */
-.kit-choices button.wrong,
-.kit-verdict button.wrong {
-  position: relative;
-}
-
-.kit-choices button.wrong::after,
-.kit-verdict button.wrong::after {
-  content: "✗";
-  position: absolute;
-  top: 2px;
-  right: 6px;
-  color: #c05050;
-  font-size: 0.8em;
-  line-height: 1;
-}
-
-/* The number just tried, struck through in the empty display: drawn, not text. */
-.kit-pad__display[data-tried]::after {
-  content: attr(data-tried);
-  color: #c05050;
-  text-decoration: line-through;
-}
-
 .kit-step-card .kit-pad {
   display: grid;
   grid-template-columns: repeat(3, minmax(48px, 1fr));
@@ -249,6 +215,8 @@
 }
 
 .kit-step-card .kit-pad__display {
+  display: grid;
+  align-content: center;
   grid-column: 1 / -1;
   min-height: 48px;
   font-size: 1.4em;
