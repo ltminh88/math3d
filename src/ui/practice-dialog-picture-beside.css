@@ -5,7 +5,7 @@
    tablets stacked everything in one column that ran 700 px past a 1280x720 window. The
    picture opens at --picture-most and gives way down to --picture-least; past that the
    question scrolls on its own, as the steps do. */
-@media (max-height: 520px), (min-width: 860px) and (min-height: 521px) and (orientation: landscape) {
+@media (max-height: 520px), (min-width: 701px) and (min-height: 521px) and (orientation: landscape) {
   #dialog-content:has(.daily-scene > .dialog-scene) {
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
@@ -103,7 +103,7 @@
 
 /* Computers and tablets held sideways: the dialog widens. The eyebrow and the badge repeat
    the title. */
-@media (min-width: 860px) and (min-height: 521px) and (orientation: landscape) {
+@media (min-width: 701px) and (min-height: 521px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-scene > .dialog-scene) {
     width: min(1080px, calc(100vw - 32px));
     max-height: calc(100dvh - 24px);
@@ -169,5 +169,15 @@
     min-height: 44px;
     margin: 0;
     padding: 10px 18px;
+  }
+}
+
+/* In a narrow window the answers need the room more than the picture does: beside a long answer
+   the letters A and B were left with 41 px. */
+@media (min-width: 701px) and (max-width: 859px) and (min-height: 521px) and (
+    orientation: landscape
+  ) {
+  #dialog-content:has(.daily-scene > .dialog-scene) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
   }
 }

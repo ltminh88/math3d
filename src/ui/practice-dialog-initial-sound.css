@@ -74,7 +74,7 @@
    above the widget keeps at least 8 px between them; the dialog has the
    slack. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 900px),
-  (min-width: 1001px) and (max-width: 1100px) and (min-height: 521px) and (max-height: 601px) {
+  (min-width: 701px) and (max-width: 1100px) and (min-height: 521px) and (max-height: 601px) {
   #dialog-content .english-widget[data-kind="same-initial-sound"] {
     padding-top: 14px;
   }
@@ -133,7 +133,7 @@
   }
 }
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   #dialog-content .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
     font-size: 24px;
     margin-bottom: 0;
