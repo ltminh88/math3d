@@ -132,9 +132,10 @@
   .level-layer .english-panel--asking .english-run .english-ws-frame {
     margin: 0 auto;
   }
-  /* The words stand beside the grid: only the instruction and the meanings take from its height. */
+  /* The words stand beside the grid: the instruction and the meanings take from its height, the words
+     from its width. In a window beside another app that is less than the height. */
   .level-layer .english-panel--asking .english-run .english-ws-grid {
-    --ws-cell: clamp(44px, calc((100cqh - 120px) / var(--ws-size)), 64px);
+    --ws-cell: clamp(44px, min(100cqh - 120px, 100cqw - 260px) / var(--ws-size), 64px);
   }
 }
 

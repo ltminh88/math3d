@@ -72,8 +72,8 @@
    already sees on the other picture kinds instead of inventing a new
    one. Cells are at least 100 px tall (88 px picture + 6 px padding
    each side), over a 96 px floor for these cells. The min-height
-   keeps short landscape phones out: they are under 600 px tall and get
-   the two-column board in initial-sound-short-frames.css. */
+   keeps phones and small tablets held sideways out: they get the
+   two-column board in initial-sound-short-frames.css. */
 @media (min-width: 761px) and (min-height: 602px),
   (min-width: 701px) and (min-height: 602px) and (orientation: landscape) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {

@@ -127,7 +127,7 @@
   }
 }
 
-/* Phone landscape (short screens, e.g. 740×360, 844×390, 915×412): a frame below
+/* Held sideways, phones (740×360, 844×390) and small tablets (853×533, 962×601): a frame below
    the top bar is too short for a question, so the panel docks on the right at full
    height, clear of the leave and zoom buttons (they end at 306 px), and the guide
    line sits in the left column under them — the two never overlap, and every kind
