@@ -145,9 +145,9 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   The third is `math3d.lastArea` (`src/ui/last-area.ts`, the area id each profile last
   stood in): the first time a child starts playing on a page the player is put at the
   front of that area's gate (`src/ui/last-area-restore.ts`), never at a stored coordinate.
-  The fourth is `math3d.runsInHand` (`src/ui/run-in-hand.ts`): a level, a practice run and a
-  quick check keep their answers so far there after every one, under the id they will be
-  committed with. Committing removes them; a page that closes first leaves them to the next
-  start (`src/ui/runs-left-behind.ts`), which writes them once and tells the child.
+  The fourth is `math3d.runsInHand` (`src/ui/run-in-hand.ts`): a level, a practice run, a
+  quick check and VLM's quizzes keep their answers so far there after every one, under the id
+  they will be committed with. Committing removes them; a page that closes first leaves them to
+  the next start (`src/ui/runs-left-behind.ts`), which writes them once and tells the child.
 - **Service worker** (VitePWA, `generateSW`): precaches the app shell; clips are
   excluded and runtime-cached instead. See `docs/deployment-guide.md`.

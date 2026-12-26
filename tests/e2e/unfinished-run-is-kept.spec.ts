@@ -64,6 +64,18 @@ for (const [how, takeAway] of [
     await expect(again.locator('#toast')).not.toContainText(SAVED_NOTE);
   });
 
+test('a page the browser brings back starts anew, with the answers written', async ({ page }) => {
+  await enterGarden(page);
+  await answerGardenRound(page);
+  // Playwright's browsers put no page away, so this one is only told that it was.
+  await Promise.all([
+    page.waitForEvent('load', { timeout: 120_000 }),
+    page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))),
+  ]);
+  await startedAgain(page);
+  expect(await wallet(page)).toEqual({ xp: 10, coins: 5, eCoins: 0 });
+});
+
 test('a stage closed on its celebration card is finished', async ({ page }) => {
   await enterGarden(page);
   await finishGarden(page);

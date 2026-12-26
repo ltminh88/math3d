@@ -86,6 +86,11 @@ export async function bootStore(): Promise<void> {
     showToast(ts('notPersistent'));
   } finally {
     addEventListener('pagehide', () => void flushProgress());
+    // Safari can bring back a page it had put away, by a swipe back to it. The game may have been
+    // opened since: the wallet here is an old one, and the run on the screen is written already.
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) location.reload();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) void flushProgress();
     });
