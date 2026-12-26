@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-27 — The big map on phones: the stages in sight, not below the edge
+
+- On a phone the list of stages lay under the map's places, a blurb and the gates, so that one to
+  four stages were in sight and the list scrolled inside a panel that scrolled as well. The panel
+  stands still now: the places are one row to push sideways, the place's name stands beside "Vào
+  chơi", and at least three stages are in sight upright and two sideways, first those of the block
+  a child is in.
+- On phones up to 380 px wide the button "Luyện tập hôm nay" showed a calendar and no words. It
+  says its name there too.
+
 ## 2026-12-27 — The game beside another app, and on an 8-inch tablet held sideways
 
 - An iPad that gives another app a part of its screen, and a small Android tablet held sideways,
@@ -7,7 +17,8 @@
   buttons lay on the progress there and the question on VLM's words, and clocks, areas and long
   sentences had to be scrolled; in the practice box the keys, the hint and the way on lay below the
   edge. Every question of the levels, the English boards and the practice box stands whole in the
-  six usual sizes of such windows now, with its hints, its remarks and the way on.
+  usual sizes of such windows now, in Safari and with the game installed, with its hints, its
+  remarks and the way on.
 - Settings and the sticker book use the width of those windows too.
 - Phones, whole iPads and computers look as before.
 
