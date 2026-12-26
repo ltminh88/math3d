@@ -79,12 +79,10 @@
    Headings and the faces of the children are smaller too, small words and buttons are not. */
 @media (max-height: 520px) and (max-width: 1000px) {
   #dialog:has(.settings-row),
-  #dialog:has(.sticker-tabs),
   #dialog:has(.shop-panel) {
     padding: 18px 22px;
   }
   #dialog:has(.settings-row) h2,
-  #dialog:has(.sticker-tabs) h2,
   #dialog:has(.shop-panel) h2 {
     margin-bottom: 4px;
     font-size: 24px;
@@ -107,47 +105,6 @@
     margin: 8px 0 4px;
     padding: 10px 18px;
   }
-  /* Sticker book: the header and tabs took ~300 of the 342 px, so no
-     sticker was in sight until the child scrolled. The eyebrow and count shrink, and the tabs pack tighter
-     (still 44 px tall), leaving room for a whole first row of stickers. */
-  #dialog:has(.sticker-tabs) {
-    padding: 6px 22px;
-  }
-  #dialog:has(.sticker-tabs) .dialog-eyebrow {
-    margin-bottom: 2px;
-    padding-right: 56px;
-    font-size: 13px;
-  }
-  #dialog:has(.sticker-tabs) h2 {
-    margin-bottom: 2px;
-    padding-right: 56px;
-    font-size: 20px;
-  }
-  #dialog .sticker-tabs {
-    gap: 4px;
-    margin: 2px 0 4px;
-  }
-  #dialog .sticker-tabs button {
-    padding: 6px 8px;
-    font-size: 13px;
-  }
-  #dialog .sticker-count {
-    margin: 0 0 4px;
-    font-size: 15px;
-    line-height: 1.1;
-  }
-  #dialog .sticker-emoji {
-    font-size: 22px;
-  }
-  #dialog .sticker {
-    min-height: 64px;
-    padding: 6px 4px;
-  }
-  #dialog .sticker-detail {
-    margin-top: 8px;
-    line-height: 1.45;
-  }
-
   /* Shop: the coins stand beside the title and the two lines about what a shop is stay away, so
      the first items are in sight before anything is scrolled. */
   #dialog-content:has(> .shop-panel > .shop-wallet) {

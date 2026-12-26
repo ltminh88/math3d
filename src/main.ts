@@ -4,6 +4,7 @@ import './styles/game/game-styles-index.css';
 import './ui/dialog-close-touch-floor.css';
 import './ui/ipad-dialogs.css';
 import './styles/phone-dialogs.css';
+import './styles/phone-sticker-book.css';
 import { bootstrapGame } from './ui/bootstrap-game';
 import { registerServiceWorker } from './ui/sw-update-prompt';
 import { registerProgressTool } from './webmcp/progress-tool';

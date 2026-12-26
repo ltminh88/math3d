@@ -1,0 +1,42 @@
+/* The sticker book on phones held sideways: its head and its tabs took 300 of the 342 px, so no
+   sticker was in sight before the child scrolled. The head is smaller and the tabs stand closer,
+   still 44 px high, so the first row of stickers is whole at once. */
+@media (max-height: 520px) and (max-width: 1000px) {
+  #dialog:has(.sticker-tabs) {
+    padding: 6px 22px;
+  }
+  #dialog:has(.sticker-tabs) :is(.dialog-eyebrow, h2) {
+    margin-bottom: 2px;
+    padding-right: 56px;
+  }
+  #dialog:has(.sticker-tabs) .dialog-eyebrow {
+    font-size: 13px;
+  }
+  #dialog:has(.sticker-tabs) h2 {
+    font-size: 20px;
+  }
+  #dialog .sticker-tabs {
+    gap: 4px;
+    margin: 2px 0 4px;
+  }
+  #dialog .sticker-tabs button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  #dialog .sticker-count {
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+  #dialog .sticker-emoji {
+    font-size: 22px;
+  }
+  #dialog .sticker {
+    min-height: 64px;
+    padding: 6px 4px;
+  }
+  #dialog .sticker-detail {
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+}
