@@ -1,0 +1,418 @@
+[
+ {
+  "name": "1c maths choice wrong (pattern-add t1)",
+  "times": [
+   347,
+   99,
+   65,
+   11,
+   87
+  ],
+  "median": 87,
+  "worst": 347,
+  "longtaskMs": [
+   908,
+   332,
+   77,
+   0,
+   70
+  ],
+  "longtaskMedian": 77
+ },
+ {
+  "name": "1c maths choice right (pattern-add t1)",
+  "times": [
+   314,
+   37,
+   98,
+   81,
+   22
+  ],
+  "median": 81,
+  "worst": 314,
+  "longtaskMs": [
+   626,
+   0,
+   0,
+   0,
+   0
+  ],
+  "longtaskMedian": 0
+ },
+ {
+  "name": "1c maths verdict wrong (add-sub-true-false t1)",
+  "times": [
+   205,
+   85,
+   172,
+   79,
+   102
+  ],
+  "median": 102,
+  "worst": 205,
+  "longtaskMs": [
+   379,
+   164,
+   0,
+   0,
+   150
+  ],
+  "longtaskMedian": 150
+ },
+ {
+  "name": "1c maths verdict right (add-sub-true-false t1)",
+  "times": [
+   509,
+   21,
+   106,
+   100,
+   30
+  ],
+  "median": 100,
+  "worst": 509,
+  "longtaskMs": [
+   748,
+   0,
+   104,
+   80,
+   86
+  ],
+  "longtaskMedian": 86
+ },
+ {
+  "name": "1c maths number wrong (pattern-add t2)",
+  "times": [
+   288,
+   22,
+   213,
+   78,
+   161
+  ],
+  "median": 161,
+  "worst": 288,
+  "longtaskMs": [
+   304,
+   95,
+   0,
+   0,
+   76
+  ],
+  "longtaskMedian": 76
+ },
+ {
+  "name": "1c maths number right (pattern-add t2)",
+  "times": [
+   216,
+   88,
+   31,
+   29,
+   116
+  ],
+  "median": 88,
+  "worst": 216,
+  "longtaskMs": [
+   0,
+   67,
+   0,
+   0,
+   183
+  ],
+  "longtaskMedian": 0
+ },
+ {
+  "name": "1c maths set-clock wrong (time-set-clock t1)",
+  "times": [
+   165,
+   90,
+   16,
+   25,
+   7
+  ],
+  "median": 25,
+  "worst": 165,
+  "longtaskMs": [
+   167,
+   161,
+   63,
+   86,
+   0
+  ],
+  "longtaskMedian": 86
+ },
+ {
+  "name": "1c maths set-clock right (time-set-clock t1)",
+  "times": [
+   80,
+   94,
+   19,
+   81,
+   31
+  ],
+  "median": 80,
+  "worst": 94,
+  "longtaskMs": [
+   0,
+   233,
+   137,
+   0,
+   78
+  ],
+  "longtaskMedian": 78
+ },
+ {
+  "name": "1c english letter-pick first tap",
+  "times": [
+   15,
+   30,
+   78,
+   10,
+   9
+  ],
+  "median": 15,
+  "worst": 78,
+  "longtaskMs": [
+   400,
+   187,
+   157,
+   69,
+   0
+  ],
+  "longtaskMedian": 157
+ },
+ {
+  "name": "1c english listen-pick-picture first tap",
+  "times": [
+   86,
+   77,
+   14,
+   32,
+   5
+  ],
+  "median": 32,
+  "worst": 86,
+  "longtaskMs": [
+   220,
+   141,
+   0,
+   160,
+   0
+  ],
+  "longtaskMedian": 141
+ },
+ {
+  "name": "1c english fill-pattern first tap",
+  "times": [
+   23,
+   12,
+   7,
+   10,
+   13
+  ],
+  "median": 12,
+  "worst": 23,
+  "longtaskMs": [
+   60,
+   175,
+   151,
+   0,
+   0
+  ],
+  "longtaskMedian": 60
+ },
+ {
+  "name": "1c english listen-choose-sentence first tap",
+  "times": [
+   26,
+   12,
+   9,
+   21,
+   29
+  ],
+  "median": 21,
+  "worst": 29,
+  "longtaskMs": [
+   170,
+   0,
+   86,
+   1762,
+   188
+  ],
+  "longtaskMedian": 170
+ },
+ {
+  "name": "1c english match-pairs first tap",
+  "times": [
+   11,
+   13,
+   12,
+   68,
+   76
+  ],
+  "median": 13,
+  "worst": 76,
+  "longtaskMs": [
+   76,
+   95,
+   1960,
+   0,
+   0
+  ],
+  "longtaskMedian": 76
+ },
+ {
+  "name": "1c english order-words first tap",
+  "times": [
+   351,
+   206,
+   202
+  ],
+  "median": 206,
+  "worst": 351,
+  "longtaskMs": [
+   233,
+   346,
+   245
+  ],
+  "longtaskMedian": 245
+ },
+ {
+  "name": "1c english sentence-builder first tap",
+  "times": [
+   79,
+   87,
+   11,
+   51,
+   10
+  ],
+  "median": 51,
+  "worst": 87,
+  "longtaskMs": [
+   273,
+   76,
+   0,
+   113,
+   0
+  ],
+  "longtaskMedian": 76
+ },
+ {
+  "name": "1c english true-false first tap",
+  "times": [
+   85,
+   95,
+   11,
+   13,
+   10
+  ],
+  "median": 13,
+  "worst": 95,
+  "longtaskMs": [
+   270,
+   0,
+   0,
+   0,
+   0
+  ],
+  "longtaskMedian": 0
+ },
+ {
+  "name": "1c english word-search first tap",
+  "times": [
+   82,
+   180,
+   66,
+   109,
+   197
+  ],
+  "median": 109,
+  "worst": 197,
+  "longtaskMs": [
+   134,
+   170,
+   63,
+   69,
+   184
+  ],
+  "longtaskMedian": 134
+ },
+ {
+  "name": "1c english case-pair first tap",
+  "times": [
+   85,
+   25,
+   10,
+   12,
+   19
+  ],
+  "median": 19,
+  "worst": 85,
+  "longtaskMs": [
+   175,
+   235,
+   0,
+   68,
+   249
+  ],
+  "longtaskMedian": 175
+ },
+ {
+  "name": "1c english read-and-answer first tap",
+  "times": [
+   183,
+   83,
+   183,
+   202,
+   86
+  ],
+  "median": 183,
+  "worst": 202,
+  "longtaskMs": [
+   70,
+   0,
+   91,
+   163,
+   0
+  ],
+  "longtaskMedian": 70
+ },
+ {
+  "name": "1c english number-pictures first tap",
+  "times": [
+   117,
+   142,
+   172,
+   176,
+   33
+  ],
+  "median": 142,
+  "worst": 176,
+  "longtaskMs": [
+   140,
+   74,
+   62,
+   72,
+   71
+  ],
+  "longtaskMedian": 72
+ },
+ {
+  "name": "1c english trace-letter first tap",
+  "times": [
+   191,
+   183,
+   129,
+   173,
+   186
+  ],
+  "median": 183,
+  "worst": 191,
+  "longtaskMs": [
+   179,
+   150,
+   330,
+   71,
+   146
+  ],
+  "longtaskMedian": 150
+ }
+]

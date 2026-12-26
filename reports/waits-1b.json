@@ -1,0 +1,242 @@
+[
+ {
+  "name": "1b gate -> first answer: garden",
+  "times": [
+   595,
+   423,
+   365,
+   498,
+   393
+  ],
+  "median": 423,
+  "worst": 595,
+  "longtaskMs": [
+   549,
+   502,
+   288,
+   625,
+   385
+  ],
+  "longtaskMedian": 502
+ },
+ {
+  "name": "1b gate -> first answer: cave",
+  "times": [
+   948,
+   500,
+   284,
+   309,
+   229
+  ],
+  "median": 309,
+  "worst": 948,
+  "longtaskMs": [
+   789,
+   697,
+   285,
+   364,
+   3020
+  ],
+  "longtaskMedian": 697
+ },
+ {
+  "name": "1b gate -> first answer: market",
+  "times": [
+   497,
+   280,
+   201,
+   203,
+   365
+  ],
+  "median": 280,
+  "worst": 497,
+  "longtaskMs": [
+   480,
+   381,
+   166,
+   140,
+   839
+  ],
+  "longtaskMedian": 381
+ },
+ {
+  "name": "1b gate -> first answer: numberfort",
+  "times": [
+   394,
+   174,
+   283,
+   295,
+   278
+  ],
+  "median": 283,
+  "worst": 394,
+  "longtaskMs": [
+   4689,
+   370,
+   386,
+   1383,
+   373
+  ],
+  "longtaskMedian": 386
+ },
+ {
+  "name": "1b gate -> first answer: valley",
+  "times": [
+   789,
+   278,
+   331,
+   285,
+   295
+  ],
+  "median": 295,
+  "worst": 789,
+  "longtaskMs": [
+   733,
+   310,
+   297,
+   343,
+   275
+  ],
+  "longtaskMedian": 310
+ },
+ {
+  "name": "1b gate -> first answer: workshop",
+  "times": [
+   806,
+   184,
+   299,
+   497,
+   330
+  ],
+  "median": 330,
+  "worst": 806,
+  "longtaskMs": [
+   665,
+   315,
+   549,
+   601,
+   615
+  ],
+  "longtaskMedian": 601
+ },
+ {
+  "name": "1b gate -> first answer: field",
+  "times": [
+   664,
+   107,
+   308,
+   305,
+   272
+  ],
+  "median": 305,
+  "worst": 664,
+  "longtaskMs": [
+   706,
+   98,
+   459,
+   274,
+   185
+  ],
+  "longtaskMedian": 274
+ },
+ {
+  "name": "1b gate -> first answer: forest",
+  "times": [
+   887,
+   586,
+   300,
+   322,
+   295
+  ],
+  "median": 322,
+  "worst": 887,
+  "longtaskMs": [
+   699,
+   618,
+   380,
+   377,
+   248
+  ],
+  "longtaskMedian": 380
+ },
+ {
+  "name": "1b gate -> first answer: city",
+  "times": [
+   780,
+   292,
+   324,
+   323,
+   500
+  ],
+  "median": 324,
+  "worst": 780,
+  "longtaskMs": [
+   819,
+   4402,
+   401,
+   2181,
+   4888
+  ],
+  "longtaskMedian": 2181
+ },
+ {
+  "name": "1b gate -> first answer: tower",
+  "times": [
+   873,
+   377,
+   294,
+   398,
+   233
+  ],
+  "median": 377,
+  "worst": 873,
+  "longtaskMs": [
+   695,
+   310,
+   489,
+   413,
+   400
+  ],
+  "longtaskMedian": 413
+ },
+ {
+  "name": "1b gate -> first answer: island",
+  "times": [
+   1358,
+   482,
+   364,
+   674,
+   987
+  ],
+  "median": 674,
+  "worst": 1358,
+  "longtaskMs": [
+   5993,
+   688,
+   287,
+   896,
+   1141
+  ],
+  "longtaskMedian": 896
+ },
+ {
+  "name": "1b gate -> first answer: look",
+  "times": [
+   776,
+   619,
+   794,
+   315,
+   196
+  ],
+  "median": 619,
+  "worst": 794,
+  "longtaskMs": [
+   625,
+   677,
+   1135,
+   482,
+   298
+  ],
+  "longtaskMedian": 625
+ }
+]
