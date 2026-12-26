@@ -4,9 +4,12 @@
 /* A tiling question lays its board and its step card side by side, so the
    two shapes and the answer pad share the height instead of stacking. The
    panel still starts below the top bar (zoom buttons, guide); portrait
-   iPads keep the right-hand column and the guide's left column clear. */
-@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
-  (min-width: 700px) and (min-height: 800px) {
+   iPads keep the right-hand column and the guide's left column clear.
+   Small Android tablets held sideways (1001-1100 px wide, up to 559 px tall)
+   have the phones' panel, whose own areas these would scatter. */
+@media (min-width: 700px) and (min-height: 560px),
+  (min-width: 700px) and (max-width: 1000px) and (min-height: 521px),
+  (min-width: 1101px) and (min-height: 521px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     display: grid;
     grid-template-columns: minmax(0, 50%) minmax(260px, 1fr);
@@ -69,7 +72,7 @@
   min-width: 0;
 }
 
-@media (min-width: 1000px) and (min-height: 521px) {
+@media (min-width: 1000px) and (min-height: 560px), (min-width: 1101px) and (min-height: 521px) {
   .level-layer .workshop-panel:has(.workshop-tiles) {
     grid-template-columns: minmax(0, 576px) minmax(260px, 1fr);
   }

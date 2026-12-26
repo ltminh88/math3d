@@ -25,6 +25,24 @@
   answers stay under the finger or the pointer. That holds for windows from 1000 x 560 px on.
 - On a computer screen of full height the panel stands on the bottom edge and grows upwards, so the
   answers no longer move down with every finished step.
+- An 8.7 inch Android tablet held sideways (1007 px wide, 473-601 px high under the browser's bars)
+  had to be scrolled in every level. It gets the side-by-side panel of a phone held sideways, and
+  the iPad's one as soon as there is height for it. The English boards, the sticker book and the
+  other dialogs fit there too.
+- The workshop's ladder of lengths fits the window of a small laptop again, so a notice no longer
+  lies on it.
+
+## 2026-12-26 — The practice box: answers clear of the close button, the picture in the middle
+
+- On phones held sideways the close button lay on the end of long English answers: a child who
+  tapped there closed the box. Every answer and every word stands clear of it now, and it takes no
+  taps beyond its own edge.
+- The picture of "Which letter does this word start with?" and of the sentences with a gap stood at
+  the left edge of the box on iPads and phones. It stands in the middle, over its question.
+- The coins of an answer ("+5 English coins") rose from the upper edge of the box, where nobody saw
+  them. They rise from the button that leads on.
+- Laptops and small tablets: a maths question stands in two columns, its picture beside the steps,
+  and three English answers share one row, so nothing has to be scrolled to.
 
 ## 2026-12-26 — Fences whose longer side looks longer
 
@@ -37,6 +55,8 @@
 - VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
   words could not be read. It steps clear of the cards now, whole. It does not hop about while the
   child walks past the other signs, and makes room for them once the child stands still.
+- The "!" over that sign, which tells the child that VLM has something for them, stays in sight too:
+  the card above it used to cut it.
 - The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
   and no sticker was in sight until the child scrolled.
 - The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a
@@ -53,7 +73,8 @@
 - An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
   between the two lost it, and the wait between them counted as thinking time.
 - The daily set and the quick check count from their last answer on. A child who closed the box
-  there, before the closing screen, kept the answers but lost the day: no streak, no coins.
+  there, before the closing screen, kept the answers but lost the day: no streak, no coins. The same
+  holds when the page itself goes away at that moment: the next start counts the day.
 
 ## 2026-12-26 — The first-sound board shows which pictures are right
 

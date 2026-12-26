@@ -25,8 +25,7 @@ const sum = (ns: readonly number[]) => ns.reduce((a, b) => a + b, 0);
 
 /** A card's sides: 5–20 cm (a greeting card is ~10–15 cm), opposite sides
  * equal — a greeting card is a rectangle, not a skewed quadrilateral
- * (R350 nit). Side-polygons are drawn from a fixed outline, so the equal
- * labels are what make it a rectangle. */
+ * (R350 nit). The outline is drawn from these numbers. */
 const CARD_MIN = 5;
 const CARD_MAX = 20;
 

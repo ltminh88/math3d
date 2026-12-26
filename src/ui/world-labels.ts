@@ -9,7 +9,7 @@ import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { areaText } from '../map/area-display-text';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState, getWorld } from './game-state';
-import { IN_PLACE, type Shift, stepAside } from './guide-sign-steps-aside';
+import { IN_PLACE, type Shift, stepAside, withMark } from './guide-sign-steps-aside';
 import { byId } from './icons';
 import { rememberCurrentArea } from './last-area-game-hooks';
 import { showToast } from './toast-and-persist';
@@ -100,7 +100,7 @@ function labelDecision(
     covered = next.hidden;
     overlapState.set(label, next);
     if (others && questCardFolded())
-      aside = stepAside(box, blockers, viewportSize(), others, next.stillFrames);
+      aside = stepAside(withMark(box), blockers, viewportSize(), others, next.stillFrames);
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   const movedAside = aside.dx !== 0 || aside.dy !== 0;

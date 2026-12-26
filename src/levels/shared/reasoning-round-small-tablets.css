@@ -1,0 +1,23 @@
+/* Small Android tablets 560-601 px high: the challenge still stands beside a column of cards, as on
+   phones held sideways, while the levels' own panels lie along the bottom there. The zoom buttons
+   stood on its heading and the guide ran on under it, so both keep the phones' column here. */
+@media (min-height: 560px) and (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  .level-layer:has(.reasoning-round) .level-zoom {
+    top: auto;
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  /* The words run on from the name: in a column of their own beside it they took eight lines. */
+  .level-layer:has(.reasoning-round) :is(.field-speech, .forest-guide, .city-guide, .tower-guide) {
+    display: block;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    & > * {
+      display: inline;
+    }
+    & > :not(p) {
+      margin-right: 6px;
+    }
+  }
+}

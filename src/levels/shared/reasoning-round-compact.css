@@ -174,14 +174,14 @@
     gap: 7px;
     padding-inline: 10px;
   }
-  /* The field's guide and zoom buttons are placed around its own, narrower panel. Here they share the
-     column beside it: the card under the way out, the buttons at the foot, where no other card is. */
-  .level-layer:has(.reasoning-round) .field-speech {
+  /* The guide, and the field's zoom buttons, are placed around the levels' own panels. Here they share
+     the column beside it: the card under the way out, the buttons at the foot, where no other card is. */
+  .level-layer:has(.reasoning-round) :is(.field-speech, .forest-guide, .city-guide, .tower-guide) {
     width: 168px;
   }
   .level-layer:has(.field-panel):has(.reasoning-round) .level-zoom {
     top: auto;
-    left: calc(12px + var(--notch-left));
+    left: calc(12px + var(--notch-left, 0px));
     bottom: max(12px, env(safe-area-inset-bottom));
   }
 }

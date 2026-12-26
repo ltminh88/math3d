@@ -110,6 +110,7 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     playKey: DAILY_PLAY_KEY,
     titleFor: (index, total) => `${td('title')} · ${td('itemOf', { n: index + 1, total })}`,
     alreadyCounted,
+    dailyDay: today,
     lastRun: lastRunItems.begin(`${snapshot.profile.id}:daily`),
     onFinish: (earned) => void finishDailyRun(store, today, earned),
     testHook: {

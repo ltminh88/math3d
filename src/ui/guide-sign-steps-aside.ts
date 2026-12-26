@@ -18,6 +18,15 @@ const OTHER_SIGN_COST = 300;
 const SAME_PLACE = 40;
 /** On screens taller than this the sign stands where it always has. */
 const TALLEST_SCREEN = 520;
+/** The "!" on the sign's upper edge (.milo-dot) reaches this far above it when it bobs. */
+export const MARK_ABOVE = 19;
+
+/** The sign's box with the "!" over it: a card that covers the mark hides why to go to VLM. */
+export const withMark = (sign: Box): Box => ({
+  ...sign,
+  y: sign.y - MARK_ABOVE,
+  h: sign.h + MARK_ABOVE,
+});
 
 const apart = (a: Box, b: Box): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 

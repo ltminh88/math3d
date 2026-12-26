@@ -12,6 +12,7 @@ import type { GameStore } from '../store/game-store-api';
 import { td } from './daily-practice-strings';
 import type { DialogKind } from './game-state';
 import type { ReplayPayGate } from './replay-pay-gate';
+import type { RunFinish } from './run-in-hand';
 
 export interface PracticeRunState {
   readonly keys: readonly FactKey[];
@@ -35,6 +36,11 @@ export interface PracticeRunState {
   readonly kind: DialogKind;
   readonly titleFor: (index: number, total: number) => string;
   readonly alreadyCounted: boolean;
+  /** The daily set's own day (daily only): kept with the answers once the last
+   * one is in, so a page closed before the finish still counts that day. */
+  readonly dailyDay?: number;
+  /** The question on screen already has its result. */
+  answeredCurrent: boolean;
   /** The no-coins line shown above each item on a third same-day run, else null. */
   readonly startNote: string | null;
   readonly onFinish: (earned: PracticeRunEarnings) => void;
@@ -81,6 +87,8 @@ export interface StartPracticeRunOptions {
   playKey: string;
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
+  /** The daily set's own day number (daily only). */
+  dailyDay?: number;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
   onFinish(earned: PracticeRunEarnings): void;
   testHook?: PracticeTestHook;
@@ -95,3 +103,19 @@ export function runItemNote(
 ): string | null {
   return run.startNote ?? (run.alreadyCounted ? td('alreadyDone') : null);
 }
+
+/** The finish to keep with the answers: the daily set's day once its last
+ * question has its result, so a page closed before the finish counts it. */
+export function dailyFinishOf(
+  run: Pick<PracticeRunState, 'dailyDay' | 'index' | 'keys'>,
+): RunFinish | undefined {
+  return run.dailyDay !== undefined && run.index >= run.keys.length - 1
+    ? { dailyDay: run.dailyDay }
+    : undefined;
+}
+
+/** The last question having its result is the finish, not the count
+ * recorded: a question that could not load was skipped and recorded none. */
+export const lastQuestionAnswered = (
+  run: Pick<PracticeRunState, 'index' | 'keys' | 'answeredCurrent'>,
+): boolean => run.index >= run.keys.length - 1 && run.answeredCurrent;
