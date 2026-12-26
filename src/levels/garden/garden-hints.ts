@@ -19,29 +19,42 @@ export interface HintSpec {
 const spec = (key: HintSpec['key'], vars: HintSpec['vars'] = {}): HintSpec => ({ key, vars });
 const work = (calc: string): HintSpec => spec('hintWork', { calc: `${calc} = ?` });
 
+/** "9, 18, 27, ?". Of two of a kind only one number would stand there, without the step. */
+function counted(by: number, times: number): HintSpec {
+  if (times === 2) return spec('hintOnceMore', { a: by });
+  const row = Array.from({ length: times - 1 }, (_, i) => by * (i + 1));
+  return spec('hintCount', { sequence: [...row, '?'].join(', ') });
+}
+
+/** Rungs 2 to 4 of a sum on its own. Written out in columns it is a sum of ones and tens; two
+ *  numbers of one digit have no tens, and their ones would be the question again: count on. */
+function sumHint(rung: HintRung, a: number, b: number): HintSpec {
+  if (a < 10 && b < 10) {
+    const [from, more] = [Math.max(a, b), Math.min(a, b)];
+    if (rung === 2) return spec('hintSumJoin', { a, b });
+    if (rung === 3) return spec('hintSumCountOn', { from, more });
+    const row = Array.from({ length: more }, (_, i) => from + i);
+    return spec('hintCount', { sequence: [...row, '?'].join(', ') });
+  }
+  if (rung === 2) return spec('hintSumMeans', { a, b });
+  if (rung === 3) return spec('hintSumWay');
+  const [x, y] = [a % 10, b % 10];
+  if (x + y === 0) return spec('hintSumTens', { x: a / 10, y: b / 10 });
+  return spec('hintSumOnes', { x, y });
+}
+
 /** Rungs 2 to 4 of a step that asks for one product or one sum on its own ("9 × 4"): what it means,
  *  a way to work it out, and the way begun. */
 function partHint(rung: HintRung, part: string): HintSpec {
   const [, left, op, right] = /^(\d+) ([×+]) (\d+)$/.exec(part) ?? [];
   const [a, b] = [Number(left), Number(right)];
-  if (op === '+') {
-    if (rung === 2) return spec('hintSumMeans', { a, b });
-    return rung === 3 ? spec('hintSumWay') : spec('hintSumOnes', { x: a % 10, y: b % 10 });
-  }
+  if (op === '+') return sumHint(rung, a, b);
   if (op !== '×') return work(part);
   if (rung === 2) return spec('hintTimesMeans', { a, b });
   const ones = b % 10;
   const tens = b - ones;
-  if (tens === 0) {
-    const row = Array.from({ length: b - 1 }, (_, i) => a * (i + 1));
-    if (rung === 4) return spec('hintCount', { sequence: [...row, '?'].join(', ') });
-    return spec('hintTimesLess', { a, less: b - 1 });
-  }
-  if (ones === 0) {
-    const row = Array.from({ length: a - 1 }, (_, i) => b * (i + 1));
-    if (rung === 4) return spec('hintCount', { sequence: [...row, '?'].join(', ') });
-    return spec('hintTimesTens', { a, tens: tens / 10 });
-  }
+  if (tens === 0) return rung === 4 ? counted(a, b) : spec('hintTimesLess', { a, less: b - 1 });
+  if (ones === 0) return rung === 4 ? counted(b, a) : spec('hintTimesTens', { a, tens: tens / 10 });
   return rung === 4
     ? spec('hintTimesParts', { a, tens, ones })
     : spec('hintTimesSplit', { b, tens, ones });
