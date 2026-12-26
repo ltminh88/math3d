@@ -47,8 +47,8 @@ describe('placeAside', () => {
   });
 
   it('finds the gap past the corner of two cards that lie apart', () => {
-    // The quest card opened at 750 x 342, the child far beyond the bridge: the only free place is
-    // under the card, right of the joystick and left of the tool bar.
+    // A wide card with buttons beside it above, a joystick and a tool bar below: the only free
+    // place is under the card and right of the joystick, and the sign touches neither yet.
     const blockers: Box[] = [
       { x: 14, y: 10, w: 44, h: 44 },
       { x: 66, y: 7, w: 218, h: 50 },

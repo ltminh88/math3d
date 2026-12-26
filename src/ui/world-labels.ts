@@ -58,6 +58,9 @@ function signpostLabelElement(): HTMLElement {
   return signpostLabel;
 }
 
+/** While the quest card is open the child reads there, and VLM's sign waits under it. */
+const questCardFolded = () => byId('quest-card').classList.contains('collapsed');
+
 /** Per-label overlap state from the previous frame, kept in the pure tracker. */
 const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
 
@@ -96,7 +99,8 @@ function labelDecision(
     const next = nextOverlapState(prev, box, blockers, !!others);
     covered = next.hidden;
     overlapState.set(label, next);
-    if (others) aside = stepAside(box, blockers, viewportSize(), others, next.stillFrames);
+    if (others && questCardFolded())
+      aside = stepAside(box, blockers, viewportSize(), others, next.stillFrames);
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   const movedAside = aside.dx !== 0 || aside.dy !== 0;
