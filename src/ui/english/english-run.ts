@@ -11,6 +11,7 @@
 // `english-run-widgets.ts`; speech: `english-run-speech.ts`; sheets:
 // `english-run-styles.ts`.
 import './english-run-styles';
+import { extraKindsForUnit } from '../../english/content/extra-kinds-by-stage';
 import { createItemPlanner, type PlannedRound } from '../../english/engine/item-planner';
 import { plannerForUnit } from '../../english/engine/scripted-planner';
 import type { EnglishUnit } from '../../english/english-types';
@@ -63,6 +64,7 @@ export async function startEnglishRun(port: EnglishRunPort): Promise<EnglishRunR
       seed: learning.runSeed ?? learning.sessionNo,
       rounds,
       earlierSkills: reviewApplies ? earlierSkillIds(port.book, port.stage) : undefined,
+      extraKinds: extraKindsForUnit(port.book.id, unit),
     }),
   );
   // Scene drawings load in the background only for a script that can play them.

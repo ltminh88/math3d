@@ -13,9 +13,12 @@ import type { EnglishBookId } from '../../english/english-types';
 export type ClipLookup = (text: string) => string | null;
 
 /** Clip URL for the exact text in the run's book (Phase 5: Look has its own map; the LOOK
- * workbook practises Look words, so it reads the same map). */
+ * workbook practises Look words, so it reads the same map). A CEC stage borrows the workbook's
+ * true/false and letter-pair kinds, whose sentences are recorded with the workbook's. */
 export function englishClipUrlForBook(bookId: EnglishBookId, text: string): string | null {
-  return bookId === 'cec' ? englishClipUrl(text) : lookClipUrl(text);
+  return bookId === 'cec'
+    ? (englishClipUrl(text) ?? englishClipUrlLookSentence(text))
+    : lookClipUrl(text);
 }
 
 function lookClipUrl(text: string): string | null {

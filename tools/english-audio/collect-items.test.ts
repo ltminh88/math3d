@@ -4,6 +4,7 @@
 // subset (R74 step 1): 12 words + 5 letters + 4 sentences.
 import { describe, expect, it } from 'vitest';
 import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../src/english/content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_WORD_BANK } from '../../src/english/content/look/look-units';
 import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
@@ -65,7 +66,7 @@ describe('collectLookClipTexts', () => {
     // 3–10 sentence fixes, + 5 net from same-stage sentence fixes) of
     // which 28 are already listed (reading lines,
     // picture-fill prompts).
-    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1084 - 28);
+    expect(sentences).toHaveLength(126 + 135 + 67 + 48 - 9 + 180 + 1084 - 28 + 1160);
     for (const text of [
       'Can you run?',
       'There are two rulers.',
@@ -76,7 +77,7 @@ describe('collectLookClipTexts', () => {
     }
     expect(sentences.map((s) => s.text)).toContain("What's this? It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Whose toy is this? This is my ball');
-    expect(sentences.map((s) => s.text)).toContain("What are we doing? Let's play soccer");
+    expect(sentences.map((s) => s.text)).toContain("What can we do? Let's play soccer");
     expect(sentences.map((s) => s.text)).not.toContain("It's a pen");
     expect(sentences.map((s) => s.text)).toContain('Yes, it is. Is it a pen');
     expect(sentences.map((s) => s.text)).toContain('This is my bag.');
@@ -118,7 +119,10 @@ describe('collectClipTexts', () => {
     const whatIsTexts = ENGLISH_PATTERN_SENTENCES['what-is'].map(
       (words, index) => `${index % 2 === 0 ? 'What is this?' : 'What is that?'} ${words.join(' ')}`,
     );
-    const letterTexts = Object.values(CEC_LETTER_SENTENCES).map((words) => words.join(' '));
+    const letterTexts = [
+      ...Object.values(CEC_LETTER_SENTENCES),
+      ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+    ].map((words) => words.join(' '));
     const reviewTexts = Object.values(CEC_REVIEW_SENTENCES).flatMap((bank) =>
       bank.map((words) => words.join(' ')),
     );

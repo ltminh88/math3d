@@ -7,7 +7,7 @@ effort: "2 PR mã + 4-5 PR nội dung"
 branch: main
 tags: [english, content, anti-repeat, cec, look, look-wb, look-ex]
 created: 2026-12-24
-updated: "2026-12-24T18:15:00+07:00"
+updated: "2026-12-25T23:05:00+07:00"
 ---
 
 # Luyện tập tiếng Anh: gấp đôi số câu khác nhau
@@ -24,7 +24,8 @@ Anh chốt (Q199 = 1, 24/12): gấp đôi số câu **khác nhau** ở mỗi ch�
 | **Cả bốn** | **10 455** | **17 087 (×1,63)** | **21 018 (×2,01)** | **36% → 6%** |
 
 Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md); đo lại khi xong phase 1: [kết quả](reports/phase-01-measure-with-packs.md)
-(cả bốn cuốn 16 918 thay vì 17 087). Hai lý do bé hay gặp lại câu cũ:
+(cả bốn cuốn 16 918 thay vì 17 087); đo khi xong mọi phase: [kết quả](reports/phase-06-measure-with-packs.md)
+(20 059 câu, ×1,92; gặp lại 4%). Hai lý do bé hay gặp lại câu cũ:
 1. Có gói sách thì game luôn lấy câu của sách trước, kể cả câu đã gặp. Câu tự viết gần như không hiện ra;
    390 câu tự viết của Extra (đợt +30%) hiện 0%.
 2. Game chỉ nhớ 24 câu gần nhất của mỗi kỹ năng, quá 24 câu là quay lại câu đầu.
@@ -33,11 +34,11 @@ Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md); đo lại
 | Phase | Name | Status |
 |---|---|---|
 | 01 | [Luật chọn câu, nhớ 72 câu, máy đo có gói](phase-01-choosing-rule-and-longer-memory.md): reviewer | done (24/12) |
-| 02 | [Ba dạng bài có sẵn cho CEC và LOOK](phase-02-existing-kinds-for-cec-and-look.md): reviewer; cần: 1 | pending |
-| 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | in-progress |
-| 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | in-progress |
-| 05 | [Extra 6 chặng, Vở bài tập 4 chặng còn mỏng](phase-05-extra-thin-stages.md): Muse xong trước; cần: 1 | pending |
-| 06 | [Đo lại, tài liệu, bản thử, bản chính](phase-06-measure-docs-and-release.md): reviewer; cần: 2–5 | pending |
+| 02 | [Ba dạng bài có sẵn cho CEC và LOOK](phase-02-existing-kinds-for-cec-and-look.md): muse-min, reviewer; cần: 1 | done (25/12) |
+| 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | done (25/12) |
+| 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | done (25/12) |
+| 05 | [Extra 6 chặng, Vở bài tập 4 chặng còn mỏng](phase-05-extra-thin-stages.md): muse-88; cần: 1 | done (25/12) |
+| 06 | [Đo lại, tài liệu, bản thử, bản chính](phase-06-measure-docs-and-release.md): reviewer; cần: 2–5 | in-progress |
 
 Phase 3, 4, 5 chạy song song: mỗi phase một nhóm tệp riêng. Cách viết câu theo
 `plans/261206-1000-question-bank-plus-50-percent/english-content-pr-recipe.md`.

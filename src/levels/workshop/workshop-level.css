@@ -95,7 +95,9 @@
   background: var(--ink);
   color: #fffbea;
 }
-.workshop-panel .kit-step-card .kit-pad__display {
+/* A light selector: where a sheet makes the display lower its line height comes along, else the first
+   digit made the display higher and pushed the keys down under the finger. */
+.workshop-panel .kit-pad__display {
   border-radius: 12px;
   background: var(--paper);
   font-weight: 900;

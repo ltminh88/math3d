@@ -23,6 +23,7 @@ import { appSettings } from '../store/app-settings';
 import type { GameStore } from '../store/game-store-api';
 import { newId } from '../store/new-id';
 import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
+import type { Profile } from '../store/save-schema';
 import { mountSkillItem, skillItemHtml } from './daily-skill-item';
 import { closeDialog, openDialog } from './dialog';
 import { onDialogClosed } from './on-dialog-closed';
@@ -35,6 +36,8 @@ import { keepRunInHand } from './run-in-hand';
 
 export interface QuickCheckRunState {
   readonly store: GameStore;
+  /** Who takes the check: another window may switch to the other child meanwhile. */
+  readonly profile: Profile;
   readonly walk: QuickCheckWalk;
   readonly batch: QuizAnswerBatch;
   readonly rng: Rng;
@@ -66,6 +69,7 @@ export function openQuickCheck(): void {
   const today = dayNumber(Date.now());
   run = {
     store,
+    profile: snapshot.profile,
     walk: createQuickCheckWalk(order),
     batch: createQuizAnswerBatch({
       profileId: snapshot.profile.id,
@@ -106,9 +110,7 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   keepRunInHand(run.batch.soFar(), finish);
   // Not done yet (no stamp for this child, so the button stays): only the probes not shown yet are
   // saved, so the next check goes on from here, however this one ends.
-  appSettings.update(
-    quickCheckPatch(appSettings.get(), run.store.getSnapshot().profile, { pending }),
-  );
+  appSettings.update(quickCheckPatch(appSettings.get(), run.profile, { pending }));
 };
 
 const onNext = (): void => {
@@ -153,13 +155,13 @@ function renderItem(): void {
 async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
-  const { batch, walk, store } = run;
+  const { batch, walk, store, profile } = run;
   const unchecked = walk.unchecked();
   // The check is done: stamp the time and save the probes it could not fit, so the next check
   // (14+ days later) puts them first. Before the answers: the run's kept record goes with them.
   const settings = appSettings.get();
   appSettings.update(
-    quickCheckPatch(settings, store.getSnapshot().profile, {
+    quickCheckPatch(settings, profile, {
       at: Date.now(),
       pending: unchecked.map((p) => p.id),
     }),

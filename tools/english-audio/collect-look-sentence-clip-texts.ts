@@ -6,6 +6,10 @@
 // built sentences, match sentences, picture-story lines (both forms),
 // picture-fill prompts and color-by-text sentences. Keys are the exact spoken text, so a question keeps
 // its "?" and the clip has a question's voice.
+import {
+  CEC_TRUE_FALSE_OBJECTS,
+  TRUE_FALSE_COLOR_WORDS,
+} from '../../src/english/content/extra-true-false-words';
 import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
 import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../src/english/content/look/look-patterns-questions';
 import { BUILDER_SENTENCES } from '../../src/english/content/look-wb/look-wb-builder-sentences';
@@ -49,10 +53,13 @@ export function lookListenSentenceTexts(): string[] {
   );
 }
 
-function trueFalseTexts(): string[] {
+function trueFalseTexts(
+  colors: readonly string[],
+  objects: readonly { readonly word: string; readonly plural: string }[],
+): string[] {
   return [
-    ...TRUE_FALSE_COLORS.map((color) => `It's ${color}.`),
-    ...TRUE_FALSE_OBJECTS.flatMap((o) => [
+    ...colors.map((color) => `It's ${color}.`),
+    ...objects.flatMap((o) => [
       `It's a ${o.word}.`,
       `There's a ${o.word}.`,
       ...TRUE_FALSE_NUMBERS.map((n) => `There are ${n} ${o.plural}.`),
@@ -71,7 +78,7 @@ function pictureFillTexts(): string[] {
 /** The LOOK workbook's own spoken sentences. */
 export function lookWorkbookSentenceTexts(): string[] {
   return [
-    ...trueFalseTexts(),
+    ...trueFalseTexts(TRUE_FALSE_COLORS, TRUE_FALSE_OBJECTS),
     ...BUILDER_SENTENCES.map((s) => `${s.cards.join(' ')}.`),
     ...MATCH_SENTENCES.map((s) => s.sentence),
     ...PICTURE_STORIES.flatMap((story) => [
@@ -84,5 +91,23 @@ export function lookWorkbookSentenceTexts(): string[] {
     ...casePairLetters(10).flatMap((letter) => [casePairPrompt(letter), casePairHint(letter)]),
     // The extra book's own-written items speak through the same Look map.
     ...lookExOwnSpeakableTexts().map((t) => t.text),
+  ];
+}
+
+/**
+ * What the kinds a CEC stage borrows from the workbook say: true/false about the CEC words, and
+ * the letter pairs of the whole alphabet (the workbook leaves out look-alike pairs such as C c).
+ * They stand in this map, not in the CEC one, because the workbook already says many of them.
+ */
+export function lentCecSentenceTexts(): string[] {
+  return [
+    ...trueFalseTexts(
+      TRUE_FALSE_COLOR_WORDS,
+      CEC_TRUE_FALSE_OBJECTS.map((word) => ({ word, plural: `${word}s` })),
+    ),
+    ...[...'abcdefghijklmnopqrstuvwxyz'].flatMap((letter) => [
+      casePairPrompt(letter),
+      casePairHint(letter),
+    ]),
   ];
 }

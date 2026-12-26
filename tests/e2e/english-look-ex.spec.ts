@@ -139,7 +139,7 @@ test('LOOK Unit 1 at 2★ opens extra stages 1–6, Unit 2 stages stay locked, s
     'match-pairs',
     'order-words',
     'true-false',
-    'match-pairs',
+    'fill-pattern',
   ]);
   // Round 10 is a picture-fill slot played from its own fallback board without a pack;
   // the round still records under the slot skill, not the fallback board skill.

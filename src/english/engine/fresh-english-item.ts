@@ -43,6 +43,7 @@ export function freshEnglishItem(
     englishItemFingerprint,
     seen,
     maxTries,
+    10,
   );
   return { item, fingerprint: englishItemFingerprint(item) };
 }
@@ -63,6 +64,7 @@ export function freshPlannedItem(
   const variant = {
     pictureFill: planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
+    extraKind: planned.extraKind,
   };
   return freshEnglishItem(own.skillId, own.kind, tier, unit, rng, variant, seen);
 }

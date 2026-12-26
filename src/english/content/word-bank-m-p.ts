@@ -2,6 +2,7 @@
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
 import { SVG_ORANGE, SVG_OSTRICH, SVG_PEAR, SVG_PRINCESS } from './svg-pictures';
+import { SVG_OVEN } from './svg-pictures-more';
 
 export const WORD_BANK_M_P: readonly EnglishWord[] = [
   { word: 'milk', gloss: 'sữa', picture: '🥛' },
@@ -40,4 +41,9 @@ export const WORD_BANK_M_P: readonly EnglishWord[] = [
   { word: 'pizza', gloss: 'bánh pizza', picture: '🍕' },
   { word: 'plane', gloss: 'máy bay', picture: '✈️' },
   { word: 'play', gloss: 'chơi', picture: '🎮' },
+  { word: 'mix', gloss: 'trộn', picture: '🥣' },
+  { word: 'noodles', gloss: 'mì', picture: '🍜' },
+  { word: 'olive', gloss: 'quả ô liu', picture: '🫒' },
+  { word: 'otter', gloss: 'con rái cá', picture: '🦦' },
+  { word: 'oven', gloss: 'lò nướng', picture: SVG_OVEN },
 ];

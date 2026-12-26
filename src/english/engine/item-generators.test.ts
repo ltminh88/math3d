@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { englishClipUrl } from '../content/audio-map';
 import { CEC_LETTER_SENTENCES } from '../content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../content/cec-review-sentences';
 import { englishClipUrlLook } from '../content/look/audio-map-look';
 import { LOOK_PATTERN_SENTENCES } from '../content/look/look-patterns';
@@ -376,9 +377,11 @@ describe('generateItem for the three 3B kinds', () => {
   it('listen-choose-sentence: the CEC letter sentence, 2–3 choices, each distractor one word off', () => {
     for (const stage of LETTER_STAGES) {
       const unit = unitForStage(stage);
-      const sentence = (CEC_LETTER_SENTENCES[unit.title.toLowerCase()] as readonly string[]).join(
-        ' ',
-      );
+      const letter = unit.title.toLowerCase();
+      const sentences = [
+        CEC_LETTER_SENTENCES[letter] as readonly string[],
+        ...(CEC_MORE_LETTER_SENTENCES[letter] ?? []),
+      ].map((words) => `${words.join(' ')}.`);
       for (let seed = 0; seed < 5; seed++) {
         for (const tier of [1, 2, 3] as const) {
           const item = generateItem(
@@ -391,7 +394,7 @@ describe('generateItem for the three 3B kinds', () => {
           expect(item.kind).toBe('listen-choose-sentence');
           if (item.kind !== 'listen-choose-sentence') continue;
           // R271 nit: choices show with punctuation (a statement ends '.').
-          expect(item.sentence).toBe(`${sentence}.`);
+          expect(sentences).toContain(item.sentence);
           expect(item.sentence.split(' ').length).toBeLessThanOrEqual(6);
           expect(item.choices).toContain(item.sentence);
           expect(item.choices.length).toBeGreaterThanOrEqual(2);
@@ -472,7 +475,7 @@ describe('generateItem for the three 3B kinds', () => {
     }
   });
 
-  it('listen-choose-sentence: U12 "Từ mới" has three usable sentences, each stays at 2 choices', () => {
+  it('listen-choose-sentence: U12 "Từ mới" has five usable sentences, each stays at 2 choices', () => {
     // A sentence is usable when another sentence differs from it by exactly
     // one word. "Let's play basketball." gives old "Let's play soccer." a
     // one-word sibling; "We're at the beach" pairs with "We're at the park".
@@ -481,6 +484,8 @@ describe('generateItem for the three 3B kinds', () => {
       "Let's play basketball.": ["Let's play basketball.", "Let's play soccer."],
       "Let's play soccer.": ["Let's play basketball.", "Let's play soccer."],
       "We're at the beach.": ["We're at the beach.", "We're at the park."],
+      "We're in the garden.": ["We're in the garden.", "We're in the park."],
+      "We're in the park.": ["We're in the garden.", "We're in the park."],
     };
     const seen = new Set<string>();
     for (let seed = 0; seed < 20; seed++) {
@@ -557,7 +562,7 @@ describe('generateItem for the three 3B kinds', () => {
       ['What do I like?', 'ball', 'Do I like the ball?', 'Do I like the car?'],
       ['Who is a teacher?', 'he', 'Is he a teacher?', 'Is she a teacher?'],
       ['Who is a doctor?', 'she', 'Is she a doctor?', 'Is he a doctor?'],
-      ['Who has a big bag?', 'mom', 'Does mom have a big bag?', 'Does dad have a big bag?'],
+      ['Who has a big bag?', 'mom', 'Does Mom have a big bag?', 'Does Dad have a big bag?'],
       ['What is big?', 'bag', 'Is the bag big?', 'Is the book big?'],
       ['How many hands do I have?', 'two', 'Do I have two hands?', 'Do I have three hands?'],
       ['What is big?', 'hand', 'Is the hand big?', 'Is the nose big?'],
@@ -604,8 +609,8 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a small dog?',
         'grandpa',
-        'Does grandpa have a small dog?',
-        'Does grandma have a small dog?',
+        'Does Grandpa have a small dog?',
+        'Does Grandma have a small dog?',
       ],
       ['What color is the dog?', 'brown', 'Is the dog brown?', 'Is the dog black?'],
       ['How many fingers do I have?', 'ten', 'Do I have ten fingers?', 'Do I have four fingers?'],
@@ -629,20 +634,108 @@ describe('generateItem for the three 3B kinds', () => {
       [
         'Who has a pink scarf?',
         'grandma',
-        'Does grandma have a pink scarf?',
-        'Does mom have a pink scarf?',
+        'Does Grandma have a pink scarf?',
+        'Does Mom have a pink scarf?',
       ],
       ['What color is the coat?', 'purple', 'Is the coat purple?', 'Is the coat black?'],
       ['How many eggs do I have?', 'two', 'Do I have two eggs?', 'Do I have four eggs?'],
       ['What color is the apple?', 'green', 'Is the apple green?', 'Is the apple red?'],
       ['What is on the sand?', 'crab', 'Is the crab on the sand?', 'Is the boat on the sand?'],
       ['What color is the bucket?', 'yellow', 'Is the bucket yellow?', 'Is the bucket green?'],
-      ['Who has a big kite?', 'dad', 'Does dad have a big kite?', 'Does mom have a big kite?'],
+      ['Who has a big kite?', 'dad', 'Does Dad have a big kite?', 'Does Mom have a big kite?'],
       ['What is big?', 'kite', 'Is the kite big?', 'Is the ball big?'],
+      ['What color is the ruler?', 'blue', 'Is the ruler blue?', 'Is the ruler red?'],
+      ['What is in the bag?', 'ruler', 'Is the ruler in the bag?', 'Is the pen in the bag?'],
+      ['What is big?', 'board', 'Is the board big?', 'Is the desk big?'],
+      [
+        'What is on the board?',
+        'poster',
+        'Is the poster on the board?',
+        'Is the ruler on the board?',
+      ],
+      [
+        'How many balloons do I have?',
+        'three',
+        'Do I have three balloons?',
+        'Do I have two balloons?',
+      ],
+      ['What is big?', 'drum', 'Is the drum big?', 'Is the ball big?'],
+      ['What is on the bike?', 'bear', 'Is the bear on the bike?', 'Is the doll on the bike?'],
+      ['What color is the bike?', 'red', 'Is the bike red?', 'Is the bike blue?'],
+      ['Who is a singer?', 'she', 'Is she a singer?', 'Is he a singer?'],
+      ['Who is a driver?', 'he', 'Is he a driver?', 'Is she a driver?'],
+      ['Who is a pilot?', 'she', 'Is she a pilot?', 'Is he a pilot?'],
+      ['What color is the plane?', 'white', 'Is the plane white?', 'Is the plane blue?'],
+      ['Who is a cook?', 'dad', 'Is Dad a cook?', 'Is Mom a cook?'],
+      ['What color is the hat?', 'white', 'Is the hat white?', 'Is the hat black?'],
+      [
+        'How many brothers do I have?',
+        'two',
+        'Do I have two brothers?',
+        'Do I have three brothers?',
+      ],
+      ['Who is a nurse?', 'mom', 'Is Mom a nurse?', 'Is Dad a nurse?'],
+      ['What is small?', 'face', 'Is the face small?', 'Is the nose small?'],
+      ['What color is the hair?', 'black', 'Is the hair black?', 'Is the hair brown?'],
+      ['What is big?', 'foot', 'Is the foot big?', 'Is the hand big?'],
+      ['How many ears do I have?', 'two', 'Do I have two ears?', 'Do I have four ears?'],
+      ['Where is the TV?', 'bedroom', 'Is the TV in the bedroom?', 'Is the TV in the kitchen?'],
+      [
+        'Where is the mirror?',
+        'bathroom',
+        'Is the mirror in the bathroom?',
+        'Is the mirror in the bedroom?',
+      ],
+      ['Where is the bed?', 'bedroom', 'Is the bed in the bedroom?', 'Is the bed in the bathroom?'],
+      ['What is on the chair?', 'cat', 'Is the cat on the chair?', 'Is the clock on the chair?'],
+      ['What is big?', 'library', 'Is the library big?', 'Is the park big?'],
+      [
+        'What is near my school?',
+        'library',
+        'Is the library near my school?',
+        'Is the park near my school?',
+      ],
+      [
+        'What is near the park?',
+        'market',
+        'Is the market near the park?',
+        'Is the school near the park?',
+      ],
+      ['What do I like?', 'market', 'Do I like the market?', 'Do I like the park?'],
+      ['What can the frog do?', 'jump', 'Can the frog jump?', 'Can the frog fly?'],
+      ['What do I like?', 'frog', 'Do I like the frog?', 'Do I like the cow?'],
+      ['What can the dog do?', 'swim', 'Can the dog swim?', 'Can the dog fly?'],
+      ['What is small?', 'dog', 'Is the dog small?', 'Is the horse small?'],
+      ['What color is the hat?', 'yellow', 'Is the hat yellow?', 'Is the hat red?'],
+      ['What color is the coat?', 'green', 'Is the coat green?', 'Is the coat purple?'],
+      [
+        'Who has a red umbrella?',
+        'mom',
+        'Does Mom have a red umbrella?',
+        'Does Dad have a red umbrella?',
+      ],
+      ['What color is the umbrella?', 'red', 'Is the umbrella red?', 'Is the umbrella blue?'],
+      ['How many bananas do I have?', 'two', 'Do I have two bananas?', 'Do I have three bananas?'],
+      ['What color is the cake?', 'pink', 'Is the cake pink?', 'Is the cake green?'],
+      ['What is big?', 'tomato', 'Is the tomato big?', 'Is the apple big?'],
+      ['What color is the tomato?', 'red', 'Is the tomato red?', 'Is the tomato green?'],
+      ['What color is the swimsuit?', 'pink', 'Is the swimsuit pink?', 'Is the swimsuit blue?'],
+      ['What is big?', 'sun', 'Is the sun big?', 'Is the crab big?'],
+      ['What is on the sand?', 'turtle', 'Is the turtle on the sand?', 'Is the crab on the sand?'],
+      ['What is small?', 'turtle', 'Is the turtle small?', 'Is the whale small?'],
+      ['What do I play?', 'basketball', 'Do I play basketball?', 'Do I play soccer?'],
+      ['What color is the ball?', 'orange', 'Is the ball orange?', 'Is the ball blue?'],
+      [
+        'Who has a blue bike?',
+        'grandpa',
+        'Does Grandpa have a blue bike?',
+        'Does Dad have a blue bike?',
+      ],
+      ['What color is the bike?', 'blue', 'Is the bike blue?', 'Is the bike red?'],
     ];
     const all = LOOK_READING_TEXTS.flatMap((t) => t.questions);
-    expect(all).toHaveLength(48);
-    expect(expected).toHaveLength(48);
+    expect(all).toHaveLength(96);
+    expect(expected).toHaveLength(96);
     const seen = new Set<string>();
     for (const [prompt, answer, yes, no] of expected) {
       const question = all.find((q) => q.prompt === prompt && q.answer === answer);
@@ -661,10 +754,10 @@ describe('generateItem for the three 3B kinds', () => {
       for (const word of [answer, ...usableWrong]) {
         const derived = yesNoQuestion(prompt, word);
         expect(derived.endsWith('?')).toBe(true);
-        expect(derived).toContain(word);
+        expect(derived.toLowerCase()).toContain(word);
       }
     }
-    expect(seen.size).toBe(48);
+    expect(seen.size).toBe(96);
     expect(() => yesNoQuestion('Why is the sky blue?', 'blue')).toThrow('no yes/no pattern');
     // R271: "Does baby have…" takes 'the'.
     expect(yesNoQuestion('Who has a big bag?', 'baby')).toBe('Does the baby have a big bag?');

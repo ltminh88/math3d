@@ -449,9 +449,9 @@ test('run B7: one 10-item run covers all 9 skills and earns the star, coins in s
     'Bài 7 · Ôn tập hình học và đo lường · Câu 1/10',
   );
   const played: (string | undefined)[] = [];
-  // B7 has nine skills: three geometry + ruler-read + polyline + collinear, and the grade-2
-  // clock/calendar reading (hour/half-hour, morning/afternoon, weekday). One 10-item run
-  // plays every skill once (one round-robin pass) plus one re-roll, so the first run
+  // B7 has ten skills: three geometry + ruler-read + polyline + collinear, the grade-2
+  // clock/calendar reading (hour/half-hour, morning/afternoon, weekday) and the kilogram
+  // scale. One 10-item run plays every skill once (one round-robin pass), so the first run
   // attempts them all and earns the first star.
   expect(await playLessonRun(page, touch, (id) => played.push(id))).toBe(10);
   const content = page.locator('#dialog-content');

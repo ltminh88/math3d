@@ -333,9 +333,15 @@ export function sweepSkillLevelInPage(args: {
       for (const id of ids) click(row.querySelector(`[data-choice="${id}"]`));
       click(row.querySelector('.kit-multi__done'));
     } else if (step.kind === 'set-clock') {
+      const shown = /(\d+):(\d+)/.exec(
+        row.querySelector('.kit-clock-setter__readout')?.textContent ?? '',
+      );
+      const hour = Number(shown?.[1] ?? 12);
+      const minute = Number(shown?.[2] ?? 0);
       const h = right ? step.h : (step.h % 12) + 1;
-      for (let i = 0; i < (h + 11) % 12; i++) click(row.querySelector('[data-clock="hour-plus"]'));
-      for (let i = 0; i < step.m / step.snapMinutes; i++)
+      for (let i = 0; i < (h - hour + 24) % 12; i++)
+        click(row.querySelector('[data-clock="hour-plus"]'));
+      for (let i = 0; i < ((step.m - minute + 60) % 60) / step.snapMinutes; i++)
         click(row.querySelector('[data-clock="minute-plus"]'));
       click(row.querySelector('.kit-clock-setter__done'));
     } else if (step.kind === 'order') {

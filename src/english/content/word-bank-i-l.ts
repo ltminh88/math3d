@@ -2,6 +2,7 @@
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
 import { SVG_IGLOO, SVG_JAM } from './svg-pictures';
+import { SVG_IRON, SVG_JUG, SVG_KETTLE } from './svg-pictures-more';
 
 export const WORD_BANK_I_L: readonly EnglishWord[] = [
   { word: 'ice', gloss: 'nước đá', picture: '🧊' },
@@ -33,4 +34,11 @@ export const WORD_BANK_I_L: readonly EnglishWord[] = [
   { word: 'lion', gloss: 'sư tử', picture: '🦁' },
   { word: 'lollipop', gloss: 'kẹo mút', picture: '🍭' },
   { word: 'look', gloss: 'nhìn', picture: '👀' },
+  { word: 'ill', gloss: 'bị ốm', picture: '🤒' },
+  { word: 'iron', gloss: 'bàn là', picture: SVG_IRON },
+  { word: 'jug', gloss: 'bình nước', picture: SVG_JUG },
+  { word: 'jewel', gloss: 'viên ngọc', picture: '💎' },
+  { word: 'kiwi', gloss: 'quả kiwi', picture: '🥝' },
+  { word: 'karate', gloss: 'võ karate', picture: '🥋' },
+  { word: 'kettle', gloss: 'ấm đun nước', picture: SVG_KETTLE },
 ];

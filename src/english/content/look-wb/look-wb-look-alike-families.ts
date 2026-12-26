@@ -9,7 +9,7 @@ export const LOOK_ALIKE_FAMILIES: readonly (readonly string[])[] = [
   ['eat', 'restaurant', 'kitchen', 'egg', 'soup'],
   ['school', 'classroom'],
   ['swim', 'swimming pool', 'swimsuit', 'sea', 'ocean', 'beach', 'island'],
-  ['ball', 'play soccer', 'beach ball', 'play basketball'],
+  ['ball', 'marble', 'play soccer', 'beach ball', 'play basketball'],
   ['kite', 'fly a kite'],
   ['bike', 'ride a bike'],
   ['mom', 'woman', 'aunt', 'grandma', 'sister', 'girl'],

@@ -279,9 +279,9 @@ describe('patterns', () => {
 });
 
 describe('reading texts', () => {
-  it('has exactly 2 texts per unit 1–12, ordered by unit', () => {
+  it('has exactly 4 texts per unit 1–12, ordered by unit', () => {
     expect(LOOK_READING_TEXTS.map((t) => t.unit)).toEqual(
-      Array.from({ length: 12 }, (_, i) => [i + 1, i + 1]).flat(),
+      Array.from({ length: 12 }, (_, i) => Array.from({ length: 4 }, () => i + 1)).flat(),
     );
   });
 
