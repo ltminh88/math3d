@@ -153,10 +153,12 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     showRung(rung);
+    // Counted first: when it places the last piece, the answer is recorded before this returns.
+    placedTiles += 1;
     const step = runHintStep(item, rung, widget);
-    if (step.placed) placedTiles += 1;
+    if (!step.placed) placedTiles -= 1;
     shell.say(tei(step.message));
-    shell.hintButton.disabled = budget.hint.rung >= 2;
+    shell.hintButton.disabled = solved || budget.hint.rung >= 2;
   };
 
   await shell.waitNext();
