@@ -93,16 +93,21 @@ test('one finger still scrolls, also from a button', async ({ page, context }) =
   const cdp = await context.newCDPSession(page);
   await openAs(page, GRADE1_NAME);
   await page.setViewportSize({ width: 740, height: 360 });
-  for (const start of ['.english-home-title', '.english-home-card']) {
+  const scrolled = () => page.locator('#english-home').evaluate((el) => el.scrollTop);
+  // Down from the title and back up from a button: a jump back by script reaches the browser's own
+  // scrolling later than the next finger may come.
+  for (const [start, yDistance] of [
+    ['.english-home-title', -120],
+    ['.english-home-card', 120],
+  ] as const) {
+    const before = await scrolled();
     const from = await spotOf(page, start);
     await cdp.send('Input.synthesizeScrollGesture', {
       ...from,
-      yDistance: -120,
+      yDistance,
       gestureSourceType: 'touch',
     });
-    const home = page.locator('#english-home');
-    await expect.poll(() => home.evaluate((el) => el.scrollTop), start).toBeGreaterThan(60);
-    await home.evaluate((el) => el.scrollTo(0, 0));
+    await expect.poll(async () => Math.abs((await scrolled()) - before), start).toBeGreaterThan(60);
   }
 });
 

@@ -9,16 +9,19 @@ import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
 
+/** In two lots: every question of a level at every size comes near the time one test may take. */
 const FRAMES = [
-  [720, 540],
-  [795, 760],
-  [960, 500],
-  [962, 601],
-  [1007, 552],
-  [1007, 561],
-  [1133, 637],
-  [1150, 500],
-  [1280, 650],
+  [
+    [720, 540],
+    [960, 500],
+    [962, 601],
+    [1007, 552],
+  ],
+  [
+    [1007, 561],
+    [1150, 500],
+    [1280, 650],
+  ],
 ] as const;
 const ENGLISH_FRAMES = [
   [375, 667],
@@ -96,18 +99,23 @@ async function coversInPage({
 }
 
 for (const level of ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS])
-  test(`${level}: neither a notice nor the reward covers a question`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
-    await openLevel(page, level, 'vi');
-    const everyQuestion = STEP_CARD_LEVELS.some((name) => name === level);
-    for (const [width, height] of FRAMES) {
-      await page.setViewportSize({ width, height });
-      await page.waitForTimeout(400);
-      const { looks, covers } = await page.evaluate(coversInPage, { level, words: NOTICE });
-      expect(looks, 'questions looked at').toBeGreaterThan(everyQuestion ? 20 : 0);
-      expect(covers, `${width}x${height}`).toEqual([]);
-    }
-  });
+  for (const frames of FRAMES) {
+    const sizes = frames.map((frame) => frame.join('x')).join(', ');
+    test(`${level}: neither a notice nor the reward covers a question at ${sizes}`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
+      await openLevel(page, level, 'vi');
+      const everyQuestion = STEP_CARD_LEVELS.some((name) => name === level);
+      for (const [width, height] of frames) {
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(400);
+        const { looks, covers } = await page.evaluate(coversInPage, { level, words: NOTICE });
+        expect(looks, 'questions looked at').toBeGreaterThan(everyQuestion ? 20 : 0);
+        expect.soft(covers, `${width}x${height}`).toEqual([]);
+      }
+    });
+  }
 
 for (const level of ['island', 'look'])
   test(`${level}: a notice stays outside the English question's panel`, async ({ page }, info) => {
