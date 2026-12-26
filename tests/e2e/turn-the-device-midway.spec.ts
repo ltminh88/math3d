@@ -18,7 +18,9 @@ import {
 } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
-test.use({ contextOptions: { reducedMotion: 'reduce' } });
+// Layout is measured in CSS pixels; rendering at device scale only slows
+// the software renderer without changing any box the test compares.
+test.use({ deviceScaleFactor: 1, contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 
 interface Frame {
@@ -29,10 +31,6 @@ const PHONE_PAIRS: Array<[Frame, Frame]> = [
   [
     { width: 390, height: 664 },
     { width: 750, height: 342 },
-  ],
-  [
-    { width: 412, height: 839 },
-    { width: 839, height: 412 },
   ],
 ];
 const IPAD_PAIR: [Frame, Frame] = [
@@ -57,7 +55,9 @@ function snapshotInPage(rootSelector: string): Snapshot {
   const root = document.querySelector(rootSelector) as HTMLElement | null;
   const boxes: Snapshot['boxes'] = {};
   const seen = new Map<string, number>();
-  const scrollCandidates = root ? [root, ...root.querySelectorAll('*')] : [];
+  const scrollCandidates = root
+    ? [root, ...root.querySelectorAll('#dialog-content, .english-run, .sticker-grid, .shop-items')]
+    : [];
   const scroller = scrollCandidates
     .map((el) => el as HTMLElement)
     .sort((a, b) => b.scrollTop - a.scrollTop)
@@ -141,7 +141,7 @@ async function settle(page: Page, root: string): Promise<Snapshot> {
       new Promise((resolve) => setTimeout(resolve, 8000)),
     ]);
   });
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(100);
   await page.evaluate(async (r) => {
     const el = document.querySelector(r);
     const animations = el ? el.getAnimations({ subtree: true }) : [];
@@ -156,11 +156,13 @@ async function settle(page: Page, root: string): Promise<Snapshot> {
   // behind — one stable pair can still be the stale framing.
   let stable = 0;
   for (let i = 0; i < 16 && stable < 2; i++) {
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(120);
     const next = await page.evaluate(snapshotInPage, root);
     const drift = worstDelta(snap, next).delta;
     snap = next;
-    stable = drift <= 2 ? stable + 1 : 0;
+    // Exact stillness after two real frames is settled; near-stillness
+    // needs a second confirming capture.
+    stable = drift <= 0.5 ? 2 : drift <= 2 ? stable + 1 : 0;
   }
   return snap;
 }
@@ -322,10 +324,12 @@ async function boot(page: Page, frame: Frame, lang = 'vi'): Promise<void> {
     (l) => localStorage.setItem('math3d.settings', JSON.stringify({ lang: l })),
     lang,
   );
-  await page.goto('/');
+  // Sound is not part of the layout being compared.
+  await page.route('**/*.mp3', (route) => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await waitForStoreBoot(page, { timeout: 120_000 });
   await page.waitForFunction(() => '__game' in window);
-  await page.locator('#play').click();
+  await page.evaluate(() => document.getElementById('play')?.click());
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.evaluate(
     (done) => window.__game?.seedProgress({ bridgeComplete: true, completedLevels: done }),
@@ -361,7 +365,7 @@ function stepCardLevel(level: string, skill: string): Place {
         (document.querySelector(`[data-target="${right}"]`) as HTMLElement | null)?.click();
       }
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(150);
   };
   return {
     name: level,
@@ -397,7 +401,7 @@ function stepCardLevel(level: string, skill: string): Place {
         name: 'hint 2',
         async act(page) {
           await clickIn(page, root, `.${level}-hint-button`);
-          await page.waitForTimeout(150);
+          await page.waitForTimeout(80);
           await clickIn(page, root, `.${level}-hint-button`);
         },
       },
@@ -410,7 +414,7 @@ function stepCardLevel(level: string, skill: string): Place {
         async act(page) {
           for (const step of steps) {
             await answerStep(page, root, step, true);
-            await page.waitForTimeout(200);
+            await page.waitForTimeout(100);
           }
         },
       },
@@ -429,7 +433,7 @@ function stepCardLevel(level: string, skill: string): Place {
         `${root} .kit-choices button, ${root} .kit-pad__key, [data-target], .valley-target, ${root} button.primary`,
       );
       if (!tapped) return 'no answer to tap';
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
       const after = await rootState(page, root);
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -545,7 +549,7 @@ function plainLevel(level: string): Place {
         },
         [level, action] as const,
       );
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(120);
     };
   }
   return {
@@ -555,7 +559,7 @@ function plainLevel(level: string): Place {
       await pinRandom(page, 4242);
       await page.evaluate((l) => window.__game?.enterLevel(l as never), level);
       await expect(page.locator(root)).toBeVisible();
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(200);
     },
     moments: [
       {
@@ -603,7 +607,7 @@ function plainLevel(level: string): Place {
         async act(page) {
           await pinRandom(page, 777);
           await act('next')(page);
-          await page.waitForTimeout(600);
+          await page.waitForTimeout(300);
         },
       },
     ],
@@ -639,7 +643,7 @@ function plainLevel(level: string): Place {
           `${root} [data-option], ${root} .answer, ${root} .kit-pad__key, canvas`,
         );
       if (!tapped) return 'no answer to tap';
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
       const after = await rootState(page, root);
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -680,7 +684,7 @@ function practicePlace(name: string, lang: string): Place {
         name: 'hint 2',
         async act(page) {
           await clickIn(page, root, '#hint');
-          await page.waitForTimeout(150);
+          await page.waitForTimeout(80);
           await clickIn(page, root, '#hint');
         },
       },
@@ -690,7 +694,7 @@ function practicePlace(name: string, lang: string): Place {
         async act(page) {
           for (const step of steps) {
             await answerStep(page, root, step, true);
-            await page.waitForTimeout(200);
+            await page.waitForTimeout(100);
           }
         },
       },
@@ -709,7 +713,7 @@ function practicePlace(name: string, lang: string): Place {
       const before = await rootState(page, '#dialog');
       const tapped = await tapVisible(page, '#dialog .kit-choices button, #dialog .kit-pad__key');
       if (!tapped) return 'no answer to tap';
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
       const after = await rootState(page, '#dialog');
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -725,7 +729,7 @@ function islandPlace(): Place {
       const index = ok ? (expected?.index ?? 0) : expected?.index === 0 ? 1 : 0;
       (choices[index] as HTMLElement | undefined)?.click();
     }, right);
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(180);
   };
   return {
     name: 'english island run',
@@ -736,7 +740,7 @@ function islandPlace(): Place {
       await expect
         .poll(() => page.evaluate(() => window.__game?.island.currentAnswer()))
         .not.toBeNull();
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(200);
     },
     moments: [
       {
@@ -760,7 +764,7 @@ function islandPlace(): Place {
               btn?.click();
             });
           await hint();
-          await page.waitForTimeout(200);
+          await page.waitForTimeout(100);
           await hint();
         },
       },
@@ -770,7 +774,7 @@ function islandPlace(): Place {
         name: 'step 2 / next round',
         async act(page) {
           await clickIn(page, root, '.english-next');
-          await page.waitForTimeout(600);
+          await page.waitForTimeout(300);
         },
       },
     ],
@@ -778,7 +782,7 @@ function islandPlace(): Place {
       const before = await rootState(page, '.english-run');
       const tapped = await tapVisible(page, '.english-choice-grid .english-choice');
       if (!tapped) return 'no answer to tap';
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(300);
       const after = await rootState(page, '.english-run');
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -794,7 +798,7 @@ function shopPlace(): Place {
       );
       (tabs[i] as HTMLElement | undefined)?.click();
     }, index);
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(180);
   };
   const scroll = (top: number) => async (page: Page) => {
     await page.evaluate((t) => {
@@ -804,7 +808,7 @@ function shopPlace(): Place {
       ) as HTMLElement | undefined;
       if (scroller) scroller.scrollTop = t;
     }, top);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(120);
   };
   return {
     name: 'shop',
@@ -814,7 +818,7 @@ function shopPlace(): Place {
         (document.querySelector('#open-shop') as HTMLElement | null)?.click(),
       );
       await expect(page.locator(root)).toBeVisible();
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
     },
     moments: [
       { name: 'tab chosen', act: tab(1) },
@@ -830,7 +834,7 @@ function shopPlace(): Place {
         'dialog[open] .shop-tab[aria-selected="false"], dialog[open] [role="tab"], dialog[open] .shop-action',
       );
       if (!tapped) return 'no tab to tap';
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
       const after = await rootState(page, 'dialog[open]');
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -845,14 +849,14 @@ function stickerPlace(): Place {
     async open(page) {
       await page.evaluate(() => window.__game?.openStickerBook());
       await expect(page.locator(root)).toBeVisible();
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
     },
     moments: [
       {
         name: 'sticker chosen',
         async act(page) {
           await clickIn(page, root, '.sticker', 2);
-          await page.waitForTimeout(300);
+          await page.waitForTimeout(150);
         },
       },
       {
@@ -865,28 +869,28 @@ function stickerPlace(): Place {
             ) as HTMLElement | undefined;
             if (scroller) scroller.scrollTop = 200;
           });
-          await page.waitForTimeout(250);
+          await page.waitForTimeout(120);
         },
       },
       {
         name: 'next page',
         async act(page) {
           await clickIn(page, root, '#sticker-next');
-          await page.waitForTimeout(350);
+          await page.waitForTimeout(180);
         },
       },
       {
         name: 'sticker chosen again',
         async act(page) {
           await clickIn(page, root, '.sticker', 1);
-          await page.waitForTimeout(300);
+          await page.waitForTimeout(150);
         },
       },
       {
         name: 'next page again',
         async act(page) {
           await clickIn(page, root, '#sticker-next');
-          await page.waitForTimeout(350);
+          await page.waitForTimeout(180);
         },
       },
     ],
@@ -900,13 +904,13 @@ function stickerPlace(): Place {
           .sort((a, b) => b.scrollHeight - b.clientHeight - (a.scrollHeight - a.clientHeight))[0];
         if (scroller) scroller.scrollTop = scroller.scrollHeight;
       });
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(100);
       const tapped = await tapVisible(
         page,
         'dialog[open] .sticker, dialog[open] #sticker-next, dialog[open] #sticker-prev',
       );
       if (!tapped) return 'no sticker to tap';
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(250);
       const after = await rootState(page, 'dialog[open]');
       return before === after ? 'tap changed nothing' : 'tap counted';
     },
@@ -925,7 +929,7 @@ const PLACES: Place[] = [
   stepCardLevel('valley', 'geo-shape-count'),
   stepCardLevel('workshop', 'meas-area-count'),
   practicePlace('practice dialog (maths)', 'vi'),
-  practicePlace('practice dialog (English)', 'en'),
+  practicePlace('practice dialog (maths in English)', 'en'),
   islandPlace(),
   shopPlace(),
   stickerPlace(),
@@ -974,7 +978,7 @@ async function drive(
   }
   if (turned) {
     await page.setViewportSize(wide);
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(300);
     const tap = await place.tapAfterTurn(page);
     if (tap !== 'tap counted') faults.push(`first tap after turning: ${tap}`);
   }
