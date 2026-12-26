@@ -16,6 +16,8 @@ export type Tap = {
   said: string;
   place: DOMRect;
   stood: Map<Element, Standing>;
+  /** Of a tap beside another finger: when what it brought up stood on the glass; never as yet. */
+  drawnAt?: number;
 };
 
 /** A button sinks a few pixels while it is pressed; a screen that scrolls moves farther. */
@@ -52,8 +54,12 @@ export function tapOn(
  * The pause (ms) between `tap` and one whose click came `at` a time, from click to click or from
  * finger to finger, whichever is shorter. Safari on iPads and iPhones gives a click the time at
  * which the page gets round to it, and leaving a level keeps a page busy for longer than any pause.
+ * Beside another finger that may hold for both times, so there the pause begins once the child can
+ * see what the tap has brought up.
  */
-export function pauseAfter({ click, cameDown }: Tap, at: number, downAgain: number): number {
+export function pauseAfter(tap: Tap, at: number, downAgain: number): number {
+  const { click, cameDown, drawnAt } = tap;
+  if (drawnAt !== undefined) return downAgain - drawnAt;
   return Math.min(at - click.timeStamp, downAgain - cameDown);
 }
 

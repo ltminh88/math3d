@@ -12,6 +12,9 @@ const LONGEST_TAP_MS = 1000;
 /** A click of the browser this soon after ours is the same tap. */
 const ECHO_MS = 1000;
 
+/** A finger that comes down this soon after a list has moved is there to stop it. */
+const GLIDE_MS = 150;
+
 interface Finger {
   /** By the clock of the page. */
   cameAt: number;
@@ -21,6 +24,8 @@ interface Finger {
   y: number;
   /** It came alone beside a resting finger and has not slid since: its end is a tap. */
   taps: boolean;
+  /** It came down on the pad for letters; the heel of a hand that draws touches the glass as well. */
+  draws: boolean;
 }
 
 /** The button around what was touched, or the thing itself where it is no button. */
@@ -29,11 +34,15 @@ const controlAt = (touched: EventTarget | null): Element | null => {
   return element?.closest?.('button') ?? element;
 };
 
+const onTracingPad = (touched: EventTarget | null): boolean =>
+  Boolean((touched as Element | null)?.closest?.('.trace-pad'));
+
 /** Call once: every tap beside a resting finger counts from then on, on every screen of `doc`. */
 export function countTapsBesideARestingFinger(doc: Document): void {
   const fingers = new Map<number, Finger>();
   let toMake: ReturnType<typeof setTimeout> | undefined;
   let madeAt = Number.NEGATIVE_INFINITY;
+  let scrolledAt = Number.NEGATIVE_INFINITY;
 
   const came = (event: TouchEvent): void => {
     madeAt = Number.NEGATIVE_INFINITY;
@@ -43,12 +52,17 @@ export function countTapsBesideARestingFinger(doc: Document): void {
     for (const { identifier } of arrived) before.delete(identifier);
     // A finger whose button left the page meanwhile has gone without a word.
     for (const id of fingers.keys()) if (!before.has(id)) fingers.delete(id);
-    const young = [...fingers.values()].filter((other) => cameAt - other.cameAt < RESTING_MS);
+    const others = [...fingers.values()];
+    const young = others.filter((other) => cameAt - other.cameAt < RESTING_MS);
     // Two at once are a pinch or a flat hand: neither of them taps, whatever rests beside them.
     for (const other of young) other.taps = false;
-    const taps = fingers.size > 0 && young.length === 0 && arrived.length === 1;
-    for (const { identifier, clientX: x, clientY: y } of arrived)
-      fingers.set(identifier, { cameAt, stamp: event.timeStamp, x, y, taps });
+    const alone = young.length === 0 && arrived.length === 1;
+    const resting = others.length > 0 && !others.some((other) => other.draws);
+    const taps = alone && resting && cameAt - scrolledAt > GLIDE_MS;
+    for (const { identifier, clientX: x, clientY: y, target } of arrived) {
+      const draws = onTracingPad(target);
+      fingers.set(identifier, { cameAt, stamp: event.timeStamp, x, y, taps, draws });
+    }
   };
 
   /** A finger that scrolls or draws has not tapped, even if it comes back to where it was. */
@@ -104,4 +118,8 @@ export function countTapsBesideARestingFinger(doc: Document): void {
     for (const { identifier } of Array.from(event.changedTouches)) fingers.delete(identifier);
   });
   doc.addEventListener('click', clicked, { capture: true });
+  const scrolled = (): void => {
+    scrolledAt = performance.now();
+  };
+  doc.addEventListener('scroll', scrolled, { capture: true, passive: true });
 }

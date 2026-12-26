@@ -10,6 +10,9 @@ const DOUBLE_TAP_MS = 150;
 /** Long after the wait, also for a page that was busy meanwhile: nothing of a tap is kept longer. */
 const FORGET_MS = 1000;
 
+/** A clock that rings this late has waited for a busy page, and so may the second tap of a pair. */
+const LATE_MS = 100;
+
 /** Where the button stands that a finger or the mouse has pressed; a key (`detail` 0) has no place. */
 export function pressedPlace(event: MouseEvent): DOMRect | null {
   if (event.detail === 0) return null;
@@ -54,8 +57,9 @@ const AWAKE = (): void => {};
 let wake = AWAKE;
 let forgetting: ReturnType<typeof setTimeout> | undefined;
 
-/** When the finger came down whose click is on its way. */
+/** When the finger came down whose click is on its way, and whether another one lay there then. */
 let downAt: number | null = null;
+let besideAnother = false;
 
 /** The screens still on the page, and the one just tapped on. */
 function liveScreens(tapped: HTMLElement): HTMLElement[] {
@@ -71,6 +75,24 @@ function forgetTap(): void {
   last = null;
   wake = AWAKE;
   dropGoneScreens();
+}
+
+function forgetLater(): void {
+  const due = performance.now() + FORGET_MS;
+  forgetting = setTimeout(() => {
+    if (performance.now() - due > LATE_MS) forgetLater();
+    else forgetTap();
+  }, FORGET_MS);
+}
+
+/** From the next picture on the child sees what `tap` has brought up. */
+function noteWhenDrawn(tap: Tap): void {
+  tap.drawnAt = Number.POSITIVE_INFINITY;
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      tap.drawnAt = performance.now();
+    }),
+  );
 }
 
 /**
@@ -93,7 +115,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
     'pointerdown',
     (event: PointerEvent) => {
       // Beside a finger that lies still Safari can stamp this one with the time of that one.
-      downAt = event.isPrimary === false ? performance.now() : event.timeStamp;
+      besideAnother = event.isPrimary === false;
+      downAt = besideAnother ? performance.now() : event.timeStamp;
     },
     true,
   );
@@ -142,12 +165,11 @@ export function restDoubleTaps(screen: HTMLElement): void {
       wake();
       const shown = () => liveScreens(screen);
       last = tapOn(event, cameDown, screen, button, shown());
+      if (besideAnother) noteWhenDrawn(last);
       wake = markWhatRests(shown, last, DOUBLE_TAP_MS);
       clearTimeout(forgetting);
       // Counted from when the page is free again: leaving a level can keep it busy for that long.
-      forgetting = setTimeout(() => {
-        forgetting = setTimeout(forgetTap, FORGET_MS);
-      });
+      forgetting = setTimeout(forgetLater);
     },
     true,
   );

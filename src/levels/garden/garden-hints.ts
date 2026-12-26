@@ -33,6 +33,7 @@ function sumHint(rung: HintRung, a: number, b: number): HintSpec {
     const [from, more] = [Math.max(a, b), Math.min(a, b)];
     if (rung === 2) return spec('hintSumJoin', { a, b });
     if (rung === 3) return spec('hintSumCountOn', { from, more });
+    if (more === 1) return spec('hintNextNumber', { from });
     const row = Array.from({ length: more }, (_, i) => from + i);
     return spec('hintCount', { sequence: [...row, '?'].join(', ') });
   }

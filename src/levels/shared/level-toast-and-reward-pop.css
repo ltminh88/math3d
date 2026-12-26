@@ -130,8 +130,8 @@
   }
 }
 /* Beside a panel with a picture: no wider than the card of the words (level-panels-ipad-cards.css). */
-@media (min-width: 1000px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px),
-  (min-width: 1200px) and (max-height: 760px) {
+@media (min-width: 1000px) and (min-height: 560px) and (max-height: 829px),
+  (min-width: 1200px) and (max-height: 559px) {
   .game-shell.in-level:has(.cave-guide, .market-guide, .workshop-guide, .garden-scene > svg) .toast,
   .game-shell.in-level:has(.numberfort-scene > svg) .toast {
     max-width: max(220px, calc(100vw - 828px));
@@ -169,7 +169,7 @@
 body:has(#toast:not([hidden])) .level-layer :is(.island-guide, .look-guide) {
   visibility: hidden;
 }
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 700px) and (min-height: 521px) {
   .game-shell.in-level:has(.english-panel--asking) .toast {
     top: calc(max(16px, env(safe-area-inset-top)) + 48px);
     right: max(12px, env(safe-area-inset-right));
@@ -177,6 +177,12 @@ body:has(#toast:not([hidden])) .level-layer :is(.island-guide, .look-guide) {
     width: auto;
     max-width: none;
     padding: 8px 14px;
+  }
+}
+/* On a small tablet it is a card of 400 px at the right side. */
+@media (min-width: 761px) and (max-width: 999px) and (min-height: 521px) and (max-height: 599px) {
+  .game-shell.in-level:has(.english-panel--asking) .toast {
+    max-width: calc(100vw - 440px);
   }
 }
 @media (orientation: landscape) and (min-width: 1101px),

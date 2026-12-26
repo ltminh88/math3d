@@ -23,13 +23,23 @@ const FRAMES = [
     [1280, 650],
   ],
 ] as const;
+/** iPads: there the cave's sentences make the highest card, and in English they are longest. */
+const IPADS = [
+  [1024, 661],
+  [1024, 768],
+  [1133, 670],
+  [1210, 790],
+] as const;
 const ENGLISH_FRAMES = [
   [375, 667],
   [412, 839],
   [601, 1007],
   [768, 1024],
   [834, 1194],
+  [680, 560],
+  [761, 521],
   [844, 390],
+  [853, 533],
   [962, 601],
   [1024, 694],
   [1133, 637],
@@ -37,7 +47,10 @@ const ENGLISH_FRAMES = [
   [1280, 720],
   [1366, 1024],
 ] as const;
-const NOTICE = 'Hôm nay bạn đã chơi phần này nhiều lần rồi. Lần này chơi để ôn, không có xu nhé.';
+const NOTICES = {
+  vi: 'Hôm nay bạn đã chơi phần này nhiều lần rồi. Lần này chơi để ôn, không có xu nhé.',
+  en: 'You have played this part many times today. This time is practice only, no coins.',
+};
 
 /** Puts the notice and the reward up over every question (or over the one in hand). */
 async function coversInPage({
@@ -98,19 +111,24 @@ async function coversInPage({
   return { looks, covers: [...covers].slice(0, 10) };
 }
 
-for (const level of ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS])
-  for (const frames of FRAMES) {
+const LEVELS = ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS];
+for (const [level, lang, lots] of [
+  ...LEVELS.map((level) => [level, 'vi', FRAMES] as const),
+  ['cave', 'en', [IPADS]] as const,
+])
+  for (const frames of lots) {
     const sizes = frames.map((frame) => frame.join('x')).join(', ');
-    test(`${level}: neither a notice nor the reward covers a question at ${sizes}`, async ({
+    test(`${level}, ${lang}: neither a notice nor the reward covers a question at ${sizes}`, async ({
       page,
     }, info) => {
       test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
-      await openLevel(page, level, 'vi');
+      await openLevel(page, level, lang);
       const everyQuestion = STEP_CARD_LEVELS.some((name) => name === level);
       for (const [width, height] of frames) {
         await page.setViewportSize({ width, height });
         await page.waitForTimeout(400);
-        const { looks, covers } = await page.evaluate(coversInPage, { level, words: NOTICE });
+        const words = NOTICES[lang];
+        const { looks, covers } = await page.evaluate(coversInPage, { level, words });
         expect(looks, 'questions looked at').toBeGreaterThan(everyQuestion ? 20 : 0);
         expect.soft(covers, `${width}x${height}`).toEqual([]);
       }
@@ -141,7 +159,7 @@ for (const level of ['island', 'look'])
             return `the notice stands at ${Math.round(a.left)}..${Math.round(a.right)}`;
           return across > 0 && down > 0 ? `${Math.round(across)}x${Math.round(down)} covered` : '';
         },
-        { words: NOTICE, panelClass: `.${level}-panel` },
+        { words: NOTICES.vi, panelClass: `.${level}-panel` },
       );
       if (fault) faults.push(`${width}x${height}: ${fault}`);
     }
