@@ -3,7 +3,8 @@
    neither query, a low window included. Long lists still scroll inside the dialog; this sheet only
    keeps text at least 13 px, controls finger-sized, and cards clear of a notch. The dialog and the
    picker are named by their id where the sheet of what they hold is loaded later than this one. */
-@media (max-width: 700px), (max-height: 520px) and (max-width: 1000px) {
+@media (max-width: 700px), (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   #dialog {
     /* Beside a notch nothing is left free but the notch: practice questions need the width. */
     max-width: calc(100vw - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right)));
@@ -77,7 +78,8 @@
 
 /* Phones held sideways: compact rows so settings and the profile cards need far less scrolling.
    Headings and the faces of the children are smaller too, small words and buttons are not. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   #dialog:has(.settings-row),
   #dialog:has(.shop-panel) {
     padding: 18px 22px;

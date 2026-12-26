@@ -1,13 +1,11 @@
-/* Read-and-answer and picture fill on a low, narrow frame (a phone in
-   either orientation, a short desktop window): the panel is far shorter
-   than the full screen, so both cards go compact, like the other kinds,
-   and every state (asking, after a wrong tap, solved or revealed with
-   the gloss) fits without scrolling. Choice cells and the prompt picture
-   stay at least 64 px, every other button at least 44 px, and no text
-   goes under 13 px. A tall frame (tablet in portrait) and a wide,
-   tall-enough one (tablet in landscape) keep the regular size: there is
-   room, and shrinking there only makes it worse. Loaded after the shared
-   widget sheets and the phone-landscape sheet. */
+/* Read-and-answer and picture fill on a low, narrow frame (a phone in either orientation, a
+   short desktop window): the panel is far shorter than the full screen, so both cards go
+   compact, like the other kinds, and every state (asking, after a wrong tap, solved or revealed
+   with the gloss) fits without scrolling. Choice cells and the prompt picture stay at least 64
+   px, every other button at least 44 px, and no text goes under 13 px. A tall frame (tablet in
+   portrait) and a wide, tall-enough one (tablet in landscape) keep the regular size: there is
+   room, and shrinking there only makes it worse. Loaded after the shared widget sheets and the
+   phone-landscape sheet. */
 @media (max-height: 799px), (max-height: 900px) and (max-width: 999px) {
   .english-panel--asking
     .english-run:has(
@@ -102,12 +100,12 @@
   }
 }
 
-/* Phone landscape: the docked panel is only ~340 px tall, so the card
-   goes two columns — the text (or the picture and sentence) on the left,
-   the choices stacked on the right — instead of one tall column whose
-   choices slide under the feedback and footer. The gloss stays one
-   wrapped line under both columns. */
-@media (max-height: 520px) and (max-width: 1000px) {
+/* Phone landscape: the docked panel is only ~340 px tall, so the card goes two columns — the text
+   (or the picture and sentence) on the left, the choices stacked on the right — instead of one tall
+   column whose choices slide under the feedback and footer. The gloss stays one wrapped line under
+   both columns. */
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking
     .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"]) {
     display: grid;

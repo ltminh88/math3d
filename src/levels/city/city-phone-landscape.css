@@ -1,6 +1,7 @@
 /* City on phones held sideways: the question and what is said about it on the left, the answers on
    the right. The dock is in math-panel-landscape.css. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* The street has the room left of the panel, 268 px on the narrowest phones. The zoom buttons
      stood in front of the houses there and hid windows the child has to count, so they stand beside
      the leave button, and the guide runs over the whole width under both. */

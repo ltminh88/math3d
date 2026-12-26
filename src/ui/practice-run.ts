@@ -21,7 +21,12 @@ import { onDialogClosed } from './on-dialog-closed';
 import { renderEnglishItemStep } from './practice-run-english-step';
 import { renderQuizItemStep } from './practice-run-quiz-step';
 import { renderSkillItemStep } from './practice-run-skill-step';
-import type { PracticeRunState, StartPracticeRunOptions } from './practice-run-types';
+import {
+  dailyFinishOf,
+  lastQuestionAnswered,
+  type PracticeRunState,
+  type StartPracticeRunOptions,
+} from './practice-run-types';
 import { commitDailyAnswers } from './progress-sync';
 import { openReplayPayGate } from './replay-pay-gate';
 import { trp } from './replay-pay-strings';
@@ -33,9 +38,7 @@ export type { PracticeRunEarnings, PracticeRunState } from './practice-run-types
 let run: PracticeRunState | null = null;
 
 /** The current run, or null. */
-export function currentPracticeRun(): PracticeRunState | null {
-  return run;
-}
+export const currentPracticeRun = (): PracticeRunState | null => run;
 
 export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunState {
   const snapshot = opts.store.getSnapshot();
@@ -63,6 +66,9 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     kind: opts.kind,
     titleFor: opts.titleFor,
     alreadyCounted: opts.alreadyCounted ?? false,
+    dailyDay: opts.dailyDay,
+    answeredCurrent: false,
+    countFinish: opts.countFinish,
     onFinish: opts.onFinish,
     testHook: opts.testHook,
     startNote: replay.tier === 'none' ? trp('noCoinsStart') : null,
@@ -91,7 +97,8 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // the coins (5 / 2 / 0).
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
-  keepRunInHand(run.batch.soFar());
+  run.answeredCurrent = true;
+  keepRunInHand(run.batch.soFar(), dailyFinishOf(run));
   void run.replay.played();
   if (outcome.correct) {
     if (outcome.firstTry) run.firstTryCount += 1;
@@ -118,6 +125,7 @@ const callbacks = { onAnswered, onNext, onLeave: () => void leaveRun() };
 
 function renderItem(): void {
   if (!run) return;
+  run.answeredCurrent = false;
   const { keys, index } = run;
   const key = keys[index] as FactKey;
   const title = run.titleFor(index, keys.length);
@@ -146,8 +154,8 @@ async function finishRun(closed = false): Promise<void> {
   done.committed = true;
   done.replay.end();
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
-  // the caller's onFinish adds only its own finish reward and screen.
-  await commitDailyAnswers(done.batch.finish());
+  // the caller adds only its own finish reward (countFinish) and screen (onFinish).
+  await commitDailyAnswers(done.batch.finish(), done.countFinish);
   done.onFinish({
     coins: done.earnedCoins,
     eCoins: done.earnedECoins,
@@ -163,7 +171,7 @@ async function finishRun(closed = false): Promise<void> {
  * question already has its result, closing counts as finishing, screen aside. */
 async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
-  if (run.batch.size >= run.keys.length) return finishRun(true);
+  if (lastQuestionAnswered(run)) return finishRun(true);
   run.committed = true;
   const { batch, current } = run;
   const missed = current?.missed() ?? null;

@@ -2,7 +2,8 @@
    everyone got, so in these rounds the panel is only as high as its words and keys, and the
    clearing shows above it (forest-framing.ts moves the view there). A fact family needs no
    clearing: its panel keeps the full height. The dock itself is in math-panel-landscape.css. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
     top: auto;
     max-height: calc(100% - max(12px, env(safe-area-inset-bottom)) - 6px);
@@ -33,6 +34,14 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto;
     grid-template-areas: "prompt feedback" "question next";
+  }
+}
+
+/* A small tablet has the height to keep a place for the hint before it opens, so the keys stay under
+   the child's finger. On a phone that line would come off the clearing. */
+@media (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]):not(.answered) {
+    grid-template-rows: auto auto minmax(35px, auto) auto;
   }
 }
 

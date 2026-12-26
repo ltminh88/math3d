@@ -22,7 +22,10 @@
   stroke: none;
 }
 
-@media (max-height: 520px) and (max-width: 1000px), (max-width: 700px) and (min-height: 521px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
+  (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (max-height: 640px),
+  (max-width: 700px) and (min-height: 521px) {
   /* Both shapes of a question stand side by side in one scale, however little room the words
      leave. */
   .level-layer .workshop-board > .workshop-tiles {
@@ -67,6 +70,24 @@
   .level-layer .workshop-tiles__tools .workshop-place-row {
     flex: none;
     padding-inline: 10px;
+  }
+}
+
+/* A picture of the tiles is content with half of a wide, low panel. The questions beside it took
+   two lines each, and the third one's answers ended below the edge. The height they need now goes
+   to the tiles as well: at a square of 18 px a finger hit its neighbour. The panel is named twice
+   to outweigh ipad-hint-above-the-keys.css. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 640px
+  ) {
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: minmax(0, calc(50% - 8px)) max-content minmax(0, 1fr);
+  }
+  .level-layer .workshop-panel > .workshop-board-host {
+    align-self: start;
+  }
+  .level-layer .workshop-board > .workshop-tiles {
+    grid-template-rows: auto minmax(min(calc(var(--rows) * 40px), 168px), 1fr) auto;
   }
 }
 

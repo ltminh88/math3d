@@ -3,6 +3,7 @@
 // light up and the walk is written as a sum the child finishes. A wall side has no fence.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { createUiButton } from '../../ui/kit/ui-button';
+import { type FenceLine, nearestFenceSide } from './nearest-fence-side';
 import { fenceSides, WorkshopFenceWalk } from './workshop-fence-walk';
 import {
   fenceLabelPoint,
@@ -27,6 +28,14 @@ export function sideText(scene: GeoScene, length: number, known: boolean): strin
   return known ? `${length} ${unit}` : '?';
 }
 
+/** Where on the picture a finger or the mouse came down; null when there is no such place. */
+function placeOnPicture(svg: SVGSVGElement, e: MouseEvent): Pt | null {
+  const toPicture = e.detail > 0 ? svg.getScreenCTM?.()?.inverse() : undefined;
+  if (!toPicture) return null;
+  const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(toPicture);
+  return [x, y];
+}
+
 export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView {
   const element = document.createElement('div');
   element.className = 'workshop-fence';
@@ -38,6 +47,7 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
   line.className = 'workshop-walk';
   line.setAttribute('aria-live', 'polite');
   const sides: SVGGElement[] = [];
+  const lines: FenceLine[] = [];
 
   const render = (): void => {
     walk.sides.forEach((_, i) => {
@@ -64,14 +74,18 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
       g.setAttribute('aria-label', side.known ? ws('side', { len: text }) : ws('sideUnknown'));
-      const go = () => {
-        if (walk.walk(i)) render();
+      lines.push({ side: i, from: a, to: b });
+      const go = (chosen: number) => {
+        if (walk.walk(chosen)) render();
       };
-      g.addEventListener('click', go);
+      g.addEventListener('click', (e) => {
+        const place = placeOnPicture(svg, e);
+        go(place ? nearestFenceSide(place, lines, i) : i);
+      });
       g.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
         e.preventDefault();
-        go();
+        go(i);
       });
     }
     g.append(sideLabel(outline, i, text, fenceLabelPoint(scene, outline, i)));

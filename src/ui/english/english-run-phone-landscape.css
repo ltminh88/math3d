@@ -7,7 +7,8 @@
    listen on the left, the answers on the right, the gloss on one line below; the tall
    kinds (listed below) keep one column. Loaded after english-widgets.css
    (same specificity wins later). Daily practice has no asking class, so it is unaffected. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

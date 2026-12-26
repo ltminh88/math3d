@@ -20,6 +20,36 @@
   }
 }
 
+/* Wider, and as low as a laptop's window under all its bars: a clock of 300 px pushed the end of a
+   hint out by up to 29 px. */
+@media (min-width: 1190px) and (max-height: 639px) {
+  .level-layer .market-scene svg {
+    max-height: 250px;
+  }
+}
+
+/* Windows under 640 px of height: a laptop's under all its bars, an eight-inch Android tablet's
+   under Chrome's. The line about the keys gives its row away (the keys work without it), and the
+   four sentences of the cave stand closer together, in a panel that reaches up to the progress
+   card; with a hint open the last of them ran out by up to 41 px. The panel is named twice to
+   outweigh level-panels-ipad-cards.css. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 639px
+  ) {
+  .level-layer :is(.garden-keys, .numberfort-keys, .market-keys, .workshop-keys, .cave-keys) {
+    display: none;
+  }
+  .level-layer .cave-panel.cave-panel {
+    max-height: calc(100% - 78px);
+  }
+  .level-layer .cave-panel .kit-multi {
+    gap: 6px;
+  }
+  .level-layer .cave-card .kit-step-card__story {
+    margin-bottom: 0;
+  }
+}
+
 /* The 744x1133 mini in portrait: the workshop panel docks at the bottom capped
    at 62% of the height and the uncapped ladder picture (269 px) pushed the
    hint and wrong states past it. Cap the picture on narrow tall portrait

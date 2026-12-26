@@ -89,7 +89,8 @@
 /* Phones held sideways: docked like the levels' own panels (math-panel-landscape.css). Title,
    story, hint, feedback and the next button on the left, the steps on the right. A notch pushes
    the leave button in, so the panel starts from the same edge. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer .reasoning-round {
     top: max(12px, env(safe-area-inset-top));
     right: max(12px, env(safe-area-inset-right));
@@ -173,14 +174,14 @@
     gap: 7px;
     padding-inline: 10px;
   }
-  /* The field's guide and zoom buttons are placed around its own, narrower panel. Here they share the
-     column beside it: the card under the way out, the buttons at the foot, where no other card is. */
-  .level-layer:has(.reasoning-round) .field-speech {
+  /* The guide, and the field's zoom buttons, are placed around the levels' own panels. Here they share
+     the column beside it: the card under the way out, the buttons at the foot, where no other card is. */
+  .level-layer:has(.reasoning-round) :is(.field-speech, .forest-guide, .city-guide, .tower-guide) {
     width: 168px;
   }
   .level-layer:has(.field-panel):has(.reasoning-round) .level-zoom {
     top: auto;
-    left: calc(12px + var(--notch-left));
+    left: calc(12px + var(--notch-left, 0px));
     bottom: max(12px, env(safe-area-inset-bottom));
   }
 }

@@ -21,6 +21,8 @@
 }
 #dialog-content .english-picture-emoji {
   display: block;
+  /* A block with a width of its own would stand at the left edge, not over the answers. */
+  margin-inline: auto;
   line-height: 1;
 }
 
