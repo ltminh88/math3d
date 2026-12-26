@@ -272,7 +272,7 @@ test('the same digit twice in a hurry is two digits of the PIN', async ({ page }
   await waitForStoreBoot(page);
   await page.waitForFunction(() => '__game' in window);
   await page.evaluate(() => window.__game?.seedProgress({ eCoins: 5000 }));
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
   await page.locator('#play').tap();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.locator('#open-shop').tap();

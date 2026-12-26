@@ -32,7 +32,7 @@ test('a pending gift with no PIN on the device sets one twice, then goes to Đã
   await press(page.locator('#play'));
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.evaluate(() => window.__game?.seedProgress({ eCoins: 5000 }));
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
   await press(page.locator('#open-shop'));
   await waitDialogSettled(page);
   await press(page.locator('#shop-tab-rewards'));

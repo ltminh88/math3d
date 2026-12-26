@@ -3,6 +3,7 @@
 // buy with T, and the wallet line shows both coins. E is seeded through the test hook
 // (the earning split itself is covered by unit tests at the recorder/batch/bonus layers).
 import { type Page, test } from '@playwright/test';
+import { formatNumber } from '../../src/numbers/numbers-format';
 import {
   expect,
   SLOW_TEST_MS,
@@ -39,10 +40,10 @@ async function startWithCoins(page: Page, coins: number, eCoins: number): Promis
   await page.goto('/');
   await waitForStoreBoot(page);
   await page.waitForFunction(() => '__game' in window);
-  await expect(page.locator('#coins')).toHaveText(String(coins));
+  await expect(page.locator('#coins')).toHaveText(formatNumber(coins));
   if (eCoins > 0) {
     await page.evaluate((e) => window.__game?.seedProgress({ eCoins: e }), eCoins);
-    await expect(page.locator('#ecoins')).toHaveText(String(eCoins));
+    await expect(page.locator('#ecoins')).toHaveText(formatNumber(eCoins));
   }
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
@@ -65,8 +66,8 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await openRewardsTab(page);
 
   await expect(page.locator('[data-card^="reward-"]')).toHaveCount(6);
-  await expect(page.locator('#shop-wallet')).toContainText('1000 xu T');
-  await expect(page.locator('#shop-wallet')).toContainText('5000 xu E');
+  await expect(page.locator('#shop-wallet')).toContainText('1 000 xu T');
+  await expect(page.locator('#shop-wallet')).toContainText('5 000 xu E');
 
   await card(page, 'reward-gift-20k').locator('[data-action="ask"]').click();
   // No parent PIN yet: a parent sets one (twice) before the buy, then ask again.
@@ -81,8 +82,8 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await expect(parentCard).toContainText('Cho bố mẹ xem nhé!');
   await expect(parentCard).toContainText('Một món quà 20 000đ');
   await expect(parentCard).toContainText(new Date().toLocaleDateString('vi-VN'));
-  await expect(page.locator('#ecoins')).toHaveText('2000');
-  await expect(page.locator('#coins')).toHaveText('1000');
+  await expect(page.locator('#ecoins')).toHaveText('2 000');
+  await expect(page.locator('#coins')).toHaveText('1 000');
   await expect(page.locator('.shop-reward-limit')).toContainText('Tuần sau mới đổi tiếp được');
   // No reward can be asked for any more this week.
   await expect(card(page, 'reward-mario-1h').locator('[data-action="ask"]')).toHaveCount(0);
@@ -99,7 +100,7 @@ test('a real reward buys with E, shows the parent card, and the week is used up'
   await expect(page.locator('.shop-reward-limit')).toContainText('Tuần sau mới đổi tiếp được');
   // R221.3: the parent card survives the reload — the stored week record says what was bought.
   await expect(page.locator('.reward-parent-card')).toContainText('Một món quà 20 000đ');
-  await expect(page.locator('#ecoins')).toHaveText('2000');
+  await expect(page.locator('#ecoins')).toHaveText('2 000');
   expect(errors).toEqual([]);
 });
 

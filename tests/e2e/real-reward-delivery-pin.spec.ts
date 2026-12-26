@@ -18,7 +18,7 @@ async function playWithE(page: Page, press: Press): Promise<void> {
   await press(page.locator('#play'));
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.evaluate(() => window.__game?.seedProgress({ eCoins: 5000 }));
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
 }
 
 async function openRewards(page: Page, press: Press, opener = '#open-shop'): Promise<void> {
