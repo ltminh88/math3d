@@ -57,6 +57,8 @@ export interface NumberPad {
   element: HTMLElement;
   getDigits(): string;
   clear(): void;
+  /** Empties the display after a wrong number and shows that number struck through in it. */
+  markTried(value: number): void;
   destroy(): void;
 }
 
@@ -82,10 +84,26 @@ export function createNumberPad(options: NumberPadOptions, doc: Document = docum
     );
   };
 
+  // Drawn by the style sheet from an attribute: the display's own text stays empty.
+  let tried = '';
+  const showTried = (value: string) => {
+    if (value === tried) return;
+    tried = value;
+    display.setAttribute('data-tried', value);
+  };
+
+  const clear = () => {
+    digits = '';
+    showTried('');
+    render();
+    options.onChange?.(digits);
+  };
+
   const press = (key: PadKey) => {
     const result = applyPadKey(digits, key, maxDigits);
     if (result.digits !== digits) {
       digits = result.digits;
+      showTried('');
       render();
       options.onChange?.(digits);
       announce(digits ? tk('answerValue', { value: digits }) : tk('answerEmpty'), doc);
@@ -139,10 +157,10 @@ export function createNumberPad(options: NumberPadOptions, doc: Document = docum
   return {
     element,
     getDigits: () => digits,
-    clear: () => {
-      digits = '';
-      render();
-      options.onChange?.(digits);
+    clear,
+    markTried: (value) => {
+      clear();
+      showTried(String(value));
     },
     destroy: () => {
       abort.abort();

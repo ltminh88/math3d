@@ -1,4 +1,4 @@
-// Settings dialog (sound/music switches, progress summary, save, save-code export, menu, reset)
+// Settings dialog (sound/music switches, progress summary, save, save codes, menu, reset)
 // and the reset confirmation. Also wires the top-bar sound button and the jump/zoom buttons.
 // Sound and music live in the app settings store; progress in the game store.
 import { appSettings } from '../store/app-settings';
@@ -8,21 +8,34 @@ import { defaultProgressView, gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { forgetLastArea, lastAreaResetDidNotLand } from './last-area-game-hooks';
+import { mathAllowed } from './learner-landing';
 import { returnToMenu } from './menu-language-start';
 import { openProfilePicker } from './profile-picker';
 import { tp } from './profile-picker-strings';
 import { connectedStore, factCountsView, flushProgress, replaceAllProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
-import { openSaveCodeExport } from './save-code-dialog';
+import { openSaveCodeExport, openSaveCodeImport } from './save-code-dialog';
 import { ts } from './save-code-strings';
 import { showToast } from './toast-and-persist';
+
+/**
+ * "Xuất mã lưu", and beside it "Nhập mã lưu" for the child who opens on the English home: the
+ * start screen, where the other child enters a code, never shows for them.
+ */
+function saveCodeButtonsHtml(): string {
+  const button = (id: string, label: string): string =>
+    `<button id="${id}" class="secondary wide">${icon('save')} ${label}</button>`;
+  const out = button('export-save-code', ts('exportButton'));
+  if (mathAllowed()) return out;
+  return `<div class="settings-save-codes">${out}${button('settings-enter-save-code', ts('importButton'))}</div>`;
+}
 
 function settingsBodyHtml(): string {
   const { sound, music } = appSettings.get();
   const stats = Object.values(factCountsView());
   const attempts = stats.reduce((sum, stat) => sum + stat.attempts, 0);
   const correct = stats.reduce((sum, stat) => sum + stat.correct, 0);
-  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div><div class="progress-summary"><span><strong>${gameState.progress.xp}</strong>XP tích lũy</span><span><strong>${attempts}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button><button id="export-save-code" class="secondary wide">${icon('save')} ${ts('exportButton')}</button><button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button><button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
+  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div><div class="progress-summary"><span><strong>${gameState.progress.xp}</strong>XP tích lũy</span><span><strong>${attempts}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button>${saveCodeButtonsHtml()}<button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button><button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
 }
 
 /** Wipes progress: fresh profile, bridge reset, player back at the start, back to the menu. */
@@ -82,6 +95,8 @@ export function openSettings(): void {
     });
   };
   byId('export-save-code').onclick = () => void openSaveCodeExport();
+  const enterCode = document.getElementById('settings-enter-save-code');
+  if (enterCode) enterCode.onclick = () => openSaveCodeImport();
   byId('switch-player').onclick = () => {
     returnToMenu();
     void openProfilePicker();
