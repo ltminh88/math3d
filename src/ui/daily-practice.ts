@@ -14,7 +14,7 @@ import type { FactStat } from '../learning/learning-types';
 import { DAILY_PLAY_KEY } from '../learning/replay-pay';
 import { runStartSeeds } from '../learning/run-start-seed';
 import { isLevelRunning } from '../levels/shared/level-gates';
-import type { GameStore } from '../store/game-store-api';
+import type { DailyRunCommit, GameStore } from '../store/game-store-api';
 import { activeLearner } from './active-learner';
 import { finishScreenHtml } from './daily-finish-screen';
 import { td } from './daily-practice-strings';
@@ -102,6 +102,7 @@ export function openDailyPractice(): void {
 function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: number): void {
   const snapshot = store.getSnapshot();
   const alreadyCounted = dailyCountedToday(snapshot.daily, today);
+  let day: DailyRunCommit | undefined;
   startPracticeRun({
     store,
     keys,
@@ -112,7 +113,15 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
     alreadyCounted,
     dailyDay: today,
     lastRun: lastRunItems.begin(`${snapshot.profile.id}:daily`),
-    onFinish: (earned) => void finishDailyRun(store, today, earned),
+    // The answers and the day may only be written at a later try: the coins are shown when the
+    // day is counted, not when the run ends.
+    countFinish: async (s) => {
+      day = await s.commitDailyRun(today);
+      if (!day.counted) return;
+      gameState.progress.coins += DAILY_FINISH_COINS;
+      refreshHud();
+    },
+    onFinish: (earned) => showDailyFinish(store, day, earned),
     testHook: {
       install: installDailyTestHook,
       remove: () => {
@@ -122,25 +131,13 @@ function startDailyRun(store: GameStore, keys: FactKey[], today: number, seed: n
   });
 }
 
-async function finishDailyRun(
+/** `day`: how the finished set counted; absent when it could not be written (yet). */
+function showDailyFinish(
   store: GameStore,
-  today: number,
+  day: DailyRunCommit | undefined,
   earned: PracticeRunEarnings,
-): Promise<void> {
-  let daily = store.getSnapshot().daily;
-  let counted = false;
-  try {
-    const commit = await store.commitDailyRun(today);
-    daily = commit.daily;
-    counted = commit.counted;
-  } catch (err) {
-    console.error('Saving daily progress failed', err);
-    showToast('Trình duyệt chưa cho phép lưu. Tiến trình chỉ được giữ trong lần chơi này.');
-  }
-  if (counted) {
-    gameState.progress.coins += DAILY_FINISH_COINS;
-    refreshHud();
-  }
+): void {
+  const { daily, counted } = day ?? { daily: store.getSnapshot().daily, counted: false };
   // Closed after the last answer: counted as above, but no finish screen over
   // whatever the child opened next — one toast line instead, only when it paid.
   if (earned.closed) {

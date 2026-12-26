@@ -155,9 +155,8 @@ async function finishRun(closed = false): Promise<void> {
   run.committed = true;
   const { batch, walk, store } = run;
   const unchecked = walk.unchecked();
-  await commitDailyAnswers(batch.finish());
-  // The check is done: stamp the time and save the probes it could not fit,
-  // so the next check (14+ days later) puts them first.
+  // The check is done: stamp the time and save the probes it could not fit, so the next check
+  // (14+ days later) puts them first. Before the answers: the run's kept record goes with them.
   const settings = appSettings.get();
   appSettings.update(
     quickCheckPatch(settings, store.getSnapshot().profile, {
@@ -165,6 +164,7 @@ async function finishRun(closed = false): Promise<void> {
       pending: unchecked.map((p) => p.id),
     }),
   );
+  await commitDailyAnswers(batch.finish());
   if (!closed) showQuickCheckFinish(store);
 }
 
