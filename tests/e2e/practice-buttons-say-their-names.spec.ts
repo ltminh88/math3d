@@ -31,13 +31,17 @@ for (const lang of ['vi', 'en'])
         expect(name.length).toBeGreaterThan(5);
         await expect(button.locator('span'), `${phone.width} px`).toBeVisible();
         await expect(button.locator('span')).toHaveText(name);
-        expect(
-          await button.evaluate((el) => ({
-            cut: el.scrollWidth > el.clientWidth,
-            lines: el.querySelector('span')?.getClientRects().length,
-          })),
-          `${id} at ${phone.width} px`,
-        ).toEqual({ cut: false, lines: 1 });
+        const words = await button.evaluate((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el.querySelector('span') as Element);
+          const box = el.getBoundingClientRect();
+          const lines = [...range.getClientRects()];
+          return {
+            lines: new Set(lines.map((line) => Math.round(line.top))).size,
+            inside: lines.every((line) => line.left >= box.left && line.right <= box.right),
+          };
+        });
+        expect(words, `${id} at ${phone.width} px`).toEqual({ lines: 1, inside: true });
       }
     }
   });

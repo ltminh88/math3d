@@ -1,16 +1,22 @@
-/* The stage list on a phone: the panel itself stops scrolling, so the gate
+/* A place with a gate on a phone: the panel itself stops scrolling, so the gate
    switches and the enter button cannot be pushed off its top edge. Places
    become one sideways row, the blurb steps aside, and the stage list takes the height that
-   is left and scrolls on its own — one scroller, not one inside another.
-   Wider and taller screens keep the panel they had. */
-@media (max-width: 700px), (max-height: 480px) and (orientation: landscape) {
-  #world-map .map-panel:has(.map-replay-list) {
-    height: min(82dvh, calc(100dvh - 84px), 560px);
+   is left and scrolls on its own — one scroller, not one inside another. A gate still shut has
+   no stages: the same panel says how to open it, so the row stays under the finger.
+   Other screens keep the panel they had, a phone under 720 px of width held sideways too: its
+   map stands above a sheet that has no room for stages. `STAGE_PANEL` in the script asks for the
+   same screens. */
+@media (max-width: 700px) and (orientation: portrait),
+  (max-height: 480px) and (min-width: 720px) and (orientation: landscape) {
+  /* The map is fitted above the lower half of the screen (`computeWorldMapView`). On a low phone
+     that half shows one stage or none: there the panel covers the foot of the map. */
+  #world-map .map-panel:has(.map-gate) {
+    height: max(50dvh - 16px, 356px);
     gap: 8px;
-    max-height: none;
+    max-height: calc(100dvh - 84px);
     overflow: hidden;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-regions {
+  #world-map .map-panel:has(.map-gate) .map-regions {
     display: flex;
     flex: none;
     flex-direction: row;
@@ -19,42 +25,59 @@
     padding-bottom: 2px;
     scrollbar-width: none;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-region {
+  /* Both rows fade out at the right: they go on, also where the last button in sight is a whole
+     one. Their padding lets the last of all stand clear of it. */
+  #world-map .map-panel:has(.map-gate) :is(.map-regions, .map-level-switches) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  #world-map .map-panel:has(.map-gate) .map-region {
     flex: none;
     min-height: 44px;
     padding: 5px 8px;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-region-icon {
+  #world-map .map-panel:has(.map-gate) .map-region-icon {
     width: 32px;
     height: 32px;
     font-size: 17px;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-region strong {
+  #world-map .map-panel:has(.map-gate) .map-region strong {
     font-size: 13px;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-detail {
+  /* A name alone leaves room for the edge of the next place. */
+  #world-map .map-panel:has(.map-gate) .map-region :is(small, em) {
+    display: none;
+  }
+  #world-map .map-panel:has(.map-gate) .map-detail {
     display: grid;
     flex: 1;
     grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
     padding: 10px;
     gap: 6px 8px;
     min-height: 0;
     overflow: hidden;
   }
-  /* The blurb would only take rows from the stages; the place name stays,
-     beside the enter button, so a tap on the map says where it landed. */
-  #world-map .map-panel:has(.map-replay-list) .map-detail > p:not(.map-gate, .map-replay-title) {
+  #world-map .map-panel:has(.map-replay-list) .map-detail {
+    grid-template-rows: auto auto 1fr;
+  }
+  #world-map .map-panel:has(.map-gate) .map-detail > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  /* These would only take rows from the stages: the blurb, the gate's line and the title repeat
+     what the block's title and its rows say. The place name stays, beside the enter button, so
+     a tap on the map says where it landed. */
+  #world-map .map-panel:has(.map-replay-list) .map-detail > p {
     display: none;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-detail > strong {
+  #world-map .map-panel:has(.map-gate) .map-detail > strong {
     grid-column: 1;
     grid-row: 1;
     align-self: center;
     min-width: 0;
     line-height: 1.15;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-level-switches {
+  #world-map .map-panel:has(.map-gate) .map-level-switches {
     grid-column: 1 / -1;
     grid-row: 2;
     min-width: 0;
@@ -65,88 +88,56 @@
     padding-bottom: 2px;
     scrollbar-width: none;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-level-switch {
+  #world-map .map-panel:has(.map-gate) .map-level-switch {
     flex: none;
     white-space: nowrap;
   }
-  /* The gate state line repeats what the block title and rows already say. */
-  #world-map .map-panel:has(.map-replay-list) .map-gate {
-    display: none;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-replay-title {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    align-self: center;
-    margin: 0;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-enter {
+  #world-map .map-panel:has(.map-gate) .map-enter {
     grid-column: 2;
     grid-row: 1;
     margin-top: 0;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-replay-list {
+  #world-map .map-panel:has(.map-gate) .map-replay-list {
     grid-column: 1 / -1;
-    grid-row: 4;
+    grid-row: 3;
+    gap: 4px;
     min-height: 0;
     max-height: 400px;
     margin-top: 0;
   }
-  #world-map .map-panel:has(.map-replay-list) .map-replay-stage small {
+  #world-map .map-panel:has(.map-gate) .map-stage-block {
+    gap: 2px;
+  }
+  #world-map .map-panel:has(.map-gate) .map-stage-block-title {
+    margin-top: 2px;
+  }
+  /* A stage still shut says in a second line how to open it: 45 px high instead of 54. */
+  #world-map .map-panel:has(.map-gate) .map-replay-stage {
+    padding-block: 4px;
+    line-height: 1.2;
+  }
+  #world-map .map-panel:has(.map-gate) .map-replay-stage small {
     font-size: 13px;
   }
 }
 
 /* Sideways the panel is a short column beside the map. Places on the map
    itself are too small to tap there, so the places row stays; the panel
-   takes the full height beside the close button to fit it. */
-@media (max-height: 480px) and (orientation: landscape) {
-  #world-map .map-panel:has(.map-replay-list) {
+   takes the full height to fit it, and ends beside the close button (44 px and a gap). Its left
+   edge is the one it has with no stages: the map keeps its room. */
+@media (max-height: 480px) and (min-width: 720px) and (orientation: landscape) {
+  #world-map .map-panel:has(.map-gate) {
     top: 6px;
+    right: calc(max(var(--gutter), env(safe-area-inset-right)) + 52px);
     bottom: max(6px, env(safe-area-inset-bottom));
+    width: 278px;
     height: auto;
+    max-height: none;
     padding: 6px;
     gap: 6px;
   }
-  #world-map .map-close {
-    z-index: 2;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-detail {
+  #world-map .map-panel:has(.map-gate) .map-detail {
     padding: 6px;
     gap: 4px 8px;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-replay-list {
-    gap: 4px;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-stage-block {
-    gap: 2px;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-stage-block-title {
-    margin-top: 2px;
-  }
-  /* The row ends where the close button stands. */
-  #world-map .map-panel:has(.map-replay-list) .map-regions {
-    margin-right: 54px;
-  }
-}
-
-/* The rows say what they are; the title would cost one of them here. */
-@media (max-height: 480px) and (orientation: landscape), (max-height: 600px) and (max-width: 700px) {
-  #world-map .map-panel:has(.map-replay-list) .map-replay-title {
-    display: none;
-  }
-}
-
-/* Under 720 px of width the panel lies across the screen: the gates stand between the place's
-   name and the enter button. */
-@media (max-height: 480px) and (max-width: 719px) and (orientation: landscape) {
-  #world-map .map-panel:has(.map-replay-list) .map-detail {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-level-switches {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  #world-map .map-panel:has(.map-replay-list) .map-enter {
-    grid-column: 3;
   }
 }

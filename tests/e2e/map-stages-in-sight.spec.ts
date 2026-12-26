@@ -1,9 +1,13 @@
 // The world map's stage list on a phone: after choosing a place (and after
 // switching gate on the LOOK islet) the block being learned and at least
-// three stage rows (two sideways) are in sight without scrolling, the gate
-// switches and the enter button stay in the panel, and the panel itself
-// does not scroll — only the stage list does.
+// three stage rows (two on a low phone and sideways) are in sight without
+// scrolling, the gate switches and the enter button stay in the panel, and
+// the panel itself does not scroll — only the stage list does. The map stays
+// in sight too, also when a child opens it standing at a gate, and a place
+// still shut says in the same panel how to open it.
 import { type Page, test } from '@playwright/test';
+import { allRegions } from '../../src/config/expansion-region-lookup';
+import { computeWorldMapView } from '../../src/map/map-view-transform';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -12,14 +16,14 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'phone frames, a touch screen');
 });
 
+/** `wholeMap`: the panel lies on no place. A low upright phone has no room for that. */
 const FRAMES = [
-  { width: 412, height: 839, rows: 3 },
-  { width: 390, height: 664, rows: 3 },
-  { width: 375, height: 553, rows: 3 },
-  { width: 320, height: 568, rows: 3 },
-  { width: 844, height: 390, rows: 2 },
-  { width: 740, height: 360, rows: 2 },
-  { width: 667, height: 331, rows: 2 },
+  { width: 412, height: 839, rows: 3, wholeMap: true },
+  { width: 390, height: 664, rows: 2, wholeMap: false },
+  { width: 375, height: 553, rows: 2, wholeMap: false },
+  { width: 320, height: 568, rows: 2, wholeMap: false },
+  { width: 844, height: 390, rows: 2, wholeMap: true },
+  { width: 740, height: 360, rows: 2, wholeMap: true },
 ] as const;
 
 async function startPlaying(page: Page): Promise<void> {
@@ -40,8 +44,28 @@ async function openMap(page: Page): Promise<void> {
 }
 
 async function choose(page: Page, selector: string): Promise<void> {
-  await page.evaluate((s) => document.querySelector<HTMLElement>(s)?.click(), selector);
+  await page.locator(selector).tap();
   await page.waitForTimeout(300);
+}
+
+/** The places whose middle lies under the panel. */
+async function placesUnderThePanel(page: Page): Promise<string[]> {
+  const size = page.viewportSize();
+  const panel = await page.locator('.map-panel').boundingBox();
+  if (!size || !panel) throw new Error('no map panel');
+  const view = computeWorldMapView(size.width, size.height);
+  return allRegions()
+    .filter(({ center: [x, z] }) => {
+      const left = size.width / 2 + (x - view.cx) * view.scale;
+      const top = size.height / 2 + (z - view.cz) * view.scale;
+      return (
+        left > panel.x &&
+        left < panel.x + panel.width &&
+        top > panel.y &&
+        top < panel.y + panel.height
+      );
+    })
+    .map(({ id }) => id);
 }
 
 interface Sight {
@@ -165,6 +189,7 @@ for (const frame of FRAMES)
         expect(seen.currentSwitchInPanel, `${name}: current gate switch in panel`).toBe(true);
       expect(seen.nameInPanel, `${name}: place name in panel`).toBe(true);
       expect(seen.faults, name).toEqual([]);
+      if (frame.wholeMap) expect(await placesUnderThePanel(page), name).toEqual([]);
       expect(seen.regionsInPanel, `${name}: places row in panel`).toBe(true);
       expect(seen.chosenPlaceInRow, `${name}: chosen place whole in its row`).toBe(true);
       expect(seen.placeRowSaysMore, `${name}: places row shows there is more`).toBe(true);
@@ -222,4 +247,39 @@ for (const frame of FRAMES)
     expect(english.enterInPanel, 'english: enter button in panel').toBe(true);
     expect(english.chosenSwitchInRow, 'english: chosen gate whole in its row').toBe(true);
     expect(english.faults, 'english').toEqual([]);
+  });
+
+for (const frame of FRAMES)
+  test(`${frame.width}x${frame.height}: at a gate, and at a place still shut`, async ({ page }) => {
+    await page.setViewportSize(frame);
+    await startPlaying(page);
+    await page.evaluate(async () => {
+      await window.__game?.seedProgress({ completedLevels: ['field'] });
+      window.__game?.teleportToGate('forest');
+    });
+    await openMap(page);
+    const atTheGate = await sight(page);
+    await expect(page.locator('.map-region[aria-pressed="true"]')).toHaveAttribute(
+      'data-region',
+      'forest',
+    );
+    expect(atTheGate.chosenPlaceInRow, 'the place the child stands at, whole in its row').toBe(
+      true,
+    );
+    expect(atTheGate.visRows, 'stages at the gate').toBeGreaterThanOrEqual(frame.rows);
+    expect(atTheGate.faults).toEqual([]);
+    if (frame.wholeMap) expect(await placesUnderThePanel(page)).toEqual([]);
+    const row = await page.locator('.map-regions').boundingBox();
+    await choose(page, '[data-region="valley"]');
+    const shut = await sight(page);
+    expect(shut.chosenPlaceInRow, 'the shut place, whole in its row').toBe(true);
+    expect(shut.panelScrolls).toBe(false);
+    expect(shut.faults).toEqual([]);
+    expect((await page.locator('.map-regions').boundingBox())?.y, 'the row stays put').toBe(row?.y);
+    const panel = await page.locator('.map-panel').boundingBox();
+    const how = await page.locator('.map-gate').boundingBox();
+    await expect(page.locator('.map-gate')).toBeVisible();
+    expect((how?.y ?? 0) + (how?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
+      (panel?.y ?? 0) + (panel?.height ?? 0),
+    );
   });

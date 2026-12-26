@@ -19,7 +19,7 @@ import { byId, icon } from './icons';
 import './map-overlay-short-landscape.css';
 import './map-stages-phone.css';
 import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
-import { scrollCurrentMapBlockIntoView } from './map-stage-list';
+import { STAGE_PANEL, scrollCurrentMapBlockIntoView } from './map-stage-list';
 
 function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
   const world = getWorld();
@@ -67,8 +67,7 @@ function regionButtonHtml(region: AnyRegion): string {
 /** On a phone the places and the gate switches are sideways rows; keep the
  * chosen one in sight inside its row without scrolling anything else. */
 function centreChosenInRow(root: HTMLElement, selector: string): void {
-  if (!matchMedia('(max-width: 700px), (max-height: 480px) and (orientation: landscape)').matches)
-    return;
+  if (!matchMedia(STAGE_PANEL).matches) return;
   const chosen = root.querySelector<HTMLElement>(selector);
   const row = chosen?.parentElement;
   if (!chosen || !row || row.scrollWidth <= row.clientWidth) return;
@@ -92,7 +91,8 @@ function centreChosenInRow(root: HTMLElement, selector: string): void {
   )
     row.scrollLeft += 20;
   else if (!cut && chosenBox.right + 20 <= rowBox.right && row.scrollLeft > 1) row.scrollLeft -= 20;
-  else if (!cut) row.scrollLeft += chosenBox.left - rowBox.left - 40;
+  else if (!cut)
+    row.scrollLeft += chosenBox.left - rowBox.left - Math.min(40, rowBox.width - chosenBox.width);
 }
 
 function renderMapPanel(): void {

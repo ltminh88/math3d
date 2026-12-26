@@ -5,8 +5,9 @@
 - On a phone the list of stages lay under the map's places, a blurb and the gates, so that one to
   four stages were in sight and the list scrolled inside a panel that scrolled as well. The panel
   stands still now: the places are one row to push sideways, the place's name stands beside "Vào
-  chơi", and at least three stages are in sight upright and two sideways, first those of the block
-  a child is in.
+  chơi", and at least three stages are in sight upright, two on a low phone and sideways, first
+  those of the block a child is in. A place still shut says in the same panel how to open it. Phones
+  under 720 px of width held sideways keep the panel they had.
 - On phones up to 380 px wide the button "Luyện tập hôm nay" showed a calendar and no words. It
   says its name there too.
 
