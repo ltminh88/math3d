@@ -28,7 +28,7 @@
     linear-gradient(-45deg, transparent 41%, #c05050 41% 59%, transparent 59%);
 }
 
-/* The number just tried, struck through in the empty display: drawn, not text. */
+/* The number just tried, struck through; the display itself is empty and takes the next number. */
 .kit-pad__display[data-tried]:not([data-tried=""])::after {
   content: attr(data-tried);
   color: #c05050;

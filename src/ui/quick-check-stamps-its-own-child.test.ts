@@ -1,5 +1,5 @@
 // The quick check's stamp and its probes for next time belong to the child who took it, also when
-// another window has switched to the other child meanwhile.
+// a save code or a new start in another window has brought another child meanwhile.
 import { afterEach, expect, it, vi } from 'vitest';
 import type { QuestionOutcome } from '../learning/session-recorder';
 

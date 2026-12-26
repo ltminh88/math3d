@@ -33,7 +33,7 @@
   font-size: 28px;
   color: var(--ink);
 }
-/* The two save-code buttons of the child without a start screen: one row, as high as one button. */
+/* The two save-code buttons of the child without a start screen share one row. */
 .settings-save-codes {
   display: grid;
   grid-template-columns: 1fr 1fr;
