@@ -103,3 +103,14 @@
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
   }
 }
+
+/* On a small tablet the panel reaches up to where the toast ended, so both move up: the toast right
+   under the guide's words, the pop right under the toast. */
+@media (min-width: 1001px) and (max-width: 1199px) and (max-height: 640px) {
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 104px);
+  }
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 152px);
+  }
+}
