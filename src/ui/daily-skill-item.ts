@@ -117,9 +117,8 @@ export function mountSkillItem(
     if (isLast) leaveButton.style.visibility = 'hidden';
     cb.onAnswered(outcome);
     say(trr(solved ? 'correct' : 'revealed'), solved ? 'success' : 'gentle');
-    if (solved) {
-      gameState.audio.correct();
-    } else gameState.audio.hint();
+    if (solved) gameState.audio.correct();
+    else gameState.audio.hint();
     nextButton.hidden = false;
     nextButton.textContent = isLast ? td('seeResult') : td('next');
     if (solved) {
