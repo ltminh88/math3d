@@ -1,5 +1,5 @@
 // What the browser test cannot bring about: a browser that makes the click after all, a finger whose
-// button leaves the page, a screen that refuses the click.
+// button leaves the page, a screen that refuses the click, Safari's stamps, a page that is busy.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { countTapsBesideARestingFinger } from './tap-beside-a-resting-finger';
 
@@ -44,13 +44,19 @@ function aPage() {
   page.under = answer;
   countTapsBesideARestingFinger(page as unknown as Document);
   let onGlass: FakeFinger[] = [];
-  const down = (timeStamp: number, ...came: FakeFinger[]) => {
-    onGlass.push(...came);
-    page.send('touchstart', { timeStamp, touches: onGlass, changedTouches: came });
+  /** The page hears of it at `at`; the event carries that time, or the `timeStamp` in `more`. */
+  const hears = (type: string, at: number, changedTouches: FakeFinger[], more: object) => {
+    vi.advanceTimersByTime(at - performance.now());
+    page.send(type, { timeStamp: at, touches: onGlass, changedTouches, ...more });
   };
-  const up = (timeStamp: number, gone: FakeFinger, more: object = {}) => {
+  const down = (at: number, came: FakeFinger, more: object = {}) => {
+    onGlass.push(came);
+    hears('touchstart', at, [came], more);
+  };
+  const move = (at: number, moved: FakeFinger) => hears('touchmove', at, [moved], {});
+  const up = (at: number, gone: FakeFinger, more: object = {}) => {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
-    page.send('touchend', { timeStamp, touches: onGlass, changedTouches: [gone], ...more });
+    hears('touchend', at, [gone], more);
   };
   const browserClick = (detail = 1) => {
     const event = {
@@ -67,7 +73,7 @@ function aPage() {
   const vanish = (gone: FakeFinger) => {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
   };
-  return { page, answer, down, up, browserClick, vanish };
+  return { page, answer, down, move, up, browserClick, vanish };
 }
 
 beforeEach(() => {
@@ -126,24 +132,76 @@ describe('a tap beside a resting finger', () => {
     expect(answer.clicks).toBe(1);
   });
 
-  it('leaves two fingers that come together alone', () => {
+  it.each([
+    ['', 0],
+    [' beside a third that rests', 1000],
+  ])('leaves two fingers that come together alone%s', (_what, at) => {
     const { answer, down, up } = aPage();
-    down(0, finger(1, answer));
-    down(90, finger(2, answer));
-    up(200, finger(1, answer));
-    up(220, finger(2, answer));
+    if (at) down(0, finger(1));
+    down(at, finger(2, answer));
+    down(at + 90, finger(3, answer));
+    up(at + 200, finger(2, answer));
+    up(at + 220, finger(3, answer));
     vi.runAllTimers();
     expect(answer.clicks).toBe(0);
   });
 
-  it('does not take a finger for resting whose button has left the page', () => {
-    const { answer, down, up, vanish } = aPage();
+  it.each([2, 1])(
+    'does not take a finger for resting whose button has left the page (%i)',
+    (id) => {
+      const { answer, down, up, vanish } = aPage();
+      down(0, finger(1));
+      vanish(finger(1));
+      down(2000, finger(id, answer));
+      up(2080, finger(id, answer));
+      vi.runAllTimers();
+      expect(answer.clicks, 'the browser makes this click itself').toBe(0);
+    },
+  );
+
+  it('is told by the clock of the page: in Safari it can carry the time of the finger that rests', () => {
+    const { answer, down, up } = aPage();
+    const old = { timeStamp: 0 };
     down(0, finger(1));
-    vanish(finger(1));
-    down(2000, finger(2, answer));
-    up(2080, finger(2, answer));
+    down(5000, finger(2, answer), old);
+    up(5080, finger(2, answer), old);
     vi.runAllTimers();
-    expect(answer.clicks, 'the browser makes this click itself').toBe(0);
+    expect(answer.clicks).toBe(1);
+    down(6000, finger(3, answer), old);
+    up(9000, finger(3, answer), old);
+    vi.runAllTimers();
+    expect(answer.clicks, 'a hold of three seconds').toBe(1);
+  });
+
+  it('is a tap too when the page was busy and hears late that the finger has gone', () => {
+    const { answer, down, up } = aPage();
+    down(0, finger(1));
+    down(400, finger(2, answer));
+    up(2000, finger(2, answer), { timeStamp: 480 });
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(1);
+  });
+
+  it('is no tap when the finger scrolled or drew and came back to where it was', () => {
+    const { answer, down, move, up } = aPage();
+    down(0, finger(1));
+    down(400, finger(2, answer));
+    move(440, finger(2, answer, 180));
+    move(500, finger(2, answer, 101));
+    up(520, finger(2, answer, 101));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(0);
+  });
+
+  it('counts beside a thumb that steers with the stick', () => {
+    const { answer, down, move, up } = aPage();
+    down(0, finger(1));
+    move(300, finger(1, null, 160));
+    down(400, finger(2, answer));
+    move(430, finger(1, null, 60));
+    up(480, finger(2, answer));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(1);
   });
 
   it.each([
@@ -174,6 +232,12 @@ describe('a tap beside a resting finger', () => {
     answer.disabled = false;
     page.under = other;
     up(1080, finger(3, answer));
+    vi.runAllTimers();
+    page.under = answer;
+    down(2000, finger(4, answer));
+    up(2080, finger(4, answer));
+    // What else listened to the finger has brought up the next question.
+    page.under = other;
     vi.runAllTimers();
     expect([answer.clicks, other.clicks]).toEqual([0, 0]);
   });

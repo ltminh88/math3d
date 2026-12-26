@@ -3,6 +3,7 @@
 import { type CDPSession, type Locator, type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -21,9 +22,10 @@ async function middleOf(target: Locator): Promise<Spot> {
   return { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) };
 }
 
-/** A thumb comes down at `thumb` and stays until `lift`; `tap` is the other hand. */
+/** A thumb comes down at `thumb` and stays until `lift`; `tap` and `swipe` are the other hand. */
 async function restThumb(page: Page, cdp: CDPSession, thumb: Spot) {
-  const send = (type: 'touchStart' | 'touchEnd', touchPoints: (Spot & { id: number })[]) =>
+  type Move = 'touchStart' | 'touchMove' | 'touchEnd';
+  const send = (type: Move, touchPoints: (Spot & { id: number })[]) =>
     cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
   await send('touchStart', [{ ...thumb, id: 1 }]);
   await page.waitForTimeout(400);
@@ -39,6 +41,15 @@ async function restThumb(page: Page, cdp: CDPSession, thumb: Spot) {
         send('touchEnd', [{ ...at, id: 2 }]),
       ]);
     },
+    /** Up by `far` px and back to where it began. */
+    async swipe(target: Locator, far: number): Promise<void> {
+      const { x, y } = await middleOf(target);
+      const resting = { ...thumb, id: 1 };
+      await send('touchStart', [resting, { x, y, id: 2 }]);
+      for (const share of [0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0])
+        await send('touchMove', [resting, { x, y: Math.round(y - far * share), id: 2 }]);
+      await send('touchEnd', [{ x, y, id: 2 }]);
+    },
     lift: () => send('touchEnd', []),
   };
 }
@@ -52,16 +63,35 @@ test('an answer counts, and lifting the thumb answers nothing', async ({ page, c
   const step = item?.steps[0];
   if (step?.kind !== 'choice') throw new Error('a question with cards to choose from');
   const cards = page.locator('#dialog .kit-choices button');
-  const thumb = await restThumb(page, cdp, OUTSIDE_THE_DIALOG);
-  await thumb.tap(cards.filter({ hasNotText: step.label }).first());
-  await expect(cards.and(page.locator('.wrong'))).toHaveCount(1);
-  await thumb.tap(cards.getByText(step.label, { exact: true }));
+  const wrong = cards.filter({ hasNotText: step.label });
+  const holding = await restThumb(page, cdp, await middleOf(wrong.nth(1)));
+  await holding.tap(wrong.first());
+  await expect(wrong.first()).toHaveClass(/wrong/);
+  await holding.lift();
+  await page.waitForTimeout(400);
+  await expect(cards.and(page.locator('.wrong')), 'the thumb lay on an answer').toHaveCount(1);
+  const outside = await restThumb(page, cdp, OUTSIDE_THE_DIALOG);
+  await outside.tap(cards.getByText(step.label, { exact: true }));
   await expect(page.locator('#dialog .kit-step__answer')).toHaveCount(1);
+  await outside.lift();
+  await expect(page.locator('#dialog')).toHaveAttribute('open', '');
+});
+
+test('a finger that scrolls and comes back beside a thumb chooses nothing', async ({
+  page,
+  context,
+}) => {
+  const cdp = await context.newCDPSession(page);
+  await openAs(page, GRADE1_NAME);
+  const stage = page.locator('.english-home-card[data-stage="1"]');
+  const thumb = await restThumb(page, cdp, { x: 20, y: 700 });
+  await thumb.swipe(stage, 120);
+  await page.waitForTimeout(1_000);
+  await expect(page.locator('#english-home')).toBeVisible();
+  await expect(page.locator('.level-layer')).toHaveCount(0);
+  await thumb.tap(stage);
+  await expect(page.locator('.island-panel'), 'a tap opens it').toBeVisible({ timeout: 30_000 });
   await thumb.lift();
-  await expect(page.locator('#dialog'), 'the thumb lay outside the box').toHaveAttribute(
-    'open',
-    '',
-  );
 });
 
 test('each digit typed beside a thumb on the scene is written once', async ({ page, context }) => {
