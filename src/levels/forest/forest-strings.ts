@@ -15,7 +15,7 @@ const define = (defineFn: typeof defineStrings) =>
       round: 'Lượt {n}/{total}',
       reasoningLine: 'Lượt cuối là câu đố của bác Gấu: chia quả mà còn thừa thì sao nhỉ?',
       reasoningLineS4: 'Lượt cuối là câu đố của bác Gấu: đọc kĩ câu chuyện rồi chia quả nhé!',
-      reasoningTitle: 'Câu đố chia quả của bác Gấu',
+      reasoningTitle: 'Câu đố của bác Gấu',
       sharePrompt: 'Có {total} quả. Chia đều cho {groups} bạn thì mỗi bạn được mấy quả?',
       packPrompt: 'Bác Gấu xếp {total} quả vào giỏ, mỗi giỏ {size} quả. Xếp được mấy giỏ?',
       familyPrompt: 'Từ ba số {a}, {b}, {p} viết được các phép tính này. Điền số còn thiếu nhé!',
