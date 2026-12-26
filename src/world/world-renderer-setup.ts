@@ -29,6 +29,9 @@ export function createWorldRenderer(canvas: HTMLCanvasElement): WorldRendererSet
     alpha: false,
     powerPreference: 'high-performance',
   });
+  // Shader error checking costs real time on slow devices and only helps
+  // while developing: release builds skip it, dev and test builds keep it.
+  if (import.meta.env.MODE === 'production') renderer.debug.checkShaderErrors = false;
   const lowPower = matchMedia(LOW_POWER_QUERY).matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.25 : 1.75));
   renderer.shadowMap.enabled = true;
