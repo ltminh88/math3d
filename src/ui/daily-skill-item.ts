@@ -113,6 +113,8 @@ export function mountSkillItem(
     while (card.currentStep() < steps) card.reveal();
     picture.after(steps);
     hintButton.disabled = true;
+    // Last item done: nothing to stop; hidden in place so the frame stays put.
+    if (isLast) leaveButton.style.visibility = 'hidden';
     cb.onAnswered(outcome);
     say(trr(solved ? 'correct' : 'revealed'), solved ? 'success' : 'gentle');
     if (solved) {

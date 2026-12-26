@@ -150,7 +150,7 @@ function renderItem(): void {
   run.current = { destroy: () => skill.destroy() };
 }
 
-async function finishRun(): Promise<void> {
+async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
@@ -165,11 +165,14 @@ async function finishRun(): Promise<void> {
       pending: unchecked.map((p) => p.id),
     }),
   );
-  showQuickCheckFinish(store);
+  if (!closed) showQuickCheckFinish(store);
 }
 
 async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
+  // The last probe already has its result: closing counts as done, screen aside.
+  if (run.walk.shown >= QUICK_CHECK_MAX_ITEMS && run.batch.size >= run.walk.shown)
+    return finishRun(true);
   run.committed = true;
   if (run.batch.size > 0) await commitDailyAnswers(run.batch.finish());
 }
