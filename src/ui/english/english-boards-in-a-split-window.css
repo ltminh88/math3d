@@ -69,19 +69,4 @@
   .level-layer .english-panel--asking .english-run .english-np-picture {
     min-height: 132px;
   }
-  /* First sounds: the six meanings need two rows under pictures as large as a whole iPad's. */
-  @media (min-height: 800px) {
-    .level-layer .english-panel--asking .english-run .english-initial-sound-grid {
-      .english-choice {
-        min-height: 100px;
-      }
-      .english-picture-emoji {
-        font-size: 72px;
-      }
-      img {
-        width: 88px;
-        height: 88px;
-      }
-    }
-  }
 }
