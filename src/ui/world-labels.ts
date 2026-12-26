@@ -22,7 +22,7 @@ import {
   nextOverlapState,
   nudgeClear,
 } from './world-label-box';
-import { ensureHudWatchers, getBlockerBoxes, labelSize } from './world-label-layout';
+import { ensureHudWatchers, getBlockerBoxes, labelSize, viewportSize } from './world-label-layout';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
 const BRIDGE_LABEL_AT = new Vector3(7, 0.8, 0);
@@ -95,17 +95,11 @@ function labelDecision(
     const next = nextOverlapState(prev, box, blockers, exemptFromBlockers);
     covered = next.hidden;
     overlapState.set(label, next);
-    if (exemptFromBlockers && window.innerHeight <= 520) {
-      // On a phone held sideways the VLM sign never hides for HUD overlap,
-      // but half of it behind the quest card is unreadable: it steps aside
-      // whole, or hides whole when there is nowhere clear to step to. Taller
-      // frames keep the sign where it has always stood.
-      const shift = nudgeClear(box, blockers, {
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-      if (shift === null) covered = true;
-      else if (shift.dx !== 0 || shift.dy !== 0) nudge = ` translate(${shift.dx}px,${shift.dy}px)`;
+    if (exemptFromBlockers && viewportSize().height <= 520) {
+      // On a phone held sideways half of the VLM sign can lie behind the quest card, unreadable:
+      // it steps aside whole. Taller frames keep the sign where it has always stood.
+      const shift = nudgeClear(box, blockers, viewportSize());
+      if (shift && (shift.dx || shift.dy)) nudge = ` translate(${shift.dx}px,${shift.dy}px)`;
     }
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;

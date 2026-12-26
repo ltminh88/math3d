@@ -1,7 +1,7 @@
 // On a phone held sideways the VLM sign ("VLM · Người dẫn đường") can land
 // half behind the quest card and the "Ôn theo bài" button, leaving half the
-// words showing. At those standings the sign must step aside or hide whole —
-// never peek out. At the village start it must still be there to tap.
+// words showing. At those standings the sign must step aside whole, never
+// peek out. At the village start it must still be there to tap.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 

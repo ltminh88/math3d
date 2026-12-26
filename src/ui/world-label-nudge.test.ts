@@ -1,5 +1,5 @@
 // The VLM sign steps aside whole when HUD chrome covers part of it, and
-// hides whole when there is nowhere clear to step to.
+// stays where it is when there is nowhere clear to step to.
 import { describe, expect, it } from 'vitest';
 import { type Box, NUDGE_MARGIN, nudgeClear } from './world-label-box';
 

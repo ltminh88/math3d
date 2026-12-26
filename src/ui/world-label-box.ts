@@ -144,8 +144,8 @@ export const NUDGE_MARGIN = 8;
  * Where an exempt label (the VLM sign, which must not simply vanish) steps to
  * when HUD chrome covers part of it: the smallest shift — right, left, up or
  * down past the covering chrome — that leaves the whole label clear of every
- * blocker and inside the viewport. Null when no such step exists, so the
- * caller hides the label whole instead of leaving half its words showing.
+ * blocker and inside the viewport. Null when no such step exists: the label
+ * then stays where it is, half of it showing the way being better than none.
  */
 export function nudgeClear(
   box: Box,
