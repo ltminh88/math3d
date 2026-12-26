@@ -11,6 +11,53 @@
 - An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
   between the two lost it, and the wait between them counted as thinking time.
 
+## 2026-12-26 — Small print that can be read, and a world that stays put
+
+- On the smallest iPhone held upright the words over the columns of thousands, hundreds, tens and
+  ones were 6 px high. The picture is lower now, its blocks lie flat like bricks, and the words are
+  9 px high. The name of the thing beside a ruler stands next to a short bar instead of shrinking
+  to fit into it, and the numbers of the close-up stand clear of its ticks.
+- "Xong" and the tick key can be read before they can be pressed: white letters on a deeper green.
+- A question that ends in "thay cho dấu ?" keeps its last two words together. The question mark
+  used to stand alone on the last line.
+- The signs of the world hang over the edge of the screen while the child walks past them, and the
+  whole screen could slide up with them by 60 to 85 px, away from under the finger. It stays where
+  it is now.
+
+## 2026-12-26 — On an iPad the answers stay where they are
+
+- In the five levels that ask on a card (garden, number fort, market, workshop, cave) opening a hint
+  pushed the answers up by 40 to 100 px, a whole row of keys, just when a child was about to tap
+  again. The hint opens above the question now, and the remark stands beside the hint button.
+- On an 11 or 13 inch iPad held sideways the panel hung from the top, so every finished step pushed
+  the answers down, by up to 170 px. It stands on the bottom now and grows upwards: from one step to
+  the next the answers stay under the finger.
+- Four remarks on a wrong sum are shorter in the English version. Three lines long, they pushed the
+  keys down under the finger.
+- A month's calendar keeps its size when a hint opens.
+
+## 2026-12-26 — The daily practice fits the lowest phones
+
+- With Safari's bars showing, a phone held sideways is 325 to 359 px high. A maths question answered
+  wrong with a hint open pushed the last row of number keys under the remark there, and out of the
+  dialog on the smallest iPhone held upright. Every key stays in sight now, and the close button no
+  longer lies on the question.
+- The English questions of the daily practice show the meaning, the remark and "Next" together on
+  the same phones. They had to be scrolled once they were answered. On the lowest of them the words
+  to put in order have the whole width, and the button that checks them stands at the end of their
+  line.
+- After the last miss of an English question the answer, its meaning and "Next" fit phones 640 to
+  700 px wide held sideways, with the button that says the answer aloud beside them.
+
+## 2026-12-26 — Notices and key hints in a level can be read
+
+- On a phone held sideways a notice, such as the one that a stage gives no more coins today, lay
+  across the guide's card, so neither could be read. For its few seconds the notice has the card's
+  place to itself now. In the Valley it stands below the zoom buttons. The "+10 XP" of a right answer
+  floats above it.
+- The line about the number keys under the answers, shown on computers, has 13 px letters in the
+  nine levels that have one. They were 11 px.
+
 ## 2026-12-26 — A double tap that opens or leaves a screen counts once
 
 - A double tap on the cross that leaves a level loaded the whole game again: its second tap landed

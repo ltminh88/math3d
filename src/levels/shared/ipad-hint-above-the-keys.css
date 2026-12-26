@@ -1,0 +1,190 @@
+/* iPads: in the four questions with a layout of their own — column sums (garden, number fort), notes
+   to pick (market), a board of tiles (workshop) — the hint opens above the keys and the remark
+   stands beside the hint button, as in every other panel (level-panels-ipad.css). The panel is
+   docked at the bottom and grows upwards: what opened below the keys pushed them up by 40 to 80 px,
+   a whole row of keys, under a finger that was about to tap again. */
+
+/* Column sums, iPad sideways: the sum at the left with the hint under it, the keys at the right. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ) and (max-height: 829px) {
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    grid-template-columns: max-content minmax(0, 1fr) calc(50% - 8px);
+    /* The height a long card has over the sum goes below the sum, not between its lines. */
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "kind kind card"
+      "scene scene card"
+      "hint hint card"
+      "hintbtn feedback feedback"
+      "next next next";
+    max-height: calc(100% - 92px);
+  }
+}
+
+/* Column sums in the panel at the right of a large iPad: one below the other. What the words and the
+   keys lack, the sum gives back. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1399px) and (
+    min-height: 830px
+  ) {
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto minmax(84px, 1fr);
+    grid-template-areas:
+      "kind kind"
+      "scene scene"
+      "hint hint"
+      "card card"
+      "hintbtn feedback"
+      "next next";
+    align-content: start;
+  }
+}
+
+/* Column sums, iPad upright: one below the other, across the whole panel. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
+  .level-layer .garden-panel.garden-panel:has(> .garden-scene[data-keeps-answers]),
+  .level-layer .numberfort-panel.numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas:
+      "kind kind"
+      "scene scene"
+      "hint hint"
+      "card card"
+      "hintbtn feedback"
+      "next next";
+    column-gap: 16px;
+    align-content: start;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  :is(
+    .garden-panel:has(> .garden-scene[data-keeps-answers]),
+    .numberfort-panel:has(> .numberfort-scene[data-keeps-answers])
+  ) {
+    & > :is(.garden-kind, .numberfort-stage) {
+      grid-area: kind;
+    }
+    & > :is(.garden-scene, .numberfort-scene) {
+      grid-area: scene;
+    }
+    & > :is(.garden-card, .numberfort-card) {
+      grid-area: card;
+      align-self: end;
+    }
+    & > :is(.garden-hint, .numberfort-hint) {
+      grid-area: hint;
+      align-self: start;
+      margin-bottom: 8px;
+    }
+    & > :is(.garden-hint-button, .numberfort-hint-button) {
+      grid-area: hintbtn;
+    }
+    & > :is(.garden-next, .numberfort-next) {
+      grid-area: next;
+    }
+  }
+}
+
+/* Notes and tiles: the board at the left, and at its right the hint above the keys. The room the
+   board needs over the card goes to the hint's row, so the keys keep to the bottom. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  .level-layer .market-panel.market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+    grid-template-columns: minmax(240px, 320px) max-content minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "stage stage stage"
+      "scene hint hint"
+      "scene card card"
+      "scene hintbutton feedback"
+      "scene next next";
+  }
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: minmax(0, 576px) max-content minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "station station station"
+      "board hint hint"
+      "board card card"
+      "board actions feedback"
+      "board keys keys";
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .workshop-panel:has(.workshop-tiles) > .workshop-board-host,
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) > .market-hint,
+  .workshop-panel:has(.workshop-tiles) > .workshop-hint {
+    align-self: end;
+  }
+  .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) > .market-hint,
+  .workshop-panel:has(.workshop-tiles) > .workshop-hint {
+    margin-bottom: 8px;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    min-height: 900px
+  ) {
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles) {
+    grid-template-columns: 288px max-content minmax(0, 1fr);
+  }
+  /* Two shapes take the whole width, side by side: the hint opens between them and the keys. */
+  .level-layer .workshop-panel.workshop-panel:has(.workshop-tiles--pair) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "board board"
+      "hint hint"
+      "card card"
+      "actions feedback"
+      "keys keys";
+    &.answered {
+      grid-template-areas:
+        "board board"
+        "hint hint"
+        "card card"
+        "feedback feedback"
+        "actions actions"
+        "keys keys";
+    }
+  }
+}
+
+/* The remark, beside the hint button: that row is always there. */
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
+    min-height: 620px
+  ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  .level-layer
+    :is(
+      .garden-panel:has(> .garden-scene[data-keeps-answers]),
+      .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]),
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done),
+      .workshop-panel:has(.workshop-tiles)
+    )
+    > .feedback {
+    grid-area: feedback;
+    align-self: center;
+    margin: 0;
+  }
+}

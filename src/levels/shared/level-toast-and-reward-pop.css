@@ -1,0 +1,105 @@
+/* In a level the toast and the XP pop keep to the strip beside or above the
+   question panel: centred at the bottom they covered the prompt, the picture,
+   the answers and the number keys. On the island both keep their old places. */
+.game-shell.in-level .toast {
+  top: calc(max(16px, env(safe-area-inset-top)) + 136px);
+  bottom: auto;
+  left: max(16px, env(safe-area-inset-left));
+  transform: none;
+  width: auto;
+  max-width: min(700px, 58vw);
+  text-align: left;
+}
+.level-layer .reward-pop {
+  position: absolute;
+  top: calc(max(16px, env(safe-area-inset-top)) + 192px);
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 31;
+  animation-name: level-reward-float;
+}
+@keyframes level-reward-float {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+  }
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 172px);
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    max-width: none;
+  }
+}
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+  }
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 180px);
+    max-width: 45vw;
+  }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  /* The left column is full (leave, guide, zoom, progress), so the toast
+     takes the guide card's place for its few seconds and the guide's words
+     wait underneath, hidden, instead of being covered. The valley's guide
+     stands at the top centre and its zoom group under the leave button,
+     so there the toast stands below the zoom group and the guide stays. */
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+    left: max(12px, env(safe-area-inset-left));
+    width: 152px;
+    max-width: 152px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  body:has(.valley-guide) .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 100px);
+  }
+  body:has(#toast:not([hidden]))
+    .level-layer
+    :is(
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide,
+      .garden-guide,
+      .workshop-guide,
+      .forest-guide,
+      .tower-guide,
+      .city-guide,
+      .island-guide,
+      .look-guide,
+      .field-speech
+    ) {
+    visibility: hidden;
+  }
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+    left: max(12px, env(safe-area-inset-left));
+  }
+  /* While the toast stands there, the pop floats above it: over the leave button, which still takes
+     every tap. */
+  body:has(#toast:not([hidden])):not(:has(.valley-guide)) .level-layer .reward-pop {
+    top: max(16px, env(safe-area-inset-top));
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 88px);
+  }
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+  }
+}
