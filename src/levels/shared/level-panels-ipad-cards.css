@@ -167,9 +167,9 @@
     grid-template-areas:
       "title title"
       "scene scene"
+      "hint hint"
       "card card"
       "hintbtn feedback"
-      "hint hint"
       "next next";
   }
   /* A number line too: in half a panel its numbers stood at half their size. The panel is named
@@ -181,9 +181,9 @@
       "title title"
       "scene scene"
       "pots pots"
+      "hint hint"
       "card card"
       "hintbtn feedback"
-      "hint hint"
       "next next";
     & .kit-choices {
       display: flex;

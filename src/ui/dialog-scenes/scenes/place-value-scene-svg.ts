@@ -11,23 +11,27 @@ import { dsLabel, sceneRoot } from '../dialog-scene-svg';
 
 type PlaceValueScene = Extract<NumberScene, { kind: 'place-value' }>;
 
+// Short and wide: on a low phone the picture's height is what shrinks its
+// words, so the stacks are kept low and the heads stay readable. The blocks
+// lie flat, like bricks: a low stack of squares was a row of dark dots.
 const WIDTH = 420;
-const HEIGHT = 210;
-const BLOCK = 12;
-const PITCH = 15;
-const BASELINE = 172;
+const HEIGHT = 136;
+const BLOCK_WIDTH = 22;
+const BLOCK_HEIGHT = 6.5;
+const PITCH = 8.5;
+const BASELINE = 108;
 
 function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement[] {
   const cx = x + colWidth / 2;
   const parts: SVGElement[] = [
-    dsLabel(cx, 24, renderNumbersPrompt({ key: `item_${col.place}` }), 'middle', 'ds-place-head'),
+    dsLabel(cx, 20, renderNumbersPrompt({ key: `item_${col.place}` }), 'middle', 'ds-place-head'),
   ];
   // The block area: a faint frame so a zero column still shows its place.
   parts.push(
     svgEl('rect', {
-      x: cx - 20,
+      x: cx - 18,
       y: BASELINE - 9 * PITCH,
-      width: 40,
+      width: 36,
       height: 9 * PITCH,
       class: 'ds-block-frame',
     }),
@@ -36,16 +40,16 @@ function renderColumn(col: PlaceColumn, x: number, colWidth: number): SVGElement
   for (let i = 0; i < shown; i++) {
     parts.push(
       svgEl('rect', {
-        x: cx - BLOCK / 2,
-        y: BASELINE - (i + 1) * PITCH,
-        width: BLOCK,
-        height: BLOCK,
+        x: cx - BLOCK_WIDTH / 2,
+        y: BASELINE - (i + 1) * PITCH + (PITCH - BLOCK_HEIGHT) / 2,
+        width: BLOCK_WIDTH,
+        height: BLOCK_HEIGHT,
         class: 'ds-block',
       }),
     );
   }
   if (col.blocks > 9) parts.push(dsLabel(cx, BASELINE - 9 * PITCH - 12, `×${col.blocks}`));
-  parts.push(dsLabel(cx, 196, String(col.blocks), 'middle', 'ds-place-count'));
+  parts.push(dsLabel(cx, 126, String(col.blocks), 'middle', 'ds-place-count'));
   return parts;
 }
 

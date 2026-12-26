@@ -33,28 +33,6 @@
     align-content: start;
     overflow-y: auto;
   }
-  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-kind,
-  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-stage,
-  .market-panel:not(:has(.kit-step--multi)) > .market-stage,
-  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station,
-  .cave-panel > .cave-format {
-    grid-area: title;
-  }
-  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-scene,
-  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-scene,
-  .market-panel:not(:has(.kit-step--multi)) > .market-scene,
-  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-board-host {
-    grid-area: scene;
-  }
-  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-card,
-  .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])) > .numberfort-card,
-  .market-panel:not(:has(.kit-step--multi)) > .market-card,
-  .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
-    grid-area: card;
-  }
-  .garden-panel:not(:has(> .garden-scene[data-keeps-answers])) > .garden-pots {
-    grid-area: pots;
-  }
   .garden-panel:not(:has(> .garden-scene[data-keeps-answers])),
   .numberfort-panel:not(:has(> .numberfort-scene[data-keeps-answers])),
   .market-panel:not(:has(.kit-step--multi)),
@@ -67,30 +45,22 @@
       "hintbtn feedback feedback"
       "next next next";
   }
+  /* The card keeps to the bottom of its half: a hint under the picture makes the panel grow
+     upwards, and the keys stay under the finger. */
+  .level-layer
+    :is(.garden-panel, .numberfort-panel):not(:has(> [data-keeps-answers]))
+    > :is(.garden-card, .numberfort-card),
+  .level-layer .market-panel:not(:has(.kit-step--multi)) > .market-card,
+  .level-layer .workshop-panel:not(:has(.workshop-tiles)) > .workshop-card-host {
+    align-self: end;
+  }
   .cave-panel {
     grid-template-areas:
       "title title title"
+      "hint hint hint"
       "card card card"
       "hintbtn feedback feedback"
-      "hint hint hint"
       "next next next";
-  }
-  .cave-panel > .cave-card {
-    grid-area: card;
-  }
-  .garden-panel > .garden-hint,
-  .numberfort-panel > .numberfort-hint,
-  .cave-panel > .cave-hint,
-  .market-panel > .market-hint,
-  .workshop-panel > .workshop-hint {
-    grid-area: hint;
-  }
-  .garden-panel > .feedback,
-  .numberfort-panel > .feedback,
-  .cave-panel > .feedback,
-  .market-panel > .feedback,
-  .workshop-panel > .feedback {
-    grid-area: feedback;
   }
   .level-layer
     :is(
@@ -103,25 +73,6 @@
     > .feedback {
     align-self: center;
     margin: 0;
-  }
-  .garden-panel > .garden-hint-button,
-  .numberfort-panel > .numberfort-hint-button,
-  .cave-panel > .cave-hint-button,
-  .market-panel > .market-hint-button,
-  .workshop-panel > .workshop-actions {
-    grid-area: hintbtn;
-  }
-  .garden-panel > .garden-next,
-  .numberfort-panel > .numberfort-next,
-  .cave-panel > .cave-next,
-  .market-panel > .market-next,
-  .workshop-panel.answered:not(:has(.workshop-tiles)) > .workshop-actions {
-    grid-area: next;
-  }
-  /* A computer's window shows what the keys do, below everything else. */
-  :is(.garden-keys, .numberfort-keys, .cave-keys, .market-keys, .workshop-keys) {
-    grid-row: 8;
-    grid-column: 1 / -1;
   }
   .garden-panel .kit-pad,
   .numberfort-panel .kit-pad,
@@ -155,11 +106,11 @@
   }
 }
 
-/* A question without a picture has one column where its panel is docked at the bottom, and the
-   remark beside the hint button there too. */
+/* A question without a picture has one column, and the remark beside the hint button there too. */
 @media (orientation: landscape) and (min-width: 1000px) and (max-width: 1249px) and (
     min-height: 620px
-  ) and (max-height: 799px),
+  ),
+  (orientation: landscape) and (min-width: 1250px) and (max-width: 1399px) and (min-height: 830px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer
     :is(
@@ -174,12 +125,15 @@
       "title title"
       "scene scene"
       "pots pots"
+      "hint hint"
       "card card"
       "hintbtn feedback"
-      "hint hint"
       "next next";
     row-gap: 0;
     align-content: start;
+    & > .hint-area {
+      margin-bottom: 8px;
+    }
     & > .feedback {
       align-self: center;
       margin: 0;

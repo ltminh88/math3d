@@ -1,0 +1,109 @@
+/* English questions in the practice dialog on the lowest phones held sideways (667x331, 812x325 with a
+   notch, 844x340): the answers, and once answered the meaning, the remark and the way on, stand whole
+   beside each other without scrolling. Other low phones: practice-dialog-english-low.css. */
+@media (max-height: 359px) and (max-width: 1000px) {
+  #dialog-content:has(.english-widget) > #dialog-title {
+    margin-bottom: 0;
+  }
+  /* Forms whose answers begin in the upper right corner start below the close button. The others begin
+     with a line of words in the middle, or with the instruction, and need the whole height. */
+  #dialog-content:has(
+    .english-widget:not(
+        [data-kind="order-words"],
+        [data-kind="fill-pattern"],
+        [data-kind="read-and-answer"],
+        [data-kind="same-initial-sound"]
+      )
+  ) > .daily-steps {
+    margin-top: 22px;
+    max-height: calc(100% - 22px);
+  }
+  /* Answered: the way on stands beside the remark, as under a picture question. */
+  #dialog-content:has(.english-widget) > .daily-next {
+    grid-column: 2;
+    grid-row: 5;
+    align-self: center;
+    min-height: 45px;
+    padding-block: 4px;
+  }
+  #dialog-content :is(.english-question, .english-prompt) {
+    line-height: 1.3;
+  }
+  /* A sentence that opens the form ends before the close button. */
+  #dialog-content .english-widget[data-kind="fill-pattern"] .english-prompt:first-child {
+    padding-right: 40px;
+  }
+  /* The picture stands beside the two sentences, not on a line of its own. */
+  #dialog-content .english-widget__body:has(> .english-fill__picture) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "picture question"
+      "picture sentence"
+      "answers answers";
+    align-items: center;
+    & > .english-prompt {
+      grid-area: sentence;
+    }
+    & > .english-fill__picture {
+      grid-area: picture;
+    }
+    & > .english-question {
+      grid-area: question;
+    }
+    & > .english-choice-grid {
+      grid-area: answers;
+    }
+  }
+  /* Words to put in order: they take the whole width below the instruction, and the button that
+     checks them ends their line, where it never moves. */
+  #dialog-content .english-widget[data-kind="order-words"]:not(.english-spell) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    & > .english-widget__body {
+      display: contents;
+    }
+    & > .english-listen {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      margin-right: 44px;
+    }
+    & :is(.english-question, .english-slots) {
+      grid-column: 1 / -1;
+    }
+    & .english-bank {
+      grid-column: 1;
+    }
+    & .english-check {
+      grid-column: 2;
+      justify-self: end;
+    }
+  }
+  #dialog-content .english-widget[data-kind="same-initial-sound"] {
+    gap: 2px 14px;
+    & .english-cue {
+      font-size: 15px;
+    }
+    & .english-choice-grid .kit-button {
+      font-size: 16px;
+    }
+  }
+}
+
+/* The first iPhone SE, and an iPhone with enlarged display: 4 px were still lacking once answered. */
+@media (max-height: 330px) and (max-width: 1000px) {
+  #dialog-content .english-widget {
+    row-gap: 2px;
+  }
+  #dialog-content .english-gloss,
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-gloss.english-gloss {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  #dialog-content
+    .english-widget[data-kind="same-initial-sound"]
+    .english-widget__body
+    > .english-sound-letter {
+    line-height: 1.1;
+  }
+}

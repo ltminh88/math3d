@@ -42,3 +42,18 @@
   border-color: #8ca79f;
   background: #8ca79f;
 }
+
+/* In a level and in the practice dialog the unpressable "Xong" still reads:
+   the pale ground above is only 2.49:1 under its words. This deeper green
+   is 4.9:1, still plainly paler than the enabled ink. The page's own
+   buttons keep the pale ground, and so does the valley: its buttons have
+   dark words, and its "Xong" turns yellow once it can be pressed. */
+:is(.level-layer, #dialog-content)
+:is(
+  .kit-button:not([class*="kit-button--"], .kit-verdict *, .valley-card *),
+  .kit-pad__key--ok
+):disabled {
+  border-color: #52756b;
+  background: #52756b;
+  opacity: 1;
+}

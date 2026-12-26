@@ -6,6 +6,8 @@
 @import "./practice-dialog-frame.css";
 @import "./practice-dialog-low-frames.css";
 @import "./practice-dialog-english.css";
+@import "./practice-dialog-english-low.css";
+@import "./practice-dialog-english-lowest.css";
 @import "./practice-dialog-initial-sound.css";
 @import "./practice-dialog-trace-letter.css";
 @import "./practice-dialog-read-answer.css";
@@ -17,6 +19,7 @@
 @import "./practice-dialog-picture-beside.css";
 @import "./practice-dialog-answer-rows.css";
 @import "./practice-dialog-picture-labels.css";
+@import "./daily-practice-math-low-phones.css";
 
 /* Daily practice (phase 11): the HUD button in the top bar next to the quest card, and the
    dialog panel's own pieces (the quiz dialog and the step kit bring their own styles). */
