@@ -102,6 +102,13 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   keepRunInHand(run.batch.soFar());
   run.lastFirstTry = outcome.firstTry;
   if (outcome.correct) run.correctCount += 1;
+  // Not done yet (no stamp for this child, so the button stays): only the probes not shown yet are
+  // saved, so the next check goes on from here, however this one ends.
+  appSettings.update(
+    quickCheckPatch(appSettings.get(), run.store.getSnapshot().profile, {
+      pending: run.walk.unchecked().map((p) => p.id),
+    }),
+  );
 };
 
 const onNext = (): void => {
@@ -164,15 +171,7 @@ async function finishRun(): Promise<void> {
 async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
-  const { batch, walk, store } = run;
-  if (batch.size > 0) await commitDailyAnswers(batch.finish());
-  // Not done yet (no stamp for this child, so the button stays): only the
-  // unshown probes are saved, so the next check resumes where this one left.
-  appSettings.update(
-    quickCheckPatch(appSettings.get(), store.getSnapshot().profile, {
-      pending: walk.unchecked().map((p) => p.id),
-    }),
-  );
+  if (run.batch.size > 0) await commitDailyAnswers(run.batch.finish());
 }
 
 async function leaveRun(): Promise<void> {
