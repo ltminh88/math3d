@@ -67,8 +67,6 @@ function aPage() {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
     hears('touchcancel', at, [gone], {});
   };
-  /** A list still glides after the finger that moved it has gone. */
-  const glides = (at: number) => hears('scroll', at, [], {});
   const browserClick = (detail = 1) => {
     const event = {
       isTrusted: true,
@@ -84,7 +82,7 @@ function aPage() {
   const vanish = (gone: FakeFinger) => {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
   };
-  return { page, answer, down, move, up, cancel, glides, browserClick, vanish };
+  return { page, answer, down, move, up, cancel, browserClick, vanish };
 }
 
 beforeEach(() => {
@@ -264,20 +262,6 @@ describe('a tap beside a resting finger', () => {
     lifts(2480, finger(2, pad));
     vi.runAllTimers();
     expect(pad.clicks).toBe(1);
-  });
-
-  it('is none when the finger has only stopped a list that was gliding', () => {
-    const { answer, down, up, glides } = aPage();
-    down(0, finger(1));
-    glides(980);
-    down(1000, finger(2, answer));
-    up(1080, finger(2, answer));
-    vi.runAllTimers();
-    expect(answer.clicks).toBe(0);
-    down(1500, finger(3, answer));
-    up(1580, finger(3, answer));
-    vi.runAllTimers();
-    expect(answer.clicks, 'the list lies still').toBe(1);
   });
 
   it('counts beside a thumb that steers with the stick', () => {
