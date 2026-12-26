@@ -9,7 +9,9 @@
     max-height: calc(100% - max(12px, env(safe-area-inset-bottom)) - 6px);
     /* The sum stands beside the buttons. The hint and the remark take the whole width under both:
        beside the buttons they needed three lines each, and nothing of the clearing was left. */
-    grid-template-rows: repeat(4, auto);
+    /* The hint row keeps its height before the hint opens, so the keys stay
+       under the child's finger instead of jumping up by one hint line. */
+    grid-template-rows: auto auto minmax(35px, auto) auto;
     grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback";
 
     /* One row of buttons: the longest label takes two lines instead of pushing the hint down. */
