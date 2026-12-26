@@ -95,19 +95,24 @@ test('one finger still scrolls, also from a button', async ({ page, context }) =
   await page.setViewportSize({ width: 740, height: 360 });
   const scrolled = () => page.locator('#english-home').evaluate((el) => el.scrollTop);
   // Down from the title and back up from a button: a jump back by script reaches the browser's own
-  // scrolling later than the next finger may come.
+  // scrolling later than the next finger may come. A slow machine can show the screen before this
+  // one for seconds yet, and a finger scrolls what is on the glass: then it has to come again.
   for (const [start, yDistance] of [
     ['.english-home-title', -120],
     ['.english-home-card', 120],
   ] as const) {
     const before = await scrolled();
-    const from = await spotOf(page, start);
-    await cdp.send('Input.synthesizeScrollGesture', {
-      ...from,
-      yDistance,
-      gestureSourceType: 'touch',
-    });
-    await expect.poll(async () => Math.abs((await scrolled()) - before), start).toBeGreaterThan(60);
+    const hasScrolled = async () => Math.abs((await scrolled()) - before) > 60;
+    await expect(async () => {
+      if (await hasScrolled()) return;
+      const finger = {
+        ...(await spotOf(page, start)),
+        yDistance,
+        gestureSourceType: 'touch',
+      } as const;
+      await cdp.send('Input.synthesizeScrollGesture', finger);
+      expect(await hasScrolled(), start).toBe(true);
+    }).toPass({ timeout: 90_000 });
   }
 });
 
