@@ -40,7 +40,7 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Eighteen e2e jobs in parallel, sharded by load (see the matrix below). Each job
+  # Twenty e2e jobs in parallel, sharded by load (see the matrix below). Each job
   # uploads its own test-results on failure.
   # Push to main only builds + unit-tests: the merged PR already ran e2e on the
   # merge ref. The daily schedule and workflow_dispatch run the full suite.
@@ -63,28 +63,32 @@ jobs:
       # (5) and mobile (3) followed. Equal numbers of tests still left one shard at 103 minutes
       # beside one at 27, so PWTEST_SHARD_WEIGHTS below gives the shards of a project equal
       # minutes instead, and one desktop shard became a mobile one. At 70-80 minutes a shard
-      # desktop got its fifth back: no shard should pass 60. This account runs 20 jobs at once;
-      # with parity and Safari two wait some five minutes for the first parity job to end.
+      # desktop got its fifth back: no shard should pass 60. Then mobile shards took 73 and 92
+      # minutes beside desktop's 40: desktop gave its fifth to mobile, and both tablet projects
+      # got one more. This account runs 20 jobs at once; with parity and Safari four wait some
+      # five minutes for the first of those to end.
       matrix:
         include:
-          - { project: desktop-chromium, shard: 1, of: 5 }
-          - { project: desktop-chromium, shard: 2, of: 5 }
-          - { project: desktop-chromium, shard: 3, of: 5 }
-          - { project: desktop-chromium, shard: 4, of: 5 }
-          - { project: desktop-chromium, shard: 5, of: 5 }
-          - { project: tablet-portrait, shard: 1, of: 6 }
-          - { project: tablet-portrait, shard: 2, of: 6 }
-          - { project: tablet-portrait, shard: 3, of: 6 }
-          - { project: tablet-portrait, shard: 4, of: 6 }
-          - { project: tablet-portrait, shard: 5, of: 6 }
-          - { project: tablet-portrait, shard: 6, of: 6 }
-          - { project: mobile-pixel, shard: 1, of: 4 }
-          - { project: mobile-pixel, shard: 2, of: 4 }
-          - { project: mobile-pixel, shard: 3, of: 4 }
-          - { project: mobile-pixel, shard: 4, of: 4 }
-          - { project: tablet-landscape, shard: 1, of: 3 }
-          - { project: tablet-landscape, shard: 2, of: 3 }
-          - { project: tablet-landscape, shard: 3, of: 3 }
+          - { project: desktop-chromium, shard: 1, of: 4 }
+          - { project: desktop-chromium, shard: 2, of: 4 }
+          - { project: desktop-chromium, shard: 3, of: 4 }
+          - { project: desktop-chromium, shard: 4, of: 4 }
+          - { project: tablet-portrait, shard: 1, of: 7 }
+          - { project: tablet-portrait, shard: 2, of: 7 }
+          - { project: tablet-portrait, shard: 3, of: 7 }
+          - { project: tablet-portrait, shard: 4, of: 7 }
+          - { project: tablet-portrait, shard: 5, of: 7 }
+          - { project: tablet-portrait, shard: 6, of: 7 }
+          - { project: tablet-portrait, shard: 7, of: 7 }
+          - { project: mobile-pixel, shard: 1, of: 5 }
+          - { project: mobile-pixel, shard: 2, of: 5 }
+          - { project: mobile-pixel, shard: 3, of: 5 }
+          - { project: mobile-pixel, shard: 4, of: 5 }
+          - { project: mobile-pixel, shard: 5, of: 5 }
+          - { project: tablet-landscape, shard: 1, of: 4 }
+          - { project: tablet-landscape, shard: 2, of: 4 }
+          - { project: tablet-landscape, shard: 3, of: 4 }
+          - { project: tablet-landscape, shard: 4, of: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -100,10 +104,10 @@ jobs:
         env:
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "218:163:180:423:251",
-            "tablet-portrait": "227:240:81:273:212:202",
-            "mobile-pixel": "179:361:236:283",
-            "tablet-landscape": "328:301:430"
+            "desktop-chromium": "280:268:445:281",
+            "tablet-portrait": "179:167:171:43:199:301:214",
+            "mobile-pixel": "175:399:190:154:178",
+            "tablet-landscape": "264:349:310:173"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in

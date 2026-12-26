@@ -36,7 +36,7 @@ import { keepRunInHand } from './run-in-hand';
 
 export interface QuickCheckRunState {
   readonly store: GameStore;
-  /** Who takes the check: another window may switch to the other child meanwhile. */
+  /** Who takes the check: a save code entered in another window brings another child meanwhile. */
   readonly profile: Profile;
   readonly walk: QuickCheckWalk;
   readonly batch: QuizAnswerBatch;

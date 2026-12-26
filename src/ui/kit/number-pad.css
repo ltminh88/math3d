@@ -1,0 +1,5 @@
+/* As high with a digit in it as empty, whatever frame, letters and line height a level gives it: the
+   keys below used to slide down under the finger with the first digit. */
+.kit-pad__display {
+  contain: size;
+}

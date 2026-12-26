@@ -25,8 +25,9 @@ export function clientToNdc(
 }
 
 /**
- * Unified pointer stream for mouse/touch/pen. Only the primary pointer is tracked, so a second
- * finger never hijacks a drag. Mouse hover moves are forwarded; touch/pen moves only while pressed.
+ * Unified pointer stream for mouse/touch/pen. One pointer is tracked at a time, so a second finger
+ * never hijacks a drag; a finger resting elsewhere on the page does not keep this one from being
+ * heard. Mouse hover moves are forwarded; touch/pen moves only while pressed.
  */
 export class PointerInput {
   readonly events = new TypedEmitter<PointerEventInfo>();
@@ -56,7 +57,7 @@ export class PointerInput {
   }
 
   private onDown(e: PointerEvent): void {
-    if (!e.isPrimary || this.activeId !== null) return;
+    if (this.activeId !== null) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     this.activeId = e.pointerId;
     try {
@@ -68,7 +69,6 @@ export class PointerInput {
   }
 
   private onMove(e: PointerEvent): void {
-    if (!e.isPrimary) return;
     if (this.activeId === e.pointerId || (this.activeId === null && e.pointerType === 'mouse')) {
       this.events.emit(this.info(e, 'move'));
     }

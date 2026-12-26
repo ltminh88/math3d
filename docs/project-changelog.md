@@ -16,6 +16,19 @@
   book and the workbook have more questions in ten stages that had few.
 - Every new sentence is spoken: 1 347 new recordings.
 
+## 2026-12-26 — Two hands on the glass
+
+- Two fingers on a question, a dialog or a start screen enlarged the whole page, up to three times.
+  With the box closed only a corner of the world was left in sight, and nothing a child did there
+  brought the game back. A pinch on a laptop's trackpad did the same. Both leave the page alone now;
+  in a level two fingers still move the camera, and one finger scrolls what scrolls.
+- A tap did nothing while another finger rested on the glass: a thumb that holds the tablet, a thumb
+  on the walking stick. Answers, number keys and gates hear the other hand now, once per tap, and so
+  do the things in a level's scene while the thumb lies on the question. A finger that scrolls or
+  draws beside the thumb still chooses nothing.
+- A finger resting under a word while reading no longer marks it, nor brings up "Copy, Look up".
+- The letters in the field for a save code are larger; an iPhone enlarged the page to it before.
+
 ## 2026-12-26 — The child who only learns English can move to another device; help with the step in hand
 
 - "Enter save code" stood on the start screen only, which the grade 1 child never sees: that child's
@@ -26,13 +39,16 @@
   a newer number, so a parent could take a good code for a wrong one.
 - On phones the game's logo lay over "Chào …!" on the grade 1 child's home and over the title of the
   start menu, and once the page was scrolled a tap on "Luyện tập hôm nay" opened the settings or
-  loaded the game again. Both screens stand clear of the top bar now.
+  loaded the game again. Both screens stand clear of the top bar now, the home also on a tablet
+  with several of its blocks open.
 - A wrong pick stays marked until the step is done: the button turns red with a small cross, and a
-  wrong number stands struck through until the next digit is typed. That holds on every step card,
-  in the practice box and in the challenge rounds.
+  wrong number stands struck through until the next digit is typed. That holds wherever a step asks
+  to choose one answer, right or wrong, or a number: in the levels, the practice box and the
+  challenge rounds.
 - The garden's hints for a product or a sum say how to work out this very step: what 9 x 4 means,
-  one group of 9 less, the row 9, 18, 27, ?; tens for 3 x 20, two parts for 2 x 26, the columns of
-  34 + 28. They used to repeat the sum or the step before.
+  one group of 9 less, the row 9, 18, 27, ?; tens for 3 x 20, two parts for 2 x 26, counting on for
+  6 + 3, the columns of 34 + 28. They used to repeat the sum or the step before. An open hint closes
+  when the question is done.
 - One wrong digit in a column sum gets a remark about its own column, and about the 1 that was
   carried or lent when the digit is off by just that. It used to say "set the whole sum out again".
 - The line over the right-angle questions in the valley says what a tap does: it tests a corner,
@@ -40,12 +56,14 @@
 - The number under a finished step is written like the numbers of its question: "8 000", not "8000".
 - The forest's last question is "Câu đố của bác Gấu" whatever it shares out; in Vietnamese it was
   called a puzzle about sharing fruit, over stories about balls and cars.
-- On low screens the workshop's number keys no longer move 4 px down with the first digit.
-- On a small tablet a notice takes the place of VLM's words for its few seconds and leaves the
-  question alone at every height; under 560 px it still lay across "8 x 2 = ?".
+- The number keys keep their place when the display above them fills: with the first digit, or a
+  wrong number struck through, they moved down by 4 to 12 px in most levels.
+- A notice ("you have played this part many times today…") and the "+2 XP" leave the question alone
+  on every screen held sideways, and in the English levels at every size, iPads included. They lay
+  across the heading, the picture, or on low screens across "8 x 2 = ?".
 - Two windows open at once: a run that got its last answer in the other window just before that one
-  closed is saved whole, with its day; and what a finished set is worth never goes to the other
-  child when somebody switched children meanwhile.
+  closed is saved whole, with its day; and what a finished set is worth never goes to another child
+  whom the other window brought in meanwhile, with a save code or a new start.
 
 ## 2026-12-26 — Laptops and Android tablets get the iPad's question panel
 

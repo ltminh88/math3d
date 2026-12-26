@@ -17,7 +17,6 @@
   min-height: 56px;
   padding: 4px 12px;
   font-size: 22px;
-  touch-action: manipulation;
 }
 
 .english-ws-word .english-picture-emoji {
@@ -59,7 +58,6 @@
   display: grid;
   grid-template-columns: repeat(var(--ws-size), minmax(44px, 56px));
   justify-content: center;
-  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -78,7 +76,6 @@
   font-weight: 700;
   line-height: 1;
   text-transform: lowercase;
-  touch-action: manipulation;
   -webkit-touch-callout: none;
 }
 

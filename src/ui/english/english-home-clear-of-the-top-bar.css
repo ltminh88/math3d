@@ -12,10 +12,35 @@
   }
 }
 
-/* The smallest iPads: the logo's words and the name of the village reach into the card. */
-@media (min-width: 701px) and (max-width: 820px) and (min-height: 521px) {
-  .game-shell:has(> .english-home:not([hidden])) :is(.brand-text, .village-status) {
-    display: none;
+/* Tablets: the card stands in the middle of the room under the bar. In the middle of the screen it
+   grew up under the bar as soon as a second block was opened, and a tap on "Cửa hàng" switched the
+   sound. On a computer the one narrow column stands clear of the bar at both sides. */
+@media (min-width: 701px) and (max-width: 1279px) and (min-height: 521px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .english-home {
+    top: calc(50% + 32px);
+    max-height: calc(100dvh - 88px);
+  }
+}
+@media (min-width: 701px) and (max-width: 1279px) and (min-height: 521px) and (max-height: 640px) {
+  .english-home {
+    top: calc(50% + 25px);
+    max-height: calc(100dvh - 74px);
+  }
+}
+/* What the bar takes from the card, an upright tablet gets back from the gaps between its rows. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+    max-height: 1130px
+  ) {
+  .english-home {
+    padding-block: 16px 14px;
+  }
+  .english-home-sub {
+    margin-bottom: 8px;
+  }
+  .english-home-cards {
+    gap: 8px;
+    margin-bottom: 12px;
   }
 }
 

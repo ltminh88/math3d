@@ -28,9 +28,14 @@
     flex: 1;
     margin: 0;
   }
+  /* Side by side: one above the other they made the row of the short note twice as high. */
   .english-home-tools {
     flex: none;
+    flex-wrap: nowrap;
     margin: 0;
+  }
+  .english-home-tool {
+    flex-basis: auto;
   }
   /* Balanced columns: the tall expanded block shares its column with
      collapsed headers instead of wasting a full-width row. */

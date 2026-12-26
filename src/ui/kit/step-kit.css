@@ -42,7 +42,6 @@
 .kit-step-card button {
   min-width: 48px;
   min-height: 48px;
-  touch-action: manipulation;
 }
 
 .kit-verdict,

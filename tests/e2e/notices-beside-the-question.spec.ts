@@ -1,7 +1,7 @@
-// A small tablet held sideways is low under the browser's bars: up to 559 px its levels stand like
-// on a phone, the question beside a narrow column with VLM's words. A notice ("Hôm nay bạn đã chơi
-// phần này nhiều lần rồi…") and the "+2 XP" keep to that column. They lay across "8 × 2 = ?" for
-// their four seconds, and in the field, on a slightly higher screen, over VLM's last line.
+// A notice ("Hôm nay bạn đã chơi phần này nhiều lần rồi…") stands in the place of VLM's words for
+// its four seconds, and the "+2 XP" beside the buttons. On tablets and windows held sideways they
+// lay across the heading and the picture of the question, up to 559 px of height across
+// "8 × 2 = ?"; and over an English question, which stands higher than a sum, on every iPad too.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
@@ -9,14 +9,33 @@ import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
 
+/** In two lots: every question of a level at every size comes near the time one test may take. */
 const FRAMES = [
-  [960, 500],
-  [1007, 473],
-  [1007, 552],
-  [1007, 561],
-  [1007, 601],
+  [
+    [720, 540],
+    [960, 500],
+    [962, 601],
+    [1007, 552],
+  ],
+  [
+    [1007, 561],
+    [1150, 500],
+    [1280, 650],
+  ],
+] as const;
+const ENGLISH_FRAMES = [
+  [375, 667],
+  [412, 839],
+  [601, 1007],
+  [768, 1024],
+  [834, 1194],
+  [844, 390],
+  [962, 601],
+  [1024, 694],
   [1133, 637],
-  [1199, 640],
+  [1194, 834],
+  [1280, 720],
+  [1366, 1024],
 ] as const;
 const NOTICE = 'Hôm nay bạn đã chơi phần này nhiều lần rồi. Lần này chơi để ôn, không có xu nhé.';
 
@@ -80,15 +99,51 @@ async function coversInPage({
 }
 
 for (const level of ['field', 'forest', 'city', 'tower', ...STEP_CARD_LEVELS])
-  test(`${level}: a notice stays beside the question on a low tablet`, async ({ page }, info) => {
+  for (const frames of FRAMES) {
+    const sizes = frames.map((frame) => frame.join('x')).join(', ');
+    test(`${level}: neither a notice nor the reward covers a question at ${sizes}`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
+      await openLevel(page, level, 'vi');
+      const everyQuestion = STEP_CARD_LEVELS.some((name) => name === level);
+      for (const [width, height] of frames) {
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(400);
+        const { looks, covers } = await page.evaluate(coversInPage, { level, words: NOTICE });
+        expect(looks, 'questions looked at').toBeGreaterThan(everyQuestion ? 20 : 0);
+        expect.soft(covers, `${width}x${height}`).toEqual([]);
+      }
+    });
+  }
+
+for (const level of ['island', 'look'])
+  test(`${level}: a notice stays outside the English question's panel`, async ({ page }, info) => {
     test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
     await openLevel(page, level, 'vi');
-    const everyQuestion = STEP_CARD_LEVELS.some((name) => name === level);
-    for (const [width, height] of FRAMES) {
+    await expect(page.locator(`.${level}-panel .english-widget`)).toBeVisible();
+    const faults: string[] = [];
+    for (const [width, height] of ENGLISH_FRAMES) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(400);
-      const { looks, covers } = await page.evaluate(coversInPage, { level, words: NOTICE });
-      expect(looks, 'questions looked at').toBeGreaterThan(everyQuestion ? 20 : 0);
-      expect(covers, `${width}x${height}`).toEqual([]);
+      const fault = await page.evaluate(
+        async ({ words, panelClass }) => {
+          const notice = document.querySelector('#toast') as HTMLElement;
+          await new Promise((done) => requestAnimationFrame(done));
+          notice.textContent = words;
+          notice.hidden = false;
+          notice.style.animation = 'none';
+          const a = notice.getBoundingClientRect();
+          const b = (document.querySelector(panelClass) as HTMLElement).getBoundingClientRect();
+          const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (a.width < 100 || a.left < 0 || a.top < 0 || a.right > innerWidth)
+            return `the notice stands at ${Math.round(a.left)}..${Math.round(a.right)}`;
+          return across > 0 && down > 0 ? `${Math.round(across)}x${Math.round(down)} covered` : '';
+        },
+        { words: NOTICE, panelClass: `.${level}-panel` },
+      );
+      if (fault) faults.push(`${width}x${height}: ${fault}`);
     }
+    expect(faults, faults.join('\n')).toEqual([]);
   });

@@ -1,4 +1,4 @@
-// Two windows on one device, one child switched in the other: what finishing a run is worth (the
+// Two windows on one device, another child brought in by the other: what finishing a run is worth (the
 // day with its 10 coins, the quick check's stamp) goes to the child who played it, or to nobody.
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -37,7 +37,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe('a daily set finished after the child was switched in another window', () => {
+describe('a daily set finished after another window brought in another child', () => {
   it('counts for nobody else', async () => {
     const store = await openGameStore({ dbName: 'switched-while-playing' });
     const [first, second] = await store.listProfiles();

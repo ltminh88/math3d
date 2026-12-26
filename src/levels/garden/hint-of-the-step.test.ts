@@ -47,6 +47,26 @@ describe('the hints of the step in hand', () => {
       'Tách 26 thành 20 và 6, nhân từng phần rồi cộng lại.',
       'Tính 2 × 20 và 2 × 6, rồi cộng hai kết quả lại.',
     ]);
+    // Counted by twos, "5, ?" would not show the step.
+    expect(all.get('5 × 2')?.hints[2]).toBe('5 thêm 5 nữa là mấy?');
+    expect(all.get('2 × 30')?.hints[2]).toBe('30 thêm 30 nữa là mấy?');
+  });
+
+  it('count on in a sum of two small numbers, which has no tens', () => {
+    const all = parts();
+    for (const [part, { hints }] of all)
+      if (/^\d \+ \d$/.test(part)) {
+        expect(hints.join(' '), part).not.toMatch(/chục|hàng/);
+        expect(hints.join(' '), 'the question again').not.toContain(part);
+      }
+    expect(all.get('7 + 3')?.hints).toEqual([
+      'Gộp 7 và 3 lại làm một.',
+      'Bắt đầu từ 7, đếm thêm 3 nữa.',
+      'Đếm từng bước: 7, 8, 9, ?',
+    ]);
+    expect(all.get('2 + 6')?.hints[2]).toBe('Đếm từng bước: 6, 7, ?');
+    expect(all.get('10 + 20')?.hints[2]).toBe('Nghĩ: 1 chục cộng 2 chục là mấy chục?');
+    expect(all.get('30 + 6')?.hints[2]).toBe('Bắt đầu ở hàng đơn vị: 0 + 6 bằng mấy?');
   });
 
   it.each(['vi', 'en'] as const)('differ, stay short and never tell the answer, %s', (lang) => {
