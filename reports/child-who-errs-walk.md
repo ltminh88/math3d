@@ -20,3 +20,23 @@ sai tiếp tới khi trò chơi làm mẫu, chạm cảnh, thoát rồi vào l�
 Ổn đã thử: vườn — nút đáp án to, ? được viền nổi, lượt 1/6 rõ; hang — gợi ý 3 chỉ đúng phép tính
 trước, nút "Sang phòng tiếp" rõ; chợ — lịch tháng có tờ lịch thật để tìm ngày, nhận xét riêng khi
 sót tờ tiền ("Bạn sót một tờ tiền rồi…") nói đúng lỗi.
+
+## Bảy chặng còn lại — đang đi (tạm đẩy theo R1152)
+
+Đã đi: số, thung lũng, xưởng, ruộng (chặng con 6 trồng cây chưa qua được bằng chạm tự động),
+rừng; đang ở phố, còn tháp và vòng thử thách cuối của ruộng/rừng/phố/tháp.
+
+| Chặng · dạng câu (nguyên văn đề) | Lúc nào | Em thấy gì | Vì sao dễ rối | Mức | `tệp:dòng` | Cách sửa đề nghị |
+|---|---|---|---|---|---|---|
+| Thung lũng · "Chọn tất cả hình tam giác rồi bấm Xong" A–D | Chọn sai rồi bấm Xong, ba lần | Không lời nhận xét nào hiện ra, không làm mẫu sau lần 3 | Em không biết mình sai hay nút Xong chưa ăn | chặn | `src/levels/valley/` (chọn nhiều) | Nhận xét ngay sau Xong và làm mẫu sau 3 lần như dạng khác |
+| Ruộng chặng 6 · "Trồng 2 hàng, mỗi hàng 3 cây" | Muốn mở gợi ý khi trồng | Nút 💡 Gợi ý và ⟳ Xoay ruộng đều mờ/khoá, không lời giải thích | Em kẹt ở bước trồng thì không có đường nhờ giúp | rối | `src/levels/field/` (pha trồng) | Cho gợi ý ở pha trồng, hoặc ghi vì sao khoá |
+| Số · đặt tính 8 340 + 1 038, bước hàng đơn vị | Sai bước "0 + 8" | "Bạn đặt tính lại 8 340 + 1 038, tính từng hàng từ phải sang trái nhé." | Em đang ở đúng hàng đơn vị rồi; lời nhận xét nói về việc khác | rối | `src/levels/numberfort/` (nhận xét đặt tính) | Nhận xét theo hàng đang tính |
+| Số · đặt tính, gợi ý 2 | Mở gợi ý ở hàng đơn vị 0 + 8 | "Nếu có ba số, số 1 ở cuối là 1 nhớ từ hàng bên phải." | Hàng đơn vị không có nhớ từ phải; câu này làm em tìm số 1 không có | rối | `src/levels/numberfort/` (gợi ý đặt tính) | Bỏ câu nhớ khi ở hàng đầu tiên |
+| Xưởng · "? cm = 340 mm" và "400 mm = ? dm" | Mở gợi ý 3 | "Làm từng bước một: viết ra những số đã biết trước nhé." | Không nói bước đổi đơn vị nào, em vẫn đứng nguyên chỗ | rối | `src/levels/workshop/` (gợi ý đổi đơn vị) | Gợi ý 3 nói đúng nấc thang đơn vị đang đổi |
+| Xưởng · hàng rào hình vuông cạnh 19 cm | Nhìn tranh | Hai cạnh ghi "19 cm", hai cạnh ghi "?" dù đề nói cạnh 19 cm | Em tưởng hai cạnh ? là số chưa biết phải tìm riêng | nhỏ | `src/levels/workshop/` (nhãn hàng rào) | Ghi 19 cm cả bốn cạnh, hoặc bỏ nhãn ? |
+| Số · làm tròn 8 087 đến hàng nghìn, làm mẫu | Sai lần 3 | Đáp án hiện "✓ 8000" không nhóm số, đề viết "8 087" | Hai cách viết số khác nhau trong cùng câu | nhỏ | `src/levels/numberfort/` (đáp án mẫu) | Nhóm số ở đáp án như ở đề |
+
+Ổn đã thử: số — gợi ý làm tròn chỉ đúng chữ số cần nhìn; thung lũng — chạm góc đặt ê-ke,
+sai có "Chưa phải chỗ này"; xưởng — gợi ý lát gạch "Mỗi hàng có 3 ô… tính 3 × 2";
+ruộng — Kiểm tra khi chọn thiếu nói "Bạn chọn đủ 2 phép tính nhé", gợi ý đếm hàng;
+rừng — "Chia mỗi bạn một quả" bấm được để chia thật, sai nói "Gần đúng rồi".
