@@ -46,4 +46,6 @@ export const WORD_BANK_E_H: readonly EnglishWord[] = [
   { word: 'horse', gloss: 'con ngựa', picture: '🐴' },
   { word: 'house', gloss: 'ngôi nhà', picture: '🏠' },
   { word: 'hungry', gloss: 'đói', picture: '🤤' },
+  { word: 'envelope', gloss: 'phong bì', picture: '✉️' },
+  { word: 'fix', gloss: 'sửa', picture: '🔧' },
 ];

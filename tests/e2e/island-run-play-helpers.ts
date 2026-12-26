@@ -8,6 +8,7 @@ import { TRACE_GLYPHS_LOWER } from '../../src/english/content/trace-glyphs-lower
 import { TRACE_GLYPHS_UPPER } from '../../src/english/content/trace-glyphs-upper';
 import { sampleTraceStroke } from '../../src/english/engine/trace-stroke-geometry';
 import { expect, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { answeredWorkbookKind } from './workbook-kind-answers';
 
 type Expected = NonNullable<ReturnType<NonNullable<Window['__game']>['island']['currentAnswer']>>;
 
@@ -115,6 +116,7 @@ async function traceLetter(page: Page, letter: string): Promise<void> {
 }
 
 export async function answerRight(page: Page, tap: boolean): Promise<void> {
+  if (await answeredWorkbookKind(page, (target) => tapOrClick(target, tap))) return;
   const expected = await islandAnswer(page);
   if (!expected) throw new Error('no current answer');
   if (

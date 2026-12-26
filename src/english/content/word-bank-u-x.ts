@@ -2,6 +2,7 @@
 // short Vietnamese gloss and an emoji picture. Every word has a picture.
 import type { EnglishWord } from '../english-types';
 import { SVG_XYLOPHONE } from './svg-pictures';
+import { SVG_UNICYCLE, SVG_UNIFORM, SVG_UPSTAIRS } from './svg-pictures-more';
 
 export const WORD_BANK_U_X: readonly EnglishWord[] = [
   { word: 'umbrella', gloss: 'ô dù', picture: '☂️' },
@@ -28,4 +29,10 @@ export const WORD_BANK_U_X: readonly EnglishWord[] = [
   { word: 'six', gloss: 'số sáu', picture: '6️⃣' },
   { word: 'x-ray', gloss: 'phim X-quang', picture: '🩻' },
   { word: 'xylophone', gloss: 'đàn mộc cầm', picture: SVG_XYLOPHONE },
+  { word: 'unlock', gloss: 'mở khoá', picture: '🔓' },
+  { word: 'uniform', gloss: 'đồng phục', picture: SVG_UNIFORM },
+  { word: 'unicycle', gloss: 'xe đạp một bánh', picture: SVG_UNICYCLE },
+  { word: 'upstairs', gloss: 'trên lầu', picture: SVG_UPSTAIRS },
+  { word: 'volleyball', gloss: 'bóng chuyền', picture: '🏐' },
+  { word: 'vest', gloss: 'áo gi-lê', picture: '🦺' },
 ];

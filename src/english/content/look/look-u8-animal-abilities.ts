@@ -20,6 +20,7 @@ export const LOOK_U8_ANIMAL_ABILITIES: Readonly<Record<string, AnimalAbilities>>
   rabbit: { can: ['jump', 'run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   cow: { can: ['run', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
   frog: { can: ['jump', 'swim'], cannot: ['fly', 'sing', 'talk'] },
+  fish: { can: ['swim'], cannot: ['walk', 'run', 'climb', 'sing', 'talk'] },
   dog: { can: ['run', 'jump', 'swim', 'walk'], cannot: ['fly', 'climb', 'sing', 'talk'] },
 };
 

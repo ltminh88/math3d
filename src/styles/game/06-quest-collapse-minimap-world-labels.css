@@ -29,7 +29,8 @@
 .quest-card.collapsed .quest-bottom {
   margin-top: 2px;
 }
-.quest-card.collapsed .chevron {
+/* The drawing turns, not its round frame: the corners of a turning frame reach over the heading. */
+.quest-card.collapsed .chevron svg {
   transform: rotate(-90deg);
 }
 .minimap {

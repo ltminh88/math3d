@@ -1019,14 +1019,6 @@
       "text": "What body part is this? This is my mouth",
       "hash": "4349f9c5b949"
     },
-    "what-body-part-is-this-these-are-my-hands": {
-      "text": "What body part is this? These are my hands",
-      "hash": "634c8c6a6b88"
-    },
-    "what-body-part-is-this-these-are-my-feet": {
-      "text": "What body part is this? These are my feet",
-      "hash": "f243b7e296fb"
-    },
     "what-body-part-is-this-this-is-my-ear": {
       "text": "What body part is this? This is my ear",
       "hash": "8b624a424895"
@@ -1122,78 +1114,6 @@
     "what-color-is-it-my-coat-is-green": {
       "text": "What color is it? My coat is green",
       "hash": "84c2e1b99e0d"
-    },
-    "do-you-like-it-i-like-apples": {
-      "text": "Do you like it? I like apples",
-      "hash": "9b08406f7550"
-    },
-    "do-you-like-it-i-like-milk": {
-      "text": "Do you like it? I like milk",
-      "hash": "ecad7d14415f"
-    },
-    "do-you-like-it-i-don-t-like-fish": {
-      "text": "Do you like it? I don't like fish",
-      "hash": "b5013d848d31"
-    },
-    "do-you-like-it-i-don-t-like-eggs": {
-      "text": "Do you like it? I don't like eggs",
-      "hash": "77b75c04b444"
-    },
-    "do-you-like-it-i-like-bread": {
-      "text": "Do you like it? I like bread",
-      "hash": "b25db9b92b76"
-    },
-    "do-you-like-it-i-like-juice": {
-      "text": "Do you like it? I like juice",
-      "hash": "d6d6be0ce7f7"
-    },
-    "what-is-at-the-beach-there-isn-t-a-shark": {
-      "text": "What is at the beach? There isn't a shark",
-      "hash": "993181899ac0"
-    },
-    "what-is-at-the-beach-there-aren-t-any-crabs": {
-      "text": "What is at the beach? There aren't any crabs",
-      "hash": "a66dcbf8dc4e"
-    },
-    "what-is-at-the-beach-there-isn-t-a-boat": {
-      "text": "What is at the beach? There isn't a boat",
-      "hash": "44e1cfd4d48a"
-    },
-    "what-is-at-the-beach-there-aren-t-any-shells": {
-      "text": "What is at the beach? There aren't any shells",
-      "hash": "225179c1735f"
-    },
-    "what-is-at-the-beach-there-isn-t-a-whale": {
-      "text": "What is at the beach? There isn't a whale",
-      "hash": "8b67a7eb5354"
-    },
-    "what-is-at-the-beach-there-aren-t-any-fish": {
-      "text": "What is at the beach? There aren't any fish",
-      "hash": "700891a9ceb5"
-    },
-    "what-are-we-doing-let-s-play-soccer": {
-      "text": "What are we doing? Let's play soccer",
-      "hash": "a289223aca4f"
-    },
-    "what-are-we-doing-let-s-ride-a-bike": {
-      "text": "What are we doing? Let's ride a bike",
-      "hash": "40f6abc0151b"
-    },
-    "what-are-we-doing-let-s-fly-a-kite": {
-      "text": "What are we doing? Let's fly a kite",
-      "hash": "97f7ef92cdb8"
-    },
-    "what-are-we-doing-let-s-read-a-book": {
-      "text": "What are we doing? Let's read a book",
-      "hash": "6a6d2254f070"
-    },
-    "what-are-we-doing-we-re-at-the-beach": {
-      "text": "What are we doing? We're at the beach",
-      "hash": "93046ffd6e92"
-    },
-    "what-are-we-doing-we-re-in-the-park": {
-      "text": "What are we doing? We're in the park",
-      "hash": "72c5ee138b66"
     },
     "brown": {
       "text": "brown",
@@ -3596,7 +3516,7 @@
       "hash": "736a21158e2c"
     },
     "i-open-the-door": {
-      "text": "I open the door.",
+      "text": "I open the door",
       "hash": "35a9064089e8"
     },
     "i-close-the-window": {
@@ -3672,7 +3592,7 @@
       "hash": "4876ab5d6ad3"
     },
     "we-make-a-cake": {
-      "text": "We make a cake.",
+      "text": "We make a cake",
       "hash": "73fdb14de460"
     },
     "i-read-a-book": {
@@ -3728,7 +3648,7 @@
       "hash": "229aaef1f362"
     },
     "he-is-a-farmer": {
-      "text": "He is a farmer.",
+      "text": "He is a farmer",
       "hash": "33d4956a6e15"
     },
     "i-see-a-big-dinosaur": {
@@ -3736,7 +3656,7 @@
       "hash": "7ed17028a3cf"
     },
     "we-go-to-the-museum": {
-      "text": "We go to the museum.",
+      "text": "We go to the museum",
       "hash": "e8637e6d7488"
     },
     "the-baby-is-small": {
@@ -4591,10 +4511,6 @@
       "text": "Who is he? He's a nurse",
       "hash": "3fe8c6250634"
     },
-    "what-body-part-is-this-these-are-my-arms": {
-      "text": "What body part is this? These are my arms",
-      "hash": "2a7cbe4627c6"
-    },
     "yes-she-is-is-she-a-firefighter": {
       "text": "Yes, she is. Is she a firefighter",
       "hash": "960c9f862948"
@@ -4700,7 +4616,7 @@
       "hash": "b569041d3b0f"
     },
     "i-like-my-bedroom": {
-      "text": "I like my bedroom.",
+      "text": "I like my bedroom",
       "hash": "a3a037d908a1"
     },
     "we-need-a-new-table": {
@@ -4951,14 +4867,6 @@
       "text": "Do you like cheese?",
       "hash": "e939e2bf0548"
     },
-    "do-you-like-it-i-don-t-like-soup": {
-      "text": "Do you like it? I don't like soup",
-      "hash": "d627871a1f4f"
-    },
-    "do-you-like-it-i-like-pizza": {
-      "text": "Do you like it? I like pizza",
-      "hash": "83f984720303"
-    },
     "do-you-like-soup": {
       "text": "Do you like soup?",
       "hash": "3f9523505bb9"
@@ -5039,18 +4947,6 @@
       "text": "There's a zoo.",
       "hash": "a7c820e25a30"
     },
-    "what-are-we-doing-let-s-go-fishing": {
-      "text": "What are we doing? Let's go fishing",
-      "hash": "1117aa109b76"
-    },
-    "what-are-we-doing-let-s-play-basketball": {
-      "text": "What are we doing? Let's play basketball",
-      "hash": "5995d8988727"
-    },
-    "what-are-we-doing-let-s-sing-a-song": {
-      "text": "What are we doing? Let's sing a song",
-      "hash": "a1e1350e3cfe"
-    },
     "what-can-a-bird-do-a-bird-can-sing": {
       "text": "What can a bird do? A bird can sing",
       "hash": "41ebb69794b2"
@@ -5070,18 +4966,6 @@
     "what-color-is-it-my-scarf-is-orange": {
       "text": "What color is it? My scarf is orange",
       "hash": "1e77adc905ea"
-    },
-    "what-is-at-the-beach-there-aren-t-any-flippers": {
-      "text": "What is at the beach? There aren't any flippers",
-      "hash": "47bd41fee6ac"
-    },
-    "what-is-at-the-beach-there-isn-t-a-mask": {
-      "text": "What is at the beach? There isn't a mask",
-      "hash": "944c57c685f6"
-    },
-    "what-is-at-the-beach-there-isn-t-an-octopus": {
-      "text": "What is at the beach? There isn't an octopus",
-      "hash": "32ec992d8cde"
     },
     "what-is-in-the-town-there-s-a-library": {
       "text": "What is in the town? There's a library",
@@ -5138,10 +5022,6 @@
     "what-can-t-a-chicken-do-a-chicken-can-t-fly": {
       "text": "What can't a chicken do? A chicken can't fly",
       "hash": "b3d5c0136e3e"
-    },
-    "do-you-like-it-i-like-grapes": {
-      "text": "Do you like it? I like grapes",
-      "hash": "52e2ba241e4f"
     },
     "no-there-isn-t-is-there-a-cinema": {
       "text": "No, there isn't. Is there a cinema",
@@ -5836,7 +5716,7 @@
       "hash": "621e473b88a9"
     },
     "we-open-the-window": {
-      "text": "We open the window.",
+      "text": "We open the window",
       "hash": "504b050d78a3"
     },
     "the-clock-is-small": {
@@ -6588,7 +6468,7 @@
       "hash": "ffd38be5da93"
     },
     "i-eat-my-egg": {
-      "text": "I eat my egg.",
+      "text": "I eat my egg",
       "hash": "755515304746"
     },
     "we-want-soup": {
@@ -7224,7 +7104,7 @@
       "hash": "73ca00cd630b"
     },
     "we-see-a-brown-desk": {
-      "text": "We see a brown desk",
+      "text": "We see a brown desk.",
       "hash": "8df63fb53373"
     },
     "i-need-a-new-notebook": {
@@ -7662,6 +7542,4722 @@
     "how-many-pigs-do-i-see": {
       "text": "How many pigs do I see?",
       "hash": "d2375daf085e"
+    },
+    "what-s-this-it-s-a-desk": {
+      "text": "What's this? It's a desk",
+      "hash": "9c75fba00cda"
+    },
+    "what-s-this-it-s-a-board": {
+      "text": "What's this? It's a board",
+      "hash": "85511b8201c6"
+    },
+    "what-s-this-it-s-a-poster": {
+      "text": "What's this? It's a poster",
+      "hash": "27b2d6ab19a3"
+    },
+    "what-are-these-these-are-my-scissors": {
+      "text": "What are these? These are my scissors",
+      "hash": "38581436184a"
+    },
+    "what-s-this-it-is-glue": {
+      "text": "What's this? It is glue",
+      "hash": "4fe56132e6f6"
+    },
+    "what-s-this-it-s-a-sharpener": {
+      "text": "What's this? It's a sharpener",
+      "hash": "f64f92fbc239"
+    },
+    "what-s-this-it-is-paper": {
+      "text": "What's this? It is paper",
+      "hash": "72b83831f6a4"
+    },
+    "what-s-this-it-s-my-classroom": {
+      "text": "What's this? It's my classroom",
+      "hash": "5e5c61c4c53e"
+    },
+    "what-s-this-it-s-my-pencil-case": {
+      "text": "What's this? It's my pencil case",
+      "hash": "270567106e91"
+    },
+    "what-s-this-it-s-my-pen": {
+      "text": "What's this? It's my pen",
+      "hash": "c69ae3379f5a"
+    },
+    "what-s-this-it-s-my-book": {
+      "text": "What's this? It's my book",
+      "hash": "2c3e6657bdc0"
+    },
+    "what-s-this-it-s-my-bag": {
+      "text": "What's this? It's my bag",
+      "hash": "87e56f873f03"
+    },
+    "what-s-this-it-s-my-ruler": {
+      "text": "What's this? It's my ruler",
+      "hash": "5a6c7f66ac70"
+    },
+    "what-s-this-it-s-my-desk": {
+      "text": "What's this? It's my desk",
+      "hash": "a76b984b4256"
+    },
+    "what-s-this-it-s-my-crayon": {
+      "text": "What's this? It's my crayon",
+      "hash": "3d4bd3156d46"
+    },
+    "what-s-this-it-s-my-eraser": {
+      "text": "What's this? It's my eraser",
+      "hash": "7cf08fe7010a"
+    },
+    "what-s-this-it-s-my-pencil": {
+      "text": "What's this? It's my pencil",
+      "hash": "13f9b988941c"
+    },
+    "what-s-this-it-s-my-notebook": {
+      "text": "What's this? It's my notebook",
+      "hash": "d4e60ab90156"
+    },
+    "what-s-this-it-s-my-lunchbox": {
+      "text": "What's this? It's my lunchbox",
+      "hash": "4a22c564ca3f"
+    },
+    "whose-toy-is-this-this-is-my-bear": {
+      "text": "Whose toy is this? This is my bear",
+      "hash": "297a552a80b4"
+    },
+    "whose-toys-are-these-these-are-my-blocks": {
+      "text": "Whose toys are these? These are my blocks",
+      "hash": "067350797bed"
+    },
+    "whose-toy-is-this-this-is-my-yo-yo": {
+      "text": "Whose toy is this? This is my yo-yo",
+      "hash": "ab5b5e3455bf"
+    },
+    "whose-toy-is-this-this-is-my-computer": {
+      "text": "Whose toy is this? This is my computer",
+      "hash": "94a58f4b14e6"
+    },
+    "whose-toy-is-this-this-is-my-guitar": {
+      "text": "Whose toy is this? This is my guitar",
+      "hash": "a7dde708c60d"
+    },
+    "whose-toy-is-this-this-is-my-bike": {
+      "text": "Whose toy is this? This is my bike",
+      "hash": "226ae7f34117"
+    },
+    "whose-toy-is-this-it-s-my-game": {
+      "text": "Whose toy is this? It's my game",
+      "hash": "d7dfb08fdfe4"
+    },
+    "whose-toys-are-these-these-are-my-cars": {
+      "text": "Whose toys are these? These are my cars",
+      "hash": "97b4c867c667"
+    },
+    "whose-toy-is-this-this-is-my-marble": {
+      "text": "Whose toy is this? This is my marble",
+      "hash": "2297d3463dc2"
+    },
+    "who-is-she-she-s-a-firefighter": {
+      "text": "Who is she? She's a firefighter",
+      "hash": "090b8d4ad8ad"
+    },
+    "who-is-he-he-s-a-worker": {
+      "text": "Who is he? He's a worker",
+      "hash": "a7682efc8450"
+    },
+    "who-is-she-she-s-my-classmate": {
+      "text": "Who is she? She's my classmate",
+      "hash": "9dca6ca469e6"
+    },
+    "who-is-he-he-s-a-police-officer": {
+      "text": "Who is he? He's a police officer",
+      "hash": "31c56ec96ea3"
+    },
+    "who-is-she-she-s-a-farmer": {
+      "text": "Who is she? She's a farmer",
+      "hash": "a23d4618d7b4"
+    },
+    "who-is-he-he-s-a-cook": {
+      "text": "Who is he? He's a cook",
+      "hash": "1cc371f19aea"
+    },
+    "who-is-he-he-s-my-teacher": {
+      "text": "Who is he? He's my teacher",
+      "hash": "d09e842029d0"
+    },
+    "who-is-she-she-s-my-friend": {
+      "text": "Who is she? She's my friend",
+      "hash": "ef72988836fc"
+    },
+    "who-is-she-she-s-my-doctor": {
+      "text": "Who is she? She's my doctor",
+      "hash": "b9a6bd2a6229"
+    },
+    "who-is-in-your-family-i-have-two-cousins": {
+      "text": "Who is in your family? I have two cousins",
+      "hash": "211250e5dbb0"
+    },
+    "who-is-in-your-family-i-have-two-uncles": {
+      "text": "Who is in your family? I have two uncles",
+      "hash": "68ef68273818"
+    },
+    "who-is-in-your-family-i-have-two-grandmas": {
+      "text": "Who is in your family? I have two grandmas",
+      "hash": "5d5025071526"
+    },
+    "who-is-in-your-family-i-have-three-sisters": {
+      "text": "Who is in your family? I have three sisters",
+      "hash": "2cb9471dc89b"
+    },
+    "who-is-in-your-family-i-have-two-grandpas": {
+      "text": "Who is in your family? I have two grandpas",
+      "hash": "9a225600784b"
+    },
+    "who-is-in-your-family-i-have-three-aunts": {
+      "text": "Who is in your family? I have three aunts",
+      "hash": "a96ca3d79f4e"
+    },
+    "who-is-in-your-family-i-have-two-sisters": {
+      "text": "Who is in your family? I have two sisters",
+      "hash": "2cc2b8c41066"
+    },
+    "who-is-in-your-family-i-have-three-cousins": {
+      "text": "Who is in your family? I have three cousins",
+      "hash": "3ec7e444f2fd"
+    },
+    "who-is-in-your-family-i-have-two-aunts": {
+      "text": "Who is in your family? I have two aunts",
+      "hash": "8af6d49ab879"
+    },
+    "what-body-parts-are-these-these-are-my-hands": {
+      "text": "What body parts are these? These are my hands",
+      "hash": "60f1c1842ca7"
+    },
+    "what-body-parts-are-these-these-are-my-feet": {
+      "text": "What body parts are these? These are my feet",
+      "hash": "92960df12b1d"
+    },
+    "what-body-parts-are-these-these-are-my-arms": {
+      "text": "What body parts are these? These are my arms",
+      "hash": "dc40550da644"
+    },
+    "what-body-part-is-this-this-is-my-leg": {
+      "text": "What body part is this? This is my leg",
+      "hash": "28f20071c52d"
+    },
+    "what-body-part-is-this-this-is-my-tooth": {
+      "text": "What body part is this? This is my tooth",
+      "hash": "fce3d8ec3699"
+    },
+    "what-body-part-is-this-this-is-my-face": {
+      "text": "What body part is this? This is my face",
+      "hash": "709eaaac7c44"
+    },
+    "what-body-part-is-this-this-is-my-tongue": {
+      "text": "What body part is this? This is my tongue",
+      "hash": "7062b6553fbd"
+    },
+    "what-body-part-is-this-this-is-my-thumb": {
+      "text": "What body part is this? This is my thumb",
+      "hash": "73fcff85dcc5"
+    },
+    "what-body-part-is-this-this-is-my-hair": {
+      "text": "What body part is this? This is my hair",
+      "hash": "929bda4567ac"
+    },
+    "what-body-parts-are-these-these-are-my-fingers": {
+      "text": "What body parts are these? These are my fingers",
+      "hash": "9448df3ccff5"
+    },
+    "what-body-parts-are-these-these-are-my-thumbs": {
+      "text": "What body parts are these? These are my thumbs",
+      "hash": "537420ceab32"
+    },
+    "what-body-part-is-this-this-is-my-foot": {
+      "text": "What body part is this? This is my foot",
+      "hash": "beef2ac49d29"
+    },
+    "where-is-it-it-s-under-the-window": {
+      "text": "Where is it? It's under the window",
+      "hash": "90d3ff997f55"
+    },
+    "where-is-it-it-s-in-the-bath": {
+      "text": "Where is it? It's in the bath",
+      "hash": "17261a40d6c6"
+    },
+    "where-is-it-it-s-in-the-shower": {
+      "text": "Where is it? It's in the shower",
+      "hash": "34f9c4969de3"
+    },
+    "where-is-it-it-s-under-the-table": {
+      "text": "Where is it? It's under the table",
+      "hash": "5459932c7894"
+    },
+    "where-is-it-it-s-under-the-bed": {
+      "text": "Where is it? It's under the bed",
+      "hash": "0757358301a0"
+    },
+    "where-is-it-it-s-in-the-cabinet": {
+      "text": "Where is it? It's in the cabinet",
+      "hash": "73d3aa94a5f6"
+    },
+    "where-is-it-it-s-on-the-door": {
+      "text": "Where is it? It's on the door",
+      "hash": "031b71b05f4d"
+    },
+    "where-is-it-it-s-under-the-lamp": {
+      "text": "Where is it? It's under the lamp",
+      "hash": "d37312ad60c8"
+    },
+    "where-is-it-it-s-on-the-cabinet": {
+      "text": "Where is it? It's on the cabinet",
+      "hash": "9a30caffabf6"
+    },
+    "what-isn-t-in-the-town-there-isn-t-a-cinema": {
+      "text": "What isn't in the town? There isn't a cinema",
+      "hash": "308e7c48b6eb"
+    },
+    "what-is-in-the-town-there-s-a-restaurant": {
+      "text": "What is in the town? There's a restaurant",
+      "hash": "7f8856e4cc1a"
+    },
+    "what-is-in-the-town-there-s-a-bridge": {
+      "text": "What is in the town? There's a bridge",
+      "hash": "976467985720"
+    },
+    "what-is-in-the-town-there-s-a-market": {
+      "text": "What is in the town? There's a market",
+      "hash": "08a15fa52fd6"
+    },
+    "what-is-in-the-town-there-s-a-playground": {
+      "text": "What is in the town? There's a playground",
+      "hash": "cf7400163f36"
+    },
+    "what-is-in-the-town-there-s-a-street": {
+      "text": "What is in the town? There's a street",
+      "hash": "dda2a46589bf"
+    },
+    "what-is-in-the-town-there-are-two-parks": {
+      "text": "What is in the town? There are two parks",
+      "hash": "c5b24059cd9c"
+    },
+    "what-is-in-the-town-there-are-two-hospitals": {
+      "text": "What is in the town? There are two hospitals",
+      "hash": "77aac9218f92"
+    },
+    "what-is-in-the-town-there-are-three-schools": {
+      "text": "What is in the town? There are three schools",
+      "hash": "267c047a23b6"
+    },
+    "what-can-a-cow-do-a-cow-can-walk": {
+      "text": "What can a cow do? A cow can walk",
+      "hash": "8616c0259dcd"
+    },
+    "what-can-a-frog-do-a-frog-can-jump": {
+      "text": "What can a frog do? A frog can jump",
+      "hash": "d6728f11afbd"
+    },
+    "what-can-a-frog-do-a-frog-can-swim": {
+      "text": "What can a frog do? A frog can swim",
+      "hash": "f4d20fe797b2"
+    },
+    "what-can-a-rabbit-do-a-rabbit-can-run": {
+      "text": "What can a rabbit do? A rabbit can run",
+      "hash": "492718fd2b1f"
+    },
+    "what-can-a-dog-do-a-dog-can-swim": {
+      "text": "What can a dog do? A dog can swim",
+      "hash": "ef8ce9d7da8d"
+    },
+    "what-can-a-horse-do-a-horse-can-jump": {
+      "text": "What can a horse do? A horse can jump",
+      "hash": "44e2b3dee52b"
+    },
+    "what-can-a-duck-do-a-duck-can-walk": {
+      "text": "What can a duck do? A duck can walk",
+      "hash": "2438f20e07cd"
+    },
+    "what-can-a-goat-do-a-goat-can-jump": {
+      "text": "What can a goat do? A goat can jump",
+      "hash": "f40c8d8621d3"
+    },
+    "what-can-a-sheep-do-a-sheep-can-run": {
+      "text": "What can a sheep do? A sheep can run",
+      "hash": "c2c5bcc12e15"
+    },
+    "what-color-is-it-my-t-shirt-is-brown": {
+      "text": "What color is it? My t-shirt is brown",
+      "hash": "8e947c43bf72"
+    },
+    "what-color-is-it-my-watch-is-black": {
+      "text": "What color is it? My watch is black",
+      "hash": "f5e9b9d53fd6"
+    },
+    "what-color-is-it-my-umbrella-is-red": {
+      "text": "What color is it? My umbrella is red",
+      "hash": "561024f6f2f3"
+    },
+    "what-color-is-it-my-cap-is-pink": {
+      "text": "What color is it? My cap is pink",
+      "hash": "e1a70da21208"
+    },
+    "what-color-are-they-my-gloves-are-blue": {
+      "text": "What color are they? My gloves are blue",
+      "hash": "c0e86be25863"
+    },
+    "what-color-are-they-my-boots-are-brown": {
+      "text": "What color are they? My boots are brown",
+      "hash": "4846a8885108"
+    },
+    "what-color-are-they-my-sunglasses-are-black": {
+      "text": "What color are they? My sunglasses are black",
+      "hash": "f49f4b89c552"
+    },
+    "what-color-are-they-my-jeans-are-blue": {
+      "text": "What color are they? My jeans are blue",
+      "hash": "b7435fd8f3f8"
+    },
+    "what-color-is-it-my-shirt-is-white": {
+      "text": "What color is it? My shirt is white",
+      "hash": "084b03773696"
+    },
+    "what-do-you-like-i-like-apples": {
+      "text": "What do you like? I like apples",
+      "hash": "ee92008fa232"
+    },
+    "what-do-you-like-i-like-milk": {
+      "text": "What do you like? I like milk",
+      "hash": "9800827242b5"
+    },
+    "what-don-t-you-like-i-don-t-like-fish": {
+      "text": "What don't you like? I don't like fish",
+      "hash": "1b5747a192cb"
+    },
+    "what-don-t-you-like-i-don-t-like-eggs": {
+      "text": "What don't you like? I don't like eggs",
+      "hash": "9b629fb33c5c"
+    },
+    "what-do-you-like-i-like-bread": {
+      "text": "What do you like? I like bread",
+      "hash": "93ea6f73c320"
+    },
+    "what-do-you-like-i-like-juice": {
+      "text": "What do you like? I like juice",
+      "hash": "7742e58432d7"
+    },
+    "what-do-you-like-i-like-grapes": {
+      "text": "What do you like? I like grapes",
+      "hash": "4afa664cc10b"
+    },
+    "what-do-you-like-i-like-pizza": {
+      "text": "What do you like? I like pizza",
+      "hash": "5d4166ea594f"
+    },
+    "what-don-t-you-like-i-don-t-like-soup": {
+      "text": "What don't you like? I don't like soup",
+      "hash": "9cfa2cf678c3"
+    },
+    "what-do-you-like-i-like-bananas": {
+      "text": "What do you like? I like bananas",
+      "hash": "1945989d0dbb"
+    },
+    "what-do-you-like-i-like-rice": {
+      "text": "What do you like? I like rice",
+      "hash": "2d0d6417235b"
+    },
+    "what-do-you-like-i-like-candy": {
+      "text": "What do you like? I like candy",
+      "hash": "e614e16ba506"
+    },
+    "what-do-you-like-i-like-cake": {
+      "text": "What do you like? I like cake",
+      "hash": "42dbd5a273a8"
+    },
+    "what-do-you-like-i-like-cheese": {
+      "text": "What do you like? I like cheese",
+      "hash": "d0a5905a5e96"
+    },
+    "what-don-t-you-like-i-don-t-like-lemons": {
+      "text": "What don't you like? I don't like lemons",
+      "hash": "74f482546310"
+    },
+    "what-do-you-like-we-like-salad": {
+      "text": "What do you like? We like salad",
+      "hash": "9fc65ca43736"
+    },
+    "what-do-you-like-i-like-water": {
+      "text": "What do you like? I like water",
+      "hash": "2ab439475b6b"
+    },
+    "what-do-you-like-i-like-my-lunch": {
+      "text": "What do you like? I like my lunch",
+      "hash": "d540881ba8ec"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-shark": {
+      "text": "What isn't at the beach? There isn't a shark",
+      "hash": "a1a5e42bb852"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-crabs": {
+      "text": "What isn't at the beach? There aren't any crabs",
+      "hash": "c777cba3756a"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-boat": {
+      "text": "What isn't at the beach? There isn't a boat",
+      "hash": "581d0647fe9d"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-shells": {
+      "text": "What isn't at the beach? There aren't any shells",
+      "hash": "8c3a9d251b90"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-whale": {
+      "text": "What isn't at the beach? There isn't a whale",
+      "hash": "c062e107e4dc"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-fish": {
+      "text": "What isn't at the beach? There aren't any fish",
+      "hash": "c762a22c38b7"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-an-octopus": {
+      "text": "What isn't at the beach? There isn't an octopus",
+      "hash": "5ec483873f78"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-flippers": {
+      "text": "What isn't at the beach? There aren't any flippers",
+      "hash": "dae0e3f474ce"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-mask": {
+      "text": "What isn't at the beach? There isn't a mask",
+      "hash": "5832a2bfe4c2"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-swimsuit": {
+      "text": "What isn't at the beach? There isn't a swimsuit",
+      "hash": "118bf486a25e"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-snorkel": {
+      "text": "What isn't at the beach? There isn't a snorkel",
+      "hash": "d3e372805bc0"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-ball": {
+      "text": "What isn't at the beach? There isn't a ball",
+      "hash": "86ed75ccc589"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-train": {
+      "text": "What isn't at the beach? There isn't a train",
+      "hash": "3ff86443544d"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-cars": {
+      "text": "What isn't at the beach? There aren't any cars",
+      "hash": "423916f447ba"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-cows": {
+      "text": "What isn't at the beach? There aren't any cows",
+      "hash": "dee47a8be24f"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-horses": {
+      "text": "What isn't at the beach? There aren't any horses",
+      "hash": "b67dd9460f3c"
+    },
+    "what-isn-t-at-the-beach-there-aren-t-any-books": {
+      "text": "What isn't at the beach? There aren't any books",
+      "hash": "ff8c21426eee"
+    },
+    "what-isn-t-at-the-beach-there-isn-t-a-bike": {
+      "text": "What isn't at the beach? There isn't a bike",
+      "hash": "38b0c450e838"
+    },
+    "what-can-we-do-let-s-ride-a-bike": {
+      "text": "What can we do? Let's ride a bike",
+      "hash": "f8442f937b4e"
+    },
+    "what-can-we-do-let-s-fly-a-kite": {
+      "text": "What can we do? Let's fly a kite",
+      "hash": "1815d977366e"
+    },
+    "what-can-we-do-let-s-read-a-book": {
+      "text": "What can we do? Let's read a book",
+      "hash": "01a2b9071c0a"
+    },
+    "where-are-we-we-re-at-the-beach": {
+      "text": "Where are we? We're at the beach",
+      "hash": "8bf8c19da062"
+    },
+    "where-are-we-we-re-in-the-park": {
+      "text": "Where are we? We're in the park",
+      "hash": "75d0763297e8"
+    },
+    "what-can-we-do-let-s-go-fishing": {
+      "text": "What can we do? Let's go fishing",
+      "hash": "92da7d4459af"
+    },
+    "what-can-we-do-let-s-play-basketball": {
+      "text": "What can we do? Let's play basketball",
+      "hash": "1c0509c05f7e"
+    },
+    "what-can-we-do-let-s-sing-a-song": {
+      "text": "What can we do? Let's sing a song",
+      "hash": "e33365063590"
+    },
+    "what-can-we-do-let-s-watch-tv": {
+      "text": "What can we do? Let's watch TV",
+      "hash": "2e20cb3b41d3"
+    },
+    "what-can-we-do-let-s-eat-lunch": {
+      "text": "What can we do? Let's eat lunch",
+      "hash": "650938d221c2"
+    },
+    "what-can-we-do-let-s-draw-a-picture": {
+      "text": "What can we do? Let's draw a picture",
+      "hash": "7b092bdac56c"
+    },
+    "what-can-we-do-let-s-help-grandma": {
+      "text": "What can we do? Let's help Grandma",
+      "hash": "94b5b1c12fea"
+    },
+    "what-can-we-do-let-s-make-a-kite": {
+      "text": "What can we do? Let's make a kite",
+      "hash": "0d2af33999cc"
+    },
+    "what-can-we-do-let-s-play-the-guitar": {
+      "text": "What can we do? Let's play the guitar",
+      "hash": "31a7f7c82d7b"
+    },
+    "what-can-we-do-let-s-wash-the-car": {
+      "text": "What can we do? Let's wash the car",
+      "hash": "0d108ef11d3a"
+    },
+    "what-can-we-do-let-s-feed-the-fish": {
+      "text": "What can we do? Let's feed the fish",
+      "hash": "fbfff1afca72"
+    },
+    "where-are-we-we-re-in-the-garden": {
+      "text": "Where are we? We're in the garden",
+      "hash": "c734c1960bcc"
+    },
+    "yes-it-is-is-this-your-crayon": {
+      "text": "Yes, it is. Is this your crayon",
+      "hash": "9bebbbef4e0f"
+    },
+    "yes-it-is-is-it-a-notebook": {
+      "text": "Yes, it is. Is it a notebook",
+      "hash": "44f4e9aeb617"
+    },
+    "yes-it-is-is-it-a-lunchbox": {
+      "text": "Yes, it is. Is it a lunchbox",
+      "hash": "d0efad355eea"
+    },
+    "yes-they-are-are-these-your-scissors": {
+      "text": "Yes, they are. Are these your scissors",
+      "hash": "43ab51bd3b9d"
+    },
+    "yes-it-is-is-it-glue": {
+      "text": "Yes, it is. Is it glue",
+      "hash": "797095cd22c0"
+    },
+    "yes-it-is-is-it-a-sharpener": {
+      "text": "Yes, it is. Is it a sharpener",
+      "hash": "ca3171a0a7d7"
+    },
+    "yes-it-is-is-it-paper": {
+      "text": "Yes, it is. Is it paper",
+      "hash": "79c7c8b59bc4"
+    },
+    "yes-it-is-is-this-your-classroom": {
+      "text": "Yes, it is. Is this your classroom",
+      "hash": "6cb199c355db"
+    },
+    "yes-it-is-is-this-your-pen": {
+      "text": "Yes, it is. Is this your pen",
+      "hash": "c0cc72c4f95b"
+    },
+    "yes-it-is-is-this-your-balloon": {
+      "text": "Yes, it is. Is this your balloon",
+      "hash": "513b1384ee38"
+    },
+    "yes-it-is-is-this-your-puzzle": {
+      "text": "Yes, it is. Is this your puzzle",
+      "hash": "07dac7a34cac"
+    },
+    "yes-it-is-is-this-your-drum": {
+      "text": "Yes, it is. Is this your drum",
+      "hash": "b40bb0527ff1"
+    },
+    "yes-it-is-is-this-your-bear": {
+      "text": "Yes, it is. Is this your bear",
+      "hash": "22c15f6e4a64"
+    },
+    "yes-it-is-is-this-your-bike": {
+      "text": "Yes, it is. Is this your bike",
+      "hash": "cdd2f4326ae5"
+    },
+    "yes-they-are-are-these-your-blocks": {
+      "text": "Yes, they are. Are these your blocks",
+      "hash": "1cf5f1338432"
+    },
+    "yes-it-is-is-this-your-bat": {
+      "text": "Yes, it is. Is this your bat",
+      "hash": "7a86b4a3ee0e"
+    },
+    "yes-they-are-are-these-your-cars": {
+      "text": "Yes, they are. Are these your cars",
+      "hash": "aac12904edf8"
+    },
+    "yes-they-are-are-these-your-marbles": {
+      "text": "Yes, they are. Are these your marbles",
+      "hash": "1fbbfd110e0c"
+    },
+    "yes-she-is-is-she-a-pilot": {
+      "text": "Yes, she is. Is she a pilot",
+      "hash": "92fe95bd5c13"
+    },
+    "yes-he-is-is-he-a-nurse": {
+      "text": "Yes, he is. Is he a nurse",
+      "hash": "16cd1641d262"
+    },
+    "yes-she-is-is-she-an-artist": {
+      "text": "Yes, she is. Is she an artist",
+      "hash": "da54616e09a3"
+    },
+    "yes-she-is-is-she-your-doctor": {
+      "text": "Yes, she is. Is she your doctor",
+      "hash": "f35a048c6825"
+    },
+    "yes-she-is-is-she-a-student": {
+      "text": "Yes, she is. Is she a student",
+      "hash": "dcd6d9dd9058"
+    },
+    "yes-he-is-is-he-your-friend": {
+      "text": "Yes, he is. Is he your friend",
+      "hash": "5f1fe01fc393"
+    },
+    "yes-he-is-is-he-your-classmate": {
+      "text": "Yes, he is. Is he your classmate",
+      "hash": "7e3bed107a17"
+    },
+    "yes-she-is-is-she-your-friend": {
+      "text": "Yes, she is. Is she your friend",
+      "hash": "0b61ec9a5675"
+    },
+    "yes-he-is-is-he-your-teacher": {
+      "text": "Yes, he is. Is he your teacher",
+      "hash": "2dc0e98ce3cf"
+    },
+    "yes-it-is-is-this-her-baby": {
+      "text": "Yes, it is. Is this her baby",
+      "hash": "838646a2c980"
+    },
+    "yes-it-is-is-this-his-family": {
+      "text": "Yes, it is. Is this his family",
+      "hash": "6ccea388b6e4"
+    },
+    "yes-she-is-is-this-your-grandma": {
+      "text": "Yes, she is. Is this your grandma",
+      "hash": "2d6ae5759928"
+    },
+    "yes-they-are-are-these-his-uncles": {
+      "text": "Yes, they are. Are these his uncles",
+      "hash": "b0fecb3f6490"
+    },
+    "yes-they-are-are-these-her-aunts": {
+      "text": "Yes, they are. Are these her aunts",
+      "hash": "c57ab48f602b"
+    },
+    "yes-she-is-is-this-your-mom": {
+      "text": "Yes, she is. Is this your mom",
+      "hash": "d3d336f9f6ad"
+    },
+    "yes-he-is-is-this-your-dad": {
+      "text": "Yes, he is. Is this your dad",
+      "hash": "e4064fcb8f32"
+    },
+    "yes-she-is-is-this-your-sister": {
+      "text": "Yes, she is. Is this your sister",
+      "hash": "79457b596339"
+    },
+    "yes-he-is-is-this-your-brother": {
+      "text": "Yes, he is. Is this your brother",
+      "hash": "87ce33118ebb"
+    },
+    "yes-they-do-do-robots-have-arms": {
+      "text": "Yes, they do. Do robots have arms",
+      "hash": "024a6a3de12e"
+    },
+    "no-they-don-t-do-balls-have-feet": {
+      "text": "No, they don't. Do balls have feet",
+      "hash": "25dbe24ee86d"
+    },
+    "yes-they-do-do-dinosaurs-have-legs": {
+      "text": "Yes, they do. Do dinosaurs have legs",
+      "hash": "8e5e5f5ec3db"
+    },
+    "no-they-don-t-do-skeletons-have-hair": {
+      "text": "No, they don't. Do skeletons have hair",
+      "hash": "5092b786b07a"
+    },
+    "yes-they-do-do-dolls-have-hair": {
+      "text": "Yes, they do. Do dolls have hair",
+      "hash": "4804ebc258d9"
+    },
+    "no-they-don-t-do-trains-have-ears": {
+      "text": "No, they don't. Do trains have ears",
+      "hash": "e822fe33c5b9"
+    },
+    "yes-they-do-do-robots-have-eyes": {
+      "text": "Yes, they do. Do robots have eyes",
+      "hash": "f0372bf48004"
+    },
+    "no-they-don-t-do-balls-have-arms": {
+      "text": "No, they don't. Do balls have arms",
+      "hash": "5c1b1aa69e3c"
+    },
+    "yes-they-do-do-dolls-have-eyes": {
+      "text": "Yes, they do. Do dolls have eyes",
+      "hash": "38dc46c13cb4"
+    },
+    "it-s-near-the-house-where-s-the-garden": {
+      "text": "It's near the house. Where's the garden",
+      "hash": "68cc7f798429"
+    },
+    "it-s-near-the-garden-where-s-the-house": {
+      "text": "It's near the garden. Where's the house",
+      "hash": "c98df5bd4c6f"
+    },
+    "it-s-near-the-window-where-s-the-door": {
+      "text": "It's near the window. Where's the door",
+      "hash": "bbbda63b63bf"
+    },
+    "it-s-in-the-kitchen-where-s-the-clock": {
+      "text": "It's in the kitchen. Where's the clock",
+      "hash": "088ada65cbe0"
+    },
+    "it-s-in-the-bedroom-where-s-the-window": {
+      "text": "It's in the bedroom. Where's the window",
+      "hash": "170f1c3dce54"
+    },
+    "it-s-in-the-bathroom-where-s-the-bath": {
+      "text": "It's in the bathroom. Where's the bath",
+      "hash": "b972b822302f"
+    },
+    "it-s-under-the-bed-where-s-my-ball": {
+      "text": "It's under the bed. Where's my ball",
+      "hash": "2e3752bf09f1"
+    },
+    "it-s-on-the-table-where-s-my-book": {
+      "text": "It's on the table. Where's my book",
+      "hash": "15d0c6085962"
+    },
+    "it-s-in-the-house-where-s-the-living-room": {
+      "text": "It's in the house. Where's the living room",
+      "hash": "8a82f6fe071c"
+    },
+    "yes-there-is-is-there-a-shop": {
+      "text": "Yes, there is. Is there a shop",
+      "hash": "61fb4a2efbcc"
+    },
+    "yes-there-is-is-there-a-restaurant": {
+      "text": "Yes, there is. Is there a restaurant",
+      "hash": "44608ebdc76e"
+    },
+    "yes-there-is-is-there-a-bridge": {
+      "text": "Yes, there is. Is there a bridge",
+      "hash": "de5bfa14f7f9"
+    },
+    "yes-there-is-is-there-a-market": {
+      "text": "Yes, there is. Is there a market",
+      "hash": "49314c7d01c9"
+    },
+    "yes-there-is-is-there-a-playground": {
+      "text": "Yes, there is. Is there a playground",
+      "hash": "03b78ab2e1df"
+    },
+    "yes-there-is-is-there-a-street": {
+      "text": "Yes, there is. Is there a street",
+      "hash": "fb342c73838c"
+    },
+    "yes-there-are-are-there-any-houses": {
+      "text": "Yes, there are. Are there any houses",
+      "hash": "6223e8549be3"
+    },
+    "yes-there-are-are-there-any-gardens": {
+      "text": "Yes, there are. Are there any gardens",
+      "hash": "31d2e4d43da3"
+    },
+    "yes-there-are-are-there-any-cars": {
+      "text": "Yes, there are. Are there any cars",
+      "hash": "ecfa8862afa1"
+    },
+    "no-it-can-t-can-a-cow-fly": {
+      "text": "No, it can't. Can a cow fly",
+      "hash": "396bfd4d1f75"
+    },
+    "no-it-can-t-can-a-fish-walk": {
+      "text": "No, it can't. Can a fish walk",
+      "hash": "69ba2d554fb8"
+    },
+    "no-it-can-t-can-a-pig-talk": {
+      "text": "No, it can't. Can a pig talk",
+      "hash": "ea621a789807"
+    },
+    "no-it-can-t-can-a-sheep-sing": {
+      "text": "No, it can't. Can a sheep sing",
+      "hash": "d6683a2597e9"
+    },
+    "yes-it-can-can-a-dog-swim": {
+      "text": "Yes, it can. Can a dog swim",
+      "hash": "90230a9b4eb1"
+    },
+    "yes-it-can-can-a-frog-jump": {
+      "text": "Yes, it can. Can a frog jump",
+      "hash": "2792d2daabeb"
+    },
+    "yes-it-can-can-a-duck-walk": {
+      "text": "Yes, it can. Can a duck walk",
+      "hash": "a1c2193e58f7"
+    },
+    "yes-it-can-can-a-goat-jump": {
+      "text": "Yes, it can. Can a goat jump",
+      "hash": "214afdbebad8"
+    },
+    "yes-it-can-can-a-sheep-run": {
+      "text": "Yes, it can. Can a sheep run",
+      "hash": "f0fbd4569869"
+    },
+    "yes-it-is-is-this-his-shirt": {
+      "text": "Yes, it is. Is this his shirt",
+      "hash": "d81f3f99e835"
+    },
+    "yes-it-is-is-this-her-dress": {
+      "text": "Yes, it is. Is this her dress",
+      "hash": "95376cf3380a"
+    },
+    "yes-it-is-is-this-his-hat": {
+      "text": "Yes, it is. Is this his hat",
+      "hash": "7435e77549a8"
+    },
+    "yes-it-is-is-this-your-coat": {
+      "text": "Yes, it is. Is this your coat",
+      "hash": "7311550557e1"
+    },
+    "yes-it-is-is-this-your-cap": {
+      "text": "Yes, it is. Is this your cap",
+      "hash": "fa7897513bfd"
+    },
+    "yes-it-is-is-this-your-scarf": {
+      "text": "Yes, it is. Is this your scarf",
+      "hash": "45e157e0b5e3"
+    },
+    "yes-it-is-is-this-your-t-shirt": {
+      "text": "Yes, it is. Is this your t-shirt",
+      "hash": "874dc4aa4d1a"
+    },
+    "yes-it-is-is-this-your-watch": {
+      "text": "Yes, it is. Is this your watch",
+      "hash": "dda7d8cf4a01"
+    },
+    "yes-it-is-is-this-your-umbrella": {
+      "text": "Yes, it is. Is this your umbrella",
+      "hash": "b22da1a05412"
+    },
+    "yes-you-can-can-i-have-bananas": {
+      "text": "Yes, you can. Can I have bananas",
+      "hash": "738653d35886"
+    },
+    "yes-you-can-can-i-have-rice": {
+      "text": "Yes, you can. Can I have rice",
+      "hash": "2a680b88ac3b"
+    },
+    "yes-you-can-can-i-have-candy": {
+      "text": "Yes, you can. Can I have candy",
+      "hash": "68a6b2c2c550"
+    },
+    "yes-you-can-can-i-have-water": {
+      "text": "Yes, you can. Can I have water",
+      "hash": "9c88ddd56798"
+    },
+    "yes-you-can-can-i-have-juice": {
+      "text": "Yes, you can. Can I have juice",
+      "hash": "91252efdf3ab"
+    },
+    "yes-i-do-do-you-like-salad": {
+      "text": "Yes, I do. Do you like salad",
+      "hash": "218aca90f610"
+    },
+    "yes-i-do-do-you-like-grapes": {
+      "text": "Yes, I do. Do you like grapes",
+      "hash": "c55e6072e4b2"
+    },
+    "yes-you-can-can-i-have-cake": {
+      "text": "Yes, you can. Can I have cake",
+      "hash": "e01f96b14747"
+    },
+    "yes-i-do-do-you-like-pizza": {
+      "text": "Yes, I do. Do you like pizza",
+      "hash": "4642c25fe87f"
+    },
+    "no-there-aren-t-are-there-any-shells": {
+      "text": "No, there aren't. Are there any shells",
+      "hash": "8cbdea97a7d8"
+    },
+    "no-there-aren-t-are-there-any-crabs": {
+      "text": "No, there aren't. Are there any crabs",
+      "hash": "dc498e606bf2"
+    },
+    "no-there-aren-t-are-there-any-boats": {
+      "text": "No, there aren't. Are there any boats",
+      "hash": "a079a1b2172b"
+    },
+    "no-there-aren-t-are-there-any-whales": {
+      "text": "No, there aren't. Are there any whales",
+      "hash": "8aef2da256a5"
+    },
+    "no-there-aren-t-are-there-any-fish": {
+      "text": "No, there aren't. Are there any fish",
+      "hash": "9f1d68286521"
+    },
+    "yes-there-are-are-there-any-hats": {
+      "text": "Yes, there are. Are there any hats",
+      "hash": "f66ef35f5e19"
+    },
+    "no-there-aren-t-are-there-any-snorkels": {
+      "text": "No, there aren't. Are there any snorkels",
+      "hash": "97f9d1d229af"
+    },
+    "no-there-aren-t-are-there-any-balls": {
+      "text": "No, there aren't. Are there any balls",
+      "hash": "6ee515fcc3b1"
+    },
+    "no-there-aren-t-are-there-any-swimsuits": {
+      "text": "No, there aren't. Are there any swimsuits",
+      "hash": "3cd18bec136f"
+    },
+    "yes-i-can-can-you-play-soccer": {
+      "text": "Yes, I can. Can you play soccer",
+      "hash": "207002e05078"
+    },
+    "yes-i-can-can-you-play-basketball": {
+      "text": "Yes, I can. Can you play basketball",
+      "hash": "b69ae6c09533"
+    },
+    "yes-i-can-can-you-go-fishing": {
+      "text": "Yes, I can. Can you go fishing",
+      "hash": "539fc9c225ad"
+    },
+    "yes-i-can-can-you-walk": {
+      "text": "Yes, I can. Can you walk",
+      "hash": "95e70251065a"
+    },
+    "yes-i-can-can-you-play-games": {
+      "text": "Yes, I can. Can you play games",
+      "hash": "778793c5b9d0"
+    },
+    "yes-i-can-can-you-watch-tv": {
+      "text": "Yes, I can. Can you watch TV",
+      "hash": "d8e5cb8a370a"
+    },
+    "yes-she-can-can-she-swim": {
+      "text": "Yes, she can. Can she swim",
+      "hash": "3e139151c214"
+    },
+    "yes-she-can-can-she-sing": {
+      "text": "Yes, she can. Can she sing",
+      "hash": "1037c5958f23"
+    },
+    "yes-she-can-can-she-run": {
+      "text": "Yes, she can. Can she run",
+      "hash": "c4f02d7106e5"
+    },
+    "yes-she-can-can-she-dance": {
+      "text": "Yes, she can. Can she dance",
+      "hash": "3ae91e8fe7ff"
+    },
+    "yes-he-can-can-he-cook": {
+      "text": "Yes, he can. Can he cook",
+      "hash": "b1f16448bf3f"
+    },
+    "yes-she-can-can-she-climb": {
+      "text": "Yes, she can. Can she climb",
+      "hash": "6eaf2dfa3cb6"
+    },
+    "how-old-are-you-i-am-three": {
+      "text": "How old are you? I am three",
+      "hash": "063a85659ad4"
+    },
+    "how-are-you-hi-i-am-great": {
+      "text": "How are you? Hi, I am great",
+      "hash": "21584b80a368"
+    },
+    "how-old-are-you-i-am-four": {
+      "text": "How old are you? I am four",
+      "hash": "6b943985f2a5"
+    },
+    "how-old-are-you-i-am-five": {
+      "text": "How old are you? I am five",
+      "hash": "daede3acc12b"
+    },
+    "how-old-are-you-i-am-six": {
+      "text": "How old are you? I am six",
+      "hash": "76e991f371bc"
+    },
+    "how-old-are-you-hi-i-am-seven": {
+      "text": "How old are you? Hi, I am seven",
+      "hash": "9ab8ca6142f6"
+    },
+    "how-are-you-hello-i-am-happy": {
+      "text": "How are you? Hello, I am happy",
+      "hash": "0211b2c48bfb"
+    },
+    "how-are-you-hi-i-am-fine": {
+      "text": "How are you? Hi, I am fine",
+      "hash": "a2028815979e"
+    },
+    "how-old-are-you-hello-i-am-eight": {
+      "text": "How old are you? Hello, I am eight",
+      "hash": "6dfe5990d4ac"
+    },
+    "how-are-you-hello-i-am-sad": {
+      "text": "How are you? Hello, I am sad",
+      "hash": "560450734d97"
+    },
+    "how-are-you-hi-i-am-tired": {
+      "text": "How are you? Hi, I am tired",
+      "hash": "2606777c66f1"
+    },
+    "how-are-you-hello-i-am-good": {
+      "text": "How are you? Hello, I am good",
+      "hash": "67b301056ff6"
+    },
+    "how-are-you-hi-i-am-happy": {
+      "text": "How are you? Hi, I am happy",
+      "hash": "27d6d0494d65"
+    },
+    "how-old-are-you-hello-i-am-five": {
+      "text": "How old are you? Hello, I am five",
+      "hash": "c0084d6922e0"
+    },
+    "how-old-are-you-hi-i-am-six": {
+      "text": "How old are you? Hi, I am six",
+      "hash": "62e71bceaca1"
+    },
+    "how-old-are-you-hello-i-am-nine": {
+      "text": "How old are you? Hello, I am nine",
+      "hash": "840d7d0447c6"
+    },
+    "how-old-are-you-hi-i-am-eight": {
+      "text": "How old are you? Hi, I am eight",
+      "hash": "5e893cdd2f58"
+    },
+    "what-color-is-it-it-is-green": {
+      "text": "What color is it? It is green",
+      "hash": "6b193cc87cf3"
+    },
+    "what-color-is-it-it-is-yellow": {
+      "text": "What color is it? It is yellow",
+      "hash": "e91007df5541"
+    },
+    "what-color-is-it-it-is-orange": {
+      "text": "What color is it? It is orange",
+      "hash": "47a15fdc5a94"
+    },
+    "what-color-is-it-it-is-purple": {
+      "text": "What color is it? It is purple",
+      "hash": "9f9a1023aeca"
+    },
+    "what-color-is-it-it-is-pink": {
+      "text": "What color is it? It is pink",
+      "hash": "3c9441388f00"
+    },
+    "what-color-is-it-it-is-black": {
+      "text": "What color is it? It is black",
+      "hash": "414813d536eb"
+    },
+    "what-color-is-it-it-is-white": {
+      "text": "What color is it? It is white",
+      "hash": "b4d4827da46d"
+    },
+    "my-ruler-is-blue": {
+      "text": "My ruler is blue.",
+      "hash": "3d08e2f93cb7"
+    },
+    "it-is-in-my-bag": {
+      "text": "It is in my bag.",
+      "hash": "49d96661ba4d"
+    },
+    "i-like-my-ruler": {
+      "text": "I like my ruler.",
+      "hash": "ebc8ea8a6ac8"
+    },
+    "what-color-is-the-ruler": {
+      "text": "What color is the ruler?",
+      "hash": "8cd578212d42"
+    },
+    "this-is-my-classroom": {
+      "text": "This is my classroom.",
+      "hash": "03aa36a4bf7a"
+    },
+    "the-board-is-big": {
+      "text": "The board is big.",
+      "hash": "130df250802a"
+    },
+    "the-poster-is-on-the-board": {
+      "text": "The poster is on the board.",
+      "hash": "fbbaf148d5e5"
+    },
+    "what-is-on-the-board": {
+      "text": "What is on the board?",
+      "hash": "fed8ff6a441c"
+    },
+    "i-have-three-balloons": {
+      "text": "I have three balloons.",
+      "hash": "d1c990149a63"
+    },
+    "one-balloon-is-pink": {
+      "text": "One balloon is pink.",
+      "hash": "8981e51e4738"
+    },
+    "my-drum-is-big": {
+      "text": "My drum is big.",
+      "hash": "e9010ef532ce"
+    },
+    "my-bear-is-on-the-bike": {
+      "text": "My bear is on the bike.",
+      "hash": "9a0be1bfb41a"
+    },
+    "the-bike-is-red": {
+      "text": "The bike is red.",
+      "hash": "8396aa6b4974"
+    },
+    "what-is-on-the-bike": {
+      "text": "What is on the bike?",
+      "hash": "86536e0d121c"
+    },
+    "what-color-is-the-bike": {
+      "text": "What color is the bike?",
+      "hash": "a3f540cc0bd2"
+    },
+    "she-is-a-singer": {
+      "text": "She is a singer",
+      "hash": "fa86f7a41c84"
+    },
+    "he-is-a-driver": {
+      "text": "He is a driver.",
+      "hash": "9bf820c69b27"
+    },
+    "the-singer-is-happy": {
+      "text": "The singer is happy.",
+      "hash": "eeb695d60c67"
+    },
+    "who-is-a-singer": {
+      "text": "Who is a singer?",
+      "hash": "8b599b322d9a"
+    },
+    "who-is-a-driver": {
+      "text": "Who is a driver?",
+      "hash": "87b632e03726"
+    },
+    "she-is-a-pilot": {
+      "text": "She is a pilot.",
+      "hash": "8597206a945f"
+    },
+    "she-has-a-plane": {
+      "text": "She has a plane.",
+      "hash": "0a95374a78d7"
+    },
+    "the-plane-is-white": {
+      "text": "The plane is white.",
+      "hash": "1f4e0eb06f0b"
+    },
+    "who-is-a-pilot": {
+      "text": "Who is a pilot?",
+      "hash": "07c513525196"
+    },
+    "what-color-is-the-plane": {
+      "text": "What color is the plane?",
+      "hash": "134d89f7712c"
+    },
+    "my-dad-is-a-cook": {
+      "text": "My dad is a cook.",
+      "hash": "b86fc8426711"
+    },
+    "he-has-a-hat": {
+      "text": "He has a hat.",
+      "hash": "a43cca6ab4fc"
+    },
+    "the-hat-is-white": {
+      "text": "The hat is white.",
+      "hash": "09945127c616"
+    },
+    "what-color-is-the-hat": {
+      "text": "What color is the hat?",
+      "hash": "52e7eaf7fc7a"
+    },
+    "i-have-two-big-brothers": {
+      "text": "I have two big brothers.",
+      "hash": "414bbf8662af"
+    },
+    "my-mom-is-a-nurse": {
+      "text": "My mom is a nurse.",
+      "hash": "6690900b29ee"
+    },
+    "my-family-is-happy": {
+      "text": "My family is happy.",
+      "hash": "d90b057f05b5"
+    },
+    "how-many-brothers-do-i-have": {
+      "text": "How many brothers do I have?",
+      "hash": "fd70d81e2765"
+    },
+    "who-is-a-nurse": {
+      "text": "Who is a nurse?",
+      "hash": "6a8e8cc8c0bf"
+    },
+    "my-doll-has-a-small-face": {
+      "text": "My doll has a small face.",
+      "hash": "2361466354a8"
+    },
+    "her-hair-is-black": {
+      "text": "Her hair is black.",
+      "hash": "059b4253f8cf"
+    },
+    "what-color-is-the-hair": {
+      "text": "What color is the hair?",
+      "hash": "f8a69bd97d12"
+    },
+    "i-like-my-ears": {
+      "text": "I like my ears.",
+      "hash": "fe8270a6a2ad"
+    },
+    "the-tv-is-in-the-bedroom": {
+      "text": "The TV is in the bedroom.",
+      "hash": "e7105241a338"
+    },
+    "i-like-my-house": {
+      "text": "I like my house.",
+      "hash": "d473b1197caa"
+    },
+    "where-is-the-tv": {
+      "text": "Where is the TV?",
+      "hash": "4c79e597b133"
+    },
+    "where-is-the-mirror": {
+      "text": "Where is the mirror?",
+      "hash": "d742df837bf1"
+    },
+    "my-bed-is-in-the-bedroom": {
+      "text": "My bed is in the bedroom.",
+      "hash": "961f3608b2e5"
+    },
+    "the-cat-is-on-the-chair": {
+      "text": "The cat is on the chair.",
+      "hash": "7268d3686013"
+    },
+    "the-chair-is-big": {
+      "text": "The chair is big.",
+      "hash": "dfb13fee2438"
+    },
+    "where-is-the-bed": {
+      "text": "Where is the bed?",
+      "hash": "b70a95877e18"
+    },
+    "what-is-on-the-chair": {
+      "text": "What is on the chair?",
+      "hash": "6913e4fd48a8"
+    },
+    "there-is-a-big-library": {
+      "text": "There is a big library.",
+      "hash": "3d409c3260ca"
+    },
+    "it-is-near-my-school": {
+      "text": "It is near my school.",
+      "hash": "67b9232d47d2"
+    },
+    "what-is-near-my-school": {
+      "text": "What is near my school?",
+      "hash": "a5b293682c04"
+    },
+    "the-market-is-near-the-park": {
+      "text": "The market is near the park.",
+      "hash": "17d64ac54d47"
+    },
+    "the-park-is-big": {
+      "text": "The park is big.",
+      "hash": "6707667fb791"
+    },
+    "i-like-the-market": {
+      "text": "I like the market.",
+      "hash": "caa09743e3ac"
+    },
+    "this-is-a-frog": {
+      "text": "This is a frog.",
+      "hash": "66f6e7ac97d5"
+    },
+    "i-like-the-frog": {
+      "text": "I like the frog.",
+      "hash": "518d6a8ea9de"
+    },
+    "what-can-the-frog-do": {
+      "text": "What can the frog do?",
+      "hash": "ecc6e9b6dac1"
+    },
+    "the-dog-can-swim": {
+      "text": "The dog can swim.",
+      "hash": "d0cd0c74a864"
+    },
+    "the-dog-is-small": {
+      "text": "The dog is small.",
+      "hash": "e449ddd0a6f5"
+    },
+    "i-like-the-dog": {
+      "text": "I like the dog.",
+      "hash": "8b7d97ef6c90"
+    },
+    "what-can-the-dog-do": {
+      "text": "What can the dog do?",
+      "hash": "9797e930c89d"
+    },
+    "this-hat-is-yellow": {
+      "text": "This hat is yellow.",
+      "hash": "6dea76f2c85c"
+    },
+    "this-coat-is-green": {
+      "text": "This coat is green.",
+      "hash": "f61c98c96107"
+    },
+    "mom-has-a-red-umbrella": {
+      "text": "Mom has a red umbrella.",
+      "hash": "6759d4729151"
+    },
+    "her-shoes-are-black": {
+      "text": "Her shoes are black.",
+      "hash": "facc5cc32f24"
+    },
+    "who-has-a-red-umbrella": {
+      "text": "Who has a red umbrella?",
+      "hash": "ea2bd6570125"
+    },
+    "what-color-is-the-umbrella": {
+      "text": "What color is the umbrella?",
+      "hash": "9c4726260831"
+    },
+    "i-like-the-cake": {
+      "text": "I like the cake.",
+      "hash": "4a804c7a2196"
+    },
+    "what-color-is-the-cake": {
+      "text": "What color is the cake?",
+      "hash": "11b92282f4f2"
+    },
+    "i-have-a-big-tomato": {
+      "text": "I have a big tomato.",
+      "hash": "70ee70ed5e43"
+    },
+    "i-like-it": {
+      "text": "I like it.",
+      "hash": "91a4edb315b3"
+    },
+    "what-color-is-the-tomato": {
+      "text": "What color is the tomato?",
+      "hash": "bab02e145b96"
+    },
+    "my-swimsuit-is-pink": {
+      "text": "My swimsuit is pink.",
+      "hash": "cf844312077e"
+    },
+    "i-like-the-beach": {
+      "text": "I like the beach.",
+      "hash": "918cb15df34a"
+    },
+    "the-sun-is-big": {
+      "text": "The sun is big.",
+      "hash": "f7458f292713"
+    },
+    "what-color-is-the-swimsuit": {
+      "text": "What color is the swimsuit?",
+      "hash": "4676be52bf78"
+    },
+    "the-turtle-is-on-the-sand": {
+      "text": "The turtle is on the sand.",
+      "hash": "b09400015656"
+    },
+    "the-turtle-is-small": {
+      "text": "The turtle is small.",
+      "hash": "2c0cd97bcf70"
+    },
+    "i-like-the-turtle": {
+      "text": "I like the turtle.",
+      "hash": "3ecfff98bcc2"
+    },
+    "i-play-basketball": {
+      "text": "I play basketball.",
+      "hash": "e7b6abed0475"
+    },
+    "my-ball-is-orange": {
+      "text": "My ball is orange.",
+      "hash": "28ae329e01f1"
+    },
+    "i-like-basketball": {
+      "text": "I like basketball.",
+      "hash": "d82cae543271"
+    },
+    "what-color-is-the-ball": {
+      "text": "What color is the ball?",
+      "hash": "5921da68dd65"
+    },
+    "grandpa-has-a-blue-bike": {
+      "text": "Grandpa has a blue bike.",
+      "hash": "e9a49b5b3201"
+    },
+    "we-are-happy": {
+      "text": "We are happy.",
+      "hash": "8d42626203e0"
+    },
+    "who-has-a-blue-bike": {
+      "text": "Who has a blue bike?",
+      "hash": "65c5498a995d"
+    },
+    "it-s-a-desk": {
+      "text": "It's a desk.",
+      "hash": "c46a71428751"
+    },
+    "it-s-a-board": {
+      "text": "It's a board.",
+      "hash": "1853aca0d3b4"
+    },
+    "it-s-a-poster": {
+      "text": "It's a poster.",
+      "hash": "9a9a1d32c619"
+    },
+    "these-are-my-scissors": {
+      "text": "These are my scissors.",
+      "hash": "4c75eddfe98e"
+    },
+    "it-is-glue": {
+      "text": "It is glue.",
+      "hash": "73fa5bc5a5d1"
+    },
+    "it-s-a-sharpener": {
+      "text": "It's a sharpener.",
+      "hash": "df4a3538690d"
+    },
+    "it-is-paper": {
+      "text": "It is paper.",
+      "hash": "eace6e49fc99"
+    },
+    "it-s-my-classroom": {
+      "text": "It's my classroom.",
+      "hash": "c2c65466bbf0"
+    },
+    "it-s-my-pencil-case": {
+      "text": "It's my pencil case.",
+      "hash": "a0609406c48c"
+    },
+    "it-s-my-pen": {
+      "text": "It's my pen.",
+      "hash": "561896ad1209"
+    },
+    "it-s-my-book": {
+      "text": "It's my book.",
+      "hash": "f0d613220d69"
+    },
+    "it-s-my-bag": {
+      "text": "It's my bag.",
+      "hash": "8c2f33779919"
+    },
+    "it-s-my-ruler": {
+      "text": "It's my ruler.",
+      "hash": "920cd28a51d6"
+    },
+    "it-s-my-desk": {
+      "text": "It's my desk.",
+      "hash": "d1a3a51d3368"
+    },
+    "it-s-my-crayon": {
+      "text": "It's my crayon.",
+      "hash": "b05db872bcd0"
+    },
+    "it-s-my-eraser": {
+      "text": "It's my eraser.",
+      "hash": "2534cad52a69"
+    },
+    "it-s-my-pencil": {
+      "text": "It's my pencil.",
+      "hash": "5c7a5c3a9ef6"
+    },
+    "it-s-my-notebook": {
+      "text": "It's my notebook.",
+      "hash": "e9c6ca202db0"
+    },
+    "it-s-my-lunchbox": {
+      "text": "It's my lunchbox.",
+      "hash": "3fb17b759deb"
+    },
+    "is-this-your-crayon": {
+      "text": "Is this your crayon?",
+      "hash": "e5e4656b80f9"
+    },
+    "is-it-a-notebook": {
+      "text": "Is it a notebook?",
+      "hash": "322fa966d74d"
+    },
+    "is-it-a-lunchbox": {
+      "text": "Is it a lunchbox?",
+      "hash": "f6930a59a309"
+    },
+    "are-these-your-scissors": {
+      "text": "Are these your scissors?",
+      "hash": "b35c9d8d40d6"
+    },
+    "is-it-glue": {
+      "text": "Is it glue?",
+      "hash": "32e76ccb7c0c"
+    },
+    "is-it-a-sharpener": {
+      "text": "Is it a sharpener?",
+      "hash": "3885e7fd66f0"
+    },
+    "is-it-paper": {
+      "text": "Is it paper?",
+      "hash": "196e6ca88f10"
+    },
+    "is-this-your-classroom": {
+      "text": "Is this your classroom?",
+      "hash": "456e8c65e485"
+    },
+    "is-this-your-pen": {
+      "text": "Is this your pen?",
+      "hash": "a90c79c58d06"
+    },
+    "this-is-my-bear": {
+      "text": "This is my bear.",
+      "hash": "2d8bbef79ffd"
+    },
+    "these-are-my-blocks": {
+      "text": "These are my blocks.",
+      "hash": "6602dbea32b7"
+    },
+    "this-is-my-yo-yo": {
+      "text": "This is my yo-yo.",
+      "hash": "fb1c076ef5bf"
+    },
+    "this-is-my-computer": {
+      "text": "This is my computer.",
+      "hash": "6fb124bee1ea"
+    },
+    "this-is-my-guitar": {
+      "text": "This is my guitar.",
+      "hash": "06f5acaa1d5b"
+    },
+    "this-is-my-bike": {
+      "text": "This is my bike.",
+      "hash": "171f55ccd37e"
+    },
+    "it-s-my-game": {
+      "text": "It's my game.",
+      "hash": "2cccd8938592"
+    },
+    "these-are-my-cars": {
+      "text": "These are my cars.",
+      "hash": "cb72a60e0b90"
+    },
+    "this-is-my-marble": {
+      "text": "This is my marble.",
+      "hash": "eee0dd499395"
+    },
+    "is-this-your-balloon": {
+      "text": "Is this your balloon?",
+      "hash": "0343733224fb"
+    },
+    "is-this-your-puzzle": {
+      "text": "Is this your puzzle?",
+      "hash": "6b33793bafb5"
+    },
+    "is-this-your-drum": {
+      "text": "Is this your drum?",
+      "hash": "3a6cc8018e9f"
+    },
+    "is-this-your-bear": {
+      "text": "Is this your bear?",
+      "hash": "e64a9e6109d1"
+    },
+    "is-this-your-bike": {
+      "text": "Is this your bike?",
+      "hash": "3a5c9d750232"
+    },
+    "are-these-your-blocks": {
+      "text": "Are these your blocks?",
+      "hash": "37127f53128f"
+    },
+    "is-this-your-bat": {
+      "text": "Is this your bat?",
+      "hash": "e09df8c063d3"
+    },
+    "are-these-your-cars": {
+      "text": "Are these your cars?",
+      "hash": "5456d1859aef"
+    },
+    "are-these-your-marbles": {
+      "text": "Are these your marbles?",
+      "hash": "91f6bc8752d4"
+    },
+    "she-s-a-firefighter": {
+      "text": "She's a firefighter.",
+      "hash": "feb78f574506"
+    },
+    "he-s-a-worker": {
+      "text": "He's a worker.",
+      "hash": "f44065794b77"
+    },
+    "she-s-my-classmate": {
+      "text": "She's my classmate.",
+      "hash": "f947ece5372f"
+    },
+    "he-s-a-police-officer": {
+      "text": "He's a police officer.",
+      "hash": "5062d9127359"
+    },
+    "she-s-a-farmer": {
+      "text": "She's a farmer.",
+      "hash": "c404bb1154b5"
+    },
+    "he-s-a-cook": {
+      "text": "He's a cook.",
+      "hash": "66c1734ca0cc"
+    },
+    "he-s-my-teacher": {
+      "text": "He's my teacher.",
+      "hash": "5ca536cc09aa"
+    },
+    "she-s-my-friend": {
+      "text": "She's my friend.",
+      "hash": "ddb95f5b0111"
+    },
+    "she-s-my-doctor": {
+      "text": "She's my doctor.",
+      "hash": "c7e6862e050f"
+    },
+    "is-she-a-pilot": {
+      "text": "Is she a pilot?",
+      "hash": "ab2c20e74440"
+    },
+    "is-he-a-nurse": {
+      "text": "Is he a nurse?",
+      "hash": "b444f2a88704"
+    },
+    "is-she-an-artist": {
+      "text": "Is she an artist?",
+      "hash": "3a0a6f96abe6"
+    },
+    "is-she-your-doctor": {
+      "text": "Is she your doctor?",
+      "hash": "24241b752a40"
+    },
+    "is-she-a-student": {
+      "text": "Is she a student?",
+      "hash": "a3fb7136f750"
+    },
+    "is-he-your-friend": {
+      "text": "Is he your friend?",
+      "hash": "43f666ad70ac"
+    },
+    "is-he-your-classmate": {
+      "text": "Is he your classmate?",
+      "hash": "5c9392054de6"
+    },
+    "is-she-your-friend": {
+      "text": "Is she your friend?",
+      "hash": "0a836d963cc8"
+    },
+    "is-he-your-teacher": {
+      "text": "Is he your teacher?",
+      "hash": "e02ac84ed2bb"
+    },
+    "i-have-two-cousins": {
+      "text": "I have two cousins.",
+      "hash": "3f2e315c9847"
+    },
+    "i-have-two-uncles": {
+      "text": "I have two uncles.",
+      "hash": "8315725e81ca"
+    },
+    "i-have-two-grandmas": {
+      "text": "I have two grandmas.",
+      "hash": "742b3bfa1a5b"
+    },
+    "i-have-three-sisters": {
+      "text": "I have three sisters.",
+      "hash": "f7ac59b5820a"
+    },
+    "i-have-three-aunts": {
+      "text": "I have three aunts.",
+      "hash": "e24380b9db18"
+    },
+    "i-have-two-sisters": {
+      "text": "I have two sisters.",
+      "hash": "1efa773ea805"
+    },
+    "is-this-her-baby": {
+      "text": "Is this her baby?",
+      "hash": "1c256ac4719c"
+    },
+    "is-this-his-family": {
+      "text": "Is this his family?",
+      "hash": "75dd14684d4b"
+    },
+    "is-this-your-grandma": {
+      "text": "Is this your grandma?",
+      "hash": "010f5e6a6cd7"
+    },
+    "are-these-his-uncles": {
+      "text": "Are these his uncles?",
+      "hash": "c61b7b2482a3"
+    },
+    "are-these-her-aunts": {
+      "text": "Are these her aunts?",
+      "hash": "e2fa0db90552"
+    },
+    "is-this-your-mom": {
+      "text": "Is this your mom?",
+      "hash": "78654d94bfb7"
+    },
+    "is-this-your-dad": {
+      "text": "Is this your dad?",
+      "hash": "413dbe748984"
+    },
+    "is-this-your-sister": {
+      "text": "Is this your sister?",
+      "hash": "c54739ddbc41"
+    },
+    "is-this-your-brother": {
+      "text": "Is this your brother?",
+      "hash": "706c78f1e740"
+    },
+    "this-is-my-leg": {
+      "text": "This is my leg.",
+      "hash": "615b572d7719"
+    },
+    "this-is-my-tooth": {
+      "text": "This is my tooth.",
+      "hash": "2a3a0dbb7ef4"
+    },
+    "this-is-my-face": {
+      "text": "This is my face.",
+      "hash": "f6072a2544e8"
+    },
+    "this-is-my-tongue": {
+      "text": "This is my tongue.",
+      "hash": "314761d5f60d"
+    },
+    "this-is-my-thumb": {
+      "text": "This is my thumb.",
+      "hash": "165a86e1c425"
+    },
+    "this-is-my-hair": {
+      "text": "This is my hair.",
+      "hash": "a192ed98f74c"
+    },
+    "these-are-my-fingers": {
+      "text": "These are my fingers.",
+      "hash": "cfca7ff095b3"
+    },
+    "these-are-my-thumbs": {
+      "text": "These are my thumbs.",
+      "hash": "3370ef0f6192"
+    },
+    "this-is-my-foot": {
+      "text": "This is my foot.",
+      "hash": "b8f92e9c0a9f"
+    },
+    "do-robots-have-arms": {
+      "text": "Do robots have arms?",
+      "hash": "da89544c3c9a"
+    },
+    "do-balls-have-feet": {
+      "text": "Do balls have feet?",
+      "hash": "bceafdf2a4bf"
+    },
+    "do-dinosaurs-have-legs": {
+      "text": "Do dinosaurs have legs?",
+      "hash": "5f163baa2294"
+    },
+    "do-skeletons-have-hair": {
+      "text": "Do skeletons have hair?",
+      "hash": "222dc305e43e"
+    },
+    "do-dolls-have-hair": {
+      "text": "Do dolls have hair?",
+      "hash": "cf19c3fa0eb4"
+    },
+    "do-trains-have-ears": {
+      "text": "Do trains have ears?",
+      "hash": "ace8174d86ca"
+    },
+    "do-robots-have-eyes": {
+      "text": "Do robots have eyes?",
+      "hash": "a71a5bf5ae35"
+    },
+    "do-balls-have-arms": {
+      "text": "Do balls have arms?",
+      "hash": "d136e57f7075"
+    },
+    "do-dolls-have-eyes": {
+      "text": "Do dolls have eyes?",
+      "hash": "93cbd4242552"
+    },
+    "it-s-under-the-window": {
+      "text": "It's under the window.",
+      "hash": "05ef5615b4e8"
+    },
+    "it-s-in-the-bath": {
+      "text": "It's in the bath.",
+      "hash": "b0d30e03f605"
+    },
+    "it-s-in-the-shower": {
+      "text": "It's in the shower.",
+      "hash": "e5feec91318c"
+    },
+    "it-s-under-the-table": {
+      "text": "It's under the table.",
+      "hash": "c840bbeaf21a"
+    },
+    "it-s-under-the-bed": {
+      "text": "It's under the bed.",
+      "hash": "de13429d024d"
+    },
+    "it-s-in-the-cabinet": {
+      "text": "It's in the cabinet.",
+      "hash": "a21855f1c33e"
+    },
+    "it-s-on-the-door": {
+      "text": "It's on the door.",
+      "hash": "9ecc73f8a746"
+    },
+    "it-s-under-the-lamp": {
+      "text": "It's under the lamp.",
+      "hash": "91ef7738bc3a"
+    },
+    "it-s-on-the-cabinet": {
+      "text": "It's on the cabinet.",
+      "hash": "42e863fc356d"
+    },
+    "where-s-the-garden": {
+      "text": "Where's the garden?",
+      "hash": "e1f8004d0d51"
+    },
+    "where-s-the-house": {
+      "text": "Where's the house?",
+      "hash": "6b436bbcd1e4"
+    },
+    "where-s-the-door": {
+      "text": "Where's the door?",
+      "hash": "43dfa0e93118"
+    },
+    "where-s-the-clock": {
+      "text": "Where's the clock?",
+      "hash": "bc05cd6bc00e"
+    },
+    "where-s-the-window": {
+      "text": "Where's the window?",
+      "hash": "2854513cc5b2"
+    },
+    "where-s-the-bath": {
+      "text": "Where's the bath?",
+      "hash": "00eb5ebd40fc"
+    },
+    "where-s-my-ball": {
+      "text": "Where's my ball?",
+      "hash": "66bd68cb6b1e"
+    },
+    "where-s-my-book": {
+      "text": "Where's my book?",
+      "hash": "825608a18ce1"
+    },
+    "where-s-the-living-room": {
+      "text": "Where's the living room?",
+      "hash": "cfd8a15c8a24"
+    },
+    "there-isn-t-a-cinema": {
+      "text": "There isn't a cinema.",
+      "hash": "04fd44018e67"
+    },
+    "there-s-a-restaurant": {
+      "text": "There's a restaurant.",
+      "hash": "cc0810497880"
+    },
+    "there-s-a-bridge": {
+      "text": "There's a bridge.",
+      "hash": "adfb8fb81bf7"
+    },
+    "there-s-a-market": {
+      "text": "There's a market.",
+      "hash": "2d2f3454cbee"
+    },
+    "there-s-a-playground": {
+      "text": "There's a playground.",
+      "hash": "3d46287a5ed3"
+    },
+    "there-s-a-street": {
+      "text": "There's a street.",
+      "hash": "c5c69378f61a"
+    },
+    "there-are-two-parks": {
+      "text": "There are two parks.",
+      "hash": "773cff023b25"
+    },
+    "there-are-two-hospitals": {
+      "text": "There are two hospitals.",
+      "hash": "bb2ddacf5c17"
+    },
+    "there-are-three-schools": {
+      "text": "There are three schools.",
+      "hash": "6dacfdbd418f"
+    },
+    "is-there-a-shop": {
+      "text": "Is there a shop?",
+      "hash": "ce1060bf26e5"
+    },
+    "is-there-a-restaurant": {
+      "text": "Is there a restaurant?",
+      "hash": "03e89f7fe387"
+    },
+    "is-there-a-bridge": {
+      "text": "Is there a bridge?",
+      "hash": "70e2c02ecec4"
+    },
+    "is-there-a-market": {
+      "text": "Is there a market?",
+      "hash": "061cb9593212"
+    },
+    "is-there-a-playground": {
+      "text": "Is there a playground?",
+      "hash": "cd8780a78280"
+    },
+    "is-there-a-street": {
+      "text": "Is there a street?",
+      "hash": "ab23415c6973"
+    },
+    "are-there-any-houses": {
+      "text": "Are there any houses?",
+      "hash": "5c90b0c3fb89"
+    },
+    "are-there-any-gardens": {
+      "text": "Are there any gardens?",
+      "hash": "a68c176d83a2"
+    },
+    "are-there-any-cars": {
+      "text": "Are there any cars?",
+      "hash": "1ce0a0e00254"
+    },
+    "a-cow-can-walk": {
+      "text": "A cow can walk.",
+      "hash": "00a6e115f766"
+    },
+    "a-frog-can-jump": {
+      "text": "A frog can jump.",
+      "hash": "ed66cac2ba56"
+    },
+    "a-frog-can-swim": {
+      "text": "A frog can swim.",
+      "hash": "5aa4853e2e6c"
+    },
+    "a-rabbit-can-run": {
+      "text": "A rabbit can run.",
+      "hash": "cd3710135446"
+    },
+    "a-dog-can-swim": {
+      "text": "A dog can swim.",
+      "hash": "dbb8520f502e"
+    },
+    "a-horse-can-jump": {
+      "text": "A horse can jump.",
+      "hash": "e691aa4fec72"
+    },
+    "a-duck-can-walk": {
+      "text": "A duck can walk.",
+      "hash": "e906c45de4dc"
+    },
+    "a-goat-can-jump": {
+      "text": "A goat can jump.",
+      "hash": "9e2fd97309f5"
+    },
+    "a-sheep-can-run": {
+      "text": "A sheep can run.",
+      "hash": "433214c5ef7b"
+    },
+    "can-a-cow-fly": {
+      "text": "Can a cow fly?",
+      "hash": "b6e970e22b28"
+    },
+    "can-a-fish-walk": {
+      "text": "Can a fish walk?",
+      "hash": "0e13b72f7774"
+    },
+    "can-a-pig-talk": {
+      "text": "Can a pig talk?",
+      "hash": "a8ff0e96111a"
+    },
+    "can-a-sheep-sing": {
+      "text": "Can a sheep sing?",
+      "hash": "1834b2c04a18"
+    },
+    "can-a-dog-swim": {
+      "text": "Can a dog swim?",
+      "hash": "e4bd2d2b5c4f"
+    },
+    "can-a-frog-jump": {
+      "text": "Can a frog jump?",
+      "hash": "8f6cf44558ab"
+    },
+    "can-a-duck-walk": {
+      "text": "Can a duck walk?",
+      "hash": "6d900eec95af"
+    },
+    "can-a-goat-jump": {
+      "text": "Can a goat jump?",
+      "hash": "83d2323648d8"
+    },
+    "can-a-sheep-run": {
+      "text": "Can a sheep run?",
+      "hash": "bcea840652e1"
+    },
+    "my-t-shirt-is-brown": {
+      "text": "My t-shirt is brown.",
+      "hash": "1ee220e0188a"
+    },
+    "my-watch-is-black": {
+      "text": "My watch is black.",
+      "hash": "54214bbc9838"
+    },
+    "my-umbrella-is-red": {
+      "text": "My umbrella is red.",
+      "hash": "f388c25020b5"
+    },
+    "my-cap-is-pink": {
+      "text": "My cap is pink.",
+      "hash": "ea3d8aea0e66"
+    },
+    "my-gloves-are-blue": {
+      "text": "My gloves are blue.",
+      "hash": "f186f7b68571"
+    },
+    "my-sunglasses-are-black": {
+      "text": "My sunglasses are black.",
+      "hash": "be229fd39073"
+    },
+    "my-shirt-is-white": {
+      "text": "My shirt is white.",
+      "hash": "7ddcc0654d0e"
+    },
+    "is-this-his-shirt": {
+      "text": "Is this his shirt?",
+      "hash": "3450600ecd5a"
+    },
+    "is-this-her-dress": {
+      "text": "Is this her dress?",
+      "hash": "c8bbd0251b05"
+    },
+    "is-this-his-hat": {
+      "text": "Is this his hat?",
+      "hash": "39b99adea807"
+    },
+    "is-this-your-coat": {
+      "text": "Is this your coat?",
+      "hash": "0e9324101db6"
+    },
+    "is-this-your-cap": {
+      "text": "Is this your cap?",
+      "hash": "d97b3410e0ed"
+    },
+    "is-this-your-scarf": {
+      "text": "Is this your scarf?",
+      "hash": "6518c7e90de8"
+    },
+    "is-this-your-t-shirt": {
+      "text": "Is this your t-shirt?",
+      "hash": "87fb8e58236f"
+    },
+    "is-this-your-watch": {
+      "text": "Is this your watch?",
+      "hash": "384bbbe65192"
+    },
+    "is-this-your-umbrella": {
+      "text": "Is this your umbrella?",
+      "hash": "9db7ae27ba4b"
+    },
+    "i-like-bananas": {
+      "text": "I like bananas.",
+      "hash": "40c9abc634d9"
+    },
+    "i-like-candy": {
+      "text": "I like candy.",
+      "hash": "f2b4e131080a"
+    },
+    "i-like-cake": {
+      "text": "I like cake.",
+      "hash": "2a0b2335509d"
+    },
+    "i-like-cheese": {
+      "text": "I like cheese.",
+      "hash": "6dad9eb476a7"
+    },
+    "i-don-t-like-lemons": {
+      "text": "I don't like lemons.",
+      "hash": "a283b65cdb7f"
+    },
+    "we-like-salad": {
+      "text": "We like salad.",
+      "hash": "9a684686cf8a"
+    },
+    "i-like-water": {
+      "text": "I like water.",
+      "hash": "232f58c08180"
+    },
+    "i-like-my-lunch": {
+      "text": "I like my lunch.",
+      "hash": "4cd2d5c218da"
+    },
+    "can-i-have-bananas": {
+      "text": "Can I have bananas?",
+      "hash": "804021a79cd7"
+    },
+    "can-i-have-rice": {
+      "text": "Can I have rice?",
+      "hash": "5c7efb3ec077"
+    },
+    "can-i-have-candy": {
+      "text": "Can I have candy?",
+      "hash": "dd503833c87a"
+    },
+    "can-i-have-water": {
+      "text": "Can I have water?",
+      "hash": "42ed6cf3e798"
+    },
+    "can-i-have-juice": {
+      "text": "Can I have juice?",
+      "hash": "23292869f66c"
+    },
+    "do-you-like-salad": {
+      "text": "Do you like salad?",
+      "hash": "eed0a94ed153"
+    },
+    "do-you-like-grapes": {
+      "text": "Do you like grapes?",
+      "hash": "b0a3e82846df"
+    },
+    "can-i-have-cake": {
+      "text": "Can I have cake?",
+      "hash": "90e8585e3658"
+    },
+    "do-you-like-pizza": {
+      "text": "Do you like pizza?",
+      "hash": "5bb8f42cf5ad"
+    },
+    "there-isn-t-a-swimsuit": {
+      "text": "There isn't a swimsuit.",
+      "hash": "f77972b0784a"
+    },
+    "there-isn-t-a-snorkel": {
+      "text": "There isn't a snorkel.",
+      "hash": "5bd301262f2e"
+    },
+    "there-isn-t-a-ball": {
+      "text": "There isn't a ball.",
+      "hash": "2c26793b7f41"
+    },
+    "there-isn-t-a-train": {
+      "text": "There isn't a train.",
+      "hash": "9d39d7a0c702"
+    },
+    "there-aren-t-any-cars": {
+      "text": "There aren't any cars.",
+      "hash": "c847439e6e23"
+    },
+    "there-aren-t-any-cows": {
+      "text": "There aren't any cows.",
+      "hash": "c8cd34c35166"
+    },
+    "there-aren-t-any-horses": {
+      "text": "There aren't any horses.",
+      "hash": "9bd8195dc055"
+    },
+    "there-aren-t-any-books": {
+      "text": "There aren't any books.",
+      "hash": "b797df6e8a2c"
+    },
+    "there-isn-t-a-bike": {
+      "text": "There isn't a bike.",
+      "hash": "92f3af2c6570"
+    },
+    "are-there-any-shells": {
+      "text": "Are there any shells?",
+      "hash": "c58c9cffd182"
+    },
+    "are-there-any-crabs": {
+      "text": "Are there any crabs?",
+      "hash": "2ed7e3cc1048"
+    },
+    "are-there-any-boats": {
+      "text": "Are there any boats?",
+      "hash": "c58d71d073cc"
+    },
+    "are-there-any-whales": {
+      "text": "Are there any whales?",
+      "hash": "0374064eac4b"
+    },
+    "are-there-any-fish": {
+      "text": "Are there any fish?",
+      "hash": "33e332c2b966"
+    },
+    "are-there-any-hats": {
+      "text": "Are there any hats?",
+      "hash": "999badce1f5d"
+    },
+    "are-there-any-snorkels": {
+      "text": "Are there any snorkels?",
+      "hash": "f76ad93c549b"
+    },
+    "are-there-any-balls": {
+      "text": "Are there any balls?",
+      "hash": "206f6c9497f4"
+    },
+    "are-there-any-swimsuits": {
+      "text": "Are there any swimsuits?",
+      "hash": "606c40b75efc"
+    },
+    "let-s-watch-tv": {
+      "text": "Let's watch TV.",
+      "hash": "1d0f687e4095"
+    },
+    "let-s-eat-lunch": {
+      "text": "Let's eat lunch.",
+      "hash": "48b57e3cf3d8"
+    },
+    "let-s-draw-a-picture": {
+      "text": "Let's draw a picture.",
+      "hash": "e5ae0efd7110"
+    },
+    "let-s-help-grandma": {
+      "text": "Let's help Grandma.",
+      "hash": "a075bf05d75a"
+    },
+    "let-s-make-a-kite": {
+      "text": "Let's make a kite.",
+      "hash": "97f5b145bae0"
+    },
+    "let-s-play-the-guitar": {
+      "text": "Let's play the guitar.",
+      "hash": "5189604b8e4d"
+    },
+    "let-s-wash-the-car": {
+      "text": "Let's wash the car.",
+      "hash": "0abab2108f7d"
+    },
+    "let-s-feed-the-fish": {
+      "text": "Let's feed the fish.",
+      "hash": "f5a8149c1689"
+    },
+    "we-re-in-the-garden": {
+      "text": "We're in the garden.",
+      "hash": "df5cb6d4823e"
+    },
+    "can-you-play-soccer": {
+      "text": "Can you play soccer?",
+      "hash": "2ab44b61abf5"
+    },
+    "can-you-play-basketball": {
+      "text": "Can you play basketball?",
+      "hash": "3a4abcbfc342"
+    },
+    "can-you-go-fishing": {
+      "text": "Can you go fishing?",
+      "hash": "5ea762727145"
+    },
+    "can-you-walk": {
+      "text": "Can you walk?",
+      "hash": "2b575dbc4f1a"
+    },
+    "can-you-play-games": {
+      "text": "Can you play games?",
+      "hash": "074176bd92c0"
+    },
+    "can-you-watch-tv": {
+      "text": "Can you watch TV?",
+      "hash": "b057ea6bf9fb"
+    },
+    "can-she-swim": {
+      "text": "Can she swim?",
+      "hash": "5c438b72ac6e"
+    },
+    "can-she-sing": {
+      "text": "Can she sing?",
+      "hash": "1e3b5c2ad392"
+    },
+    "can-she-run": {
+      "text": "Can she run?",
+      "hash": "0541aac90a6d"
+    },
+    "can-she-dance": {
+      "text": "Can she dance?",
+      "hash": "81aded82de03"
+    },
+    "can-he-cook": {
+      "text": "Can he cook?",
+      "hash": "3faa4eaa862f"
+    },
+    "can-she-climb": {
+      "text": "Can she climb?",
+      "hash": "93ce8144bfa3"
+    },
+    "i-wash-my-legs": {
+      "text": "I wash my legs.",
+      "hash": "d23aea73b647"
+    },
+    "i-use-my-fingers": {
+      "text": "I use my fingers.",
+      "hash": "19876dcfb958"
+    },
+    "i-need-a-new-mirror": {
+      "text": "I need a new mirror.",
+      "hash": "17ea232c42ad"
+    },
+    "i-see-a-big-window": {
+      "text": "I see a big window.",
+      "hash": "2225f081b8fd"
+    },
+    "i-see-the-shop": {
+      "text": "I see the shop.",
+      "hash": "ce419876a2aa"
+    },
+    "i-see-the-bridge": {
+      "text": "I see the bridge.",
+      "hash": "79a2e7960ce3"
+    },
+    "i-see-a-big-fish": {
+      "text": "I see a big fish.",
+      "hash": "3e20d643231c"
+    },
+    "we-make-our-bread": {
+      "text": "We make our bread.",
+      "hash": "dd44dd2bd098"
+    },
+    "my-legs-are-very-long": {
+      "text": "My legs are very long.",
+      "hash": "8143f71e5f1b"
+    },
+    "my-thumb-is-very-small": {
+      "text": "My thumb is very small.",
+      "hash": "e377fbba37df"
+    },
+    "the-cabinet-is-very-big": {
+      "text": "The cabinet is very big.",
+      "hash": "4d220828d85d"
+    },
+    "the-mirror-is-very-big": {
+      "text": "The mirror is very big.",
+      "hash": "bf0527976c29"
+    },
+    "the-street-is-very-long": {
+      "text": "The street is very long.",
+      "hash": "05803e55c3cf"
+    },
+    "the-library-is-very-big": {
+      "text": "The library is very big.",
+      "hash": "b52f1a10c1bb"
+    },
+    "the-salad-is-very-big": {
+      "text": "The salad is very big.",
+      "hash": "1b9ad55347d5"
+    },
+    "first-i-wash-my-hands-then-i-open-my-lunchbox": {
+      "text": "First I wash my hands, then I open my lunchbox.",
+      "hash": "67a58cf45385"
+    },
+    "then-i-open-my-mouth": {
+      "text": "Then I open my mouth.",
+      "hash": "45577f222ef8"
+    },
+    "i-open-my-eyes-in-the-morning": {
+      "text": "I open my eyes in the morning.",
+      "hash": "683ac21552bd"
+    },
+    "first-i-open-my-eyes-in-the-morning-then-i-wash-my-hands": {
+      "text": "First I open my eyes in the morning, then I wash my hands.",
+      "hash": "608bc6cc9979"
+    },
+    "i-say-good-night-to-dad": {
+      "text": "I say good night to Dad.",
+      "hash": "e42f276628ec"
+    },
+    "first-i-wash-my-hands-then-i-wash-my-face": {
+      "text": "First I wash my hands, then I wash my face.",
+      "hash": "94d756cbbe87"
+    },
+    "then-i-say-good-night-to-dad": {
+      "text": "Then I say good night to Dad.",
+      "hash": "7e9f3644db1a"
+    },
+    "i-help-my-mom": {
+      "text": "I help my mom.",
+      "hash": "539e37cdddb5"
+    },
+    "we-sit-at-the-table": {
+      "text": "We sit at the table.",
+      "hash": "2b2ae17adff4"
+    },
+    "first-i-help-my-mom-then-we-sit-at-the-table": {
+      "text": "First I help my mom, then we sit at the table.",
+      "hash": "96a4acfe55e8"
+    },
+    "then-i-take-a-bath": {
+      "text": "Then I take a bath.",
+      "hash": "b29c0a124398"
+    },
+    "i-wash-my-face-in-the-bathroom": {
+      "text": "I wash my face in the bathroom.",
+      "hash": "1fa716d07ea4"
+    },
+    "first-i-make-my-bed-then-i-wash-my-face-in-the-bathroom": {
+      "text": "First I make my bed, then I wash my face in the bathroom.",
+      "hash": "ebb4fa5530db"
+    },
+    "then-i-play-in-the-garden": {
+      "text": "Then I play in the garden.",
+      "hash": "7cb946a11185"
+    },
+    "i-sit-on-a-chair": {
+      "text": "I sit on a chair.",
+      "hash": "5b042bef881c"
+    },
+    "first-we-go-home-then-i-open-the-door": {
+      "text": "First we go home, then I open the door.",
+      "hash": "27eea14a47cd"
+    },
+    "then-i-sit-on-a-chair": {
+      "text": "Then I sit on a chair.",
+      "hash": "d7ade65965ef"
+    },
+    "i-say-good-morning-to-dad": {
+      "text": "I say good morning to Dad.",
+      "hash": "39d24cd88c10"
+    },
+    "i-play-at-the-playground": {
+      "text": "I play at the playground.",
+      "hash": "52f88d84d6ac"
+    },
+    "first-i-say-good-morning-to-dad-then-i-play-at-the-playground": {
+      "text": "First I say good morning to Dad, then I play at the playground.",
+      "hash": "c6115518f8b8"
+    },
+    "i-play-at-the-park": {
+      "text": "I play at the park.",
+      "hash": "f9a8588dac1a"
+    },
+    "first-i-play-at-the-park-then-we-go-to-a-restaurant": {
+      "text": "First I play at the park, then we go to a restaurant.",
+      "hash": "c6704a603158"
+    },
+    "we-go-to-the-swimming-pool": {
+      "text": "We go to the swimming pool.",
+      "hash": "d386fbf34440"
+    },
+    "first-i-take-my-bag-then-we-go-to-the-swimming-pool": {
+      "text": "First I take my bag, then we go to the swimming pool.",
+      "hash": "ad1d0fa746e9"
+    },
+    "i-eat-my-lunch": {
+      "text": "I eat my lunch",
+      "hash": "601f4c8193f2"
+    },
+    "first-i-wash-my-hands-then-i-eat-my-lunch": {
+      "text": "First I wash my hands, then I eat my lunch.",
+      "hash": "16199582e19b"
+    },
+    "then-i-play-at-the-playground": {
+      "text": "Then I play at the playground.",
+      "hash": "5a5b73f989fe"
+    },
+    "we-eat-our-lunch": {
+      "text": "We eat our lunch.",
+      "hash": "768d3569a0cd"
+    },
+    "first-we-go-to-the-market-then-we-make-a-salad": {
+      "text": "First we go to the market, then we make a salad.",
+      "hash": "77e8a2b86b08"
+    },
+    "then-we-eat-our-lunch": {
+      "text": "Then we eat our lunch.",
+      "hash": "2abc56b43050"
+    },
+    "what-toy-is-this-this-is-my-yo-yo": {
+      "text": "What toy is this? This is my yo-yo",
+      "hash": "d54b5681a64e"
+    },
+    "what-toy-is-this-this-is-my-computer": {
+      "text": "What toy is this? This is my computer",
+      "hash": "1f4ff0a6ba54"
+    },
+    "what-toy-is-this-this-is-my-guitar": {
+      "text": "What toy is this? This is my guitar",
+      "hash": "dc2fcee3d40e"
+    },
+    "what-toy-is-this-this-is-my-bike": {
+      "text": "What toy is this? This is my bike",
+      "hash": "bde20046219a"
+    },
+    "what-toy-is-this-this-is-my-marble": {
+      "text": "What toy is this? This is my marble",
+      "hash": "56fec6c7f038"
+    },
+    "put-the-bag-next-to-the-door": {
+      "text": "Put the bag next to the door.",
+      "hash": "1a62654458f3"
+    },
+    "put-the-ball-in-the-park": {
+      "text": "Put the ball in the park.",
+      "hash": "43dc9326b2db"
+    },
+    "put-the-kite-next-to-the-shop": {
+      "text": "Put the kite next to the shop.",
+      "hash": "c517a9da1a51"
+    },
+    "put-the-train-on-the-bridge": {
+      "text": "Put the train on the bridge.",
+      "hash": "a8aeb00ad2d6"
+    },
+    "put-the-bread-in-the-bag": {
+      "text": "Put the bread in the bag.",
+      "hash": "e57d2e5ce007"
+    },
+    "put-the-milk-on-the-table": {
+      "text": "Put the milk on the table.",
+      "hash": "894559159f84"
+    },
+    "put-the-egg-in-the-lunchbox": {
+      "text": "Put the egg in the lunchbox.",
+      "hash": "30b2d606868b"
+    },
+    "the-ear-is-brown": {
+      "text": "The ear is brown.",
+      "hash": "3639c2f88b29"
+    },
+    "the-finger-is-pink": {
+      "text": "The finger is pink.",
+      "hash": "a779cb861f96"
+    },
+    "the-leg-is-brown": {
+      "text": "The leg is brown.",
+      "hash": "5246d53915c8"
+    },
+    "the-mirror-is-blue": {
+      "text": "The mirror is blue.",
+      "hash": "4b37eb3f63a2"
+    },
+    "the-window-is-white": {
+      "text": "The window is white.",
+      "hash": "be90d35b7887"
+    },
+    "the-lemon-is-yellow": {
+      "text": "The lemon is yellow.",
+      "hash": "bd079ec44460"
+    },
+    "the-potato-is-brown": {
+      "text": "The potato is brown.",
+      "hash": "1106b4ac7cfb"
+    },
+    "my-book-is-big": {
+      "text": "My book is big.",
+      "hash": "cc5d333cbf3f"
+    },
+    "my-bag-is-blue": {
+      "text": "My bag is blue.",
+      "hash": "1893e06f04c7"
+    },
+    "i-write-with-a-pen": {
+      "text": "I write with a pen",
+      "hash": "c9e77f724588"
+    },
+    "i-cut-with-my-scissors": {
+      "text": "I cut with my scissors",
+      "hash": "8a5530d7dd5f"
+    },
+    "i-color-with-my-crayon": {
+      "text": "I color with my crayon",
+      "hash": "e9795bccca1f"
+    },
+    "i-sit-at-my-desk": {
+      "text": "I sit at my desk",
+      "hash": "e49fd03125cd"
+    },
+    "i-write-in-my-notebook": {
+      "text": "I write in my notebook",
+      "hash": "39ef8b5cffc6"
+    },
+    "i-find-my-lunchbox": {
+      "text": "I find my lunchbox",
+      "hash": "92326c6c803f"
+    },
+    "i-write-on-paper": {
+      "text": "I write on paper",
+      "hash": "7477b150d3e2"
+    },
+    "we-look-at-the-board": {
+      "text": "We look at the board",
+      "hash": "2f3c487e1cc3"
+    },
+    "i-need-my-bag": {
+      "text": "I need my bag",
+      "hash": "c4cc58864643"
+    },
+    "i-open-my-book": {
+      "text": "I open my book",
+      "hash": "38520ad3db5b"
+    },
+    "i-need-my-pencil": {
+      "text": "I need my pencil",
+      "hash": "2bb8eae3ec8c"
+    },
+    "i-take-my-ruler": {
+      "text": "I take my ruler",
+      "hash": "6fe3f5f6d0a7"
+    },
+    "i-take-my-eraser": {
+      "text": "I take my eraser",
+      "hash": "cd97a7c413b5"
+    },
+    "i-find-my-sharpener": {
+      "text": "I find my sharpener",
+      "hash": "750e5127ae52"
+    },
+    "i-want-a-poster": {
+      "text": "I want a poster",
+      "hash": "bbefbd9c055d"
+    },
+    "i-need-my-book": {
+      "text": "I need my book",
+      "hash": "434c875f7240"
+    },
+    "i-carry-my-notebook": {
+      "text": "I carry my notebook",
+      "hash": "48dc72e00437"
+    },
+    "i-see-my-crayon": {
+      "text": "I see my crayon",
+      "hash": "6fad898cf30b"
+    },
+    "i-want-my-scissors": {
+      "text": "I want my scissors",
+      "hash": "672e5bd1bcb3"
+    },
+    "i-take-my-lunchbox": {
+      "text": "I take my lunchbox",
+      "hash": "f0df924c4f6f"
+    },
+    "i-write-on-the-board": {
+      "text": "I write on the board",
+      "hash": "9a744ef56943"
+    },
+    "i-have-a-green-notebook": {
+      "text": "I have a green notebook.",
+      "hash": "3cae8780cfc4"
+    },
+    "i-have-a-yellow-pencil": {
+      "text": "I have a yellow pencil.",
+      "hash": "11f1fbb0bf09"
+    },
+    "what-color-is-my-notebook": {
+      "text": "What color is my notebook?",
+      "hash": "9a5a0c59567c"
+    },
+    "i-have-a-black-bag": {
+      "text": "I have a black bag.",
+      "hash": "b38fd75e2049"
+    },
+    "i-have-white-paper": {
+      "text": "I have white paper.",
+      "hash": "1a585c399adb"
+    },
+    "i-have-a-purple-crayon": {
+      "text": "I have a purple crayon.",
+      "hash": "330a7e4c57ee"
+    },
+    "i-have-a-brown-ruler": {
+      "text": "I have a brown ruler.",
+      "hash": "d91c01ddb11c"
+    },
+    "what-color-is-my-crayon": {
+      "text": "What color is my crayon?",
+      "hash": "b09bf557ac3e"
+    },
+    "i-have-a-pink-lunchbox": {
+      "text": "I have a pink lunchbox.",
+      "hash": "6ff907466456"
+    },
+    "i-have-a-blue-book": {
+      "text": "I have a blue book.",
+      "hash": "16d5619e4c1b"
+    },
+    "what-color-is-my-lunchbox": {
+      "text": "What color is my lunchbox?",
+      "hash": "0a8ffe3adb36"
+    },
+    "i-have-red-scissors": {
+      "text": "I have red scissors.",
+      "hash": "95b7e5aa05e3"
+    },
+    "i-have-a-blue-sharpener": {
+      "text": "I have a blue sharpener.",
+      "hash": "75d14b431fec"
+    },
+    "what-color-are-my-scissors": {
+      "text": "What color are my scissors?",
+      "hash": "ae0ce501fe2e"
+    },
+    "we-see-a-green-board": {
+      "text": "We see a green board.",
+      "hash": "e1a2a3c424fb"
+    },
+    "what-color-is-the-desk": {
+      "text": "What color is the desk?",
+      "hash": "01b19db3db8a"
+    },
+    "we-have-a-white-poster": {
+      "text": "We have a white poster.",
+      "hash": "2b19689b90fd"
+    },
+    "we-have-a-black-board": {
+      "text": "We have a black board.",
+      "hash": "4abaaacf1ca0"
+    },
+    "what-color-is-our-poster": {
+      "text": "What color is our poster?",
+      "hash": "4a6ae978e881"
+    },
+    "i-have-a-yellow-pencil-case": {
+      "text": "I have a yellow pencil case.",
+      "hash": "31e54afe929a"
+    },
+    "i-have-a-pink-eraser": {
+      "text": "I have a pink eraser.",
+      "hash": "c67ec3407add"
+    },
+    "what-color-is-my-pencil-case": {
+      "text": "What color is my pencil case?",
+      "hash": "9502ba6b754e"
+    },
+    "we-see-a-big-classroom": {
+      "text": "We see a big classroom.",
+      "hash": "464d8dacd503"
+    },
+    "we-see-a-small-bag": {
+      "text": "We see a small bag.",
+      "hash": "e616dbd6ad15"
+    },
+    "we-see-a-big-board": {
+      "text": "We see a big board.",
+      "hash": "171fe20ef531"
+    },
+    "we-see-a-small-poster": {
+      "text": "We see a small poster.",
+      "hash": "d80d0e52a677"
+    },
+    "i-have-a-big-lunchbox": {
+      "text": "I have a big lunchbox.",
+      "hash": "4173fe254ecd"
+    },
+    "i-have-a-small-eraser": {
+      "text": "I have a small eraser.",
+      "hash": "92e3eefbe83d"
+    },
+    "i-have-a-big-bag": {
+      "text": "I have a big bag.",
+      "hash": "a6fe1c01c2fd"
+    },
+    "i-have-a-small-sharpener": {
+      "text": "I have a small sharpener.",
+      "hash": "6bf30d0777f0"
+    },
+    "i-have-a-big-notebook": {
+      "text": "I have a big notebook.",
+      "hash": "32a5d6224021"
+    },
+    "i-have-a-small-crayon": {
+      "text": "I have a small crayon.",
+      "hash": "9bb286d3367d"
+    },
+    "i-have-a-big-book": {
+      "text": "I have a big book.",
+      "hash": "3c8c83cf2717"
+    },
+    "i-have-a-small-ruler": {
+      "text": "I have a small ruler.",
+      "hash": "d5d913ae15ed"
+    },
+    "i-have-three-pens": {
+      "text": "I have three pens.",
+      "hash": "d88d0e9a3446"
+    },
+    "we-have-five-pencils": {
+      "text": "We have five pencils.",
+      "hash": "e0b150fc5101"
+    },
+    "how-many-pens-do-i-have": {
+      "text": "How many pens do I have?",
+      "hash": "dbdcb00a8574"
+    },
+    "i-see-two-books": {
+      "text": "I see two books.",
+      "hash": "2ade18f140e4"
+    },
+    "we-see-four-notebooks": {
+      "text": "We see four notebooks.",
+      "hash": "52bccafa97e7"
+    },
+    "how-many-notebooks-do-we-see": {
+      "text": "How many notebooks do we see?",
+      "hash": "402c9c57d186"
+    },
+    "i-have-six-crayons": {
+      "text": "I have six crayons.",
+      "hash": "d91e1bbcee5b"
+    },
+    "we-have-two-rulers": {
+      "text": "We have two rulers.",
+      "hash": "a83218595211"
+    },
+    "how-many-crayons-do-i-have": {
+      "text": "How many crayons do I have?",
+      "hash": "9948dfa3b2b7"
+    },
+    "i-have-four-erasers": {
+      "text": "I have four erasers.",
+      "hash": "a0f38bb2df9f"
+    },
+    "we-have-seven-sharpeners": {
+      "text": "We have seven sharpeners.",
+      "hash": "21178caaf988"
+    },
+    "how-many-sharpeners-do-we-have": {
+      "text": "How many sharpeners do we have?",
+      "hash": "21f2d9b02934"
+    },
+    "i-have-five-bags": {
+      "text": "I have five bags.",
+      "hash": "3d80416199a1"
+    },
+    "we-have-three-lunchboxes": {
+      "text": "We have three lunchboxes.",
+      "hash": "0741dc063cfe"
+    },
+    "how-many-bags-do-i-have": {
+      "text": "How many bags do I have?",
+      "hash": "cd2d92491ecf"
+    },
+    "we-see-eight-posters": {
+      "text": "We see eight posters.",
+      "hash": "c850232bdc52"
+    },
+    "we-see-two-boards": {
+      "text": "We see two boards.",
+      "hash": "4c4648e824c9"
+    },
+    "how-many-boards-do-we-see": {
+      "text": "How many boards do we see?",
+      "hash": "a4cfc431a0cc"
+    },
+    "i-see-nine-pencils": {
+      "text": "I see nine pencils.",
+      "hash": "ab6b06e90782"
+    },
+    "we-see-six-pens": {
+      "text": "We see six pens.",
+      "hash": "6adb185240db"
+    },
+    "how-many-pencils-do-i-see": {
+      "text": "How many pencils do I see?",
+      "hash": "7745dbf28c85"
+    },
+    "we-have-ten-books": {
+      "text": "We have ten books.",
+      "hash": "a63207ab6793"
+    },
+    "i-have-two-bags": {
+      "text": "I have two bags.",
+      "hash": "3ed2f0f956f8"
+    },
+    "how-many-books-do-we-have": {
+      "text": "How many books do we have?",
+      "hash": "bc41244d9e4e"
+    },
+    "my-sharpener-is-in-my-bag": {
+      "text": "My sharpener is in my bag.",
+      "hash": "78c3cf6a6ad8"
+    },
+    "my-book-is-on-my-desk": {
+      "text": "My book is on my desk.",
+      "hash": "95c624ee835c"
+    },
+    "where-is-my-sharpener": {
+      "text": "Where is my sharpener?",
+      "hash": "295592002bd0"
+    },
+    "my-notebook-is-on-my-desk": {
+      "text": "My notebook is on my desk.",
+      "hash": "eec0e64bd8d4"
+    },
+    "my-crayon-is-in-my-pencil-case": {
+      "text": "My crayon is in my pencil case.",
+      "hash": "7b4f149196a7"
+    },
+    "where-is-my-crayon": {
+      "text": "Where is my crayon?",
+      "hash": "ae04284e0fdd"
+    },
+    "my-bag-is-in-the-classroom": {
+      "text": "My bag is in the classroom.",
+      "hash": "bb3dcea8002a"
+    },
+    "my-lunchbox-is-on-my-desk": {
+      "text": "My lunchbox is on my desk.",
+      "hash": "b8c04cabf372"
+    },
+    "where-is-my-bag": {
+      "text": "Where is my bag?",
+      "hash": "67a44a5fa543"
+    },
+    "my-pencil-is-in-my-pencil-case": {
+      "text": "My pencil is in my pencil case.",
+      "hash": "7c42c0e57cab"
+    },
+    "my-eraser-is-in-my-bag": {
+      "text": "My eraser is in my bag.",
+      "hash": "92a24f93cb39"
+    },
+    "where-is-my-eraser": {
+      "text": "Where is my eraser?",
+      "hash": "1f40bbda913c"
+    },
+    "we-see-the-board-in-the-classroom": {
+      "text": "We see the board in the classroom.",
+      "hash": "d09513aca2ac"
+    },
+    "my-pen-is-on-my-notebook": {
+      "text": "My pen is on my notebook.",
+      "hash": "0386be3683cb"
+    },
+    "where-is-the-board": {
+      "text": "Where is the board?",
+      "hash": "660869bc19b7"
+    },
+    "my-glue-is-in-my-bag": {
+      "text": "My glue is in my bag.",
+      "hash": "b1e17e661923"
+    },
+    "my-scissors-are-on-my-desk": {
+      "text": "My scissors are on my desk.",
+      "hash": "1a5b5c33d288"
+    },
+    "where-are-my-scissors": {
+      "text": "Where are my scissors?",
+      "hash": "56ef779a1bb4"
+    },
+    "i-need-my-blue-crayon": {
+      "text": "I need my blue crayon.",
+      "hash": "79b7a6b4b9d0"
+    },
+    "i-like-my-new-notebook": {
+      "text": "I like my new notebook.",
+      "hash": "37ab99f9db2e"
+    },
+    "what-do-i-need": {
+      "text": "What do I need?",
+      "hash": "5e8457d35020"
+    },
+    "i-cut-paper": {
+      "text": "I cut paper.",
+      "hash": "9722eec6ad73"
+    },
+    "we-read-our-books": {
+      "text": "We read our books.",
+      "hash": "1ad85167656d"
+    },
+    "what-do-i-cut": {
+      "text": "What do I cut?",
+      "hash": "ddc5fe996537"
+    },
+    "i-take-my-pencil": {
+      "text": "I take my pencil.",
+      "hash": "7e232af58a4d"
+    },
+    "my-book-is-in-my-bag": {
+      "text": "My book is in my bag.",
+      "hash": "022ed78f4181"
+    },
+    "what-do-i-take": {
+      "text": "What do I take?",
+      "hash": "29d265a21685"
+    },
+    "i-want-a-new-ruler": {
+      "text": "I want a new ruler.",
+      "hash": "83e92fdde69d"
+    },
+    "i-need-an-eraser": {
+      "text": "I need an eraser.",
+      "hash": "11601e0de8cf"
+    },
+    "what-do-i-want": {
+      "text": "What do I want?",
+      "hash": "95e9ffe661e2"
+    },
+    "i-have-four-brothers": {
+      "text": "I have four brothers.",
+      "hash": "7aefeb9d5cf5"
+    },
+    "we-have-four-cousins": {
+      "text": "We have four cousins.",
+      "hash": "1f2353de77f8"
+    },
+    "i-have-one-baby-brother": {
+      "text": "I have one baby brother.",
+      "hash": "1a7f15f82799"
+    },
+    "how-many-cousins-do-we-have": {
+      "text": "How many cousins do we have?",
+      "hash": "099fdc35ea81"
+    },
+    "i-have-five-aunts": {
+      "text": "I have five aunts.",
+      "hash": "cd9cf9da1174"
+    },
+    "i-have-three-uncles": {
+      "text": "I have three uncles.",
+      "hash": "1e7f5dc45bd3"
+    },
+    "we-have-two-grandmas": {
+      "text": "We have two grandmas.",
+      "hash": "2b43f99bd3fc"
+    },
+    "we-have-one-grandpa": {
+      "text": "We have one grandpa.",
+      "hash": "392543d6116c"
+    },
+    "how-many-grandmas-do-we-have": {
+      "text": "How many grandmas do we have?",
+      "hash": "39cd0d379286"
+    },
+    "i-have-six-cousins": {
+      "text": "I have six cousins.",
+      "hash": "a3d858134739"
+    },
+    "my-sister-is-happy": {
+      "text": "My sister is happy.",
+      "hash": "d752d9ad8f13"
+    },
+    "we-have-seven-cousins": {
+      "text": "We have seven cousins.",
+      "hash": "a64d50a2d7d0"
+    },
+    "we-have-four-aunts": {
+      "text": "We have four aunts.",
+      "hash": "be711b121450"
+    },
+    "how-many-aunts-do-we-have": {
+      "text": "How many aunts do we have?",
+      "hash": "fc31aa097ef0"
+    },
+    "i-have-three-brothers": {
+      "text": "I have three brothers.",
+      "hash": "00dde25d2eec"
+    },
+    "i-have-one-sister": {
+      "text": "I have one sister.",
+      "hash": "c12e95927bcf"
+    },
+    "we-have-five-sisters": {
+      "text": "We have five sisters.",
+      "hash": "160b812b55d7"
+    },
+    "we-have-two-brothers": {
+      "text": "We have two brothers.",
+      "hash": "cc5414a3beef"
+    },
+    "how-many-sisters-do-we-have": {
+      "text": "How many sisters do we have?",
+      "hash": "9e5e5989bfcc"
+    },
+    "i-have-a-pink-bag": {
+      "text": "I have a pink bag.",
+      "hash": "fe318b5ab0e1"
+    },
+    "my-mom-likes-my-bag": {
+      "text": "My mom likes my bag.",
+      "hash": "b1b932220d00"
+    },
+    "my-sister-likes-my-green-kite": {
+      "text": "My sister likes my green kite.",
+      "hash": "35fa785a2d9a"
+    },
+    "i-like-my-yellow-ball": {
+      "text": "I like my yellow ball.",
+      "hash": "e5bae0a4154e"
+    },
+    "my-brother-likes-my-red-car": {
+      "text": "My brother likes my red car.",
+      "hash": "b02afe06169f"
+    },
+    "my-cousin-likes-my-blue-train": {
+      "text": "My cousin likes my blue train.",
+      "hash": "e4d44bae95cf"
+    },
+    "what-color-is-my-car": {
+      "text": "What color is my car?",
+      "hash": "c9ae9411e7d7"
+    },
+    "my-aunt-likes-my-purple-balloon": {
+      "text": "My aunt likes my purple balloon.",
+      "hash": "e0a53119b2a4"
+    },
+    "i-like-my-orange-kite": {
+      "text": "I like my orange kite.",
+      "hash": "878780c79272"
+    },
+    "what-color-is-my-balloon": {
+      "text": "What color is my balloon?",
+      "hash": "e29d66bef038"
+    },
+    "my-uncle-likes-my-big-robot": {
+      "text": "My uncle likes my big robot.",
+      "hash": "858141d5b818"
+    },
+    "my-dad-likes-my-small-car": {
+      "text": "My dad likes my small car.",
+      "hash": "c693c7ff89f1"
+    },
+    "my-grandma-likes-my-small-doll": {
+      "text": "My grandma likes my small doll.",
+      "hash": "eaa690484ffa"
+    },
+    "my-sister-likes-my-big-teddy-bear": {
+      "text": "My sister likes my big teddy bear.",
+      "hash": "7256e47d0a5b"
+    },
+    "my-big-sister-is-happy": {
+      "text": "My big sister is happy.",
+      "hash": "8d64d7dffbc9"
+    },
+    "my-big-brother-is-tired": {
+      "text": "My big brother is tired.",
+      "hash": "df4a39689f1d"
+    },
+    "how-is-my-big-sister": {
+      "text": "How is my big sister?",
+      "hash": "182af99fbbd6"
+    },
+    "my-grandma-is-happy": {
+      "text": "My grandma is happy.",
+      "hash": "8fd1c72d527d"
+    },
+    "my-grandpa-is-tired": {
+      "text": "My grandpa is tired.",
+      "hash": "14fd58da37ec"
+    },
+    "how-is-my-grandpa": {
+      "text": "How is my grandpa?",
+      "hash": "420357783ab5"
+    },
+    "my-mom-is-in-my-classroom": {
+      "text": "My mom is in my classroom.",
+      "hash": "b580def4079e"
+    },
+    "my-dad-is-at-home": {
+      "text": "My dad is at home.",
+      "hash": "50d7b8e8fa9d"
+    },
+    "where-is-my-mom": {
+      "text": "Where is my mom?",
+      "hash": "eca77f542d22"
+    },
+    "my-sister-is-at-home": {
+      "text": "My sister is at home.",
+      "hash": "7290f4e75527"
+    },
+    "my-brother-is-in-my-classroom": {
+      "text": "My brother is in my classroom.",
+      "hash": "b59658072037"
+    },
+    "where-is-my-brother": {
+      "text": "Where is my brother?",
+      "hash": "283b177fad64"
+    },
+    "my-grandma-is-at-the-museum": {
+      "text": "My grandma is at the museum.",
+      "hash": "e7788b66772f"
+    },
+    "my-grandpa-is-at-home": {
+      "text": "My grandpa is at home.",
+      "hash": "2f64c6a73b4e"
+    },
+    "where-is-my-grandma": {
+      "text": "Where is my grandma?",
+      "hash": "ecd1fae55be3"
+    },
+    "my-aunt-is-in-my-classroom": {
+      "text": "My aunt is in my classroom.",
+      "hash": "37fb8882e857"
+    },
+    "my-uncle-is-at-the-museum": {
+      "text": "My uncle is at the museum.",
+      "hash": "d5d308319e98"
+    },
+    "where-is-my-uncle": {
+      "text": "Where is my uncle?",
+      "hash": "d72d41621638"
+    },
+    "my-cousin-is-at-home": {
+      "text": "My cousin is at home.",
+      "hash": "1927239c8675"
+    },
+    "my-friend-is-in-my-classroom": {
+      "text": "My friend is in my classroom.",
+      "hash": "1705f439fe9c"
+    },
+    "where-is-my-cousin": {
+      "text": "Where is my cousin?",
+      "hash": "f26597dc9e4e"
+    },
+    "my-book-is-at-home": {
+      "text": "My book is at home.",
+      "hash": "2f8874d070ee"
+    },
+    "i-need-my-notebook": {
+      "text": "I need my notebook.",
+      "hash": "28567e170d4c"
+    },
+    "we-need-a-big-bag": {
+      "text": "We need a big bag.",
+      "hash": "a518fe08e122"
+    },
+    "my-dad-likes-my-book": {
+      "text": "My dad likes my book.",
+      "hash": "cac6feb306fc"
+    },
+    "what-do-we-need": {
+      "text": "What do we need?",
+      "hash": "af431b68fc99"
+    },
+    "my-aunt-is-happy": {
+      "text": "My aunt is happy.",
+      "hash": "812fba9bc995"
+    },
+    "my-cousin-is-tired": {
+      "text": "My cousin is tired.",
+      "hash": "ab0a9d09e168"
+    },
+    "how-is-my-aunt": {
+      "text": "How is my aunt?",
+      "hash": "5f261dd82339"
+    },
+    "my-mom-and-my-dad-are-happy": {
+      "text": "My mom and my dad are happy.",
+      "hash": "640e272820c3"
+    },
+    "my-sister-is-tired": {
+      "text": "My sister is tired.",
+      "hash": "63544d9a5336"
+    },
+    "how-is-my-sister": {
+      "text": "How is my sister?",
+      "hash": "d60f73a9dc71"
+    },
+    "i-have-one-cousin": {
+      "text": "I have one cousin.",
+      "hash": "86cbd74498a6"
+    },
+    "i-have-three-small-red-drums": {
+      "text": "I have three small red drums.",
+      "hash": "f369b5d09789"
+    },
+    "we-have-two-big-blue-guitars": {
+      "text": "We have two big blue guitars.",
+      "hash": "15ec6937b06e"
+    },
+    "how-many-drums-do-i-have": {
+      "text": "How many drums do I have?",
+      "hash": "35f371cfeccf"
+    },
+    "we-have-four-small-green-planes": {
+      "text": "We have four small green planes.",
+      "hash": "1a1b4c363f64"
+    },
+    "i-have-six-big-yellow-bikes": {
+      "text": "I have six big yellow bikes.",
+      "hash": "07adf1921568"
+    },
+    "how-many-planes-do-we-have": {
+      "text": "How many planes do we have?",
+      "hash": "88ceb7ce184e"
+    },
+    "i-have-seven-small-pink-balloons": {
+      "text": "I have seven small pink balloons.",
+      "hash": "8474ea02323a"
+    },
+    "we-have-five-big-orange-kites": {
+      "text": "We have five big orange kites.",
+      "hash": "3b51fe183a83"
+    },
+    "we-have-eight-small-brown-blocks": {
+      "text": "We have eight small brown blocks.",
+      "hash": "609c6cca76a7"
+    },
+    "i-have-nine-big-purple-puzzles": {
+      "text": "I have nine big purple puzzles.",
+      "hash": "c3f064ba2701"
+    },
+    "how-many-blocks-do-we-have": {
+      "text": "How many blocks do we have?",
+      "hash": "a14c1b3628c1"
+    },
+    "i-have-ten-small-white-marbles": {
+      "text": "I have ten small white marbles.",
+      "hash": "9462575df1ef"
+    },
+    "we-have-three-big-black-cars": {
+      "text": "We have three big black cars.",
+      "hash": "513223263f2a"
+    },
+    "how-many-marbles-do-i-have": {
+      "text": "How many marbles do I have?",
+      "hash": "e2059b2960eb"
+    },
+    "my-sister-likes-my-small-purple-drum": {
+      "text": "My sister likes my small purple drum.",
+      "hash": "05d0bf2428f9"
+    },
+    "my-brother-likes-my-big-green-guitar": {
+      "text": "My brother likes my big green guitar.",
+      "hash": "dddad47fbea6"
+    },
+    "what-color-is-my-drum": {
+      "text": "What color is my drum?",
+      "hash": "cbb7ac1b5fcf"
+    },
+    "my-grandpa-likes-my-big-orange-plane": {
+      "text": "My grandpa likes my big orange plane.",
+      "hash": "6649fb380736"
+    },
+    "my-grandma-likes-my-small-blue-bike": {
+      "text": "My grandma likes my small blue bike.",
+      "hash": "57495a07b8b8"
+    },
+    "what-color-is-my-plane": {
+      "text": "What color is my plane?",
+      "hash": "2cee754ca6d1"
+    },
+    "my-cousin-likes-my-small-brown-puzzle": {
+      "text": "My cousin likes my small brown puzzle.",
+      "hash": "f443c0a4204f"
+    },
+    "my-aunt-likes-my-big-yellow-yo-yo": {
+      "text": "My aunt likes my big yellow yo-yo.",
+      "hash": "9804e70ef972"
+    },
+    "what-color-is-my-puzzle": {
+      "text": "What color is my puzzle?",
+      "hash": "0ec01f094076"
+    },
+    "my-uncle-likes-my-big-white-lunchbox": {
+      "text": "My uncle likes my big white lunchbox.",
+      "hash": "d1df7be8c162"
+    },
+    "my-dad-likes-my-red-pencil-case": {
+      "text": "My dad likes my red pencil case.",
+      "hash": "e7366507659c"
+    },
+    "my-happy-teacher-is-in-my-classroom": {
+      "text": "My happy teacher is in my classroom.",
+      "hash": "b9c5b9c1db97"
+    },
+    "my-tired-friend-is-at-home": {
+      "text": "My tired friend is at home.",
+      "hash": "b19d4c0805b1"
+    },
+    "where-is-my-teacher": {
+      "text": "Where is my teacher?",
+      "hash": "d847ce8c1657"
+    },
+    "my-small-cousin-is-at-the-museum": {
+      "text": "My small cousin is at the museum.",
+      "hash": "24cff5c7a6a6"
+    },
+    "my-big-sister-is-at-home": {
+      "text": "My big sister is at home.",
+      "hash": "b2793760b626"
+    },
+    "my-happy-uncle-is-at-home": {
+      "text": "My happy uncle is at home.",
+      "hash": "ca66958f2cfc"
+    },
+    "my-tired-aunt-is-at-the-museum": {
+      "text": "My tired aunt is at the museum.",
+      "hash": "2f4691b88274"
+    },
+    "my-small-cousin-is-happy": {
+      "text": "My small cousin is happy.",
+      "hash": "f1c49e258e7a"
+    },
+    "my-big-sister-is-sad": {
+      "text": "My big sister is sad.",
+      "hash": "9896d8fd8a3a"
+    },
+    "how-is-my-small-cousin": {
+      "text": "How is my small cousin?",
+      "hash": "171d3fd5826d"
+    },
+    "my-mom-is-happy-and-fine": {
+      "text": "My mom is happy and fine.",
+      "hash": "b72a5400637b"
+    },
+    "my-dad-is-tired-and-sad": {
+      "text": "My dad is tired and sad.",
+      "hash": "21ac4960161a"
+    },
+    "how-is-my-dad": {
+      "text": "How is my dad?",
+      "hash": "eea509671680"
+    },
+    "my-grandpa-is-happy-and-fine": {
+      "text": "My grandpa is happy and fine.",
+      "hash": "327f1e728a89"
+    },
+    "my-grandma-is-sad-and-tired": {
+      "text": "My grandma is sad and tired.",
+      "hash": "8d423c64b4d6"
+    },
+    "how-is-my-grandma": {
+      "text": "How is my grandma?",
+      "hash": "704277f145ae"
+    },
+    "i-need-my-small-green-scissors": {
+      "text": "I need my small green scissors.",
+      "hash": "628846692eee"
+    },
+    "we-like-big-blue-notebooks": {
+      "text": "We like big blue notebooks.",
+      "hash": "ad3bd36a3b63"
+    },
+    "my-cousin-likes-my-big-purple-plane": {
+      "text": "My cousin likes my big purple plane.",
+      "hash": "987e6b86c004"
+    },
+    "my-friend-likes-my-small-green-bike": {
+      "text": "My friend likes my small green bike.",
+      "hash": "6e64d042169b"
+    },
+    "my-teacher-likes-my-small-brown-bag": {
+      "text": "My teacher likes my small brown bag.",
+      "hash": "1c9fa5e6c649"
+    },
+    "my-doctor-likes-my-big-green-book": {
+      "text": "My doctor likes my big green book.",
+      "hash": "7731aa74ede2"
+    },
+    "we-like-the-farmer": {
+      "text": "We like the farmer.",
+      "hash": "96c3dd8c81d6"
+    },
+    "we-see-the-cook": {
+      "text": "We see the cook.",
+      "hash": "6e70a401fdbe"
+    },
+    "we-love-the-singer": {
+      "text": "We love the singer.",
+      "hash": "32097816b5ae"
+    },
+    "we-love-our-nurse": {
+      "text": "We love our nurse.",
+      "hash": "7a93d245c0e8"
+    },
+    "we-need-a-firefighter": {
+      "text": "We need a firefighter.",
+      "hash": "91692d36cce2"
+    },
+    "i-help-the-child": {
+      "text": "I help the child.",
+      "hash": "1dab76f61ccc"
+    },
+    "i-see-the-woman": {
+      "text": "I see the woman.",
+      "hash": "7d995a99b851"
+    },
+    "we-wait-for-our-teacher": {
+      "text": "We wait for our teacher",
+      "hash": "5651b63f1fea"
+    },
+    "he-is-a-doctor": {
+      "text": "He is a doctor",
+      "hash": "850ddfc6cac0"
+    },
+    "i-wave-to-the-farmer": {
+      "text": "I wave to the farmer",
+      "hash": "fe609638e541"
+    },
+    "he-is-a-cook": {
+      "text": "He is a cook",
+      "hash": "520250d5861c"
+    },
+    "we-hear-the-singer": {
+      "text": "We hear the singer",
+      "hash": "280de3be62a9"
+    },
+    "we-look-at-the-artist": {
+      "text": "We look at the artist",
+      "hash": "8d8b530e7fe3"
+    },
+    "i-play-with-the-boy": {
+      "text": "I play with the boy",
+      "hash": "083fec60873e"
+    },
+    "i-sit-with-the-girl": {
+      "text": "I sit with the girl",
+      "hash": "904b009fdd6a"
+    },
+    "the-farmer-is-a-man": {
+      "text": "The farmer is a man",
+      "hash": "c75217db3b2b"
+    },
+    "the-teacher-is-a-woman": {
+      "text": "The teacher is a woman",
+      "hash": "0337e9ea1001"
+    },
+    "i-read-to-the-child": {
+      "text": "I read to the child",
+      "hash": "1c6e0b644dc4"
+    },
+    "we-wait-for-the-nurse": {
+      "text": "We wait for the nurse",
+      "hash": "f3f99363990e"
+    },
+    "i-wave-to-the-worker": {
+      "text": "I wave to the worker",
+      "hash": "d379b00ed804"
+    },
+    "i-sit-with-my-friend": {
+      "text": "I sit with my friend",
+      "hash": "dfa71d0030fe"
+    },
+    "i-want-a-dinosaur": {
+      "text": "I want a dinosaur",
+      "hash": "80aa15fcae13"
+    },
+    "he-is-a-firefighter": {
+      "text": "He is a firefighter",
+      "hash": "e63c00bb9190"
+    },
+    "my-friend-is-a-student": {
+      "text": "My friend is a student",
+      "hash": "d85abfe3d52a"
+    },
+    "we-wave-to-the-pilot": {
+      "text": "We wave to the pilot",
+      "hash": "abd1466cc7ff"
+    },
+    "the-man-is-a-farmer": {
+      "text": "The man is a farmer",
+      "hash": "1826584bab09"
+    },
+    "i-give-my-book-to-the-teacher": {
+      "text": "I give my book to the teacher",
+      "hash": "fbff869cb2e7"
+    },
+    "we-wait-for-the-doctor": {
+      "text": "We wait for the doctor",
+      "hash": "2ff11b073385"
+    },
+    "we-wave-to-the-girl": {
+      "text": "We wave to the girl",
+      "hash": "e6b7a357c27a"
+    },
+    "we-look-at-the-dinosaur": {
+      "text": "We look at the dinosaur",
+      "hash": "7c765de11d60"
+    },
+    "i-see-the-artist": {
+      "text": "I see the artist.",
+      "hash": "4a5fe89a2be2"
+    },
+    "we-help-the-cook": {
+      "text": "We help the cook.",
+      "hash": "d14787408754"
+    },
+    "i-help-the-worker": {
+      "text": "I help the worker.",
+      "hash": "e0206481ff55"
+    },
+    "we-see-the-girl": {
+      "text": "We see the girl.",
+      "hash": "1fa526aee79a"
+    },
+    "i-see-the-boy": {
+      "text": "I see the boy.",
+      "hash": "8b1df1bd5788"
+    },
+    "we-need-a-nurse": {
+      "text": "We need a nurse.",
+      "hash": "cec9864ad5ad"
+    },
+    "i-see-the-child": {
+      "text": "I see the child.",
+      "hash": "adb35ab8f88f"
+    },
+    "we-see-the-man": {
+      "text": "We see the man.",
+      "hash": "6be0ed9b47ed"
+    },
+    "i-help-the-woman": {
+      "text": "I help the woman.",
+      "hash": "de9573edc570"
+    },
+    "we-find-the-dinosaur": {
+      "text": "We find the dinosaur.",
+      "hash": "57221f5d6bef"
+    },
+    "we-look-at-the-teacher": {
+      "text": "We look at the teacher",
+      "hash": "36e481bf86dc"
+    },
+    "i-go-to-the-doctor": {
+      "text": "I go to the doctor",
+      "hash": "ae0f35d16d49"
+    },
+    "we-look-at-the-cook": {
+      "text": "We look at the cook",
+      "hash": "9726254e3ea6"
+    },
+    "i-help-the-artist": {
+      "text": "I help the artist",
+      "hash": "e17b87ffa581"
+    },
+    "i-wave-to-the-boy": {
+      "text": "I wave to the boy",
+      "hash": "e7509acac31b"
+    },
+    "i-play-with-the-girl": {
+      "text": "I play with the girl",
+      "hash": "2156e0faaf21"
+    },
+    "the-pilot-is-a-man": {
+      "text": "The pilot is a man",
+      "hash": "b0faadbbd147"
+    },
+    "the-artist-is-a-woman": {
+      "text": "The artist is a woman",
+      "hash": "d351e0b72648"
+    },
+    "the-ball-is-for-the-child": {
+      "text": "The ball is for the child",
+      "hash": "79c01b67553b"
+    },
+    "i-wave-to-the-nurse": {
+      "text": "I wave to the nurse",
+      "hash": "a48c7e8706f1"
+    },
+    "he-is-a-worker": {
+      "text": "He is a worker",
+      "hash": "b358615e45d1"
+    },
+    "i-play-with-my-dinosaur": {
+      "text": "I play with my dinosaur",
+      "hash": "0a81fd57a75e"
+    },
+    "i-wave-to-the-firefighter": {
+      "text": "I wave to the firefighter",
+      "hash": "f4e32f714aaa"
+    },
+    "the-teacher-is-with-the-student": {
+      "text": "The teacher is with the student",
+      "hash": "5a206b63de03"
+    },
+    "i-look-at-the-pilot": {
+      "text": "I look at the pilot",
+      "hash": "e4bbdaaf1a93"
+    },
+    "the-dinosaur-is-in-the-museum": {
+      "text": "The dinosaur is in the museum",
+      "hash": "c7dee3b72e75"
+    },
+    "the-kite-is-for-my-friend": {
+      "text": "The kite is for my friend",
+      "hash": "8dd459a31e1e"
+    },
+    "we-see-a-big-dinosaur": {
+      "text": "We see a big dinosaur",
+      "hash": "b181d35e837f"
+    },
+    "i-wave-to-the-child": {
+      "text": "I wave to the child",
+      "hash": "b824f17de007"
+    },
+    "we-wait-for-the-worker": {
+      "text": "We wait for the worker",
+      "hash": "ba42f6a8d541"
+    },
+    "we-wait-for-the-singer": {
+      "text": "We wait for the singer",
+      "hash": "c8aa317791c0"
+    },
+    "i-give-my-kite-to-the-boy": {
+      "text": "I give my kite to the boy",
+      "hash": "6ad618b3a6b6"
+    },
+    "i-wave-to-my-teacher": {
+      "text": "I wave to my teacher",
+      "hash": "ca33e2ac9b45"
+    },
+    "i-wave-to-the-doctor": {
+      "text": "I wave to the doctor",
+      "hash": "204a563a9091"
+    },
+    "we-look-at-the-farmer": {
+      "text": "We look at the farmer",
+      "hash": "f38bfe884009"
+    },
+    "i-wave-to-the-cook": {
+      "text": "I wave to the cook",
+      "hash": "00648f3cf005"
+    },
+    "i-look-at-the-singer": {
+      "text": "I look at the singer",
+      "hash": "b17c76086760"
+    },
+    "we-wait-for-the-artist": {
+      "text": "We wait for the artist",
+      "hash": "777621295535"
+    },
+    "i-sit-with-the-boy": {
+      "text": "I sit with the boy",
+      "hash": "38c44d67e473"
+    },
+    "the-book-is-for-the-girl": {
+      "text": "The book is for the girl",
+      "hash": "73ab4cbe13f6"
+    },
+    "the-cook-is-a-man": {
+      "text": "The cook is a man",
+      "hash": "3c474f507009"
+    },
+    "i-wave-to-the-woman": {
+      "text": "I wave to the woman",
+      "hash": "5c2186a8189e"
+    },
+    "the-kite-is-for-the-child": {
+      "text": "The kite is for the child",
+      "hash": "da585231b75a"
+    },
+    "she-is-a-nurse": {
+      "text": "She is a nurse",
+      "hash": "328bdd1be499"
+    },
+    "we-look-at-the-worker": {
+      "text": "We look at the worker",
+      "hash": "e0202c958803"
+    },
+    "i-play-with-my-friend": {
+      "text": "I play with my friend",
+      "hash": "83cbdad580d9"
+    },
+    "the-child-likes-the-dinosaur": {
+      "text": "The child likes the dinosaur",
+      "hash": "a67c339474cd"
+    },
+    "we-wait-for-the-firefighter": {
+      "text": "We wait for the firefighter",
+      "hash": "56c186547bdf"
+    },
+    "he-is-a-student": {
+      "text": "He is a student",
+      "hash": "067698134227"
+    },
+    "we-look-at-the-pilot": {
+      "text": "We look at the pilot",
+      "hash": "2d6c8753f6bb"
+    },
+    "we-look-at-the-museum": {
+      "text": "We look at the museum",
+      "hash": "980c995b9919"
+    },
+    "we-sit-with-the-teacher": {
+      "text": "We sit with the teacher",
+      "hash": "2e75d420a65b"
+    },
+    "we-like-our-doctor": {
+      "text": "We like our doctor",
+      "hash": "26c45c63ba67"
+    },
+    "we-wait-for-the-farmer": {
+      "text": "We wait for the farmer",
+      "hash": "bdaa8e029635"
+    },
+    "we-wait-for-the-cook": {
+      "text": "We wait for the cook",
+      "hash": "de6058edf044"
+    },
+    "my-friend-is-a-singer": {
+      "text": "My friend is a singer",
+      "hash": "a539b526f1c1"
+    },
+    "we-look-at-the-firefighter": {
+      "text": "We look at the firefighter",
+      "hash": "4d2044902630"
+    },
+    "i-sit-with-the-student": {
+      "text": "I sit with the student",
+      "hash": "ef92333e730a"
+    },
+    "we-wait-for-the-pilot": {
+      "text": "We wait for the pilot",
+      "hash": "cdbb6aa554e7"
+    },
+    "i-sit-with-the-artist": {
+      "text": "I sit with the artist",
+      "hash": "fe88c67ec32e"
+    },
+    "we-wave-to-the-man": {
+      "text": "We wave to the man",
+      "hash": "5e631ee6923d"
+    },
+    "the-doctor-is-a-woman": {
+      "text": "The doctor is a woman",
+      "hash": "6210d1749946"
+    },
+    "we-like-the-museum": {
+      "text": "We like the museum",
+      "hash": "60a206fbe1ce"
+    },
+    "the-dinosaur-is-for-my-friend": {
+      "text": "The dinosaur is for my friend",
+      "hash": "a282206b4e7f"
+    },
+    "the-lamp-is-on-the-table": {
+      "text": "The lamp is on the table",
+      "hash": "e4e1cc406f33"
+    },
+    "the-book-is-on-the-chair": {
+      "text": "The book is on the chair",
+      "hash": "d5332a81bb75"
+    },
+    "the-ball-is-on-the-table": {
+      "text": "The ball is on the table",
+      "hash": "bd767bc8517f"
+    },
+    "the-teddy-bear-is-on-the-bed": {
+      "text": "The teddy bear is on the bed",
+      "hash": "a4464238480f"
+    },
+    "i-see-a-big-door": {
+      "text": "I see a big door",
+      "hash": "f0479f32da80"
+    },
+    "my-doll-is-at-the-window": {
+      "text": "My doll is at the window",
+      "hash": "fa505e973909"
+    },
+    "the-baby-is-in-the-bath": {
+      "text": "The baby is in the bath",
+      "hash": "c9b3932bb49a"
+    },
+    "this-is-our-new-shower": {
+      "text": "This is our new shower",
+      "hash": "9ee9ff97b74f"
+    },
+    "we-see-a-big-mirror": {
+      "text": "We see a big mirror",
+      "hash": "4caa6860a7ad"
+    },
+    "i-like-our-house": {
+      "text": "I like our house",
+      "hash": "3de0ee5059d8"
+    },
+    "i-see-a-new-tv": {
+      "text": "I see a new TV",
+      "hash": "2bc8f6c60592"
+    },
+    "i-wash-my-hands-in-the-bathroom": {
+      "text": "I wash my hands in the bathroom",
+      "hash": "d374838bbcc3"
+    },
+    "we-see-a-small-clock": {
+      "text": "We see a small clock",
+      "hash": "8b09a1b9506b"
+    },
+    "the-robot-is-on-the-chair": {
+      "text": "The robot is on the chair",
+      "hash": "735566b3a005"
+    },
+    "my-mom-is-in-the-living-room": {
+      "text": "My mom is in the living room",
+      "hash": "61542a57b015"
+    },
+    "the-book-is-in-the-cabinet": {
+      "text": "The book is in the cabinet",
+      "hash": "02dffb2d18b4"
+    },
+    "i-see-a-new-bed": {
+      "text": "I see a new bed",
+      "hash": "f36e9574286b"
+    },
+    "the-ball-is-in-the-bath": {
+      "text": "The ball is in the bath",
+      "hash": "33b9c2aea51a"
+    },
+    "we-like-our-tv": {
+      "text": "We like our TV",
+      "hash": "75e3023190a8"
+    },
+    "i-sit-on-my-chair": {
+      "text": "I sit on my chair",
+      "hash": "300310f9a170"
+    },
+    "the-ball-is-in-the-cabinet": {
+      "text": "The ball is in the cabinet",
+      "hash": "38336a510db6"
+    },
+    "my-dad-is-in-the-shower": {
+      "text": "My dad is in the shower",
+      "hash": "28c271a56470"
+    },
+    "we-like-our-clock": {
+      "text": "We like our clock",
+      "hash": "08771b994138"
+    },
+    "we-look-in-the-mirror": {
+      "text": "We look in the mirror",
+      "hash": "2608594c488d"
+    },
+    "the-bag-is-on-the-table": {
+      "text": "The bag is on the table",
+      "hash": "c935a204c8d7"
+    },
+    "my-robot-is-in-the-bedroom": {
+      "text": "My robot is in the bedroom",
+      "hash": "40a4b1fa6ca0"
+    },
+    "i-wash-the-apple": {
+      "text": "I wash the apple",
+      "hash": "74356325f9e0"
+    },
+    "we-have-a-banana": {
+      "text": "We have a banana",
+      "hash": "aa33b7022245"
+    },
+    "we-like-the-bread": {
+      "text": "We like the bread",
+      "hash": "336bb7e0094e"
+    },
+    "i-want-my-milk": {
+      "text": "I want my milk",
+      "hash": "83c4607ecbdd"
+    },
+    "i-want-my-juice": {
+      "text": "I want my juice",
+      "hash": "41b34c3753bf"
+    },
+    "we-eat-the-rice": {
+      "text": "We eat the rice",
+      "hash": "bd4661a76a70"
+    },
+    "i-smell-the-cheese": {
+      "text": "I smell the cheese",
+      "hash": "0fe5bdf5fad6"
+    },
+    "we-make-a-pizza": {
+      "text": "We make a pizza",
+      "hash": "026a27a4631a"
+    },
+    "i-drink-the-water": {
+      "text": "I drink the water",
+      "hash": "e23db5604d7f"
+    },
+    "i-smell-the-lemon": {
+      "text": "I smell the lemon",
+      "hash": "efb3522dfb88"
+    },
+    "we-wash-the-grapes": {
+      "text": "We wash the grapes",
+      "hash": "c8da002ccfed"
+    },
+    "i-eat-the-salad": {
+      "text": "I eat the salad",
+      "hash": "17b02382cd41"
+    },
+    "we-like-the-soup": {
+      "text": "We like the soup",
+      "hash": "522387f741eb"
+    },
+    "we-wash-the-potato": {
+      "text": "We wash the potato",
+      "hash": "24923b7f5f79"
+    },
+    "i-wash-the-tomato": {
+      "text": "I wash the tomato",
+      "hash": "b83a55410e6a"
+    },
+    "i-eat-the-fish": {
+      "text": "I eat the fish",
+      "hash": "53cb621149f0"
+    },
+    "i-want-my-candy": {
+      "text": "I want my candy",
+      "hash": "54df30f7484d"
+    },
+    "i-carry-the-tray": {
+      "text": "I carry the tray",
+      "hash": "948af754b20f"
+    },
+    "i-eat-my-banana": {
+      "text": "I eat my banana",
+      "hash": "c91c9b26cce0"
+    },
+    "we-like-the-cheese": {
+      "text": "We like the cheese",
+      "hash": "cd7c701f21a7"
+    },
+    "i-eat-the-soup": {
+      "text": "I eat the soup",
+      "hash": "5e60d23d0e56"
+    },
+    "this-is-red": {
+      "text": "This is red",
+      "hash": "bcc6b335b705"
+    },
+    "i-like-blue": {
+      "text": "I like blue",
+      "hash": "02c254e0b18f"
+    },
+    "this-is-green": {
+      "text": "This is green",
+      "hash": "e2b5ca721aaa"
+    },
+    "i-like-pink": {
+      "text": "I like pink",
+      "hash": "3f9c641288e2"
+    },
+    "this-is-three": {
+      "text": "This is three",
+      "hash": "b0fc2186793b"
+    },
+    "this-is-seven": {
+      "text": "This is seven",
+      "hash": "f0bf29001a62"
+    },
+    "this-is-ten": {
+      "text": "This is ten",
+      "hash": "87b87635af3c"
+    },
+    "this-is-four": {
+      "text": "This is four",
+      "hash": "e37c80b3d770"
+    },
+    "it-s-a-bear": {
+      "text": "It's a bear.",
+      "hash": "5ef0ef4a9bd7"
+    },
+    "there-s-a-bear": {
+      "text": "There's a bear.",
+      "hash": "ffb9954e001e"
+    },
+    "there-are-two-bears": {
+      "text": "There are two bears.",
+      "hash": "47f998771c95"
+    },
+    "there-are-three-bears": {
+      "text": "There are three bears.",
+      "hash": "7eed76e5adba"
+    },
+    "there-are-four-bears": {
+      "text": "There are four bears.",
+      "hash": "6b9500b180eb"
+    },
+    "it-s-a-hippo": {
+      "text": "It's a hippo.",
+      "hash": "41579af837b7"
+    },
+    "there-s-a-hippo": {
+      "text": "There's a hippo.",
+      "hash": "d20327f66474"
+    },
+    "there-are-two-hippos": {
+      "text": "There are two hippos.",
+      "hash": "5e187db7692e"
+    },
+    "there-are-three-hippos": {
+      "text": "There are three hippos.",
+      "hash": "e5307e8b3aa4"
+    },
+    "there-are-four-hippos": {
+      "text": "There are four hippos.",
+      "hash": "5184fc593fad"
+    },
+    "it-s-a-house": {
+      "text": "It's a house.",
+      "hash": "7d0d8bdaddad"
+    },
+    "there-s-a-house": {
+      "text": "There's a house.",
+      "hash": "2c1afa843d0e"
+    },
+    "there-are-two-houses": {
+      "text": "There are two houses.",
+      "hash": "a35564880ef2"
+    },
+    "there-are-three-houses": {
+      "text": "There are three houses.",
+      "hash": "fc2b3a3c619c"
+    },
+    "there-are-four-houses": {
+      "text": "There are four houses.",
+      "hash": "a9da3e0ae268"
+    },
+    "it-s-a-jewel": {
+      "text": "It's a jewel.",
+      "hash": "a870f15af206"
+    },
+    "there-s-a-jewel": {
+      "text": "There's a jewel.",
+      "hash": "f0067ae313a7"
+    },
+    "there-are-two-jewels": {
+      "text": "There are two jewels.",
+      "hash": "6677a7de837f"
+    },
+    "there-are-three-jewels": {
+      "text": "There are three jewels.",
+      "hash": "b06675a35019"
+    },
+    "there-are-four-jewels": {
+      "text": "There are four jewels.",
+      "hash": "14972d27f8a1"
+    },
+    "it-s-a-jug": {
+      "text": "It's a jug.",
+      "hash": "a5f1eabe62d0"
+    },
+    "there-s-a-jug": {
+      "text": "There's a jug.",
+      "hash": "4f7ed7afb8d6"
+    },
+    "there-are-two-jugs": {
+      "text": "There are two jugs.",
+      "hash": "6547664cf1d9"
+    },
+    "there-are-three-jugs": {
+      "text": "There are three jugs.",
+      "hash": "9e723e052dcf"
+    },
+    "there-are-four-jugs": {
+      "text": "There are four jugs.",
+      "hash": "88734ca5687c"
+    },
+    "it-s-a-kettle": {
+      "text": "It's a kettle.",
+      "hash": "575dd9d655e0"
+    },
+    "there-s-a-kettle": {
+      "text": "There's a kettle.",
+      "hash": "c413f3431f2f"
+    },
+    "there-are-two-kettles": {
+      "text": "There are two kettles.",
+      "hash": "125d2c96879e"
+    },
+    "there-are-three-kettles": {
+      "text": "There are three kettles.",
+      "hash": "c43febbe0372"
+    },
+    "there-are-four-kettles": {
+      "text": "There are four kettles.",
+      "hash": "932cc51dd37f"
+    },
+    "it-s-a-key": {
+      "text": "It's a key.",
+      "hash": "9c87e5e57205"
+    },
+    "there-s-a-key": {
+      "text": "There's a key.",
+      "hash": "f319070e0fa0"
+    },
+    "there-are-two-keys": {
+      "text": "There are two keys.",
+      "hash": "c61e6053b270"
+    },
+    "there-are-three-keys": {
+      "text": "There are three keys.",
+      "hash": "8de225cdc1c6"
+    },
+    "there-are-four-keys": {
+      "text": "There are four keys.",
+      "hash": "c1a881db0184"
+    },
+    "it-s-a-koala": {
+      "text": "It's a koala.",
+      "hash": "817309796d82"
+    },
+    "there-s-a-koala": {
+      "text": "There's a koala.",
+      "hash": "868c4f508f27"
+    },
+    "there-are-two-koalas": {
+      "text": "There are two koalas.",
+      "hash": "b36972051ede"
+    },
+    "there-are-three-koalas": {
+      "text": "There are three koalas.",
+      "hash": "1521cbcb139f"
+    },
+    "there-are-four-koalas": {
+      "text": "There are four koalas.",
+      "hash": "8a2c59000d35"
+    },
+    "it-s-a-lamb": {
+      "text": "It's a lamb.",
+      "hash": "487b4178aea2"
+    },
+    "there-s-a-lamb": {
+      "text": "There's a lamb.",
+      "hash": "c83ab7aa4f5d"
+    },
+    "there-are-two-lambs": {
+      "text": "There are two lambs.",
+      "hash": "10eef22bb282"
+    },
+    "there-are-three-lambs": {
+      "text": "There are three lambs.",
+      "hash": "0a8911178b76"
+    },
+    "there-are-four-lambs": {
+      "text": "There are four lambs.",
+      "hash": "2ba0f3e56e13"
+    },
+    "it-s-a-nest": {
+      "text": "It's a nest.",
+      "hash": "88d14738b4a2"
+    },
+    "there-s-a-nest": {
+      "text": "There's a nest.",
+      "hash": "2bb058739dec"
+    },
+    "there-are-two-nests": {
+      "text": "There are two nests.",
+      "hash": "c19f41ebd511"
+    },
+    "there-are-three-nests": {
+      "text": "There are three nests.",
+      "hash": "ee3067c8c1ce"
+    },
+    "there-are-four-nests": {
+      "text": "There are four nests.",
+      "hash": "3c21e083b6f9"
+    },
+    "it-s-a-panda": {
+      "text": "It's a panda.",
+      "hash": "c98c46828627"
+    },
+    "there-s-a-panda": {
+      "text": "There's a panda.",
+      "hash": "a7787b37402c"
+    },
+    "there-are-two-pandas": {
+      "text": "There are two pandas.",
+      "hash": "41ddb858a219"
+    },
+    "there-are-three-pandas": {
+      "text": "There are three pandas.",
+      "hash": "865dd21c7a55"
+    },
+    "there-are-four-pandas": {
+      "text": "There are four pandas.",
+      "hash": "58146a16ee6b"
+    },
+    "it-s-a-pear": {
+      "text": "It's a pear.",
+      "hash": "455f692baeb4"
+    },
+    "there-s-a-pear": {
+      "text": "There's a pear.",
+      "hash": "3cc04a2939af"
+    },
+    "there-are-two-pears": {
+      "text": "There are two pears.",
+      "hash": "c39d5c9af9c8"
+    },
+    "there-are-three-pears": {
+      "text": "There are three pears.",
+      "hash": "09a67e3a8005"
+    },
+    "there-are-four-pears": {
+      "text": "There are four pears.",
+      "hash": "2c6aff732298"
+    },
+    "there-s-a-pen": {
+      "text": "There's a pen.",
+      "hash": "e7df2042f80d"
+    },
+    "there-are-two-pens": {
+      "text": "There are two pens.",
+      "hash": "7e93554be1a7"
+    },
+    "there-are-three-pens": {
+      "text": "There are three pens.",
+      "hash": "0e6d652ba170"
+    },
+    "there-are-four-pens": {
+      "text": "There are four pens.",
+      "hash": "20c9f3d62b4a"
+    },
+    "it-s-a-quail": {
+      "text": "It's a quail.",
+      "hash": "9f34cf3c5c09"
+    },
+    "there-s-a-quail": {
+      "text": "There's a quail.",
+      "hash": "35f629a1e731"
+    },
+    "there-are-two-quails": {
+      "text": "There are two quails.",
+      "hash": "b82eef0f7483"
+    },
+    "there-are-three-quails": {
+      "text": "There are three quails.",
+      "hash": "841c1f8e266b"
+    },
+    "there-are-four-quails": {
+      "text": "There are four quails.",
+      "hash": "de7deb768344"
+    },
+    "it-s-a-quilt": {
+      "text": "It's a quilt.",
+      "hash": "abf4ea1ccab0"
+    },
+    "there-s-a-quilt": {
+      "text": "There's a quilt.",
+      "hash": "639dd0b64940"
+    },
+    "there-are-two-quilts": {
+      "text": "There are two quilts.",
+      "hash": "d839c1fe37e8"
+    },
+    "there-are-three-quilts": {
+      "text": "There are three quilts.",
+      "hash": "b8fa72112fe4"
+    },
+    "there-are-four-quilts": {
+      "text": "There are four quilts.",
+      "hash": "9667a437fe70"
+    },
+    "it-s-a-snail": {
+      "text": "It's a snail.",
+      "hash": "a675d63b4095"
+    },
+    "there-s-a-snail": {
+      "text": "There's a snail.",
+      "hash": "e32c9708ba8f"
+    },
+    "there-are-two-snails": {
+      "text": "There are two snails.",
+      "hash": "6c6c476a9da9"
+    },
+    "there-are-three-snails": {
+      "text": "There are three snails.",
+      "hash": "2826e8fc7480"
+    },
+    "there-are-four-snails": {
+      "text": "There are four snails.",
+      "hash": "b26282bc6822"
+    },
+    "it-s-a-snake": {
+      "text": "It's a snake.",
+      "hash": "3527fca8b4dc"
+    },
+    "there-s-a-snake": {
+      "text": "There's a snake.",
+      "hash": "30fdb37e5b9c"
+    },
+    "there-are-two-snakes": {
+      "text": "There are two snakes.",
+      "hash": "1be56ecabc9b"
+    },
+    "there-are-three-snakes": {
+      "text": "There are three snakes.",
+      "hash": "fad39b682d1a"
+    },
+    "there-are-four-snakes": {
+      "text": "There are four snakes.",
+      "hash": "60762de5b6da"
+    },
+    "it-s-a-taxi": {
+      "text": "It's a taxi.",
+      "hash": "17f164869c7f"
+    },
+    "there-s-a-taxi": {
+      "text": "There's a taxi.",
+      "hash": "b176aa306267"
+    },
+    "there-are-two-taxis": {
+      "text": "There are two taxis.",
+      "hash": "e9248f24093e"
+    },
+    "there-are-three-taxis": {
+      "text": "There are three taxis.",
+      "hash": "67b3ffad8ae9"
+    },
+    "there-are-four-taxis": {
+      "text": "There are four taxis.",
+      "hash": "e0d9ff07ec39"
+    },
+    "it-s-a-tent": {
+      "text": "It's a tent.",
+      "hash": "422255ef4b13"
+    },
+    "there-s-a-tent": {
+      "text": "There's a tent.",
+      "hash": "6e66b31afa06"
+    },
+    "there-are-two-tents": {
+      "text": "There are two tents.",
+      "hash": "30e6be5028e3"
+    },
+    "there-are-three-tents": {
+      "text": "There are three tents.",
+      "hash": "69549b101bf9"
+    },
+    "there-are-four-tents": {
+      "text": "There are four tents.",
+      "hash": "83d7a4b7929e"
+    },
+    "it-s-a-tiger": {
+      "text": "It's a tiger.",
+      "hash": "93592b779deb"
+    },
+    "there-s-a-tiger": {
+      "text": "There's a tiger.",
+      "hash": "a98402de4521"
+    },
+    "there-are-two-tigers": {
+      "text": "There are two tigers.",
+      "hash": "2f1754c861d8"
+    },
+    "there-are-three-tigers": {
+      "text": "There are three tigers.",
+      "hash": "5789e4ab398f"
+    },
+    "there-are-four-tigers": {
+      "text": "There are four tigers.",
+      "hash": "d5aaa7186196"
+    },
+    "it-s-a-uniform": {
+      "text": "It's a uniform.",
+      "hash": "2d3598a323ce"
+    },
+    "there-s-a-uniform": {
+      "text": "There's a uniform.",
+      "hash": "86209caf3407"
+    },
+    "there-are-two-uniforms": {
+      "text": "There are two uniforms.",
+      "hash": "8b67e8b980ee"
+    },
+    "there-are-three-uniforms": {
+      "text": "There are three uniforms.",
+      "hash": "199d3588e07a"
+    },
+    "there-are-four-uniforms": {
+      "text": "There are four uniforms.",
+      "hash": "ec467ec25988"
+    },
+    "it-s-a-van": {
+      "text": "It's a van.",
+      "hash": "407c6bfbd461"
+    },
+    "there-s-a-van": {
+      "text": "There's a van.",
+      "hash": "bce6fe85bf36"
+    },
+    "there-are-two-vans": {
+      "text": "There are two vans.",
+      "hash": "1f74304d58d7"
+    },
+    "there-are-three-vans": {
+      "text": "There are three vans.",
+      "hash": "450dfa64eb02"
+    },
+    "there-are-four-vans": {
+      "text": "There are four vans.",
+      "hash": "8e72a69334cd"
+    },
+    "it-s-a-vase": {
+      "text": "It's a vase.",
+      "hash": "ce0e686b6cb5"
+    },
+    "there-s-a-vase": {
+      "text": "There's a vase.",
+      "hash": "f112d065f5a4"
+    },
+    "there-are-two-vases": {
+      "text": "There are two vases.",
+      "hash": "9c0925340ff2"
+    },
+    "there-are-three-vases": {
+      "text": "There are three vases.",
+      "hash": "084db14e20c7"
+    },
+    "there-are-four-vases": {
+      "text": "There are four vases.",
+      "hash": "423141f5f39d"
+    },
+    "it-s-a-vest": {
+      "text": "It's a vest.",
+      "hash": "6b905e5da77b"
+    },
+    "there-s-a-vest": {
+      "text": "There's a vest.",
+      "hash": "f960e9432cc4"
+    },
+    "there-are-two-vests": {
+      "text": "There are two vests.",
+      "hash": "de14bed774d1"
+    },
+    "there-are-three-vests": {
+      "text": "There are three vests.",
+      "hash": "a78359d2342d"
+    },
+    "there-are-four-vests": {
+      "text": "There are four vests.",
+      "hash": "92d8dc09e98c"
+    },
+    "it-s-a-volleyball": {
+      "text": "It's a volleyball.",
+      "hash": "0909caa8ea4c"
+    },
+    "there-s-a-volleyball": {
+      "text": "There's a volleyball.",
+      "hash": "5788cf29277a"
+    },
+    "there-are-two-volleyballs": {
+      "text": "There are two volleyballs.",
+      "hash": "6b6e83559c77"
+    },
+    "there-are-three-volleyballs": {
+      "text": "There are three volleyballs.",
+      "hash": "6c47c05d8d07"
+    },
+    "there-are-four-volleyballs": {
+      "text": "There are four volleyballs.",
+      "hash": "7e9188b423cc"
+    },
+    "it-s-a-zebra": {
+      "text": "It's a zebra.",
+      "hash": "c699d8bfb0e1"
+    },
+    "there-s-a-zebra": {
+      "text": "There's a zebra.",
+      "hash": "04b798d951d6"
+    },
+    "there-are-two-zebras": {
+      "text": "There are two zebras.",
+      "hash": "24af8dd847e6"
+    },
+    "there-are-three-zebras": {
+      "text": "There are three zebras.",
+      "hash": "6272ca770b1c"
+    },
+    "there-are-four-zebras": {
+      "text": "There are four zebras.",
+      "hash": "140aed63bd9a"
+    },
+    "which-letter-goes-with-c": {
+      "text": "Which letter goes with C?",
+      "hash": "03ed1550cea4"
+    },
+    "c-is-for-cat": {
+      "text": "C is for cat.",
+      "hash": "0176c13e5344"
+    },
+    "which-letter-goes-with-i": {
+      "text": "Which letter goes with I?",
+      "hash": "380fd79ea12e"
+    },
+    "i-is-for-insect": {
+      "text": "I is for insect.",
+      "hash": "528cdc154b77"
+    },
+    "which-letter-goes-with-l": {
+      "text": "Which letter goes with L?",
+      "hash": "8e7c01106cf9"
+    },
+    "l-is-for-lion": {
+      "text": "L is for lion.",
+      "hash": "ba06470e5788"
+    },
+    "which-letter-goes-with-o": {
+      "text": "Which letter goes with O?",
+      "hash": "23bb26845e7f"
+    },
+    "o-is-for-octopus": {
+      "text": "O is for octopus.",
+      "hash": "dc99f414f518"
+    },
+    "which-letter-goes-with-p": {
+      "text": "Which letter goes with P?",
+      "hash": "51a30cbadbce"
+    },
+    "p-is-for-pig": {
+      "text": "P is for pig.",
+      "hash": "b3afc85c07a8"
+    },
+    "which-letter-goes-with-s": {
+      "text": "Which letter goes with S?",
+      "hash": "545cd65a2ab0"
+    },
+    "s-is-for-sun": {
+      "text": "S is for sun.",
+      "hash": "8ec2d6c8ebbf"
+    },
+    "which-letter-goes-with-u": {
+      "text": "Which letter goes with U?",
+      "hash": "f43bd2f33b71"
+    },
+    "u-is-for-umbrella": {
+      "text": "U is for umbrella.",
+      "hash": "18a7a2cb504c"
+    },
+    "which-letter-goes-with-v": {
+      "text": "Which letter goes with V?",
+      "hash": "c209ce69835d"
+    },
+    "v-is-for-van": {
+      "text": "V is for van.",
+      "hash": "d2486484b3ba"
+    },
+    "which-letter-goes-with-w": {
+      "text": "Which letter goes with W?",
+      "hash": "3300faef997e"
+    },
+    "w-is-for-whale": {
+      "text": "W is for whale.",
+      "hash": "ccbe2264bf88"
+    },
+    "which-letter-goes-with-x": {
+      "text": "Which letter goes with X?",
+      "hash": "1ceec6096f37"
+    },
+    "x-is-for-x-ray": {
+      "text": "X is for x-ray.",
+      "hash": "a919d7fc16c9"
+    },
+    "which-letter-goes-with-z": {
+      "text": "Which letter goes with Z?",
+      "hash": "660a2ab4e0da"
+    },
+    "z-is-for-zebra": {
+      "text": "Z is for zebra.",
+      "hash": "b1e38eabff80"
+    },
+    "what-can-we-do-let-s-play-soccer": {
+      "text": "What can we do? Let's play soccer",
+      "hash": "94433d3bed2e"
     }
   }
 }

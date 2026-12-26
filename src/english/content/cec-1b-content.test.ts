@@ -177,7 +177,20 @@ describe('review sentences', () => {
     for (const sentence of CEC_REVIEW_SENTENCES['o-clock']) {
       expect(sentence[sentence.length - 1]).toBe("o'clock");
       const number = sentence.find((w) =>
-        ['two', 'three', 'four', 'six', 'eight', 'ten'].includes(w),
+        [
+          'one',
+          'two',
+          'three',
+          'four',
+          'five',
+          'six',
+          'seven',
+          'eight',
+          'nine',
+          'ten',
+          'eleven',
+          'twelve',
+        ].includes(w),
       );
       expect(number, sentence.join(' ')).toBeDefined();
       numbers.add(number as string);

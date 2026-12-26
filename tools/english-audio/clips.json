@@ -1510,6 +1510,694 @@
     "i-can-draw-my-hand": {
       "text": "I can draw my hand",
       "hash": "874fcf2cdafc"
+    },
+    "ambulance": {
+      "text": "ambulance",
+      "hash": "8e3b30667d92"
+    },
+    "avocado": {
+      "text": "avocado",
+      "hash": "dd29848abc0c"
+    },
+    "envelope": {
+      "text": "envelope",
+      "hash": "7691d5430129"
+    },
+    "fix": {
+      "text": "fix",
+      "hash": "799cd902d1d0"
+    },
+    "ill": {
+      "text": "ill",
+      "hash": "234f5a8b05ce"
+    },
+    "iron": {
+      "text": "iron",
+      "hash": "9b9a4e45f6b9"
+    },
+    "jug": {
+      "text": "jug",
+      "hash": "6be533f6ee57"
+    },
+    "jewel": {
+      "text": "jewel",
+      "hash": "226d53b609f5"
+    },
+    "kiwi": {
+      "text": "kiwi",
+      "hash": "e41d990fd51e"
+    },
+    "karate": {
+      "text": "karate",
+      "hash": "5894f6b7d7ee"
+    },
+    "kettle": {
+      "text": "kettle",
+      "hash": "853614b31353"
+    },
+    "mix": {
+      "text": "mix",
+      "hash": "63bb54078099"
+    },
+    "noodles": {
+      "text": "noodles",
+      "hash": "70ed9e09b319"
+    },
+    "olive": {
+      "text": "olive",
+      "hash": "fccf6526b34c"
+    },
+    "otter": {
+      "text": "otter",
+      "hash": "a1b0f7080ecf"
+    },
+    "oven": {
+      "text": "oven",
+      "hash": "a03eb09fd5b6"
+    },
+    "quail": {
+      "text": "quail",
+      "hash": "4ac99b6ec37f"
+    },
+    "saxophone": {
+      "text": "saxophone",
+      "hash": "bf0ee8711b75"
+    },
+    "taxi": {
+      "text": "taxi",
+      "hash": "d6ab71a7fd68"
+    },
+    "unlock": {
+      "text": "unlock",
+      "hash": "f85b0ce071a1"
+    },
+    "uniform": {
+      "text": "uniform",
+      "hash": "a347d8e2dee3"
+    },
+    "unicycle": {
+      "text": "unicycle",
+      "hash": "f61b817091e6"
+    },
+    "upstairs": {
+      "text": "upstairs",
+      "hash": "fbf617bd6c90"
+    },
+    "volleyball": {
+      "text": "volleyball",
+      "hash": "cf5a179996a0"
+    },
+    "vest": {
+      "text": "vest",
+      "hash": "d603f85df5d5"
+    },
+    "yoga": {
+      "text": "yoga",
+      "hash": "509fc8144bbf"
+    },
+    "yummy": {
+      "text": "yummy",
+      "hash": "d9e6d756a612"
+    },
+    "yolk": {
+      "text": "yolk",
+      "hash": "ce985f6d6fb4"
+    },
+    "zoom": {
+      "text": "zoom",
+      "hash": "06564ba69d9d"
+    },
+    "zucchini": {
+      "text": "zucchini",
+      "hash": "019a7be9340f"
+    },
+    "this-is-a-horse": {
+      "text": "This is a horse",
+      "hash": "def48402f7be"
+    },
+    "this-is-a-boat": {
+      "text": "This is a boat",
+      "hash": "77c6b7c9118b"
+    },
+    "this-is-my-hat": {
+      "text": "This is my hat",
+      "hash": "b33bdbdcfe39"
+    },
+    "this-is-a-fish": {
+      "text": "This is a fish",
+      "hash": "f27b420b41da"
+    },
+    "this-is-an-egg": {
+      "text": "This is an egg",
+      "hash": "be8cec3faeac"
+    },
+    "this-is-my-kite": {
+      "text": "This is my kite",
+      "hash": "ce37f413b08c"
+    },
+    "this-is-a-pig": {
+      "text": "This is a pig",
+      "hash": "ce4124173f0a"
+    },
+    "this-is-a-flower": {
+      "text": "This is a flower",
+      "hash": "4e1c529fcc65"
+    },
+    "this-is-my-guitar": {
+      "text": "This is my guitar",
+      "hash": "06f5acaa1d5b"
+    },
+    "i-like-rabbits": {
+      "text": "I like rabbits",
+      "hash": "a373f8d30baf"
+    },
+    "i-like-snakes": {
+      "text": "I like snakes",
+      "hash": "5d59554b288d"
+    },
+    "i-like-milk": {
+      "text": "I like milk",
+      "hash": "b27413e05cc2"
+    },
+    "i-like-grapes": {
+      "text": "I like grapes",
+      "hash": "40f70c0a1561"
+    },
+    "i-like-ducks": {
+      "text": "I like ducks",
+      "hash": "60d967606ee1"
+    },
+    "i-like-rice": {
+      "text": "I like rice",
+      "hash": "c80c7d834b9c"
+    },
+    "i-like-balls": {
+      "text": "I like balls",
+      "hash": "6396984376cb"
+    },
+    "i-like-noodles": {
+      "text": "I like noodles",
+      "hash": "1bdb8666eb14"
+    },
+    "i-like-yogurt": {
+      "text": "I like yogurt",
+      "hash": "524dc3ebf9db"
+    },
+    "i-have-two-dogs": {
+      "text": "I have two dogs",
+      "hash": "7f40244d0fcd"
+    },
+    "i-have-a-bird": {
+      "text": "I have a bird",
+      "hash": "3b1c36b751fd"
+    },
+    "i-have-two-cats": {
+      "text": "I have two cats",
+      "hash": "b179739edfba"
+    },
+    "i-have-a-cake": {
+      "text": "I have a cake",
+      "hash": "aea8bdf4b1f1"
+    },
+    "i-have-a-bike": {
+      "text": "I have a bike",
+      "hash": "0313e8f3f1d0"
+    },
+    "i-have-a-doll": {
+      "text": "I have a doll",
+      "hash": "bfe75ead0ffa"
+    },
+    "i-have-a-flower": {
+      "text": "I have a flower",
+      "hash": "12aaecf52bb2"
+    },
+    "i-have-a-robot": {
+      "text": "I have a robot",
+      "hash": "96834d05a07d"
+    },
+    "i-have-a-drum": {
+      "text": "I have a drum",
+      "hash": "4c2d4310ee15"
+    },
+    "i-can-draw-a-circle": {
+      "text": "I can draw a circle",
+      "hash": "01e11fd1c3a7"
+    },
+    "i-can-draw-a-dog": {
+      "text": "I can draw a dog",
+      "hash": "3e67f4e63be5"
+    },
+    "i-can-jump-like-a-kangaroo": {
+      "text": "I can jump like a kangaroo",
+      "hash": "49691a627053"
+    },
+    "i-can-draw-a-heart": {
+      "text": "I can draw a heart",
+      "hash": "fca6065723b2"
+    },
+    "i-can-draw-a-fish": {
+      "text": "I can draw a fish",
+      "hash": "85e5243a91cd"
+    },
+    "i-can-dance-like-a-fairy": {
+      "text": "I can dance like a fairy",
+      "hash": "c01d9c75a8be"
+    },
+    "i-can-draw-a-house": {
+      "text": "I can draw a house",
+      "hash": "7f2d0f1ddfc5"
+    },
+    "i-can-fix-my-bike": {
+      "text": "I can fix my bike",
+      "hash": "6dfafcd1a18d"
+    },
+    "i-can-fix-my-kite": {
+      "text": "I can fix my kite",
+      "hash": "a9a0bf54bc9e"
+    },
+    "i-see-a-frog": {
+      "text": "I see a frog",
+      "hash": "610758b129c4"
+    },
+    "i-see-a-duck": {
+      "text": "I see a duck",
+      "hash": "f0fff1438342"
+    },
+    "i-see-a-pig": {
+      "text": "I see a pig",
+      "hash": "027112d4b3ab"
+    },
+    "i-see-a-bus": {
+      "text": "I see a bus",
+      "hash": "3d38417779d5"
+    },
+    "i-see-a-cake": {
+      "text": "I see a cake",
+      "hash": "567b53d25a09"
+    },
+    "i-see-a-kite": {
+      "text": "I see a kite",
+      "hash": "bfa7bc758132"
+    },
+    "i-see-a-rabbit": {
+      "text": "I see a rabbit",
+      "hash": "8b1323a94e67"
+    },
+    "i-see-a-snake": {
+      "text": "I see a snake",
+      "hash": "abea2f512be5"
+    },
+    "i-see-a-turtle": {
+      "text": "I see a turtle",
+      "hash": "9debed145ffd"
+    },
+    "it-is-a-duck": {
+      "text": "It is a duck",
+      "hash": "86141469e1e5"
+    },
+    "it-is-a-frog": {
+      "text": "It is a frog",
+      "hash": "df7b634d40cb"
+    },
+    "it-is-a-pig": {
+      "text": "It is a pig",
+      "hash": "522e85fd4579"
+    },
+    "it-is-a-cake": {
+      "text": "It is a cake",
+      "hash": "5ee03ca9979d"
+    },
+    "it-is-a-kite": {
+      "text": "It is a kite",
+      "hash": "52405da7435e"
+    },
+    "it-is-an-egg": {
+      "text": "It is an egg",
+      "hash": "81aa7403357a"
+    },
+    "it-is-a-bus": {
+      "text": "It is a bus",
+      "hash": "548276dc7748"
+    },
+    "it-is-a-snake": {
+      "text": "It is a snake",
+      "hash": "a364547e0812"
+    },
+    "it-is-a-turtle": {
+      "text": "It is a turtle",
+      "hash": "299d0b31a1fc"
+    },
+    "my-favourite-colour-is-blue": {
+      "text": "My favourite colour is blue",
+      "hash": "0ae54ca8c397"
+    },
+    "my-favourite-fruit-is-a-banana": {
+      "text": "My favourite fruit is a banana",
+      "hash": "e077e7819bed"
+    },
+    "my-favourite-food-is-rice": {
+      "text": "My favourite food is rice",
+      "hash": "610848dad2d7"
+    },
+    "my-favourite-animal-is-a-dog": {
+      "text": "My favourite animal is a dog",
+      "hash": "e186cadb573c"
+    },
+    "my-favourite-toy-is-a-doll": {
+      "text": "My favourite toy is a doll",
+      "hash": "c7332b052acc"
+    },
+    "my-favourite-drink-is-juice": {
+      "text": "My favourite drink is juice",
+      "hash": "f0a3657f97e4"
+    },
+    "my-favourite-colour-is-green": {
+      "text": "My favourite colour is green",
+      "hash": "7d48d76f4310"
+    },
+    "my-favourite-fruit-is-a-pear": {
+      "text": "My favourite fruit is a pear",
+      "hash": "aaed8d08bb04"
+    },
+    "my-favourite-food-is-cake": {
+      "text": "My favourite food is cake",
+      "hash": "5503ea0680ef"
+    },
+    "what-is-that-it-is-a-duck": {
+      "text": "What is that? It is a duck",
+      "hash": "7e481d8d6911"
+    },
+    "what-is-this-it-is-a-frog": {
+      "text": "What is this? It is a frog",
+      "hash": "c186f38e9025"
+    },
+    "what-is-that-it-is-a-pig": {
+      "text": "What is that? It is a pig",
+      "hash": "c245d4fab32d"
+    },
+    "what-is-this-it-is-a-cake": {
+      "text": "What is this? It is a cake",
+      "hash": "881e60f6f64b"
+    },
+    "what-is-that-it-is-a-kite": {
+      "text": "What is that? It is a kite",
+      "hash": "855a6bc99122"
+    },
+    "what-is-this-it-is-an-egg": {
+      "text": "What is this? It is an egg",
+      "hash": "181752045c2d"
+    },
+    "what-is-that-it-is-a-bus": {
+      "text": "What is that? It is a bus",
+      "hash": "8f8a2fcd2378"
+    },
+    "what-is-this-it-is-a-snake": {
+      "text": "What is this? It is a snake",
+      "hash": "1503f8e88e0c"
+    },
+    "what-is-that-it-is-a-turtle": {
+      "text": "What is that? It is a turtle",
+      "hash": "ebdba1b02504"
+    },
+    "the-astronaut-likes-apples": {
+      "text": "The astronaut likes apples",
+      "hash": "cc397c4fbba3"
+    },
+    "i-like-avocados": {
+      "text": "I like avocados",
+      "hash": "46519ee0426a"
+    },
+    "the-bird-likes-bread": {
+      "text": "The bird likes bread",
+      "hash": "bb65fcfc1553"
+    },
+    "i-like-bikes": {
+      "text": "I like bikes",
+      "hash": "9358d2d910f2"
+    },
+    "the-cow-likes-carrots": {
+      "text": "The cow likes carrots",
+      "hash": "dfb78bbcbf40"
+    },
+    "i-like-cookies": {
+      "text": "I like cookies",
+      "hash": "8b2e5f323201"
+    },
+    "the-dog-likes-dolls": {
+      "text": "The dog likes dolls",
+      "hash": "df1e121e0ea0"
+    },
+    "i-like-dinosaurs": {
+      "text": "I like dinosaurs",
+      "hash": "52ceb147f514"
+    },
+    "i-like-eggs": {
+      "text": "I like eggs",
+      "hash": "7655a75a8c1e"
+    },
+    "i-like-elephants": {
+      "text": "I like elephants",
+      "hash": "d59ea88e78b0"
+    },
+    "the-fox-likes-fish": {
+      "text": "The fox likes fish",
+      "hash": "5a22d0007a8f"
+    },
+    "i-like-frogs": {
+      "text": "I like frogs",
+      "hash": "7489b5ccf649"
+    },
+    "the-goat-likes-grapes": {
+      "text": "The goat likes grapes",
+      "hash": "306ba4b8fa03"
+    },
+    "the-girl-likes-guitars": {
+      "text": "The girl likes guitars",
+      "hash": "a666c06adbb3"
+    },
+    "the-hippo-likes-hay": {
+      "text": "The hippo likes hay",
+      "hash": "71adab48718f"
+    },
+    "i-like-horses": {
+      "text": "I like horses",
+      "hash": "45186f8698a7"
+    },
+    "i-like-igloos": {
+      "text": "I like igloos",
+      "hash": "42cc63558243"
+    },
+    "i-like-islands": {
+      "text": "I like islands",
+      "hash": "833bb203069a"
+    },
+    "i-like-juice": {
+      "text": "I like juice",
+      "hash": "ec2f4f4c9702"
+    },
+    "i-like-jewels": {
+      "text": "I like jewels",
+      "hash": "09acebfd231c"
+    },
+    "the-kangaroo-likes-kiwis": {
+      "text": "The kangaroo likes kiwis",
+      "hash": "ae03ce7bc1f3"
+    },
+    "i-like-karate": {
+      "text": "I like karate",
+      "hash": "ce35601b666c"
+    },
+    "i-like-lemons": {
+      "text": "I like lemons",
+      "hash": "aec873b738be"
+    },
+    "i-like-lollipops": {
+      "text": "I like lollipops",
+      "hash": "66f20d2a0bb2"
+    },
+    "the-mouse-likes-milk": {
+      "text": "The mouse likes milk",
+      "hash": "e7244682f116"
+    },
+    "the-monkey-likes-mushrooms": {
+      "text": "The monkey likes mushrooms",
+      "hash": "419907ddb15a"
+    },
+    "the-ninja-likes-noodles": {
+      "text": "The ninja likes noodles",
+      "hash": "35855f15ac86"
+    },
+    "i-like-naps": {
+      "text": "I like naps",
+      "hash": "3f37224cb0da"
+    },
+    "i-like-olives": {
+      "text": "I like olives",
+      "hash": "8ca275add1e0"
+    },
+    "i-like-otters": {
+      "text": "I like otters",
+      "hash": "9981d63f1059"
+    },
+    "the-pig-likes-pears": {
+      "text": "The pig likes pears",
+      "hash": "41fc8bdb93be"
+    },
+    "the-pirate-likes-pizza": {
+      "text": "The pirate likes pizza",
+      "hash": "17f3cc468d4f"
+    },
+    "the-queen-likes-questions": {
+      "text": "The queen likes questions",
+      "hash": "08aee088071a"
+    },
+    "i-like-quails": {
+      "text": "I like quails",
+      "hash": "8190d3287dca"
+    },
+    "i-like-rainbows": {
+      "text": "I like rainbows",
+      "hash": "4969369f360d"
+    },
+    "i-like-robots": {
+      "text": "I like robots",
+      "hash": "0a0131ac425c"
+    },
+    "i-like-stars": {
+      "text": "I like stars",
+      "hash": "7a7bf299a2c8"
+    },
+    "i-like-socks": {
+      "text": "I like socks",
+      "hash": "478047576016"
+    },
+    "i-like-turtles": {
+      "text": "I like turtles",
+      "hash": "032882721f43"
+    },
+    "i-like-trains": {
+      "text": "I like trains",
+      "hash": "e770e2492007"
+    },
+    "i-like-unicorns": {
+      "text": "I like unicorns",
+      "hash": "eaf36ea7b913"
+    },
+    "i-like-unicycles": {
+      "text": "I like unicycles",
+      "hash": "749f3f4dea9b"
+    },
+    "the-vet-likes-violins": {
+      "text": "The vet likes violins",
+      "hash": "a8db5937b02a"
+    },
+    "i-like-volleyball": {
+      "text": "I like volleyball",
+      "hash": "3251eafaa8f5"
+    },
+    "the-wolf-likes-water": {
+      "text": "The wolf likes water",
+      "hash": "90cf900757c7"
+    },
+    "i-like-whales": {
+      "text": "I like whales",
+      "hash": "983d838b08ff"
+    },
+    "i-like-saxophones": {
+      "text": "I like saxophones",
+      "hash": "11453817c127"
+    },
+    "i-like-taxis": {
+      "text": "I like taxis",
+      "hash": "d53eca354996"
+    },
+    "the-yeti-likes-yo-yos": {
+      "text": "The yeti likes yo-yos",
+      "hash": "c21e8cd97ee6"
+    },
+    "i-like-yoga": {
+      "text": "I like yoga",
+      "hash": "b4da92337106"
+    },
+    "the-zebra-likes-zucchini": {
+      "text": "The zebra likes zucchini",
+      "hash": "a9d89250c586"
+    },
+    "i-like-zoos": {
+      "text": "I like zoos",
+      "hash": "bcf5d2e68cff"
+    },
+    "how-many-frogs": {
+      "text": "How many frogs",
+      "hash": "e4f3c958a2d7"
+    },
+    "how-many-stars": {
+      "text": "How many stars",
+      "hash": "233e6ceebe21"
+    },
+    "how-many-books": {
+      "text": "How many books",
+      "hash": "dd0f85450603"
+    },
+    "how-many-cars": {
+      "text": "How many cars",
+      "hash": "52efb0acde9d"
+    },
+    "how-many-eggs": {
+      "text": "How many eggs",
+      "hash": "42544b9d0f27"
+    },
+    "how-many-hats": {
+      "text": "How many hats",
+      "hash": "d37b9ff76393"
+    },
+    "it-is-one-o-clock": {
+      "text": "It is one o'clock",
+      "hash": "94c9e8eab5e8"
+    },
+    "it-is-five-o-clock": {
+      "text": "It is five o'clock",
+      "hash": "11d0ee9f8c42"
+    },
+    "it-is-seven-o-clock": {
+      "text": "It is seven o'clock",
+      "hash": "e699acb4c7eb"
+    },
+    "it-is-nine-o-clock": {
+      "text": "It is nine o'clock",
+      "hash": "5ad04f193943"
+    },
+    "it-is-eleven-o-clock": {
+      "text": "It is eleven o'clock",
+      "hash": "ad24e5f771ba"
+    },
+    "it-is-twelve-o-clock": {
+      "text": "It is twelve o'clock",
+      "hash": "9f70c1b0278f"
+    },
+    "i-am-seven": {
+      "text": "I am seven",
+      "hash": "c387aecab2ee"
+    },
+    "i-am-eight": {
+      "text": "I am eight",
+      "hash": "801d5ea8aa56"
+    },
+    "i-am-nine": {
+      "text": "I am nine",
+      "hash": "fb5aac28ea37"
+    },
+    "i-am-five": {
+      "text": "I am five",
+      "hash": "49fd1fe1eef1"
+    },
+    "i-am-eleven": {
+      "text": "I am eleven",
+      "hash": "9d0e4ad38dc2"
+    },
+    "i-am-twelve": {
+      "text": "I am twelve",
+      "hash": "9a2d23060a49"
     }
   }
 }

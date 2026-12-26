@@ -20,72 +20,13 @@
 // A sentence that can build no distractor ("It's an eraser" — the only 'an'
 // sentence in U1; "There are shops") is skipped, never forced: the generator
 // draws only among usable sentences, so it never throws for a thin bank.
-// U12 "Từ mới" has three usable sentences, so it yields 2 choices at every
-// tier — the bank is thin there, not the generator.
+// U12 "Từ mới" has five usable sentences, each with a single sibling, so it
+// yields 2 choices at every tier — the bank is thin there, not the generator.
 import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
-import { CEC_LETTER_SENTENCES } from '../../content/cec-letter-sentences';
-import { CEC_REVIEW_SENTENCES } from '../../content/cec-review-sentences';
-import { LOOK_PATTERN_SENTENCES } from '../../content/look/look-patterns';
-import { LOOK_PATTERN_QUESTION_SENTENCES } from '../../content/look/look-patterns-questions';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
-import { distractorOptions, type SwapMode } from './listen-sentence-distractors';
-
-const SINGLE_LETTER = /^[a-zA-Z]$/;
-const UNIT_NO = /U(\d+)/;
-
-/** Banks whose last words are interchangeable (see the header). */
-const FREE_MODE_UNITS = new Set([8, 9]);
-
-interface SentenceBank {
-  /** The sentence to use, when the stage pins it (a CEC letter stage). */
-  readonly fixedWords: readonly string[] | null;
-  readonly bank: readonly (readonly string[])[];
-  readonly mode: SwapMode;
-  readonly isQuestionBank: boolean;
-}
-
-function sentenceBank(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): SentenceBank {
-  if (skillId.startsWith('en-look-')) {
-    const match = UNIT_NO.exec(unit.title);
-    // A review or daily round has no U number: draw a unit and a bank.
-    const unitNo = match ? Number(match[1]) : 1 + Math.floor(rng() * 12);
-    const isQuestionBank = match ? /Câu hỏi/.test(unit.title) : rng() < 0.5;
-    const sentences = isQuestionBank
-      ? LOOK_PATTERN_QUESTION_SENTENCES[unitNo]
-      : LOOK_PATTERN_SENTENCES[unitNo];
-    return {
-      fixedWords: null,
-      bank: (sentences ?? []).map((s) => s.words),
-      mode: FREE_MODE_UNITS.has(unitNo) ? 'free' : 'frame',
-      isQuestionBank,
-    };
-  }
-  // R277: a CEC review stage drills the review bank, not the letter
-  // sentences — a separate bank, all three templates flattened. Mode
-  // 'frame': the templates have different frames, so only same-prefix last
-  // words swap ("How many cats" never becomes "How many happy"). The
-  // o-clock sentences stay in the bank but never draw: their last word is
-  // always "o'clock", so they build no distractor and the generator's
-  // usable filter skips them — they play as order-words instead.
-  if (unit.kind === 'review') {
-    return {
-      fixedWords: null,
-      bank: Object.values(CEC_REVIEW_SENTENCES).flat(),
-      mode: 'frame',
-      isQuestionBank: false,
-    };
-  }
-  const letter = SINGLE_LETTER.test(unit.title)
-    ? unit.title.toLowerCase()
-    : pick(rng, Object.keys(CEC_LETTER_SENTENCES));
-  return {
-    fixedWords: CEC_LETTER_SENTENCES[letter] as readonly string[],
-    bank: Object.values(CEC_LETTER_SENTENCES),
-    mode: 'free',
-    isQuestionBank: false,
-  };
-}
+import { listenUsableSentences, sentenceBank } from './listen-sentence-banks';
+import { distractorOptions } from './listen-sentence-distractors';
 
 /**
  * R283/R284: punctuate a sentence by its own first word, not by its bank —
@@ -128,9 +69,7 @@ export function listenSentenceItem(
   // Tier 1: 2 choices; tier 2–3: 3 choices — unless the sentence can only
   // build one distractor (U12 "Từ mới"), when it stays at 2 choices.
   const needed = tier <= 1 ? 1 : 2;
-  const usable = bank.filter(
-    (words) => distractorOptions(words, bank, mode, isQuestionBank).length > 0,
-  );
+  const usable = listenUsableSentences(bank, mode, isQuestionBank);
   if (usable.length === 0) {
     throw new Error(
       `listen-choose-sentence: no usable sentence for ${skillId} in stage ${unit.stage}`,

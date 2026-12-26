@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CEC_LETTER_SENTENCES } from '../../src/english/content/cec-letter-sentences';
+import { CEC_MORE_LETTER_SENTENCES } from '../../src/english/content/cec-more-letter-sentences';
 import { CEC_REVIEW_SENTENCES } from '../../src/english/content/cec-review-sentences';
 import { LOOK_PATTERN_SENTENCES } from '../../src/english/content/look/look-patterns';
 import {
@@ -29,6 +30,7 @@ import { ENGLISH_PATTERN_SENTENCES } from '../../src/english/content/patterns';
 import { ENGLISH_WORD_BANK } from '../../src/english/content/word-bank';
 import type { EnglishPattern } from '../../src/english/english-types';
 import {
+  lentCecSentenceTexts,
   lookListenSentenceTexts,
   lookWorkbookSentenceTexts,
 } from './collect-look-sentence-clip-texts';
@@ -86,7 +88,10 @@ export function collectClipTexts(): ClipText[] {
   // own text, joined bare like every other CEC sentence. The speaker
   // punctuates them at run time ("How many cats?"), and the lookup falls
   // back to the bare key (see emitAudioMap), so no punctuated key is needed.
-  for (const words of Object.values(CEC_LETTER_SENTENCES)) {
+  for (const words of [
+    ...Object.values(CEC_LETTER_SENTENCES),
+    ...Object.values(CEC_MORE_LETTER_SENTENCES).flat(),
+  ]) {
     const text = words.join(' ');
     texts.push({ text, kind: 'sentence', seed: seed.has(text) });
   }
@@ -166,9 +171,14 @@ export function collectLookClipTexts(): ClipText[] {
     for (const line of text.lines) push(line, 'sentence');
     for (const question of text.questions) push(question.prompt, 'sentence');
   }
-  // Sentences the items build at play time: bare Look listen sentences and
-  // the LOOK workbook's own text (the workbook reads this map).
-  for (const text of [...lookListenSentenceTexts(), ...lookWorkbookSentenceTexts()]) {
+  // Sentences the items build at play time: bare Look listen sentences,
+  // the LOOK workbook's own text (the workbook reads this map) and what the
+  // workbook kinds say in the CEC stages that borrow them.
+  for (const text of [
+    ...lookListenSentenceTexts(),
+    ...lookWorkbookSentenceTexts(),
+    ...lentCecSentenceTexts(),
+  ]) {
     push(text, 'sentence');
   }
   return texts;

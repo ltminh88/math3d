@@ -4,7 +4,7 @@
 [plan.md](plan.md) · cần phase 2–5
 
 ## Overview
-Trạng thái: pending.
+Trạng thái: in-progress. Đo lại xong ngày 25/12: [kết quả](reports/phase-06-measure-with-packs.md).
 
 ## Requirements
 - Chạy lại máy đo có gói cho cả 179 chặng; ghi bảng "hôm nay / đích / đạt" vào `reports/`.
@@ -18,8 +18,8 @@ Trạng thái: pending.
 3. Anh viết "deploy đi" thì đưa lên trang thật, kiểm như các lần trước.
 
 ## Todo list
-- [ ] Bảng đo cuối
-- [ ] Tài liệu
+- [x] Bảng đo cuối
+- [x] Tài liệu
 - [ ] Bản thử
 - [ ] Bản chính (chờ anh)
 

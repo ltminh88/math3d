@@ -10,6 +10,12 @@
   line-height: 1;
 }
 
+.english-spell__picture img,
+.english-fill__picture img {
+  display: block;
+  margin-inline: auto;
+}
+
 .english-spell .english-slots {
   justify-content: center;
 }

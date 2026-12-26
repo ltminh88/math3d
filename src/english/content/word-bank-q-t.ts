@@ -10,6 +10,7 @@ import {
   SVG_SQUARE,
   SVG_TRIANGLE,
 } from './svg-pictures';
+import { SVG_QUAIL } from './svg-pictures-more';
 
 export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'question', gloss: 'câu hỏi', picture: '❓' },
@@ -64,4 +65,7 @@ export const WORD_BANK_Q_T: readonly EnglishWord[] = [
   { word: 'turtle', gloss: 'con rùa', picture: '🐢' },
   { word: 'twelve', gloss: 'số mười hai', picture: SVG_TWELVE },
   { word: 'two', gloss: 'số hai', picture: '2️⃣' },
+  { word: 'quail', gloss: 'chim cút', picture: SVG_QUAIL },
+  { word: 'saxophone', gloss: 'kèn xắc-xô', picture: '🎷' },
+  { word: 'taxi', gloss: 'xe taxi', picture: '🚕' },
 ];

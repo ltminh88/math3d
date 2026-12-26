@@ -5,36 +5,11 @@
 import type { FactKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32, shuffle } from '../../learning/seeded-rng';
-import { WORKBOOK_ONLY_SKILL_PREFIX } from '../../learning/workbook-only-keys';
-import { mappedNewKindSkills } from '../content/new-kind-stage-skills';
-import { mappedTraceSkills } from '../content/trace-stage-skills';
+import type { ExtraKind } from '../content/extra-kinds-by-stage';
 import type { EnglishItemKind, EnglishSkillId, TrueFalseLayout } from '../english-types';
-import { kindsForSkill } from './kinds-for-skill';
+import { isEnglishSkillPlannable, kindChoicesFor, kindsForSkill } from './kinds-for-skill';
 
-export { kindsForSkill };
-
-/** The four expansion kinds (3A/3B): only plannable once a stage map schedules them. */
-const NEW_KINDS: readonly EnglishItemKind[] = [
-  'trace-letter',
-  'listen-choose-sentence',
-  'read-and-answer',
-  'same-initial-sound',
-];
-
-/**
- * True when a run can yield a round for this skill (R204): a skill whose
- * kinds are all new kinds is plannable only once a stage map schedules it
- * (3A/3B fill the maps). Until then no run can play it, so the sticker book
- * hides it and daily practice never picks it. A review-only skill such as
- * `en-alphabet-order` IS plannable — its kind is playable, only its stage is
- * the review — so "has a stage" alone would hide a skill the child can earn.
- * A LOOK workbook skill (`en-lwb-*`) plays only from a workbook stage script.
- */
-export function isEnglishSkillPlannable(skillId: EnglishSkillId): boolean {
-  if (skillId.startsWith(WORKBOOK_ONLY_SKILL_PREFIX)) return false;
-  if (!kindsForSkill(skillId).every((k) => NEW_KINDS.includes(k))) return true;
-  return mappedTraceSkills().has(skillId) || mappedNewKindSkills().has(skillId);
-}
+export { isEnglishSkillPlannable, kindsForSkill };
 
 export interface PlannedRound {
   readonly skillId: EnglishSkillId;
@@ -49,6 +24,8 @@ export interface PlannedRound {
   readonly ownFallback?: { readonly skillId: EnglishSkillId; readonly kind: EnglishItemKind };
   /** A value-check round's unit: only that unit's pack item may fill it (see the script slot). */
   readonly valueCheckUnit?: number;
+  /** A workbook kind lent to this stage: `kind` is the board it rides. */
+  readonly extraKind?: ExtraKind;
 }
 
 export interface ItemPlanner {
@@ -69,6 +46,8 @@ export interface ItemPlannerOptions {
    * before. A review round draws from the weakest of these with ≥ 1 attempt.
    */
   readonly earlierSkills?: readonly EnglishSkillId[];
+  /** Lent kinds per skill; absent = plan as before. Own rounds, ≤ half. */
+  readonly extraKinds?: Readonly<Partial<Record<EnglishSkillId, readonly ExtraKind[]>>>;
 }
 
 /**
@@ -154,21 +133,35 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
   let roundIndex = 0;
   // R246 (5): writing rounds drawn so far in this run (own + review pools).
   let traceDrawn = 0;
+  // Phase 2: lent-kind rounds drawn so far; at most half the run.
+  let extraDrawn = 0;
+  const extraCap = options.rounds !== undefined ? Math.floor(options.rounds / 2) : Infinity;
+  type Picked = { skillId: EnglishSkillId; kind: EnglishItemKind; extraKind?: ExtraKind };
   const draw = (
     pool: readonly EnglishSkillId[],
     cursor: { value: number },
     last: PlannedRound | null,
-  ): { skillId: EnglishSkillId; kind: EnglishItemKind } => {
+    own: boolean,
+  ): Picked => {
     for (let tries = 0; tries < pool.length; tries++) {
       const skillId = pool[cursor.value % pool.length] as EnglishSkillId;
       cursor.value += 1;
       // R246 (5): once the run has drawn its writing rounds, a trace skill
       // is skipped (the try is consumed, like the no-repeat skip below).
       if (traceDrawn >= TRACE_ROUNDS_PER_RUN && isTraceSkill(skillId)) continue;
-      const kinds = kindsForSkill(skillId);
-      const kind = kinds[Math.floor(rng() * kinds.length)] as EnglishItemKind;
-      if (last && last.skillId === skillId && last.kind === kind) continue;
-      return { skillId, kind };
+      const extra = own && extraDrawn < extraCap ? (options.extraKinds?.[skillId] ?? []) : [];
+      const choices = kindChoicesFor(skillId, extra);
+      const choice = choices[Math.floor(rng() * choices.length)] as (typeof choices)[number];
+      const picked: Picked = { skillId, ...choice };
+      if (
+        last &&
+        last.skillId === skillId &&
+        last.kind === picked.kind &&
+        last.extraKind === picked.extraKind
+      ) {
+        continue;
+      }
+      return picked;
     }
     // Single-skill, single-kind pool: a repeat is unavoidable.
     let skillId = pool[cursor.value % pool.length] as EnglishSkillId;
@@ -188,12 +181,13 @@ export function createItemPlanner(options: ItemPlannerOptions): ItemPlanner {
     next(last) {
       roundIndex += 1;
       if (reviewAt.has(roundIndex)) {
-        const picked = draw(reviewPool, reviewCursor, last);
+        const picked = draw(reviewPool, reviewCursor, last, false);
         if (picked.kind === 'trace-letter') traceDrawn += 1;
         return { ...picked, source: 'review' };
       }
-      const picked = draw(order, ownCursor, last);
+      const picked = draw(order, ownCursor, last, true);
       if (picked.kind === 'trace-letter') traceDrawn += 1;
+      if (picked.extraKind !== undefined) extraDrawn += 1;
       return { ...picked, source: 'own' };
     },
   };

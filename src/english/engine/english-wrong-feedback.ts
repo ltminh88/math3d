@@ -41,7 +41,13 @@ export function englishWrongFeedback(
     case 'match-pairs':
       return 'wrongPairs';
     case 'order-words':
-      return item.skillId === 'en-lwb-spell' ? 'wrongSpell' : 'wrongOrder';
+      // Spelling (workbook or lent): letter tiles under a picture,
+      // on a words skill — a pattern skill's sentence keeps the words line.
+      return item.picture !== undefined &&
+        item.words.every((word) => /^[a-z]$/.test(word)) &&
+        !item.skillId.includes('-pattern')
+        ? 'wrongSpell'
+        : 'wrongOrder';
     case 'trace-letter':
       return 'wrongTrace';
     case 'listen-choose-sentence':

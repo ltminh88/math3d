@@ -12,6 +12,7 @@ export type {
   CasePairItem,
   ColorByTextItem,
   EnglishScriptSlot,
+  ExtraKind,
   NumberPicturesItem,
   PlaceStickerItem,
   PlaceStickerSpot,
