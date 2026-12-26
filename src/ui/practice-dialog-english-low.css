@@ -75,15 +75,13 @@
     padding-block: 8px 4px;
   }
 }
-/* A small tablet under Chrome's bars, just too high for the two columns: the title and the way on
-   give the height that the picture and two rows of answers need. */
-@media (min-height: 521px) and (max-height: 540px) and (min-width: 1001px) and (max-width: 1100px) {
-  #dialog-content:has(.english-widget) > #dialog-title {
-    margin-bottom: 0;
-    font-size: 24px;
-  }
-  #dialog-content:has(.english-widget) > .daily-next {
-    min-height: 45px;
+/* A small tablet under Chrome's bars, just too high for the two columns: three answers in one row
+   leave the height that a picture or three lines to read need. */
+@media (min-height: 521px) and (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  #dialog-content
+    :is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-choice-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-height: 520px) and (max-width: 700px) and (orientation: landscape) {
