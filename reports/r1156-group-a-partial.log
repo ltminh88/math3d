@@ -1,0 +1,101 @@
+
+Running 127 tests using 2 workers
+
+  ✓    1 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the garden stand inside their buttons in en (2.0m)
+  ✓    2 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the garden stand inside their buttons in vi (2.0m)
+  ✓    4 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the cave stand inside their buttons in en (2.0m)
+  ✓    3 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the cave stand inside their buttons in vi (2.1m)
+  ✓    6 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the market stand inside their buttons in en (2.5m)
+  ✓    5 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the market stand inside their buttons in vi (2.6m)
+  ✓    7 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the numberfort stand inside their buttons in vi (4.0m)
+  ✓    8 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the numberfort stand inside their buttons in en (4.0m)
+  ✓   10 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the valley stand inside their buttons in en (1.7m)
+  ✓    9 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the valley stand inside their buttons in vi (1.8m)
+  ✓   11 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the workshop stand inside their buttons in vi (3.2m)
+  ✓   12 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:56:5 › the answers of the workshop stand inside their buttons in en (3.2m)
+  ✓   14 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the cave runs past a narrow panel in en (51.6s)
+  ✓   13 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the cave runs past a narrow panel in vi (57.7s)
+  ✓   16 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the market runs past a narrow panel in en (1.3m)
+  ✓   15 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the market runs past a narrow panel in vi (1.3m)
+  ✓   17 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the numberfort runs past a narrow panel in vi (1.1m)
+  ✓   18 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the numberfort runs past a narrow panel in en (1.3m)
+  ✓   19 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the garden runs past a narrow panel in vi (1.0m)
+  ✓   20 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the garden runs past a narrow panel in en (1.0m)
+  ✓   21 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the workshop runs past a narrow panel in vi (1.4m)
+  ✓   22 [mobile-pixel] › tests/e2e/answers-inside-their-buttons.spec.ts:118:5 › no answer of the workshop runs past a narrow panel in en (1.2m)
+  ✘   23 [mobile-pixel] › tests/e2e/done-button-contrast.spec.ts:37:1 › disabled done button reads at 4.5:1 in levels and the dialog (30.2s)
+  ✘   24 [mobile-pixel] › tests/e2e/done-button-contrast.spec.ts:86:1 › the button reads in the card of every level that asks to choose several (30.1s)
+  ✓   26 [mobile-pixel] › tests/e2e/garden-level.spec.ts:241:1 › stage 2 drills seven skills and records only its own stage stars (2.4m)
+  ✓   25 [mobile-pixel] › tests/e2e/garden-level.spec.ts:131:1 › the garden plays six rotating rounds and records sk: skills (3.4m)
+  -   28 [mobile-pixel] › tests/e2e/garden-valley-low-sideways.spec.ts:77:5 › garden questions fit a low sideways phone in vi
+  -   29 [mobile-pixel] › tests/e2e/garden-valley-low-sideways.spec.ts:77:5 › garden questions fit a low sideways phone in en
+  -   30 [mobile-pixel] › tests/e2e/garden-valley-low-sideways.spec.ts:77:5 › valley questions fit a low sideways phone in vi
+  -   31 [mobile-pixel] › tests/e2e/garden-valley-low-sideways.spec.ts:77:5 › valley questions fit a low sideways phone in en
+  ✓   27 [mobile-pixel] › tests/e2e/garden-level.spec.ts:290:1 › stage 3 drills brackets and stories and records only its own stage stars (2.4m)
+  ✓   32 [mobile-pixel] › tests/e2e/hint-leaves-with-its-step.spec.ts:42:1 › the challenge closing a level: each step has its own hint (1.6m)
+  -   34 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › field: a hint is announced once
+  -   35 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › forest: a hint is announced once
+  -   36 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › city: a hint is announced once
+  -   37 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › tower: a hint is announced once
+  -   38 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › garden: a hint is announced once
+  -   39 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › valley: a hint is announced once
+  -   40 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › workshop: a hint is announced once
+  -   41 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › cave: a hint is announced once
+  -   42 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › market: a hint is announced once
+  -   43 [mobile-pixel] › tests/e2e/hints-said-once.spec.ts:37:3 › numberfort: a hint is announced once
+  ✓   33 [mobile-pixel] › tests/e2e/hint-leaves-with-its-step.spec.ts:53:1 › the practice dialog: each step has its own hint (1.0m)
+  ✓   44 [mobile-pixel] › tests/e2e/level-column-sums-fit.spec.ts:68:1 › column-sum panel hugs its content and keeps the leave button clear (1.1m)
+  ✓   45 [mobile-pixel] › tests/e2e/level-column-sums-fit.spec.ts:109:1 › a column question with no picture keeps its story under a hint (1.3m)
+  ✓   46 [mobile-pixel] › tests/e2e/level-column-sums-fit.spec.ts:121:1 › phone landscape keeps the shared landscape panel layout (1.1m)
+  ✓   47 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › cave, vi: no sum and no unit breaks over two lines (1.6m)
+  ✓   48 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › garden, vi: no sum and no unit breaks over two lines (1.1m)
+  ✓   50 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › valley, vi: no sum and no unit breaks over two lines (48.5s)
+  ✓   49 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › numberfort, vi: no sum and no unit breaks over two lines (1.4m)
+  ✓   51 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › workshop, vi: no sum and no unit breaks over two lines (1.7m)
+  ✓   52 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › cave, en: no sum and no unit breaks over two lines (1.3m)
+  ✓   53 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › garden, en: no sum and no unit breaks over two lines (1.3m)
+  ✓   54 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › numberfort, en: no sum and no unit breaks over two lines (1.6m)
+  ✓   55 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › valley, en: no sum and no unit breaks over two lines (49.9s)
+  ✓   56 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:103:5 › workshop, en: no sum and no unit breaks over two lines (1.7m)
+  ✓   57 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:136:5 › city, 375x667: no sum and no unit breaks over two lines (2.0m)
+  ✓   58 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:136:5 › city, 667x375: no sum and no unit breaks over two lines (2.3m)
+  ✓   59 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:136:5 › city, 834x1194: no sum and no unit breaks over two lines (1.7m)
+  -   61 [mobile-pixel] › tests/e2e/level-states-sweep.spec.ts:118:1 › level states sweep: measure every form in every state
+  -   62 [mobile-pixel] › tests/e2e/math-answer-buttons-inside.spec.ts:181:1 › math answer labels stay inside their buttons without scrolling
+  ✓   60 [mobile-pixel] › tests/e2e/level-sentences-keep-sums-whole.spec.ts:136:5 › tower, 667x375: no sum and no unit breaks over two lines (1.7m)
+  ✓   63 [mobile-pixel] › tests/e2e/math-panels-low-phone-no-scroll.spec.ts:115:1 › workshop ruler ladder fits short portrait phones with hint and wrong answer (1.2m)
+  ✓   64 [mobile-pixel] › tests/e2e/math-panels-low-phone-no-scroll.spec.ts:196:1 › market clock choice fits short portrait phones with hint and wrong answer (1.2m)
+  ✓   65 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › field panel fits without inner scrolling, asking, hint and wrong (1.3m)
+  ✓   66 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › forest panel fits without inner scrolling, asking, hint and wrong (1.2m)
+  ✓   67 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › city panel fits without inner scrolling, asking, hint and wrong (1.5m)
+  ✓   68 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › tower panel fits without inner scrolling, asking, hint and wrong (1.4m)
+  ✓   69 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › garden panel fits without inner scrolling, asking, hint and wrong (1.5m)
+  ✓   70 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › valley panel fits without inner scrolling, asking, hint and wrong (1.6m)
+  ✓   71 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › workshop panel fits without inner scrolling, asking, hint and wrong (1.7m)
+  ✓   72 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › cave panel fits without inner scrolling, asking, hint and wrong (1.5m)
+  ✓   73 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › market panel fits without inner scrolling, asking, hint and wrong (1.6m)
+  ✓   74 [mobile-pixel] › tests/e2e/math-panels-no-scroll.spec.ts:331:3 › numberfort panel fits without inner scrolling, asking, hint and wrong (1.4m)
+  ✓   75 [mobile-pixel] › tests/e2e/phone-level-cards-apart.spec.ts:71:3 › no card of a level lies on another one or leaves the screen (vi) (2.4m)
+  ✓   76 [mobile-pixel] › tests/e2e/phone-level-cards-apart.spec.ts:71:3 › no card of a level lies on another one or leaves the screen (en) (2.7m)
+  ✓   77 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › garden (vi): no question leaves the panel on a phone held sideways (1.1m)
+  ✓   78 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › cave (vi): no question leaves the panel on a phone held sideways (1.3m)
+  ✓   79 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › market (vi): no question leaves the panel on a phone held sideways (1.2m)
+  ✓   81 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › valley (vi): no question leaves the panel on a phone held sideways (1.0m)
+  ✓   80 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › numberfort (vi): no question leaves the panel on a phone held sideways (1.6m)
+  ✓   82 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › workshop (vi): no question leaves the panel on a phone held sideways (1.1m)
+  ✓   83 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › garden (en): no question leaves the panel on a phone held sideways (1.1m)
+  ✓   84 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › cave (en): no question leaves the panel on a phone held sideways (58.2s)
+  ✓   85 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › market (en): no question leaves the panel on a phone held sideways (1.2m)
+  ✓   87 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › valley (en): no question leaves the panel on a phone held sideways (59.4s)
+  ✓   86 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › numberfort (en): no question leaves the panel on a phone held sideways (1.7m)
+  ✓   89 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:28:1 › garden: the numbers of a pattern stay on their flower pots on the smallest phone (31.2s)
+  -   90 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:36:1 › the valley panel hugs its words and its tools stand with the prompt
+  -   91 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:69:1 › valley figures and lengths stay clear of the round card
+  -   92 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:95:1 › turned block lengths do not lie on the block letters
+  ✓   88 [mobile-pixel] › tests/e2e/phone-sideways-panels-fit.spec.ts:21:5 › workshop (en): no question leaves the panel on a phone held sideways (1.1m)
+  -   93 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:129:1 › no dashed ring waits in the top-left corner for its place
+  -   95 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:183:1 › a city floor stays tall enough to tap with the second hint open
+  -   96 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:217:1 › four short answers stand two and two, in the garden and the challenge
+  -   94 [mobile-pixel] › tests/e2e/phones-valley-field-city.spec.ts:148:1 › the field number keys stay inside their panel
+  ✓   98 [mobile-pixel] › tests/e2e/portrait-field-workshop-fit.spec.ts:112:1 › workshop hint and first pad key stay in frame on short portrait phones (2.2m)
+  ✓   97 [mobile-pixel] › tests/e2e/portrait-field-workshop-fit.spec.ts:76:1 › field next-bed button stays in frame on short portrait phones (2.5m)
