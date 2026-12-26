@@ -489,8 +489,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
-    digitStepThisColumn:
-      'Look closely at the digits in the {col} column and work out just that column again.',
+    digitStepThisColumn: 'Look closely at the {col} column and work it out again.',
     carryChainSkipped: 'You worked out the later step. Do the first step, {a} {op1} {b}, first.',
     carryChainForgotSecond:
       'You wrote the first step’s answer. You still need to work out {op2} {c}.',

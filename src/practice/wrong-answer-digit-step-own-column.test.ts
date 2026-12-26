@@ -101,7 +101,9 @@ describe('one wrong digit in a column sum', () => {
   it('has an English sentence with the column in it', () => {
     setLanguage('en');
     expect(twa('digitStepThisColumn', { col: 'tens' })).toBe(
-      'Look closely at the digits in the tens column and work out just that column again.',
+      'Look closely at the tens column and work it out again.',
     );
+    // Two lines on the narrowest phone: under a hint, a third one was cut off there.
+    expect(twa('digitStepThisColumn', { col: 'ten thousands' }).length).toBeLessThan(70);
   });
 });
