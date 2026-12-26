@@ -40,7 +40,7 @@ const IPAD_PAIR: [Frame, Frame] = [
 
 type Step =
   | { kind: 'number'; answer: number }
-  | { kind: 'choice'; index: number; count: number }
+  | { kind: 'choice'; index?: number; count?: number; label?: string }
   | { kind: 'verdict'; answer: boolean }
   | { kind: string; [key: string]: unknown };
 
@@ -65,13 +65,16 @@ function snapshotInPage(rootSelector: string): Snapshot {
     | HTMLElement
     | undefined;
   const scroll = scroller?.scrollTop ?? 0;
+  // The reward pop ("+2 xu") leaves on a timer, so whether a capture still
+  // holds it is timing, not layout; it is not part of the compared state.
+  const clean = (text: string) => text.replace(/\s*\+\d+ (xu|coins)/g, '');
   const add = (el: Element | null, name?: string, inside = false) => {
     if (!el) return;
     const r = el.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return;
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden') return;
-    const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    const text = clean((el.textContent ?? '').replace(/\s+/g, ' ').trim()).slice(0, 24);
     const base =
       name ?? `${el.tagName.toLowerCase()}.${el.className.toString().split(' ')[0]}:${text}`;
     const n = seen.get(base) ?? 0;
@@ -114,15 +117,15 @@ function snapshotInPage(rootSelector: string): Snapshot {
     })
     .map(
       (el) =>
-        `${el.className.toString().split(' ')[0]}:${(el.textContent ?? '').trim().slice(0, 20)}`,
+        `${el.className.toString().split(' ')[0]}:${clean((el.textContent ?? '').trim()).slice(0, 20)}`,
     )
     .join('|');
   const displays = [...document.querySelectorAll('.kit-pad__display')]
     .map((el) => (el.textContent ?? '').trim())
     .join('|');
-  const text = root ? root.innerText.replace(/\s+/g, ' ').trim() : 'no root';
+  const text = root ? clean(root.innerText.replace(/\s+/g, ' ').trim()) : 'no root';
   const focused = document.activeElement
-    ? `${document.activeElement.className.toString().split(' ')[0]}:${(document.activeElement.textContent ?? '').trim().slice(0, 20)}`
+    ? `${document.activeElement.className.toString().split(' ')[0]}:${clean((document.activeElement.textContent ?? '').trim()).slice(0, 20)}`
     : '';
   return { boxes, state: `${text}\n[${marks}][${displays}][focus:${focused}]`, scroll };
 }
@@ -210,7 +213,12 @@ const clickIn = (page: Page, root: string, selector: string, nth = 0) =>
 async function answerStep(page: Page, root: string, step: Step, right: boolean): Promise<void> {
   await page.evaluate(
     ([r, st, ok]) => {
-      const step = st as { kind: string; answer?: number | boolean; index?: number };
+      const step = st as {
+        kind: string;
+        answer?: number | boolean;
+        index?: number;
+        label?: string;
+      };
       const rows = document.querySelectorAll(`${r} .kit-step`);
       const row = (rows[rows.length - 1] ?? document.querySelector(r)) as HTMLElement;
       const click = (el: Element | null | undefined) => (el as HTMLElement | null)?.click();
@@ -222,8 +230,14 @@ async function answerStep(page: Page, root: string, step: Step, right: boolean):
           click([...row.querySelectorAll('.kit-pad__key')].find((b) => b.textContent === digit));
         click(row.querySelector('.kit-pad__key--ok'));
       } else if (step.kind === 'choice') {
-        const index = ok ? (step.index as number) : step.index === 0 ? 1 : 0;
-        click(row.querySelectorAll('.kit-choices button')[index]);
+        // Level presenters name the right button by index, the practice dialog
+        // by its label; either way the right button itself must be pressed.
+        const buttons = [...row.querySelectorAll('.kit-choices button')];
+        const right =
+          step.label === undefined
+            ? buttons[step.index as number]
+            : buttons.find((b) => (b.textContent ?? '').trim() === step.label?.trim());
+        click(ok ? right : buttons.find((b) => b !== right));
       } else if (step.kind === 'verdict') {
         click(row.querySelector(`[data-verdict="${ok ? step.answer : !step.answer}"]`));
       }
@@ -320,10 +334,13 @@ const ALL_LEVELS = [
 
 async function boot(page: Page, frame: Frame, lang = 'vi'): Promise<void> {
   await page.setViewportSize(frame);
-  await page.addInitScript(
-    (l) => localStorage.setItem('math3d.settings', JSON.stringify({ lang: l })),
-    lang,
-  );
+  await page.addInitScript((l) => {
+    // Both drives must deal the same question: the reference drive records
+    // answers and bumps the run-start counter, which would deal the turned
+    // drive a different question from the same pinned random.
+    localStorage.clear();
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+  }, lang);
   // Sound is not part of the layout being compared.
   await page.route('**/*.mp3', (route) => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -338,22 +355,22 @@ async function boot(page: Page, frame: Frame, lang = 'vi'): Promise<void> {
 }
 
 /** The six levels that ask through a step card, dealt one fixed multi-step question. */
-function stepCardLevel(level: string, skill: string): Place {
+function stepCardLevel(level: string, skill: string, secondSkill = skill, secondTier = 2): Place {
   const root = `.${level}-panel`;
   let steps: Step[] = [];
-  const present = async (page: Page) => {
+  const present = async (page: Page, skillId = skill, tier = 2) => {
     steps = await page.evaluate(
-      ([s]) => {
+      ([s, t]) => {
         const hook = (
           window as unknown as {
             __levelSweep?: { present(a: string, b: number, c: number): Step[] };
             __valley?: { state(): { phase: string | null; rightTargets: string[] } };
           }
         ).__levelSweep;
-        const dealt = hook?.present(s as string, 1, 2) ?? [];
+        const dealt = hook?.present(s as string, 1, t as never) ?? [];
         return dealt;
       },
-      [skill] as const,
+      [skillId, tier] as const,
     );
     // Valley may open on the board: lift the right stone to reach the question.
     await page.evaluate(() => {
@@ -421,8 +438,24 @@ function stepCardLevel(level: string, skill: string): Place {
       {
         name: 'step 2',
         async act(page) {
-          await present(page);
+          // A one-step question answered right is the previous moment again,
+          // so deal the two-step skill and stop on its second step.
+          await present(page, secondSkill, secondTier);
+          expect(steps.length, `${level} step 2 needs a two-step question`).toBeGreaterThan(1);
           await answerStep(page, root, steps[0] as Step, true);
+          await expect
+            .poll(() =>
+              page.evaluate(
+                (r) =>
+                  [...document.querySelectorAll(`${r} .kit-step`)].map((row) =>
+                    row.classList.contains('kit-step--done'),
+                  ),
+                root,
+              ),
+            )
+            // Later steps may not be in the page yet; the rows that are
+            // must read first done, the rest still asking.
+            .toEqual(expect.arrayContaining([true, false]));
         },
       },
     ],
@@ -668,7 +701,7 @@ function practicePlace(name: string, lang: string): Place {
         name: 'typing/selected',
         async act(page) {
           const first = steps[0] as Step;
-          if (first.kind === 'number')
+          if (first.kind === 'number') {
             await page.evaluate(
               ([digit]) => {
                 const row = document.querySelector('#dialog .kit-step:last-child') as HTMLElement;
@@ -678,17 +711,64 @@ function practicePlace(name: string, lang: string): Place {
               },
               [String(first.answer)[0]] as const,
             );
+            await expect
+              .poll(() =>
+                page.evaluate(
+                  () => document.querySelector('#dialog .kit-pad__display')?.textContent ?? '',
+                ),
+              )
+              .not.toBe('');
+          } else {
+            // A choice step has nothing to type: the child has landed on a
+            // button but not pressed it yet.
+            await page.evaluate(() => {
+              (
+                document.querySelector(
+                  '#dialog .kit-choices button, #dialog [data-verdict]',
+                ) as HTMLElement | null
+              )?.focus();
+            });
+            await expect
+              .poll(() =>
+                page.evaluate(
+                  () =>
+                    document.activeElement?.closest('#dialog .kit-choices, #dialog .kit-step') !==
+                    null,
+                ),
+              )
+              .toBe(true);
+          }
         },
       },
       {
         name: 'hint 2',
         async act(page) {
-          await clickIn(page, root, '#hint');
+          const hintText = () =>
+            page.evaluate(() => {
+              const area = document.querySelector('#dialog .daily-hint-area') as HTMLElement;
+              return area.hidden ? '' : (area.textContent ?? '').trim();
+            });
+          await clickIn(page, root, '.daily-hint');
+          await expect.poll(hintText).not.toBe('');
+          const first = await hintText();
           await page.waitForTimeout(80);
-          await clickIn(page, root, '#hint');
+          await clickIn(page, root, '.daily-hint');
+          await expect.poll(hintText).not.toBe(first);
         },
       },
-      { name: 'just wrong', act: (page) => answerStep(page, root, steps[0] as Step, false) },
+      {
+        name: 'just wrong',
+        async act(page) {
+          await answerStep(page, root, steps[0] as Step, false);
+          await expect
+            .poll(() =>
+              page.evaluate(() =>
+                (document.querySelector('#dialog .feedback')?.textContent ?? '').trim(),
+              ),
+            )
+            .not.toBe('');
+        },
+      },
       {
         name: 'just right, next waiting',
         async act(page) {
@@ -696,6 +776,14 @@ function practicePlace(name: string, lang: string): Place {
             await answerStep(page, root, step, true);
             await page.waitForTimeout(100);
           }
+          await expect
+            .poll(() =>
+              page.evaluate(() => {
+                const next = document.querySelector('#dialog .daily-next') as HTMLElement;
+                return !next.hidden && next.getBoundingClientRect().height > 0;
+              }),
+            )
+            .toBe(true);
         },
       },
       {
@@ -705,7 +793,19 @@ function practicePlace(name: string, lang: string): Place {
             () => window.__game?.openPracticeItem('add-sub-column', 1, 1).steps ?? [],
           );
           await waitDialogSettled(page);
+          expect(steps.length, 'practice step 2 needs a two-step question').toBeGreaterThan(1);
           await answerStep(page, root, steps[0] as Step, true);
+          await expect
+            .poll(() =>
+              page.evaluate(() =>
+                [...document.querySelectorAll('#dialog .kit-step')].map((row) =>
+                  row.classList.contains('kit-step--done'),
+                ),
+              ),
+            )
+            // Later steps may not be in the page yet; the rows that are
+            // must read first done, the rest still asking.
+            .toEqual(expect.arrayContaining([true, false]));
         },
       },
     ],
@@ -926,7 +1026,7 @@ const PLACES: Place[] = [
   stepCardLevel('cave', 'expr-brackets'),
   stepCardLevel('market', 'money-change-back'),
   stepCardLevel('numberfort', 'num-neighbors-1000'),
-  stepCardLevel('valley', 'geo-shape-count'),
+  stepCardLevel('valley', 'geo-shape-count', 'geo-solid-parts', 3),
   stepCardLevel('workshop', 'meas-area-count'),
   practicePlace('practice dialog (maths)', 'vi'),
   practicePlace('practice dialog (maths in English)', 'en'),
@@ -949,9 +1049,19 @@ async function drive(
   const snaps: Snapshot[] = [];
   for (const [i, moment] of place.moments.entries()) {
     await pinRandom(page, 9000 + i);
+    // A moment that does nothing (a selector that matches no button, an answer
+    // never pressed) would turn a green test into no test at all, and a moment
+    // that lands on the previous moment's screen checks that screen twice.
+    const beforeAct = turned ? null : await page.evaluate(snapshotInPage, place.root);
     await moment.act(page);
     if (!turned) {
-      snaps.push(await settle(page, place.root));
+      const snap = await settle(page, place.root);
+      if (beforeAct && beforeAct.state === snap.state && beforeAct.scroll === snap.scroll)
+        faults.push(`${place.name} ${moment.name}: the act changed nothing`);
+      const previous = snaps[snaps.length - 1];
+      if (previous && previous.state === snap.state && previous.scroll === snap.scroll)
+        faults.push(`${place.name} ${moment.name}: same screen as the previous moment`);
+      snaps.push(snap);
       continue;
     }
     const before = await settle(page, place.root);
