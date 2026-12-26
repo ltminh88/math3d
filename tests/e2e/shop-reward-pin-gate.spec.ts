@@ -44,7 +44,7 @@ async function startWithE(page: Page): Promise<void> {
   await waitForStoreBoot(page);
   await page.waitForFunction(() => '__game' in window);
   await page.evaluate(() => window.__game?.seedProgress({ eCoins: 5000 }));
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.locator('#open-shop').click();
@@ -68,7 +68,7 @@ test('without a PIN, buying asks a parent to set one first, then the buy works',
   await card(page).locator('[data-action="ask"]').click();
   await expect(card(page)).toContainText('Nhờ bố mẹ đặt mã PIN');
   await expect(card(page).locator('[data-action="buy"]')).toHaveCount(0);
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
 
   // Cancelling returns to the plain card; asking again shows the same step.
   await card(page).locator('[data-action="cancel"]').click();
@@ -85,13 +85,13 @@ test('without a PIN, buying asks a parent to set one first, then the buy works',
   // Back on the reward card, PIN saved, nothing bought yet.
   await expect(page.locator('#shop-status')).toContainText('Đã lưu mã PIN mới.');
   await expect(card(page).locator('[data-action="ask"]')).toHaveCount(1);
-  await expect(page.locator('#ecoins')).toHaveText('5000');
+  await expect(page.locator('#ecoins')).toHaveText('5 000');
 
   // With a PIN the buy asks for no PIN entry.
   await card(page).locator('[data-action="ask"]').click();
   await expect(page.locator('.pin-screen')).toHaveCount(0);
   await card(page).locator('[data-action="buy"]').click();
   await expect(page.locator('.reward-parent-card')).toContainText('Một món quà 20 000đ');
-  await expect(page.locator('#ecoins')).toHaveText('2000');
+  await expect(page.locator('#ecoins')).toHaveText('2 000');
   expect(errors).toEqual([]);
 });
