@@ -40,7 +40,7 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Seventeen e2e jobs in parallel, sharded by load (see the matrix below). Each job
+  # Eighteen e2e jobs in parallel, sharded by load (see the matrix below). Each job
   # uploads its own test-results on failure.
   # Push to main only builds + unit-tests: the merged PR already ran e2e on the
   # merge ref. The daily schedule and workflow_dispatch run the full suite.
@@ -62,14 +62,16 @@ jobs:
       # lesson-walkthrough (40) then took 87-108 minutes: six shards part the two, and desktop
       # (5) and mobile (3) followed. Equal numbers of tests still left one shard at 103 minutes
       # beside one at 27, so PWTEST_SHARD_WEIGHTS below gives the shards of a project equal
-      # minutes instead, and one desktop shard became a mobile one: no shard should pass 70
-      # minutes. With parity that is 20 jobs at once, the most this account can run.
+      # minutes instead, and one desktop shard became a mobile one. At 70-80 minutes a shard
+      # desktop got its fifth back: no shard should pass 60. This account runs 20 jobs at once;
+      # with parity and Safari two wait some five minutes for the first parity job to end.
       matrix:
         include:
-          - { project: desktop-chromium, shard: 1, of: 4 }
-          - { project: desktop-chromium, shard: 2, of: 4 }
-          - { project: desktop-chromium, shard: 3, of: 4 }
-          - { project: desktop-chromium, shard: 4, of: 4 }
+          - { project: desktop-chromium, shard: 1, of: 5 }
+          - { project: desktop-chromium, shard: 2, of: 5 }
+          - { project: desktop-chromium, shard: 3, of: 5 }
+          - { project: desktop-chromium, shard: 4, of: 5 }
+          - { project: desktop-chromium, shard: 5, of: 5 }
           - { project: tablet-portrait, shard: 1, of: 6 }
           - { project: tablet-portrait, shard: 2, of: 6 }
           - { project: tablet-portrait, shard: 3, of: 6 }
@@ -98,10 +100,10 @@ jobs:
         env:
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "263:247:427:253",
-            "tablet-portrait": "199:177:148:139:353:174",
-            "mobile-pixel": "253:350:170:242",
-            "tablet-landscape": "262:347:406"
+            "desktop-chromium": "218:163:180:423:251",
+            "tablet-portrait": "227:240:81:273:212:202",
+            "mobile-pixel": "179:361:236:283",
+            "tablet-landscape": "328:301:430"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in

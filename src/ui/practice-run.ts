@@ -68,6 +68,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     alreadyCounted: opts.alreadyCounted ?? false,
     dailyDay: opts.dailyDay,
     answeredCurrent: false,
+    countFinish: opts.countFinish,
     onFinish: opts.onFinish,
     testHook: opts.testHook,
     startNote: replay.tier === 'none' ? trp('noCoinsStart') : null,
@@ -153,8 +154,8 @@ async function finishRun(closed = false): Promise<void> {
   done.committed = true;
   done.replay.end();
   // The daily batch commit is the shared practice commit (facts + per-answer coins);
-  // the caller's onFinish adds only its own finish reward and screen.
-  await commitDailyAnswers(done.batch.finish());
+  // the caller adds only its own finish reward (countFinish) and screen (onFinish).
+  await commitDailyAnswers(done.batch.finish(), done.countFinish);
   done.onFinish({
     coins: done.earnedCoins,
     eCoins: done.earnedECoins,

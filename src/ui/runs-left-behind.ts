@@ -71,14 +71,16 @@ async function countFinish(store: GameStore, { delta, finish }: KeptRun): Promis
     appSettings.update(quickCheckPatch(settings, profile, { at, pending }));
 }
 
+/**
+ * Writes the run and what finishing it is worth. A second window that started at the same time may
+ * have written both a moment ago: then nothing is paid again, and this one catches up with them.
+ */
 async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
-  // First, because the record goes with the answers: were this page to go away as well, the next
-  // start does both again, and neither counts twice.
-  await countFinish(store, run);
   const commits = new PendingSessionCommits();
   commits.push({
     session: run,
     bonus: firstCompletionBonus(Object.keys(run.delta.levels)[0] ?? '', run),
+    finish: () => countFinish(store, run),
     onCommitted: (delta) => addEarned(delta.profileId, delta),
   });
   const refused = await commits.commitAll(store);

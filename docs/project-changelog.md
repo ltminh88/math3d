@@ -28,7 +28,8 @@
 - An 8.7 inch Android tablet held sideways (1007 px wide, 473-601 px high under the browser's bars)
   had to be scrolled in every level. It gets the side-by-side panel of a phone held sideways, and
   the iPad's one as soon as there is height for it. The English boards, the sticker book and the
-  other dialogs fit there too.
+  other dialogs fit there too. Notices and the "+2 XP" note stand clear of the question on these
+  tablets; they used to lie on its first line for four seconds.
 - The workshop's ladder of lengths fits the window of a small laptop again, so a notice no longer
   lies on it.
 
@@ -49,6 +50,8 @@
 - In the workshop's perimeter questions every triangle and every four-sided fence was one and the
   same drawing, so a side of 18 m could look shorter than one of 8 m. Each fence is drawn from its
   own numbers now: a larger number is a longer side, equal numbers are equal sides.
+- A tap on the fence walks the side nearest to the finger. In a flat triangle two sides lie close
+  together, and the tap often went to the one drawn on top.
 
 ## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
 
@@ -75,6 +78,8 @@
 - The daily set and the quick check count from their last answer on. A child who closed the box
   there, before the closing screen, kept the answers but lost the day: no streak, no coins. The same
   holds when the page itself goes away at that moment: the next start counts the day.
+- Two windows of the game open side by side pay the ten coins of the daily set once. The second one
+  did not know that the first had counted the day, and paid it again.
 
 ## 2026-12-26 — The first-sound board shows which pictures are right
 

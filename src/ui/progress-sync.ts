@@ -17,7 +17,7 @@ import type { ProgressRecords, ReplaceOptions } from '../store/profile-replaceme
 import type { GameMeta } from '../store/save-schema';
 import { progressViewFromSnapshot } from '../store/store-to-save-v1';
 import { gameState } from './game-state';
-import type { CommitBonus } from './pending-session-commits';
+import type { CommitBonus, PendingCommit } from './pending-session-commits';
 import {
   batch,
   dropPendingAnswers,
@@ -120,11 +120,14 @@ export async function commitLevelRun(
 /**
  * Commits a finished daily-practice answer batch (facts + per-answer coins) after any pending
  * quiz answers, retried like a quiz batch. No level result, no bonus: the daily finish
- * reward is the store's commitDailyRun, not this delta. Coins are already in the progress
- * view (optimistic, at answer time), so nothing is added here.
+ * reward is the store's commitDailyRun (`finish`), not this delta. Coins are already in the
+ * progress view (optimistic, at answer time), so nothing is added here.
  */
-export async function commitDailyAnswers(result: SessionResult): Promise<boolean> {
-  unsent.push({ session: result });
+export async function commitDailyAnswers(
+  result: SessionResult,
+  finish?: PendingCommit['finish'],
+): Promise<boolean> {
+  unsent.push({ session: result, finish });
   return flushProgress();
 }
 

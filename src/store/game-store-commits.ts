@@ -7,9 +7,9 @@ import {
   purchaseInTransaction,
 } from './cosmetic-purchase-transaction';
 import { validateDelta } from './delta-validation';
-import type { GameStore } from './game-store-api';
+import type { DailyRunCommit, GameStore } from './game-store-api';
 import type { GameStoreContext } from './game-store-context';
-import { appendOutbox, applyDelta, readSessionCount } from './progress-repository';
+import { appendOutbox, applyDelta, readDaily, readSessionCount } from './progress-repository';
 import {
   type AdvanceRewardResult,
   advanceRewardEntryInTransaction,
@@ -19,7 +19,7 @@ import {
   rewardPurchaseDelta,
   rewardPurchaseInTransaction,
 } from './reward-purchase-transaction';
-import { DEFAULT_DAILY, metaDailyKey, metaSessionCountKey } from './save-schema';
+import { metaDailyKey, metaSessionCountKey } from './save-schema';
 import { inTransaction } from './store-transaction';
 
 /** The outbox commits: a session, the daily finish, and the two kinds of purchase. */
@@ -59,10 +59,6 @@ export function gameStoreCommits(
       return write(async () => {
         const at = now();
         const profileId = ctx.snapshot.profile.id;
-        const current = ctx.snapshot.daily ?? DEFAULT_DAILY;
-        const next = nextDailyStreak(current, today);
-        // Same day (or a backwards clock): already counted — no write, no second reward.
-        if (next.lastDailyDay === current.lastDailyDay) return { daily: current, counted: false };
         const delta: SessionDelta = {
           batchId: newId(),
           profileId,
@@ -74,7 +70,11 @@ export function gameStoreCommits(
           coins: DAILY_FINISH_COINS,
         };
         validateDelta(delta, profileId);
-        await inTransaction(db, async (tx) => {
+        const result = await inTransaction<DailyRunCommit>(db, async (tx) => {
+          const current = await readDaily(tx, profileId);
+          const next = nextDailyStreak(current, today);
+          // Same day (or a backwards clock): already counted — no write, no second reward.
+          if (next.lastDailyDay === current.lastDailyDay) return { daily: current, counted: false };
           await assertActiveProfile(tx, profileId);
           // The answers commit already counted this run as one session; the finish
           // reward (+10 coins) must not count it a second time. Pass the current
@@ -83,9 +83,12 @@ export function gameStoreCommits(
           await applyDelta(tx, delta, { now: at, sessionNo });
           await appendOutbox(tx, delta, at);
           await tx.objectStore('meta').put({ key: metaDailyKey(profileId), value: next });
+          return { daily: next, counted: true };
         });
-        await afterCommit(delta);
-        return { daily: next, counted: true };
+        if (result.counted) await afterCommit(delta);
+        // Counted by another tab: this one shows its day and coins from now on.
+        else if (ctx.snapshot.daily?.lastDailyDay !== result.daily.lastDailyDay) await refresh();
+        return result;
       });
     },
 

@@ -13,6 +13,12 @@ export type CommitBonus = (s: GameStore) => { xp: number; coins: number; eCoins?
 export interface PendingCommit {
   readonly session: SessionResult;
   readonly bonus?: CommitBonus;
+  /**
+   * Writes what finishing the run is worth besides its answers (the day of the daily set), after
+   * them. The kept record goes only once both are stored. A failure here is retried like one of
+   * the answers, which are then written a second time without effect (same batchId).
+   */
+  readonly finish?: (s: GameStore) => Promise<unknown>;
   /** The commit landed with `delta` (bonus included). */
   readonly onCommitted?: (delta: SessionDelta) => void;
 }
@@ -59,6 +65,7 @@ export class PendingSessionCommits {
         refused = err;
         landed = false;
       }
+      await next.finish?.(s);
       this.items.shift();
       forgetRunInHand(base.batchId);
       if (landed) next.onCommitted?.(delta);

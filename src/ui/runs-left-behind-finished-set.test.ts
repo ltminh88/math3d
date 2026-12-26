@@ -89,6 +89,20 @@ describe('a finished daily set left behind', () => {
     store.close();
   });
 
+  it('is counted and paid once when two windows start together, and both show it', async () => {
+    const dbName = `finished-set-${++databases}`;
+    const windows = [await openGameStore({ dbName }), await openGameStore({ dbName })];
+    const child = windows[0]?.getSnapshot().profile.id ?? '';
+    leaveBehind(dailyRun(child), { dailyDay: 20345 });
+    await Promise.all(windows.map(writeRunsLeftBehind));
+    for (const store of windows) {
+      expect(store.getSnapshot().wallet.coins).toBe(15); // 5 for the answer, 10 for finishing
+      expect(store.getSnapshot().daily).toEqual({ lastDailyDay: 20345, dailyStreak: 1 });
+      store.close();
+    }
+    expect(runsInHand()).toEqual([]);
+  });
+
   it('does not count a set left one question short', async () => {
     const store = await open();
     leaveBehind(dailyRun(store.getSnapshot().profile.id));

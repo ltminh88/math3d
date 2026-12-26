@@ -2,9 +2,14 @@ import type { SessionDelta } from '../learning/learning-types';
 import { newFactStat } from '../learning/leitner-box';
 import { mergeFactStat } from './progress-local-merge';
 import type { ApplyContext, WriteTx } from './progress-repository-types';
-import { newLevelProgress } from './progress-snapshot';
+import { newLevelProgress, sanitizeDaily } from './progress-snapshot';
 import { migrateLevelProgress } from './save-migrations';
-import { metaSessionCountKey } from './save-schema';
+import {
+  type DailyProgress,
+  DEFAULT_DAILY,
+  metaDailyKey,
+  metaSessionCountKey,
+} from './save-schema';
 
 export {
   ALL_STORES,
@@ -24,6 +29,12 @@ export {
 export async function readSessionCount(tx: WriteTx, profileId: string): Promise<number> {
   const count = await tx.objectStore('meta').get(metaSessionCountKey(profileId));
   return typeof count?.value === 'number' ? count.value : 0;
+}
+
+/** The daily streak read inside the caller's transaction: another tab may have counted the day. */
+export async function readDaily(tx: WriteTx, profileId: string): Promise<DailyProgress> {
+  const daily = await tx.objectStore('meta').get(metaDailyKey(profileId));
+  return sanitizeDaily(daily?.value) ?? DEFAULT_DAILY;
 }
 
 /**
