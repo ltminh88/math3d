@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-27 — Two windows at once, big numbers, a quicker start
+
+- With the game open in two windows, one wrote its settings over the other's, and with them the
+  marks that say when each child had the quick check. Each window now changes only what was changed
+  in it. A stage played in both at the same time paid in full twice; it pays in full once.
+- Coins, XP and prices from 1 000 up are written in groups of three, as in the textbook: "99 999",
+  not "99999".
+- The first picture of the world waits until its colours and shadows are ready to be drawn, instead
+  of holding up the page. On a computer slowed down four times "Ai đang chơi?" came after 7.4 seconds
+  instead of 11.1. Until then the sky's colour stands behind the buttons.
+
 ## 2026-12-26 — Nearly twice as many different English questions
 
 - A child who plays an English stage again meets new questions. Over twenty runs of each of the

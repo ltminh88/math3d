@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { quickCheckPatch } from './quick-check-per-profile';
 import { createSettingsStore, SETTINGS_STORAGE_KEY, type StorageLike } from './settings-store';
 
 const shared = (): StorageLike & { data: Map<string, string> } => {
@@ -39,8 +40,6 @@ describe('settings in two windows', () => {
     expect(stored(storage).sound).toBe(false);
   });
 });
-
-import { quickCheckPatch } from './quick-check-per-profile';
 
 describe('quick check patch in two windows', () => {
   it('a patch for one child keeps the other child\u2019s newer mark from the other window', () => {
