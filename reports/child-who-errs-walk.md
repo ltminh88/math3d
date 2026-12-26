@@ -28,7 +28,6 @@ rừng; đang ở phố, còn tháp và vòng thử thách cuối của ruộng/
 
 | Chặng · dạng câu (nguyên văn đề) | Lúc nào | Em thấy gì | Vì sao dễ rối | Mức | `tệp:dòng` | Cách sửa đề nghị |
 |---|---|---|---|---|---|---|
-| Thung lũng · "Chọn tất cả hình tam giác rồi bấm Xong" A–D | Chọn sai rồi bấm Xong, ba lần | Không lời nhận xét nào hiện ra, không làm mẫu sau lần 3 | Em không biết mình sai hay nút Xong chưa ăn | chặn | `src/levels/valley/` (chọn nhiều) | Nhận xét ngay sau Xong và làm mẫu sau 3 lần như dạng khác |
 | Ruộng chặng 6 · "Trồng 2 hàng, mỗi hàng 3 cây" | Muốn mở gợi ý khi trồng | Nút 💡 Gợi ý và ⟳ Xoay ruộng đều mờ/khoá, không lời giải thích | Em kẹt ở bước trồng thì không có đường nhờ giúp | rối | `src/levels/field/` (pha trồng) | Cho gợi ý ở pha trồng, hoặc ghi vì sao khoá |
 | Số · đặt tính 8 340 + 1 038, bước hàng đơn vị | Sai bước "0 + 8" | "Bạn đặt tính lại 8 340 + 1 038, tính từng hàng từ phải sang trái nhé." | Em đang ở đúng hàng đơn vị rồi; lời nhận xét nói về việc khác | rối | `src/levels/numberfort/` (nhận xét đặt tính) | Nhận xét theo hàng đang tính |
 | Số · đặt tính, gợi ý 2 | Mở gợi ý ở hàng đơn vị 0 + 8 | "Nếu có ba số, số 1 ở cuối là 1 nhớ từ hàng bên phải." | Hàng đơn vị không có nhớ từ phải; câu này làm em tìm số 1 không có | rối | `src/levels/numberfort/` (gợi ý đặt tính) | Bỏ câu nhớ khi ở hàng đầu tiên |
@@ -52,5 +51,6 @@ rừng — "Chia mỗi bạn một quả" bấm được để chia thật, sai 
 Ổn đã thử: phố — gợi ý 3 chỉ đúng gói vừa chọn sai ("6 + 4 = 10, không phải 24"),
 "Bật đèn một tầng" đếm được; tháp — sai vẫn "Viên đá vẫn bay lên tầng", nút Lên tầng tiếp rõ;
 thử thách — nhận xét nhắc số dư bé hơn số chia, làm mẫu từng bước rồi mới hỏi tiếp.
-Ruộng chặng 6 pha trồng chưa đi qua bằng chạm tự động; vòng thử thách của ruộng/tháp
-cùng họ câu với rừng/phố đã đi.
+Thử thách tháp đã đi lại (TẦNG 7/7, sai/gợi ý/làm mẫu, đọc trạng thái trước/sau bấm);
+thử thách ruộng chưa tới được vì pha trồng chặn đường tự động — nút Gợi ý/Xoay ruộng
+đọc được là đang khoá trước và sau khi chạm.
