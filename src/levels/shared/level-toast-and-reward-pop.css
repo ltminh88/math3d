@@ -139,6 +139,13 @@
   }
 }
 
+/* From this height on the question is a column of 400 px at the right: the toast ends before it. */
+@media (orientation: landscape) and (max-width: 999px) and (min-height: 830px) {
+  .game-shell.in-level .toast {
+    max-width: calc(100vw - 440px);
+  }
+}
+
 /* Where the toast stands in the place of VLM's words, they wait underneath. */
 @media (orientation: landscape) and (max-height: 450px),
   (orientation: landscape) and (max-height: 520px) and (max-width: 1000px),
@@ -161,38 +168,5 @@
       .field-speech
     ) {
     visibility: hidden;
-  }
-}
-
-/* An English question stands higher than a sum: right under VLM's card, or beside it on an iPad. The
-   toast ("Hôm nay bạn đã chơi phần này nhiều lần rồi…") takes the place of the card at every size. */
-body:has(#toast:not([hidden])) .level-layer :is(.island-guide, .look-guide) {
-  visibility: hidden;
-}
-@media (orientation: portrait), (max-width: 700px) and (min-height: 521px) {
-  .game-shell.in-level:has(.english-panel--asking) .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
-    right: max(12px, env(safe-area-inset-right));
-    left: max(12px, env(safe-area-inset-left));
-    width: auto;
-    max-width: none;
-    padding: 8px 14px;
-  }
-}
-/* On a small tablet it is a card of 400 px at the right side. */
-@media (min-width: 761px) and (max-width: 999px) and (min-height: 521px) and (max-height: 599px) {
-  .game-shell.in-level:has(.english-panel--asking) .toast {
-    max-width: calc(100vw - 440px);
-  }
-}
-@media (orientation: landscape) and (min-width: 1101px),
-  (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
-  (width: 1000px) and (min-height: 521px) {
-  .game-shell.in-level:has(.english-panel--asking) .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
-    left: max(16px, env(safe-area-inset-left));
-    max-width: 224px;
-    padding: 8px 14px;
-    font-size: 13px;
   }
 }
