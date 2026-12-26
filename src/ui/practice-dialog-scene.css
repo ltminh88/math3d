@@ -110,4 +110,7 @@
     grid-template-columns: repeat(4, minmax(44px, 1fr));
     max-width: none;
   }
+  #dialog-content:has(.daily-scene > .dialog-scene):has(.feedback:not(:empty)) {
+    --picture-least: 17.5dvh;
+  }
 }
