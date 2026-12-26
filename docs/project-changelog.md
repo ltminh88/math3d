@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
+
+- VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
+  words could not be read. It steps clear of the cards now, whole, where it can also of the other
+  signs, and keeps to its side while the child walks.
+- The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
+  and no sticker was in sight until the child scrolled.
+- The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a
+  meaning that takes one line more still fits.
+
 ## 2026-12-26 — What a child has answered is kept when the iPad closes the game
 
 - A run was written only when the child left it by its own button. A reload, a flat battery or an
