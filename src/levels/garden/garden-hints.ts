@@ -19,6 +19,29 @@ export interface HintSpec {
 const spec = (key: HintSpec['key'], vars: HintSpec['vars'] = {}): HintSpec => ({ key, vars });
 const work = (calc: string): HintSpec => spec('hintWork', { calc: `${calc} = ?` });
 
+/** Rungs 2-3 for the bare calculation in hand ("9 × 4"): what it means, then a way in. */
+function calcHint(rung: HintRung, calc: string): HintSpec | null {
+  const m = calc.match(/^(\d+)\s*([+−×:])\s*(\d+)$/);
+  if (!m) return null;
+  const [, a, op, b] = m as unknown as [string, string, string, string];
+  if (rung === 2)
+    return spec(
+      op === '×'
+        ? 'hintCalcMul'
+        : op === ':'
+          ? 'hintCalcDiv'
+          : op === '+'
+            ? 'hintCalcAdd'
+            : 'hintCalcSub',
+      { a, b },
+    );
+  if (op === '×' && Number(b) > 1) return spec('hintCalcMulWay', { a, c: Number(b) - 1 });
+  return spec(op === ':' ? 'hintCalcDivWay' : op === '+' ? 'hintCalcAddWay' : 'hintCalcSubWay', {
+    a,
+    b,
+  });
+}
+
 function patternHint(rung: HintRung, item: ReasoningItem, pos: number): HintSpec {
   const terms = item.work;
   const [a = 0, b = 0] = terms;
@@ -55,7 +78,10 @@ function inverse(text: string, rhs: number): { key: HintSpec['key']; calc: strin
 
 function balanceHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: string): HintSpec {
   const text = String(item.story.params?.text ?? '');
-  if (stepKey === 'askPart') return rung === 2 ? spec('hintPartFirst', { text: part }) : work(part);
+  if (stepKey === 'askPart')
+    return (
+      calcHint(rung, part) ?? (rung === 2 ? spec('hintPartFirst', { text: part }) : work(part))
+    );
   const right = text.split(' = ')[1] ?? '';
   const rhs = /^\d+$/.test(right) ? Number(right) : (item.work[0] ?? 0);
   const inv = inverse(text, rhs);
@@ -75,8 +101,7 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
       if (rung === 3) return spec(brackets ? 'hintFindBrackets' : 'hintFindMul');
       return spec(brackets ? 'hintFirstBrackets' : 'hintFirstMulDiv');
     case 'askPart':
-      if (rung === 2) return item.story.key === 'exprValue' ? rule : spec('hintStoryRead');
-      return work(part);
+      return calcHint(rung, part) ?? work(part);
     case 'askValue': {
       if (rung === 2) return rule;
       if (rung === 4) return spec('hintThenLeftRight');

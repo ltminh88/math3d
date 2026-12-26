@@ -56,6 +56,7 @@ export interface NumberPadOptions {
 export interface NumberPad {
   element: HTMLElement;
   getDigits(): string;
+  markTried(value: number): void;
   clear(): void;
   destroy(): void;
 }
@@ -83,6 +84,7 @@ export function createNumberPad(options: NumberPadOptions, doc: Document = docum
   };
 
   const press = (key: PadKey) => {
+    display.removeAttribute?.('data-tried');
     const result = applyPadKey(digits, key, maxDigits);
     if (result.digits !== digits) {
       digits = result.digits;
@@ -139,8 +141,14 @@ export function createNumberPad(options: NumberPadOptions, doc: Document = docum
   return {
     element,
     getDigits: () => digits,
+    markTried: (value) => {
+      digits = '';
+      render();
+      display.setAttribute('data-tried', String(value));
+    },
     clear: () => {
       digits = '';
+      display.removeAttribute?.('data-tried');
       render();
       options.onChange?.(digits);
     },

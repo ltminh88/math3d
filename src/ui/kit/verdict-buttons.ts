@@ -5,6 +5,7 @@ import { tk } from './ui-kit-strings';
 export interface VerdictButtons {
   element: HTMLElement;
   setDisabled(disabled: boolean): void;
+  markWrong(value: boolean): void;
   destroy(): void;
 }
 
@@ -38,6 +39,9 @@ export function createVerdictButtons(
     element,
     setDisabled: (disabled) => {
       for (const button of buttons) button.disabled = disabled;
+    },
+    markWrong: (value) => {
+      buttons[value ? 0 : 1]?.classList.add('wrong');
     },
     destroy: () => element.remove(),
   };
