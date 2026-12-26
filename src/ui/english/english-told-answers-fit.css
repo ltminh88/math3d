@@ -152,9 +152,14 @@
         height: auto;
       }
     }
+    /* A question of two lines with three lines of meanings took 3 px more than there are. */
     .english-run__item .english-widget[data-kind="read-and-answer"] {
       display: flex;
       flex-direction: column;
+      gap: 0;
+      > .english-gloss {
+        line-height: 1.15;
+      }
     }
   }
 }
