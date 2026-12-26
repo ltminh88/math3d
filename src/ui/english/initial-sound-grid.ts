@@ -70,6 +70,12 @@ export function mountInitialSoundGrid(
     grid.appendChild(button);
     return button;
   });
+  const markWrongChoices = () => {
+    for (const [index, button] of buttons.entries()) {
+      const word = item.choices[index]?.word ?? '';
+      if (selected.has(word) && !answerWords.has(word)) button.classList.add('wrong');
+    }
+  };
   const check = createUiButton(
     {
       label: tei('check'),
@@ -90,10 +96,7 @@ export function mountInitialSoundGrid(
         } else if (!verdict.reveal) {
           checkRests = true;
           check.setAttribute('aria-disabled', 'true');
-          for (const [index, button] of buttons.entries()) {
-            const word = item.choices[index]?.word ?? '';
-            if (selected.has(word) && !answerWords.has(word)) button.classList.add('wrong');
-          }
+          markWrongChoices();
         }
       },
     },
@@ -109,6 +112,7 @@ export function mountInitialSoundGrid(
     element: root,
     revealAnswer() {
       done = true;
+      markWrongChoices();
       for (const [index, button] of buttons.entries()) {
         button.disabled = true;
         const choice = item.choices[index];

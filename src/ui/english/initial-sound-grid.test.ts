@@ -88,6 +88,15 @@ describe('the marks on the first-sound board', () => {
     expect(board.marked('wrong')).toEqual([]);
   });
 
+  it('tells which chosen picture was wrong when the board shows the answer', () => {
+    const board = mount();
+    board.tap('cat');
+    board.tap('dog');
+    board.widget.revealAnswer();
+    expect(board.marked('correct')).toEqual(['cat', 'car']);
+    expect(board.marked('wrong')).toEqual(['dog']);
+  });
+
   it('a picture that a hint takes away is no longer shown as chosen', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99);
     const board = mount();
