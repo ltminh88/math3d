@@ -5,7 +5,8 @@
    column; the tower badge is taller, so its zoom group starts lower and its
    guide narrows further. Buttons keep their 44 px size. While a level hides its
    badge, for the reasoning challenge, both keep their usual places. */
-@media (max-height: 900px) and (max-width: 999px) and (max-aspect-ratio: 21 / 20) {
+@media (max-height: 829px) and (max-width: 999px) and (max-aspect-ratio: 21 / 20),
+  (orientation: portrait) and (max-height: 900px) and (max-width: 999px) {
   .level-layer:has(
       :is(
           .forest-progress,

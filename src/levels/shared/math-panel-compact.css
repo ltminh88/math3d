@@ -1,12 +1,12 @@
-/* Math question panels on low frames: the panels used to dock as a bottom sheet capped at
-   50-62% of the height, so on a phone (especially turned sideways, where the installed app
-   locks landscape) the question, the hint and the next button scrolled inside the sheet.
-   Compact frames (the same media query the English compact sheets use) let the sheet grow
-   up to the guide card; phone landscape re-docks it (math-panel-landscape.css). Touch
-   targets stay >= 44 px and text stays >= 13 px. iPad portrait and landscape match
-   neither query, so they keep the regular sizes. Loaded from level-gates, before the
-   per-level sheets; the .level-layer prefix keeps these rules ahead of them. */
-@media (max-height: 799px), (max-height: 900px) and (max-width: 999px) {
+/* Math question panels on low frames: the panels used to dock as a bottom sheet capped at 50-62% of
+   the height, so on a phone (especially turned sideways, where the installed app locks landscape)
+   the question, the hint and the next button scrolled inside the sheet. Compact frames (the same
+   media query the English compact sheets use) let the sheet grow up to the guide card; phone
+   landscape re-docks it (math-panel-landscape.css). Touch targets stay >= 44 px and text stays >=
+   13 px. Whole iPad screens match neither query and keep the regular sizes. Loaded from
+   level-gates before the per-level sheets; the .level-layer prefix keeps these rules ahead. */
+@media (max-height: 799px), (max-height: 829px) and (max-width: 999px),
+  (orientation: portrait) and (max-height: 900px) and (max-width: 999px) {
   .level-layer
     :is(
       .forest-panel,

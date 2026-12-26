@@ -38,7 +38,7 @@
     display: block;
   }
 }
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 829px
   ),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
@@ -61,7 +61,7 @@
     white-space: nowrap;
   }
 }
-@media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (
+@media (max-aspect-ratio: 21 / 20) and (min-width: 701px) and (max-width: 1100px) and (
     min-height: 900px
   ) {
   /* The field's panel is tallest once a round is solved with a hint still open.
@@ -76,7 +76,7 @@
 /* On small iPads held sideways, with Safari's bars, the field's panel stands at the right and
    gets that height from its gaps and from keys as high as on a phone, the same in every state, so
    that nothing moves under a finger. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 699px
   ) {
   .level-layer .field-panel {
@@ -92,6 +92,47 @@
     gap: 6px;
     & :is(.kit-pad__display, .kit-pad__key) {
       min-height: 44px;
+    }
+  }
+}
+/* Lower still (small tablets, the windows of small laptops), or in a window under VLM's card: a
+   solved round is done with its check button and its keys, and the way on takes their room. */
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
+    max-height: 619px
+  ),
+  (orientation: landscape) and (min-width: 701px) and (max-width: 899px) and (
+    min-height: 560px
+  ) and (max-height: 799px) {
+  .level-layer .field-panel:has(> .field-next:not([hidden])) {
+    & .field-equations > .primary,
+    & .field-pad > .kit-pad__key,
+    &:has(.field-pad) > .field-tip {
+      display: none;
+    }
+  }
+}
+/* Four sentences on two lines each and a hint above them, all of it under VLM's card. */
+@media (orientation: landscape) and (min-width: 701px) and (max-width: 899px) and (
+    min-height: 560px
+  ) and (max-height: 799px) {
+  .level-layer .cave-panel > .cave-format,
+  .level-layer .cave-card .kit-step-card__story {
+    margin-bottom: 0;
+  }
+  .level-layer .cave-panel .kit-multi .kit-multi__option {
+    padding-block: 4px;
+    line-height: 1.2;
+  }
+  @media (max-height: 639px) {
+    .level-layer .cave-panel.cave-panel {
+      max-height: calc(100% - 120px);
+    }
+    /* As on phones, an open hint takes the place of the title and of the line under it. */
+    .level-layer .cave-panel[data-format="choose-all"]:has(> .cave-hint:not([hidden])) {
+      & > .cave-format,
+      & .kit-step-card__story {
+        display: none;
+      }
     }
   }
 }

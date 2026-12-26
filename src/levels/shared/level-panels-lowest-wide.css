@@ -1,6 +1,6 @@
 /* Windows of 560 to 640 px of height: a small Android tablet, a laptop whose browser shows two rows
    of bars. The iPad's panels are a few pixels too high there, so their rows stand closer. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 640px
   ) {
   .level-layer .garden-panel > .garden-pots {
@@ -14,7 +14,7 @@
 }
 
 /* The lowest wide frames: a clock face of 200 px with a hint open ran 7 px out of the panel. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 589px
   ) {
   .market-panel .kit-clock-setter__face {
