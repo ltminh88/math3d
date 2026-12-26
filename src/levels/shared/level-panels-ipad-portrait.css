@@ -41,7 +41,7 @@
 @media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 829px
   ),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
+  (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 800px) {
   /* The station name repeats the guide card and gives its line up. */
   .workshop-panel:not(:has(.workshop-tiles)) > .workshop-station {
     display: none;
@@ -61,13 +61,24 @@
     white-space: nowrap;
   }
 }
+/* An upright window beside another app is up to 100 px lower than a whole iPad. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 999px) and (
+    min-height: 800px
+  ) and (max-height: 899px) {
+  .level-layer .workshop-board .dialog-scene {
+    max-height: 240px;
+  }
+  .level-layer .workshop-svg {
+    max-height: 134px;
+  }
+}
 @media (max-aspect-ratio: 21 / 20) and (min-width: 701px) and (max-width: 1100px) and (
     min-height: 900px
   ) {
   /* The field's panel is tallest once a round is solved with a hint still open.
      What to tap is no longer news then, and the dots repeat the line above. */
   .level-layer .field-panel {
-    max-height: 58%;
+    max-height: max(58%, 548px);
   }
   .field-panel:has(> .field-next:not([hidden])) > :is(.field-tip, .field-dots) {
     display: none;

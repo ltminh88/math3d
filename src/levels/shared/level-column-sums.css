@@ -77,6 +77,15 @@
       max-height: calc(58% + 18px);
     }
   }
+  /* An upright window beside another app is lower than a whole iPad; the zoom buttons stand down to
+     152 px there. */
+  @media (orientation: portrait) and (min-width: 701px) and (max-width: 999px) and (
+      max-height: 899px
+    ) {
+    .level-layer .garden-panel:has(> .garden-scene[data-keeps-answers]) {
+      max-height: calc(100% - 164px);
+    }
+  }
   /* On an upright iPad the progress card stands at the top (level-panels-ipad-portrait.css), so
      the sum keeps its size up to the guide card. Under the limit above it shrank to a third as
      soon as a hint opened. */
