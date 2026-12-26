@@ -40,14 +40,24 @@ const scroller = (isStageList: boolean) => ({
   isStageList,
 });
 
-function row(top: number, parentElement: ReturnType<typeof scroller>) {
+/** The rows of a block of stages stand in a box of their own, which scrolls nothing and hides nothing:
+ *  a row may reach over its edge. */
+const block = (parentElement: ReturnType<typeof scroller>) => ({
+  scrollTop: 0,
+  scrollHeight: 40,
+  clientHeight: 40,
+  parentElement,
+  getBoundingClientRect: at(530, 570),
+});
+
+function row(top: number, list: ReturnType<typeof scroller>) {
   const marks = new Set<string>();
   return {
-    parentElement,
+    parentElement: block(list),
     textContent: `row at ${top}`,
     getBoundingClientRect: at(top, top + 44),
     closest: (selector: string) =>
-      selector === '.map-replay-list' && parentElement.isStageList ? parentElement : null,
+      selector === '.map-replay-list' && list.isStageList ? list : null,
     hasAttribute: (name: string) => marks.has(name),
     setAttribute: (name: string) => marks.add(name),
     removeAttribute: (name: string) => marks.delete(name),
@@ -59,7 +69,8 @@ function row(top: number, parentElement: ReturnType<typeof scroller>) {
 function rowsAfterATap(isStageList: boolean) {
   const list = scroller(isStageList);
   const gate = row(650, list);
-  const shown = [gate];
+  const stoodBelow = row(900, list);
+  const shown = [gate, stoodBelow];
   const ears: ((event: object) => void)[] = [];
   restDoubleTaps({
     querySelectorAll: () => shown,
@@ -77,13 +88,13 @@ function rowsAfterATap(isStageList: boolean) {
   ];
   shown.push(above, inSight, cutOff, below);
   for (const tell of watching) tell();
-  return { gate, above, inSight, cutOff, below };
+  return { gate, stoodBelow, above, inSight, cutOff, below };
 }
 
 it('a stage that has come up out of sight rests as long as a second tap would count for nothing', () => {
-  const { gate, above, inSight, cutOff, below } = rowsAfterATap(true);
+  const { gate, stoodBelow, above, inSight, cutOff, below } = rowsAfterATap(true);
   expect([above, cutOff, below].map((one) => one.rests())).toEqual([true, true, true]);
-  expect([gate, inSight].map((one) => one.rests())).toEqual([false, false]);
+  expect([gate, stoodBelow, inSight].map((one) => one.rests())).toEqual([false, false, false]);
   vi.advanceTimersByTime(140);
   expect(below.rests()).toBe(true);
   vi.advanceTimersByTime(20);

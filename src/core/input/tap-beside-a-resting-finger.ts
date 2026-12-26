@@ -12,10 +12,12 @@ const LONGEST_TAP_MS = 1000;
 /** A click of the browser this soon after ours is the same tap. */
 const ECHO_MS = 1000;
 
-/** A finger that comes down this soon after a gliding list has moved is there to stop it. */
+/** A finger that comes down on a list this soon after it has glided on is there to stop it. */
 const GLIDE_MS = 150;
 
 interface Finger {
+  /** What it came down on. */
+  target: EventTarget | null;
   /** By the clock of the page. */
   cameAt: number;
   /** By the event. Safari can stamp the events of a finger with the time of another that lies still. */
@@ -36,6 +38,9 @@ const controlAt = (touched: EventTarget | null): Element | null => {
   return element?.closest?.('button') ?? element;
 };
 
+const isIn = (box: Node | null, thing: EventTarget | null): boolean =>
+  Boolean(box?.contains(thing as Node | null));
+
 const onTracingPad = (touched: EventTarget | null): boolean =>
   Boolean((touched as Element | null)?.closest?.('.trace-pad'));
 
@@ -44,11 +49,21 @@ export function countTapsBesideARestingFinger(doc: Document): void {
   const fingers = new Map<number, Finger>();
   let toMake: ReturnType<typeof setTimeout> | undefined;
   let madeAt = Number.NEGATIVE_INFINITY;
-  let scrolledAt = Number.NEGATIVE_INFINITY;
-  // Whether what scrolls now glides on by itself. It does once a finger has let go of it; not under
-  // a finger, however that trembles, not after one has stopped it, and not after a tap: then the
-  // game shows the next step of a question, and a child who knows the answer is typing already.
-  let glides = true;
+  // What a finger has let go of after a slide: a list around it glides on by itself. Nothing else
+  // does: after a tap the game scrolls, to the next step of a question, and a child who knows the
+  // answer is typing already.
+  let flung: EventTarget | null = null;
+  let gliding: Node | null = null;
+  let glidedAt = Number.NEGATIVE_INFINITY;
+  const isGliding = (): boolean => performance.now() - glidedAt <= GLIDE_MS;
+
+  /** Only a finger on the list stops it: on an iPad it glides on when one comes down beside it. */
+  const stops = (touched: EventTarget | null): boolean => {
+    if (!isIn(gliding, touched)) return false;
+    const stopped = isGliding();
+    flung = gliding = null;
+    return stopped;
+  };
 
   const came = (event: TouchEvent): void => {
     madeAt = Number.NEGATIVE_INFINITY;
@@ -64,15 +79,11 @@ export function countTapsBesideARestingFinger(doc: Document): void {
     for (const other of young) other.taps = false;
     const alone = young.length === 0 && arrived.length === 1;
     const resting = others.length > 0 && !others.some((other) => other.draws);
-    const stops = cameAt - scrolledAt <= GLIDE_MS;
-    if (stops) {
-      glides = false;
-      scrolledAt = Number.NEGATIVE_INFINITY;
-    }
-    const taps = alone && resting && !stops;
+    const stamp = event.timeStamp;
     for (const { identifier, clientX: x, clientY: y, target } of arrived) {
+      const taps = !stops(target) && alone && resting;
       const draws = onTracingPad(target);
-      fingers.set(identifier, { cameAt, stamp: event.timeStamp, x, y, taps, slid: false, draws });
+      fingers.set(identifier, { target, cameAt, stamp, x, y, taps, slid: false, draws });
     }
   };
 
@@ -83,7 +94,6 @@ export function countTapsBesideARestingFinger(doc: Document): void {
       if (!finger || Math.hypot(clientX - finger.x, clientY - finger.y) <= SLIP_PX) continue;
       finger.taps = false;
       finger.slid = true;
-      glides = false;
     }
   };
 
@@ -99,7 +109,7 @@ export function countTapsBesideARestingFinger(doc: Document): void {
     for (const { identifier, clientX, clientY, target } of Array.from(event.changedTouches)) {
       const finger = fingers.get(identifier);
       fingers.delete(identifier);
-      if (finger?.slid) glides = true;
+      if (finger?.slid) flung = finger.target;
       if (!finger?.taps || event.defaultPrevented || !wasBrief(finger, event.timeStamp)) continue;
       // After everything else that listens to the finger, as a browser's own click comes.
       toMake = setTimeout(() => {
@@ -115,7 +125,7 @@ export function countTapsBesideARestingFinger(doc: Document): void {
 
   /** Should a browser make the click after all, one tap still counts once. */
   const clicked = (event: MouseEvent): void => {
-    glides = false;
+    if (!isGliding()) flung = null;
     if (!event.isTrusted || event.detail === 0) return;
     if (toMake !== undefined) {
       clearTimeout(toMake);
@@ -130,12 +140,20 @@ export function countTapsBesideARestingFinger(doc: Document): void {
   doc.addEventListener('touchmove', slid, { capture: true, passive: true });
   doc.addEventListener('touchend', lifted, { passive: true });
   doc.addEventListener('touchcancel', (event) => {
-    for (const { identifier } of Array.from(event.changedTouches)) fingers.delete(identifier);
-    glides = true;
+    for (const { identifier, target } of Array.from(event.changedTouches)) {
+      fingers.delete(identifier);
+      // The browser scrolls with it from now on.
+      flung = target;
+    }
   });
   doc.addEventListener('click', clicked, { capture: true });
-  const scrolled = (): void => {
-    if (glides) scrolledAt = performance.now();
+  const scrolled = (event: Event): void => {
+    const list = event.target as Node;
+    // Under a finger nothing glides, however that trembles.
+    const isHeld = [...fingers.values()].some((finger) => isIn(list, finger.target));
+    if (isHeld || !isIn(list, flung)) return;
+    gliding = list;
+    glidedAt = performance.now();
   };
   doc.addEventListener('scroll', scrolled, { capture: true, passive: true });
 }

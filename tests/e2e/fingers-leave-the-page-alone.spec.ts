@@ -102,7 +102,7 @@ test('one finger still scrolls, also from a button', async ({ page, context }) =
     ['.english-home-card', 120],
   ] as const) {
     const before = await scrolled();
-    const hasScrolled = async () => Math.abs((await scrolled()) - before) > 60;
+    const hasScrolled = async () => ((await scrolled()) - before) * -Math.sign(yDistance) > 60;
     await expect(async () => {
       if (await hasScrolled()) return;
       const finger = {
