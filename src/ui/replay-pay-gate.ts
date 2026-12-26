@@ -28,17 +28,31 @@ export function openReplayPayGate(
   now: () => number = Date.now,
 ): ReplayPayGate {
   const day = dayNumber(now());
-  const tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
+  let tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
   setRunReplayTier(tier);
   let marked = false;
   return {
-    tier,
-    half: tier === 'half',
+    get tier() {
+      return tier;
+    },
+    get half() {
+      return tier === 'half';
+    },
     async played() {
       if (marked) return;
       marked = true;
       try {
-        await store.markPlayedToday(key, day);
+        // The mark is written in a transaction that reads the stored record
+        // fresh, so its count includes a play another window recorded after
+        // this run opened. If that makes this run a later play than the tier
+        // assumed, drop the tier for the rest of the run: only the first
+        // answer can still have paid at the old tier.
+        const plays = await store.markPlayedToday(key, day);
+        const actual = Number.isFinite(plays) ? replayTierForPlays(Math.max(0, plays - 1)) : tier;
+        if (actual !== tier) {
+          tier = actual;
+          setRunReplayTier(tier);
+        }
       } catch (err) {
         console.error('Saving the played-today mark failed', err);
       }
