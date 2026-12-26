@@ -1,0 +1,102 @@
+[
+ {
+  "name": "1e open daily practice",
+  "times": [
+   204,
+   36,
+   89,
+   93,
+   25
+  ],
+  "median": 89,
+  "worst": 204,
+  "longtaskMs": [
+   302,
+   104,
+   275,
+   350,
+   201
+  ],
+  "longtaskMedian": 275
+ },
+ {
+  "name": "1e open shop",
+  "times": [
+   132,
+   100,
+   183,
+   102,
+   204
+  ],
+  "median": 132,
+  "worst": 204,
+  "longtaskMs": [
+   125,
+   93,
+   0,
+   203,
+   96
+  ],
+  "longtaskMedian": 96
+ },
+ {
+  "name": "1e open sticker book",
+  "times": [
+   197,
+   271,
+   87,
+   92,
+   87
+  ],
+  "median": 92,
+  "worst": 271,
+  "longtaskMs": [
+   92,
+   0,
+   171,
+   92,
+   0
+  ],
+  "longtaskMedian": 92
+ },
+ {
+  "name": "1e open map",
+  "times": [
+   207,
+   99,
+   32,
+   29,
+   21
+  ],
+  "median": 32,
+  "worst": 207,
+  "longtaskMs": [
+   0,
+   491,
+   170,
+   282,
+   176
+  ],
+  "longtaskMedian": 176
+ },
+ {
+  "name": "1e open settings",
+  "times": [
+   106,
+   97,
+   16,
+   95,
+   33
+  ],
+  "median": 95,
+  "worst": 106,
+  "longtaskMs": [
+   69,
+   85,
+   0,
+   81,
+   0
+  ],
+  "longtaskMedian": 69
+ }
+]

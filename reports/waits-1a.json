@@ -1,0 +1,62 @@
+[
+ {
+  "name": "1a open page -> child card tappable",
+  "times": [
+   12503,
+   14144,
+   14117,
+   12355,
+   10842
+  ],
+  "median": 12503,
+  "worst": 14144,
+  "longtaskMs": [
+   7215,
+   6239,
+   6953,
+   6695,
+   6368
+  ],
+  "longtaskMedian": 6695
+ },
+ {
+  "name": "1a pick child -> play button tappable",
+  "times": [
+   74,
+   114,
+   95,
+   220,
+   93
+  ],
+  "median": 95,
+  "worst": 220,
+  "longtaskMs": [
+   78,
+   194,
+   59,
+   368,
+   72
+  ],
+  "longtaskMedian": 78
+ },
+ {
+  "name": "1a press play -> in the world (HUD up)",
+  "times": [
+   1114,
+   728,
+   293,
+   1199,
+   1190
+  ],
+  "median": 1114,
+  "worst": 1199,
+  "longtaskMs": [
+   1202,
+   1703,
+   304,
+   1400,
+   1510
+  ],
+  "longtaskMedian": 1400
+ }
+]

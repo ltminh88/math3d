@@ -1,0 +1,122 @@
+[
+ {
+  "name": "1c maths multi first tap (choose-all-correct, step card)",
+  "times": [
+   172,
+   110,
+   99,
+   102,
+   207
+  ],
+  "median": 110,
+  "worst": 207,
+  "longtaskMs": [
+   263,
+   254,
+   81,
+   88,
+   366
+  ],
+  "longtaskMedian": 254
+ },
+ {
+  "name": "1c maths order first tap (meas-len-order, step card)",
+  "times": [
+   77,
+   13,
+   14,
+   12,
+   33
+  ],
+  "median": 14,
+  "worst": 77,
+  "longtaskMs": [
+   343,
+   0,
+   195,
+   73,
+   76
+  ],
+  "longtaskMedian": 76
+ },
+ {
+  "name": "1c maths match first tap (add-sub-match, step card)",
+  "times": [
+   91,
+   12,
+   12,
+   19,
+   87
+  ],
+  "median": 19,
+  "worst": 91,
+  "longtaskMs": [
+   243,
+   179,
+   183,
+   90,
+   200
+  ],
+  "longtaskMedian": 183
+ },
+ {
+  "name": "1c english same-initial-sound first tap",
+  "times": [
+   67,
+   71,
+   114,
+   8,
+   101
+  ],
+  "median": 71,
+  "worst": 114,
+  "longtaskMs": [
+   54,
+   66,
+   162,
+   168,
+   254
+  ],
+  "longtaskMedian": 162
+ },
+ {
+  "name": "1c english place-sticker first tap",
+  "times": [
+   94,
+   11,
+   44,
+   25,
+   138
+  ],
+  "median": 44,
+  "worst": 138,
+  "longtaskMs": [
+   178,
+   71,
+   0,
+   163,
+   149
+  ],
+  "longtaskMedian": 149
+ },
+ {
+  "name": "1c english color-by-text first tap",
+  "times": [
+   522,
+   383,
+   91,
+   17,
+   16
+  ],
+  "median": 91,
+  "worst": 522,
+  "longtaskMs": [
+   1843,
+   1022,
+   83,
+   255,
+   101
+  ],
+  "longtaskMedian": 255
+ }
+]

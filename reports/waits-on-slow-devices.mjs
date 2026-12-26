@@ -322,7 +322,7 @@ async function phase1cMaths() {
                 ) ?? null;
             }
             return target
-              ? { ...centre(target), before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed')).join(',') }
+              ? { ...centre(target), before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') }
               : null;
           },
           { level, kind, step: found.step, right },
@@ -333,7 +333,7 @@ async function phase1cMaths() {
           page, plan.x, plan.y,
           ({ level, before }) => {
             const root = document.querySelector(`.${level}-panel`);
-            return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed')).join(',') !== before;
+            return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') !== before;
           },
           { level, before: plan.before },
         ).catch(() => null);
@@ -404,7 +404,7 @@ async function phase1cEnglish() {
         );
         if (!btn) return null;
         const r = btn.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2, before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed')).join(',') };
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') };
       });
       if (!plan) break;
       await setThrottle(4);
@@ -412,7 +412,7 @@ async function phase1cEnglish() {
         page, plan.x, plan.y,
         (before) => {
           const root = document.querySelector('#english-test-run');
-          return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed')).join(',') !== before;
+          return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') !== before;
         },
         plan.before,
       ).catch(() => null);
@@ -420,6 +420,81 @@ async function phase1cEnglish() {
         times.push(r.ms);
         lts.push(r.longtask);
       }
+    }
+    if (times.length) record(`1c english ${kind} first tap`, times, lts);
+    else console.log(`1c english ${kind}: no tap measured`);
+  }
+  await ctx.close();
+}
+
+
+// ---- 1c2: kinds the level sweep cannot present first (multi/order/match via step card),
+//      and English kinds whose first tap is on the board, not a button ----
+async function phase1c2() {
+  const { ctx, page, setThrottle } = await newPage(false);
+  await bootToWorld(page);
+  for (const [kind, skill] of [['multi', 'choose-all-correct'], ['order', 'meas-len-order'], ['match', 'add-sub-match']]) {
+    const times = [], lts = [];
+    for (let rep = 0; rep < REPS; rep++) {
+      await setThrottle(1);
+      const plan = await page.evaluate(({ skill }) => {
+        const steps = window.__game.mountStepCard(skill, 1, 1);
+        const root = document.querySelector('#test-step-card');
+        const btn = [...root.querySelectorAll('button')].find((b) => b.offsetParent && !b.disabled);
+        if (!btn) return null;
+        const r = btn.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, kind: steps[0]?.kind,
+          before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') };
+      }, { skill });
+      if (!plan) break;
+      await page.waitForTimeout(600);
+      await setThrottle(4);
+      const r = await probeTap(page, plan.x, plan.y, (before) => {
+        const root = document.querySelector('#test-step-card');
+        return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') !== before;
+      }, plan.before).catch(() => null);
+      if (r) { times.push(r.ms); lts.push(r.longtask); }
+      else console.log(`1c2 maths ${kind} rep ${rep}: no change (step kind ${plan.kind})`);
+    }
+    if (times.length) record(`1c maths ${kind} first tap (${skill}, step card)`, times, lts);
+  }
+  await page.evaluate(() => document.querySelector('#test-step-card')?.remove());
+  for (const [kind, skillId, stage] of [
+    ['same-initial-sound', 'en-initial-sound-match', 6],
+    ['place-sticker', 'en-lwb-place-sticker', 5],
+    ['color-by-text', 'en-lwb-color-by-text', 5],
+  ]) {
+    const times = [], lts = [];
+    for (let rep = 0; rep < REPS; rep++) {
+      await setThrottle(1);
+      await page.evaluate(({ skillId, kind, stage }) => {
+        document.getElementById('english-test-run')?.remove();
+        window.__game.island.startWorkbookScript([{ skillId, kind }], 3, stage);
+      }, { skillId, kind, stage });
+      const shown = await page.waitForFunction(
+        (k) => window.__game.island.state()?.kind === k && !!document.querySelector('#english-test-run .english-widget'),
+        kind, { timeout: 20_000 },
+      ).then(() => true).catch(() => false);
+      if (!shown) { console.log(`1c2 english ${kind}: not shown at stage ${stage}`); break; }
+      await page.waitForTimeout(400);
+      const plan = await page.evaluate(() => {
+        const root = document.querySelector('#english-test-run');
+        const els = [...root.querySelectorAll('button, [role="button"], canvas, svg')].filter(
+          (b) => b.offsetParent && !/hint|listen|parent|next/i.test(b.className?.baseVal ?? b.className ?? ''),
+        );
+        const el = els[0];
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2,
+          before: root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') };
+      });
+      if (!plan) break;
+      await setThrottle(4);
+      const r = await probeTap(page, plan.x, plan.y, (before) => {
+        const root = document.querySelector('#english-test-run');
+        return root && root.innerText + '|' + [...root.querySelectorAll('button')].map((b) => b.className + b.getAttribute('aria-pressed') + (b.parentElement?.className ?? '')).join(',') !== before;
+      }, plan.before).catch(() => null);
+      if (r) { times.push(r.ms); lts.push(r.longtask); }
     }
     if (times.length) record(`1c english ${kind} first tap`, times, lts);
     else console.log(`1c english ${kind}: no tap measured`);
@@ -435,49 +510,38 @@ async function phase1d() {
   await page.locator('.garden-panel').waitFor({ state: 'visible' });
   const nextTimes = [], nextLt = [], leaveTimes = [], leaveLt = [];
   for (let rep = 0; rep < REPS; rep++) {
-    // Answer questions right (unthrottled) until a "next" button shows.
     await setThrottle(1);
-    let next = null;
-    for (let guard = 0; guard < 40 && !next; guard++) {
-      next = await page.evaluate(() => {
-        const btns = [...document.querySelectorAll('.garden-panel button')].filter(
-          (b) => b.offsetParent && !b.disabled,
-        );
-        const n = btns.find((b) => /tiếp|next/i.test(b.textContent));
-        if (n) {
-          const r = n.getBoundingClientRect();
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2, text: n.textContent.trim() };
-        }
-        return null;
-      });
-      if (!next) {
-        // Tap the first answer-looking button to move on.
-        await page.evaluate(() => {
-          const btns = [...document.querySelectorAll('.garden-panel .kit-step:last-child button')].filter(
-            (b) => b.offsetParent && !b.disabled,
+    const next = await page.evaluate(async () => {
+      const hook = window.__levelSweep;
+      const root = document.querySelector('.garden-panel');
+      for (const skill of hook.skills)
+        for (let seed = 1; seed <= 20; seed++) {
+          const steps = hook.present(skill, seed, 1);
+          const step = steps[0];
+          if (!step || step.kind !== 'choice') continue;
+          const btns = [...root.querySelectorAll('.kit-step:last-child .kit-choices button')];
+          const idx = 'index' in step ? step.index : btns.findIndex((b) => b.textContent === step.label);
+          btns[idx]?.click();
+          await new Promise((r) => setTimeout(r, 300));
+          const n = [...root.querySelectorAll('button')].find(
+            (b) => b.offsetParent && !b.disabled && /tiếp|next/i.test(b.textContent),
           );
-          btns[0]?.click();
-        });
-        await page.waitForTimeout(250);
-      }
-    }
+          if (n) {
+            const r = n.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2, before: root.innerText };
+          }
+        }
+      return null;
+    });
     if (!next) break;
+    await page.waitForTimeout(600);
     await setThrottle(4);
-    const t0 = Date.now();
-    await page.touchscreen.tap(next.x, next.y);
-    await page.waitForFunction(
-      () => {
-        const btns = [...document.querySelectorAll('.garden-panel .kit-step:last-child button')].filter(
-          (b) => b.offsetParent && !b.disabled,
-        );
-        return btns.length > 0;
-      },
-      null,
-      { timeout: 30_000, polling: 'raf' },
-    );
-    const t1 = Date.now();
-    nextTimes.push(t1 - t0);
-    nextLt.push((await longtasksBetween(page, t0, t1)).total);
+    const r = await probeTap(
+      page, next.x, next.y,
+      (before) => document.querySelector('.garden-panel')?.innerText !== before,
+      next.before,
+    ).catch(() => null);
+    if (r) { nextTimes.push(r.ms); nextLt.push(r.longtask); }
   }
   if (nextTimes.length) record('1d garden next question -> answer tappable', nextTimes, nextLt);
   for (let rep = 0; rep < REPS; rep++) {
@@ -504,8 +568,9 @@ async function phase1d() {
 async function phase1e() {
   const { ctx, page, setThrottle } = await newPage(false);
   await bootToWorld(page);
+  await page.evaluate(async () => { await window.__game.seedStageProgress('field', [3,3,3,3,3,3]); });
   const spots = [
-    ['daily practice', '#open-daily', '#dialog[open] #dialog-content button'],
+    ['daily practice', '#open-daily', '#dialog[open] #dialog-content'],
     ['shop', '#open-shop', '#dialog[open] #dialog-content button'],
     ['sticker book', '#sticker-book-button', '#dialog[open] .sticker-grid button'],
     ['map', '#open-map', '#world-map:not([hidden]) #close-map'],
@@ -533,7 +598,7 @@ async function phase1e() {
   await ctx.close();
 }
 
-const phases = { '1a': phase1a, '1b': phase1b, '1c': async () => { await phase1cMaths(); await phase1cEnglish(); }, '1d': phase1d, '1e': phase1e };
+const phases = { '1a': phase1a, '1b': phase1b, '1c': async () => { await phase1cMaths(); await phase1cEnglish(); }, '1c2': phase1c2, '1d': phase1d, '1e': phase1e };
 if (phase === 'all') for (const p of Object.values(phases)) await p();
 else await phases[phase]();
 await browser.close();

@@ -1,0 +1,462 @@
+{
+ "boot": {
+  "wall": 14647,
+  "totalMs": 6222,
+  "top": [
+   {
+    "fn": "(program) :0",
+    "ms": 2418,
+    "pct": 39
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 411,
+    "pct": 7
+   },
+   {
+    "fn": "C index-yfW4gpWS.js:4159",
+    "ms": 301,
+    "pct": 5
+   },
+   {
+    "fn": "tr level-gates-De1mgNON.js:2",
+    "ms": 256,
+    "pct": 4
+   },
+   {
+    "fn": "e common-strings-DgoceviB.js:1",
+    "ms": 177,
+    "pct": 3
+   },
+   {
+    "fn": "resize index-yfW4gpWS.js:4220",
+    "ms": 163,
+    "pct": 3
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "ms": 90,
+    "pct": 1
+   },
+   {
+    "fn": "Wr level-gates-De1mgNON.js:2",
+    "ms": 78,
+    "pct": 1
+   }
+  ]
+ },
+ "play": {
+  "wall": 707,
+  "totalMs": 175,
+  "top": [
+   {
+    "fn": "unlock item-planner-fnRgLTN5.js:1",
+    "ms": 84,
+    "pct": 48
+   },
+   {
+    "fn": "ph index-yfW4gpWS.js:4220",
+    "ms": 39,
+    "pct": 22
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 12,
+    "pct": 7
+   },
+   {
+    "fn": "(anonymous) :1",
+    "ms": 10,
+    "pct": 6
+   },
+   {
+    "fn": "mh index-yfW4gpWS.js:4220",
+    "ms": 4,
+    "pct": 2
+   },
+   {
+    "fn": "(anonymous) :0",
+    "ms": 3,
+    "pct": 2
+   },
+   {
+    "fn": "replaceChildren :0",
+    "ms": 2,
+    "pct": 1
+   },
+   {
+    "fn": "placeOnStart index-yfW4gpWS.js:4220",
+    "ms": 2,
+    "pct": 1
+   }
+  ]
+ },
+ "gate-island": {
+  "wall": 1786,
+  "totalMs": 1803,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 936,
+    "pct": 52
+   },
+   {
+    "fn": "getShaderInfoLog :0",
+    "ms": 411,
+    "pct": 23
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 189,
+    "pct": 10
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 57,
+    "pct": 3
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "ms": 29,
+    "pct": 2
+   },
+   {
+    "fn": "getBoundingClientRect :0",
+    "ms": 21,
+    "pct": 1
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 13,
+    "pct": 1
+   },
+   {
+    "fn": "as index-yfW4gpWS.js:4125",
+    "ms": 9,
+    "pct": 0
+   }
+  ]
+ },
+ "gate-look": {
+  "wall": 1776,
+  "totalMs": 1680,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 829,
+    "pct": 49
+   },
+   {
+    "fn": "getShaderInfoLog :0",
+    "ms": 386,
+    "pct": 23
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 374,
+    "pct": 22
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 20,
+    "pct": 1
+   },
+   {
+    "fn": "focus :0",
+    "ms": 9,
+    "pct": 1
+   },
+   {
+    "fn": "getBoundingClientRect :0",
+    "ms": 9,
+    "pct": 1
+   },
+   {
+    "fn": "appendChild :0",
+    "ms": 6,
+    "pct": 0
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 4,
+    "pct": 0
+   }
+  ]
+ },
+ "gate-garden": {
+  "wall": 840,
+  "totalMs": 1452,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 1152,
+    "pct": 79
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 33,
+    "pct": 2
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 31,
+    "pct": 2
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 19,
+    "pct": 1
+   },
+   {
+    "fn": "fk step-card-DHIRc1_p.js:1",
+    "ms": 19,
+    "pct": 1
+   },
+   {
+    "fn": "d common-strings-DgoceviB.js:1",
+    "ms": 9,
+    "pct": 1
+   },
+   {
+    "fn": "shaderSource :0",
+    "ms": 9,
+    "pct": 1
+   },
+   {
+    "fn": "focus :0",
+    "ms": 8,
+    "pct": 1
+   }
+  ]
+ },
+ "gate-tower": {
+  "wall": 1076,
+  "totalMs": 520,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 196,
+    "pct": 38
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 126,
+    "pct": 24
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 36,
+    "pct": 7
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "ms": 27,
+    "pct": 5
+   },
+   {
+    "fn": "getShaderInfoLog :0",
+    "ms": 24,
+    "pct": 5
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 10,
+    "pct": 2
+   },
+   {
+    "fn": "appendChild :0",
+    "ms": 8,
+    "pct": 2
+   },
+   {
+    "fn": "ns index-yfW4gpWS.js:4125",
+    "ms": 7,
+    "pct": 1
+   }
+  ]
+ },
+ "gate-workshop": {
+  "wall": 792,
+  "totalMs": 2329,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 1971,
+    "pct": 85
+   },
+   {
+    "fn": "getShaderInfoLog :0",
+    "ms": 96,
+    "pct": 4
+   },
+   {
+    "fn": "showRound workshop-scene-CdxngYJw.js:4",
+    "ms": 24,
+    "pct": 1
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 19,
+    "pct": 1
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 13,
+    "pct": 1
+   },
+   {
+    "fn": "e common-strings-DgoceviB.js:1",
+    "ms": 9,
+    "pct": 0
+   },
+   {
+    "fn": "ns index-yfW4gpWS.js:4125",
+    "ms": 9,
+    "pct": 0
+   },
+   {
+    "fn": "shaderSource :0",
+    "ms": 9,
+    "pct": 0
+   }
+  ]
+ },
+ "gate-city": {
+  "wall": 1267,
+  "totalMs": 737,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 429,
+    "pct": 58
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 103,
+    "pct": 14
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 32,
+    "pct": 4
+   },
+   {
+    "fn": "getBoundingClientRect :0",
+    "ms": 15,
+    "pct": 2
+   },
+   {
+    "fn": "$ city-scene-CGdrYjNd.js:4",
+    "ms": 9,
+    "pct": 1
+   },
+   {
+    "fn": "focus :0",
+    "ms": 7,
+    "pct": 1
+   },
+   {
+    "fn": "(anonymous) city-scene-CGdrYjNd.js:4",
+    "ms": 7,
+    "pct": 1
+   },
+   {
+    "fn": "appendChild :0",
+    "ms": 6,
+    "pct": 1
+   }
+  ]
+ },
+ "gate-forest": {
+  "wall": 1185,
+  "totalMs": 1645,
+  "top": [
+   {
+    "fn": "getShaderInfoLog :0",
+    "ms": 909,
+    "pct": 55
+   },
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 409,
+    "pct": 25
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 53,
+    "pct": 3
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "ms": 34,
+    "pct": 2
+   },
+   {
+    "fn": "e common-strings-DgoceviB.js:1",
+    "ms": 21,
+    "pct": 1
+   },
+   {
+    "fn": "getBoundingClientRect :0",
+    "ms": 21,
+    "pct": 1
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 11,
+    "pct": 1
+   },
+   {
+    "fn": "focus :0",
+    "ms": 10,
+    "pct": 1
+   }
+  ]
+ },
+ "gate-cave": {
+  "wall": 2707,
+  "totalMs": 1177,
+  "top": [
+   {
+    "fn": "getProgramInfoLog :0",
+    "ms": 513,
+    "pct": 44
+   },
+   {
+    "fn": "(idle) :0",
+    "ms": 451,
+    "pct": 38
+   },
+   {
+    "fn": "(program) :0",
+    "ms": 34,
+    "pct": 3
+   },
+   {
+    "fn": "get clientWidth :0",
+    "ms": 18,
+    "pct": 2
+   },
+   {
+    "fn": "focus :0",
+    "ms": 6,
+    "pct": 1
+   },
+   {
+    "fn": "l common-strings-DgoceviB.js:1",
+    "ms": 6,
+    "pct": 1
+   },
+   {
+    "fn": "g common-strings-DgoceviB.js:1",
+    "ms": 4,
+    "pct": 0
+   },
+   {
+    "fn": "X common-strings-DgoceviB.js:1",
+    "ms": 4,
+    "pct": 0
+   }
+  ]
+ }
+}

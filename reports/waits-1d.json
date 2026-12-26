@@ -1,0 +1,42 @@
+[
+ {
+  "name": "1d garden next question -> answer tappable",
+  "times": [
+   96,
+   29,
+   86,
+   94,
+   20
+  ],
+  "median": 86,
+  "worst": 96,
+  "longtaskMs": [
+   92,
+   68,
+   71,
+   72,
+   0
+  ],
+  "longtaskMedian": 71
+ },
+ {
+  "name": "1d leave garden -> back in the world",
+  "times": [
+   404,
+   286,
+   180,
+   105,
+   370
+  ],
+  "median": 286,
+  "worst": 404,
+  "longtaskMs": [
+   7390,
+   2790,
+   253,
+   1870,
+   2308
+  ],
+  "longtaskMedian": 2308
+ }
+]
