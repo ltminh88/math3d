@@ -43,6 +43,7 @@ export interface PracticeRunState {
   answeredCurrent: boolean;
   /** The no-coins line shown above each item on a third same-day run, else null. */
   readonly startNote: string | null;
+  readonly countFinish?: (store: GameStore) => Promise<unknown>;
   readonly onFinish: (earned: PracticeRunEarnings) => void;
   readonly testHook?: PracticeTestHook;
   /** Same-day replay half pay for this run's key (lesson N or the daily set). */
@@ -89,6 +90,8 @@ export interface StartPracticeRunOptions {
   alreadyCounted?: boolean;
   /** The daily set's own day number (daily only). */
   dailyDay?: number;
+  /** Counts a finished run in the store, right after its answers and before its kept record goes. */
+  countFinish?(store: GameStore): Promise<unknown>;
   /** Called after the batch is committed on a finished run; shows the finish screen. */
   onFinish(earned: PracticeRunEarnings): void;
   testHook?: PracticeTestHook;
