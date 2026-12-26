@@ -18,9 +18,10 @@ const WINDOWS = [
   // An 8-inch tablet with the game installed, and in Chrome.
   { width: 853, height: 533 },
   { width: 962, height: 601 },
-  // Two thirds of an iPad mini and of an 11-inch iPad.
+  // Two thirds of an iPad mini and of an 11-inch iPad; the last one with the game installed.
   { width: 748, height: 670 },
   { width: 795, height: 760 },
+  { width: 782, height: 820 },
 ];
 
 interface Look {
