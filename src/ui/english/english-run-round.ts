@@ -119,7 +119,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
         shell.say(tei('spellLetterPlaced'));
         return { correct: false, reveal: false, help: true };
       }
-      shell.say(tei(englishWrongFeedback(item)));
+      shell.say(tei(englishWrongFeedback(item, attempt)));
       return { correct: false, reveal: false };
     },
     onSolved: () => {

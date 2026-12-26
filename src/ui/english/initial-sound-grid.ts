@@ -3,8 +3,9 @@
 // or stays hidden and the child only hears it (tier 2–3, `hearOnly`) —
 // the run's "🔊 Nghe" button speaks the letter. Taps toggle a local
 // selection; the Check button opens after the first pick and submits the
-// set as one attempt (the word-tile-order precedent: a wrong set marks the
-// picked pictures 'wrong' and stays enabled, so the child can fix it).
+// set as one attempt. A wrong set marks the picked pictures that do not
+// belong and stays enabled, so the child can fix it; a right pick keeps the
+// look of a chosen picture, or the child would take it back.
 
 import type { SameInitialSoundItem } from '../../english/english-types';
 import { createUiButton } from '../kit/ui-button';
@@ -89,8 +90,9 @@ export function mountInitialSoundGrid(
         } else if (!verdict.reveal) {
           checkRests = true;
           check.setAttribute('aria-disabled', 'true');
-          for (const button of buttons) {
-            if (button.classList.contains('selected')) button.classList.add('wrong');
+          for (const [index, button] of buttons.entries()) {
+            const word = item.choices[index]?.word ?? '';
+            if (selected.has(word) && !answerWords.has(word)) button.classList.add('wrong');
           }
         }
       },
@@ -126,6 +128,7 @@ export function mountInitialSoundGrid(
       const pick = wrong[Math.floor(Math.random() * wrong.length)] as HTMLButtonElement;
       pick.disabled = true;
       pick.classList.add('eliminated');
+      pick.classList.remove('selected');
       const index = buttons.indexOf(pick);
       const choice = item.choices[index];
       if (choice) selected.delete(choice.word);

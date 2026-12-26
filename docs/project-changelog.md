@@ -11,6 +11,14 @@
 - An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
   between the two lost it, and the wait between them counted as thinking time.
 
+## 2026-12-26 — The first-sound board shows which pictures are right
+
+- "Tap every picture that starts with this sound": a chosen picture stayed yellow whatever "Kiểm tra"
+  said, also under "Đúng rồi! Giỏi lắm.". Now a picture that does not belong turns red, a right one
+  that the child has already found keeps its look, and at the end the right pictures turn green.
+- A child who has found some of the right pictures and none of the others is told that pictures are
+  still missing. The remark used to say that the first sound was wrong.
+
 ## 2026-12-26 — Small print that can be read, and a world that stays put
 
 - On the smallest iPhone held upright the words over the columns of thousands, hundreds, tens and
