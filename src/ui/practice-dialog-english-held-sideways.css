@@ -1,7 +1,7 @@
-/* English questions in the practice dialog on phones held sideways: the answers, and once answered
-   the meaning, the remark and the way on, stand whole beside each other without scrolling, and no
-   answer begins under the close button in the upper right corner. */
-@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
+/* English questions in the practice dialog on phones and small tablets held sideways: the answers,
+   and once answered the meaning, the remark and the way on, stand whole beside each other without
+   scrolling, and no answer begins under the close button in the upper right corner. */
+@media (max-height: 520px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog-content:has(.english-widget) > #dialog-title {
     margin-bottom: 0;
   }

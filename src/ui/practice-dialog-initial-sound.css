@@ -69,10 +69,12 @@
 }
 
 /* The listen button sits in the right column under the pinned close
-   button; on upright phones the two overlapped by about 5 px, so a tap
-   on the listen button's top edge closed the dialog. Room above the
-   widget keeps at least 8 px between them; the dialog has the slack. */
-@media (max-width: 700px) and (min-height: 521px) and (max-height: 900px) {
+   button; on upright phones and small tablets the two overlapped by about
+   5 px, so a tap on the listen button's top edge closed the dialog. Room
+   above the widget keeps at least 8 px between them; the dialog has the
+   slack. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 900px),
+  (min-width: 1001px) and (max-width: 1100px) and (min-height: 521px) and (max-height: 601px) {
   #dialog-content .english-widget[data-kind="same-initial-sound"] {
     padding-top: 14px;
   }
