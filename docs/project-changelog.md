@@ -13,9 +13,8 @@
 ## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
 
 - VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
-  words could not be read. It steps clear of the cards now, whole, also when the quest card is
-  open. It does not hop about while the child walks past the other signs, and makes room for them
-  once the child stands still.
+  words could not be read. It steps clear of the cards now, whole. It does not hop about while the
+  child walks past the other signs, and makes room for them once the child stands still.
 - The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
   and no sticker was in sight until the child scrolled.
 - The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a

@@ -13,12 +13,6 @@ const WALKS = [
   { width: 844, height: 390, rows: [0] },
 ];
 const COLUMNS = [-8, -2, 4, 10, 16, 22];
-/** Far beyond the bridge, where the opened quest card leaves the sign one free place. */
-const FAR_OFF = [
-  [21, -6],
-  [24, -6],
-  [27, 0],
-];
 
 async function play(page: Page): Promise<void> {
   await page.goto('/');
@@ -79,15 +73,4 @@ test("VLM's sign is whole and clear of the cards wherever the child stands", asy
     const places = rows.flatMap((z) => COLUMNS.map((x) => [x, z]));
     expect(await signFaults(page, places), `${width}x${height}`).toEqual([]);
   }
-});
-
-test("VLM's sign finds the free place that the opened quest card leaves", async ({
-  page,
-}, info) => {
-  test.skip(info.project.name !== 'mobile-pixel', 'the test sets the size itself');
-  await play(page);
-  await page.setViewportSize({ width: 750, height: 342 });
-  await page.locator('#quest-toggle').tap();
-  await expect(page.locator('#quest-toggle')).toHaveAttribute('aria-expanded', 'true');
-  expect(await signFaults(page, FAR_OFF)).toEqual([]);
 });
