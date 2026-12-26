@@ -24,9 +24,7 @@
 
 @media (max-height: 520px) and (max-width: 1000px),
   (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
-  (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
-    max-height: 640px
-  ),
+  (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (max-height: 640px),
   (max-width: 700px) and (min-height: 521px) {
   /* Both shapes of a question stand side by side in one scale, however little room the words
      leave. */

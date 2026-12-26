@@ -51,7 +51,10 @@ test('small Android tablets: skill levels fit without scrolling', async ({ page 
         seeds: [1, 2],
         measureSource: measurePanelInPage.toString(),
       });
-      const worst = records.reduce((a, r) => (r.scrollY > a.scrollY ? r : a), records[0]!);
+      const worst = records.reduce(
+        (a, r) => (r.scrollY > a.scrollY ? r : a),
+        records[0] as (typeof records)[number],
+      );
       const small = Math.max(...records.map((r) => r.smallButtons));
       const tiny = Math.max(...records.map((r) => r.smallText));
       console.log(
@@ -97,7 +100,10 @@ test('small Android tablets: hints fit at 1007x560', async ({ page }, info) => {
       seeds: [1],
       measureSource: measurePanelInPage.toString(),
     });
-    const worst = records.reduce((a, r) => (r.scrollY > a.scrollY ? r : a), records[0]!);
+    const worst = records.reduce(
+      (a, r) => (r.scrollY > a.scrollY ? r : a),
+      records[0] as (typeof records)[number],
+    );
     console.log(
       `${level} 1007x560: ${records.length} states scroll=${worst.scrollY} (${worst.label} ${worst.state})`,
     );

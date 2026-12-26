@@ -138,7 +138,6 @@
   }
 }
 
-
 /* Below 590 px of height a few questions still ran out with a hint open: the pots and the
    words give back a little room there, and nowhere else. */
 @media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
