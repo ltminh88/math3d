@@ -3,6 +3,7 @@
 // the "ask a parent to set a PIN" step and buy refuses without spending E. With a PIN the
 // buy itself asks for no PIN entry. The parent card shows on success. Returns the panel's
 // next view patch and the element to focus.
+import { formatNumber } from '../numbers/numbers-format';
 import type { ParentPinAccess } from '../store/parent-pin-settings';
 import { gameState } from '../ui/game-state';
 import { refreshHud } from '../ui/hud';
@@ -34,7 +35,11 @@ export async function rewardBuyStep(
     if (rewardWeekState(store.getSnapshot(), Date.now()).status === 'bought-this-week')
       return { patch: { message: tshop('rewardAlreadyThisWeek') }, focus };
     const missing = Math.max(0, reward.price - store.getSnapshot().wallet.eCoins);
-    if (missing > 0) return { patch: { message: tshop('rewardNotEnoughE', { missing }) }, focus };
+    if (missing > 0)
+      return {
+        patch: { message: tshop('rewardNotEnoughE', { missing: formatNumber(missing) }) },
+        focus,
+      };
     return {
       patch: { confirming: reward.id, pinNeededFor: undefined, message: '' },
       focus: `[data-card="${reward.id}"] [data-action="buy"]`,

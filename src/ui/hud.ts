@@ -8,6 +8,7 @@ import { isRegionUnlocked } from '../config/regions';
 import { BRIDGE_SEGMENTS, LEVEL_XP_THRESHOLDS } from '../config/world-constants';
 import { levelForXp } from '../game/xp-levels';
 import { translateDomTree, translateLongText, translateText } from '../i18n/legacy-translator';
+import { formatNumber } from '../numbers/numbers-format';
 import { initShop } from '../shop/shop-init';
 import { openShop } from '../shop/shop-panel';
 import { tshop } from '../shop/shop-strings';
@@ -25,10 +26,12 @@ function refreshXp(): void {
   const floor = LEVEL_XP_THRESHOLDS[level - 1] as number;
   const next = LEVEL_XP_THRESHOLDS[level];
   byId('level').textContent = String(level);
-  byId('coins').textContent = String(progress.coins);
-  byId('ecoins').textContent = String(progress.eCoins);
+  byId('coins').textContent = formatNumber(progress.coins);
+  byId('ecoins').textContent = formatNumber(progress.eCoins);
   byId('xp-text').textContent = translateLongText(
-    next ? `${progress.xp - floor} / ${next - floor} XP` : `${progress.xp} XP · Cấp cao nhất`,
+    next
+      ? `${formatNumber(progress.xp - floor)} / ${formatNumber(next - floor)} XP`
+      : `${formatNumber(progress.xp)} XP · Cấp cao nhất`,
   );
   const percent = next ? Math.min(100, ((progress.xp - floor) / (next - floor)) * 100) : 100;
   byId('xp-fill').style.width = `${percent}%`;

@@ -2,6 +2,7 @@
 // success / gentle feedback line, the recovered `correct` chime and a screen-reader announcement.
 import { questionReward } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
+import { formatNumber } from '../../numbers/numbers-format';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext } from '../shared/level-types';
 import type { AnswerWidget } from './field-answer-widgets';
@@ -20,7 +21,11 @@ export function showRoundResult(
   const { correct } = outcome;
   const reward = questionReward(outcome);
   if (reward.xp > 0)
-    hud.rewardPop(reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins} 🪙` : `+${reward.xp} XP`);
+    hud.rewardPop(
+      reward.coins > 0
+        ? `+${formatNumber(reward.xp)} XP · +${formatNumber(reward.coins)} 🪙`
+        : `+${formatNumber(reward.xp)} XP`,
+    );
   widget?.setDisabled(true);
   if (!correct) widget?.clear();
   widget?.mark(round.options.filter((o) => o.correct).map((o) => o.id));

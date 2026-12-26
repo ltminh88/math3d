@@ -1,6 +1,7 @@
 // Markup of the shop panel (inside the shared recovered dialog): wallet line, one tab per slot,
 // item cards with price/state/action, an inline buy confirmation and a polite status line.
 // Static strings only: every text comes from the shop string table or the catalog.
+import { formatNumber } from '../numbers/numbers-format';
 import type { GameSnapshot } from '../store/progress-repository';
 import { icon } from '../ui/icons';
 import {
@@ -52,10 +53,17 @@ function cardActions(item: CosmeticItem, snapshot: GameSnapshot, view: ShopView)
   if (state === 'equipped') return action('unequip', item, removeVerb(item.slot));
   if (state === 'owned') return action('equip', item, useVerb(item.slot), 'primary');
   if (view.confirming === item.id) {
-    const question = tshop('confirm', { name: cosmeticName(item.id), price: item.price });
+    const question = tshop('confirm', {
+      name: cosmeticName(item.id),
+      price: formatNumber(item.price),
+    });
     return `<p class="shop-confirm">${question}</p><div class="shop-confirm-actions">${action('buy', item, tshop('confirmYes'), 'primary')}${action('cancel', item, tshop('confirmNo'), 'text-button')}</div>`;
   }
-  return action('ask', item, `${tshop('buy')} · ${tshop('price', { price: item.price })}`);
+  return action(
+    'ask',
+    item,
+    `${tshop('buy')} · ${tshop('price', { price: formatNumber(item.price) })}`,
+  );
 }
 
 function cardHtml(item: CosmeticItem, snapshot: GameSnapshot, view: ShopView): string {
@@ -65,7 +73,7 @@ function cardHtml(item: CosmeticItem, snapshot: GameSnapshot, view: ShopView): s
       ? `<em class="shop-badge equipped">${icon('check')} ${tshop('stateEquipped')}</em>`
       : state === 'owned'
         ? `<em class="shop-badge">${tshop('stateOwned')}</em>`
-        : `<em class="shop-price">${icon('coin')} ${tshop('price', { price: item.price })}</em>`;
+        : `<em class="shop-price">${icon('coin')} ${tshop('price', { price: formatNumber(item.price) })}</em>`;
   return `<li class="shop-card" data-card="${item.id}" data-state="${state}"><strong>${cosmeticName(item.id)}</strong>${badge}<div class="shop-card-actions">${cardActions(item, snapshot, view)}</div></li>`;
 }
 
@@ -82,14 +90,18 @@ function rewardCardActions(
   if (view.confirming === reward.id) {
     const question = tshop('rewardConfirm', {
       name: realRewardName(reward.id),
-      price: reward.price,
+      price: formatNumber(reward.price),
     });
     return `<p class="shop-confirm">${question}</p><div class="shop-confirm-actions">${action('buy', reward, tshop('confirmYes'), 'primary')}${action('cancel', reward, tshop('confirmNo'), 'text-button')}</div>`;
   }
   if (view.pinNeededFor === reward.id) {
     return `<p class="shop-confirm">${tgift('pinNeeded')}</p><p class="shop-confirm">${tgift('pinNeededLine')}</p><div class="shop-confirm-actions">${action('pin-set-for-buy', reward, tgift('setPin'), 'primary')}${action('cancel', reward, tshop('confirmNo'), 'text-button')}</div>`;
   }
-  return action('ask', reward, `${tshop('buy')} · ${tshop('priceE', { price: reward.price })}`);
+  return action(
+    'ask',
+    reward,
+    `${tshop('buy')} · ${tshop('priceE', { price: formatNumber(reward.price) })}`,
+  );
 }
 
 function rewardCardHtml(
@@ -100,7 +112,7 @@ function rewardCardHtml(
 ): string {
   const bought = rewardWeekState(snapshot, now).status === 'bought-this-week';
   const state = bought ? 'too-expensive' : 'affordable';
-  return `<li class="shop-card" data-card="${reward.id}" data-state="${state}"><strong>${reward.emoji} ${realRewardName(reward.id)}</strong><em class="shop-price"><span class="coin-e">${icon('coinE')}</span> ${tshop('priceE', { price: reward.price })}</em><div class="shop-card-actions">${rewardCardActions(reward, snapshot, view, now)}</div></li>`;
+  return `<li class="shop-card" data-card="${reward.id}" data-state="${state}"><strong>${reward.emoji} ${realRewardName(reward.id)}</strong><em class="shop-price"><span class="coin-e">${icon('coinE')}</span> ${tshop('priceE', { price: formatNumber(reward.price) })}</em><div class="shop-card-actions">${rewardCardActions(reward, snapshot, view, now)}</div></li>`;
 }
 
 const parentCardHtml = (snapshot: GameSnapshot, view: ShopView, now: number): string => {
@@ -142,5 +154,5 @@ export function shopPanelHtml(
       : itemsInSlot(view.tab)
           .map((item) => cardHtml(item, snapshot, view))
           .join('');
-  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet"><span class="coin-t">${icon('coinT')}</span> ${tshop('walletT', { coins: snapshot.wallet.coins })} <span aria-hidden="true">·</span> <span class="coin-e">${icon('coinE')}</span> ${tshop('walletE', { ecoins: snapshot.wallet.eCoins })}</p>${parentCardHtml(snapshot, view, now)}<div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div>${limit}${view.tab === 'rewards' ? giftsCardHtml(snapshot.rewardLog ?? []) : ''}<ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul>${statusHtml(view.message)}</div>`;
+  return `<div class="shop-panel"><div class="dialog-eyebrow">${tshop('eyebrow')}</div><p class="dialog-copy">${tshop('intro')}</p><p id="shop-wallet" class="shop-wallet"><span class="coin-t">${icon('coinT')}</span> ${tshop('walletT', { coins: formatNumber(snapshot.wallet.coins) })} <span aria-hidden="true">·</span> <span class="coin-e">${icon('coinE')}</span> ${tshop('walletE', { ecoins: formatNumber(snapshot.wallet.eCoins) })}</p>${parentCardHtml(snapshot, view, now)}<div class="shop-tabs" role="tablist" aria-label="${tshop('tabsLabel')}">${tabs}</div>${limit}${view.tab === 'rewards' ? giftsCardHtml(snapshot.rewardLog ?? []) : ''}<ul id="shop-items" class="shop-items" role="tabpanel" aria-labelledby="shop-tab-${view.tab}">${cards}</ul>${statusHtml(view.message)}</div>`;
 }
