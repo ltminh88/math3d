@@ -140,7 +140,7 @@ function renderItem(): void {
   renderQuizItemStep(key, title, isLast, () => run, callbacks);
 }
 
-async function finishRun(): Promise<void> {
+async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   const done = run;
   done.committed = true;
@@ -155,12 +155,15 @@ async function finishRun(): Promise<void> {
     total: done.keys.length,
     replayHalf: done.replay.half,
     replayTier: done.replay.tier ?? (done.replay.half ? 'half' : 'full'),
+    closed,
   });
 }
 
-/** Saves the questions answered so far, and the one in hand when it was missed. */
+/** Saves the questions answered so far, and the one in hand when it was missed. When every
+ * question already has its result, closing counts as finishing, screen aside. */
 async function saveAnswered(): Promise<void> {
   if (!run || run.committed) return;
+  if (run.batch.size >= run.keys.length) return finishRun(true);
   run.committed = true;
   const { batch, current } = run;
   const missed = current?.missed() ?? null;

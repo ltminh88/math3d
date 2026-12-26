@@ -121,6 +121,9 @@ function finishLessonRun(
   starsBefore: number,
   earned: PracticeRunEarnings,
 ): void {
+  // Nothing is written here — the answers and coins were committed with the batch —
+  // so a run closed after its last answer needs no screen and no extra record.
+  if (earned.closed) return;
   const starsAfter = lessonStars(lessonN, store.getSnapshot().factStats);
   const stars = (n: number): string => '★'.repeat(n) + '☆'.repeat(3 - n);
   // R285/R286: the screen shows the coins actually earned (tiered), never
