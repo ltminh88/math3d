@@ -58,6 +58,18 @@ describe('first frame gate', () => {
     expect(draw).toHaveBeenCalledTimes(1);
   });
 
+  it('draws the old way when compiling throws at once', () => {
+    const draw = vi.fn();
+    const gate = createFirstFrameGate({
+      compile: () => {
+        throw new Error('nope');
+      },
+      timeoutMs: 4000,
+    });
+    expect(gate.tryDraw(draw)).toBe(true);
+    expect(draw).toHaveBeenCalledTimes(1);
+  });
+
   it('starts compiling only once', () => {
     const compile = vi.fn(() => new Promise<void>(() => {}));
     const gate = createFirstFrameGate({ compile, timeoutMs: 4000 });

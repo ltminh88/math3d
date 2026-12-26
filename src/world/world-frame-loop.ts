@@ -160,7 +160,11 @@ export class WorldFrameLoop {
         compile: () => world.renderer.compileAsync(world.scene, world.camera),
         timeoutMs: 4000,
       });
-      this.firstFrame.tryDraw(() => world.renderer.render(world.scene, world.camera));
+      if (!this.firstFrame.tryDraw(() => world.renderer.render(world.scene, world.camera))) {
+        // The gate ate this frame; owe it back, or a dialog opened before
+        // compiling finishes leaves an empty backdrop until it closes.
+        this.redraw.request();
+      }
     }
     const { x, z } = world.player.position;
     world.onFrame?.(world.nearMilo(), x > 12 && Math.abs(z) < 4, 1 / Math.max(dt, 0.001));

@@ -26,7 +26,17 @@ export function createFirstFrameGate(deps: {
       if (!started) {
         started = true;
         const timer = setTimeout(release, deps.timeoutMs);
-        deps.compile().then(
+        let compiling: Promise<unknown>;
+        try {
+          compiling = deps.compile();
+        } catch {
+          // Compiling threw before it could promise anything: draw the old way.
+          clearTimeout(timer);
+          release();
+          draw();
+          return true;
+        }
+        compiling.then(
           () => {
             clearTimeout(timer);
             release();
