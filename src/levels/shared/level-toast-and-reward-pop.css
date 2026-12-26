@@ -80,30 +80,21 @@
   }
 }
 
-@media (min-width: 1200px) and (max-height: 760px) {
-  .game-shell.in-level .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 88px);
-  }
-  .level-layer .reward-pop {
-    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
-  }
-}
-
-/* On a small tablet the question stands beside VLM's words or reaches up to them: the toast takes
-   their place here too, no wider than their card (level-panels-ipad-cards.css). The pop floats in
-   the free room between the zoom buttons and the progress. */
-@media (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px) {
+/* Held sideways on anything larger than a phone the leave button, the zoom buttons and the progress
+   share one line, VLM's words stand in the next, and the question may start right below or beside
+   them. The toast takes the place of the words, the pop the free room of the first line. */
+@media (orientation: landscape) and (min-width: 701px) and (max-width: 1000px) and (
+    min-height: 521px
+  ),
+  (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px),
+  (min-width: 1101px) and (max-width: 1199px) and (max-height: 559px),
+  (min-width: 1200px) and (max-height: 760px) {
   .game-shell.in-level .toast {
     top: calc(max(16px, env(safe-area-inset-top)) + 48px);
     left: 12px;
-    max-width: 560px;
+    max-width: calc(58vw - 40px);
     padding: 8px 14px;
     font-size: 14px;
-  }
-  .game-shell.in-level:has(.cave-guide, .market-guide, .workshop-guide, .garden-scene > svg) .toast,
-  .game-shell.in-level:has(.numberfort-scene > svg) .toast {
-    max-width: max(220px, calc(100vw - 828px));
-    font-size: 13px;
   }
   body:has(#toast:not([hidden])) .level-layer .valley-guide {
     visibility: hidden;
@@ -113,14 +104,38 @@
     left: 330px;
   }
 }
-
-/* In a lower window that is wider than a tablet the panel lies along the bottom, up to there. */
-@media (min-width: 1101px) and (max-width: 1199px) and (min-height: 451px) and (max-height: 559px) {
-  .game-shell.in-level .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 104px);
+/* In a narrow field VLM's words stand in that room themselves. */
+@media (orientation: landscape) and (min-width: 701px) and (max-width: 899px) and (
+    min-height: 521px
+  ) {
+  .level-layer:has(.field-speech) .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+    left: 16px;
   }
-  .level-layer .reward-pop {
-    top: calc(max(16px, env(safe-area-inset-top)) + 152px);
+}
+/* From this width on a column sum may stand right below the buttons, over the words: the toast goes up
+   between the buttons and the progress, and the pop meanwhile over the leave button. */
+@media (orientation: landscape) and (min-width: 761px) and (max-width: 999px) and (
+    min-height: 521px
+  ) {
+  .game-shell.in-level:has([data-keeps-answers]) .toast {
+    top: max(8px, env(safe-area-inset-top));
+    left: 318px;
+    max-width: calc(100vw - 549px);
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  body:has(#toast:not([hidden])) .level-layer:has([data-keeps-answers]) .reward-pop {
+    left: 16px;
+  }
+}
+/* Beside a panel with a picture: no wider than the card of the words (level-panels-ipad-cards.css). */
+@media (min-width: 1000px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px),
+  (min-width: 1200px) and (max-height: 760px) {
+  .game-shell.in-level:has(.cave-guide, .market-guide, .workshop-guide, .garden-scene > svg) .toast,
+  .game-shell.in-level:has(.numberfort-scene > svg) .toast {
+    max-width: max(220px, calc(100vw - 828px));
+    font-size: 13px;
   }
 }
 
@@ -128,7 +143,10 @@
 @media (orientation: landscape) and (max-height: 450px),
   (orientation: landscape) and (max-height: 520px) and (max-width: 1000px),
   (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
-  (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px) {
+  (orientation: landscape) and (min-width: 701px) and (max-width: 1000px) and (min-height: 521px),
+  (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px),
+  (min-width: 1101px) and (max-width: 1199px) and (max-height: 559px),
+  (min-width: 1200px) and (max-height: 760px) {
   body:has(#toast:not([hidden]))
     .level-layer
     :is(
@@ -140,10 +158,35 @@
       .forest-guide,
       .tower-guide,
       .city-guide,
-      .island-guide,
-      .look-guide,
       .field-speech
     ) {
     visibility: hidden;
+  }
+}
+
+/* An English question stands higher than a sum: right under VLM's card, or beside it on an iPad. The
+   toast ("Hôm nay bạn đã chơi phần này nhiều lần rồi…") takes the place of the card at every size. */
+body:has(#toast:not([hidden])) .level-layer :is(.island-guide, .look-guide) {
+  visibility: hidden;
+}
+@media (orientation: portrait) {
+  .game-shell.in-level:has(.english-panel--asking) .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+    padding: 8px 14px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1101px),
+  (orientation: landscape) and (min-width: 1000px) and (min-height: 560px),
+  (width: 1000px) and (min-height: 521px) {
+  .game-shell.in-level:has(.english-panel--asking) .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 60px);
+    left: max(16px, env(safe-area-inset-left));
+    max-width: 224px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 }
