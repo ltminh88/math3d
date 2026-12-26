@@ -92,7 +92,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
   screen.addEventListener(
     'pointerdown',
     (event: PointerEvent) => {
-      downAt = event.timeStamp;
+      // Beside a finger that lies still Safari can stamp this one with the time of that one.
+      downAt = event.isPrimary === false ? performance.now() : event.timeStamp;
     },
     true,
   );
