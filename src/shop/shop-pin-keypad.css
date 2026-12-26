@@ -64,7 +64,6 @@
   color: var(--ink);
   font-size: 24px;
   font-weight: 800;
-  touch-action: manipulation;
 }
 
 .pin-erase,

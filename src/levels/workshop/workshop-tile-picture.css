@@ -4,7 +4,6 @@
 .workshop-tile-picture {
   display: none;
   cursor: pointer;
-  touch-action: manipulation;
 }
 .ws-tile {
   fill: #fffaf0;

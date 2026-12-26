@@ -37,7 +37,6 @@
   padding: 6px 4px;
   font-size: 40px;
   font-weight: 700;
-  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;

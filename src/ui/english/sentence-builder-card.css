@@ -26,7 +26,6 @@
 .english-widget[data-kind="sentence-builder"] .english-bank .english-tile {
   min-height: 56px;
   font-size: 20px;
-  touch-action: manipulation;
 }
 
 .english-widget[data-kind="sentence-builder"] .english-slot .english-tile {
