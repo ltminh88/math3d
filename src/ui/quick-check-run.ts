@@ -28,6 +28,7 @@ import { closeDialog, openDialog } from './dialog';
 import { onDialogClosed } from './on-dialog-closed';
 import { commitDailyAnswers, connectedStore } from './progress-sync';
 import { showQuickCheckFinish } from './quick-check-finish';
+import { judgedLastProbe } from './quick-check-kept-finish';
 import { tq } from './quick-check-strings';
 import { installQuickCheckTestHook, removeQuickCheckTestHook } from './quick-check-test-hook';
 import { keepRunInHand } from './run-in-hand';
@@ -99,15 +100,14 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // pick (firstTry): a bug pick followed by the right answer still shows the
   // bug, so it counts as wrong for the walk even though the item is solved.
   run.batch.recordQuestion(outcome, { xp: 0, coins: 0 });
-  keepRunInHand(run.batch.soFar());
   run.lastFirstTry = outcome.firstTry;
   if (outcome.correct) run.correctCount += 1;
+  const { pending, finish } = judgedLastProbe(run.walk, outcome.firstTry, run.batch.size);
+  keepRunInHand(run.batch.soFar(), finish);
   // Not done yet (no stamp for this child, so the button stays): only the probes not shown yet are
   // saved, so the next check goes on from here, however this one ends.
   appSettings.update(
-    quickCheckPatch(appSettings.get(), run.store.getSnapshot().profile, {
-      pending: run.walk.unchecked().map((p) => p.id),
-    }),
+    quickCheckPatch(appSettings.get(), run.store.getSnapshot().profile, { pending }),
   );
 };
 
@@ -154,6 +154,9 @@ async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
+  // Closed after a wrong last probe without asking for the results: the walk
+  // has not judged it yet, and it belongs in pending like any other.
+  if (walk.shown >= QUICK_CHECK_MAX_ITEMS) walk.next(run.lastFirstTry);
   const unchecked = walk.unchecked();
   await commitDailyAnswers(batch.finish());
   // The check is done: stamp the time and save the probes it could not fit,

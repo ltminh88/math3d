@@ -3,12 +3,20 @@
 // question counts and pays what it paid then. A run that had been played to its end keeps its stage
 // and the first-completion bonus too.
 import { defineStrings } from '../i18n/i18n';
+import { DAILY_FINISH_COINS } from '../learning/daily-streak';
 import type { SessionDelta } from '../learning/learning-types';
-import type { SessionResult } from '../learning/session-recorder';
 import { firstCompletionBonus } from '../levels/shared/level-run-result';
+import { appSettings } from '../store/app-settings';
 import type { GameStore } from '../store/game-store-api';
+import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { PendingSessionCommits } from './pending-session-commits';
-import { forgetRunInHand, runsInHand, unlessPlayed } from './run-in-hand';
+import {
+  forgetRunInHand,
+  type KeptRun,
+  keepRunInHand,
+  runsInHand,
+  unlessPlayed,
+} from './run-in-hand';
 
 const tl = defineStrings('runsLeftBehind', {
   vi: {
@@ -51,7 +59,7 @@ export function savedRunsNote(profileId: string): string | undefined {
   return parts.length > 0 ? tl('savedWith', { earned: parts.join(', ') }) : tl('saved');
 }
 
-async function writeRun(store: GameStore, run: SessionResult): Promise<void> {
+async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
   const commits = new PendingSessionCommits();
   commits.push({
     session: run,
@@ -60,6 +68,31 @@ async function writeRun(store: GameStore, run: SessionResult): Promise<void> {
   });
   const refused = await commits.commitAll(store);
   if (refused) throw refused;
+  // The set was answered to its end: its finish counts too, for its own day
+  // (a day already counted pays nothing again), and a finished quick check
+  // gets its stamp. Either failing keeps the record for the next start; the
+  // answers themselves are already in and pay once by their batch id.
+  const { finish } = run;
+  if (!finish) return;
+  try {
+    if ('dailyDay' in finish) {
+      const { counted } = await store.commitDailyRun(finish.dailyDay);
+      if (counted) addEarned(run.delta.profileId, { xp: 0, coins: DAILY_FINISH_COINS });
+    } else {
+      const profile = store.getSnapshot().profile;
+      const settings = appSettings.get();
+      if ((quickCheckStateOf(settings, profile).at ?? 0) < finish.quickCheckAt)
+        appSettings.update(
+          quickCheckPatch(settings, profile, {
+            at: finish.quickCheckAt,
+            pending: finish.pending,
+          }),
+        );
+    }
+  } catch (err) {
+    keepRunInHand(run, finish);
+    throw err;
+  }
 }
 
 /**
