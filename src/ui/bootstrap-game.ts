@@ -2,6 +2,7 @@
 // world (synchronously, as the original: world text signs and Math.random order depend on it),
 // then opens the store and hydrates progress (store-boot.ts). Without WebGL the loading card
 // turns into a "could not open the 3D world" notice.
+import { countTapsBesideARestingFinger } from '../core/input/tap-beside-a-resting-finger';
 import { initLanguage } from '../i18n/i18n';
 import { translateDomTree } from '../i18n/legacy-translator';
 import { translatePaddedTextNodes } from '../i18n/translate-padded-text-nodes';
@@ -45,6 +46,7 @@ function wireControls(): void {
   wireSettingsAndToolbar();
   wireMapOverlay();
   wireKeyboardAndJoystick();
+  countTapsBesideARestingFinger(document);
 }
 
 function startWorld(): void {
