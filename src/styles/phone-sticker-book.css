@@ -10,30 +10,39 @@
     padding-right: 56px;
   }
   #dialog:has(.sticker-tabs) .dialog-eyebrow {
+    margin-bottom: 0;
     font-size: 13px;
+    line-height: 1.1;
   }
   #dialog:has(.sticker-tabs) h2 {
-    font-size: 20px;
+    font-size: 18px;
+    line-height: 1.1;
   }
   #dialog .sticker-tabs {
     gap: 4px;
-    margin: 2px 0 4px;
+    margin: 2px 0 2px;
   }
   #dialog .sticker-tabs button {
     padding: 6px 8px;
     font-size: 13px;
   }
   #dialog .sticker-count {
-    margin: 0 0 4px;
-    font-size: 15px;
+    margin: 0 0 2px;
+    font-size: 13px;
     line-height: 1.1;
   }
+  /* Later pages name their stickers in two lines; at the old sizes such a
+     sticker stood 90 px tall and its first row was cut by up to 24 px. */
   #dialog .sticker-emoji {
-    font-size: 22px;
+    font-size: 16px;
   }
   #dialog .sticker {
     min-height: 64px;
-    padding: 6px 4px;
+    gap: 2px;
+    padding: 3px 4px;
+  }
+  #dialog .sticker-name {
+    line-height: 1.15;
   }
   #dialog .sticker-detail {
     margin-top: 8px;

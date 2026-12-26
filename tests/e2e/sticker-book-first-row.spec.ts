@@ -35,12 +35,22 @@ async function measure(page: Page): Promise<string[]> {
     const firstRow = stickers.filter(
       (s) => Math.abs(s.getBoundingClientRect().top - firstTop) <= 2,
     );
+    const head = ['.dialog-eyebrow', 'h2', '.sticker-tabs', '.sticker-count', '.sticker-grid']
+      .map((selector) => {
+        const el = dialog.querySelector(selector)?.getBoundingClientRect();
+        return el ? `${selector} ${Math.round(el.top)}..${Math.round(el.bottom)}` : selector;
+      })
+      .join(', ');
+    let headSaid = false;
     for (const sticker of firstRow) {
       const r = sticker.getBoundingClientRect();
-      if (r.top < contentBox.top - 1 || r.bottom > contentBox.bottom + 1)
+      if (r.top < contentBox.top - 1 || r.bottom > contentBox.bottom + 1) {
+        if (!headSaid) problems.push(`head: ${head}`);
+        headSaid = true;
         problems.push(
           `first-row sticker ${Math.round(r.top)}..${Math.round(r.bottom)} outside dialog content ${Math.round(contentBox.top)}..${Math.round(contentBox.bottom)}`,
         );
+      }
       if (r.bottom > dialogBox.bottom + 1)
         problems.push(`first-row sticker past dialog bottom ${Math.round(dialogBox.bottom)}`);
     }
@@ -127,8 +137,23 @@ test('the sticker book opens on a whole first row on sideways phones', async ({ 
     await page.evaluate(() => window.__game?.openStickerBook());
     await waitDialogSettled(page);
     await page.waitForTimeout(300);
-    for (const problem of await measure(page))
-      failures.push(`${frame.width}x${frame.height}: ${problem}`);
+    // Every topic page, not just the first: a later page's head can stand
+    // taller and cut its first row while page one fits.
+    const topics = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.sticker-tabs [data-topic]')].map(
+        (tab) => tab.dataset.topic ?? '',
+      ),
+    );
+    for (const topic of topics) {
+      await page.evaluate((t) => {
+        (
+          document.querySelector(`.sticker-tabs [data-topic="${t}"]`) as HTMLElement | null
+        )?.click();
+      }, topic);
+      await page.waitForTimeout(150);
+      for (const problem of await measure(page))
+        failures.push(`${frame.width}x${frame.height} ${topic}: ${problem}`);
+    }
     await page.evaluate(() => {
       const dialog = document.querySelector('#dialog') as HTMLDialogElement | null;
       dialog?.close();
