@@ -1,5 +1,11 @@
 # Project changelog
 
+## 2026-12-26 — Fences whose longer side looks longer
+
+- In the workshop's perimeter questions every triangle and every four-sided fence was one and the
+  same drawing, so a side of 18 m could look shorter than one of 8 m. Each fence is drawn from its
+  own numbers now: a larger number is a longer side, equal numbers are equal sides.
+
 ## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
 
 - VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
