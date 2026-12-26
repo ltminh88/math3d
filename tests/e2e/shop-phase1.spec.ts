@@ -4,6 +4,7 @@
 // mesh, as the shop HUD test budgets). Coins are seeded through a legacy v1 save,
 // like the shop-purchase spec.
 import { type Page, test } from '@playwright/test';
+import { formatNumber } from '../../src/numbers/numbers-format';
 import {
   expect,
   SLOW_TEST_MS,
@@ -65,7 +66,7 @@ async function startWithCoins(page: Page, coins: number): Promise<void> {
   await page.goto('/');
   await waitForStoreBoot(page);
   await page.waitForFunction(() => '__game' in window);
-  await expect(page.locator('#coins')).toHaveText(String(coins));
+  await expect(page.locator('#coins')).toHaveText(formatNumber(coins));
   await page.locator('#play').click();
   await expect(page.locator('body')).toHaveClass(/playing/);
 }
