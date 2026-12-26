@@ -179,10 +179,6 @@
     font-size: 13px;
     line-height: 1.25;
   }
-}
-
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-np-lines {
     gap: 0;
   }
@@ -203,10 +199,6 @@
     .english-hint {
     display: none;
   }
-}
-
-@media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-widget[data-kind="number-pictures"] {
     gap: 4px;
   }

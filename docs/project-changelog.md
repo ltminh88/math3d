@@ -57,8 +57,8 @@
   child walks past the other signs, and makes room for them once the child stands still.
 - The "!" over that sign, which tells the child that VLM has something for them, stays in sight too:
   the card above it used to cut it.
-- The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
-  and no sticker was in sight until the child scrolled.
+- The sticker book opens on a whole row of stickers, each with its picture at full size. Its title
+  and tabs filled the screen before, and no sticker was in sight until the child scrolled.
 - The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a
   meaning that takes one line more still fits.
 
