@@ -26,6 +26,8 @@ const WINDOWS = [
   { width: 748, height: 670 },
   { width: 795, height: 760 },
   { width: 981, height: 950 },
+  // The 11-inch one with the game installed.
+  { width: 782, height: 820 },
 ];
 /** Where the buttons are pressed; the windows above are only looked at. */
 const PRESSED_IN = { width: 1194, height: 834 };
@@ -71,11 +73,15 @@ function faultsInPage(answered: boolean): string[] {
   const run = document.querySelector('.english-run') as HTMLElement;
   const item = run.querySelector('.english-run__item') as HTMLElement;
   const faults: string[] = [];
-  const boxes = { panel: run.parentElement as HTMLElement, run, item };
+  const boxes = { panel: run.parentElement as HTMLElement, run, item } as Record<string, Element>;
+  // A board may keep a box of its own that cuts off what is too wide for it: the letter grid does.
+  for (const box of item.querySelectorAll('*'))
+    if (/auto|scroll/.test(getComputedStyle(box).overflow)) boxes[box.className] = box;
   for (const [name, box] of Object.entries(boxes)) {
     const down = box.scrollHeight - box.clientHeight;
+    const across = box.scrollWidth - box.clientWidth;
     if (down > 1) faults.push(`the ${name} scrolls ${down} px`);
-    if (box.scrollWidth - box.clientWidth > 1) faults.push(`the ${name} scrolls sideways`);
+    if (across > 1) faults.push(`the ${name} scrolls ${across} px sideways`);
   }
   const shown = [...run.querySelectorAll<HTMLElement>('*')].filter(
     (el) => el.checkVisibility() && el.getBoundingClientRect().width > 0,
@@ -156,8 +162,13 @@ for (const lang of ['vi', 'en'])
         await look('asked');
         const hint = page.locator('.english-hint');
         const next = page.locator('.english-next');
+        let opened = 0;
         for (let rung = 1; rung <= 3; rung += 1)
-          if ((await hint.isVisible()) && (await hint.isEnabled())) await press(hint);
+          if ((await hint.isVisible()) && (await hint.isEnabled())) {
+            await press(hint);
+            opened += 1;
+          }
+        expect(opened > 0, `${slot.kind}: a hint opened`).toBe(slot.kind !== 'true-false');
         if (!(await next.isVisible())) await look('with its hints');
         // A hint may have joined a pair or taken an answer away: the same question once more.
         await ask();

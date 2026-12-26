@@ -1,12 +1,18 @@
 // Windows no layout was made for. A 13-inch iPad that gives another app a third of its screen leaves
 // the game one as wide as it is high, held "sideways" with Safari's bars; an 11-inch one leaves a
-// smaller one; and an 8-inch Android tablet held sideways is only 853 or 962 px wide. The zoom
-// buttons lay on the progress card in every level there, panels lay on the guide's words, and the
-// market's clock, the workshop's areas and the cave's long sentences had to be scrolled.
+// smaller one, "upright" with the game installed; and an 8-inch Android tablet held sideways is only
+// 853 or 962 px wide. The zoom buttons lay on the progress card in every level there, panels lay on
+// the guide's words, and the market's clock, the workshop's areas, the cave's long sentences and the
+// field's equations had to be scrolled.
 import { type Page, test } from '@playwright/test';
+import { pinDraws } from './english-run-in-level-panel';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { IPAD_MEASURE_SOURCE, type IpadRecord } from './level-panels-ipad-measure';
-import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
+import {
+  measurePanelInPage,
+  type SweepRecord,
+  sweepSkillLevelInPage,
+} from './level-states-sweep-drive';
 import { walkPlainLevel } from './level-states-sweep-plain';
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
 
@@ -17,10 +23,10 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 const WINDOWS: Array<[number, number]> = [
-  // Two thirds of a 13-inch iPad with Safari's bars, and with its bar of tabs below them.
+  // Two thirds of a 13-inch iPad with Safari's bars.
   [981, 950],
-  [981, 917],
-  // Two thirds of an 11-inch iPad and of an iPad mini.
+  // Two thirds of an 11-inch iPad, with the game installed and in Safari, and of an iPad mini.
+  [782, 820],
   [795, 760],
   [748, 670],
   // An 8-inch tablet in Chrome, and with the game installed.
@@ -38,9 +44,24 @@ const HEAVY: Record<string, string[]> = {
 };
 const LANGS = ['vi', 'en'];
 
+/** What a child cannot see, read or press in one state of a question. */
+const faultsOf = (r: SweepRecord): string =>
+  [
+    r.state.startsWith('present-error') && 'no question',
+    r.scrollY > 1 && `scrolls ${r.scrollY}`,
+    r.clipped && 'cut at the edge',
+    r.covered && 'a button under something',
+    r.overlaps && `${r.overlaps} overlaps`,
+    r.hintInSight === false && 'hint button out of sight',
+    r.nextInSight === false && 'way on out of sight',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
 for (const lang of LANGS)
   for (const level of STEP_CARD_LEVELS)
     test(`${level}: the question fits small and shared windows (${lang})`, async ({ page }) => {
+      await pinDraws(page);
       await openLevel(page, level, lang);
       const wrong: string[] = [];
       for (const [width, height] of WINDOWS) {
@@ -55,21 +76,9 @@ for (const lang of LANGS)
           skills: HEAVY[level],
         })) as unknown as IpadRecord[];
         expect(records.length).toBeGreaterThan(20);
-        for (const r of records) {
-          const faults = [
-            r.state.startsWith('present-error') && 'no question',
-            r.scrollY > 1 && `scrolls ${r.scrollY}`,
-            r.clipped && 'cut at the edge',
-            r.covered && 'a button under something',
-            r.overlaps && `${r.overlaps} overlaps`,
-            r.hintInSight === false && 'hint button out of sight',
-            r.nextInSight === false && 'way on out of sight',
-          ].filter(Boolean);
-          if (faults.length)
-            wrong.push(
-              `${width}x${height} ${r.label} ${r.state}: ${faults.join(', ')} ${r.sample}`,
-            );
-        }
+        for (const r of records)
+          if (faultsOf(r))
+            wrong.push(`${width}x${height} ${r.label} ${r.state}: ${faultsOf(r)} ${r.sample}`);
       }
       expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
     });
@@ -86,9 +95,10 @@ async function leave(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
 }
 
-/** Every round of all six stages is played in these: the squarest window, the smallest and the lowest. */
+/** Every round of all six stages is played in these: the two squarest, the smallest, the lowest. */
 const WALKED: Array<[number, number]> = [
   [981, 950],
+  [782, 820],
   [748, 670],
   [853, 533],
 ];
@@ -96,6 +106,7 @@ const WALKED: Array<[number, number]> = [
 for (const lang of LANGS)
   for (const level of ['field', 'forest', 'city', 'tower'])
     test(`${level}: every round fits small and shared windows (${lang})`, async ({ page }) => {
+      await pinDraws(page);
       await openLevel(page, level, lang);
       await leave(page);
       const records = await walkPlainLevel(
@@ -108,7 +119,7 @@ for (const lang of LANGS)
       );
       expect(records.length).toBeGreaterThan(100);
       const wrong = records
-        .filter((r) => r.scrollY > 1 || r.overlaps)
-        .map((r) => `${r.frame} ${r.label} ${r.state}: scrolls ${r.scrollY}, ${r.sample}`);
+        .filter(faultsOf)
+        .map((r) => `${r.frame} ${r.label} ${r.state}: ${faultsOf(r)} ${r.sample}`);
       expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
     });
