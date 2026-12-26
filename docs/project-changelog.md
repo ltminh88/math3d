@@ -31,8 +31,8 @@
   challenge rounds.
 - The garden's hints for a product or a sum say how to work out this very step: what 9 x 4 means,
   one group of 9 less, the row 9, 18, 27, ?; tens for 3 x 20, two parts for 2 x 26, counting on for
-  6 + 3, the columns of 34 + 28. They used to repeat the sum or the step before. An open hint closes
-  when the question is done.
+  6 + 3, the next number for 9 + 1, the columns of 34 + 28. They used to repeat the sum or the step
+  before. An open hint closes when the question is done.
 - One wrong digit in a column sum gets a remark about its own column, and about the 1 that was
   carried or lent when the digit is off by just that. It used to say "set the whole sum out again".
 - The line over the right-angle questions in the valley says what a tap does: it tests a corner,
@@ -43,8 +43,8 @@
 - The number keys keep their place when the display above them fills: with the first digit, or a
   wrong number struck through, they moved down by 4 to 12 px in most levels.
 - A notice ("you have played this part many times today…") and the "+2 XP" leave the question alone
-  on every screen held sideways, and in the English levels at every size, iPads included. They lay
-  across the heading, the picture, or on low screens across "8 x 2 = ?".
+  on phones and tablets held sideways and on computers, and in the English levels at every size.
+  They lay across the heading, the picture, or on low screens across "8 x 2 = ?".
 - Two windows open at once: a run that got its last answer in the other window just before that one
   closed is saved whole, with its day; and what a finished set is worth never goes to another child
   whom the other window brought in meanwhile, with a save code or a new start.

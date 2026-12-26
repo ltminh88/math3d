@@ -65,6 +65,7 @@ describe('the hints of the step in hand', () => {
       'Đếm từng bước: 7, 8, 9, ?',
     ]);
     expect(all.get('2 + 6')?.hints[2]).toBe('Đếm từng bước: 6, 7, ?');
+    expect(all.get('9 + 1')?.hints[2]).toBe('Số liền sau của 9 là số nào?');
     expect(all.get('10 + 20')?.hints[2]).toBe('Nghĩ: 1 chục cộng 2 chục là mấy chục?');
     expect(all.get('30 + 6')?.hints[2]).toBe('Bắt đầu ở hàng đơn vị: 0 + 6 bằng mấy?');
   });
@@ -81,6 +82,7 @@ describe('the hints of the step in hand', () => {
         expect(hint, 'the question, copied').not.toContain(`${part} = ?`);
         // "lấy 9 4 lần" was read as ninety-four times.
         expect(hint, 'two numbers side by side').not.toMatch(/\d \d/);
+        expect(hint, 'a row of one number shows no step').not.toMatch(/: \d+, \?/);
         const told = (hint.match(/\d+/g) ?? []).filter((n) => !asked.includes(n));
         expect(told, hint).not.toContain(String(answer));
       }
