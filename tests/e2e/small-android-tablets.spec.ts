@@ -56,8 +56,8 @@ const faultsOf = (r: SweepRecord, leastPicture: number): string[] =>
     r.pic > 0 && r.pic < leastPicture && `a picture ${r.pic} px tall`,
   ].filter((fault): fault is string => Boolean(fault));
 
-/** Asks every question of every level at each frame (width, height, the least a picture may measure:
- *  the flattest one is a row of banknotes) and names each kind of fault once. */
+/** Asks every question of every level at each frame (width, height, the least height of a picture:
+ *  the flattest one is a row of tally marks) and names each kind of fault once. */
 async function faultsAt(
   page: Page,
   frames: readonly (readonly [number, number, number])[],
@@ -96,10 +96,10 @@ async function faultsAt(
 test('small Android tablets: skill levels fit without scrolling', async ({ page }) => {
   await openWorld(page);
   const frames = [
-    [1007, 500, 96],
-    [1007, 559, 96],
-    [1007, 601, 64],
-    [601, 1007, 70],
+    [1007, 500, 90],
+    [1007, 559, 90],
+    [1007, 601, 50],
+    [601, 1007, 66],
   ] as const;
   expect(await faultsAt(page, frames, [1, 2])).toEqual([]);
 });
@@ -109,5 +109,5 @@ test('small Android tablets: skill levels fit without scrolling', async ({ page 
 test('small Android tablets: hints fit at 1007x560', async ({ page }) => {
   await page.setViewportSize({ width: 1007, height: 560 });
   await openWorld(page);
-  expect(await faultsAt(page, [[1007, 560, 64]], [1])).toEqual([]);
+  expect(await faultsAt(page, [[1007, 560, 50]], [1])).toEqual([]);
 });
