@@ -65,7 +65,9 @@ export class PendingSessionCommits {
         refused = err;
         landed = false;
       }
-      await next.finish?.(s);
+      // The child may have been switched in another window meanwhile: the finish is worth something
+      // only to the one who played.
+      if (next.finish && s.getSnapshot().profile.id === base.profileId) await next.finish(s);
       this.items.shift();
       forgetRunInHand(base.batchId);
       if (landed) next.onCommitted?.(delta);
