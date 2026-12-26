@@ -24,9 +24,10 @@
   brought the game back. A pinch on a laptop's trackpad did the same. Both leave the page alone now;
   in a level two fingers still move the camera, and one finger scrolls what scrolls.
 - A tap did nothing while another finger rested on the glass: a thumb that holds the tablet, a thumb
-  on the walking stick. Answers, number keys and gates hear the other hand now, once per tap, and so
-  do the things in a level's scene while the thumb lies on the question. A finger that scrolls or
-  draws beside the thumb still chooses nothing.
+  on the walking stick. Answers, number keys and gates hear the other hand now, once per tap, also
+  while a question scrolls on to its next step, and so do the things in a level's scene while the
+  thumb lies on the question. A finger that scrolls or draws beside the thumb, or that stops a list
+  gliding on, still chooses nothing.
 - A finger resting under a word while reading no longer marks it, nor brings up "Copy, Look up".
 - The letters in the field for a save code are larger; an iPhone enlarged the page to it before.
 
