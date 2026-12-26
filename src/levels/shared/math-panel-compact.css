@@ -178,7 +178,7 @@
    wrong-answer explanation both show at 360x740 (64 px), or in an upright window beside another
    app (782x820). Let it grow up to the speech card instead; landscape keeps the side column. */
 @media (max-height: 799px) and (max-aspect-ratio: 21 / 20),
-  (orientation: portrait) and (min-width: 701px) and (max-width: 999px) and (max-height: 899px) {
+  (max-aspect-ratio: 21 / 20) and (min-width: 701px) and (max-width: 999px) and (max-height: 899px) {
   .level-layer .field-panel {
     max-height: calc(100% - 196px);
   }

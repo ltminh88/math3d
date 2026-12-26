@@ -25,8 +25,9 @@ test.beforeEach(({ page: _page }, info) => {
 const WINDOWS: Array<[number, number]> = [
   // Two thirds of a 13-inch iPad with Safari's bars.
   [981, 950],
-  // Two thirds of an 11-inch iPad, with the game installed and in Safari, and of an iPad mini.
-  [782, 820],
+  // Two thirds of an 11-inch iPad, with the game installed (under the status bar) and in Safari,
+  // and of an iPad mini.
+  [782, 796],
   [795, 760],
   [748, 670],
   // An 8-inch tablet in Chrome, and with the game installed.
@@ -39,7 +40,13 @@ const HEAVY: Record<string, string[]> = {
   cave: ['choose-all-correct', 'wp-times-compare', 'meas-perimeter-rect'],
   market: ['clock-read-5min', 'clock-read-minute', 'money-pick-notes', 'time-set-clock'],
   numberfort: ['num-place-value-10000', 'num-sequence-1000', 'num-order-100000'],
-  workshop: ['meas-area-square', 'meas-area-equal', 'meas-area-count', 'meas-perimeter-rect'],
+  workshop: [
+    'meas-area-square',
+    'meas-area-equal',
+    'meas-area-count',
+    'meas-perimeter-rect',
+    'meas-len-ladder',
+  ],
   valley: ['geo-midpoint', 'geo-circle-parts', 'geo-right-angle', 'geo-shape-classify'],
 };
 const LANGS = ['vi', 'en'];

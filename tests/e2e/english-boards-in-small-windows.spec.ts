@@ -1,13 +1,15 @@
 // Every English board in windows no layout was made for: an 8-inch tablet held sideways, and what an
 // iPad leaves the game beside another app. Phones and whole iPads: english-safari-frames.spec.ts.
 // Boards scrolled there by up to 200 px, a hint pushed the check button below the edge, and pictures
-// lay under it. Each board is looked at as asked, with its hints open, and answered. The cards around
-// it stand apart, and so does the notice that takes the place of VLM's words for four seconds.
+// lay under it. Each board is looked at as asked, with its hints open, after a wrong answer and once
+// answered. The cards around it stand apart, and so does the notice that takes the place of VLM's
+// words for four seconds.
 import { type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
+import { kindTraits } from '../../src/ui/english/english-kind-traits';
 import { overlapFaults } from './english-overlap-measure';
 import { askInLevelPanel, enterLookLevel, pinDraws } from './english-run-in-level-panel';
-import { answerRight } from './island-run-play-helpers';
+import { answerRight, answerWrongGrid } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { currentAnswer } from './look-wb-variants-helpers';
 import { answerWorkbookRight } from './phone-landscape-tap-checks';
@@ -28,8 +30,9 @@ const WINDOWS = [
   { width: 748, height: 670 },
   { width: 795, height: 760 },
   { width: 981, height: 950 },
-  // The 11-inch one with the game installed.
+  // The 11-inch one with the game installed, with and without a status bar above it.
   { width: 782, height: 820 },
+  { width: 782, height: 796 },
 ];
 /** Where the buttons are pressed; the windows above are only looked at. */
 const PRESSED_IN = { width: 1194, height: 834 };
@@ -147,7 +150,7 @@ for (const lang of ['vi', 'en'])
           for (const size of WINDOWS) {
             await page.setViewportSize(size);
             const faults = [
-              ...(await page.evaluate(faultsInPage, state === 'answered')),
+              ...(await page.evaluate(faultsInPage, /^answered(?! wrong)/.test(state))),
               ...(await overlapFaults(page)),
             ];
             for (const fault of faults)
@@ -170,10 +173,16 @@ for (const lang of ['vi', 'en'])
             await press(hint);
             opened += 1;
           }
-        expect(opened > 0, `${slot.kind}: a hint opened`).toBe(slot.kind !== 'true-false');
-        if (!(await next.isVisible())) await look('with its hints');
+        // Where any miss costs the coins the game gives no hints.
+        const helped = !kindTraits(slot.kind).anyMissPaysNothing;
+        expect(opened > 0, `${slot.kind}: a hint opened`).toBe(helped);
+        await look((await next.isVisible()) ? 'answered by its hints' : 'with its hints');
         // A hint may have joined a pair or taken an answer away: the same question once more.
         await ask();
+        if (await answerWrongGrid(page, true)) {
+          await look('answered wrong');
+          await ask();
+        }
         await answer(page, press);
         await look('answered');
       }
