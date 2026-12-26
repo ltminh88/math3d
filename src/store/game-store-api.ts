@@ -67,9 +67,10 @@ export interface GameStore {
   /**
    * Records that `key` (a stage, a lesson or the daily set; see learning/replay-pay.ts) was
    * played on local day `day`. Day-local state: a new day starts an empty set, and it never
-   * goes into the outbox or a save code.
+   * goes into the outbox or a save code. Resolves to how many plays of the key are now
+   * recorded that day.
    */
-  markPlayedToday(key: string, day: number): Promise<void>;
+  markPlayedToday(key: string, day: number): Promise<number>;
   /** Marks a level's quest as accepted (first call wins). */
   acceptLevel(levelId: string): Promise<void>;
   /**

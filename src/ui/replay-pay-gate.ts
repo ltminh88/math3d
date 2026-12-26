@@ -12,7 +12,7 @@ import {
 import type { GameStore } from '../store/game-store-api';
 
 export interface ReplayPayGate {
-  /** This run's pay tier, fixed when the run opened. */
+  /** This run's pay tier: set when the run opened, may drop after its first answer. */
   readonly tier: ReplayPayTier;
   /** This run pays half: the same key was already played once today. */
   readonly half: boolean;
@@ -28,21 +28,44 @@ export function openReplayPayGate(
   now: () => number = Date.now,
 ): ReplayPayGate {
   const day = dayNumber(now());
-  const tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
+  let tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
   setRunReplayTier(tier);
   let marked = false;
+  let ended = false;
+  const rank: Record<ReplayPayTier, number> = { full: 0, half: 1, none: 2 };
   return {
-    tier,
-    half: tier === 'half',
+    get tier() {
+      return tier;
+    },
+    get half() {
+      return tier === 'half';
+    },
     async played() {
       if (marked) return;
       marked = true;
       try {
-        await store.markPlayedToday(key, day);
+        // The mark is written in a transaction that reads the stored record
+        // fresh, so its count includes a play another window recorded after
+        // this run opened. If that makes this run a later play than the tier
+        // assumed, drop the tier for the rest of the run: only the first
+        // answer can still have paid at the old tier.
+        const plays = await store.markPlayedToday(key, day);
+        // After end() the shared tier belongs to whatever runs next; a late
+        // result must not touch it. The tier only drops, never rises (a run
+        // opened before midnight can read back a new day's empty count).
+        if (ended || !Number.isFinite(plays)) return;
+        const actual = replayTierForPlays(Math.max(0, plays - 1));
+        if (rank[actual] > rank[tier]) {
+          tier = actual;
+          setRunReplayTier(tier);
+        }
       } catch (err) {
         console.error('Saving the played-today mark failed', err);
       }
     },
-    end: () => setRunReplayTier('full'),
+    end() {
+      ended = true;
+      setRunReplayTier('full');
+    },
   };
 }

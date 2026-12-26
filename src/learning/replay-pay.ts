@@ -72,8 +72,9 @@ export function replayTierForPlays(playsBefore: number): ReplayPayTier {
 
 // The pay tier of the one run on screen (a level run or a practice dialog run; they never
 // overlap). Every reward of the run goes through questionReward, so its pops, its celebration
-// card, its recorder and its wallet all read this one tier. The tier is fixed when the run
-// opens, from the plays recorded before it.
+// card, its recorder and its wallet all read this one tier. The tier is set when the run
+// opens, from the plays recorded before it, and may drop after the first answer when the
+// stored mark shows another window played the same key meanwhile (replay-pay-gate.ts).
 let runTier: ReplayPayTier = 'full';
 
 export function setRunReplayTier(tier: ReplayPayTier): void {
