@@ -103,6 +103,7 @@ function practiceStepInPage({ hookName }) {
   const click = (el) => el?.click();
   const state = hook?.state();
   if (!state || state.index >= state.total) return 'done';
+  if (content.querySelector('.english-widget')) return 'english';
   const steps = hook.steps();
   if (!steps) {
     const eq = content.querySelector('.equation')?.textContent.trim() ?? '';
@@ -200,6 +201,7 @@ export async function playPractice(page, which) {
     const r = await page.evaluate(practiceStepInPage, { hookName });
     if (r === 'done') break;
     if (String(r).startsWith('quiz-unparsed')) throw new Error(r);
+    if (r === 'english') await page.evaluate(englishActInPage, true);
     await sleep(250);
     await page.evaluate(() => {
       (document.querySelector('#dialog-content #next-question') ??
