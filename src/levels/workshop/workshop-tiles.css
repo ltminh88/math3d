@@ -29,7 +29,6 @@
   padding: 0;
   border: 2px dashed #c9a77c;
   background: #fffaf0;
-  touch-action: manipulation;
 }
 .ws-cell.tiled {
   border: 2px solid #9c5a3c;

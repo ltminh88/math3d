@@ -50,16 +50,36 @@ export function createStepWidget(
         maxDigits: 6,
         signal: host.signal,
         onSubmit: (value) => {
+          const before = host.currentStep();
           submit(value);
-          pad.clear();
+          if (host.currentStep() === before) pad.markTried(value);
+          else pad.clear();
         },
       },
       doc,
     );
     return pad;
   }
-  if (step.kind === 'choice') return createChoiceButtons(choices(step), (c) => submit(c.id), doc);
-  if (step.kind === 'verdict') return createVerdictButtons((v) => submit(v), doc);
+  if (step.kind === 'choice') {
+    const widget = createChoiceButtons(
+      choices(step),
+      (c) => {
+        const before = host.currentStep();
+        submit(c.id);
+        if (host.currentStep() === before) widget.markWrong(c.id);
+      },
+      doc,
+    );
+    return widget;
+  }
+  if (step.kind === 'verdict') {
+    const widget = createVerdictButtons((v) => {
+      const before = host.currentStep();
+      submit(v);
+      if (host.currentStep() === before) widget.markWrong(v);
+    }, doc);
+    return widget;
+  }
   if (step.kind === 'set-clock')
     return createClockSetter(
       { snapMinutes: step.snapMinutes, onDone: (setting) => submit(setting) },

@@ -147,6 +147,7 @@ export class GardenRoundController {
     const reward = this.tally.add(result.outcome);
     const correct = result.outcome.correct;
     const text = this.gs(correct ? 'correct' : 'revealed');
+    this.panel.clearHint();
     this.panel.setFeedback(text, correct ? 'success' : 'gentle');
     if (reward.xp > 0) {
       this.panel.popReward(this.gs('reward', { xp: reward.xp }), this.ctx.disposer.signal);

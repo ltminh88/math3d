@@ -1,0 +1,32 @@
+/* The start menu on a phone too low for the card and the top bar: the logo lay on the card's own
+   title, which says the same name, and the buttons on the line above it. */
+@media (max-height: 430px) and (orientation: landscape) {
+  body:not(.playing) .brand {
+    visibility: hidden;
+  }
+}
+@media (max-width: 700px) and (max-height: 600px) and (orientation: portrait) {
+  body:not(.playing) .brand,
+  .welcome .chapter {
+    visibility: hidden;
+  }
+}
+/* The narrowest phones: the end of the title reached under the first round button. */
+@media (max-width: 340px) and (max-height: 600px) and (orientation: portrait) {
+  .welcome h1 {
+    font-size: 36px;
+  }
+}
+
+/* An iPhone held sideways under Safari's bars: the card was 18 px higher than the screen. */
+@media (max-height: 345px) and (orientation: landscape) {
+  .welcome {
+    padding-block: 8px;
+  }
+  .welcome h1 {
+    font-size: 28px;
+  }
+  .welcome > p {
+    line-height: 1.3;
+  }
+}

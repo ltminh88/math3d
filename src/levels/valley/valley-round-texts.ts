@@ -11,9 +11,14 @@ const ACTION_PROMPT = {
   lift: 'actLift',
 } as const;
 
-/** Answer prompt: board taps also choose the card's options when the figures are lettered. */
+/**
+ * Answer prompt: a board tap chooses a lettered shape or block like its card does, but lays the
+ * ê-ke on a lettered corner, which only the card chooses.
+ */
 export function answerPrompt(vs: ValleyStrings, round: ValleyRound): string {
-  return vs(round.layout.targets.some((t) => t.option) ? 'tapShapes' : 'answerNow');
+  const lettered = round.layout.targets.find((t) => t.option);
+  if (!lettered) return vs('answerNow');
+  return vs(lettered.kind === 'corner' ? 'testCorners' : 'tapShapes');
 }
 
 /** The round's opening line: its action, or the answer prompt when it has none. */

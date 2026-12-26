@@ -4,8 +4,8 @@
    stands in two columns instead, as on phone landscape: the picture, or the
    story when there is no picture, on the left and the steps on the right.
    Words keep the size they have on taller frames; English has its own sheets.
-   The lowest iPads (1133x670, 1024x694 under Safari's bars) hold every question
-   in one column and keep it. */
+   The lowest iPads (1133x670, 1024x694 under Safari's bars) keep the one column:
+   it holds every question there but for a few with a hint open. */
 @media (min-width: 900px) and (min-height: 521px) and (max-height: 660px) {
   #dialog:has(> #dialog-content > .daily-steps):not(:has(.english-widget)) {
     width: min(880px, calc(100vw - 16px));

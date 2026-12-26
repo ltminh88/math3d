@@ -54,7 +54,6 @@
   box-shadow: var(--shadow);
   color: var(--ink);
   cursor: pointer;
-  touch-action: manipulation;
 }
 .profile-card:focus-visible {
   outline: 3px solid var(--gold-deep);

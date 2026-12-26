@@ -35,6 +35,21 @@
 * {
   box-sizing: border-box;
 }
+/* Two fingers on a question enlarged the whole page; with the question closed nothing over the world
+   brought it back, for the world takes no gestures of the page. One finger scrolls what scrolls, and
+   that is all. Safari starts afresh in every box that scrolls, so the rule stands on each element. */
+*,
+::backdrop {
+  touch-action: pan-x pan-y;
+}
+/* A finger resting under a word while reading marked it and brought up Safari's "Copy, Look up". Fields
+   keep their own rule; a browser may give dialogs one of their own. */
+body,
+dialog {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 /* The game shell is fixed to the viewport, so the page itself never scrolls: inner
    lists scroll inside their own frame, and an overscroll at their end must not
    bounce or drag the whole page on a phone (iOS rubber-band). */

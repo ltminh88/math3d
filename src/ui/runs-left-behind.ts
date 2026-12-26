@@ -74,8 +74,11 @@ async function countFinish(store: GameStore, { delta, finish }: KeptRun): Promis
 /**
  * Writes the run and what finishing it is worth. A second window that started at the same time may
  * have written both a moment ago: then nothing is paid again, and this one catches up with them.
+ * The record is read anew now that no page plays the run: the one that let go of it a moment ago
+ * may have added the last answer to it.
  */
-async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
+async function writeRun(store: GameStore, known: KeptRun): Promise<void> {
+  const run = runsInHand().find(({ delta }) => delta.batchId === known.delta.batchId) ?? known;
   const commits = new PendingSessionCommits();
   commits.push({
     session: run,

@@ -1,5 +1,55 @@
 # Project changelog
 
+## 2026-12-26 — Two hands on the glass
+
+- Two fingers on a question, a dialog or a start screen enlarged the whole page, up to three times.
+  With the box closed only a corner of the world was left in sight, and nothing a child did there
+  brought the game back. A pinch on a laptop's trackpad did the same. Both leave the page alone now;
+  in a level two fingers still move the camera, and one finger scrolls what scrolls.
+- A tap did nothing while another finger rested on the glass: a thumb that holds the tablet, a thumb
+  on the walking stick. Answers, number keys and gates hear the other hand now, once per tap, also
+  when a question has just scrolled on to its next step, and so do the things in a level's scene
+  while the thumb lies on the question. A finger that scrolls or draws beside the thumb, or that
+  comes down on a gliding list to stop it, still chooses nothing.
+- A finger resting under a word while reading no longer marks it, nor brings up "Copy, Look up".
+- The letters in the field for a save code are larger; an iPhone enlarged the page to it before.
+
+## 2026-12-26 — The child who only learns English can move to another device; help with the step in hand
+
+- "Enter save code" stood on the start screen only, which the grade 1 child never sees: that child's
+  progress could be written down as a code but not read in again on a new tablet or from the
+  home-screen icon. The button stands beside "Export save code" in that child's settings now, with
+  the parents' PIN as before.
+- The texts about save codes said that a code starts with "M3D1-"; today's codes start with M3D and
+  a newer number, so a parent could take a good code for a wrong one.
+- On phones the game's logo lay over "Chào …!" on the grade 1 child's home and over the title of the
+  start menu, and once the page was scrolled a tap on "Luyện tập hôm nay" opened the settings or
+  loaded the game again. Both screens stand clear of the top bar now, the home also on a tablet
+  with several of its blocks open.
+- A wrong pick stays marked until the step is done: the button turns red with a small cross, and a
+  wrong number stands struck through until the next digit is typed. That holds wherever a step asks
+  to choose one answer, right or wrong, or a number: in the levels, the practice box and the
+  challenge rounds.
+- The garden's hints for a product or a sum say how to work out this very step: what 9 x 4 means,
+  one group of 9 less, the row 9, 18, 27, ?; tens for 3 x 20, two parts for 2 x 26, counting on for
+  6 + 3, the next number for 9 + 1, the columns of 34 + 28. They used to repeat the sum or the step
+  before. An open hint closes when the question is done.
+- One wrong digit in a column sum gets a remark about its own column, and about the 1 that was
+  carried or lent when the digit is off by just that. It used to say "set the whole sum out again".
+- The line over the right-angle questions in the valley says what a tap does: it tests a corner,
+  the letter cards choose.
+- The number under a finished step is written like the numbers of its question: "8 000", not "8000".
+- The forest's last question is "Câu đố của bác Gấu" whatever it shares out; in Vietnamese it was
+  called a puzzle about sharing fruit, over stories about balls and cars.
+- The number keys keep their place when the display above them fills: with the first digit, or a
+  wrong number struck through, they moved down by 4 to 12 px in most levels.
+- A notice ("you have played this part many times today…") and the "+2 XP" leave the question alone
+  on phones and tablets held sideways and on computers, and in the English levels at every size.
+  They lay across the heading, the picture, or on low screens across "8 x 2 = ?".
+- Two windows open at once: a run that got its last answer in the other window just before that one
+  closed is saved whole, with its day; and what a finished set is worth never goes to another child
+  whom the other window brought in meanwhile, with a save code or a new start.
+
 ## 2026-12-26 — Laptops and Android tablets get the iPad's question panel
 
 - In the garden, the number fort, the market, the workshop and the cave the question stood in one

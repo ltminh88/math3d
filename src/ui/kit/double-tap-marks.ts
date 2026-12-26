@@ -1,5 +1,23 @@
 import { onlyScrolled, standingOf, type Tap, tookThePlace } from './double-tap-place';
 
+/** The map's list of stages: longer than its window, and nobody but the child scrolls it. */
+const SCROLLED_BY_HAND = '.map-replay-list';
+
+/**
+ * Whether `button` has come up with `tap` in such a list, beyond the edge of a box that scrolls. An
+ * automated tap scrolls to it at once, to the middle of the box, where the finger may just have been.
+ */
+function cameUpOutOfSight(button: Element, tap: Tap): boolean {
+  if (tap.stood.has(button) || !button.closest?.(SCROLLED_BY_HAND)) return false;
+  const { top, bottom } = button.getBoundingClientRect();
+  for (let box = button.parentElement; box; box = box.parentElement) {
+    const edge = box.getBoundingClientRect();
+    if (box.scrollHeight > box.clientHeight && (top < edge.top || bottom > edge.bottom))
+      return true;
+  }
+  return false;
+}
+
 /**
  * While a tap on them counts for nothing, the buttons that have come up under the finger say that
  * they rest, so whoever asks first (a screen reader, an automated tap) waits instead of losing it.
@@ -18,7 +36,8 @@ export function markWhatRests(
       for (const button of screen.querySelectorAll('button')) {
         const { left, right, top, bottom } = button.getBoundingClientRect();
         if (button.hasAttribute('aria-disabled')) continue;
-        if (!tookThePlace(button, screen, tap, (left + right) / 2, (top + bottom) / 2)) continue;
+        const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+        if (!tookThePlace(button, screen, tap, x, y) && !cameUpOutOfSight(button, tap)) continue;
         button.setAttribute('aria-disabled', 'true');
         resting.add(button);
       }
