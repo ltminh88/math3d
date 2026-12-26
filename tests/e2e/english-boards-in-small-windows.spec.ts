@@ -1,7 +1,8 @@
 // Every English board in windows no layout was made for: an 8-inch tablet held sideways, and what an
 // iPad leaves the game beside another app. Phones and whole iPads: english-safari-frames.spec.ts.
 // Boards scrolled there by up to 200 px, a hint pushed the check button below the edge, and pictures
-// lay under it. Each board is looked at as asked, with its hints open, and answered.
+// lay under it. Each board is looked at as asked, with its hints open, and answered. The cards around
+// it stand apart, and so does the notice that takes the place of VLM's words for four seconds.
 import { type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { overlapFaults } from './english-overlap-measure';
@@ -10,6 +11,7 @@ import { answerRight } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { currentAnswer } from './look-wb-variants-helpers';
 import { answerWorkbookRight } from './phone-landscape-tap-checks';
+import { openLevel } from './phone-sideways-panel-faults';
 import { type Press, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
@@ -177,3 +179,60 @@ for (const lang of ['vi', 'en'])
       }
       expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
     });
+
+/** Runs in the page. Which cards of the level lie on each other, with a notice up and without. */
+async function cardsInPage(words: string): Promise<string[]> {
+  const notice = document.querySelector('#toast') as HTMLElement;
+  const CARDS = {
+    leave: '.level-leave',
+    zoom: '.level-zoom',
+    words: ':is(.island-guide, .look-guide)',
+    question: '.english-panel--asking',
+    notice: '#toast',
+  };
+  const faults = new Set<string>();
+  for (const said of ['', words]) {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    // After the wait: a notice of the game's own may have taken itself away meanwhile.
+    notice.textContent = said;
+    notice.hidden = said === '';
+    notice.style.animation = 'none';
+    const boxes = Object.entries(CARDS).flatMap(([name, selector]) => {
+      const card = document.querySelector<HTMLElement>(selector);
+      if (!card?.checkVisibility({ visibilityProperty: true })) return [];
+      return [{ name, box: card.getBoundingClientRect() }];
+    });
+    const names = boxes.map(({ name }) => name);
+    for (const name of ['question', ...(said ? ['notice'] : ['leave', 'zoom', 'words'])])
+      if (!names.includes(name)) faults.add(`${name} not in sight`);
+    for (const [index, a] of boxes.entries()) {
+      if (a.box.left < 0 || a.box.top < 0 || a.box.right > innerWidth || a.box.bottom > innerHeight)
+        faults.add(`${a.name} outside the screen`);
+      for (const b of boxes.slice(index + 1)) {
+        const across = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+        const down = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        if (across > 1 && down > 1)
+          faults.add(`${a.name} on ${b.name} ${Math.round(across)}x${Math.round(down)}`);
+      }
+    }
+  }
+  return [...faults];
+}
+
+const NOTICE = 'Hôm nay bạn đã chơi phần này nhiều lần rồi. Lần này chơi để ôn, không có xu nhé.';
+
+for (const level of ['island', 'look'])
+  test(`${level}: the cards and a notice stand apart in small and shared windows`, async ({
+    page,
+  }) => {
+    await openLevel(page, level, 'vi');
+    await expect(page.locator('.english-panel--asking .english-widget')).toBeVisible();
+    const wrong: string[] = [];
+    for (const size of [...WINDOWS, { width: 853, height: 560 }, { width: 900, height: 700 }]) {
+      await page.setViewportSize(size);
+      await page.waitForTimeout(400);
+      for (const fault of await page.evaluate(cardsInPage, NOTICE))
+        wrong.push(`${size.width}x${size.height}: ${fault}`);
+    }
+    expect(wrong).toEqual([]);
+  });
