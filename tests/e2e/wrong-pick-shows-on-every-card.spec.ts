@@ -12,6 +12,7 @@ test.describe.configure({ timeout: SLOW_TEST_MS });
 
 const FRAMES = [
   [740, 360],
+  [1007, 560],
   [375, 553],
   [834, 1194],
   [1194, 834],
@@ -51,10 +52,12 @@ function lookInPage({
   const inStep = (selector: string) => [
     ...document.querySelectorAll<HTMLElement>(`${root} .kit-step:last-child ${selector}`),
   ];
+  // From the top of the step: a card along the bottom grows upwards by the line of a remark.
   const places = () =>
     inStep('button').map((button) => {
-      const { left, width, height } = button.getBoundingClientRect();
-      return [left, width, height].map(Math.round).join('/');
+      const { left, top, width, height } = button.getBoundingClientRect();
+      const start = button.closest('.kit-step')?.getBoundingClientRect().top ?? 0;
+      return [left, top - start, width, height].map(Math.round).join('/');
     });
   const asked: Record<string, number> = {};
   const faults: string[] = [];
@@ -70,13 +73,17 @@ function lookInPage({
     const before = String(places());
     if (step.kind === 'number') {
       const wrong = String(step.answer + 1);
+      const [display] = inStep('.kit-pad__display');
+      if (!display) throw new Error(`${name}: no display`);
+      const tall = display.getBoundingClientRect().height;
+      const grown = () => Math.round(display.getBoundingClientRect().height - tall);
       for (const digit of wrong)
         inStep('.kit-pad__key')
           .find((button) => button.textContent === digit)
           ?.click();
+      if (grown() !== 0) faults.push(`${name}: a digit makes the display ${grown()} px higher`);
       inStep('.kit-pad__key--ok')[0]?.click();
-      const [display] = inStep('.kit-pad__display');
-      if (!display) throw new Error(`${name}: no display`);
+      if (grown() !== 0) faults.push(`${name}: the number tried, ${grown()} px higher`);
       const drawn = getComputedStyle(display, '::after');
       if (display.textContent !== '') faults.push(`${name}: the display is not empty`);
       if (drawn.content !== `"${wrong}"` || !drawn.textDecoration.includes('through'))

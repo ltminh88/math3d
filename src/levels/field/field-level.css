@@ -121,7 +121,7 @@
   grid-column: 1 / -1;
   min-height: 52px;
   display: grid;
-  place-items: center;
+  place-content: center;
   border: 2px dashed #d6dfc7;
   border-radius: var(--radius-sm);
   background: var(--paper);
