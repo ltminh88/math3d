@@ -34,9 +34,10 @@ describe('first-letter questions of the stages that teach one letter', () => {
     expect(share).toBeLessThan(0.7);
   });
 
-  it('shows words the first eight stages have taught, and asks for the letter they begin with', () => {
+  it('shows words the first seven stages have taught, and asks for the letter they begin with', () => {
+    // Not the eighth, a review of them all: its list is the whole bank, so nothing could be missing.
     const taught = new Set(
-      [1, 2, 3, 4, 5, 6, 7, 8].flatMap((stage) => unitForStage(stage).words.map((w) => w.word)),
+      [1, 2, 3, 4, 5, 6, 7].flatMap((stage) => unitForStage(stage).words.map((w) => w.word)),
     );
     for (const stage of ONE_LETTER) {
       const own = new Set(unitForStage(stage).words.map((w) => w.word));

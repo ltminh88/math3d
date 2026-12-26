@@ -37,12 +37,12 @@ export function drawWithBookPack(pack: BookPack, stage: number): EnglishDraw {
   const gate = { stage, itemStages: pack.itemStages };
   const usedPack = new Set<number>();
   let run = 0;
-  return ({ runNo, planned, tier, unit, rng, seen }) => {
+  return ({ runNo, planned, tier, unit, rng, seen, lately }) => {
     if (runNo !== run) usedPack.clear();
     run = runNo;
     const offered = pickPackItem(pack.items, usedPack, planned, seen, gate);
     const { packIndex, own } = bookOrOwnItem(pack.items, offered, gate, seen, () =>
-      freshPlannedItem(planned, tier, unit, rng, seen),
+      freshPlannedItem(planned, tier, unit, rng, seen, lately),
     );
     if (own !== null) return own.item;
     usedPack.add(packIndex);

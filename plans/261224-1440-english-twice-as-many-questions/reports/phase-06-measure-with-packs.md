@@ -5,11 +5,11 @@ sách thật trên máy reviewer. Tệp này chỉ có số đếm, không có c
 
 | Cuốn | Số chặng | Trước | Giờ | Lần | Gặp lại trong 5 lượt | Chặng chưa đạt |
 |---|---|---|---|---|---|---|
-| CEC | 49 | 2 786 | 4 734 | ×1,70 | 39% → 8% | 7 |
+| CEC | 49 | 2 786 | 4 732 | ×1,70 | 39% → 8% | 7 |
 | LOOK | 52 | 2 836 | 5 091 | ×1,80 | 41% → 1% | 1 |
 | Vở bài tập LOOK | 21 | 960 | 2 201 | ×2,29 | 51% → 6% | 1 |
 | LOOK Extra | 57 | 3 873 | 8 033 | ×2,07 | 26% → 3% | 0 |
-| **Cả bốn** | **179** | **10 455** | **20 059** | **×1,92** | **36% → 4%** | **9** |
+| **Cả bốn** | **179** | **10 455** | **20 057** | **×1,92** | **36% → 4%** | **9** |
 
 **So với đích:** kế hoạch đặt cả bốn cuốn cộng lại gấp đôi; đo được ×1,92. Phần "gặp lại" thì tốt hơn ước tính: 4% thay vì 6%.
 
@@ -21,7 +21,7 @@ Hai cuốn chưa tới gấp đôi:
 
 ## Chín chặng chưa đạt
 
-- **CEC 37 T, 42 W, 43 X, 46 Y, 47 Z:** câu gặp lại chỉ 3–9% (đích là 15%), nhưng số câu khác nhau mới gấp 1,28–1,37 lần, chưa tới
+- **CEC 37 T, 42 W, 43 X, 46 Y, 47 Z:** câu gặp lại chỉ 3–9% (đích là 15%), nhưng số câu khác nhau mới gấp 1,26–1,37 lần, chưa tới
   1,4: năm chặng này trước đây đã có 61–70 câu khác nhau, thuộc nhóm nhiều nhất trong 26 chặng chữ cái.
 - **CEC 7 Y–Z và 44 W–Z nhận biết:** gặp lại 21–22%. Kho từ chỉ có 8 từ bắt đầu bằng Y, 8 từ bằng Z và 2 từ bằng X; từ tiếng Anh dễ,
   vẽ được, bắt đầu bằng ba chữ này gần như đã hết.
@@ -74,7 +74,7 @@ Hai cuốn chưa tới gấp đôi:
 | 40 | U | 60 | 34% | 88 | 5% | ×1,47 | có |
 | 41 | V | 63 | 29% | 93 | 6% | ×1,48 | có |
 | 42 | W | 66 | 27% | 89 | 6% | ×1,35 | chưa |
-| 43 | X | 69 | 24% | 89 | 6% | ×1,29 | chưa |
+| 43 | X | 69 | 24% | 87 | 6% | ×1,26 | chưa |
 | 44 | W–Z nhận biết | 51 | 55% | 96 | 22% | ×1,88 | chưa |
 | 45 | Ôn tập 6 | 43 | 68% | 105 | 9% | ×2,44 | có |
 | 46 | Y | 61 | 36% | 78 | 7% | ×1,28 | chưa |

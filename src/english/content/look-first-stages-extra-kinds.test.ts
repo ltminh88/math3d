@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { rewardPolicyFor } from '../../learning/reward-policy';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { generateItem, poolFor } from '../engine/item-generators';
 import { ENGLISH_BOOKS } from '../english-books';
@@ -71,6 +72,15 @@ describe('lent kinds on the first LOOK stages', () => {
         }
       }
     }
+  });
+
+  it('pays for a pair of letters what the first-letter question pays whose place it takes', () => {
+    expect(rewardPolicyFor('grade3', 'case-pair', 'look')).toBe('praise-only');
+    expect(rewardPolicyFor('grade3', 'case-pair', 'look-wb'), 'one of its own kinds').toBe('full');
+    for (const learner of ['grade1', 'grade3'] as const)
+      expect(rewardPolicyFor(learner, 'case-pair', 'look')).toBe(
+        rewardPolicyFor(learner, 'letter-pick', 'look'),
+      );
   });
 
   it('pairs capitals whose small letter looks unlike, among the letters the stage teaches', () => {

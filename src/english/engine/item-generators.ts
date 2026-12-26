@@ -23,7 +23,7 @@ import { extraKindItem } from './items/extra-kind-items';
 import { fillPatternItem } from './items/fill-pattern-item';
 import { initialSoundItem } from './items/initial-sound-item';
 import { CONFUSABLE_LETTER, poolFor } from './items/item-shared';
-import { letterPickItem } from './items/letter-pick-item';
+import { type AskedLetter, letterPickItem } from './items/letter-pick-item';
 import { listenPickPictureItem } from './items/listen-pick-picture-item';
 import { listenSentenceItem } from './items/listen-sentence-item';
 import { CAN_YOU_FILL_SKILL, canYouPictureFillItem } from './items/look-can-you-picture-fill';
@@ -48,6 +48,8 @@ export interface ItemVariant {
   readonly trueFalseLayout?: TrueFalseLayout;
   /** A workbook kind lent to this stage, built from the skill's own words. */
   readonly extraKind?: ExtraKind;
+  /** Whose words a one-letter stage's first-letter question uses; tossed for when absent. */
+  readonly askedLetter?: AskedLetter;
 }
 
 /** Build one item of `kind` for `skillId` at `tier` from the unit's own words. */
@@ -70,7 +72,7 @@ export function generateItem(
   }
   switch (kind) {
     case 'letter-pick':
-      return letterPickItem(skillId, tier, unit, rng);
+      return letterPickItem(skillId, tier, unit, rng, variant.askedLetter);
     case 'listen-pick-picture':
       return listenPickPictureItem(skillId, tier, unit, rng);
     case 'match-pairs':

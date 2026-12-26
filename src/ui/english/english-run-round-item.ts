@@ -32,7 +32,8 @@ export async function itemForRound(
   const unit =
     planned.source === 'review' ? (ctx.reviewUnitFor?.(planned.skillId) ?? ctx.unit) : ctx.unit;
   const seen = mergeAvoid(stat?.seen ?? [], ctx.lastRun.previous, ctx.shown);
-  const drawOwn = () => freshPlannedItem(planned, skillTierOf(stat), unit, rng, seen);
+  const lately = [...ctx.lastRun.previous, ...ctx.shown];
+  const drawOwn = () => freshPlannedItem(planned, skillTierOf(stat), unit, rng, seen, lately);
   // A stored pack item joins when skill + kind (and picture fill) match and it belongs to
   // this stage or an earlier one, preferring unseen; previous-run items come last.
   const offered = pickPackItem(packRefItems, usedPack, planned, seen, packGate);

@@ -39,6 +39,8 @@ export interface EnglishDrawInput {
   readonly rng: Rng;
   /** The skill's remembered fingerprints, then this run's shown ones. */
   readonly seen: readonly number[];
+  /** What the run before and this run have shown. */
+  readonly lately: readonly number[];
 }
 
 export type EnglishDraw = (input: EnglishDrawInput) => EnglishItem;
@@ -54,8 +56,8 @@ export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) => {
 };
 
 /** The game's draw since E2 (`english-run-round.ts`): re-rolls what `seen` holds. */
-export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen }) =>
-  freshPlannedItem(planned, tier, unit, rng, seen).item;
+export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen, lately }) =>
+  freshPlannedItem(planned, tier, unit, rng, seen, lately).item;
 
 /** The level definitions' `legacyStages`: review rounds start after these. */
 const LEGACY_STAGES: Readonly<Record<EnglishBookId, number>> = {
@@ -107,17 +109,15 @@ export function simulateEnglishStageRuns(
     for (let round = 0; round < rounds; round++) {
       const planned = planner.next(last);
       const key = skillKey(planned.skillId);
+      const shownFps = shown.map((s) => s.fp);
       const item = draw({
         runNo: sessionNo,
         planned,
         tier: skillTierOf(stats[key]),
         unit: planned.source === 'review' ? unitForSkill(book, stage, planned.skillId) : unit,
         rng,
-        seen: mergeAvoid(
-          stats[key]?.seen ?? [],
-          lastRun.previous,
-          shown.map((s) => s.fp),
-        ),
+        seen: mergeAvoid(stats[key]?.seen ?? [], lastRun.previous, shownFps),
+        lately: [...lastRun.previous, ...shownFps],
       });
       const fp = shownFingerprint(item);
       shown.push({ key, fp });
