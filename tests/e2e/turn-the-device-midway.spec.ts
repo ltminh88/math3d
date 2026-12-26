@@ -48,6 +48,8 @@ interface Snapshot {
   boxes: Record<string, [number, number, number, number]>;
   state: string;
   scroll: number;
+  /** How far the list can be scrolled in this frame. */
+  reach: number;
 }
 
 /** Geometry and readable state of the open place, keyed by what each part is. */
@@ -65,6 +67,7 @@ function snapshotInPage(rootSelector: string): Snapshot {
     | HTMLElement
     | undefined;
   const scroll = scroller?.scrollTop ?? 0;
+  const reach = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;
   // The reward pop ("+2 xu") leaves on a timer, so whether a capture still
   // holds it is timing, not layout; it is not part of the compared state.
   const clean = (text: string) => text.replace(/\s*\+\d+ (xu|coins)/g, '');
@@ -127,7 +130,7 @@ function snapshotInPage(rootSelector: string): Snapshot {
   const focused = document.activeElement
     ? `${document.activeElement.className.toString().split(' ')[0]}:${clean((document.activeElement.textContent ?? '').trim()).slice(0, 20)}`
     : '';
-  return { boxes, state: `${text}\n[${marks}][${displays}][focus:${focused}]`, scroll };
+  return { boxes, state: `${text}\n[${marks}][${displays}][focus:${focused}]`, scroll, reach };
 }
 
 async function settle(page: Page, root: string): Promise<Snapshot> {
@@ -314,7 +317,12 @@ interface Place {
   /** Boots are done by the runner; this opens the place and deals the same question. */
   open(page: Page): Promise<void>;
   /** Chained moments: each act moves from the previous moment to this one. */
-  moments: Array<{ name: string; act(page: Page): Promise<void> }>;
+  moments: Array<{
+    name: string;
+    act(page: Page): Promise<void>;
+    /** Left out on iPads, where the place shows whole and there is nothing to scroll. */
+    phonesOnly?: boolean;
+  }>;
   /** A real tap on an answer after the last turn; returns what changed. */
   tapAfterTurn(page: Page): Promise<string>;
 }
@@ -961,6 +969,7 @@ function stickerPlace(): Place {
       },
       {
         name: 'list scrolled',
+        phonesOnly: true,
         async act(page) {
           await page.evaluate(() => {
             const dialog = document.querySelector('dialog[open]') as HTMLElement;
@@ -1047,7 +1056,8 @@ async function drive(
   await boot(page, turned ? upright : wide, place.lang ?? 'vi');
   await place.open(page);
   const snaps: Snapshot[] = [];
-  for (const [i, moment] of place.moments.entries()) {
+  const moments = place.moments.filter((m) => pair !== IPAD_PAIR || !m.phonesOnly);
+  for (const [i, moment] of moments.entries()) {
     await pinRandom(page, 9000 + i);
     // A moment that does nothing (a selector that matches no button, an answer
     // never pressed) would turn a green test into no test at all, and a moment
@@ -1078,7 +1088,8 @@ async function drive(
     const back = await settle(page, place.root);
     const backGeo = worstDelta(before, back);
     if (backGeo.delta > 2) faults.push(`${moment.name} turned back: ${backGeo.worst.join('; ')}`);
-    if (Math.abs(before.scroll - back.scroll) > 2)
+    // Where the wide frame's list ends sooner the browser stops there, and stays there after.
+    if (Math.abs(Math.min(before.scroll, afterTurn.reach) - back.scroll) > 2)
       faults.push(`${moment.name} turned back: scroll ${before.scroll} -> ${back.scroll}`);
     if (before.state !== back.state)
       faults.push(
