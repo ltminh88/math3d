@@ -1,0 +1,190 @@
+// The world map's stage list on a phone: after choosing a place (and after
+// switching gate on the LOOK islet) the block being learned and at least
+// three stage rows (two sideways) are in sight without scrolling, the gate
+// switches and the enter button stay in the panel, and the panel itself
+// does not scroll — only the stage list does.
+import { type Page, test } from '@playwright/test';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+
+test.use({ locale: 'vi-VN' });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'mobile-pixel', 'phone frames, a touch screen');
+});
+
+const FRAMES = [
+  { width: 412, height: 839, rows: 3 },
+  { width: 390, height: 664, rows: 3 },
+  { width: 375, height: 553, rows: 3 },
+  { width: 844, height: 390, rows: 2 },
+  { width: 740, height: 360, rows: 2 },
+] as const;
+
+async function startPlaying(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.waitForFunction(() => '__game' in window, undefined, { timeout: 120_000 });
+  await page.locator('.profile-card').first().tap();
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+}
+
+async function openMap(page: Page): Promise<void> {
+  await page.locator('#open-map').tap();
+  await expect(page.locator('#world-map')).toBeVisible();
+  await page
+    .locator('#world-map')
+    .evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+}
+
+async function choose(page: Page, selector: string): Promise<void> {
+  await page.evaluate((s) => document.querySelector<HTMLElement>(s)?.click(), selector);
+  await page.waitForTimeout(300);
+}
+
+interface Sight {
+  visRows: number;
+  blockInPanel: boolean;
+  panelScrolls: boolean;
+  enterInPanel: boolean | null;
+  currentSwitchInPanel: boolean | null;
+  smallestRow: number;
+  smallestHint: number | null;
+  nameInPanel: boolean;
+  regionsInPanel: boolean;
+  chosenPlaceInRow: boolean;
+  placeRowSaysMore: boolean;
+  chosenSwitchInRow: boolean | null;
+  switchRowSaysMore: boolean | null;
+}
+
+const sight = (page: Page): Promise<Sight> =>
+  page.evaluate(() => {
+    const panel = document.querySelector('.map-panel');
+    if (!panel) throw new Error('no map panel');
+    const pb = panel.getBoundingClientRect();
+    const inside = (b: DOMRect) => b.top >= pb.top - 1 && b.bottom <= pb.bottom + 1;
+    const rows = [...document.querySelectorAll('.map-replay-stage')];
+    const vis = rows.filter((r) => inside(r.getBoundingClientRect()));
+    const block = document.querySelector('.map-stage-block.current .map-stage-block-title');
+    const enter = document.querySelector('.map-enter');
+    const current = document.querySelector('.map-level-switch.current');
+    const hints = [...document.querySelectorAll('.map-replay-stage small')];
+    const rowState = (chosen: Element | null) => {
+      if (!chosen?.parentElement) return null;
+      const row = chosen.parentElement;
+      const rb = row.getBoundingClientRect();
+      const cb = chosen.getBoundingClientRect();
+      const kids = [...row.children].map((k) => k.getBoundingClientRect());
+      const cut = kids.some(
+        (b) =>
+          (b.left < rb.left - 1 && b.right > rb.left + 1) ||
+          (b.left < rb.right - 1 && b.right > rb.right + 1),
+      );
+      return {
+        inRow: cb.left >= rb.left - 1 && cb.right <= rb.right + 1,
+        saysMore: cut || row.scrollWidth <= row.clientWidth + 1,
+      };
+    };
+    const place = rowState(document.querySelector('.map-region[aria-pressed="true"]'));
+    const gate = rowState(current);
+    const name = document.querySelector('.map-detail > strong');
+    const regions = document.querySelector('.map-regions');
+    return {
+      nameInPanel: !!name && inside(name.getBoundingClientRect()),
+      regionsInPanel: !!regions && inside(regions.getBoundingClientRect()),
+      chosenPlaceInRow: !!place?.inRow,
+      placeRowSaysMore: !!place?.saysMore,
+      chosenSwitchInRow: gate ? gate.inRow : null,
+      switchRowSaysMore: gate ? gate.saysMore : null,
+      visRows: vis.length,
+      blockInPanel: !!block && inside(block.getBoundingClientRect()),
+      panelScrolls: panel.scrollHeight > panel.clientHeight + 1,
+      enterInPanel: enter ? inside(enter.getBoundingClientRect()) : null,
+      currentSwitchInPanel: current ? inside(current.getBoundingClientRect()) : null,
+      smallestRow: Math.min(...rows.map((r) => r.getBoundingClientRect().height)),
+      smallestHint: hints.length
+        ? Math.min(...hints.map((h) => Number.parseFloat(getComputedStyle(h).fontSize)))
+        : null,
+    };
+  });
+
+for (const frame of FRAMES)
+  test(`${frame.width}x${frame.height}: stage rows in sight, panel still`, async ({ page }) => {
+    await page.setViewportSize(frame);
+    await startPlaying(page);
+    await openMap(page);
+    for (const [name, region, gate] of [
+      ['maths field', 'meadow', null],
+      ['english island', 'island', null],
+      ['look', 'look', null],
+      ['look workbook after switching', 'look', 'look-wb'],
+      ['look after switching back', 'look', 'look'],
+    ] as const) {
+      await choose(page, `[data-region="${region}"]`);
+      if (gate) await choose(page, `[data-map-level="${gate}"]`);
+      const seen = await sight(page);
+      expect(seen.blockInPanel, `${name}: current block in panel`).toBe(true);
+      expect(seen.visRows, `${name}: rows in sight`).toBeGreaterThanOrEqual(frame.rows);
+      expect(seen.panelScrolls, `${name}: panel itself does not scroll`).toBe(false);
+      if (seen.enterInPanel !== null)
+        expect(seen.enterInPanel, `${name}: enter button in panel`).toBe(true);
+      if (seen.currentSwitchInPanel !== null)
+        expect(seen.currentSwitchInPanel, `${name}: current gate switch in panel`).toBe(true);
+      expect(seen.nameInPanel, `${name}: place name in panel`).toBe(true);
+      expect(seen.regionsInPanel, `${name}: places row in panel`).toBe(true);
+      expect(seen.chosenPlaceInRow, `${name}: chosen place whole in its row`).toBe(true);
+      expect(seen.placeRowSaysMore, `${name}: places row shows there is more`).toBe(true);
+      if (seen.chosenSwitchInRow !== null) {
+        expect(seen.chosenSwitchInRow, `${name}: chosen gate whole in its row`).toBe(true);
+        expect(seen.switchRowSaysMore, `${name}: gate row shows there is more`).toBe(true);
+      }
+      expect(seen.smallestRow, `${name}: rows at least 44px`).toBeGreaterThanOrEqual(44);
+      if (seen.smallestHint !== null)
+        expect(seen.smallestHint, `${name}: locked hint at least 13px`).toBeGreaterThanOrEqual(13);
+    }
+    // A child deep into a level: the current block sits far down the list,
+    // first a middle block, then the last one, in both languages.
+    for (const [label, islandStars, lookStars] of [
+      ['middle block', 20, 25],
+      ['last block', 49, 52],
+    ] as const) {
+      await page.locator('#close-map').tap();
+      await page.evaluate(
+        ([island = 0, look = 0]) => {
+          const stars = (done: number, total: number) =>
+            Array.from({ length: total }, (_, i) => (i < done ? 2 : 0));
+          void window.__game?.seedStageProgress('island', stars(island, 49));
+          void window.__game?.seedStageProgress('look', stars(look, 52));
+        },
+        [islandStars, lookStars],
+      );
+      await openMap(page);
+      for (const region of ['island', 'look'] as const) {
+        await choose(page, `[data-region="${region}"]`);
+        const seen = await sight(page);
+        expect(seen.blockInPanel, `${region} ${label}: current block in panel`).toBe(true);
+        expect(seen.visRows, `${region} ${label}: rows in sight`).toBeGreaterThanOrEqual(
+          frame.rows,
+        );
+        expect(seen.panelScrolls, `${region} ${label}: panel itself does not scroll`).toBe(false);
+        expect(seen.nameInPanel, `${region} ${label}: place name in panel`).toBe(true);
+      }
+    }
+    await page.locator('#close-map').tap();
+    await page.locator('#language').tap();
+    // Switching language reloads to the welcome screen.
+    await page.waitForFunction(() => '__game' in window, undefined, { timeout: 120_000 });
+    await page.locator('.profile-card').first().tap();
+    await page.locator('#play').tap();
+    await expect(page.locator('body')).toHaveClass(/playing/);
+    await openMap(page);
+    await choose(page, '[data-region="look"]');
+    await choose(page, '[data-map-level="look-wb"]');
+    const english = await sight(page);
+    expect(english.blockInPanel, 'english: current block in panel').toBe(true);
+    expect(english.visRows, 'english: rows in sight').toBeGreaterThanOrEqual(frame.rows);
+    expect(english.nameInPanel, 'english: place name in panel').toBe(true);
+    expect(english.enterInPanel, 'english: enter button in panel').toBe(true);
+    expect(english.chosenSwitchInRow, 'english: chosen gate whole in its row').toBe(true);
+  });

@@ -71,5 +71,13 @@ export function mapStageListHtml(input: MapStageListInput): string {
 
 /** Scrolls the current block (holding the next stage) into view inside the list. */
 export function scrollCurrentMapBlockIntoView(detail: HTMLElement): void {
-  detail.querySelector('.map-stage-block.current')?.scrollIntoView({ block: 'nearest' });
+  // On a phone the block goes to the top of the list, so its rows follow it
+  // into sight; 'nearest' would leave the title at the list's lower edge
+  // with the rows below the panel. Wider screens keep the gentler scroll.
+  const phone = matchMedia(
+    '(max-width: 700px), (max-height: 480px) and (orientation: landscape)',
+  ).matches;
+  detail
+    .querySelector('.map-stage-block.current')
+    ?.scrollIntoView({ block: phone ? 'start' : 'nearest' });
 }

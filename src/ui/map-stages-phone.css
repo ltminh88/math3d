@@ -1,0 +1,131 @@
+/* The stage list on a phone: the panel itself stops scrolling, so the gate
+   switches and the enter button cannot be pushed off its top edge. Places
+   become one sideways row, the blurb steps aside, and the stage list takes the height that
+   is left and scrolls on its own — one scroller, not one inside another.
+   Wider and taller screens keep the panel they had. */
+@media (max-width: 700px), (max-height: 480px) and (orientation: landscape) {
+  #world-map .map-panel:has(.map-replay-list) {
+    height: min(82dvh, calc(100dvh - 84px), 560px);
+    gap: 8px;
+    max-height: none;
+    overflow: hidden;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-regions {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-right: 40px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-region {
+    flex: none;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-region-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-region strong {
+    font-size: 13px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-detail {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto 1fr;
+    padding: 10px;
+    gap: 6px 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* The blurb would only take rows from the stages; the place name stays,
+     beside the enter button, so a tap on the map says where it landed. */
+  #world-map .map-panel:has(.map-replay-list) .map-detail > p:not(.map-gate, .map-replay-title) {
+    display: none;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-detail > strong {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-level-switches {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    flex-wrap: nowrap;
+    margin-top: 0;
+    overflow-x: auto;
+    padding-right: 40px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-level-switch {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* The gate state line repeats what the block title and rows already say. */
+  #world-map .map-panel:has(.map-replay-list) .map-gate {
+    display: none;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-replay-title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: center;
+    margin: 0;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-enter {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-replay-list {
+    grid-column: 1 / -1;
+    min-height: 0;
+    max-height: 400px;
+    margin-top: 0;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-replay-stage small {
+    font-size: 13px;
+  }
+}
+
+/* Sideways the panel is a short column beside the map. Places on the map
+   itself are too small to tap there, so the places row stays; the panel
+   takes the full height beside the close button to fit it. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #world-map .map-panel:has(.map-replay-list) {
+    top: 6px;
+    bottom: 6px;
+    height: auto;
+    padding: 6px;
+    gap: 6px;
+  }
+  #world-map .map-close {
+    z-index: 2;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-detail {
+    padding: 6px;
+    gap: 4px 8px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-replay-list {
+    gap: 4px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-stage-block {
+    gap: 4px;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-regions {
+    scroll-padding-right: 56px;
+  }
+  /* The rows say what they are; the title would cost a stage row here. */
+  #world-map .map-panel:has(.map-replay-list) .map-replay-title {
+    display: none;
+  }
+}
