@@ -10,13 +10,7 @@ import { appSettings } from '../store/app-settings';
 import type { GameStore } from '../store/game-store-api';
 import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { PendingSessionCommits } from './pending-session-commits';
-import {
-  forgetRunInHand,
-  type KeptRun,
-  keepRunInHand,
-  runsInHand,
-  unlessPlayed,
-} from './run-in-hand';
+import { forgetRunInHand, type KeptRun, runsInHand, unlessPlayed } from './run-in-hand';
 
 const tl = defineStrings('runsLeftBehind', {
   vi: {
@@ -59,7 +53,28 @@ export function savedRunsNote(profileId: string): string | undefined {
   return parts.length > 0 ? tl('savedWith', { earned: parts.join(', ') }) : tl('saved');
 }
 
+/**
+ * What finishing the run is worth besides its answers: the daily set's own day (a day already
+ * counted pays nothing again), or the stamp of the quick check.
+ */
+async function countFinish(store: GameStore, { delta, finish }: KeptRun): Promise<void> {
+  if (!finish) return;
+  if ('dailyDay' in finish) {
+    const { counted } = await store.commitDailyRun(finish.dailyDay);
+    if (counted) addEarned(delta.profileId, { xp: 0, coins: DAILY_FINISH_COINS });
+    return;
+  }
+  const { quickCheckAt: at, pending } = finish;
+  const settings = appSettings.get();
+  const { profile } = store.getSnapshot();
+  if ((quickCheckStateOf(settings, profile).at ?? 0) < at)
+    appSettings.update(quickCheckPatch(settings, profile, { at, pending }));
+}
+
 async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
+  // First, because the record goes with the answers: were this page to go away as well, the next
+  // start does both again, and neither counts twice.
+  await countFinish(store, run);
   const commits = new PendingSessionCommits();
   commits.push({
     session: run,
@@ -68,31 +83,6 @@ async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
   });
   const refused = await commits.commitAll(store);
   if (refused) throw refused;
-  // The set was answered to its end: its finish counts too, for its own day
-  // (a day already counted pays nothing again), and a finished quick check
-  // gets its stamp. Either failing keeps the record for the next start; the
-  // answers themselves are already in and pay once by their batch id.
-  const { finish } = run;
-  if (!finish) return;
-  try {
-    if ('dailyDay' in finish) {
-      const { counted } = await store.commitDailyRun(finish.dailyDay);
-      if (counted) addEarned(run.delta.profileId, { xp: 0, coins: DAILY_FINISH_COINS });
-    } else {
-      const profile = store.getSnapshot().profile;
-      const settings = appSettings.get();
-      if ((quickCheckStateOf(settings, profile).at ?? 0) < finish.quickCheckAt)
-        appSettings.update(
-          quickCheckPatch(settings, profile, {
-            at: finish.quickCheckAt,
-            pending: finish.pending,
-          }),
-        );
-    }
-  } catch (err) {
-    keepRunInHand(run, finish);
-    throw err;
-  }
 }
 
 /**

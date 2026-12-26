@@ -154,9 +154,6 @@ async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;
   run.committed = true;
   const { batch, walk, store } = run;
-  // Closed after a wrong last probe without asking for the results: the walk
-  // has not judged it yet, and it belongs in pending like any other.
-  if (walk.shown >= QUICK_CHECK_MAX_ITEMS) walk.next(run.lastFirstTry);
   const unchecked = walk.unchecked();
   await commitDailyAnswers(batch.finish());
   // The check is done: stamp the time and save the probes it could not fit,

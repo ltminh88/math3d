@@ -98,6 +98,16 @@ describe('a finished daily set left behind', () => {
     store.close();
   });
 
+  it('stays kept until its day is counted, should the page go away again', async () => {
+    const store = await open();
+    leaveBehind(dailyRun(store.getSnapshot().profile.id), { dailyDay: 20345 });
+    const count = vi.spyOn(store, 'commitDailyRun').mockReturnValue(new Promise(() => {}));
+    void writeRunsLeftBehind(store);
+    await vi.waitFor(() => expect(count).toHaveBeenCalledWith(20345));
+    expect(runsInHand()).toHaveLength(1);
+    store.close();
+  });
+
   it('keepRunInHand remembers the finished day with the answers', async () => {
     const store = await open();
     keepRunInHand(dailyRun(store.getSnapshot().profile.id), { dailyDay: 20345 });
