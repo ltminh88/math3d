@@ -19,6 +19,34 @@ export interface HintSpec {
 const spec = (key: HintSpec['key'], vars: HintSpec['vars'] = {}): HintSpec => ({ key, vars });
 const work = (calc: string): HintSpec => spec('hintWork', { calc: `${calc} = ?` });
 
+/** Rungs 2 to 4 of a step that asks for one product or one sum on its own ("9 × 4"): what it means,
+ *  a way to work it out, and the way begun. */
+function partHint(rung: HintRung, part: string): HintSpec {
+  const [, left, op, right] = /^(\d+) ([×+]) (\d+)$/.exec(part) ?? [];
+  const [a, b] = [Number(left), Number(right)];
+  if (op === '+') {
+    if (rung === 2) return spec('hintSumMeans', { a, b });
+    return rung === 3 ? spec('hintSumWay') : spec('hintSumOnes', { x: a % 10, y: b % 10 });
+  }
+  if (op !== '×') return work(part);
+  if (rung === 2) return spec('hintTimesMeans', { a, b });
+  const ones = b % 10;
+  const tens = b - ones;
+  if (tens === 0) {
+    const row = Array.from({ length: b - 1 }, (_, i) => a * (i + 1));
+    if (rung === 4) return spec('hintCount', { sequence: [...row, '?'].join(', ') });
+    return spec('hintTimesLess', { a, less: b - 1 });
+  }
+  if (ones === 0) {
+    const row = Array.from({ length: a - 1 }, (_, i) => b * (i + 1));
+    if (rung === 4) return spec('hintCount', { sequence: [...row, '?'].join(', ') });
+    return spec('hintTimesTens', { a, tens: tens / 10 });
+  }
+  return rung === 4
+    ? spec('hintTimesParts', { a, tens, ones })
+    : spec('hintTimesSplit', { b, tens, ones });
+}
+
 function patternHint(rung: HintRung, item: ReasoningItem, pos: number): HintSpec {
   const terms = item.work;
   const [a = 0, b = 0] = terms;
@@ -55,7 +83,7 @@ function inverse(text: string, rhs: number): { key: HintSpec['key']; calc: strin
 
 function balanceHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: string): HintSpec {
   const text = String(item.story.params?.text ?? '');
-  if (stepKey === 'askPart') return rung === 2 ? spec('hintPartFirst', { text: part }) : work(part);
+  if (stepKey === 'askPart') return partHint(rung, part);
   const right = text.split(' = ')[1] ?? '';
   const rhs = /^\d+$/.test(right) ? Number(right) : (item.work[0] ?? 0);
   const inv = inverse(text, rhs);
@@ -75,8 +103,7 @@ function bagHint(rung: HintRung, item: ReasoningItem, stepKey: string, part: str
       if (rung === 3) return spec(brackets ? 'hintFindBrackets' : 'hintFindMul');
       return spec(brackets ? 'hintFirstBrackets' : 'hintFirstMulDiv');
     case 'askPart':
-      if (rung === 2) return item.story.key === 'exprValue' ? rule : spec('hintStoryRead');
-      return work(part);
+      return partHint(rung, part);
     case 'askValue': {
       if (rung === 2) return rule;
       if (rung === 4) return spec('hintThenLeftRight');

@@ -194,6 +194,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryCheckSub: 'Bạn kiểm tra lại hàng {col} xem đã vay 1 chưa nhé.',
     carryCheckSubLent: 'Hàng {col} đã cho vay 1. Bạn kiểm tra xem đã bớt 1 chưa nhé.',
     digitStepOneColumn: 'Ô này chỉ viết một chữ số của hàng đang hỏi thôi, tính lại hàng này nhé.',
+    digitStepThisColumn: 'Bạn nhìn kĩ các chữ số ở hàng {col}, rồi tính lại riêng hàng này nhé.',
     carryChainSkipped: 'Bạn tính ra kết quả sau rồi. Mình tính bước đầu {a} {op1} {b} trước nhé.',
     carryChainForgotSecond: 'Bạn điền kết quả bước đầu rồi. Còn phải tính tiếp {op2} {c} nữa nhé.',
     carryFixRepeat:
@@ -260,8 +261,6 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn bỏ mất phần lớn rồi. Số đo có hai phần, bạn đổi cả hai phần ra đơn vị nhỏ nhé.',
     lenIgnoreUnit:
       'Bạn tính số mà quên đơn vị rồi. Hai số khác đơn vị thì phải đổi về cùng một đơn vị trước nhé.',
-    lenFallback:
-      'Bạn thử lại nhé: nhìn thang đo 1 m = 10 dm = 100 cm = 1 000 mm rồi đổi từng bậc một.',
     // Nhóm 12 — các lỗi cộng/trừ (add-sub-bug-choice, add-sub-compare-estimate,
     // add-sub-number-line, add-sub-find-error)
     bugForgotCarry:
@@ -490,6 +489,8 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryCheckSub: 'Check the {col} column again — did you borrow 1?',
     carryCheckSubLent: 'The {col} column lent 1. Check that you took that 1 away.',
     digitStepOneColumn: 'This box takes one digit. Work out only this column again.',
+    digitStepThisColumn:
+      'Look closely at the digits in the {col} column and work out just that column again.',
     carryChainSkipped: 'You worked out the later step. Do the first step, {a} {op1} {b}, first.',
     carryChainForgotSecond:
       'You wrote the first step’s answer. You still need to work out {op2} {c}.',
@@ -557,8 +558,6 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You dropped the big part. A mixed measure has two parts — convert both to the small unit.',
     lenIgnoreUnit:
       'You worked with the numbers and forgot the units. When the units differ, convert them to the same unit first.',
-    lenFallback:
-      'Try again: look at the ladder 1 m = 10 dm = 100 cm = 1 000 mm and convert one step at a time.',
     // Group 12 — the add/sub bugs (add-sub-bug-choice, add-sub-compare-estimate,
     // add-sub-number-line, add-sub-find-error)
     bugForgotCarry:

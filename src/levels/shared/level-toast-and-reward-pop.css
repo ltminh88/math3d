@@ -50,7 +50,9 @@
     max-width: 45vw;
   }
 }
-@media (orientation: landscape) and (max-height: 450px) {
+@media (orientation: landscape) and (max-height: 450px),
+  (orientation: landscape) and (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* The left column is full (leave, guide, zoom, progress), so the toast
      takes the guide card's place for its few seconds and the guide's words
      wait underneath, hidden, instead of being covered. The valley's guide
@@ -66,23 +68,6 @@
   }
   body:has(.valley-guide) .game-shell.in-level .toast {
     top: calc(max(16px, env(safe-area-inset-top)) + 100px);
-  }
-  body:has(#toast:not([hidden]))
-    .level-layer
-    :is(
-      .cave-guide,
-      .market-guide,
-      .numberfort-guide,
-      .garden-guide,
-      .workshop-guide,
-      .forest-guide,
-      .tower-guide,
-      .city-guide,
-      .island-guide,
-      .look-guide,
-      .field-speech
-    ) {
-    visibility: hidden;
   }
   .level-layer .reward-pop {
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
@@ -104,13 +89,61 @@
   }
 }
 
-/* On a small tablet the panel reaches up to where the toast ended, so both move up: the toast right
-   under the guide's words, the pop right under the toast. */
-@media (min-width: 1001px) and (max-width: 1199px) and (max-height: 640px) {
+/* On a small tablet the question stands beside VLM's words or reaches up to them: the toast takes
+   their place here too, no wider than their card (level-panels-ipad-cards.css). The pop floats in
+   the free room between the zoom buttons and the progress. */
+@media (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px) {
+  .game-shell.in-level .toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+    left: 12px;
+    max-width: 560px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .game-shell.in-level:has(.cave-guide, .market-guide, .workshop-guide, .garden-scene > svg) .toast,
+  .game-shell.in-level:has(.numberfort-scene > svg) .toast {
+    max-width: max(220px, calc(100vw - 828px));
+    font-size: 13px;
+  }
+  body:has(#toast:not([hidden])) .level-layer .valley-guide {
+    visibility: hidden;
+  }
+  .level-layer .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 4px);
+    left: 330px;
+  }
+}
+
+/* In a lower window that is wider than a tablet the panel lies along the bottom, up to there. */
+@media (min-width: 1101px) and (max-width: 1199px) and (min-height: 451px) and (max-height: 559px) {
   .game-shell.in-level .toast {
     top: calc(max(16px, env(safe-area-inset-top)) + 104px);
   }
   .level-layer .reward-pop {
     top: calc(max(16px, env(safe-area-inset-top)) + 152px);
+  }
+}
+
+/* Where the toast stands in the place of VLM's words, they wait underneath. */
+@media (orientation: landscape) and (max-height: 450px),
+  (orientation: landscape) and (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px),
+  (min-width: 1001px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 640px) {
+  body:has(#toast:not([hidden]))
+    .level-layer
+    :is(
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide,
+      .garden-guide,
+      .workshop-guide,
+      .forest-guide,
+      .tower-guide,
+      .city-guide,
+      .island-guide,
+      .look-guide,
+      .field-speech
+    ) {
+    visibility: hidden;
   }
 }

@@ -5,7 +5,7 @@
 // fix step after it. A wrong digit on add-missing-digit is not diagnosable either.
 import { columnsOf } from '../arithmetic/add-sub-column-steps';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
-import { explainCalcStep } from './wrong-answer-carry-core';
+import { explainCalcStep, renderPlace } from './wrong-answer-carry-core';
 import {
   numParam,
   type WrongAnswerContext,
@@ -22,24 +22,33 @@ const DIGIT_STEP_COLS: Record<string, number> = {
   columnDigitTenThousands: 4,
 };
 
-/** A column digit step asks for one digit; typing the whole column sum
- * ("8 + 3" → 11) is its own slip, named directly instead of the generic
- * carry check. Addition only: the sentence tells the child to carry the
- * ten, and a subtraction column has no sum to type. The typed number must
- * be this column's actual sum — any other two-digit number keeps the
- * ordinary diagnosis. */
-function explainColumnDigitWholeSum(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
+/** A column digit step asks for one digit, so what it says is about that one column:
+ * - the whole column sum typed ("8 + 3" → 11) is its own slip. Addition only: the sentence tells
+ *   the child to carry the ten, and a subtraction column has no sum to type;
+ * - any other two-digit number does not fit the box;
+ * - a digit off by the 1 carried in, or lent away, is told about that 1;
+ * - every other digit: look at this column again. Setting out the whole sum anew, as after a wrong
+ *   result, would send the child away from the one digit that is wrong. */
+function explainColumnDigit(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
   if (ctx.step.kind !== 'number' || ctx.item.story.key !== 'columnCalc') return null;
   const params = ctx.item.story.params;
-  if (params?.op !== '+') return null;
+  const op = params?.op;
   const col = DIGIT_STEP_COLS[ctx.step.prompt.key];
   const a = numParam(params, 'a');
   const b = numParam(params, 'b');
   const w = ctx.wrongNumber;
   if (col === undefined || a === undefined || b === undefined || w === undefined) return null;
-  if (w < 10 || w % 10 !== ctx.step.answer) return null;
-  if (columnsOf(a, b, '+')[col]?.sumValue !== w) return null;
-  return { key: 'digitStepWholeSum' };
+  if (op !== '+' && op !== '−') return null;
+  const column = columnsOf(a, b, op)[col];
+  if (w >= 10)
+    return {
+      key: op === '+' && column?.sumValue === w ? 'digitStepWholeSum' : 'digitStepOneColumn',
+    };
+  const place = { col: renderPlace(col) ?? '' };
+  const offByTheOne = (w + (op === '+' ? 1 : 9)) % 10 === ctx.step.answer;
+  if (column?.carryIn === 1 && offByTheOne)
+    return { key: op === '+' ? 'carryCheckAdd' : 'carryCheckSubLent', params: place };
+  return { key: 'digitStepThisColumn', params: place };
 }
 
 function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
@@ -64,10 +73,7 @@ function explainPlain(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
           ? params?.op
           : undefined;
   if (op !== '+' && op !== '−') return FALLBACK;
-  return (
-    explainColumnDigitWholeSum(ctx) ??
-    explainCalcStep(a, b, op === '+', w, ctx.step.answer, op, DIGIT_STEP_COLS[ctx.step.prompt.key])
-  );
+  return explainColumnDigit(ctx) ?? explainCalcStep(a, b, op === '+', w, ctx.step.answer, op);
 }
 
 function explainWp(ctx: WrongAnswerContext): WrongAnswerExplanation | null {
@@ -169,15 +175,7 @@ export function explainCarry(ctx: WrongAnswerContext): WrongAnswerExplanation | 
   if (ctx.skillId === 'add-sub-1000-chain') return explainChain(ctx);
   if (ctx.skillId === 'add-sub-find-error') return explainFindError(ctx);
   if (ctx.skillId === 'add-missing-digit') return explainMissingDigit(ctx);
-  // add-sub-column is all column digit steps: the whole-sum slip, and any
-  // other two-digit answer in a one-digit box, are diagnosed — a wrong single
-  // digit keeps the generic sentence.
-  if (ctx.skillId === 'add-sub-column')
-    return (
-      explainColumnDigitWholeSum(ctx) ??
-      (ctx.wrongNumber !== undefined && ctx.wrongNumber >= 10
-        ? { key: 'digitStepOneColumn' as const }
-        : null)
-    );
+  // add-sub-column is all column digit steps.
+  if (ctx.skillId === 'add-sub-column') return explainColumnDigit(ctx);
   return null;
 }

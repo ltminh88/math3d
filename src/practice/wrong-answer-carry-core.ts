@@ -40,7 +40,7 @@ function borrowCols(a: number, b: number): number[] {
 }
 
 /** The place name rendered in the current language ("chục"), or undefined past ten thousands. */
-function renderPlace(col: number): string | undefined {
+export function renderPlace(col: number): string | undefined {
   const place = PLACES[col];
   if (place === undefined) return undefined;
   return renderNumbersPrompt({ key: `item_${place}` });
@@ -63,9 +63,7 @@ function powerOfTenCol(w: number, answer: number): number | undefined {
  * NON-assertive check-form, not a claim that the child forgot the carry — the same
  * number could be a slip, and a check reminder is never wrong. The pattern check
  * still comes first: "no borrow" can coincide with the wrong-operation value
- * (100 − 59 = 41, but subtracting without borrowing gives 159 = 100 + 59).
- * `askedCol` is set on a one-digit column step: a two-digit answer, or a check
- * that would name another column, gets the one-digit sentence instead. */
+ * (100 − 59 = 41, but subtracting without borrowing gives 159 = 100 + 59). */
 export function explainCalcStep(
   a: number,
   b: number,
@@ -73,15 +71,12 @@ export function explainCalcStep(
   w: number,
   answer: number,
   opSymbol: string,
-  askedCol?: number,
 ): WrongAnswerExplanation {
   const fallback: WrongAnswerExplanation = {
     key: 'carryFallback',
     params: { a, op: opSymbol, b },
   };
-  if (askedCol !== undefined && w >= 10) return { key: 'digitStepOneColumn' };
   const check = (col: number, lent = false): WrongAnswerExplanation => {
-    if (askedCol !== undefined && col !== askedCol) return { key: 'digitStepOneColumn' };
     const place = renderPlace(col);
     if (place === undefined) return fallback;
     const key = isAdd ? 'carryCheckAdd' : lent ? 'carryCheckSubLent' : 'carryCheckSub';

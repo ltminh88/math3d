@@ -6,7 +6,7 @@ export const ts = defineStrings('saveCode', {
     importButton: 'Nhập mã lưu',
     importTitle: 'Nhập mã lưu',
     importIntro:
-      'Dán mã lưu (bắt đầu bằng M3D1-) từ thiết bị hoặc trang trò chơi cũ để mang tiến trình sang đây.',
+      'Dán mã lưu (bắt đầu bằng M3D) từ thiết bị hoặc trang trò chơi cũ để mang tiến trình sang đây.',
     codeLabel: 'Mã lưu',
     importConfirm: 'Nhập tiến trình',
     pinContext: 'Chỉ phụ huynh mới nhập được mã lưu.',
@@ -23,8 +23,8 @@ export const ts = defineStrings('saveCode', {
     copy: 'Sao chép mã',
     copied: 'Đã sao chép mã lưu.',
     back: 'Quay lại cài đặt',
-    errorFormat: 'Mã lưu chưa đúng định dạng. Hãy dán lại toàn bộ mã, bắt đầu bằng M3D1-.',
-    errorPrefix: 'Đây không phải mã lưu của math3d (mã bắt đầu bằng M3D1-).',
+    errorFormat: 'Mã lưu chưa đúng định dạng. Hãy dán lại toàn bộ mã, bắt đầu bằng M3D.',
+    errorPrefix: 'Đây không phải mã lưu của math3d (mã bắt đầu bằng M3D).',
     errorVersion:
       'Mã lưu này đến từ phiên bản mới hơn của trò chơi. Hãy cập nhật ứng dụng (tải lại trang) rồi thử lại.',
     errorChecksum: 'Mã lưu bị thiếu hoặc sai vài ký tự. Hãy sao chép lại nguyên mã.',
@@ -41,7 +41,7 @@ export const ts = defineStrings('saveCode', {
     importButton: 'Enter save code',
     importTitle: 'Enter save code',
     importIntro:
-      'Paste a save code (starting with M3D1-) from another device or the old game site to bring your progress here.',
+      'Paste a save code (starting with M3D) from another device or the old game site to bring your progress here.',
     codeLabel: 'Save code',
     importConfirm: 'Import progress',
     pinContext: 'Only a parent can import a save code.',
@@ -58,8 +58,8 @@ export const ts = defineStrings('saveCode', {
     copied: 'Save code copied.',
     back: 'Back to settings',
     errorFormat:
-      'This save code is not in the right format. Paste the whole code, starting with M3D1-.',
-    errorPrefix: 'This is not a math3d save code (codes start with M3D1-).',
+      'This save code is not in the right format. Paste the whole code, starting with M3D.',
+    errorPrefix: 'This is not a math3d save code (codes start with M3D).',
     errorVersion:
       'This save code comes from a newer version of the game. Update the app (reload the page) and try again.',
     errorChecksum:

@@ -12,6 +12,8 @@ export interface Choice {
 export interface ChoiceButtons {
   element: HTMLElement;
   setDisabled(disabled: boolean): void;
+  /** Keeps a wrong pick marked while its step goes on; it can still be pressed. */
+  markWrong(id: string): void;
   destroy(): void;
 }
 
@@ -66,6 +68,11 @@ export function createChoiceButtons(
     element,
     setDisabled: (disabled) => {
       for (const button of buttons) button.disabled = disabled;
+    },
+    markWrong: (id) => {
+      choices.forEach((choice, i) => {
+        if (choice.id === id) buttons[i]?.classList.add('wrong');
+      });
     },
     destroy: () => element.remove(),
   };
