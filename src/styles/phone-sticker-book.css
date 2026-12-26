@@ -1,7 +1,8 @@
 /* The sticker book on phones held sideways: its head and its tabs took 300 of the 342 px, so no
    sticker was in sight before the child scrolled. The head is smaller and the tabs stand closer,
    still 44 px high, so the first row of stickers is whole at once. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   #dialog:has(.sticker-tabs) {
     padding: 6px 22px;
   }
