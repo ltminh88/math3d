@@ -9,6 +9,7 @@ import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { areaText } from '../map/area-display-text';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState, getWorld } from './game-state';
+import { IN_PLACE, type Shift, stepAside } from './guide-sign-steps-aside';
 import { byId } from './icons';
 import { rememberCurrentArea } from './last-area-game-hooks';
 import { showToast } from './toast-and-persist';
@@ -20,12 +21,10 @@ import {
   type LabelOverlapState,
   labelBox,
   nextOverlapState,
-  nudgeClear,
 } from './world-label-box';
 import { ensureHudWatchers, getBlockerBoxes, labelSize, viewportSize } from './world-label-layout';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
-const STAY = { dx: 0, dy: 0 };
 const BRIDGE_LABEL_AT = new Vector3(7, 0.8, 0);
 /** Gate labels float just above the gate sign. */
 const GATE_LABEL_HEIGHT = 4.6;
@@ -61,14 +60,13 @@ function signpostLabelElement(): HTMLElement {
 
 /** Per-label overlap state from the previous frame, kept in the pure tracker. */
 const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
-/** Where VLM's sign stood in the previous frame, stepped aside or not. */
-let guideSignAt: Box | undefined;
 
 interface LabelDecision {
   label: HTMLElement;
   hidden: boolean;
   transform: string;
   opacity: number;
+  movedAside: boolean;
 }
 
 /**
@@ -92,26 +90,23 @@ function labelDecision(
   // Off-screen or behind the camera, the projected coordinates are meaningless, so
   // the hysteresis state is left alone instead of being overwritten with a guess.
   let covered = false;
-  let nudge = '';
+  let aside: Shift = IN_PLACE;
   if (projected.visible) {
     const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
     const next = nextOverlapState(prev, box, blockers, !!others);
     covered = next.hidden;
     overlapState.set(label, next);
-    if (others && viewportSize().height <= 520) {
-      // On a phone held sideways half of the VLM sign can lie behind the quest card, unreadable:
-      // it steps aside whole. Taller frames keep the sign where it has always stood.
-      const { dx, dy } = nudgeClear(box, blockers, viewportSize(), others, guideSignAt) ?? STAY;
-      guideSignAt = { ...box, x: box.x + dx, y: box.y + dy };
-      if (dx || dy) nudge = ` translate(${dx}px,${dy}px)`;
-    }
+    if (others) aside = stepAside(box, blockers, viewportSize(), others, next.stillFrames);
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
+  const movedAside = aside.dx !== 0 || aside.dy !== 0;
+  const nudge = movedAside ? ` translate(${aside.dx}px,${aside.dy}px)` : '';
   return {
     label,
     hidden: hide || !projected.visible || opacity <= 0 || covered,
     transform: `translate(${projected.x}px,${projected.y}px) translate(${offset.dx * 100}%,${offset.dy * 100}%)${lift}${nudge}`,
     opacity,
+    movedAside,
   };
 }
 
@@ -160,6 +155,7 @@ export function projectWorldLabels(): void {
     if (!d.hidden) {
       d.label.style.transform = d.transform;
       d.label.style.opacity = String(d.opacity);
+      d.label.classList.toggle('moved-aside', d.movedAside);
     }
   }
 }
