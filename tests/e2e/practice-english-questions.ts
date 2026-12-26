@@ -24,6 +24,34 @@ export async function openPracticeWithEnglish(page: Page): Promise<void> {
   await waitDialogSettled(page);
 }
 
+/** Puts one question into the open box and leaves it there, not answered yet. */
+export async function openEnglishQuestion(
+  page: Page,
+  question: { skillId: string; box: number; seed: number },
+): Promise<void> {
+  await page.evaluate(
+    async ({ skillId, box, seed, randomSource }) => {
+      const seeded = new Function(`return (${randomSource})`)() as typeof mulberry32;
+      const loaded = performance
+        .getEntriesByType('resource')
+        .find((entry) => /english-daily-item-[^/]*\.js$/.test(entry.name));
+      const daily = await import((loaded as PerformanceEntry).name);
+      const content = document.getElementById('dialog-content') as HTMLElement;
+      content.innerHTML = `<h2 id="dialog-title">Luyện tập hôm nay</h2>${daily.englishItemHtml(0, 15, null)}`;
+      daily.mountEnglishDailyItem({
+        skillId,
+        box,
+        isLast: false,
+        rng: seeded(seed),
+        seen: [],
+        signal: new AbortController().signal,
+        cb: { onAnswered() {}, onNext() {}, onLeave() {} },
+      });
+    },
+    { ...question, randomSource: mulberry32.toString() },
+  );
+}
+
 /** What was measured, and of which question: `kind (skill box seed) state`. */
 type Named<T> = T & { name: string };
 
