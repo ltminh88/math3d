@@ -17,6 +17,7 @@ export const LOOK_ALIKE_FAMILIES: readonly (readonly string[])[] = [
   ['shop', 'store', 'market'],
   ['house', 'bedroom', 'living room'],
   ['bath', 'bathroom', 'shower'],
+  ['hello', 'hi', 'goodbye'],
   ['good morning', 'sun', 'beach'],
   ['good night', 'bed', 'bedroom', 'tired'],
   ['pen', 'pencil', 'crayon', 'draw a picture', 'paint a picture'],
