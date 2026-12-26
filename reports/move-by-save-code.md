@@ -65,3 +65,36 @@ Không nhập được bằng giao diện: nút "Nhập mã lưu" chỉ ở màn
 "Về màn hình chính" quay lại nhà tiếng Anh (`src/ui/menu-language-start.ts:59`).
 Reviewer tự sửa ở nhánh `reviewer/save-code-for-every-child`; phần em chạy lại trên
 nhánh đó và bổ sung vào bảng này.
+
+## Hồ sơ em trên `reviewer/save-code-for-every-child` `457511c7`
+
+Kịch bản: `reports/move-by-save-code-em-scenario.mjs` (máy cũ em có sao cec/look/
+look-ex, 36 câu hộp ôn, 2000 xu tiếng Anh sau khi đổi quà `pending`, đồ đang mặc;
+mã em dài 2.194 ký tự). Máy mới chọn em → cài đặt → nút `#settings-enter-save-code`
+"Nhập mã lưu" cạnh nút xuất → dán mã → đặt PIN → nhập xong, không cảnh báo ghi đè
+(máy mới chưa có tiến trình). Ảnh trước/sau:
+`move-by-save-code-em-before.png`, `move-by-save-code-em-after.png`.
+
+| Dữ liệu | Có theo sang không | Bé/phụ huynh thấy gì nếu mất |
+|---|---|---|
+| Sao look, look-ex từng chặng | Có nguyên | — |
+| Sao cec từng chặng | **Mất**: máy cũ `cec [3,2,3,3]`, máy mới không có bản ghi `cec` (thử hai lượt đều vậy). Mã có sao chặng trong trường `t` nhưng bản ghi mức `cec` không nằm trong tập mức của mã (`src/store/save-code-v3-payload.ts:22` M3D3_LEVELS không có `cec`; `src/store/save-code-v10-payload.ts:23` chỉ thêm `look-ex`) nên khi nhập không dựng lại được | Bé mở sách CEC thấy như chưa chơi, sao chặng mất; xu và hộp ôn vẫn còn |
+| Xu tiếng Anh, hộp ôn 36 câu, sổ dán hình (suy từ hộp ôn), đồ đang mặc | Có nguyên | — |
+| Quà thật `pending` | Có nguyên | — |
+| PIN | Không trong mã; máy mới đặt PIN lúc nhập | Phụ huynh đặt lại |
+| Cài đặt ngoài sound/music | Không | Về mặc định |
+
+Bốn trường hợp thêm:
+
+- Dán mã anh khi em đang chơi: cảnh báo rõ "Tiến trình sẽ được nhập vào hồ sơ của
+  Em Thử. Mã này được xuất từ hồ sơ của Anh Thử." Đồng ý thì mã rơi vào hồ sơ em,
+  `learner` vẫn `grade1`, nhưng avatar thành `boy` và tiến trình em bị thay bằng
+  của anh (bridge/field, 900 xu tiếng Anh, mất quà pending trong snapshot).
+- Mã sai một ký tự: báo "Mã lưu bị thiếu hoặc sai vài ký tự. Hãy sao chép lại
+  nguyên mã.", tiến trình nguyên vẹn.
+- Mã có xuống dòng ở giữa: nhập được nguyên vẹn.
+- Hủy ở bước PIN: quay lại hộp nhập, mã còn nguyên trong ô dán, tiến trình nguyên vẹn.
+
+Bốn khung 834×1194, 1133×670, 390×664, 667×331: hộp nhập mã, ô dán và nút xác nhận
+nằm trọn trong khung, không cuộn ngang (`scrollWidth == clientWidth` cả hộp lẫn
+trang). Ảnh từng khung: `move-by-save-code-em-<khung>.png`.
