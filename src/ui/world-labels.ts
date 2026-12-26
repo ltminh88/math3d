@@ -25,6 +25,7 @@ import {
 import { ensureHudWatchers, getBlockerBoxes, labelSize, viewportSize } from './world-label-layout';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
+const STAY = { dx: 0, dy: 0 };
 const BRIDGE_LABEL_AT = new Vector3(7, 0.8, 0);
 /** Gate labels float just above the gate sign. */
 const GATE_LABEL_HEIGHT = 4.6;
@@ -60,6 +61,8 @@ function signpostLabelElement(): HTMLElement {
 
 /** Per-label overlap state from the previous frame, kept in the pure tracker. */
 const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
+/** Where VLM's sign stood in the previous frame, stepped aside or not. */
+let guideSignAt: Box | undefined;
 
 interface LabelDecision {
   label: HTMLElement;
@@ -71,7 +74,7 @@ interface LabelDecision {
 /**
  * Where `label` goes this frame, from cached boxes only (no layout reads): its screen
  * box, whether HUD overlap hides it (with hysteresis), and its distance fade.
- * A label with `exemptFromBlockers` never hides for HUD overlap — the VLM label is
+ * A label given the boxes of the `others` never hides for HUD overlap — the VLM label is
  * the quest marker ("!") and the tap-to-talk button, so losing it on a phone leaves
  * the child with no way to find VLM. It still hides when paused or out of view.
  */
@@ -81,7 +84,7 @@ function labelDecision(
   offset: LabelOffset,
   hide: boolean,
   blockers: readonly Box[],
-  exemptFromBlockers = false,
+  others?: readonly Box[],
 ): LabelDecision {
   const projected = getWorld().project(at);
   const opacity = Math.max(0, Math.min(1, 1 - (projected.distance - 70) / 70));
@@ -92,14 +95,15 @@ function labelDecision(
   let nudge = '';
   if (projected.visible) {
     const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
-    const next = nextOverlapState(prev, box, blockers, exemptFromBlockers);
+    const next = nextOverlapState(prev, box, blockers, !!others);
     covered = next.hidden;
     overlapState.set(label, next);
-    if (exemptFromBlockers && viewportSize().height <= 520) {
+    if (others && viewportSize().height <= 520) {
       // On a phone held sideways half of the VLM sign can lie behind the quest card, unreadable:
       // it steps aside whole. Taller frames keep the sign where it has always stood.
-      const shift = nudgeClear(box, blockers, viewportSize());
-      if (shift && (shift.dx || shift.dy)) nudge = ` translate(${shift.dx}px,${shift.dy}px)`;
+      const { dx, dy } = nudgeClear(box, blockers, viewportSize(), others, guideSignAt) ?? STAY;
+      guideSignAt = { ...box, x: box.x + dx, y: box.y + dy };
+      if (dx || dy) nudge = ` translate(${dx}px,${dy}px)`;
     }
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
@@ -120,7 +124,6 @@ export function projectWorldLabels(): void {
   const paused = getWorld().paused;
   const blockers = getBlockerBoxes();
   const decisions: LabelDecision[] = [];
-  decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers, true));
   decisions.push(labelDecision(byId('bridge-label'), BRIDGE_LABEL_AT, BELOW, paused, blockers));
   for (const gate of visibleLevelGates()) {
     decisions.push(
@@ -149,6 +152,9 @@ export function projectWorldLabels(): void {
     );
   }
   decisions.push(labelDecision(signpostLabelElement(), SIGNPOST_LABEL_AT, ABOVE, paused, blockers));
+  // VLM's sign comes last: when it steps aside it looks for a place where no other sign stands.
+  const others = decisions.flatMap((d) => (!d.hidden && overlapState.get(d.label)?.lastBox) || []);
+  decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers, others));
   for (const d of decisions) {
     d.label.hidden = d.hidden;
     if (!d.hidden) {

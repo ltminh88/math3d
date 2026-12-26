@@ -42,6 +42,45 @@ describe('nudgeClear', () => {
     }
   });
 
+  it('slides along the next card when one step only leads behind it', () => {
+    // Right of the quest card lies the area card, and there is no room above, below or left.
+    const area: Box = { x: 240, y: 90, w: 200, h: 40 };
+    const lesson: Box = { x: 0, y: 178, w: 270, h: 182 };
+    const topBar: Box = { x: 0, y: 0, w: 740, h: 60 };
+    const blockers = [questCard, area, lesson, topBar];
+    const shift = nudgeClear(sign, blockers, VIEWPORT);
+    expect(shift).toEqual({
+      dx: questCard.x + questCard.w + NUDGE_MARGIN + 34 - sign.x,
+      dy: area.y + area.h + NUDGE_MARGIN - sign.y,
+    });
+  });
+
+  it('comes back inside the window when it has to move anyway', () => {
+    const above: Box = { ...sign, y: -5 };
+    const card: Box = { x: 16, y: 20, w: 220, h: 300 };
+    const shift = nudgeClear(above, [card], VIEWPORT);
+    expect(shift).toEqual({ dx: card.x + card.w + NUDGE_MARGIN - above.x, dy: 5 });
+  });
+
+  it('leaves the other signs readable when there is room elsewhere', () => {
+    const below: Box = { x: 90, y: 180, w: 150, h: 50 };
+    const alone = nudgeClear(sign, [questCard], VIEWPORT);
+    const beside = nudgeClear(sign, [questCard], VIEWPORT, [below]);
+    expect(alone).toEqual({ dx: 0, dy: questCard.y + questCard.h + NUDGE_MARGIN - sign.y });
+    expect(beside).toEqual({ dx: 0, dy: questCard.y - NUDGE_MARGIN - sign.h - sign.y });
+  });
+
+  it('keeps to the side where it stood before', () => {
+    const above = { ...sign, y: questCard.y - NUDGE_MARGIN - sign.h };
+    const shift = nudgeClear(sign, [questCard], VIEWPORT, [], above);
+    expect(shift).toEqual({ dx: 0, dy: above.y - sign.y });
+  });
+
+  it('rather lies on another sign than behind the chrome', () => {
+    const signs: Box[] = [{ x: 0, y: 0, w: 740, h: 360 }];
+    expect(nudgeClear(sign, [questCard], VIEWPORT, signs)).toEqual({ dx: 0, dy: 78 });
+  });
+
   it('gives up when every step leaves the viewport or hits chrome', () => {
     const walls: Box[] = [
       { x: 0, y: 0, w: 740, h: 200 },

@@ -139,34 +139,51 @@ export function nextOverlapState(
 
 /** Air kept between a nudged label and the chrome it stepped aside from. */
 export const NUDGE_MARGIN = 8;
+/** A label goes this much farther to a place where it does not cover another label. */
+const OTHER_LABEL_COST = 300;
+const apart = (a: Box, b: Box): number => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 /**
  * Where an exempt label (the VLM sign, which must not simply vanish) steps to
- * when HUD chrome covers part of it: the smallest shift — right, left, up or
- * down past the covering chrome — that leaves the whole label clear of every
- * blocker and inside the viewport. Null when no such step exists: the label
- * then stays where it is, half of it showing the way being better than none.
+ * when HUD chrome covers part of it: the nearest place just past the covering
+ * chrome that is clear of every blocker and inside the viewport, if possible
+ * clear of the other `labels` too. Past one card it may meet the next, so it may
+ * take a second step along that one. Of two places about as near it keeps to the
+ * one beside `last`, where it stood before, or it would jump to and fro on a walk.
+ * Null when no such place exists: the label then stays where it is, half of it
+ * showing the way being better than none.
  */
 export function nudgeClear(
   box: Box,
   blockers: readonly Box[],
   viewport: { width: number; height: number },
+  labels: readonly Box[] = [],
+  last: Box = box,
 ): { dx: number; dy: number } | null {
-  const covering = blockers.filter((b) => intersects(box, b));
-  if (covering.length === 0) return { dx: 0, dy: 0 };
-  const shifts: { dx: number; dy: number }[] = [];
-  for (const b of covering) {
-    shifts.push({ dx: b.x + b.w + NUDGE_MARGIN - box.x, dy: 0 });
-    shifts.push({ dx: b.x - NUDGE_MARGIN - (box.x + box.w), dy: 0 });
-    shifts.push({ dx: 0, dy: b.y + b.h + NUDGE_MARGIN - box.y });
-    shifts.push({ dx: 0, dy: b.y - NUDGE_MARGIN - (box.y + box.h) });
+  if (!blockers.some((b) => intersects(box, b))) return { dx: 0, dy: 0 };
+  const inside = (b: Box): Box => ({
+    ...b,
+    x: Math.max(0, Math.min(b.x, viewport.width - b.w)),
+    y: Math.max(0, Math.min(b.y, viewport.height - b.h)),
+  });
+  const past = (from: Box): Box[] =>
+    [...blockers, ...labels]
+      .filter((b) => intersects(from, b))
+      .flatMap((b) => [
+        inside({ ...from, x: b.x + b.w + NUDGE_MARGIN }),
+        inside({ ...from, x: b.x - NUDGE_MARGIN - from.w }),
+        inside({ ...from, y: b.y + b.h + NUDGE_MARGIN }),
+        inside({ ...from, y: b.y - NUDGE_MARGIN - from.h }),
+      ]);
+  const start = inside(box);
+  const once = past(start);
+  let best: { dx: number; dy: number } | null = null;
+  let least = Number.POSITIVE_INFINITY;
+  for (const place of [start, ...once, ...once.flatMap(past)]) {
+    if (overlaps(place, blockers, 0)) continue;
+    const onLabel = overlaps(place, labels, 0) ? OTHER_LABEL_COST : 0;
+    const cost = apart(place, box) + apart(place, last) / 2 + onLabel;
+    if (cost < least) [best, least] = [{ dx: place.x - box.x, dy: place.y - box.y }, cost];
   }
-  shifts.sort((a, b) => Math.abs(a.dx) + Math.abs(a.dy) - (Math.abs(b.dx) + Math.abs(b.dy)));
-  for (const shift of shifts) {
-    const moved: Box = { ...box, x: box.x + shift.dx, y: box.y + shift.dy };
-    if (moved.x < 0 || moved.y < 0) continue;
-    if (moved.x + moved.w > viewport.width || moved.y + moved.h > viewport.height) continue;
-    if (!overlaps(moved, blockers, 0)) return shift;
-  }
-  return null;
+  return best;
 }
