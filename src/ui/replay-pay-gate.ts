@@ -12,7 +12,7 @@ import {
 import type { GameStore } from '../store/game-store-api';
 
 export interface ReplayPayGate {
-  /** This run's pay tier, fixed when the run opened. */
+  /** This run's pay tier: set when the run opened, may drop after its first answer. */
   readonly tier: ReplayPayTier;
   /** This run pays half: the same key was already played once today. */
   readonly half: boolean;
@@ -31,6 +31,8 @@ export function openReplayPayGate(
   let tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
   setRunReplayTier(tier);
   let marked = false;
+  let ended = false;
+  const rank: Record<ReplayPayTier, number> = { full: 0, half: 1, none: 2 };
   return {
     get tier() {
       return tier;
@@ -48,8 +50,12 @@ export function openReplayPayGate(
         // assumed, drop the tier for the rest of the run: only the first
         // answer can still have paid at the old tier.
         const plays = await store.markPlayedToday(key, day);
-        const actual = Number.isFinite(plays) ? replayTierForPlays(Math.max(0, plays - 1)) : tier;
-        if (actual !== tier) {
+        // After end() the shared tier belongs to whatever runs next; a late
+        // result must not touch it. The tier only drops, never rises (a run
+        // opened before midnight can read back a new day's empty count).
+        if (ended || !Number.isFinite(plays)) return;
+        const actual = replayTierForPlays(Math.max(0, plays - 1));
+        if (rank[actual] > rank[tier]) {
           tier = actual;
           setRunReplayTier(tier);
         }
@@ -57,6 +63,9 @@ export function openReplayPayGate(
         console.error('Saving the played-today mark failed', err);
       }
     },
-    end: () => setRunReplayTier('full'),
+    end() {
+      ended = true;
+      setRunReplayTier('full');
+    },
   };
 }

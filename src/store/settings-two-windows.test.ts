@@ -39,3 +39,43 @@ describe('settings in two windows', () => {
     expect(stored(storage).sound).toBe(false);
   });
 });
+
+import { quickCheckPatch } from './quick-check-per-profile';
+
+describe('quick check patch in two windows', () => {
+  it('a patch for one child keeps the other child\u2019s newer mark from the other window', () => {
+    const storage = shared();
+    const a = createSettingsStore(storage);
+    const b = createSettingsStore(storage);
+    a.update({
+      quickCheckByProfile: {
+        child1: { at: 100, pending: [] },
+        child2: { at: 100, pending: [] },
+      },
+    });
+    const aAgain = createSettingsStore(storage);
+    b.update(quickCheckPatch(b.get(), { id: 'child2', learner: 'grade1' } as never, { at: 999 }));
+    aAgain.update(
+      quickCheckPatch(aAgain.get(), { id: 'child1', learner: 'grade3' } as never, { at: 555 }),
+    );
+    expect(stored(storage).quickCheckByProfile.child2.at).toBe(999);
+    expect(stored(storage).quickCheckByProfile.child1.at).toBe(555);
+  });
+
+  it('when writes fail, later updates keep earlier changes from this session', () => {
+    const data = new Map<string, string>([
+      [SETTINGS_STORAGE_KEY, JSON.stringify({ sound: true, questCollapsed: false })],
+    ]);
+    const storage: StorageLike = {
+      getItem: (k) => data.get(k) ?? null,
+      setItem: () => {
+        throw new Error('QuotaExceeded');
+      },
+    };
+    const s = createSettingsStore(storage);
+    s.update({ sound: false });
+    s.update({ questCollapsed: true });
+    expect(s.get().sound).toBe(false);
+    expect(s.get().questCollapsed).toBe(true);
+  });
+});

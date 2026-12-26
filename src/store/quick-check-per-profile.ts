@@ -56,5 +56,8 @@ export function quickCheckPatch(
   change: QuickCheckState,
 ): Partial<Settings> {
   const next = { ...quickCheckStateOf(settings, profile), ...change };
-  return { quickCheckByProfile: { ...settings.quickCheckByProfile, [profile.id]: next } };
+  // Only this child's entry: the settings store merges per child over the
+  // stored record, so carrying the other child's old entry would overwrite
+  // a newer mark another window just wrote.
+  return { quickCheckByProfile: { [profile.id]: next } };
 }

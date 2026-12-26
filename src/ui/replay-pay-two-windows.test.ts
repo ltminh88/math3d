@@ -28,3 +28,50 @@ describe('replay pay in two windows', () => {
     b.close();
   });
 });
+
+describe('replay pay tier after the run ends', () => {
+  it('a late mark result does not lower the next run\u2019s tier', async () => {
+    const db = createMemoryGameDb();
+    const a = await openGameStore({ db });
+    const b = await openGameStore({ db });
+    const key = levelPlayKey('field', 1);
+    const gateA = openReplayPayGate(a, key, noon);
+    const gateB = openReplayPayGate(b, key, noon);
+    await gateB.played();
+    gateB.end();
+    const late = gateA.played();
+    gateA.end();
+    const next = openReplayPayGate(a, levelPlayKey('garden', 1), noon);
+    expect(runReplayTier()).toBe('full');
+    await late;
+    expect(runReplayTier()).toBe('full');
+    expect(next.tier).toBe('full');
+    next.end();
+    a.close();
+    b.close();
+  });
+
+  it('the tier only drops, never rises, when the count comes back lower', async () => {
+    const store = {
+      getSnapshot: () => ({ playedToday: { day: 0, counts: {} }, profile: { id: 'p1' } }) as never,
+      markPlayedToday: async () => 0,
+    };
+    // Open at half by seeding one play today through a real store instead:
+    const db = createMemoryGameDb();
+    const real = await openGameStore({ db });
+    const key = levelPlayKey('field', 1);
+    const first = openReplayPayGate(real, key, noon);
+    await first.played();
+    first.end();
+    const gate = openReplayPayGate(
+      { getSnapshot: real.getSnapshot, markPlayedToday: store.markPlayedToday },
+      key,
+      noon,
+    );
+    expect(gate.tier).toBe('half');
+    await gate.played();
+    expect(gate.tier).toBe('half');
+    gate.end();
+    real.close();
+  });
+});
