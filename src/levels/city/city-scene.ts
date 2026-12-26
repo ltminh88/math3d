@@ -99,6 +99,7 @@ function start(ctx: LevelContext): LevelSession {
         framing.frame();
         return;
       }
+      ctx.finished?.();
       panel.hide();
       panel.say(ts('doneTitle'));
       street.hide();

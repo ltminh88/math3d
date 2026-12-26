@@ -1,8 +1,9 @@
 // SVG drawing helpers for the workshop board: an element factory and the outline of a rectangle
-// or a labelled polygon (side labels outside each side). Side-polygons are not to scale (the
-// book's own drawings are not either); rectangles keep their proportions within limits.
+// or a labelled polygon (side labels outside each side). Polygon sides follow their numbers
+// (workshop-polygon-outline); rectangles keep their proportions within limits.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { watchReadable } from '../shared/readable-picture';
+import { polygonCorners } from './workshop-polygon-outline';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -61,19 +62,6 @@ function rectCorners(width: number, height: number): Pt[] {
   ];
 }
 
-/** The top corner carries no label. */
-const TRIANGLE: Pt[] = [
-  [60, 130],
-  [250, 130],
-  [150, 10],
-];
-const QUAD: Pt[] = [
-  [56, 137],
-  [254, 149],
-  [232, 31],
-  [84, 27],
-];
-
 const framed = (corners: readonly Pt[]): ShapeOutline => ({
   corners,
   width: W,
@@ -82,7 +70,7 @@ const framed = (corners: readonly Pt[]): ShapeOutline => ({
 
 export function shapeOutline(scene: GeoScene): ShapeOutline {
   if (scene.kind === 'rect') return framed(rectCorners(scene.width, scene.height));
-  if (scene.kind === 'side-polygon') return framed(scene.sides.length === 3 ? TRIANGLE : QUAD);
+  if (scene.kind === 'side-polygon') return framed(polygonCorners(scene.sides));
   return { corners: [], width: W, height: 200 };
 }
 

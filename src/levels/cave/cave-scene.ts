@@ -69,6 +69,7 @@ function start(ctx: LevelContext): LevelSession {
       walk.goTo(i + 1 < flow.chambers.length ? i + 1 : TREASURE_INDEX);
     },
     onLevelDone(earned, stars) {
+      ctx.finished?.();
       panel.hide();
       panel.say(cs('doneTitle'));
       crystals.celebrate();

@@ -1,0 +1,5 @@
+/* VLM's sign beside its own place (guide-sign-steps-aside.ts): the pointer under it would show a
+   spot on the map where VLM is not. */
+.world-label.moved-aside::after {
+  display: none;
+}
