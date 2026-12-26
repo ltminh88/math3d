@@ -80,10 +80,14 @@
 /* Compact landscape frames dock the panel as a bottom sheet under a
    full-width guide card; the tower floor badge reaches down into that card,
    so the tower guide stops before the badge (117 px wide, 12 px from the
-   edge) instead of running under it. */
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 521px) and (
-    max-height: 799px
-  ) {
+   edge) instead of running under it. Small Android tablets up to 559 px high
+   stand the panel beside the cards, as phones held sideways do: there the
+   guide keeps to its narrow column. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1000px) and (
+    min-height: 521px
+  ) and (max-height: 799px),
+  (orientation: landscape) and (min-width: 1001px) and (min-height: 560px) and (max-height: 799px),
+  (orientation: landscape) and (min-width: 1101px) and (min-height: 521px) and (max-height: 799px) {
   .level-layer .tower-guide {
     width: calc(100% - 158px);
   }
