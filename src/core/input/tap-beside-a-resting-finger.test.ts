@@ -8,13 +8,18 @@ type Ear = (event: unknown) => void;
 class FakeButton {
   disabled = false;
   clicks = 0;
+  heard: object | null = null;
   closest(selector: string): FakeButton | null {
     return selector === 'button' || (selector === ':disabled' && this.disabled) ? this : null;
   }
-  dispatchEvent(): void {
+  dispatchEvent(event: object): void {
     this.clicks++;
+    this.heard = event;
   }
 }
+
+/** The pad a child draws a letter on. */
+const tracingPad = { closest: (selector: string) => (selector === '.trace-pad' ? {} : null) };
 
 class FakePage {
   under: FakeButton | null = null;
@@ -58,6 +63,12 @@ function aPage() {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
     hears('touchend', at, [gone], more);
   };
+  const cancel = (at: number, gone: FakeFinger) => {
+    onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
+    hears('touchcancel', at, [gone], {});
+  };
+  /** A list still glides after the finger that moved it has gone. */
+  const glides = (at: number) => hears('scroll', at, [], {});
   const browserClick = (detail = 1) => {
     const event = {
       isTrusted: true,
@@ -73,12 +84,22 @@ function aPage() {
   const vanish = (gone: FakeFinger) => {
     onGlass = onGlass.filter((one) => one.identifier !== gone.identifier);
   };
-  return { page, answer, down, move, up, browserClick, vanish };
+  return { page, answer, down, move, up, cancel, glides, browserClick, vanish };
 }
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.stubGlobal('MouseEvent', class {});
+  vi.stubGlobal(
+    'MouseEvent',
+    class {
+      constructor(
+        readonly type: string,
+        init: MouseEventInit,
+      ) {
+        Object.assign(this, init);
+      }
+    },
+  );
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -94,6 +115,14 @@ describe('a tap beside a resting finger', () => {
     expect(answer.clicks).toBe(0);
     vi.runAllTimers();
     expect(answer.clicks).toBe(1);
+    // Without its place or its `detail` the guard against double taps would let it through as a key.
+    const place = { clientX: 100, clientY: 100, detail: 1 };
+    expect(answer.heard).toMatchObject({
+      type: 'click',
+      bubbles: true,
+      cancelable: true,
+      ...place,
+    });
     up(900, finger(1));
     vi.runAllTimers();
     expect(answer.clicks, 'lifting the resting finger presses nothing').toBe(1);
@@ -191,6 +220,64 @@ describe('a tap beside a resting finger', () => {
     up(520, finger(2, answer, 101));
     vi.runAllTimers();
     expect(answer.clicks).toBe(0);
+  });
+
+  it.each([
+    ['lies there for a fifth of a second only', 200, 0, 0],
+    ['has lain there a little longer', 300, 0, 1],
+    ['rests, when the tap slips by a few pixels', 400, 10, 1],
+    ['rests, when the finger slides a little farther', 400, 20, 0],
+  ])('beside a finger that %s', (_what, at, slip, clicks) => {
+    const { answer, down, move, up } = aPage();
+    down(0, finger(1));
+    down(at, finger(2, answer));
+    move(at + 40, finger(2, answer, 100 + slip));
+    move(at + 60, finger(2, answer));
+    up(at + 80, finger(2, answer));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(clicks);
+  });
+
+  it('is none when the browser takes the finger away', () => {
+    const { answer, down, cancel } = aPage();
+    down(0, finger(1));
+    down(400, finger(2, answer));
+    cancel(480, finger(2, answer));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(0);
+  });
+
+  it('is none beside a finger that draws a letter: the heel of that hand touches the glass too', () => {
+    const { answer, down, up } = aPage();
+    down(0, finger(1, tracingPad));
+    down(900, finger(2, answer));
+    up(1000, finger(2, answer));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(0);
+    // A tap on the pad itself, beside a thumb that holds the tablet, draws.
+    up(1100, finger(1, tracingPad));
+    const pad = Object.assign(new FakeButton(), tracingPad);
+    const { page, down: rests, up: lifts } = aPage();
+    page.under = pad;
+    rests(2000, finger(1));
+    rests(2400, finger(2, pad));
+    lifts(2480, finger(2, pad));
+    vi.runAllTimers();
+    expect(pad.clicks).toBe(1);
+  });
+
+  it('is none when the finger has only stopped a list that was gliding', () => {
+    const { answer, down, up, glides } = aPage();
+    down(0, finger(1));
+    glides(980);
+    down(1000, finger(2, answer));
+    up(1080, finger(2, answer));
+    vi.runAllTimers();
+    expect(answer.clicks).toBe(0);
+    down(1500, finger(3, answer));
+    up(1580, finger(3, answer));
+    vi.runAllTimers();
+    expect(answer.clicks, 'the list lies still').toBe(1);
   });
 
   it('counts beside a thumb that steers with the stick', () => {

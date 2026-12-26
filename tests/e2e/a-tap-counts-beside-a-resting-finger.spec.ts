@@ -3,6 +3,7 @@
 import { type CDPSession, type Locator, type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { openEnglishQuestion, openPracticeWithEnglish } from './practice-english-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
@@ -77,7 +78,7 @@ test('an answer counts, and lifting the thumb answers nothing', async ({ page, c
   await expect(page.locator('#dialog')).toHaveAttribute('open', '');
 });
 
-test('a finger that scrolls and comes back beside a thumb chooses nothing', async ({
+test('a finger that slides and comes back beside a thumb chooses nothing', async ({
   page,
   context,
 }) => {
@@ -92,6 +93,23 @@ test('a finger that scrolls and comes back beside a thumb chooses nothing', asyn
   await thumb.tap(stage);
   await expect(page.locator('.island-panel'), 'a tap opens it').toBeVisible({ timeout: 30_000 });
   await thumb.lift();
+});
+
+test('the heel of the hand that draws a letter takes no hint', async ({ page, context }) => {
+  const cdp = await context.newCDPSession(page);
+  await openPracticeWithEnglish(page);
+  await openEnglishQuestion(page, { skillId: 'en-trace-lower', box: 1, seed: 7 });
+  const hint = page.locator('#dialog .daily-hint');
+  const hintsTaken = () => page.evaluate(() => window.__game?.island.state()?.hintRung);
+  const drawing = await restThumb(page, cdp, await middleOf(page.locator('[data-trace-dot="0"]')));
+  await drawing.tap(hint);
+  await page.waitForTimeout(400);
+  expect(await hintsTaken()).toBe(0);
+  await drawing.lift();
+  const holding = await restThumb(page, cdp, OUTSIDE_THE_DIALOG);
+  await holding.tap(hint);
+  await expect.poll(hintsTaken, 'beside a thumb that only holds the tablet').toBe(1);
+  await holding.lift();
 });
 
 test('each digit typed beside a thumb on the scene is written once', async ({ page, context }) => {

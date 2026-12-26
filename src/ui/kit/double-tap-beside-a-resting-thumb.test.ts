@@ -24,7 +24,7 @@ function screen(shown: object[]) {
   const send = (type: string, event: object) => {
     for (const ear of ears.get(type) ?? []) ear(event);
   };
-  /** The other hand taps `target` at `at`, with the thumb's time on its pointerdown. */
+  /** The page hears of a tap of the other hand on `target` at `at`, with the thumb's time on it. */
   return (target: object, at: number): boolean => {
     vi.advanceTimersByTime(at - performance.now());
     send('pointerdown', { timeStamp: 20, isPrimary: false });
@@ -35,8 +35,17 @@ function screen(shown: object[]) {
   };
 }
 
+/** What waits for the next picture; `draw` puts it on the glass. */
+const waiting: (() => void)[] = [];
+const draw = (at: number): void => {
+  vi.advanceTimersByTime(at - performance.now());
+  for (const then of waiting.splice(0)) then();
+  vi.advanceTimersByTime(1);
+};
+
 beforeEach(() => {
   vi.useFakeTimers();
+  vi.stubGlobal('requestAnimationFrame', (then: () => void) => waiting.push(then));
   vi.stubGlobal(
     'MutationObserver',
     class {
@@ -57,7 +66,22 @@ it('two choices of the other hand both count, and a double tap still counts once
   const tapped = screen(shown);
   expect(tapped(check, 5_000)).toBe(true);
   shown.splice(0, 1, next);
+  draw(5_050);
   expect(tapped(next, 5_600), 'more than half a second later').toBe(true);
   shown.splice(0, 1, check);
+  draw(5_650);
   expect(tapped(check, 5_700), 'the same finger once more').toBe(false);
+});
+
+it('a page that is busy with the first tap hears of the second late: it still counts once', () => {
+  const next = button('Câu tiếp theo');
+  const hint = button('Gợi ý');
+  const shown = [next];
+  const tapped = screen(shown);
+  expect(tapped(next, 5_000)).toBe(true);
+  shown.splice(0, 1, hint);
+  expect(tapped(hint, 5_400), 'the new question is not on the glass yet').toBe(false);
+  draw(5_420);
+  expect(tapped(hint, 5_500), 'nobody reads a question that fast').toBe(false);
+  expect(tapped(hint, 5_700), 'a choice of its own').toBe(true);
 });

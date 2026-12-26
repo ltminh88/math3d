@@ -27,4 +27,15 @@ describe('two fingers and the page', () => {
     expect(rules.length).toBeGreaterThan(5);
     expect(rules.filter((rule) => !rule.endsWith('touch-action: none'))).toEqual([]);
   });
+
+  it('nor does a script', () => {
+    const scripts = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).filter((file) =>
+      /(?<!\.test)\.ts$/.test(file),
+    );
+    const rules = scripts.flatMap((file) => {
+      const written = readFileSync(join(SRC, file), 'utf8').match(/touch-?action\W+\w[\w -]*/gi);
+      return (written ?? []).map((rule) => `${file}: ${rule}`);
+    });
+    expect(rules).toEqual([expect.stringMatching(/pointer-input\.ts: touchAction = 'none$/)]);
+  });
 });
