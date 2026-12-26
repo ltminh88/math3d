@@ -95,7 +95,8 @@
   #dialog-content .english-widget {
     row-gap: 2px;
   }
-  #dialog-content .english-gloss {
+  #dialog-content .english-gloss,
+  #dialog-content .english-widget[data-kind="same-initial-sound"] > .english-gloss.english-gloss {
     font-size: 13px;
     line-height: 1.2;
   }

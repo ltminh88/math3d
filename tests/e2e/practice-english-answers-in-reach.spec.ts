@@ -22,6 +22,7 @@ const FRAMES = [
   { width: 844, height: 340, notch: 47 },
   { width: 740, height: 359, notch: 0 },
   { width: 640, height: 330, notch: 0 },
+  { width: 693, height: 320, notch: 49 },
   { width: 360, height: 640, notch: 0 },
 ] as const;
 
