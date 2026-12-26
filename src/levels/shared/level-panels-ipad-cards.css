@@ -187,3 +187,12 @@
     }
   }
 }
+
+/* The lowest wide frames: a clock face of 200 px with a hint open ran 7 px out of the panel. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 589px
+  ) {
+  .market-panel .kit-clock-setter__face {
+    width: 168px;
+  }
+}

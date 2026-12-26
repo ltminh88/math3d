@@ -137,3 +137,41 @@
     }
   }
 }
+
+/* Below 590 px of height a few questions still ran out with a hint open: the pots and the
+   words give back a little room there, and nowhere else. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 560px) and (
+    max-height: 589px
+  ) {
+  .level-layer :is(.garden-panel, .numberfort-panel) {
+    padding-block: 8px;
+    row-gap: 4px;
+    & > .garden-pots {
+      margin-bottom: 0;
+    }
+    & :is(.kit-step-card__story, .kit-step__prompt) {
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    & > .hint-area {
+      margin-bottom: 0;
+      padding-block: 4px;
+    }
+    & .kit-step-card .kit-pad__display {
+      min-height: 36px;
+    }
+  }
+  .level-layer .workshop-panel {
+    padding-block: 4px;
+    row-gap: 4px;
+    & > .hint-area {
+      margin-bottom: 0;
+      padding-block: 4px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    & .kit-step-card .kit-pad__display {
+      min-height: 36px;
+    }
+  }
+}

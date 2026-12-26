@@ -130,7 +130,8 @@
     height: 40px;
   }
 }
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   #dialog-content .english-widget[data-kind="same-initial-sound"] .english-sound-letter {
     font-size: 24px;
     margin-bottom: 0;
