@@ -20,6 +20,7 @@ import {
   type LabelOverlapState,
   labelBox,
   nextOverlapState,
+  nudgeClear,
 } from './world-label-box';
 import { ensureHudWatchers, getBlockerBoxes, labelSize } from './world-label-layout';
 
@@ -88,17 +89,30 @@ function labelDecision(
   // Off-screen or behind the camera, the projected coordinates are meaningless, so
   // the hysteresis state is left alone instead of being overwritten with a guess.
   let covered = false;
+  let nudge = '';
   if (projected.visible) {
     const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
     const next = nextOverlapState(prev, box, blockers, exemptFromBlockers);
     covered = next.hidden;
     overlapState.set(label, next);
+    if (exemptFromBlockers && window.innerHeight <= 520) {
+      // On a phone held sideways the VLM sign never hides for HUD overlap,
+      // but half of it behind the quest card is unreadable: it steps aside
+      // whole, or hides whole when there is nowhere clear to step to. Taller
+      // frames keep the sign where it has always stood.
+      const shift = nudgeClear(box, blockers, {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+      if (shift === null) covered = true;
+      else if (shift.dx !== 0 || shift.dy !== 0) nudge = ` translate(${shift.dx}px,${shift.dy}px)`;
+    }
   }
   const lift = offset.liftPx === 0 ? '' : ` translateY(${offset.liftPx}px)`;
   return {
     label,
     hidden: hide || !projected.visible || opacity <= 0 || covered,
-    transform: `translate(${projected.x}px,${projected.y}px) translate(${offset.dx * 100}%,${offset.dy * 100}%)${lift}`,
+    transform: `translate(${projected.x}px,${projected.y}px) translate(${offset.dx * 100}%,${offset.dy * 100}%)${lift}${nudge}`,
     opacity,
   };
 }

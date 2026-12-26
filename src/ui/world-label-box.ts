@@ -136,3 +136,37 @@ export function nextOverlapState(
     : decideHiddenByOverlap(box, blockers, prev?.hidden ?? false, stillFrames);
   return { hidden, lastBox: box, stillFrames };
 }
+
+/** Air kept between a nudged label and the chrome it stepped aside from. */
+export const NUDGE_MARGIN = 8;
+
+/**
+ * Where an exempt label (the VLM sign, which must not simply vanish) steps to
+ * when HUD chrome covers part of it: the smallest shift — right, left, up or
+ * down past the covering chrome — that leaves the whole label clear of every
+ * blocker and inside the viewport. Null when no such step exists, so the
+ * caller hides the label whole instead of leaving half its words showing.
+ */
+export function nudgeClear(
+  box: Box,
+  blockers: readonly Box[],
+  viewport: { width: number; height: number },
+): { dx: number; dy: number } | null {
+  const covering = blockers.filter((b) => intersects(box, b));
+  if (covering.length === 0) return { dx: 0, dy: 0 };
+  const shifts: { dx: number; dy: number }[] = [];
+  for (const b of covering) {
+    shifts.push({ dx: b.x + b.w + NUDGE_MARGIN - box.x, dy: 0 });
+    shifts.push({ dx: b.x - NUDGE_MARGIN - (box.x + box.w), dy: 0 });
+    shifts.push({ dx: 0, dy: b.y + b.h + NUDGE_MARGIN - box.y });
+    shifts.push({ dx: 0, dy: b.y - NUDGE_MARGIN - (box.y + box.h) });
+  }
+  shifts.sort((a, b) => Math.abs(a.dx) + Math.abs(a.dy) - (Math.abs(b.dx) + Math.abs(b.dy)));
+  for (const shift of shifts) {
+    const moved: Box = { ...box, x: box.x + shift.dx, y: box.y + shift.dy };
+    if (moved.x < 0 || moved.y < 0) continue;
+    if (moved.x + moved.w > viewport.width || moved.y + moved.h > viewport.height) continue;
+    if (!overlaps(moved, blockers, 0)) return shift;
+  }
+  return null;
+}
