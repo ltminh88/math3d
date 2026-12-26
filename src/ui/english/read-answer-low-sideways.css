@@ -43,6 +43,7 @@
     .english-widget[data-kind="read-and-answer"]
     .english-question {
     font-size: 16px;
+    line-height: 1.15;
     text-align: left;
   }
   /* The meanings take the line of the instruction once the question is solved. */
