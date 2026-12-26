@@ -157,7 +157,8 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   still imported exactly as before): the v1 save (`[a, b, correct, wrong, responseMs,
   lastAnsweredSec, box?]` facts, bridge only, no levels or cosmetics) through the v1 validator.
   All versions import through `store.replaceProgress` (one transaction, new active profile). Import:
-  start screen "Nhập mã lưu"; export: settings "Xuất mã lưu".
+  start screen "Nhập mã lưu", for the English-only child (who never sees that screen) the same
+  button in the settings; export: settings "Xuất mã lưu".
   **M3D9** (`save-code-v9-payload.ts`): M3D8's fields plus `rl`, the real-reward log as tuples
   `[entryId, rewardId, at, status, givenAt?, usedAt?]` (status 0 pending, 1 given + givenAt,
   2 used + givenAt + usedAt; epoch ms). Export (`encodeSaveCodeCurrent`) writes M3D9 when there

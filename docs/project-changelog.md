@@ -1,5 +1,21 @@
 # Project changelog
 
+## 2026-12-26 — The child who only learns English can move to another device; remarks on the step in hand
+
+- "Enter save code" stood on the start screen only, which the grade 1 child never sees: that child's
+  progress could be written down as a code but not read in again on a new tablet or from the
+  home-screen icon. The button stands beside "Export save code" in that child's settings now, with
+  the parents' PIN as before.
+- The texts about save codes said that a code starts with "M3D1-"; today's codes start with M3D and
+  a newer number, so a parent could take a good code for a wrong one.
+- One wrong digit in a column sum gets a remark about its own column, and about the 1 that was
+  carried or lent when the digit is off by just that. It used to say "set the whole sum out again".
+- The line over the right-angle questions in the valley says what a tap does: it tests a corner,
+  the letter cards choose.
+- The number under a finished step is written like the numbers of its question: "8 000", not "8000".
+- The forest's last question is "Câu đố của bác Gấu" whatever it shares out; in Vietnamese it was
+  called a puzzle about sharing fruit, over stories about balls and cars.
+
 ## 2026-12-26 — Laptops and Android tablets get the iPad's question panel
 
 - In the garden, the number fort, the market, the workshop and the cave the question stood in one
