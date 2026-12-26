@@ -27,6 +27,8 @@ export interface QuizAnswerBatch {
   setLevelProgress(levelId: string, progress: number): void;
   /** Attempts/correct not yet committed, per fact (for the book and the settings summary). */
   pendingCounts(): Record<FactKey, { attempts: number; correct: number }>;
+  /** What it would write now; the batch stays open and keeps its id. */
+  soFar(): SessionResult;
   /** The delta to commit; built once, so a retry after a failed commit reuses the batchId. */
   finish(): SessionResult;
 }
@@ -40,6 +42,25 @@ export function createQuizAnswerBatch(opts: QuizAnswerBatchOptions): QuizAnswerB
   let eCoins = 0;
   let size = 0;
   let result: SessionResult | undefined;
+
+  const build = (): SessionResult => {
+    // finish(false): the recorder's star rating would complete the level; the bridge
+    // completes only by crossing it (questCompleteDelta).
+    const recorded = recorder.finish(false);
+    const delta: SessionDelta = {
+      ...recorded.delta,
+      xp,
+      coins,
+      levels: Object.fromEntries(
+        Object.entries(levels).map(([id, progress]) => [id, { stars: 0, bestScore: 0, progress }]),
+      ),
+    };
+    // The batch owns the delta's rewards (like xp/coins above), so its eCoins
+    // replaces the recorder's — never adds to it.
+    if (eCoins > 0) delta.eCoins = eCoins;
+    else delete delta.eCoins;
+    return { delta, local: recorded.local };
+  };
 
   return {
     get size() {
@@ -61,28 +82,9 @@ export function createQuizAnswerBatch(opts: QuizAnswerBatchOptions): QuizAnswerB
       levels[levelId] = Math.max(levels[levelId] ?? 0, progress);
     },
     pendingCounts: () => structuredClone(counts),
+    soFar: () => result ?? build(),
     finish() {
-      if (!result) {
-        // finish(false): the recorder's star rating would complete the level; the bridge
-        // completes only by crossing it (questCompleteDelta).
-        const recorded = recorder.finish(false);
-        const delta: SessionDelta = {
-          ...recorded.delta,
-          xp,
-          coins,
-          levels: Object.fromEntries(
-            Object.entries(levels).map(([id, progress]) => [
-              id,
-              { stars: 0, bestScore: 0, progress },
-            ]),
-          ),
-        };
-        // The batch owns the delta's rewards (like xp/coins above), so its eCoins
-        // replaces the recorder's — never adds to it.
-        if (eCoins > 0) delta.eCoins = eCoins;
-        else delete delta.eCoins;
-        result = { delta, local: recorded.local };
-      }
+      result ??= build();
       return result;
     },
   };

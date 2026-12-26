@@ -133,7 +133,7 @@ export function englishDailyHooks(deps: {
         finish(false);
         return { correct: false, reveal: true };
       }
-      say(tei(englishWrongFeedback(item)), 'gentle');
+      say(tei(englishWrongFeedback(item, attempt)), 'gentle');
       hintButton.disabled = false;
       gameState.audio.hint();
       return { correct: false, reveal: false };

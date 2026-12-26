@@ -5,6 +5,7 @@ import type { SessionDelta } from '../learning/learning-types';
 import type { SessionResult } from '../learning/session-recorder';
 import { InvalidDeltaError } from '../store/delta-validation';
 import type { GameStore } from '../store/game-store-api';
+import { forgetRunInHand } from './run-in-hand';
 
 /** XP/coins added from the store's state right before a commit (a level's first-completion bonus). */
 export type CommitBonus = (s: GameStore) => { xp: number; coins: number; eCoins?: number };
@@ -59,6 +60,7 @@ export class PendingSessionCommits {
         landed = false;
       }
       this.items.shift();
+      forgetRunInHand(base.batchId);
       if (landed) next.onCommitted?.(delta);
     }
     return refused;

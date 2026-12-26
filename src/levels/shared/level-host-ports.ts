@@ -8,23 +8,23 @@ import { createTouchFrameGate } from '../../core/touch-frame-gate';
 import { defineStrings } from '../../i18n/i18n';
 import { FLUENCY_ORDER } from '../../learning/curriculum-tables';
 import { lastRunItems } from '../../learning/last-run-items';
-import { levelPlayKey, type ReplayPayTier } from '../../learning/replay-pay';
+import { levelPlayKey } from '../../learning/replay-pay';
 import { runStartSeeds } from '../../learning/run-start-seed';
 import { planSession } from '../../learning/session-planner';
-import { createSessionRecorder, type SessionResult } from '../../learning/session-recorder';
+import { createSessionRecorder } from '../../learning/session-recorder';
 import { equippedOf } from '../../shop/shop-purchase-flow';
 import { newId } from '../../store/new-id';
 import { gameState } from '../../ui/game-state';
-import { refreshHud } from '../../ui/hud';
 import { announce } from '../../ui/kit/aria-announcer';
-import { commitLevelRun, connectedStore } from '../../ui/progress-sync';
+import { connectedStore } from '../../ui/progress-sync';
 import { openReplayPayGate } from '../../ui/replay-pay-gate';
 import { trp } from '../../ui/replay-pay-strings';
 import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
 import type { LevelHostPorts, LevelRun } from './level-host';
 import { gateNameOf, tl } from './level-host-strings';
-import { firstCompletionBonus, isEnglishLevelId, levelRunToCommit } from './level-run-result';
+import { isEnglishLevelId } from './level-run-result';
+import { saveLevelRun } from './level-run-saving';
 import { mountLevelRunUi } from './level-run-ui';
 import { takeRequestedStage } from './level-stage-override';
 import { nextStage } from './level-stages';
@@ -34,22 +34,6 @@ import { stageProgressFor } from './stage-progress-for';
 
 const byFluency = (tables: readonly number[]): number[] =>
   [...tables].sort((a, b) => FLUENCY_ORDER.indexOf(a) - FLUENCY_ORDER.indexOf(b));
-
-/** Commits the run in the background; a completed run thanks the child with its rewards. */
-function commitRun(run: SessionResult, levelId: string, replayTier: ReplayPayTier): void {
-  void commitLevelRun(run, firstCompletionBonus(levelId, run)).then((committed) => {
-    refreshHud();
-    if (committed && levelId in committed.levels) {
-      const done =
-        committed.coins > 0
-          ? tl('levelDone', { xp: committed.xp, coins: committed.coins })
-          : trp('levelDoneNoCoins', { xp: committed.xp });
-      const note =
-        replayTier === 'half' ? trp('note') : replayTier === 'none' ? trp('noCoinsNote') : '';
-      showToast(note ? `${done} ${note}` : done);
-    }
-  });
-}
 
 function openLevelRun(
   world: WorldPublicApi,
@@ -79,6 +63,7 @@ function openLevelRun(
     // S5: the English islands pay their per-answer coins in E.
     coinKind: isEnglishLevelId(definition.id) ? 'E' : undefined,
   });
+  const saving = saveLevelRun(recorder, definition.id);
   const ui = mountLevelRunUi(gateNameOf(definition.id), () => exit({ completed: false }));
   const replay = openReplayPayGate(store, levelPlayKey(definition.id, stage));
   if (replay.tier === 'none') showToast(trp('noCoinsStart'));
@@ -111,7 +96,7 @@ function openLevelRun(
             length,
           }),
         record: (outcome) => {
-          recorder.recordQuestion(outcome);
+          saving.record(outcome);
           void replay.played();
         },
       },
@@ -144,14 +129,14 @@ function openLevelRun(
       firstCompletion: !(
         stage > 1 || (store.getSnapshot().levelProgress[definition.id]?.completedAt ?? 0) > 0
       ),
+      finished: () => saving.finished(),
     },
     close(result) {
       if (closed) return;
       closed = true;
       replay.end();
       ui.unmount();
-      const run = levelRunToCommit(recorder, result);
-      if (run) commitRun(run, definition.id, replay.tier ?? (replay.half ? 'half' : 'full'));
+      saving.commit(result, replay.tier ?? (replay.half ? 'half' : 'full'));
       announce(tl('backAtGate'));
     },
   };

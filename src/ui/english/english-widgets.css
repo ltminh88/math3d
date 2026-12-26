@@ -115,6 +115,12 @@
   height: auto;
 }
 
+/* Before the verdicts below: they must show on a board where several pictures are chosen. */
+.english-choice.selected {
+  border-color: var(--gold-deep);
+  background: #ffe9a8;
+}
+
 .english-choice.correct {
   border-color: #4c9a4c;
   background: #dff0d2;
@@ -127,11 +133,6 @@
 
 .english-choice.eliminated {
   opacity: 0.35;
-}
-
-.english-choice.selected {
-  border-color: var(--gold-deep);
-  background: #ffe9a8;
 }
 
 .english-choice.matched {

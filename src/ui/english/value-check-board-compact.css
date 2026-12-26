@@ -51,7 +51,8 @@
    that is only ~333 px wide and leave the scenes too small to read. One column instead,
    with the listen button beside the sentence rather than under it; on the smallest frames
    the item area scrolls inside itself, like the other tall kinds. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run .english-widget[data-kind="value-check"] {
     display: flex;
     flex-direction: column;

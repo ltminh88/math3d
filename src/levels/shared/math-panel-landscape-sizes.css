@@ -1,6 +1,7 @@
 /* Phone-landscape math panels: the sizes that make a round fit a frame 360 px high. Which part
    sits where is in math-panel-landscape-grid.css. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   /* Long word choices stack four high in one column; two columns halve that. The
      choose-all options (long sentences in the cave) need the same treatment. */
   .level-layer .kit-step-card .kit-choices,

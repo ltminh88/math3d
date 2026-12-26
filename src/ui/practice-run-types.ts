@@ -65,6 +65,9 @@ export interface PracticeRunEarnings {
   replayHalf: boolean;
   /** This run's replay pay tier (the finish screen notes half and no-coins runs). */
   replayTier: ReplayPayTier;
+  /** Every question had its result and the child closed the box instead of asking for the
+   * results: the run counts as finished, but no finish screen is shown. */
+  closed: boolean;
 }
 
 export interface StartPracticeRunOptions {

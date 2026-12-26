@@ -170,7 +170,8 @@
 /* Narrow screens (tower pattern): the guide goes below the top bar (top: 70px) so it
    never covers the leave button, the progress or the zoom group; the panel and the
    done card dock at the bottom instead of the right side. */
-@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .numberfort-guide {
     top: 70px;
     width: calc(100% - 32px);

@@ -87,7 +87,15 @@ export function mountEnglishDailyItem(opts: {
     say,
     clearLive,
     widget: () => widget,
-    cb,
+    cb: {
+      ...cb,
+      onAnswered: (outcome) => {
+        // Nothing left to stop on the last item: the leave button goes, but
+        // keeps its place so the frame does not move.
+        if (isLast) leaveButton.style.visibility = 'hidden';
+        cb.onAnswered(outcome);
+      },
+    },
   });
   // Tier 3 listen-only: hide the word once audio exists for it (as on the island).
   const hideWord =

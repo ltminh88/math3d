@@ -140,6 +140,12 @@ async function finishDailyRun(
     gameState.progress.coins += DAILY_FINISH_COINS;
     refreshHud();
   }
+  // Closed after the last answer: counted as above, but no finish screen over
+  // whatever the child opened next — one toast line instead, only when it paid.
+  if (earned.closed) {
+    if (counted) showToast(td('countedClosed', { coins: DAILY_FINISH_COINS }));
+    return;
+  }
   // R221.4: the finish screen splits the two coins — English answers pay E (S5),
   // the +10 finish bonus stays in T. R285/R286: the screen shows the coins
   // actually earned (tiered), never correctCount × 5.

@@ -95,7 +95,7 @@ export type SceneBody =
       readonly max?: number;
       readonly readings: readonly (Labeled & { value: number })[];
     }
-  /** Polygon with labelled sides (cm, not to scale); `hidden` sides show "?". */
+  /** Polygon with labelled sides (cm; drawn lengths follow the numbers); `hidden` sides show "?". */
   | {
       readonly kind: 'side-polygon';
       readonly sides: readonly number[];

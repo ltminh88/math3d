@@ -2,6 +2,7 @@
    the meaning, the remark and the way on, stand whole beside each other. What still has room keeps its
    size: the blocks below name the frames that have none. */
 @media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px),
   (max-width: 700px) and (min-height: 521px) and (max-height: 699px) {
   #dialog-content:has(.english-widget) > #dialog-title {
     margin-bottom: 4px;
@@ -58,7 +59,8 @@
 }
 
 /* Held sideways: the dialog is centred in the height that the strip at the lower edge leaves. */
-@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape) {
+@media (max-height: 520px) and (max-width: 1000px) and (orientation: landscape),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps .english-widget) {
     bottom: env(safe-area-inset-bottom);
     max-height: calc(100dvh - 8px - env(safe-area-inset-bottom));
@@ -67,9 +69,19 @@
 /* The tracing pad is the tallest form: 7 px did not fit on an iPhone 844x390. */
 @media (min-height: 360px) and (max-height: 520px) and (max-width: 1000px) and (
     orientation: landscape
-  ) {
+  ),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps .english-widget[data-kind="trace-letter"]) {
     padding-block: 8px 4px;
+  }
+}
+/* A small tablet under Chrome's bars, just too high for the two columns: three answers in one row
+   leave the height that a picture or three lines to read need. */
+@media (min-height: 521px) and (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  #dialog-content
+    :is([data-kind="read-and-answer"], [data-kind="fill-pattern"])
+    .english-choice-grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-height: 520px) and (max-width: 700px) and (orientation: landscape) {

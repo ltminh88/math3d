@@ -44,11 +44,12 @@ export function showRoundResult(
 export function showFieldCelebration(
   ctx: Pick<
     LevelContext,
-    'audio' | 'announce' | 'exit' | 'firstCompletion' | 'stage' | 'definition'
+    'audio' | 'announce' | 'exit' | 'finished' | 'firstCompletion' | 'stage' | 'definition'
   >,
   hud: FieldHud,
   tally: FieldRunTally,
 ): void {
+  ctx.finished?.();
   const stars = tally.stars();
   const bonus = ctx.firstCompletion && stars >= 1 ? tf('bonusLine', LEVEL_COMPLETE_BONUS) : null;
   const stageLine = tf('stageLine', { n: ctx.stage, m: ctx.definition.stages, stars });

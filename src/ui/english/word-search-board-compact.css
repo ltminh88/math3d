@@ -71,7 +71,8 @@
 /* Narrow or short frames: cells at their 44 px floor, the word list on
    one row where the words allow it, and the feedback beside the footer
    so the item row keeps the height. */
-@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="word-search"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -115,7 +116,8 @@
   }
 }
 
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   .english-panel--asking
     .english-run:has(.english-widget[data-kind="word-search"] .english-gloss:not([hidden]))
     .english-hint {
@@ -123,7 +125,8 @@
   }
 }
 
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
   /* The word list sits under the grid, so scrolling the item to its end
      shows the last row of cells and the words together. */
   .english-panel--asking .english-widget[data-kind="word-search"] .english-widget__body {

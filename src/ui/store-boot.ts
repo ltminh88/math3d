@@ -17,6 +17,7 @@ import { landAfterPick } from './learner-landing';
 import { openProfilePicker } from './profile-picker';
 import { connectStore, flushProgress } from './progress-sync';
 import { renderProgress } from './render-progress';
+import { writeRunsLeftBehind } from './runs-left-behind';
 import { ts } from './save-code-strings';
 import { showToast } from './toast-and-persist';
 
@@ -58,6 +59,7 @@ async function importAndConnect(store: GameStore): Promise<void> {
     // No marker was written: the next boot retries, and the old key is untouched.
     console.error('Legacy save import failed', err);
   }
+  await writeRunsLeftBehind(store);
   connectStore(store, {
     onProfileSwitched: (before) => {
       renderProgress();
@@ -84,6 +86,11 @@ export async function bootStore(): Promise<void> {
     showToast(ts('notPersistent'));
   } finally {
     addEventListener('pagehide', () => void flushProgress());
+    // Safari can bring back a page it had put away, by a swipe back to it. The game may have been
+    // opened since: the wallet here is an old one, and the run on the screen is written already.
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) location.reload();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) void flushProgress();
     });

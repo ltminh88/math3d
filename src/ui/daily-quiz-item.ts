@@ -81,6 +81,11 @@ export function mountQuizItem(
     el.className = `feedback ${tone}`;
   };
 
+  const leave = document.createElement('button');
+  leave.type = 'button';
+  leave.className = 'text-button daily-leave';
+  leave.textContent = td('leave');
+  leave.onclick = () => cb.onLeave();
   for (const button of document.querySelectorAll<HTMLButtonElement>('.answers .answer')) {
     button.onclick = () => {
       if (answered || button.disabled) return;
@@ -116,6 +121,9 @@ export function mountQuizItem(
         byId('next-question').hidden = false;
         byId('next-question').textContent = isLast ? td('seeResult') : td('next');
         byId('hint').hidden = true;
+        // Nothing left to stop on the last item: the leave button goes, but keeps
+        // its place so the frame does not move.
+        if (isLast) leave.style.visibility = 'hidden';
         gameState.audio.correct();
         cb.onAnswered(outcome(true));
       } else {
@@ -134,11 +142,6 @@ export function mountQuizItem(
     renderHint();
   };
   byId('next-question').onclick = () => cb.onNext();
-  const leave = document.createElement('button');
-  leave.type = 'button';
-  leave.className = 'text-button daily-leave';
-  leave.textContent = td('leave');
-  leave.onclick = () => cb.onLeave();
   byId('dialog-content').append(leave);
   return () => (!answered && wrongAnswers.length > 0 ? outcome(false) : null);
 }

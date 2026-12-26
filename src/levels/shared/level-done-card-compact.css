@@ -9,7 +9,8 @@
 .field-panel--done .field-eyebrow {
   font-size: 13px;
 }
-@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px) {
+@media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer
     > :is(
       .forest-done,
@@ -78,7 +79,8 @@
   }
 }
 /* Short landscape (phone sideways): tighter again so the card fits 360 px. */
-@media (max-height: 520px) and (max-width: 1000px) {
+@media (max-height: 520px) and (max-width: 1000px),
+  (max-height: 559px) and (min-width: 1001px) and (max-width: 1100px) {
   .level-layer
     > :is(
       .forest-done,

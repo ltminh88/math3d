@@ -37,6 +37,7 @@ export const tei = defineStrings('english-island', {
     wrongListenSentence: 'Câu này chưa đúng. Bạn nghe kĩ rồi thử chọn lại nhé.',
     wrongRead: 'Câu trả lời chưa đúng. Bạn đọc kĩ bài rồi thử lại nhé.',
     wrongInitialSound: 'Âm đầu chưa đúng. Bạn nghe kĩ âm đầu rồi thử lại nhé.',
+    moreInitialSound: 'Chọn đúng rồi, nhưng vẫn còn thiếu hình. Bạn tìm tiếp nhé.',
     wrongTrueFalse: 'Chưa đúng rồi. Bạn nhìn kĩ hình, đọc lại câu rồi thử lại nhé.',
     wrongPictureOrder: 'Có hình chưa đúng số. Bạn đọc lại từng dòng rồi sửa các hình có dấu ✗ nhé.',
     cueFirstLetter: 'Chữ cái đầu của từ này là gì?',
@@ -129,6 +130,7 @@ export const tei = defineStrings('english-island', {
     wrongListenSentence: 'Not quite. Listen again and try another sentence.',
     wrongRead: 'Not quite. Read the text again and try again.',
     wrongInitialSound: 'Not quite. Listen to the beginning sound and try again.',
+    moreInitialSound: 'Right so far, but there are more to find. Keep looking.',
     wrongTrueFalse: 'Not quite. Look at the pictures, read the sentence again and try again.',
     wrongPictureOrder:
       'Some numbers are not right. Read each line again and fix the pictures marked ✗.',

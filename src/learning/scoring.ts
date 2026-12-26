@@ -1,4 +1,5 @@
 import { defineStrings } from '../i18n/i18n';
+import type { DeltaLevel } from './learning-types';
 import { replayCoins, runReplayTier } from './replay-pay';
 import { payUnder, type RewardPolicy } from './reward-policy';
 
@@ -145,4 +146,13 @@ export function starsFor(t: SessionTally): 0 | 1 | 2 | 3 {
   if (ratio >= 0.9 && t.hintsUsed <= threeStarHintAllowance(t.total)) return 3;
   if (ratio >= 0.7) return 2;
   return 1;
+}
+
+/** What a run played to the end stores for its level. */
+export function levelOfRun(stage: number, stars: number, bestScore: number): DeltaLevel {
+  if (stage <= 1) return { stars, bestScore };
+  // Stage 1 keeps the level's `stars` (and its first-completion bonus); a later stage records
+  // only its own slot, so it never overwrites stage 1's stars.
+  const stageStars = Array.from({ length: stage }, (_, i) => (i === stage - 1 ? stars : 0));
+  return { stars: 0, bestScore, stageStars };
 }
