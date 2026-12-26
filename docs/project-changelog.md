@@ -3,8 +3,9 @@
 ## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
 
 - VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
-  words could not be read. It steps clear of the cards now, whole, where it can also of the other
-  signs, and keeps to its side while the child walks.
+  words could not be read. It steps clear of the cards now, whole, also when the quest card is
+  open. It does not hop about while the child walks past the other signs, and makes room for them
+  once the child stands still.
 - The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
   and no sticker was in sight until the child scrolled.
 - The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a
@@ -20,12 +21,15 @@
   to the world" instead of "Back to the gate" lost the stars, the bonus and the next stage.
 - An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
   between the two lost it, and the wait between them counted as thinking time.
+- The daily set and the quick check count from their last answer on. A child who closed the box
+  there, before the closing screen, kept the answers but lost the day: no streak, no coins.
 
 ## 2026-12-26 — The first-sound board shows which pictures are right
 
 - "Tap every picture that starts with this sound": a chosen picture stayed yellow whatever "Kiểm tra"
   said, also under "Đúng rồi! Giỏi lắm.". Now a picture that does not belong turns red, a right one
-  that the child has already found keeps its look, and at the end the right pictures turn green.
+  that the child has already found keeps its look, and at the end the right pictures turn green,
+  also when the game has to show the answer.
 - A child who has found some of the right pictures and none of the others is told that pictures are
   still missing. The remark used to say that the first sound was wrong.
 
