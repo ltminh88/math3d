@@ -1,5 +1,17 @@
 # Project changelog
 
+## 2026-12-26 — Two hands on the glass
+
+- Two fingers on a question, a dialog or a start screen enlarged the whole page, up to three times.
+  With the box closed only a corner of the world was left in sight, and nothing a child did there
+  brought the game back. Two fingers leave the page alone now; in a level they still move the
+  camera, and one finger scrolls what scrolls.
+- A tap did nothing while another finger rested on the glass: a thumb that holds the tablet, a thumb
+  on the walking stick. Answers, number keys, gates and the things in a level's scene hear the other
+  hand now, once per tap.
+- A finger resting under a word while reading no longer marks it, nor brings up "Copy, Look up".
+- The letters in the field for a save code are larger; an iPhone enlarged the page to it before.
+
 ## 2026-12-26 — The child who only learns English can move to another device; help with the step in hand
 
 - "Enter save code" stood on the start screen only, which the grade 1 child never sees: that child's
