@@ -1,0 +1,242 @@
+[
+ {
+  "variant": "b",
+  "gate": "island",
+  "rep": 0,
+  "answerMs": 11607,
+  "sceneMs": 14734,
+  "longtaskMs": 3651
+ },
+ {
+  "variant": "b",
+  "gate": "island",
+  "rep": 1,
+  "answerMs": 1782,
+  "sceneMs": 2877,
+  "longtaskMs": 1537
+ },
+ {
+  "variant": "b",
+  "gate": "island",
+  "rep": 2,
+  "answerMs": 7700,
+  "sceneMs": 11823,
+  "longtaskMs": 3297
+ },
+ {
+  "variant": "b",
+  "gate": "island",
+  "rep": 3,
+  "answerMs": 7205,
+  "sceneMs": 11478,
+  "longtaskMs": 1530
+ },
+ {
+  "variant": "b",
+  "gate": "island",
+  "rep": 4,
+  "answerMs": 10524,
+  "sceneMs": 11004,
+  "longtaskMs": 4097
+ },
+ {
+  "variant": "b",
+  "gate": "look",
+  "rep": 0,
+  "answerMs": 4895,
+  "sceneMs": 8702,
+  "longtaskMs": 3654
+ },
+ {
+  "variant": "b",
+  "gate": "look",
+  "rep": 1,
+  "answerMs": 1305,
+  "sceneMs": 2003,
+  "longtaskMs": 992
+ },
+ {
+  "variant": "b",
+  "gate": "look",
+  "rep": 2,
+  "answerMs": 6772,
+  "sceneMs": 11003,
+  "longtaskMs": 4476
+ },
+ {
+  "variant": "b",
+  "gate": "look",
+  "rep": 3,
+  "answerMs": 6986,
+  "sceneMs": 9382,
+  "longtaskMs": 2285
+ },
+ {
+  "variant": "b",
+  "gate": "look",
+  "rep": 4,
+  "answerMs": 5380,
+  "sceneMs": 7704,
+  "longtaskMs": 2130
+ },
+ {
+  "variant": "b",
+  "gate": "garden",
+  "rep": 0,
+  "answerMs": 11576,
+  "sceneMs": 11883,
+  "longtaskMs": 5737
+ },
+ {
+  "variant": "b",
+  "gate": "garden",
+  "rep": 1,
+  "answerMs": 5493,
+  "sceneMs": 8415,
+  "longtaskMs": 3274
+ },
+ {
+  "variant": "b",
+  "gate": "garden",
+  "rep": 2,
+  "answerMs": 9293,
+  "sceneMs": 10201,
+  "longtaskMs": 3775
+ },
+ {
+  "variant": "b",
+  "gate": "garden",
+  "rep": 3,
+  "answerMs": 5567,
+  "sceneMs": 10983,
+  "longtaskMs": 4415
+ },
+ {
+  "variant": "b",
+  "gate": "garden",
+  "rep": 4,
+  "answerMs": 3799,
+  "sceneMs": 10398,
+  "longtaskMs": 5401
+ },
+ {
+  "variant": "b",
+  "gate": "tower",
+  "rep": 0,
+  "answerMs": 8018,
+  "sceneMs": 12894,
+  "longtaskMs": 4563
+ },
+ {
+  "variant": "b",
+  "gate": "tower",
+  "rep": 1,
+  "answerMs": 5707,
+  "sceneMs": 9905,
+  "longtaskMs": 4130
+ },
+ {
+  "variant": "b",
+  "gate": "tower",
+  "rep": 2,
+  "answerMs": 5615,
+  "sceneMs": 13386,
+  "longtaskMs": 5388
+ },
+ {
+  "variant": "b",
+  "gate": "tower",
+  "rep": 3,
+  "answerMs": 4019,
+  "sceneMs": 10002,
+  "longtaskMs": 4430
+ },
+ {
+  "variant": "b",
+  "gate": "tower",
+  "rep": 4,
+  "answerMs": 6901,
+  "sceneMs": 11808,
+  "longtaskMs": 4181
+ },
+ {
+  "variant": "b",
+  "gate": "workshop",
+  "rep": 0,
+  "answerMs": 3295,
+  "sceneMs": 8799,
+  "longtaskMs": 4028
+ },
+ {
+  "variant": "b",
+  "gate": "workshop",
+  "rep": 1,
+  "answerMs": 5506,
+  "sceneMs": 8993,
+  "longtaskMs": 4030
+ },
+ {
+  "variant": "b",
+  "gate": "workshop",
+  "rep": 2,
+  "answerMs": 4018,
+  "sceneMs": 10103,
+  "longtaskMs": 6299
+ },
+ {
+  "variant": "b",
+  "gate": "workshop",
+  "rep": 3,
+  "answerMs": 7716,
+  "sceneMs": 12310,
+  "longtaskMs": 1372
+ },
+ {
+  "variant": "b",
+  "gate": "workshop",
+  "rep": 4,
+  "answerMs": 2385,
+  "sceneMs": 8493,
+  "longtaskMs": 4093
+ },
+ {
+  "variant": "b",
+  "gate": "city",
+  "rep": 0,
+  "answerMs": 5021,
+  "sceneMs": 10100,
+  "longtaskMs": 3577
+ },
+ {
+  "variant": "b",
+  "gate": "city",
+  "rep": 1,
+  "answerMs": 3979,
+  "sceneMs": 6083,
+  "longtaskMs": 2224
+ },
+ {
+  "variant": "b",
+  "gate": "city",
+  "rep": 2,
+  "answerMs": 6582,
+  "sceneMs": 10704,
+  "longtaskMs": 3116
+ },
+ {
+  "variant": "b",
+  "gate": "city",
+  "rep": 3,
+  "answerMs": 6508,
+  "sceneMs": 9080,
+  "longtaskMs": 1902
+ },
+ {
+  "variant": "b",
+  "gate": "city",
+  "rep": 4,
+  "answerMs": 7116,
+  "sceneMs": 10700,
+  "longtaskMs": 2947
+ }
+]

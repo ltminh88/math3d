@@ -1,0 +1,47 @@
+[
+ {
+  "variant": "a",
+  "rep": 0,
+  "openMs": 12782,
+  "openLongtask": 6624,
+  "playMs": 12113,
+  "playSceneMs": 17610,
+  "playLongtask": 1653
+ },
+ {
+  "variant": "a",
+  "rep": 1,
+  "openMs": 7149,
+  "openLongtask": 5529,
+  "playMs": 7699,
+  "playSceneMs": 11375,
+  "playLongtask": 919
+ },
+ {
+  "variant": "a",
+  "rep": 2,
+  "openMs": 11436,
+  "openLongtask": 6205,
+  "playMs": 9486,
+  "playSceneMs": 11908,
+  "playLongtask": 700
+ },
+ {
+  "variant": "a",
+  "rep": 3,
+  "openMs": 9870,
+  "openLongtask": 5144,
+  "playMs": 7702,
+  "playSceneMs": 15393,
+  "playLongtask": 852
+ },
+ {
+  "variant": "a",
+  "rep": 4,
+  "openMs": 7063,
+  "openLongtask": 5634,
+  "playMs": 7710,
+  "playSceneMs": 12996,
+  "playLongtask": 1322
+ }
+]

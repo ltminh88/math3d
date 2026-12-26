@@ -100,6 +100,8 @@ export function shouldRenderWorldFrame(
  * suspend and dispose. */
 export class WorldFrameLoop {
   private frame = 0;
+  private compiledFor = -1;
+  private compiling = false;
 
   private readonly touchGate: TouchFrameGate;
 
@@ -151,7 +153,15 @@ export class WorldFrameLoop {
         this.touchGate.needsFrame(performance.now()),
       )
     ) {
-      world.renderer.render(world.scene, world.camera);
+      const key = world.scene.children.length;
+      if (this.compiledFor !== key && !this.compiling) {
+        this.compiling = true;
+        void world.renderer.compileAsync(world.scene, world.camera).then(() => {
+          this.compiledFor = key;
+          this.compiling = false;
+        });
+      }
+      if (!this.compiling) world.renderer.render(world.scene, world.camera);
     }
     const { x, z } = world.player.position;
     world.onFrame?.(world.nearMilo(), x > 12 && Math.abs(z) < 4, 1 / Math.max(dt, 0.001));

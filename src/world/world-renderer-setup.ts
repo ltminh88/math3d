@@ -29,6 +29,7 @@ export function createWorldRenderer(canvas: HTMLCanvasElement): WorldRendererSet
     alpha: false,
     powerPreference: 'high-performance',
   });
+  renderer.debug.checkShaderErrors = false;
   const lowPower = matchMedia(LOW_POWER_QUERY).matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.25 : 1.75));
   renderer.shadowMap.enabled = true;
