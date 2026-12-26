@@ -207,14 +207,6 @@
   flex: 1 1 100%;
 }
 
-/* Wrong picks (order/match): the same red as the English widgets. */
-.kit-order__tile.wrong,
-.kit-match__left.wrong,
-.kit-match__right.wrong {
-  border-color: #c05050;
-  background: #f6d9d9;
-}
-
 .kit-step-card .kit-pad {
   display: grid;
   grid-template-columns: repeat(3, minmax(48px, 1fr));
@@ -223,6 +215,8 @@
 }
 
 .kit-step-card .kit-pad__display {
+  display: grid;
+  align-content: center;
   grid-column: 1 / -1;
   min-height: 48px;
   font-size: 1.4em;

@@ -33,6 +33,16 @@
   font-size: 28px;
   color: var(--ink);
 }
+/* The two save-code buttons of the child without a start screen: one row, as high as one button. */
+.settings-save-codes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10px;
+}
+.settings-save-codes > .secondary {
+  gap: 8px;
+  padding-inline: 8px;
+}
 .danger {
   color: #af624b;
 }

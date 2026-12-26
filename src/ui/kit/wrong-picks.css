@@ -1,0 +1,36 @@
+/* Wrong picks: the same red as the English widgets. The doubled classes outweigh the grounds that a
+   level gives its own buttons. */
+.kit-order__tile.wrong,
+.kit-match__left.wrong,
+.kit-match__right.wrong,
+.kit-choices.kit-choices button.wrong.wrong,
+.kit-verdict.kit-verdict button.wrong.wrong {
+  border-color: #c05050;
+  background: #f6d9d9;
+}
+
+/* A choice stays marked until its step is done, so the child sees what was tried. The cross stands in
+   the corner and moves nothing; it is painted, because a written one would be read out as part of
+   the button's name. */
+:is(.kit-choices, .kit-verdict) button.wrong {
+  position: relative;
+}
+
+:is(.kit-choices, .kit-verdict) button.wrong::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(45deg, transparent 41%, #c05050 41% 59%, transparent 59%),
+    linear-gradient(-45deg, transparent 41%, #c05050 41% 59%, transparent 59%);
+}
+
+/* The number just tried, struck through in the empty display: drawn, not text. */
+.kit-pad__display[data-tried]:not([data-tried=""])::after {
+  content: attr(data-tried);
+  color: #c05050;
+  text-decoration: line-through;
+}
