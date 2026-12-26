@@ -15,7 +15,18 @@ export const RUNS_IN_HAND_STORAGE_KEY = 'math3d.runsInHand';
 /** Runs kept, the oldest dropped first. They only pile up while the store refuses every write. */
 export const RUNS_IN_HAND_KEPT = 10;
 
-type Runs = Record<string, SessionResult>;
+/**
+ * A run answered to its end whose finish the page may not live to count:
+ * the daily set's own day (its streak and finish coins are still owed), or
+ * the quick check's stamp and the probes it could not fit. Written with the
+ * answers, so the next start finishes what the page could not.
+ */
+export type RunFinish = { dailyDay: number } | { quickCheckAt: number; pending: readonly string[] };
+
+/** A kept run: what leaving it would write, plus its finish when it had one. */
+export type KeptRun = SessionResult & { finish?: RunFinish };
+
+type Runs = Record<string, KeptRun>;
 
 /** Read anew before every write, so two tabs never drop each other's runs. */
 function readRuns(): Runs {
@@ -48,10 +59,10 @@ function hold(batchId: string): void {
 }
 
 /** Keeps what the run would write if it were left now; called again after every answer. */
-export function keepRunInHand(run: SessionResult): void {
+export function keepRunInHand(run: SessionResult, finish?: RunFinish): void {
   const { batchId } = run.delta;
   hold(batchId);
-  writeRuns({ ...readRuns(), [batchId]: run });
+  writeRuns({ ...readRuns(), [batchId]: finish ? { ...run, finish } : run });
 }
 
 /** The run is in the store, or its progress is gone: nothing is left to write. */
@@ -63,7 +74,7 @@ export function forgetRunInHand(batchId: string): void {
 }
 
 /** Every kept run, the oldest first, those still being played too. */
-export const runsInHand = (): SessionResult[] =>
+export const runsInHand = (): KeptRun[] =>
   Object.values(readRuns()).filter((run) => typeof run?.delta?.profileId === 'string');
 
 /** A page closed a moment ago may still hold its runs: wait this long for it to let go. */
