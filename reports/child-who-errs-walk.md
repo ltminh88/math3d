@@ -40,3 +40,17 @@ rừng; đang ở phố, còn tháp và vòng thử thách cuối của ruộng/
 sai có "Chưa phải chỗ này"; xưởng — gợi ý lát gạch "Mỗi hàng có 3 ô… tính 3 × 2";
 ruộng — Kiểm tra khi chọn thiếu nói "Bạn chọn đủ 2 phép tính nhé", gợi ý đếm hàng;
 rừng — "Chia mỗi bạn một quả" bấm được để chia thật, sai nói "Gần đúng rồi".
+
+## Phố, tháp, vòng thử thách — xong bảy chặng
+
+| Chặng · dạng câu (nguyên văn đề) | Lúc nào | Em thấy gì | Vì sao dễ rối | Mức | `tệp:dòng` | Cách sửa đề nghị |
+|---|---|---|---|---|---|---|
+| Thử thách (rừng/phố) · "Có 13 quả bóng. Chia thành các nhóm, mỗi nhóm 5 quả" | Nhìn tiêu đề | Tiêu đề "Câu đố chia quả của bác Gấu", đề nói quả bóng, không có bác Gấu | Tranh/chữ không khớp, em tìm quả và bác Gấu không thấy | rối | `src/levels/shared/reasoning-round-strings.ts:9` | Tiêu đề theo vật trong đề |
+| Phố · "Gói hàng 6 × 7 giao đến nhà số mấy?" | Nhìn đáp án | 42 / 49 / 1 / 48 — đáp án 1 không phải lỗi nào của 6 × 7 | Đáp án nhiễu vô lý làm câu hỏi dễ hơn thật, không bắt lỗi | nhỏ | `src/levels/city/` (đáp án nhiễu) | Nhiễu từ lỗi thật: 6+7, 6×6, 7×7 |
+| Tháp · "Đố vui: 18 : 9 = 3 đúng hay sai?" rồi "Vậy kết quả đúng là bao nhiêu?" | Sai ở bước sửa | Nhận xét chỉ "Chưa đúng, mình thử lại nhé!", gợi ý đếm thêm 9 | Bước hai không nhắc lại mình vừa phán đoán sai chỗ nào | nhỏ | `src/levels/tower/` (đố vui) | Nhắc lại: "18 : 9 không phải 3 vì…" |
+
+Ổn đã thử: phố — gợi ý 3 chỉ đúng gói vừa chọn sai ("6 + 4 = 10, không phải 24"),
+"Bật đèn một tầng" đếm được; tháp — sai vẫn "Viên đá vẫn bay lên tầng", nút Lên tầng tiếp rõ;
+thử thách — nhận xét nhắc số dư bé hơn số chia, làm mẫu từng bước rồi mới hỏi tiếp.
+Ruộng chặng 6 pha trồng chưa đi qua bằng chạm tự động; vòng thử thách của ruộng/tháp
+cùng họ câu với rừng/phố đã đi.
