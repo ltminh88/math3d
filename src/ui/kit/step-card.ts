@@ -1,4 +1,5 @@
 import './step-kit.css';
+import { formatNumber } from '../../numbers/numbers-format';
 import {
   isStepAnswerCorrect,
   playableSteps,
@@ -40,7 +41,7 @@ export interface StepCard {
 }
 
 const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
-  if (step.kind === 'number') return String(step.answer);
+  if (step.kind === 'number') return formatNumber(step.answer);
   if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');
   if (step.kind === 'set-clock') return digitalText(step.h, step.m);
   if (step.kind === 'order')
