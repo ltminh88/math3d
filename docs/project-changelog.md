@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-27 — The game beside another app, and on an 8-inch tablet held sideways
+
+- An iPad that gives another app a part of its screen, and a small Android tablet held sideways,
+  leave the game a window no layout was made for, 700 to 1000 px wide. In the maths levels the zoom
+  buttons lay on the progress there and the question on VLM's words, and clocks, areas and long
+  sentences had to be scrolled; in the practice box the keys, the hint and the way on lay below the
+  edge. Every question of the levels, the English boards and the practice box stands whole in the
+  six usual sizes of such windows now, with its hints, its remarks and the way on.
+- Settings and the sticker book use the width of those windows too.
+- Phones, whole iPads and computers look as before.
+
 ## 2026-12-27 — Two windows at once, big numbers, a quicker start
 
 - With the game open in two windows, one wrote its settings over the other's, and with them the
