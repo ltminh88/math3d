@@ -2,8 +2,10 @@
    sticker was in sight before the child scrolled. The head is smaller and the tabs stand closer,
    still 44 px high, so the first row of stickers is whole at once. */
 @media (max-height: 520px) and (max-width: 1000px) {
+  /* Not under 8 px: the content reaches 8 px out for the focus rings, and past the frame's own
+     edge the whole frame would scroll. */
   #dialog:has(.sticker-tabs) {
-    padding: 6px 22px;
+    padding: 8px 22px;
   }
   #dialog:has(.sticker-tabs) :is(.dialog-eyebrow, h2) {
     margin-bottom: 2px;
