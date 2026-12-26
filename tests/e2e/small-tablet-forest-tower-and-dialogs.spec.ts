@@ -1,6 +1,6 @@
-// The rest of the small Android tablet (1007 px wide): the forest keys must
-// not jump when a hint opens, the tower fits at the boundary heights, and
-// the progress / map / profile dialogs stay inside a 1007x500 frame.
+// Small Android tablets (1007 px wide): the forest's keys do not jump when a hint opens, the tower
+// fits at the heights where one layout ends and the next begins, and the progress, map and profile
+// dialogs stay inside a 1007x500 frame.
 import { type Page, test } from '@playwright/test';
 import {
   expect,
@@ -69,14 +69,10 @@ test('forest at 1007x500: opening hints does not move the keys', async ({ page }
       };
     });
   const before = await keyTop();
-  console.log(`forest 1007x500 asking keyTop=${before.top} scroll=${before.scroll}`);
   for (let rung = 1; rung <= 3; rung++) {
     await page.locator('.forest-hint-button').click();
     await page.waitForTimeout(150);
     const now = await keyTop();
-    console.log(
-      `forest hint${rung} keyTop=${now.top} shift=${now.top - before.top} scroll=${now.scroll}`,
-    );
     expect(Math.abs(now.top - before.top), `hint ${rung} moves the keys`).toBeLessThanOrEqual(15);
     expect(now.scroll, `hint ${rung} scrolls`).toBeLessThanOrEqual(1);
   }
@@ -108,9 +104,6 @@ test('tower touch at the boundary heights fits without scrolling', async ({ page
     const worst = mine.reduce(
       (a, r) => (r.scrollY > a.scrollY ? r : a),
       mine[0] as (typeof mine)[number],
-    );
-    console.log(
-      `tower ${w}x${h}: ${mine.length} states scroll=${worst.scrollY} (${worst.label} ${worst.state})`,
     );
     if (worst.scrollY > 1)
       failures.push(`tower ${w}x${h} scrolls ${worst.scrollY} (${worst.label} ${worst.state})`);
@@ -144,7 +137,6 @@ test('progress, map and profile dialogs inside 1007x500', async ({ page }, info)
     }, selector);
   const check = async (name: string, selector: string) => {
     const m = await measure(selector);
-    console.log(`${name} 1007x500: ${JSON.stringify(m)}`);
     expect(m.top, `${name} top`).toBeGreaterThanOrEqual(0);
     expect(m.bottom, `${name} bottom`).toBeLessThanOrEqual(500);
     expect(m.left, `${name} left`).toBeGreaterThanOrEqual(0);

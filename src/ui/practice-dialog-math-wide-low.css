@@ -44,7 +44,7 @@
       margin: 0;
     }
     /* With a picture, it takes the left column and the steps the right one. */
-    &:has(> .daily-scene:not(:empty)) > .daily-steps {
+    &:has(.daily-scene > .dialog-scene) > .daily-steps {
       grid-column: 2;
     }
     & > .daily-hint-area {
@@ -74,18 +74,18 @@
       margin: 0;
     }
     /* No picture: the story stands left, the steps right, inside the card. */
-    &:not(:has(> .daily-scene:not(:empty))) .kit-step-card {
+    &:not(:has(.daily-scene > .dialog-scene)) .kit-step-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
       gap: 6px 14px;
     }
-    &:not(:has(> .daily-scene:not(:empty))) .kit-step-card__story {
+    &:not(:has(.daily-scene > .dialog-scene)) .kit-step-card__story {
       position: sticky;
       top: 0;
       align-self: start;
       grid-column: 1;
     }
-    &:not(:has(> .daily-scene:not(:empty))) .kit-step-card__steps {
+    &:not(:has(.daily-scene > .dialog-scene)) .kit-step-card__steps {
       grid-column: 2;
       padding-left: 0;
       list-style-position: inside;

@@ -5,6 +5,7 @@
 import './reasoning-round.css';
 import './reasoning-round-compact.css';
 import './reasoning-round-narrow-sideways.css';
+import './reasoning-round-small-tablets.css';
 import './reasoning-round-answer-rows.css';
 import type { SynthAudio } from '../../audio/synth-audio';
 import type { LastRun } from '../../learning/last-run-items';

@@ -3,12 +3,14 @@
 // question counts and pays what it paid then. A run that had been played to its end keeps its stage
 // and the first-completion bonus too.
 import { defineStrings } from '../i18n/i18n';
+import { DAILY_FINISH_COINS } from '../learning/daily-streak';
 import type { SessionDelta } from '../learning/learning-types';
-import type { SessionResult } from '../learning/session-recorder';
 import { firstCompletionBonus } from '../levels/shared/level-run-result';
+import { appSettings } from '../store/app-settings';
 import type { GameStore } from '../store/game-store-api';
+import { quickCheckPatch, quickCheckStateOf } from '../store/quick-check-per-profile';
 import { PendingSessionCommits } from './pending-session-commits';
-import { forgetRunInHand, runsInHand, unlessPlayed } from './run-in-hand';
+import { forgetRunInHand, type KeptRun, runsInHand, unlessPlayed } from './run-in-hand';
 
 const tl = defineStrings('runsLeftBehind', {
   vi: {
@@ -51,7 +53,28 @@ export function savedRunsNote(profileId: string): string | undefined {
   return parts.length > 0 ? tl('savedWith', { earned: parts.join(', ') }) : tl('saved');
 }
 
-async function writeRun(store: GameStore, run: SessionResult): Promise<void> {
+/**
+ * What finishing the run is worth besides its answers: the daily set's own day (a day already
+ * counted pays nothing again), or the stamp of the quick check.
+ */
+async function countFinish(store: GameStore, { delta, finish }: KeptRun): Promise<void> {
+  if (!finish) return;
+  if ('dailyDay' in finish) {
+    const { counted } = await store.commitDailyRun(finish.dailyDay);
+    if (counted) addEarned(delta.profileId, { xp: 0, coins: DAILY_FINISH_COINS });
+    return;
+  }
+  const { quickCheckAt: at, pending } = finish;
+  const settings = appSettings.get();
+  const { profile } = store.getSnapshot();
+  if ((quickCheckStateOf(settings, profile).at ?? 0) < at)
+    appSettings.update(quickCheckPatch(settings, profile, { at, pending }));
+}
+
+async function writeRun(store: GameStore, run: KeptRun): Promise<void> {
+  // First, because the record goes with the answers: were this page to go away as well, the next
+  // start does both again, and neither counts twice.
+  await countFinish(store, run);
   const commits = new PendingSessionCommits();
   commits.push({
     session: run,

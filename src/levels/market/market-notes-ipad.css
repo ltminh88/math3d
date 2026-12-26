@@ -2,8 +2,12 @@
    card side by side; the letter answers share one row. The done step drops
    the short multi widget, so the done multi step keeps the same grid:
    without it the panel falls back to one column and the notes picture
-   stretches across the whole frame, pushing the way on out of sight. */
-@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px),
+   stretches across the whole frame, pushing the way on out of sight.
+   Small Android tablets held sideways (1001-1100 px wide, up to 559 px tall)
+   have the phones' panel, whose own areas these would scatter. */
+@media (min-width: 700px) and (min-height: 560px) and (max-height: 799px),
+  (min-width: 700px) and (max-width: 1000px) and (min-height: 521px) and (max-height: 559px),
+  (min-width: 1101px) and (min-height: 521px) and (max-height: 559px),
   (min-width: 1000px) and (min-height: 800px),
   (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) and (min-height: 900px) {
   .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
@@ -70,7 +74,9 @@
   }
 }
 
-@media (min-width: 700px) and (min-height: 521px) and (max-height: 799px) {
+@media (min-width: 700px) and (min-height: 560px) and (max-height: 799px),
+  (min-width: 700px) and (max-width: 1000px) and (min-height: 521px) and (max-height: 559px),
+  (min-width: 1101px) and (min-height: 521px) and (max-height: 559px) {
   .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
     max-height: calc(100% - 118px);
   }
