@@ -1,0 +1,41 @@
+/* English in a window that shares the iPad's screen (701-899 px wide, wider than high): the panel
+   lies under the guide card, so a board has some 60 px less than in a full window of that height. */
+@media (min-width: 701px) and (max-width: 899px) and (min-height: 602px) and (
+    orientation: landscape
+  ) {
+  /* Tracing: the remark and the buttons stand under the instruction, beside the pad, which so keeps
+     its 420 px. */
+  .level-layer .english-panel--asking .english-run:has([data-kind="trace-letter"]) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto auto / 230px minmax(0, 1fr);
+    > * {
+      grid-column: 1 / -1;
+    }
+    > .english-run__item {
+      grid-row: 2 / -1;
+    }
+    /* Above the board's own box, whose left column ends with the listen button. */
+    > :is(.english-feedback, .english-run__footer) {
+      grid-column: 1;
+      position: relative;
+      z-index: 1;
+    }
+    > .english-feedback {
+      grid-row: 3;
+      text-align: center;
+    }
+    > .english-run__footer {
+      grid-row: 4;
+    }
+  }
+  .level-layer .english-panel--asking .english-run .english-widget[data-kind="trace-letter"] {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .level-layer .english-panel--asking .english-run .trace-pad {
+    width: min(100%, 460px, calc(100dvh - 224px));
+  }
+  /* Case pair: the four letters share one row. */
+  .level-layer .english-panel--asking .english-run .english-cp-scene {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

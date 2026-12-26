@@ -1,7 +1,7 @@
 /* English on iPad: how the parts of a question stand in the panel. The instruction and its listen
    button share a row, a short question stands in the middle of the spare height, and the meanings
    stand centred under the board. */
-@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 700px) and (min-height: 602px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   /* The boards take their sizes from the height of this box (cqh). Its height stays the same
      through a question: the row of buttons under it keeps its place also while it is empty. The

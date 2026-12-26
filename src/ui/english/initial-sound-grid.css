@@ -74,7 +74,8 @@
    each side), over a 96 px floor for these cells. The min-height
    keeps short landscape phones out: they are under 600 px tall and get
    the two-column board in initial-sound-short-frames.css. */
-@media (min-width: 761px) and (min-height: 600px) {
+@media (min-width: 761px) and (min-height: 602px),
+  (min-width: 701px) and (min-height: 602px) and (orientation: landscape) {
   .english-panel--asking .english-choice-grid.english-initial-sound-grid .kit-button {
     min-height: 100px;
     display: flex;
@@ -102,7 +103,8 @@
    642 − 10 (grid) − 6 (run gap) − 4 (run padding) − ~14 (gloss) ≈
    608 px, verified by the desktop no-scroll test. Tall frames keep
    the 88 px board above. */
-@media (min-width: 761px) and (min-height: 600px) and (max-height: 799px) {
+@media (min-width: 761px) and (min-height: 602px) and (max-height: 799px),
+  (min-width: 701px) and (min-height: 602px) and (max-height: 799px) and (orientation: landscape) {
   .english-panel--asking .english-initial-sound-grid {
     gap: 6px;
   }
@@ -133,7 +135,7 @@
 
 /* iPad in a level, where the panel takes most of the screen: the board starts higher than a short
    question does, so that the meanings still fit under it. */
-@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 700px) and (min-height: 602px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   .level-layer .english-panel--asking .english-run .english-initial-sound-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -168,7 +170,7 @@
 }
 
 /* iPad held sideways: the listen button and the letter it says share one row. */
-@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+@media (min-width: 701px) and (min-height: 602px) and (max-width: 1279px) and (
     orientation: landscape
   ),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {

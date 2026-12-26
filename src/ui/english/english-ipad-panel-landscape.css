@@ -1,8 +1,8 @@
 /* English panel on iPad landscape: wide panel beside the guide card,
    and the Safari-bar step-down for english-ipad-panel.css. */
-/* Landscape iPad: the panel widens toward the guide card, which keeps its
-   own 224 px column so its words stay in sight. */
-@media (min-width: 1000px) and (min-height: 600px) and (max-width: 1279px) and (
+/* Landscape iPad, and a window or a small tablet from 900 px on: the panel widens toward the
+   guide card, which keeps its own 224 px column so its words stay in sight. */
+@media (min-width: 900px) and (min-height: 602px) and (max-width: 1279px) and (
     orientation: landscape
   ),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
@@ -35,7 +35,7 @@
 
 /* Landscape with Safari's bars (under 740 px tall): English text keeps an
    18 px floor and pictures shrink just enough that nothing scrolls. */
-@media (min-width: 700px) and (min-height: 600px) and (max-height: 739px) and (max-width: 1279px) {
+@media (min-width: 700px) and (min-height: 602px) and (max-height: 739px) and (max-width: 1279px) {
   .level-layer .english-panel--asking .english-run {
     --en-font: 18px;
     --en-answer: 24px;

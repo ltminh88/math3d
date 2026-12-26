@@ -34,3 +34,5 @@ import './english-ipad-panel-landscape.css';
 import './english-ipad-boards.css';
 import './english-ipad-boards-landscape.css';
 import './english-ipad-tall-boards.css';
+import './english-boards-in-a-split-window.css';
+import './english-boards-on-small-tablets.css';

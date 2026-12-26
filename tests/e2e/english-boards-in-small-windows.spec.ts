@@ -1,0 +1,168 @@
+// Every English board in windows no layout was made for: an 8-inch tablet held sideways, and what an
+// iPad leaves the game beside another app. Phones and whole iPads: english-safari-frames.spec.ts.
+// Boards scrolled there by up to 200 px, a hint pushed the check button below the edge, and pictures
+// lay under it. Each board is looked at as asked, with its hints open, and answered.
+import { type Page, test } from '@playwright/test';
+import type { EnglishScriptSlot } from '../../src/english/english-types';
+import { overlapFaults } from './english-overlap-measure';
+import { askInLevelPanel, enterLookLevel, pinDraws } from './english-run-in-level-panel';
+import { answerRight } from './island-run-play-helpers';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { currentAnswer } from './look-wb-variants-helpers';
+import { answerWorkbookRight } from './phone-landscape-tap-checks';
+import { type Press, presser } from './two-profiles-stand-in';
+
+test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'tablet-landscape', 'the frames are set by the test itself');
+});
+
+const WINDOWS = [
+  // An 8-inch tablet with the game installed, and in Chrome.
+  { width: 853, height: 533 },
+  { width: 962, height: 601 },
+  // Two thirds of an iPad mini, of an 11-inch and of a 13-inch iPad.
+  { width: 748, height: 670 },
+  { width: 795, height: 760 },
+  { width: 981, height: 950 },
+];
+/** Where the buttons are pressed; the windows above are only looked at. */
+const PRESSED_IN = { width: 1194, height: 834 };
+
+type Board = [stage: number, slot: EnglishScriptSlot];
+const board = (stage: number, skillId: string, kind: string, more = {}): Board => [
+  stage,
+  { skillId, kind, ...more } as EnglishScriptSlot,
+];
+const GROUPS: Record<string, Board[]> = {
+  'words and letters': [
+    board(1, 'en-words-a-d', 'listen-pick-picture'),
+    board(1, 'en-words-a-d', 'match-pairs'),
+    board(1, 'en-letters-a-d', 'letter-pick'),
+    board(1, 'en-trace-lower', 'trace-letter'),
+    board(13, 'en-initial-sound-match', 'same-initial-sound'),
+  ],
+  sentences: [
+    board(1, 'en-pattern-i-like', 'order-words'),
+    board(1, 'en-look-u1-pattern', 'fill-pattern'),
+    board(3, 'en-look-u2-pattern', 'fill-pattern', { pictureFill: true }),
+    board(1, 'en-listen-sentence', 'listen-choose-sentence'),
+    board(15, 'en-look-read-answer', 'read-and-answer'),
+  ],
+  'workbook pictures': [
+    board(1, 'en-lwb-true-false', 'true-false'),
+    board(1, 'en-lwb-true-false', 'true-false', { trueFalseLayout: 'row' }),
+    board(6, 'en-lwb-picture-order', 'number-pictures'),
+    board(2, 'en-lwb-place-sticker', 'place-sticker'),
+    board(2, 'en-lwb-color-by-text', 'color-by-text'),
+  ],
+  'workbook words': [
+    board(13, 'en-lwb-word-search', 'word-search'),
+    board(2, 'en-lwb-sentence-builder', 'sentence-builder'),
+    board(4, 'en-lwb-case-pair', 'case-pair'),
+    board(9, 'en-lwb-spell', 'order-words'),
+    board(12, 'en-lwb-sentence-match', 'match-pairs'),
+  ],
+};
+
+/** Runs in the page. What a child cannot see, read or hit; `answered` once the way on is there. */
+function faultsInPage(answered: boolean): string[] {
+  const run = document.querySelector('.english-run') as HTMLElement;
+  const item = run.querySelector('.english-run__item') as HTMLElement;
+  const faults: string[] = [];
+  const boxes = { panel: run.parentElement as HTMLElement, run, item };
+  for (const [name, box] of Object.entries(boxes)) {
+    const down = box.scrollHeight - box.clientHeight;
+    if (down > 1) faults.push(`the ${name} scrolls ${down} px`);
+    if (box.scrollWidth - box.clientWidth > 1) faults.push(`the ${name} scrolls sideways`);
+  }
+  const shown = [...run.querySelectorAll<HTMLElement>('*')].filter(
+    (el) => el.checkVisibility() && el.getBoundingClientRect().width > 0,
+  );
+  for (const el of shown) {
+    const box = el.getBoundingClientRect();
+    const words = [...el.childNodes].some((node) => node.nodeType === 3 && node.nodeValue?.trim());
+    const name = `${el.className} "${(el.textContent ?? '').trim().slice(0, 20)}"`;
+    if (words && Number.parseFloat(getComputedStyle(el).fontSize) < 13)
+      faults.push(`${name} under 13 px`);
+    if (el.matches('button:not(:disabled)') && Math.min(box.width, box.height) < 43.5)
+      faults.push(`${name} ${Math.round(box.width)}x${Math.round(box.height)}`);
+    if ((words || el.matches('button')) && (box.bottom > innerHeight + 1 || box.top < -1))
+      faults.push(`${name} off the screen`);
+  }
+  const seen = (selector: string) => shown.some((el) => el.matches(selector));
+  // Right or wrong is asked without hints: there the button is switched off by the game.
+  const hints = run.querySelector<HTMLElement>('.english-hint')?.hidden === false;
+  const asks = answered ? ['.english-next'] : ['.english-cue', ...(hints ? ['.english-hint'] : [])];
+  for (const part of asks) if (!seen(part)) faults.push(`${part} not in sight`);
+  return faults;
+}
+
+async function answer(page: Page, press: Press): Promise<void> {
+  const root = page.locator('#english-test-run');
+  const right = await currentAnswer(page);
+  if (right?.kind === 'word-search')
+    for (const { from, to } of right.words)
+      for (const cell of [from, to]) await press(root.locator(`[data-cell="${cell}"]`));
+  else if (right?.kind === 'sentence-builder') {
+    const tiles = root.locator('.english-bank .english-tile:not([disabled])');
+    for (const card of right.cards) await press(tiles.getByText(card, { exact: true }).first());
+    await press(root.locator('.english-sb-check'));
+  } else if (await root.locator('[data-kind="same-initial-sound"], .trace-pad').count())
+    await answerRight(page, true);
+  else if (
+    right?.kind === 'listen-pick-picture' ||
+    right?.kind === 'letter-pick' ||
+    right?.kind === 'listen-choose-sentence' ||
+    right?.kind === 'read-and-answer'
+  )
+    await answerRight(page, true);
+  else await answerWorkbookRight(page, root, press);
+  await expect(root.locator('.english-next')).toBeVisible();
+}
+
+for (const lang of ['vi', 'en'])
+  for (const [name, boards] of Object.entries(GROUPS))
+    test(`${name}: every board fits small and shared windows (${lang})`, async ({ page }, info) => {
+      const press = presser(info);
+      await pinDraws(page);
+      await page.addInitScript(
+        (chosen) => localStorage.setItem('math3d.settings', JSON.stringify({ lang: chosen })),
+        lang,
+      );
+      await enterLookLevel(page, press, 15);
+      page.setDefaultTimeout(15_000);
+      const wrong: string[] = [];
+      for (const [stage, slot] of boards) {
+        const look = async (state: string) => {
+          for (const size of WINDOWS) {
+            await page.setViewportSize(size);
+            const faults = [
+              ...(await page.evaluate(faultsInPage, state === 'answered')),
+              ...(await overlapFaults(page)),
+            ];
+            for (const fault of faults)
+              wrong.push(`${size.width}x${size.height} ${slot.kind} ${state}: ${fault}`);
+          }
+          await page.setViewportSize(PRESSED_IN);
+        };
+        const ask = async () => {
+          await page.setViewportSize(PRESSED_IN);
+          await askInLevelPanel(page, [slot], stage);
+          await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
+        };
+        await ask();
+        await look('asked');
+        const hint = page.locator('.english-hint');
+        const next = page.locator('.english-next');
+        for (let rung = 1; rung <= 3; rung += 1)
+          if ((await hint.isVisible()) && (await hint.isEnabled())) await press(hint);
+        if (!(await next.isVisible())) await look('with its hints');
+        // A hint may have joined a pair or taken an answer away: the same question once more.
+        await ask();
+        await answer(page, press);
+        await look('answered');
+      }
+      expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
+    });
