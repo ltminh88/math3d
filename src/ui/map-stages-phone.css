@@ -52,9 +52,7 @@
     grid-row: 1;
     align-self: center;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.15;
   }
   #world-map .map-panel:has(.map-replay-list) .map-level-switches {
     grid-column: 1 / -1;
@@ -88,6 +86,7 @@
   }
   #world-map .map-panel:has(.map-replay-list) .map-replay-list {
     grid-column: 1 / -1;
+    grid-row: 4;
     min-height: 0;
     max-height: 400px;
     margin-top: 0;
@@ -103,7 +102,7 @@
 @media (max-height: 480px) and (orientation: landscape) {
   #world-map .map-panel:has(.map-replay-list) {
     top: 6px;
-    bottom: 6px;
+    bottom: max(6px, env(safe-area-inset-bottom));
     height: auto;
     padding: 6px;
     gap: 6px;
@@ -119,13 +118,35 @@
     gap: 4px;
   }
   #world-map .map-panel:has(.map-replay-list) .map-stage-block {
-    gap: 4px;
+    gap: 2px;
   }
+  #world-map .map-panel:has(.map-replay-list) .map-stage-block-title {
+    margin-top: 2px;
+  }
+  /* The row ends where the close button stands. */
   #world-map .map-panel:has(.map-replay-list) .map-regions {
-    scroll-padding-right: 56px;
+    margin-right: 54px;
   }
-  /* The rows say what they are; the title would cost a stage row here. */
+}
+
+/* The rows say what they are; the title would cost one of them here. */
+@media (max-height: 480px) and (orientation: landscape), (max-height: 600px) and (max-width: 700px) {
   #world-map .map-panel:has(.map-replay-list) .map-replay-title {
     display: none;
+  }
+}
+
+/* Under 720 px of width the panel lies across the screen: the gates stand between the place's
+   name and the enter button. */
+@media (max-height: 480px) and (max-width: 719px) and (orientation: landscape) {
+  #world-map .map-panel:has(.map-replay-list) .map-detail {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-level-switches {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #world-map .map-panel:has(.map-replay-list) .map-enter {
+    grid-column: 3;
   }
 }

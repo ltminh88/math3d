@@ -16,8 +16,10 @@ const FRAMES = [
   { width: 412, height: 839, rows: 3 },
   { width: 390, height: 664, rows: 3 },
   { width: 375, height: 553, rows: 3 },
+  { width: 320, height: 568, rows: 3 },
   { width: 844, height: 390, rows: 2 },
   { width: 740, height: 360, rows: 2 },
+  { width: 667, height: 331, rows: 2 },
 ] as const;
 
 async function startPlaying(page: Page): Promise<void> {
@@ -56,6 +58,9 @@ interface Sight {
   placeRowSaysMore: boolean;
   chosenSwitchInRow: boolean | null;
   switchRowSaysMore: boolean | null;
+  /** The place's name is written whole, the list's title stands above the list, and the close
+      button lies on no other button: each is what went wrong, or nothing. */
+  faults: string[];
 }
 
 const sight = (page: Page): Promise<Sight> =>
@@ -64,8 +69,12 @@ const sight = (page: Page): Promise<Sight> =>
     if (!panel) throw new Error('no map panel');
     const pb = panel.getBoundingClientRect();
     const inside = (b: DOMRect) => b.top >= pb.top - 1 && b.bottom <= pb.bottom + 1;
+    const list = document.querySelector('.map-replay-list')?.getBoundingClientRect() ?? pb;
     const rows = [...document.querySelectorAll('.map-replay-stage')];
-    const vis = rows.filter((r) => inside(r.getBoundingClientRect()));
+    const vis = rows.filter((row) => {
+      const r = row.getBoundingClientRect();
+      return inside(r) && r.top >= list.top - 1 && r.bottom <= list.bottom + 1;
+    });
     const block = document.querySelector('.map-stage-block.current .map-stage-block-title');
     const enter = document.querySelector('.map-enter');
     const current = document.querySelector('.map-level-switch.current');
@@ -90,7 +99,30 @@ const sight = (page: Page): Promise<Sight> =>
     const gate = rowState(current);
     const name = document.querySelector('.map-detail > strong');
     const regions = document.querySelector('.map-regions');
+    const faults: string[] = [];
+    if (name && name.scrollWidth > name.clientWidth + 1)
+      faults.push(`name cut: ${name.textContent}`);
+    const title = document.querySelector('.map-replay-title');
+    if (title?.checkVisibility() && title.getBoundingClientRect().bottom > list.top + 1)
+      faults.push('the title stands below its list');
+    const close = document.querySelector('#close-map')?.getBoundingClientRect();
+    if (!close) throw new Error('no close button');
+    for (const button of panel.querySelectorAll('button')) {
+      const b = button.getBoundingClientRect();
+      // What the list has scrolled away is not on the screen.
+      if (button.closest('.map-replay-list') && (b.bottom <= list.top || b.top >= list.bottom))
+        continue;
+      const clip = button.parentElement?.getBoundingClientRect() ?? pb;
+      const left = Math.max(b.left, clip.left);
+      const right = Math.min(b.right, clip.right);
+      if (
+        Math.min(right, close.right) - Math.max(left, close.left) > 1 &&
+        Math.min(b.bottom, close.bottom) - Math.max(b.top, close.top) > 1
+      )
+        faults.push(`the close button lies on: ${button.textContent?.trim()}`);
+    }
     return {
+      faults,
       nameInPanel: !!name && inside(name.getBoundingClientRect()),
       regionsInPanel: !!regions && inside(regions.getBoundingClientRect()),
       chosenPlaceInRow: !!place?.inRow,
@@ -132,6 +164,7 @@ for (const frame of FRAMES)
       if (seen.currentSwitchInPanel !== null)
         expect(seen.currentSwitchInPanel, `${name}: current gate switch in panel`).toBe(true);
       expect(seen.nameInPanel, `${name}: place name in panel`).toBe(true);
+      expect(seen.faults, name).toEqual([]);
       expect(seen.regionsInPanel, `${name}: places row in panel`).toBe(true);
       expect(seen.chosenPlaceInRow, `${name}: chosen place whole in its row`).toBe(true);
       expect(seen.placeRowSaysMore, `${name}: places row shows there is more`).toBe(true);
@@ -169,6 +202,7 @@ for (const frame of FRAMES)
         );
         expect(seen.panelScrolls, `${region} ${label}: panel itself does not scroll`).toBe(false);
         expect(seen.nameInPanel, `${region} ${label}: place name in panel`).toBe(true);
+        expect(seen.faults, `${region} ${label}`).toEqual([]);
       }
     }
     await page.locator('#close-map').tap();
@@ -187,4 +221,5 @@ for (const frame of FRAMES)
     expect(english.nameInPanel, 'english: place name in panel').toBe(true);
     expect(english.enterInPanel, 'english: enter button in panel').toBe(true);
     expect(english.chosenSwitchInRow, 'english: chosen gate whole in its row').toBe(true);
+    expect(english.faults, 'english').toEqual([]);
   });
