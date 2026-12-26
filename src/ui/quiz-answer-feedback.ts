@@ -1,7 +1,6 @@
 import { defineStrings } from '../i18n/i18n';
 import { translateLongText } from '../i18n/legacy-translator';
 import { appendRewardPopOn } from '../levels/shared/reward-pop';
-import { formatNumber } from '../numbers/numbers-format';
 import type { Question } from '../quiz/question-types';
 import { tableQuestionSolved } from '../quiz/table-question-forms';
 import { icon } from './icons';
@@ -27,10 +26,7 @@ export function showQuizRewardPop(
   reward: { xp: number; coins: number },
 ): void {
   appendRewardPopOn(button, (pop) => {
-    pop.textContent =
-      reward.coins > 0
-        ? `+${formatNumber(reward.xp)} XP · +${formatNumber(reward.coins)}`
-        : `+${formatNumber(reward.xp)} XP`;
+    pop.textContent = reward.coins > 0 ? `+${reward.xp} XP · +${reward.coins}` : `+${reward.xp} XP`;
     if (reward.coins > 0) pop.insertAdjacentHTML('beforeend', icon('coin'));
   });
 }
@@ -50,8 +46,8 @@ export function correctFeedbackText(
     const solved = translateLongText(`✓ Chính xác! ${tableQuestionSolved(question)}. `);
     return `${solved}${tq('noRewardPraise')}${comboTail}`;
   }
-  const coinTail = reward.coins > 0 ? ` · +${formatNumber(reward.coins)} xu` : '';
+  const coinTail = reward.coins > 0 ? ` · +${reward.coins} xu` : '';
   return translateLongText(
-    `✓ Chính xác! ${tableQuestionSolved(question)}. +${formatNumber(reward.xp)} XP${coinTail}${comboTail}`,
+    `✓ Chính xác! ${tableQuestionSolved(question)}. +${reward.xp} XP${coinTail}${comboTail}`,
   );
 }

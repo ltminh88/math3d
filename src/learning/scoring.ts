@@ -1,5 +1,4 @@
 import { defineStrings } from '../i18n/i18n';
-import { formatNumber } from '../numbers/numbers-format';
 import type { DeltaLevel } from './learning-types';
 import { replayCoins, runReplayTier } from './replay-pay';
 import { payUnder, type RewardPolicy } from './reward-policy';
@@ -120,12 +119,12 @@ export function dailyRewardPopText(
 
 /** The floating "+N coins" pop over a solved answer. */
 export function coinsPopText(coins: number): string {
-  return ts('coinsPop', { coins: formatNumber(coins) });
+  return ts('coinsPop', { coins });
 }
 
 /** The floating pop for English-island coins (the E wallet). */
 export function englishCoinsPopText(coins: number): string {
-  return ts('englishCoinsPop', { coins: formatNumber(coins) });
+  return ts('englishCoinsPop', { coins });
 }
 
 export interface SessionTally {
