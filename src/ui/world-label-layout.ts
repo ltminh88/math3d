@@ -44,6 +44,15 @@ export function getBlockerBoxes(): readonly Box[] {
   return blockerBoxes;
 }
 
+/** Cached size of the window: reading it from the window can make the browser lay the page out. */
+let viewport = { width: 0, height: 0 };
+
+export const viewportSize = (): Readonly<typeof viewport> => viewport;
+
+const measureViewport = (): void => {
+  viewport = { width: window.innerWidth, height: window.innerHeight };
+};
+
 /**
  * The visible HUD chrome a world label must never cover: the VISIBLE elements inside
  * the HUD panels, not the panels themselves — `.bottom-bar` and `#touch-controls` span
@@ -165,8 +174,10 @@ export function ensureHudWatchers(): void {
     hud.addEventListener('animationend', () => refreshBlockers());
     topbar?.addEventListener('animationend', () => refreshBlockers());
   }
+  measureViewport();
   window.addEventListener('resize', () => {
     labelSizeVersion += 1;
+    measureViewport();
     refreshBlockers();
   });
   // A label measured with the fallback font keeps the wrong width until the next

@@ -1,10 +1,11 @@
 // One English run round: plan the weakest skill, take its item (a stored pack item or an own
-// one); mount the widget, run the miss budget, record. Abort records nothing.
+// one); mount the widget, run the miss budget, record the answer. A question left open records
+// nothing.
 import type { EnglishAttempt } from '../../english/engine/answer-check';
 import { checkAnswer } from '../../english/engine/answer-check';
 import { englishWrongFeedback } from '../../english/engine/english-wrong-feedback';
 import { skillKey } from '../../learning/fact-key';
-import { rewardPolicyFor } from '../../learning/reward-policy';
+import { type RewardPolicy, rewardPolicyFor } from '../../learning/reward-policy';
 import { traceTier } from '../../learning/scoring';
 import type { QuestionOutcome } from '../../learning/session-recorder';
 import { StepMissBudget } from '../../levels/shared/step-miss-budget';
@@ -54,6 +55,43 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
   const autoHelpAt = autoHelpAfterMisses(item);
   shell.hintButton.hidden = anyMissPaysNothing;
 
+  let recorded: (QuestionOutcome & { rewardPolicy: RewardPolicy }) | null = null;
+  // Recorded once, as the answer is given: a child who then leaves keeps it, and the time is that of
+  // the answer, without the wait before Next.
+  const record = () => {
+    if (recorded) return recorded;
+    const result = budget.result();
+    // R289/R290: the tier reads `missCount`, kept apart from `wrongAnswers` —
+    // the box and the error bank see only real picks (no phantom attempts, no
+    // box drop for a demo-assisted letter). The shared traceTier (scoring.ts)
+    // is also used by the English daily item.
+    const { missCount, firstTry } = traceTier({
+      budgetMisses: result.misses,
+      traceMisses,
+      isTrace: item.kind === 'trace-letter',
+      anyMissPaysNothing,
+      placedTiles: placedTilesForTier(item, placedTiles),
+      usedHint: result.usedHint,
+      firstTry: result.firstTry,
+    });
+    recorded = {
+      factKey: skillKey(planned.skillId),
+      ms: Math.round(performance.now() - startedAt),
+      correct: result.correct,
+      // The budget never misses for trace, so firstTry must also require no
+      // failed drag — a letter finished after failed drags is not a clean
+      // first try (no Leitner box up, no full reward).
+      firstTry,
+      usedHint: result.usedHint,
+      wrongAnswers,
+      missCount,
+      rewardPolicy: rewardPolicyFor(activeLearner(), item.kind, ctx.bookId),
+      seenFingerprint,
+    };
+    learning.record(recorded);
+    return recorded;
+  };
+
   let widget: EnglishWidget | null = null;
   let solved = false;
   const hooks: EnglishWidgetHooks = {
@@ -65,6 +103,7 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
       if (checked.correct) return { correct: true, reveal: false };
       if (checked.wrongPickIndex !== null) wrongAnswers.push(checked.wrongPickIndex);
       if (budget.miss(revealAfterMisses)) {
+        record();
         widget?.revealAnswer();
         widget?.showGloss();
         shell.say(tei(revealAfterMisses === 2 ? 'revealedAfterTwo' : 'revealed'));
@@ -80,10 +119,11 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
         shell.say(tei('spellLetterPlaced'));
         return { correct: false, reveal: false, help: true };
       }
-      shell.say(tei(englishWrongFeedback(item)));
+      shell.say(tei(englishWrongFeedback(item, attempt)));
       return { correct: false, reveal: false };
     },
     onSolved: () => {
+      record();
       shell.say(tei('correct'));
       if (!solved) ctx.onSolved?.();
       solved = true;
@@ -113,56 +153,28 @@ export async function playEnglishRound(ctx: EnglishRoundContext): Promise<Englis
     if (!widget || anyMissPaysNothing || shell.nextButton.hidden === false) return;
     const rung = budget.takeHint(2);
     showRung(rung);
+    // Counted first: when it places the last piece, the answer is recorded before this returns.
+    placedTiles += 1;
     const step = runHintStep(item, rung, widget);
-    if (step.placed) placedTiles += 1;
+    if (!step.placed) placedTiles -= 1;
     shell.say(tei(step.message));
-    shell.hintButton.disabled = budget.hint.rung >= 2;
+    shell.hintButton.disabled = solved || budget.hint.rung >= 2;
   };
 
   await shell.waitNext();
-  // Aborted mid-round: the round is not recorded.
   if (ctx.aborted()) {
     widget.destroy();
     shell.itemArea.textContent = '';
     return { aborted: true, last: planned };
   }
 
-  const result = budget.result();
-  // R289/R290: the tier reads `missCount`, kept apart from `wrongAnswers` —
-  // the box and the error bank see only real picks (no phantom attempts, no
-  // box drop for a demo-assisted letter). The shared traceTier (scoring.ts)
-  // is also used by the English daily item.
-  const { missCount, firstTry } = traceTier({
-    budgetMisses: result.misses,
-    traceMisses,
-    isTrace: item.kind === 'trace-letter',
-    anyMissPaysNothing,
-    placedTiles: placedTilesForTier(item, placedTiles),
-    usedHint: result.usedHint,
-    firstTry: result.firstTry,
-  });
-  const rewardPolicy = rewardPolicyFor(activeLearner(), item.kind, ctx.bookId);
-  const outcome: QuestionOutcome = {
-    factKey: skillKey(planned.skillId),
-    ms: Math.round(performance.now() - startedAt),
-    correct: result.correct,
-    // The budget never misses for trace, so firstTry must also require no
-    // failed drag — a letter finished after failed drags is not a clean
-    // first try (no Leitner box up, no full reward).
-    firstTry,
-    usedHint: result.usedHint,
-    wrongAnswers,
-    missCount,
-    rewardPolicy,
-    seenFingerprint,
-  };
-  learning.record(outcome);
+  const { correct, rewardPolicy } = record();
   widget.destroy();
   shell.itemArea.textContent = '';
   return {
     aborted: false,
     last: planned,
-    correct: result.correct,
+    correct,
     rewardPolicy,
   };
 }

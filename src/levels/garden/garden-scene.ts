@@ -100,6 +100,7 @@ function start(ctx: LevelContext): LevelSession {
 
   const c = new GardenRoundController(ctx, gs, flow, panel, views, render, {
     onLevelDone(earned, stars) {
+      ctx.finished?.();
       panel.hide();
       panel.say(gs('doneTitle'));
       views.row.group.visible = true;

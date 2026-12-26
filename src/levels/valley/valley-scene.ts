@@ -106,6 +106,7 @@ function start(ctx: LevelContext): LevelSession {
       garden.setCount(index + 1);
     },
     onLevelDone(earned, stars) {
+      ctx.finished?.();
       panel.hide();
       panel.say(vs('doneTitle'));
       board.clear();

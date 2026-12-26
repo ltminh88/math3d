@@ -6,7 +6,7 @@ import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learni
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
 import { rememberSeen } from './recent-items';
 import { type RewardPolicy, runBonusOf } from './reward-policy';
-import { questionReward, starsFor } from './scoring';
+import { levelOfRun, questionReward, starsFor } from './scoring';
 
 /** One wrong pick inside a question, in the order given. A number wrong carries
  * its value (kept in the error bank). */
@@ -76,10 +76,12 @@ export interface RecorderOptions {
 
 export interface SessionRecorder {
   recordQuestion(outcome: QuestionOutcome): void;
+  /** What the run writes if it ends now. It may be asked midway: the run keeps one id. */
   finish(completed?: boolean): SessionResult;
 }
 
 export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
+  const batchId = opts.newId();
   const working = new Map<FactKey, FactStat>();
   const facts: Record<FactKey, DeltaFact> = {};
   let xp = 0;
@@ -166,24 +168,13 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
 
     finish(completed = true) {
       const stars = starsFor({ total, firstTryClean, hintsUsed, completed });
-      const stage = opts.stage ?? 1;
-      const level: { stars: number; bestScore: number; stageStars?: readonly number[] } =
-        stage > 1
-          ? {
-              // Stage 1 keeps the level's `stars` (and its first-completion bonus); a later
-              // stage records only its own slot, so it never overwrites stage 1's stars.
-              stars: 0,
-              bestScore: xp,
-              stageStars: Array.from({ length: stage }, (_, i) => (i === stage - 1 ? stars : 0)),
-            }
-          : { stars, bestScore: xp };
       const delta: SessionDelta = {
-        batchId: opts.newId(),
+        batchId,
         profileId: opts.profileId,
         clientTs: opts.now(),
         v: 1,
         facts,
-        levels: completed ? { [opts.levelId]: level } : {},
+        levels: completed ? { [opts.levelId]: levelOfRun(opts.stage ?? 1, stars, xp) } : {},
         xp,
         coins,
         ...(eCoins > 0 ? { eCoins } : {}),

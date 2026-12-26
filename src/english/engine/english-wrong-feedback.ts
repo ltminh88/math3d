@@ -4,6 +4,7 @@
 // `tei` (english-island namespace) — the key stays stable for later lanes
 // that want mistake-specific feedback (e.g. confusable b/d).
 import type { EnglishItem } from '../english-types';
+import type { EnglishAttempt } from './answer-check';
 
 export type EnglishWrongFeedbackKey =
   | 'wrongListen'
@@ -16,6 +17,7 @@ export type EnglishWrongFeedbackKey =
   | 'wrongListenSentence'
   | 'wrongRead'
   | 'wrongInitialSound'
+  | 'moreInitialSound'
   | 'wrongTrueFalse'
   | 'wrongPictureOrder'
   | 'wrongWordSearch'
@@ -25,7 +27,10 @@ export type EnglishWrongFeedbackKey =
   | 'wrongCasePair'
   | 'wrongValueCheck';
 
-export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey {
+export function englishWrongFeedback(
+  item: EnglishItem,
+  attempt?: EnglishAttempt,
+): EnglishWrongFeedbackKey {
   switch (item.kind) {
     case 'listen-pick-picture':
       return 'wrongListen';
@@ -44,7 +49,12 @@ export function englishWrongFeedback(item: EnglishItem): EnglishWrongFeedbackKey
     case 'read-and-answer':
       return 'wrongRead';
     case 'same-initial-sound':
-      return 'wrongInitialSound';
+      // Every chosen picture is right, only not all of them were found: "your sound is wrong"
+      // would send the child back to pictures that belong.
+      return attempt?.kind === 'same-initial-sound' &&
+        attempt.words.every((word) => item.answers.includes(word))
+        ? 'moreInitialSound'
+        : 'wrongInitialSound';
     case 'true-false':
       return 'wrongTrueFalse';
     case 'number-pictures':

@@ -10,6 +10,39 @@
 - On a computer screen of full height the panel stands on the bottom edge and grows upwards, so the
   answers no longer move down with every finished step.
 
+## 2026-12-26 — Phones held sideways: the guide's sign, the sticker book and the sticker board
+
+- VLM's sign, which a child taps to talk, lay half behind the quest card on most of a walk, so its
+  words could not be read. It steps clear of the cards now, whole, also when the quest card is
+  open. It does not hop about while the child walks past the other signs, and makes room for them
+  once the child stands still.
+- The sticker book opens on a whole row of stickers. Its title and tabs filled the screen before,
+  and no sticker was in sight until the child scrolled.
+- The workbook's sticker board has 12 px to spare on the smallest iPhone once it is solved, so a
+  meaning that takes one line more still fits.
+
+## 2026-12-26 — What a child has answered is kept when the iPad closes the game
+
+- A run was written only when the child left it by its own button. A reload, a flat battery or an
+  iPad short of memory took every answer of it, and as the stage already counted as played today,
+  playing it again paid half. The answers are kept after each one now. The next start writes them
+  for the child who gave them and says so once; a run that goes on in another tab is left to it.
+- A stage played to its celebration counts as finished at once. A child who left that card by "Back
+  to the world" instead of "Back to the gate" lost the stars, the bonus and the next stage.
+- An English answer is recorded when it is given, as in maths, and not at the tap on "Next". Leaving
+  between the two lost it, and the wait between them counted as thinking time.
+- The daily set and the quick check count from their last answer on. A child who closed the box
+  there, before the closing screen, kept the answers but lost the day: no streak, no coins.
+
+## 2026-12-26 — The first-sound board shows which pictures are right
+
+- "Tap every picture that starts with this sound": a chosen picture stayed yellow whatever "Kiểm tra"
+  said, also under "Đúng rồi! Giỏi lắm.". Now a picture that does not belong turns red, a right one
+  that the child has already found keeps its look, and at the end the right pictures turn green,
+  also when the game has to show the answer.
+- A child who has found some of the right pictures and none of the others is told that pictures are
+  still missing. The remark used to say that the first sound was wrong.
+
 ## 2026-12-26 — Small print that can be read, and a world that stays put
 
 - On the smallest iPhone held upright the words over the columns of thousands, hundreds, tens and
