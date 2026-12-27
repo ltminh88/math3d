@@ -26,6 +26,15 @@ const BY_EAR = [
   ['x-ray', 'x', 'e'],
 ] as const;
 
+/** The six pictures of a question, in the order they stand in. */
+function dealt(book: 'cec' | 'look', stage: number, seed: number): string {
+  const skill = book === 'cec' ? 'en-initial-sound-match' : 'en-look-initial-sound-match';
+  const unit = ENGLISH_BOOKS[book].unitForStage(stage);
+  const item = generateItem(skill, 'same-initial-sound', 1, unit, mulberry32(seed));
+  if (item.kind !== 'same-initial-sound') throw new Error(item.kind);
+  return item.choices.map(({ word }) => word).join(' ');
+}
+
 describe('words that do not begin with the sound of their letter', () => {
   it.each(BY_EAR)('%s is no answer for %s and no wrong one beside %s', (word, written, heard) => {
     expect(isAnswerWord(word, written)).toBe(false);
@@ -36,6 +45,23 @@ describe('words that do not begin with the sound of their letter', () => {
   it('leaves the words that do begin with it', () => {
     const right = ['octopus', 'orange', 'egg', 'elephant', 'insect', 'umbrella', 'cat', 'yo-yo'];
     for (const word of right) expect(isAnswerWord(word, word[0] as string), word).toBe(true);
+  });
+
+  it.each([
+    ['cec', 5, 4, 'triangle bat lion cloud elephant oven'],
+    ['cec', 13, 3, 'key popcorn doll door up draw'],
+    ['look', 17, 1, 'blocks kite robot classroom bat yo-yo'],
+    ['look', 24, 2, 'pig museum octopus juice twins child'],
+  ] as const)(
+    'leave a question of %s stage %i without them as it was',
+    (book, stage, seed, was) => {
+      expect(dealt(book, stage, seed)).toBe(was);
+    },
+  );
+
+  it('make way for the next word of the same draw', () => {
+    // "eleven" stood in the fourth place, as a right answer beside "envelope" and "elephant".
+    expect(dealt('cec', 2, 9)).toBe('envelope blue elephant egg alligator car');
   });
 
   it('never come up in a stage where they would teach the wrong sound', () => {

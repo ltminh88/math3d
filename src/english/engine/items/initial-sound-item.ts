@@ -36,7 +36,7 @@ import { englishClipUrlLook } from '../../content/look/audio-map-look';
 import { keyWordForLetter } from '../../content/look/look-phonics';
 import type { EnglishItem, EnglishSkillId, EnglishUnit } from '../../english-types';
 import { isHumanWord } from './initial-sound-people';
-import { isDistractorWord } from './initial-sound-rules';
+import { isAnswerWord, isDistractorWord, isSpelledLikeDistractor } from './initial-sound-rules';
 import { cecTarget, lookTarget, type PicturedWord } from './initial-sound-target';
 
 export { isHumanWord } from './initial-sound-people';
@@ -108,7 +108,7 @@ export function initialSoundItem(
     target.letter !== 'x' &&
     keyWord !== undefined &&
     hasClip(keyWord) &&
-    target.answerPool.some((w) => w.word !== keyWord);
+    target.answerPool.some((w) => w.word !== keyWord && isAnswerWord(w.word, target.letter));
   const answerCount = randInt(rng, 1, Math.min(3, target.answerPool.length));
   const usedPictures = new Set<string>();
   // At most one human picture in the whole grid (R271): the first human word
@@ -126,7 +126,13 @@ export function initialSoundItem(
     if (hearOnly && w.word === keyWord) return true;
     return skipHuman(w);
   };
-  const answers = pickFreshPictures(rng, target.answerPool, answerCount, usedPictures, skip);
+  const answers = pickFreshPictures(
+    rng,
+    target.answerPool,
+    answerCount,
+    usedPictures,
+    (w) => !isAnswerWord(w.word, target.letter) || skip(w),
+  );
   if (answers.length === 0) {
     throw new Error(
       `same-initial-sound: no answer word for '${target.letter}' in stage ${unit.stage}`,
@@ -136,11 +142,12 @@ export function initialSoundItem(
   const distractors = pickFreshPictures(
     rng,
     target.distractorPool.filter(
-      (w) => !answerWords.has(w.word) && isDistractorWord(w.word, target.letter, target.sound),
+      (w) =>
+        !answerWords.has(w.word) && isSpelledLikeDistractor(w.word, target.letter, target.sound),
     ),
     6 - answers.length,
     usedPictures,
-    skip,
+    (w) => !isDistractorWord(w.word, target.letter, target.sound) || skip(w),
   );
   if (distractors.length < 6 - answers.length) {
     throw new Error(

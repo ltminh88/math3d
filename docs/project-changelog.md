@@ -24,7 +24,7 @@
 - The question "which of these begin with this sound?" went by spelling. "Eleven" and "eraser" were
   right answers for the e of "egg", "onion" and "one" for the o of "octopus", and "unicorn" counted
   as wrong beside the y of "yellow". In the 34 stages that ask it 283 of 6,800 boards taught a wrong
-  sound; none does now.
+  sound; none does now. The boards that taught none stay as they were.
 
 ## 2026-12-28 — The workshop's pictures on small upright phones, settings in half an iPad
 
