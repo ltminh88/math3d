@@ -98,13 +98,16 @@
     max-height: none;
     grid-template:
       "picture answers answers" minmax(min-content, 1fr)
-      "story ask said" minmax(44px, auto)
+      "story ask said" min-content
       "hint next next" minmax(62px, auto) / minmax(0, 1.4fr) auto minmax(0, 1fr);
     gap: 6px 16px;
     padding: 10px 14px;
 
     &:where(:not(:has(> .numberfort-scene > svg))) {
       --g1-letters: 22px;
+    }
+    & .kit-step-card__story {
+      min-height: 44px;
     }
     & > .numberfort-stage {
       display: none;
@@ -154,13 +157,10 @@
     font-size: 13px;
   }
 }
-/* The lowest phones: four answers and a hint in 320 px. */
-@media (max-height: 345px) and (max-width: 1000px) {
+/* The commonest phones held sideways are 360 px high: a lower number pad. */
+@media (max-height: 365px) and (max-width: 1000px) {
   .level-layer .math1-panel.math1-panel.math1-panel {
-    --g1-answer: 46px;
     --g1-key: 44px;
-    grid-template-rows: minmax(min-content, 1fr) 44px minmax(50px, auto);
-    padding-block: 8px;
 
     & .kit-pad {
       gap: 5px;
@@ -169,5 +169,32 @@
       min-height: 30px;
       font-size: 22px;
     }
+  }
+}
+/* The lowest phones: four answers and a hint in 320 px. */
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .math1-panel.math1-panel.math1-panel {
+    --g1-answer: 46px;
+    grid-template-rows: minmax(min-content, 1fr) min-content minmax(44px, auto);
+    row-gap: 4px;
+    padding-block: 8px;
+
+    &:where(:not(:has(> .numberfort-scene > svg))) {
+      --g1-letters: 18px;
+    }
+  }
+}
+/* There the loudspeaker beside the words of a question over a picture would give it a third line. */
+@media (max-height: 380px) and (max-width: 700px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel:has(> .numberfort-scene > svg) {
+    --g1-letters: 16px;
+  }
+}
+/* "Question 1/8" and its eight dots leave room for the way back. */
+@media (max-width: 400px) {
+  .level-layer:has(> .math1-panel) .numberfort-progress {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 13px;
   }
 }

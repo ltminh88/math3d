@@ -17,6 +17,7 @@ import { connectedStore, factCountsView, flushProgress, replaceAllProgress } fro
 import { renderProgress } from './render-progress';
 import { openSaveCodeExport, openSaveCodeImport } from './save-code-dialog';
 import { ts } from './save-code-strings';
+import { questionVoiceSettingsHtml, wireQuestionVoiceSettings } from './settings-question-voice';
 import { showToast } from './toast-and-persist';
 
 /**
@@ -36,7 +37,7 @@ function settingsBodyHtml(): string {
   const stats = Object.values(factCountsView());
   const attempts = stats.reduce((sum, stat) => sum + stat.attempts, 0);
   const correct = stats.reduce((sum, stat) => sum + stat.correct, 0);
-  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div><div class="progress-summary"><span><strong>${formatNumber(gameState.progress.xp)}</strong>XP tích lũy</span><span><strong>${formatNumber(attempts)}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button>${saveCodeButtonsHtml()}<button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button><button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
+  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div>${questionVoiceSettingsHtml()}<div class="progress-summary"><span><strong>${formatNumber(gameState.progress.xp)}</strong>XP tích lũy</span><span><strong>${formatNumber(attempts)}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button>${saveCodeButtonsHtml()}<button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button><button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
 }
 
 /** Wipes progress: fresh profile, bridge reset, player back at the start, back to the menu. */
@@ -86,6 +87,7 @@ export function openSettings(): void {
     audio.music(appSettings.update({ music: !appSettings.get().music }).music);
     openSettings();
   };
+  wireQuestionVoiceSettings();
   byId('save-now').onclick = () => {
     void flushProgress().then((ok) => {
       if (ok && connectedStore()?.persistent) {

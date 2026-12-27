@@ -18,6 +18,7 @@ export const sharedGrade1Words = defineBlockWords('grade1', {
     same: '=',
     pictureOf: 'Hình vẽ: {thing}',
     oneThing: '{thing}',
+    onceMore: 'Nghe lại hoặc đọc lại câu hỏi thật chậm nhé!',
   },
   en: {
     block1: 'Numbers to 10',
@@ -34,5 +35,6 @@ export const sharedGrade1Words = defineBlockWords('grade1', {
     same: '=',
     pictureOf: 'Picture: {thing}',
     oneThing: '{thing}',
+    onceMore: 'Listen to the question or read it again, slowly!',
   },
 });

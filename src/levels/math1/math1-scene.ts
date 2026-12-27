@@ -14,6 +14,7 @@ import { attachLevelZoom } from '../shared/level-zoom';
 import { panelCover } from '../shared/panel-cover';
 import '../shared/level-zoom.css';
 import { planGrade1Run } from './math1-run-plan';
+import { createRunVoice } from './math1-run-voice';
 import { math1Strings } from './math1-strings';
 import { installMath1TestHook } from './math1-test-hook';
 import '../numberfort/numberfort-level.css';
@@ -51,15 +52,24 @@ function start(ctx: LevelContext): LevelSession {
     view.setArea({ ...size, ...panelCover(canvas, cover?.getBoundingClientRect()) });
   };
 
+  const voice = createRunVoice(ctx.disposer.signal);
+  const readAloud = (text: string): void => {
+    ctx.announce(text);
+    voice.remark(text);
+  };
   const controller: { current?: NumberfortRoundController } = {};
   const rounds = planGrade1Run(ctx.learning, ctx.definition.rounds, ctx.stage);
   const c = new NumberfortRoundController(
-    ctx,
+    { ...ctx, announce: readAloud },
     cs,
     rounds,
     panel,
     {
-      onRoundDone: () => zoomHandle.zoom.reset(),
+      onRoundDone() {
+        zoomHandle.zoom.reset();
+        // Only what the card says of an answer it had to show; praise stays unread.
+        voice.over(panel.panel.querySelector('.feedback.gentle')?.textContent ?? '');
+      },
       onLevelDone(earned, stars) {
         ctx.finished?.();
         // The zoom buttons would lie over the card, and nothing is left to look at closer.
@@ -74,8 +84,9 @@ function start(ctx: LevelContext): LevelSession {
         showNumberfortCelebration(ctx.ui, cs, earned, stars, exit, bonus, stageLine, false);
         frame();
       },
-      // "bên trái" needs smaller letters on its button than "8" (math1-panel-parts.css).
-      onRoundShown: (card) => {
+      onRoundShown(card, plan) {
+        voice.ask(card, plan.item, () => c.currentStep());
+        // "bên trái" needs smaller letters on its button than "8" (math1-panel-parts.css).
         const answers = card.querySelectorAll('.kit-choices button');
         const words = [...answers].some((button) => /\p{L}{2}/u.test(button.textContent ?? ''));
         card.toggleAttribute('data-words', words);

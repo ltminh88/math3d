@@ -106,6 +106,17 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   code are per child. Real names live only on the device; test builds use stand-in names.
 - **What each child may play** (`src/learning/content-access.ts`): grade 3 gets math and
   the CEC, LOOK and LOOK workbook books; grade 1 gets CEC only and lands straight on the English home.
+- **Grade-1 maths** (`src/grade1/`, `src/levels/math1/`): 29 stages in six blocks, one folder
+  of questions, words and hints per block. It is one level, `math1`, without a gate in the
+  village: `home-levels.ts` says who may play it and what it is called, `level-entry.ts` starts
+  it from a card on the child's page, and the number castle's controller plays it with a card
+  of its own for large pictures. The page gets a second tab once a stage is listed in
+  `GRADE1_READY_STAGES`; test builds open every written stage with `__MATH1_READY__`.
+- **Reading aloud** (`src/ui/kit/question-voice.ts`, `question-speaker.ts`): grade-1 questions,
+  hints and remarks are read by a voice that lives on the device, never by one that sends the
+  words away. Without a voice for the language of the game there is no loudspeaker button. An
+  iPad lets a page speak only after a tap it was asked to speak in, so the tap that opens a
+  stage or the daily practice asks. Test builds hear only `__testSpeech`.
 - **Pay per answer** (`src/learning/scoring.ts`, `reward-policy.ts`, `replay-pay.ts`):
   first try full, one miss half, two or more nothing; then the child's policy (grade 3:
   CEC items half, letter-pick and tracing praise only); then the first run of a key each

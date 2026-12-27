@@ -12,6 +12,7 @@ let learner: LearnerKind = 'grade1';
 let levelProgress: Record<string, { stars: number; stageStars?: number[] }> = {};
 let factStats: Record<FactKey, FactStat> = {};
 const started: (readonly FactKey[])[] = [];
+const unlockQuestionVoice = vi.fn();
 const shown: string[] = [];
 
 vi.mock('./active-learner', () => ({ activeLearner: () => learner }));
@@ -36,6 +37,7 @@ vi.mock('./dialog', () => ({
   closeDialog: vi.fn(),
 }));
 vi.mock('./icons', () => ({ byId: vi.fn() }));
+vi.mock('./kit/question-voice', () => ({ unlockQuestionVoice }));
 vi.mock('./hud', () => ({ refreshHud: vi.fn() }));
 vi.mock('./toast-and-persist', () => ({ showToast: vi.fn() }));
 
@@ -51,6 +53,7 @@ const played = (keys: readonly FactKey[]): Record<FactKey, FactStat> =>
 /** What the child sees after a tap on the button: the keys of the run, or the line instead. */
 function open(): readonly FactKey[] | string | undefined {
   started.length = shown.length = 0;
+  unlockQuestionVoice.mockClear();
   openDailyPractice();
   return started[0] ?? shown[0];
 }
@@ -88,6 +91,15 @@ describe('daily practice of the grade-1 child', () => {
     levelProgress = { math1: { stars: 1 } };
     factStats = played([MATHS]);
     expect(open()).toEqual([MATHS]);
+  });
+
+  it('lets the device speak inside the tap, when there is maths to read', () => {
+    levelProgress = { math1: { stars: 1 } };
+    open();
+    expect(unlockQuestionVoice).toHaveBeenCalledOnce();
+    factStats = played(ENGLISH);
+    expect(open()).toHaveLength(ENGLISH.length);
+    expect(unlockQuestionVoice).not.toHaveBeenCalled();
   });
 
   it('stays closed without stage 1 of either', () => {

@@ -1,5 +1,19 @@
 # Project changelog
 
+## 2026-12-28 — The ground for grade-1 maths (nothing to see yet)
+
+- Everything the stages of grade-1 maths will stand on is in the game, with one sample stage. No
+  child sees it: a stage opens only once its questions have been read through.
+- The younger child's page will have two large tabs, English and maths. A maths stage is played in
+  the number castle on a card with large pictures and answers, and comes back to its tab with its
+  stars and coins.
+- A loudspeaker reads each question, its hints and what was wrong with an answer, for a child who
+  cannot read yet. It uses a voice of the device itself; where there is none, there is no button.
+  Parents can switch it off and try the voice in the settings.
+- Daily practice will ask up to 7 questions of grade-1 maths among its 15 and give a child 1.5
+  seconds more for each thing to touch while counting. Save codes carry the stars of the new
+  stages; codes of today are written and read as before.
+
 ## 2026-12-27 — The big map on small phones held sideways and on upright iPads
 
 - There the panel under the map scrolled its place's name and "Vào chơi" away, so a child saw rows of
