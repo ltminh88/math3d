@@ -1,0 +1,33 @@
+/* A maths stage has a whole name, "Cộng trừ hai chữ số với một chữ số", where an English one has a few
+   letters. The names wrap inside their cards, and the cards of a row keep their numbers on one line and
+   their stars on another, however long the names are. */
+.english-home[data-subject="maths"] .english-home-card {
+  justify-content: space-between;
+}
+.english-home[data-subject="maths"] .english-home-card strong {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (min-width: 700px) {
+  .english-home[data-subject="maths"] .english-home-block-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* On a phone, and in two narrow columns, the name of a block takes a line of its own: beside the count
+   it was cut short. */
+@media (max-width: 480px),
+  (orientation: landscape) and (min-width: 640px) and (max-width: 879px) and (max-height: 520px),
+  (orientation: landscape) and (min-width: 700px) and (max-width: 879px) and (min-height: 600px) {
+  .english-home[data-subject="maths"] .english-home-block-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+  }
+  .english-home[data-subject="maths"] .english-home-block-meta {
+    grid-area: 2 / 1;
+    margin: 0;
+  }
+  .english-home[data-subject="maths"] .english-home-block-chevron {
+    grid-area: 1 / 2 / span 2;
+  }
+}

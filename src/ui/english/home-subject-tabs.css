@@ -1,0 +1,130 @@
+/* The page of a child with two subjects. The bar with the greeting and the two tabs stays at the top
+   of the card while the stages scroll by beneath it, and the card hangs from its top edge: standing in
+   the middle of the screen it changed its height with every subject, and the tabs slid away from under
+   the finger. */
+.english-home[data-subject] {
+  /* The card's own padding at its sides, a tab's height, the air above and below the tab. */
+  --side: 30px;
+  --tab: 56px;
+  --air: 8px;
+  top: var(--gutter);
+  transform: translateX(-50%);
+  padding-top: 0;
+  scroll-padding-top: calc(var(--tab) + 2 * var(--air) + 8px);
+}
+.home-subject-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  margin: 0 calc(-1 * var(--side)) 10px;
+  padding: var(--air) var(--side);
+  background: var(--paper);
+}
+.home-subject-tabs {
+  grid-area: 1 / 2 / span 2;
+  display: flex;
+  gap: 10px;
+}
+.home-subject-tab {
+  width: clamp(110px, 23vw, 150px);
+  min-height: var(--tab);
+  border: 1px solid #d6dfc7;
+  border-radius: 16px;
+  background: #edf0e0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+}
+.home-subject-tab[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fffbeb;
+}
+/* The card's edge cuts whatever leaves the bar: a ring further out would lose its top. */
+.home-subject-tab:focus-visible {
+  outline-offset: 1px;
+}
+.home-subject-bar .english-home-hello {
+  align-self: end;
+  margin: 0;
+}
+.home-subject-bar .english-home-title {
+  grid-row: 2;
+  margin: 0;
+  font-size: 26px;
+}
+
+/* Tablets: the card begins under the top bar, where its tallest page has always begun. */
+@media (min-width: 701px) and (max-width: 1279px) and (min-height: 521px),
+  (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .english-home[data-subject] {
+    top: 76px;
+  }
+}
+/* On a low screen the bar itself is lower. */
+@media (min-width: 701px) and (max-width: 1279px) and (min-height: 521px) and (max-height: 620px) {
+  .english-home[data-subject] {
+    top: 62px;
+  }
+}
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 600px) and (
+    max-width: 1279px
+  ),
+  (orientation: landscape) and (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px),
+  (orientation: landscape) and (min-width: 640px) and (max-height: 520px) {
+  .english-home[data-subject] {
+    --side: 16px;
+  }
+}
+/* On the lower screens held sideways the whole page fits with next to nothing to spare. */
+@media (orientation: landscape) and (max-height: 799px) {
+  .english-home[data-subject] {
+    --air: 4px;
+  }
+  .home-subject-bar {
+    margin-bottom: 2px;
+  }
+}
+
+/* Phones. Upright the card starts below the top bar already. */
+@media (max-width: 639px), (max-width: 700px) and (min-height: 521px) {
+  .english-home[data-subject] {
+    top: 66px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .english-home[data-subject] {
+    --tab: 46px;
+  }
+}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 520px) {
+  .english-home[data-subject] {
+    top: 12px;
+    transform: none;
+  }
+}
+/* Narrow: no room for the greeting beside the tabs. They keep the bar to themselves. */
+@media (max-width: 539px) {
+  .home-subject-bar {
+    display: contents;
+  }
+  .home-subject-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 calc(-1 * var(--side)) 14px;
+    padding: var(--air) 14px;
+    background: var(--paper);
+  }
+  .home-subject-tab {
+    flex: 1;
+  }
+}
+@media (max-width: 480px) {
+  .english-home[data-subject] {
+    --tab: 48px;
+  }
+}

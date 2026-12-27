@@ -2,10 +2,11 @@
 // stars, a card tap enters the island, "Về menu" goes back to the welcome menu. Lazily
 // imported from the welcome, so it stays out of the main chunk. The world is never
 // activated here: while this page is open the level exit target is 'english-home', so a
-// run's exit shows this page again with fresh stars.
+// run's exit shows this page again with fresh stars. A child who never sees the village has
+// maths here too, on a second tab.
 
 import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
-import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gates';
+import { isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
 import { activeProfile } from '../active-learner';
 import { gameState } from '../game-state';
@@ -19,26 +20,32 @@ import './english-home-landscape.css';
 import './english-home-clear-of-the-top-bar.css';
 import { renderEnglishHomeLearnerTools } from './english-home-learner-tools';
 import { renderEnglishHomeBlock } from './english-home-stage-block';
-import { englishHomeBlocks } from './english-home-stage-cards';
 import { th } from './english-home-strings';
+import { type HomeSubjectPage, homeSubjectPage } from './home-subject-pages';
+import { type HomeSubject, renderHomeSubjectTabs, twoSubjects } from './home-subject-tabs';
 
 let home: HTMLElement | undefined;
 let unsubscribe: (() => void) | undefined;
+/** The tab last pressed. The page opens on English; a run comes back to the tab it left from. */
+let subject: HomeSubject = 'english';
 /** Expanded blocks by first stage; unset means the current block (open on load). */
-const expandedBlocks = new Map<number, boolean>();
-
-/** Best stars per island stage from the store (the same progress the world gate reads). */
-function islandStageStars(): readonly number[] {
-  return connectedStore()?.getSnapshot().levelProgress.island?.stageStars ?? [];
-}
+const expandedBlocksOf = {
+  english: new Map<number, boolean>(),
+  maths: new Map<number, boolean>(),
+};
 
 function renderHome(section: HTMLElement): void {
+  // Another tab of the browser may have handed this page to the child who has only English here.
+  const open = twoSubjects() ? subject : 'english';
+  const page = homeSubjectPage(open);
+  const expandedBlocks = expandedBlocksOf[open];
+  renderHomeSubjectTabs(section, open, chooseSubject);
   const name = activeProfile()?.nickname ?? '';
   const hello = section.querySelector('.english-home-hello') as HTMLElement;
   hello.textContent = name ? th('hello', { name }) : '';
   hello.hidden = !name;
-  (section.querySelector('.english-home-title') as HTMLElement).textContent = th('title');
-  (section.querySelector('.english-home-sub') as HTMLElement).textContent = th('subtitle');
+  (section.querySelector('.english-home-title') as HTMLElement).textContent = page.title;
+  (section.querySelector('.english-home-sub') as HTMLElement).textContent = page.subtitle;
   const menu = section.querySelector('.english-home-menu') as HTMLElement;
   menu.textContent = th('backToMenu');
   menu.hidden = !mathAllowed();
@@ -47,17 +54,19 @@ function renderHome(section: HTMLElement): void {
     mathAllowed(),
   );
   const list = section.querySelector('.english-home-cards') as HTMLElement;
+  list.setAttribute('aria-label', page.cardsGroup);
   list.replaceChildren(
-    ...englishHomeBlocks(islandStageStars()).map((block, index) =>
+    ...page.blocks.map((block, index) =>
       renderEnglishHomeBlock(block, {
-        title: index === 0 ? th('legacyBlockTitle') : th('blockTitle', { n: index + 1 }),
+        title: page.blockTitle(block, index),
         expanded: expandedBlocks.get(block.from) ?? block.open,
         onToggle: () => {
           const expanded = !(expandedBlocks.get(block.from) ?? block.open);
           expandedBlocks.set(block.from, expanded);
           renderHome(section);
         },
-        onEnterStage: (stage) => void enterStage(stage),
+        onEnterStage: (stage) => void enterStage(page, stage),
+        nameOf: page.nameOf,
       }),
     ),
   );
@@ -66,6 +75,15 @@ function renderHome(section: HTMLElement): void {
 /** Brings the current block into view after the home opens (no smooth scroll). */
 function scrollCurrentBlockIntoView(section: HTMLElement): void {
   section.querySelector('.english-home-block.current')?.scrollIntoView({ block: 'nearest' });
+}
+
+/** The other subject opens the way the page does: from its top, then down to the current block. */
+function chooseSubject(next: HomeSubject): void {
+  if (!home || next === subject) return;
+  subject = next;
+  renderHome(home);
+  home.scrollTop = 0;
+  scrollCurrentBlockIntoView(home);
 }
 
 function ensureHome(): HTMLElement {
@@ -83,10 +101,6 @@ function ensureHome(): HTMLElement {
     '<div class="english-home-learner" hidden></div>' +
     '<div class="english-home-cards" role="group" aria-label=""></div>' +
     '<button type="button" id="english-home-menu" class="text-button english-home-menu"></button>';
-  (section.querySelector('.english-home-cards') as HTMLElement).setAttribute(
-    'aria-label',
-    th('cardsGroup'),
-  );
   (section.querySelector('.english-home-menu') as HTMLElement).addEventListener(
     'click',
     leaveEnglishMode,
@@ -98,11 +112,11 @@ function ensureHome(): HTMLElement {
   return section;
 }
 
-/** Enters one island stage; a run that never starts leaves the child on the home. */
-async function enterStage(stage: number): Promise<void> {
+/** Enters one stage; a run that never starts leaves the child on the home. */
+async function enterStage(page: HomeSubjectPage, stage: number): Promise<void> {
   if (!home || isLevelRunning()) return;
   home.hidden = true;
-  const outcome = await enterLevelFromMap('island', stage);
+  const outcome = await page.enter(stage);
   if (outcome !== 'entered' && !isLevelRunning()) showEnglishHome();
 }
 
@@ -159,6 +173,7 @@ export function showEnglishHome(): void {
 
 /** Opens English mode from the welcome: remembers the choice, never activates the world. */
 export function startEnglishHome(): void {
+  subject = 'english';
   if (mathAllowed()) appSettings.update({ playMode: 'english' });
   setLevelExitTarget('english-home', showEnglishHome);
   // A level may have begun while this file was on its way: then the page comes at its end.
