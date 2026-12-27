@@ -105,7 +105,7 @@ async function leave(page: Page): Promise<void> {
 /** Every round of all six stages is played in these: the two squarest, the smallest, the lowest. */
 const WALKED: Array<[number, number]> = [
   [981, 950],
-  [782, 820],
+  [782, 796],
   [748, 670],
   [853, 533],
 ];
