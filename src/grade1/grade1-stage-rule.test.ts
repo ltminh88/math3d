@@ -36,6 +36,6 @@ describe('which stage of grade-1 maths a child may play', () => {
     const upToSix = (stage: number) => stage <= 6;
     expect(grade1StageOpen(7, [1, 1, 1, 1, 1, 1], upToSix)).toBe(false);
     expect(grade1StageOpen(6, [1, 1, 1, 1, 1], upToSix)).toBe(true);
-    expect(grade1StageOpen(1, [])).toBe(false);
+    expect(grade1StageOpen(1, [], () => false)).toBe(false);
   });
 });
