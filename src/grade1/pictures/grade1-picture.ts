@@ -40,4 +40,4 @@ export function hintClasses(element: SVGSVGElement, rung: number): void {
  * or its number. A tall picture (four rows) has no strip: there the button waits in the corner,
  * because the strip would shrink twenty things under the size a finger needs.
  */
-export const recountStrip = (thingsHeight: number): number => (thingsHeight <= 3 * CELL ? 60 : 0);
+export const recountStrip = (thingsHeight: number): number => (thingsHeight <= 3 * CELL ? 96 : 0);

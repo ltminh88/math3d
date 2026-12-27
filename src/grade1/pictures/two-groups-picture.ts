@@ -60,7 +60,9 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   const hidden = scene.mode === 'hidden';
   const firstWidth = columnsOf(scene.first) * CELL;
   const secondWidth = hidden ? CLOTH.width : columnsOf(scene.second) * CELL;
-  const rows = Math.max(rowsOf(scene.first), hidden ? 2 : rowsOf(scene.second));
+  const groupRows = (count: number): number =>
+    scene.seed === undefined ? rowsOf(count) : Math.ceil((count + 1) / columnsOf(count));
+  const rows = Math.max(groupRows(scene.first), hidden ? 2 : groupRows(scene.second));
   const width = firstWidth + APART + secondWidth;
   const height = rows * CELL;
   const strip = recountStrip(height);
@@ -76,7 +78,7 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
       perRow: columnsOf(count),
       columns: columnsOf(count),
       x,
-      y: strip + ((rows - rowsOf(count)) * CELL) / 2,
+      y: strip + ((rows - groupRows(count)) * CELL) / 2,
     };
     return scene.seed === undefined ? gridSpots(count, shape) : strewnSpots(count, seed, shape);
   };
@@ -99,12 +101,20 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   });
   if (hidden)
     element.append(cloth(firstWidth + APART, strip + (height - CLOTH.height) / 2, scene.thing));
-  element.append(first.recountButton(width));
+  // The numbers stand after every thing, and drift with their group when the groups join.
+  const numberEls = groups.map((group) => {
+    group.numbers.classList.add('g1-group-numbers');
+    element.append(group.numbers);
+    return group.numbers;
+  });
+  element.append(first.recountButton(width, strip > 0));
 
   const join = (): void => {
     if (hidden) return;
-    groupEls[0]?.style.setProperty('transform', `translateX(${APART / 2}px)`);
-    groupEls[1]?.style.setProperty('transform', `translateX(${-APART / 2}px)`);
+    for (const el of [groupEls[0], numberEls[0]])
+      el?.style.setProperty('transform', `translateX(${APART / 2}px)`);
+    for (const el of [groupEls[1], numberEls[1]])
+      el?.style.setProperty('transform', `translateX(${-APART / 2}px)`);
   };
   return {
     element,

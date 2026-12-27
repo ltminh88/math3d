@@ -104,6 +104,15 @@ test('strewn things count by touch, keep their number, and recount from the star
   await expect(recount).toBeVisible();
   await expect(recount).toContainText('Đếm lại');
 
+  // The order numbers are drawn last, on top of every thing.
+  const drawn = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        '.math1-panel .g1-thing__picture, .math1-panel .g1-thing__number',
+      ),
+    ].map((one) => one.getAttribute('class')),
+  );
+  expect(drawn.slice(-9)).toEqual(Array(9).fill('g1-thing__number'));
   await recount.tap();
   expect(await numbers(page)).toEqual(Array(9).fill(''));
   await expect(recount).toBeHidden();
@@ -205,6 +214,9 @@ test('things taken away leave a faint trace and the rest still count', async ({ 
   await openMath1(page);
   await show(page, { kind: 'g1-take-away', thing: 'fish', count: 8, taken: 3 });
   await expect(things(page)).toHaveCount(8);
+  // The things that will leave are marked from the start, and only fade on the last hint.
+  await expect(page.locator('.math1-panel .g1-thing--leaving')).toHaveCount(3);
+  await expect(page.locator('.math1-panel .g1-thing--gone')).toHaveCount(0);
   await hint(page, 3);
   await expect(page.locator('.math1-panel .g1-thing--gone')).toHaveCount(3);
   const gone = page.locator('.math1-panel .g1-thing--gone').first();
@@ -301,7 +313,7 @@ test('things are measured on the small landscape phone and the iPad', async ({ p
         [35.5, 2.5],
         [37, 5.2],
         [37, 5.2],
-        [44, 7.5],
+        [44, 6.9],
         [35.5, 2.5],
       ],
     ],
@@ -365,8 +377,39 @@ test('things are measured on the small landscape phone and the iPad', async ({ p
         .locator('.math1-panel')
         .evaluate((el) => el.scrollHeight - el.clientHeight);
       expect(scroll, `${where} scroll`).toBeLessThanOrEqual(1);
+      if (name === 'five in rows') {
+        await things(page).nth(0).tap();
+        const hit = await page.locator('.math1-panel .g1-recount__hit').boundingBox();
+        expect(hit?.height ?? 0, `${where} recount`).toBeGreaterThanOrEqual(43.5);
+      }
     }
   }
+});
+
+test('two rows of seven or more stand in two lines and the hint dims the pairs', async ({
+  page,
+}) => {
+  await openMath1(page);
+  await show(page, {
+    kind: 'g1-two-rows',
+    thing: 'apple',
+    bottomThing: 'orange',
+    top: 9,
+    bottom: 7,
+  });
+  await expect(things(page)).toHaveCount(16);
+  for (const box of await grounds(page))
+    expect(box.width, '1194x834 ground').toBeGreaterThanOrEqual(55.5);
+  await hint(page, 3);
+  await expect(page.locator('.math1-panel .g1-pair-line')).toHaveCount(0);
+  await expect(page.locator('.math1-panel .g1-thing--paired')).toHaveCount(14);
+  const dim = page.locator('.math1-panel .g1-thing--paired').first();
+  expect(Number(await dim.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.6);
+  const bright = page.locator('.math1-panel .g1-thing:not(.g1-thing--paired)');
+  await expect(bright).toHaveCount(2);
+  expect(
+    Number(await bright.first().evaluate((el) => getComputedStyle(el).opacity)),
+  ).toBeGreaterThan(0.9);
 });
 
 test('a finger resting on the glass does not stop the other finger counting', async ({ page }) => {

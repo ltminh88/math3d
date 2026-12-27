@@ -53,6 +53,11 @@
   pointer-events: none;
 }
 
+/* A pair in two long rows dims, so the things without a partner stand out. */
+.g1-thing--paired {
+  opacity: 0.35;
+}
+
 /* The recount button waits in the corner until something has been counted. */
 .g1-recount {
   cursor: pointer;
@@ -61,6 +66,10 @@
 
 .g1-recount--away {
   visibility: hidden;
+}
+
+.g1-recount__hit {
+  fill: transparent;
 }
 
 .g1-recount__ground {
@@ -78,7 +87,11 @@
   -webkit-user-select: none;
 }
 
-.g1-recount:focus-visible .g1-recount__ground {
+.g1-recount:focus-visible .g1-recount__hit {
+  fill: transparent;
+}
+
+.g1-recount__ground {
   stroke: var(--ink);
 }
 
@@ -102,7 +115,8 @@
 }
 
 /* Two groups drift together; the cloth never lifts. */
-.g1-group {
+.g1-group,
+.g1-group-numbers {
   transition: transform 0.65s ease;
 }
 
@@ -159,7 +173,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .g1-thing,
-  .g1-group {
+  .g1-group,
+  .g1-group-numbers {
     transition: none;
   }
 }

@@ -12,6 +12,8 @@ export type Grade1StepHints = readonly [look: PromptRef, plan: PromptRef];
 
 export type Grade1Item = Omit<PracticeItem, 'scene'> & {
   readonly scene?: Grade1Scene;
+  /** A picture that waits for the second hint; its room is kept from the start. */
+  readonly hintScene?: Grade1Scene;
   /** One pair for each playable step, in step order. */
   readonly hints: readonly Grade1StepHints[];
   /** The sum it is about, whichever number is missing: "3+4". Such sums are remembered one by one. */

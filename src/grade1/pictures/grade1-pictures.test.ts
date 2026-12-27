@@ -60,12 +60,18 @@ describe('the shape of a picture of things to count', () => {
     expect(gridSpots(20, countingShape(20)).width).toBe(5 * CELL);
   });
 
-  it('strews the pictures inside grounds that keep their grid', () => {
+  it('strews things into random cells of a grid with spare cells', () => {
     const rows = gridSpots(9, countingShape(9));
     const strewn = strewnSpots(9, 42, countingShape(9));
-    expect(strewn.spots.map(({ x, y }) => [x, y])).toEqual(rows.spots.map(({ x, y }) => [x, y]));
-    expect(strewn.spots.some((spot) => spot.dx !== 0 || spot.dy !== 0)).toBe(true);
+    expect(strewn.spots.map(({ x, y }) => [x, y])).not.toEqual(
+      rows.spots.map(({ x, y }) => [x, y]),
+    );
+    expect(strewnSpots(9, 42, countingShape(9))).toEqual(strewn);
     expect(strewnSpots(9, 43, countingShape(9)).spots).not.toEqual(strewn.spots);
+    // Every thing stands in its own cell, with cells to spare.
+    const cells = new Set(strewn.spots.map(({ x, y }) => `${x},${y}`));
+    expect(cells.size).toBe(9);
+    expect((strewn.width / CELL) * (strewn.height / CELL)).toBeGreaterThan(9);
   });
 });
 

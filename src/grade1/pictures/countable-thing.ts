@@ -19,8 +19,10 @@ export interface CountableThing {
 
 export interface Counting {
   readonly things: readonly CountableThing[];
+  /** The order numbers, drawn after every thing so no thing covers a number. */
+  readonly numbers: SVGGElement;
   /** The "Đếm lại" button for the top right of a drawing `width` units wide; away until counted. */
-  recountButton(width: number): SVGGElement;
+  recountButton(width: number, strip: boolean): SVGGElement;
   /** The shared count, so a second group can count on from the first. */
   readonly counter: Counter;
 }
@@ -84,6 +86,7 @@ export function countingThings(
     counter.showRecount();
   };
 
+  const numberLayer = svgEl('g', { class: 'g1-numbers' });
   const things = spots.map((spot) => {
     const element = svgEl('g', { class: `g1-thing ${spot.className ?? ''}`.trim() });
 
@@ -113,8 +116,8 @@ export function countingThings(
         class: 'g1-thing__ground',
       }),
       picture,
-      number,
     );
+    numberLayer.append(number);
     const self = {
       setNumber: (n: number | null): void => {
         number.textContent = n === null ? '' : String(n);
@@ -144,13 +147,23 @@ export function countingThings(
 
   return {
     things,
-    recountButton(width) {
+    numbers: numberLayer,
+    recountButton(width, strip) {
       const wide = 212;
+      const top = strip ? 22 : 4;
       recount = svgEl('g', { class: 'g1-recount g1-recount--away' });
       recount.append(
+        // The touch area is the whole strip above the things, taller than the words it holds.
+        svgEl('rect', {
+          x: width - wide - 32,
+          y: 0,
+          width: wide + 32,
+          height: 96,
+          class: 'g1-recount__hit',
+        }),
         svgEl('rect', {
           x: width - wide - 8,
-          y: 4,
+          y: top,
           width: wide,
           height: 52,
           rx: 26,
@@ -158,7 +171,7 @@ export function countingThings(
         }),
         svgEl(
           'text',
-          { x: width - wide / 2 - 8, y: 31, class: 'g1-recount__words' },
+          { x: width - wide / 2 - 8, y: top + 27, class: 'g1-recount__words' },
           `↺ ${grade1PictureWords('recount')}`,
         ),
       );
