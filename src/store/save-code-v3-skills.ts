@@ -5,7 +5,7 @@
 import { type FactKey, isSkillKey, skillKey } from '../learning/fact-key';
 import type { FactStat } from '../learning/learning-types';
 import { LEITNER } from '../learning/leitner-box';
-import { isSkillId, SKILL_CATALOG, SKILL_ID_PATTERN_SOURCE } from '../learning/skill-catalog';
+import { isSkillId, SKILL_COUNT, SKILL_ID_PATTERN_SOURCE } from '../learning/skill-catalog';
 import { isIntIn, MAX_EPOCH_SEC, toEpochSec } from './save-code-v2-facts';
 
 const MAX_COUNT = 1_000_000;
@@ -83,7 +83,7 @@ function tupleToSkill(raw: unknown): [FactKey, FactStat] | null {
 
 /** Tuples -> skill stats keyed `sk:<id>`; null when the list or any tuple is invalid or repeats. */
 export function tuplesToSkillStats(raw: unknown): Record<FactKey, FactStat> | null {
-  if (!Array.isArray(raw) || raw.length > SKILL_CATALOG.length) return null;
+  if (!Array.isArray(raw) || raw.length > SKILL_COUNT) return null;
   const stats: Record<FactKey, FactStat> = {};
   for (const tuple of raw) {
     const skill = tupleToSkill(tuple);

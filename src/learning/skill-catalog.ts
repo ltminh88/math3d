@@ -115,6 +115,9 @@ const BY_ID: ReadonlyMap<string, SkillEntry> = new Map(
   [...SKILL_CATALOG, ...GRADE1_ENTRIES].map((s) => [s.id, s]),
 );
 
+/** Skills of both lists: no save code holds more skill stats than this without a repeat. */
+export const SKILL_COUNT = BY_ID.size;
+
 export type SkillId = string;
 
 export function isSkillId(id: string): boolean {
