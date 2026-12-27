@@ -70,6 +70,7 @@ export type WorldFrameState = PlayerControlState &
     readonly paused: boolean;
     readonly pausedForHook: boolean;
     readonly behindPage: boolean;
+    readonly stillBehindPage: boolean;
     time: number;
     onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
     nearMilo(): boolean;
@@ -158,7 +159,8 @@ export class WorldFrameLoop {
       this.touchGate.needsFrame(performance.now()),
     );
     // A picture that is owed never waits for its turn behind a page.
-    if (wanted && (owed || this.backdrop.due(world.behindPage && !world.active))) {
+    const behindPage = world.behindPage && !world.active;
+    if (wanted && (owed || this.backdrop.due(behindPage, world.stillBehindPage))) {
       // Only the first frame waits for shaders to compile (first-frame-gate.ts);
       // the picker and play button are DOM and answer at once either way.
       this.firstFrame ??= createFirstFrameGate({

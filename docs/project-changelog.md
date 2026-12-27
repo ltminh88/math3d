@@ -1,5 +1,12 @@
 # Project changelog
 
+## 2026-12-27 — The village comes back behind the English home
+
+- After a stage the page that lists the stages stood before that stage's own last picture, cut off
+  at its edges, and before a bare colour once the tablet was turned. The village stands there again,
+  as one still picture that is drawn anew when the window changes: the page costs no more to show
+  than before.
+
 ## 2026-12-27 — The notice on upright phones, and a pattern that fills itself in
 
 - On a phone held upright the notice at the start of a run ("Hôm nay bạn đã chơi phần này nhiều lần
@@ -14,8 +21,8 @@
   the ones column spoke of a carried 1 there cannot be; it names the two digits.
 - In the garden a hint takes only the room of its words on low screens, so that no key is pushed
   below the edge.
-- Behind the English home the 3D village is drawn on one frame of three until a stage is played
-  (after that nothing is drawn there, as before): a tablet shows little more than its edges.
+- Behind the English home the 3D village is drawn on one frame of three until a stage is played: a
+  tablet shows little more than its edges.
 - The settings opened over the English home: "Về màn hình chính", "Đổi người chơi" and a new journey
   left that home standing on the start menu, whose buttons no finger could reach. It gives way now.
 - In a window shared with another app VLM's words touched the floor card of the tower in English,
