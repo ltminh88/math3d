@@ -7,16 +7,18 @@ import { countingThings } from './countable-thing';
 import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import { grade1PictureWords } from './grade1-picture-strings';
 import type { TwoRowsScene } from './grade1-scenes';
-import { CELL, gridSpots } from './thing-layout';
+import { gridSpots } from './thing-layout';
 
 /** The air between the rows, where the dotted lines joining the pairs run. */
 const ROW_AIR = 40;
+/** Five things across must fit the narrow picture room: the air gives way before the thing. */
+const PITCH = 120;
 
 export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
   const columns = Math.max(3, scene.top, scene.bottom);
-  const width = columns * CELL;
-  const strip = recountStrip(2 * CELL);
-  const height = strip + 2 * CELL + ROW_AIR;
+  const width = columns * PITCH;
+  const strip = recountStrip(2 * PITCH);
+  const height = strip + 2 * PITCH + ROW_AIR;
   const element = pictureRoot(width, height, scene.thing);
   if (scene.bottomThing && scene.bottomThing !== scene.thing)
     element.setAttribute(
@@ -28,12 +30,17 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
     );
   const top = countingThings(
     scene.thing,
-    gridSpots(scene.top, { perRow: columns, columns, left: true, y: strip }).spots,
+    gridSpots(scene.top, { perRow: columns, columns, left: true, y: strip, pitch: PITCH }).spots,
   );
   const bottom = countingThings(
     scene.bottomThing ?? scene.thing,
-    gridSpots(scene.bottom, { perRow: columns, columns, left: true, y: strip + CELL + ROW_AIR })
-      .spots,
+    gridSpots(scene.bottom, {
+      perRow: columns,
+      columns,
+      left: true,
+      y: strip + PITCH + ROW_AIR,
+      pitch: PITCH,
+    }).spots,
   );
   // The lower row recounts with the upper one: one button clears both rows.
   top.counter.linked.push(bottom.counter);
@@ -48,10 +55,10 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
     for (let column = 0; column < pairs; column++)
       element.append(
         svgEl('line', {
-          x1: column * CELL + CELL / 2,
-          y1: strip + CELL - 4,
-          x2: column * CELL + CELL / 2,
-          y2: strip + CELL + ROW_AIR + 4,
+          x1: column * PITCH + PITCH / 2,
+          y1: strip + PITCH - 4,
+          x2: column * PITCH + PITCH / 2,
+          y2: strip + PITCH + ROW_AIR + 4,
           class: 'g1-pair-line',
         }),
       );

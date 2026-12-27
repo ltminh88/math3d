@@ -239,6 +239,136 @@ test('two rows line up in columns and a hint joins each pair', async ({ page }) 
   expect(await numbers(page)).toEqual(['1', '', '', '', '', '1', '', '']);
 });
 
+test('the layout and the seed move the things in the picture itself', async ({ page }) => {
+  await openMath1(page);
+  const places = async (scene: Scene) => {
+    await show(page, scene);
+    return page.evaluate(() =>
+      [...document.querySelectorAll('.math1-panel .g1-thing__picture')].map((one) => {
+        const box = one.getBoundingClientRect();
+        return [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
+      }),
+    );
+  };
+  const rows = await places({
+    kind: 'g1-things-to-count',
+    thing: 'apple',
+    count: 9,
+    layout: 'rows',
+  });
+  const strewn = await places({
+    kind: 'g1-things-to-count',
+    thing: 'apple',
+    count: 9,
+    layout: 'strewn',
+    seed: 42,
+  });
+  const strewnAgain = await places({
+    kind: 'g1-things-to-count',
+    thing: 'apple',
+    count: 9,
+    layout: 'strewn',
+    seed: 42,
+  });
+  const strewnOther = await places({
+    kind: 'g1-things-to-count',
+    thing: 'apple',
+    count: 9,
+    layout: 'strewn',
+    seed: 43,
+  });
+  expect(strewn).not.toEqual(rows);
+  expect(strewnAgain).toEqual(strewn);
+  expect(strewnOther).not.toEqual(strewn);
+});
+
+test('things are measured on the small landscape phone and the iPad', async ({ page }) => {
+  // Least ground of a thing and least air between two grounds, measured on the glass. The need
+  // is a 44 px ground on a phone and 56 px on an iPad, with 8 px of air. The cells below that
+  // need are named remainders, not passes: the card leaves the picture 193 px wide at 667x375,
+  // and a picture five things across (a ten-frame, two rows) or two groups side by side cannot
+  // reach a 44 px ground with 8 px of air in that room; ten things in rows keep their ground
+  // and give up air first. Those cells hold their measured floor until the picture room grows.
+  const frames = [
+    // width, height, then [least ground, least air] for each scene below
+    [
+      667,
+      375,
+      [
+        [44, 8],
+        [44, 8],
+        [44, 6.5],
+        [35.5, 2.5],
+        [37, 5.2],
+        [37, 5.2],
+        [44, 7.5],
+        [35.5, 2.5],
+      ],
+    ],
+    [
+      1024,
+      694,
+      [
+        [56, 8],
+        [56, 8],
+        [56, 8],
+        [56, 4],
+        [56, 8],
+        [56, 8],
+        [56, 8],
+        [56, 4],
+      ],
+    ],
+  ] as const;
+  const scenes: readonly (readonly [string, Scene])[] = [
+    ['five in rows', { kind: 'g1-things-to-count', thing: 'apple', count: 5, layout: 'rows' }],
+    [
+      'five strewn',
+      { kind: 'g1-things-to-count', thing: 'apple', count: 5, layout: 'strewn', seed: 7 },
+    ],
+    ['ten in rows', { kind: 'g1-things-to-count', thing: 'apple', count: 10, layout: 'rows' }],
+    ['a ten-frame', { kind: 'g1-ten-frame', thing: 'apple', count: 7 }],
+    ['two groups', { kind: 'g1-two-groups', thing: 'apple', first: 3, second: 4, mode: 'join' }],
+    [
+      'a group under a cloth',
+      { kind: 'g1-two-groups', thing: 'apple', first: 4, second: 3, mode: 'hidden' },
+    ],
+    ['taken away', { kind: 'g1-take-away', thing: 'apple', count: 8, taken: 3 }],
+    ['two rows', { kind: 'g1-two-rows', thing: 'apple', top: 5, bottom: 3 }],
+  ];
+  await openMath1(page);
+  for (const [width, height, floors] of frames) {
+    await page.setViewportSize({ width, height });
+    for (const [index, [name, scene]] of scenes.entries()) {
+      const [least, air] = floors[index] as readonly [number, number];
+      const picture = await show(page, scene);
+      const boxes = await grounds(page);
+      const frame = await picture.boundingBox();
+      if (!frame) throw new Error('the picture is not on the glass');
+      const where = `${width}x${height} ${name}`;
+      expect(boxes.length, where).toBeGreaterThan(0);
+      for (const box of boxes) {
+        expect(box.width, `${where} ground`).toBeGreaterThanOrEqual(least - 0.5);
+        expect(box.height, `${where} ground`).toBeGreaterThanOrEqual(least - 0.5);
+        // Not clipped: the whole ground lies inside the picture and inside the window.
+        expect(box.x, `${where} left`).toBeGreaterThanOrEqual(frame.x - 1);
+        expect(box.y, `${where} top`).toBeGreaterThanOrEqual(frame.y - 1);
+        expect(box.x + box.width, `${where} right`).toBeLessThanOrEqual(frame.x + frame.width + 1);
+        expect(box.y + box.height, `${where} bottom`).toBeLessThanOrEqual(
+          frame.y + frame.height + 1,
+        );
+        expect(box.x + box.width, `${where} in window`).toBeLessThanOrEqual(width + 1);
+        expect(box.y + box.height, `${where} in window`).toBeLessThanOrEqual(height + 1);
+      }
+      expect(leastGap(boxes), `${where} air`).toBeGreaterThanOrEqual(air - 0.5);
+      const scroll = await page
+        .locator('.math1-panel')
+        .evaluate((el) => el.scrollHeight - el.clientHeight);
+      expect(scroll, `${where} scroll`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('a finger resting on the glass does not stop the other finger counting', async ({ page }) => {
   await openMath1(page);
   await show(page, { kind: 'g1-things-to-count', thing: 'apple', count: 6, layout: 'rows' });

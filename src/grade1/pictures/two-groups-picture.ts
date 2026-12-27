@@ -11,9 +11,9 @@ import type { TwoGroupsScene } from './grade1-scenes';
 import { CELL, gridSpots, strewnSpots } from './thing-layout';
 
 /** The air between the groups before they join. */
-const APART = 96;
+const APART = 64;
 /** The cloth is one size for every hidden group, so it cannot tell how many lie under it. */
-const CLOTH = { width: 288, height: 224 } as const;
+const CLOTH = { width: 256, height: 200 } as const;
 
 // A group stands in two or three columns, never in one long row: two rows of five side by side
 // would draw the things too small to touch on the child's iPad.
@@ -40,8 +40,8 @@ function cloth(x: number, y: number, thing: TwoGroupsScene['thing']): SVGGElemen
     for (let column = 0; column < 4; column++)
       group.append(
         svgEl('circle', {
-          cx: x + 42 + column * 68 + (row % 2) * 30,
-          cy: y + 40 + row * 72,
+          cx: x + 36 + column * 60 + (row % 2) * 26,
+          cy: y + 36 + row * 64,
           r: 11,
           class: 'g1-cloth__dot',
         }),
