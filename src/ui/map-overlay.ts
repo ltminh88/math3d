@@ -18,6 +18,7 @@ import { gameState, getWorld } from './game-state';
 import { byId, icon } from './icons';
 import './map-overlay-short-landscape.css';
 import './map-stages-phone.css';
+import './map-stages-narrow-and-ipad.css';
 import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
 import { STAGE_PANEL, scrollCurrentMapBlockIntoView } from './map-stage-list';
 
