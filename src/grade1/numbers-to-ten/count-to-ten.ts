@@ -11,7 +11,10 @@ export const countToTen: Grade1Generator = (rng, tier) => {
   // Later tiers also ask the other way: which picture has exactly this many?
   if (tier > 1 && rng() < 0.3) {
     const count = randInt(rng, 6, 9);
-    const wrong = shuffle(rng, [count - 2, count - 1, count + 1, count + 2]).slice(0, 2);
+    const wrong = shuffle(
+      rng,
+      [count - 2, count - 1, count + 1, count + 2].filter((n) => n >= 1 && n <= 10),
+    ).slice(0, 2);
     const picture = COUNTABLE_THINGS[thing].picture;
     return {
       skillId: 'g1-count-to-10',
@@ -25,7 +28,20 @@ export const countToTen: Grade1Generator = (rng, tier) => {
             rng,
             [count, ...wrong].map((n) => ({
               id: String(n),
-              label: { key: 'picturesOf', params: { pictures: picture.repeat(n) } },
+              label: {
+                key: 'picturesOf',
+                params: {
+                  pictures: Array.from({ length: n }, () => picture)
+                    .reduce<string[]>(
+                      (rows, one, i) =>
+                        i % 5 === 0
+                          ? [...rows, one]
+                          : [...rows.slice(0, -1), `${rows.at(-1)} ${one}`],
+                      [],
+                    )
+                    .join('\n'),
+                },
+              },
               correct: n === count,
             })),
           ),

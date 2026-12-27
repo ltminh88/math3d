@@ -107,7 +107,7 @@ export const numberSequence: Grade1Generator = (rng, tier) => {
   if (form === 'after') {
     const a = randInt(rng, 0, 9);
     return typed(tier, { key: 'numberAfter', params: { a } }, a + 1, [
-      { key: 'lookCountTo', params: { a } },
+      a === 0 ? { key: 'lookZeroFirst' } : { key: 'lookCountTo', params: { a } },
       { key: 'planOneMore' },
     ]);
   }

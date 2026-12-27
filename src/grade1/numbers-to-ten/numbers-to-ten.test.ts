@@ -46,7 +46,6 @@ describe('numbers to ten', () => {
                 `${id} ${right} beside ${label}`,
               ).toBe(true);
           }
-
         }
   });
 
@@ -66,6 +65,31 @@ describe('numbers to ten', () => {
         '= Bằng nhau',
       ]);
     }
+  });
+
+  it('choose-the-picture: exactly one picture holds the number asked for', () => {
+    let seen = 0;
+    for (const tier of [2, 3] as const)
+      for (const item of items('g1-count-to-10', tier, 400)) {
+        if (item.story.key !== 'whichPictureHas') continue;
+        seen++;
+        const step = item.steps[0];
+        if (step?.kind !== 'choice') throw new Error('choose picture is not a choice');
+        const asked = item.story.params?.count as number;
+        const counts = step.options.map(
+          (o) =>
+            [...new Intl.Segmenter().segment(renderGrade1Prompt(o.label))].filter(
+              ({ segment }) => segment !== ' ' && segment !== '\n',
+            ).length,
+        );
+        for (const count of counts) {
+          expect(count).toBeGreaterThanOrEqual(1);
+          expect(count).toBeLessThanOrEqual(10);
+        }
+        expect(counts.filter((count) => count === asked)).toHaveLength(1);
+        expect(step.options[counts.indexOf(asked)]?.correct).toBe(true);
+      }
+    expect(seen).toBeGreaterThan(50);
   });
 
   it('never asks for the number before zero', () => {
