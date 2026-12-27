@@ -15,7 +15,7 @@ describe('the name of one thing to touch', () => {
 
   it('speaks of one in English', () => {
     setLanguage('en');
-    expect(COUNTABLE_THING_IDS.map(one)).toEqual([
+    const known = [
       '1 apple',
       '1 orange',
       '1 banana',
@@ -32,6 +32,10 @@ describe('the name of one thing to touch', () => {
       '1 car',
       '1 flower',
       '1 star',
-    ]);
+    ];
+    expect(COUNTABLE_THING_IDS.map(one)).toEqual(expect.arrayContaining(known));
+    // Whatever joins them later loses its s as well: "1 bird", not "1 birds".
+    for (const id of COUNTABLE_THING_IDS)
+      if (COUNTABLE_THINGS[id].en.endsWith('s')) expect(one(id)).not.toMatch(/s$/);
   });
 });
