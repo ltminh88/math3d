@@ -2,8 +2,9 @@
 
 ## 2026-12-28 — The ground for grade-1 maths (nothing to see yet)
 
-- Everything the stages of grade-1 maths will stand on is in the game, with one sample stage. No
-  child sees it: a stage opens only once its questions have been read through.
+- Everything the stages of grade-1 maths will stand on is in the game, with one sample stage and the
+  three stages that ask sums within ten without a picture. No child sees them: a stage opens only
+  once its questions have been read through.
 - The younger child's page will have two large tabs, English and maths. A maths stage is played in
   the number castle on a card with large pictures and answers, and comes back to its tab with its
   stars and coins.
@@ -13,6 +14,8 @@
 - Daily practice will ask up to 7 questions of grade-1 maths among its 15 and give a child 1.5
   seconds more for each thing to touch while counting. Save codes carry the stars of the new
   stages; codes of today are written and read as before.
+- Sums within ten are remembered one by one on the device: a sum that went wrong comes back in one of
+  the next two runs, and the first run and twenty more show all 66.
 
 ## 2026-12-27 — The big map on small phones held sideways and on upright iPads
 

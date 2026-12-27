@@ -111,7 +111,10 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   village: `home-levels.ts` says who may play it and what it is called, `level-entry.ts` starts
   it from a card on the child's page, and the number castle's controller plays it with a card
   of its own for large pictures. The page gets a second tab once a stage is listed in
-  `GRADE1_READY_STAGES`; test builds open every written stage with `__MATH1_READY__`.
+  `GRADE1_READY_STAGES`; test builds open every written stage with `__MATH1_READY__`. Sums to
+  know by heart carry a name (`sum: '3+4'`): the device keeps them one by one in `FactStat.sums`
+  (`src/learning/asked-sums.ts`, never in a save code), and `next-sum.ts` asks missed ones again,
+  then new ones, then the one asked longest ago.
 - **Reading aloud** (`src/ui/kit/question-voice.ts`, `question-speaker.ts`): grade-1 questions,
   hints and remarks are read by a voice that lives on the device, never by one that sends the
   words away. Without a voice for the language of the game there is no loudspeaker button. An
