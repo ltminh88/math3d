@@ -1,0 +1,61 @@
+/* A question of grade-1 maths in the practice box. For a child of six the question, the answers and
+   the keys are larger, and what only orders a longer question (its badge, the number of its step) is
+   left out. The id stands twice to outweigh the sheets that fit grade-3 questions into the box. */
+#dialog-content#dialog-content:has(> .daily-steps--grade1) {
+  --g1-letters: 20px;
+  --g1-answer: 56px;
+  --g1-key: 46px;
+
+  & > :is(.dialog-eyebrow, .daily-badge) {
+    display: none;
+  }
+  & .kit-step-card__story {
+    font-size: var(--g1-letters);
+    font-weight: 800;
+    justify-self: stretch;
+    line-height: 1.35;
+    text-align: center;
+  }
+  & .kit-step-card__steps {
+    padding: 0;
+    list-style: none;
+  }
+  & .kit-step:first-child .kit-step__prompt::before {
+    content: none;
+  }
+  & :is(.kit-choices, .kit-verdict) button {
+    min-height: var(--g1-answer);
+    font-size: calc(var(--g1-letters) * 1.2);
+    font-weight: 800;
+  }
+  & .kit-pad__key {
+    min-height: var(--g1-key);
+    font-size: calc(var(--g1-letters) * 1.1);
+  }
+  & .kit-pad__display {
+    font-size: calc(var(--g1-letters) * 1.3);
+  }
+  & :is(.kit-order__slot, .kit-order__tile, .kit-match button) {
+    min-height: max(44px, calc(var(--g1-answer) * 0.8));
+    font-size: calc(var(--g1-letters) * 1.1);
+  }
+  & .daily-hint-area {
+    font-size: calc(var(--g1-letters) * 0.85);
+  }
+}
+/* Tablets and computers. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #dialog-content#dialog-content:has(> .daily-steps--grade1) {
+    --g1-letters: 26px;
+    --g1-answer: 72px;
+    --g1-key: 58px;
+  }
+}
+/* Phones held sideways. */
+@media (max-height: 460px) {
+  #dialog-content#dialog-content:has(> .daily-steps--grade1) {
+    --g1-letters: 18px;
+    --g1-answer: 50px;
+    --g1-key: 44px;
+  }
+}

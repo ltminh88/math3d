@@ -159,7 +159,9 @@ export function mountSkillItem(
     signal,
   });
   stepsHost.append(card.element);
-  const speaker = isGrade1Skill(plan.skillId)
+  const forGrade1 = isGrade1Skill(plan.skillId);
+  if (forGrade1) stepsHost.classList.add('daily-steps--grade1');
+  const speaker = forGrade1
     ? mountQuestionSpeaker(card.element, {
         question: () => questionAloud(plan.item, card.currentStep()),
         signal,
@@ -186,7 +188,7 @@ export function mountSkillItem(
     cb.onNext();
   });
   leaveButton.addEventListener('click', () => cb.onLeave());
-  announce(`${trr('badge')} ${story?.textContent ?? ''}`);
+  announce(`${forGrade1 ? '' : trr('badge')} ${story?.textContent ?? ''}`.trim());
   return {
     destroy: () => {
       speaker?.stop();

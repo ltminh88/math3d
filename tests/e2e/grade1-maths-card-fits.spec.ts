@@ -1,9 +1,11 @@
 // The card of grade-1 maths is laid out by itself (math1-panel*.css): whatever kind of answer a
 // question asks for, with a picture and without, asked, hinted at and answered wrong, on tablets, in
 // a shared window and on phones, a child of six reaches everything without scrolling, nothing lies on
-// anything else, and the answers stay where they were when a hint or a remark comes in.
+// anything else, and the answers stay where they were when a hint or a remark comes in. The device
+// has a voice, so the loudspeaker stands beside the question.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
@@ -20,6 +22,7 @@ const FRAMES = [
   [795, 834, 66],
   [412, 839, 44],
   [375, 667, 44],
+  [667, 375, 44],
   [844, 390, 44],
 ] as const;
 
@@ -150,11 +153,12 @@ for (const [width, height, lowest] of FRAMES)
     page,
   }) => {
     await page.addInitScript(() => Object.assign(globalThis, { __MATH1_READY__: true }));
+    await giveTheDeviceAVoice(page);
     await page.setViewportSize({ width, height });
     await openAs(page, GRADE1_NAME);
     await expect(page.locator('#english-home')).toBeVisible();
     expect(await page.evaluate(() => window.__game?.enterHomeLevel('math1', 1))).toBe('entered');
-    await expect(page.locator('.math1-panel .kit-step')).toBeVisible();
+    await expect(page.locator('.math1-panel .kit-question-speaker')).toBeVisible();
     for (const asked of Object.keys(ANSWERS) as Asked[])
       for (const picture of [true, false]) {
         const at = `${asked}, ${picture ? 'ten apples' : 'words alone'}`;
