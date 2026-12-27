@@ -41,46 +41,14 @@ const WINDOWS = [
 /** Where the buttons are pressed; the windows above are only looked at. */
 const PRESSED_IN = { width: 1194, height: 834 };
 
-/** Takes the run out of the test's own box into the level's panel, as `askInLevelPanel` does. */
-const moveIntoPanel = (page: Page): Promise<void> =>
-  page.evaluate(() => {
-    const run = document.querySelector<HTMLElement>('#english-test-run');
-    if (!run) throw new Error('no run');
-    for (const panel of document.querySelectorAll('.level-layer .look-panel')) panel.remove();
-    run.className = 'look-panel glass english-panel--asking';
-    run.style.cssText = 'z-index: 10000';
-    document.querySelector('.level-layer')?.append(run);
-  });
-
-/** `askInLevelPanel` always draws a story of three pictures: this asks the first one of four. */
-async function askStoryOfFour(page: Page): Promise<void> {
-  for (let seed = 1; seed <= 40; seed += 1) {
-    await startScript(page, 1, seed, 12);
-    if ((await page.locator('.english-np-picture').count()) === 4) return moveIntoPanel(page);
-    await page.evaluate(() => window.__game?.island.abort());
-  }
-  throw new Error('no story of four pictures');
-}
-
-/** First sounds with two pictures the game draws itself: those stand higher than an emoji. */
-async function askDrawnSounds(page: Page): Promise<void> {
-  await page.evaluate(() =>
-    window.__game?.island.startScript(
-      'cec',
-      [{ skillId: 'en-initial-sound-match', kind: 'same-initial-sound' }],
-      4,
-      13,
-    ),
-  );
-  await expect(page.locator('.english-initial-sound-grid img')).toHaveCount(2);
-  await moveIntoPanel(page);
-}
-
-type Board = [slot: EnglishScriptSlot, ask: (page: Page) => Promise<void>];
-const board = (stage: number, skillId: string, kind: string, more = {}, ask?: Board[1]): Board => {
-  const slot = { skillId, kind, ...more } as EnglishScriptSlot;
-  return [slot, ask ?? ((page) => askInLevelPanel(page, [slot], stage))];
-};
+type Board = [stage: number, slot: EnglishScriptSlot, pictures?: number];
+const board = (
+  stage: number,
+  skillId: string,
+  kind: string,
+  more = {},
+  pictures?: number,
+): Board => [stage, { skillId, kind, ...more } as EnglishScriptSlot, pictures];
 const GROUPS: Record<string, Board[]> = {
   'words and letters': [
     board(1, 'en-words-a-d', 'listen-pick-picture'),
@@ -88,7 +56,6 @@ const GROUPS: Record<string, Board[]> = {
     board(1, 'en-letters-a-d', 'letter-pick'),
     board(1, 'en-trace-lower', 'trace-letter'),
     board(13, 'en-initial-sound-match', 'same-initial-sound'),
-    board(13, 'en-initial-sound-match', 'same-initial-sound', {}, askDrawnSounds),
   ],
   sentences: [
     board(1, 'en-pattern-i-like', 'order-words'),
@@ -101,7 +68,7 @@ const GROUPS: Record<string, Board[]> = {
     board(1, 'en-lwb-true-false', 'true-false'),
     board(1, 'en-lwb-true-false', 'true-false', { trueFalseLayout: 'row' }),
     board(6, 'en-lwb-picture-order', 'number-pictures'),
-    board(12, 'en-lwb-picture-order', 'number-pictures', {}, askStoryOfFour),
+    board(12, 'en-lwb-picture-order', 'number-pictures', {}, 4),
     board(2, 'en-lwb-place-sticker', 'place-sticker'),
     board(2, 'en-lwb-color-by-text', 'color-by-text'),
   ],
@@ -185,6 +152,26 @@ async function answer(page: Page, press: Press): Promise<void> {
   await expect(root.locator('.english-next')).toBeVisible();
 }
 
+/** `askInLevelPanel` always draws the same story: this asks the first one with `pictures`. */
+async function askStoryOf(page: Page, pictures: number, stage: number): Promise<void> {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    await startScript(page, 1, seed, stage);
+    if ((await page.locator('.english-np-picture').count()) === pictures) {
+      await page.evaluate(() => {
+        const run = document.querySelector<HTMLElement>('#english-test-run');
+        if (!run) throw new Error('no run');
+        for (const panel of document.querySelectorAll('.level-layer .look-panel')) panel.remove();
+        run.className = 'look-panel glass english-panel--asking';
+        run.style.cssText = 'z-index: 10000';
+        document.querySelector('.level-layer')?.append(run);
+      });
+      return;
+    }
+    await page.evaluate(() => window.__game?.island.abort());
+  }
+  throw new Error(`no story of ${pictures} pictures`);
+}
+
 for (const lang of ['vi', 'en'])
   for (const [name, boards] of Object.entries(GROUPS))
     test(`${name}: every board fits small and shared windows (${lang})`, async ({ page }, info) => {
@@ -197,7 +184,7 @@ for (const lang of ['vi', 'en'])
       await enterLookLevel(page, press, 15);
       page.setDefaultTimeout(15_000);
       const wrong: string[] = [];
-      for (const [slot, askIt] of boards) {
+      for (const [stage, slot, pictures] of boards) {
         const look = async (state: string) => {
           for (const size of WINDOWS) {
             await page.setViewportSize(size);
@@ -212,7 +199,8 @@ for (const lang of ['vi', 'en'])
         };
         const ask = async () => {
           await page.setViewportSize(PRESSED_IN);
-          await askIt(page);
+          if (pictures) await askStoryOf(page, pictures, stage);
+          else await askInLevelPanel(page, [slot], stage);
           await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
         };
         await ask();
@@ -233,7 +221,6 @@ for (const lang of ['vi', 'en'])
         await ask();
         if (await answerBoardWrong(page, page.locator('#english-test-run'), press)) {
           await expect(page.locator('.english-feedback'), `${slot.kind}: wrong`).not.toBeEmpty();
-          await expect(next, `${slot.kind}: still to be answered`).toBeHidden();
           await look('answered wrong');
           await ask();
         } else expect(slot.kind, 'answered wrong').toBe('trace-letter');

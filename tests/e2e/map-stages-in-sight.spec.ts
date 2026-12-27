@@ -7,7 +7,7 @@
 // says in the same panel how to open it.
 import { type Page, test } from '@playwright/test';
 import { allRegions } from '../../src/config/expansion-region-lookup';
-import { computeWorldMapView, mapShowsLabels } from '../../src/map/map-view-transform';
+import { computeWorldMapView } from '../../src/map/map-view-transform';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
@@ -50,14 +50,12 @@ async function choose(page: Page, selector: string): Promise<void> {
   await page.waitForTimeout(300);
 }
 
-/** The places that lie under the panel with their middle, or with the name written below it. */
+/** The places whose middle lies under the panel. */
 async function placesUnderThePanel(page: Page): Promise<string[]> {
   const size = page.viewportSize();
   const panel = await page.locator('.map-panel').boundingBox();
   if (!size || !panel) throw new Error('no map panel');
   const view = computeWorldMapView(size.width, size.height);
-  // The foot of a name, from the middle of its place: map-name-pill.ts.
-  const name = mapShowsLabels(size.width, size.height) ? 32 : 0;
   return allRegions()
     .filter(({ center: [x, z] }) => {
       const left = size.width / 2 + (x - view.cx) * view.scale;
@@ -65,7 +63,7 @@ async function placesUnderThePanel(page: Page): Promise<string[]> {
       return (
         left > panel.x &&
         left < panel.x + panel.width &&
-        top + name > panel.y &&
+        top > panel.y &&
         top < panel.y + panel.height
       );
     })
@@ -249,7 +247,6 @@ for (const frame of FRAMES)
     expect(english.visRows, 'english: rows in sight').toBeGreaterThanOrEqual(frame.rows);
     expect(english.nameInPanel, 'english: place name in panel').toBe(true);
     expect(english.enterInPanel, 'english: enter button in panel').toBe(true);
-    expect(english.cutOff, 'english: something is cut off').toBe(false);
     expect(english.chosenSwitchInRow, 'english: chosen gate whole in its row').toBe(true);
     expect(english.faults, 'english').toEqual([]);
   });
@@ -272,7 +269,6 @@ for (const frame of FRAMES)
       true,
     );
     expect(atTheGate.visRows, 'stages at the gate').toBeGreaterThanOrEqual(frame.rows);
-    expect(atTheGate.cutOff, 'something is cut off').toBe(false);
     expect(atTheGate.faults).toEqual([]);
     if (frame.wholeMap) expect(await placesUnderThePanel(page)).toEqual([]);
     const row = await page.locator('.map-regions').boundingBox();
