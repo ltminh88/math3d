@@ -34,31 +34,24 @@
   .level-layer .reward-pop {
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
   }
-  /* Full width at 172px stood over the question picture (ruler, clock);
-     the toast takes the guide card's place and the guide waits hidden. */
+  /* The picture (ruler, clock) stands right below VLM's words, so the toast takes their place. The
+     zoom buttons keep the right end of that row, the tower's floor card a little more of it. */
   .game-shell.in-level .toast {
     top: calc(max(16px, env(safe-area-inset-top)) + 48px);
-    right: auto;
     left: max(12px, env(safe-area-inset-left));
-    /* The zoom buttons keep the right end of the guide's row. */
     max-width: calc(100vw - 132px);
     padding: 8px 14px;
   }
-  body:has(#toast:not([hidden]))
-    .level-layer
-    :is(
-      .cave-guide,
-      .market-guide,
-      .numberfort-guide,
-      .garden-guide,
-      .workshop-guide,
-      .forest-guide,
-      .tower-guide,
-      .city-guide,
-      .valley-guide,
-      .field-speech
-    ) {
+  .game-shell.in-level:has(.tower-guide) .toast {
+    max-width: calc(100vw - 152px);
+  }
+  body:has(#toast:not([hidden])) .level-layer .valley-guide {
     visibility: hidden;
+  }
+  /* While the toast stands there, the pop floats above it: over the leave button, which still takes
+     every tap. */
+  body:has(#toast:not([hidden])) .level-layer .reward-pop {
+    top: max(16px, env(safe-area-inset-top));
   }
 }
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
@@ -167,7 +160,8 @@
 }
 
 /* Where the toast stands in the place of VLM's words, they wait underneath. */
-@media (orientation: landscape) and (max-height: 450px),
+@media (orientation: portrait) and (max-width: 700px),
+  (orientation: landscape) and (max-height: 450px),
   (orientation: landscape) and (max-height: 520px) and (max-width: 1000px),
   (max-height: 559px) and (min-width: 701px) and (max-width: 1100px),
   (orientation: landscape) and (min-width: 701px) and (max-width: 1000px) and (min-height: 560px),
