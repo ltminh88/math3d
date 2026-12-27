@@ -42,12 +42,33 @@ async function answerEnglish(page: Page): Promise<void> {
   if (words.length > 0) await page.locator('.english-check').tap();
 }
 
+/** Marks the page once a question is read while a recording of the one before is still to be heard. */
+async function listenForTwoAtOnce(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const clips = new Set<HTMLMediaElement>();
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      clips.add(this);
+      return play.call(this);
+    };
+    const voice = (globalThis as unknown as { __testSpeech: { speak(words: unknown): void } })
+      .__testSpeech;
+    const speak = voice.speak;
+    voice.speak = (words) => {
+      if ([...clips].some((clip) => !clip.paused && !clip.ended))
+        document.documentElement.dataset.twoAtOnce = 'yes';
+      speak(words);
+    };
+  });
+}
+
 const daily = (page: Page) => page.evaluate(() => window.__daily?.state() ?? null);
 
 test('a day of practice with maths among the English questions', async ({ page }) => {
   test.setTimeout(SLOW_TEST_MS);
   await page.addInitScript(() => Object.assign(globalThis, { __MATH1_READY__: true }));
   await giveTheDeviceAVoice(page, true); // Speaks only once a tap has asked it to, like an iPad.
+  await listenForTwoAtOnce(page);
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
   await page.evaluate(
@@ -81,7 +102,12 @@ test('a day of practice with maths among the English questions', async ({ page }
         .poll(async () => (await heardSoFar(page)).length, question)
         .toBeGreaterThan(before);
       await answerDailyQuestion(page);
-    } else await answerEnglish(page);
+    } else {
+      await answerEnglish(page);
+      // The word is asked for once more, and the child goes on without waiting for it.
+      const listen = content.locator('.english-listen');
+      if (await listen.isVisible()) await listen.tap();
+    }
     await content.locator('.daily-next').tap();
   }
   await expect(content).toContainText('Xong rồi!');
@@ -92,6 +118,7 @@ test('a day of practice with maths among the English questions', async ({ page }
   );
   expect(turns.length, asked.join(' ')).toBeGreaterThan(1);
 
+  expect(await page.locator('html').getAttribute('data-two-at-once')).toBeNull();
   const sums = await page.evaluate(() => {
     const stats = window.__game?.snapshot()?.factStats ?? {};
     return ['g1-add-within-10', 'g1-take-within-10'].map((id) => stats[`sk:${id}`]?.sums?.length);
