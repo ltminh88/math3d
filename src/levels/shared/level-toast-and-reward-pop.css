@@ -34,11 +34,31 @@
   .level-layer .reward-pop {
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
   }
+  /* Full width at 172px stood over the question picture (ruler, clock);
+     the toast takes the guide card's place and the guide waits hidden. */
   .game-shell.in-level .toast {
-    top: calc(max(16px, env(safe-area-inset-top)) + 172px);
-    right: max(12px, env(safe-area-inset-right));
+    top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+    right: auto;
     left: max(12px, env(safe-area-inset-left));
-    max-width: none;
+    /* The zoom buttons keep the right end of the guide's row. */
+    max-width: calc(100vw - 132px);
+    padding: 8px 14px;
+  }
+  body:has(#toast:not([hidden]))
+    .level-layer
+    :is(
+      .cave-guide,
+      .market-guide,
+      .numberfort-guide,
+      .garden-guide,
+      .workshop-guide,
+      .forest-guide,
+      .tower-guide,
+      .city-guide,
+      .valley-guide,
+      .field-speech
+    ) {
+    visibility: hidden;
   }
 }
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
