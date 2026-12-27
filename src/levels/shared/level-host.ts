@@ -75,6 +75,7 @@ export class LevelHost {
     } catch (error) {
       console.error(`Level "${definition.id}" failed to load`, error);
       this.busy = false;
+      runLevelExitTarget();
       return isStaleChunkError(error) ? 'stale' : 'failed';
     }
     const { ports } = this;

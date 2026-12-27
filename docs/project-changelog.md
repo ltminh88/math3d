@@ -52,7 +52,8 @@
 
 - After a stage the page that lists the stages stood before that stage's own last picture, cut off
   at its edges, and before a bare colour once the tablet was turned. The village stands there again,
-  as one still picture: it is drawn again when the window changes or a dialog opens, not otherwise.
+  as one still picture: it is drawn again when the window changes, when a dialog opens and when one
+  comes back from another app, not otherwise.
 - On a slow network a child could press "Tiếng Anh" and then "Chơi": the page came up over a village
   that went on moving, and the arrow keys walked about behind it. The page stops it now. Over a
   level its cards did nothing: there the page waits until the level ends.

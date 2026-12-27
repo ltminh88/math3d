@@ -137,11 +137,13 @@ and loudness of a clip say nothing about such faults: before new clips are commi
 `tools/english-audio/listen.py` hear them (its head says how), and add what sounds wrong to
 one of the two lists.
 
-A clip recorded again has a new file name, and a page that is still open asks for the old one
-until it is loaded again. For a release that replaces clips, copy the live release's clips
-into the new folder before the deploy, without overwriting
-(`cp -Rn <live release>/english-audio/ .preview/deploy/english-audio/`); leave them out again
-one release later.
+A clip recorded again has a new file name, and a page that still runs the version before asks
+for the old one. It runs it until "Tải lại" is tapped in the update prompt or the game is closed
+altogether: loading the page again is not enough. So a release that replaces clips carries the
+old ones along. The build empties `.preview/deploy`: keep a copy of the live release first, and
+after the build add its clips, without overwriting:
+`rsync -a --ignore-existing <copy of the live release>/english-audio/ .preview/deploy/english-audio/`.
+Do the same for the releases of the next two weeks, then leave them out.
 
 CEC clips live in `public/english-audio/` with the map
 `src/english/content/audio-map.ts`; Look clips in `public/english-audio/look/` with
