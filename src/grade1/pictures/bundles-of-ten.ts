@@ -22,7 +22,11 @@ function pressable(element: SVGGElement, label: string, press: () => void): void
   element.setAttribute('role', 'button');
   element.setAttribute('tabindex', '0');
   element.setAttribute('aria-label', label);
-  element.addEventListener('pointerdown', press);
+  element.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    press();
+  });
+  element.addEventListener('mousedown', (event) => event.preventDefault());
   element.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
