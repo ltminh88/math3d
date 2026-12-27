@@ -117,7 +117,9 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 ## The rest of the app
 
 - **World** (`src/world/`, `src/config/`): renderer, builders, scatter, characters,
-  player, camera, frame loop. `REGIONS`, `ROADS` and `WALKABLE_BOUNDS` stay byte-equal
+  player, camera, frame loop. The first frame waits until the shaders are compiled, at
+  most four seconds (`first-frame-gate.ts`), so that the page and the child picker do not
+  wait for them. `REGIONS`, `ROADS` and `WALKABLE_BOUNDS` stay byte-equal
   (golden traces); chapter-2/3 regions, roads and gates live in `config/expansion-*`.
 - **Levels** (`src/levels/<id>/`, host in `src/levels/shared/`): one renderer — the
   world loop is suspended while a level runs. Each level default-exports a
