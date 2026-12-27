@@ -1,8 +1,8 @@
 // The cards of the game are half-clear cream and take on the colour of what stands behind them:
 // VLM's green words were left at 2.4 : 1 over the purple tower, at 3.1 : 1 over the workshop's wood
-// and the forest's trees. Every word in the levels, on the page of the English stages, on the start
-// page, in the village and on the map is measured against the picture behind it: 4.5 : 1, large ones
-// 3 : 1.
+// and the forest's trees. Every word in sight when one of these screens opens (the levels, the page
+// of the English stages, the start page, the village, the map) is measured against the picture
+// behind it: 4.5 : 1, large ones 3 : 1.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE1_NAME, GRADE3_NAME, openAs } from './two-profiles-stand-in';
@@ -166,6 +166,17 @@ for (const levels of [
       await expect(page.locator('.level-layer')).toHaveCount(0);
     }
   });
+
+test('words stand out in the field while a new child plants', async ({ page }) => {
+  await openAs(page, GRADE3_NAME);
+  await page.locator('#play').tap();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  expect(await page.evaluate(() => window.__game?.enterLevel('field'))).toBe('entered');
+  // Nothing to turn and nothing to hint at yet: both buttons rest, and their words are read too.
+  await expect(page.locator('.field-tools button:disabled')).toHaveCount(2);
+  await expectWordsToStandOut(page, '.level-layer', 'field, planting');
+});
 
 test('words stand out on the page of the English stages', async ({ page }) => {
   await openAs(page, GRADE1_NAME);
