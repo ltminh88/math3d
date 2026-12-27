@@ -54,9 +54,15 @@ describe('a word with a missing vowel', () => {
     }
   });
 
-  it('is explained once it is done, if the book teaches it', () => {
-    const cat = asked.find((item) => item.word === 'cat') as LetterPickItem;
-    expect(glossesFor(cat)).toEqual([{ word: 'cat', vi: 'con mèo' }]);
+  it('is explained once it is done, with the meaning its picture shows', () => {
+    for (const item of asked) {
+      const word = LOOK_PHONICS_SHORT_VOWELS.find((w) => w.word === item.word);
+      expect(glossesFor(item)).toEqual([{ word: item.word, vi: word?.gloss }]);
+    }
+    // The book's own word list has the other bat, the one for a ball.
+    const bat = asked.find((item) => item.word === 'bat') as LetterPickItem;
+    expect(bat.picture).toBe('🦇');
+    expect(glossesFor(bat)).toEqual([{ word: 'bat', vi: 'con dơi' }]);
   });
 });
 
