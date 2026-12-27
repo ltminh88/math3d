@@ -101,6 +101,8 @@ const SINGULAR: Readonly<Record<string, string>> = {
   tries: 'try',
   bars: 'bar',
   seats: 'seat',
+  fingers: 'finger',
+  steps: 'step',
 };
 
 const PLURALS = Object.keys(SINGULAR).join('|');

@@ -2,4 +2,8 @@
 // stars, so it never changes its meaning.
 import type { Grade1Stage } from '../grade1-stages';
 
-export const WITHIN_TEN_STAGES: readonly Grade1Stage[] = [];
+export const WITHIN_TEN_STAGES: readonly Grade1Stage[] = [
+  { stage: 8, skills: ['g1-add-within-10'] },
+  { stage: 10, skills: ['g1-take-within-10'] },
+  { stage: 11, skills: ['g1-compare-sums', 'g1-match-sums'] },
+];
