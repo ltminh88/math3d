@@ -3,6 +3,7 @@
 // stays as dealt.
 import type { ColumnCalcScene } from '../arithmetic/column-calc-scene-types';
 import { columnSceneAfter } from '../arithmetic/column-scene-progress';
+import type { Grade1Item } from '../grade1/grade1-item';
 import { drawGrade1Picture, isGrade1Scene } from '../grade1/pictures/grade1-picture-registry';
 import { sceneAsTold } from '../measurement/scene-as-told';
 import type { PracticeItem, PracticeScene } from '../practice/practice-scene';
@@ -54,6 +55,26 @@ export function mountItemPicture(host: HTMLElement, item: PracticeItem): ItemPic
     return {
       after: (done) => picture.after?.(done),
       hint: (rung) => picture.hint?.(rung),
+      caption,
+    };
+  }
+  const hintScene = (item as Partial<Grade1Item>).hintScene;
+  if (!scene && hintScene) {
+    // The picture waits for the second hint, but its room is kept from the start, so the
+    // answers do not move when it appears.
+    const picture = drawGrade1Picture(hintScene);
+    picture.element.style.visibility = 'hidden';
+    picture.element.setAttribute('aria-hidden', 'true');
+    place(picture.element);
+    return {
+      after: (done) => picture.after?.(done),
+      hint: (rung) => {
+        if (rung >= 2) {
+          picture.element.style.visibility = '';
+          picture.element.removeAttribute('aria-hidden');
+        }
+        picture.hint?.(rung);
+      },
       caption,
     };
   }

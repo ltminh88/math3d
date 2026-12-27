@@ -51,6 +51,6 @@ export const drawTenFrame: DrawGrade1Picture<TenFrameScene> = (scene) => {
     );
   const counting = countingThings(scene.thing, cells.slice(0, scene.count));
   for (const one of counting.things) element.append(one.element);
-  element.append(counting.recountButton(width));
+  element.append(counting.numbers, counting.recountButton(width, strip > 0));
   return { element, hint: (rung) => hintClasses(element, rung) };
 };
