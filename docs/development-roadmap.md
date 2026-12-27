@@ -1,6 +1,6 @@
 # Development roadmap
 
-Status snapshot 2026-12-24 (main at #430). What changed for the child is listed in
+Status snapshot 2026-12-27 (main at #454). What changed for the child is listed in
 `docs/project-changelog.md`; this file tracks the English work (islands, two modes, workbook,
 book packs), the maths plan and the open tail across all plans. Nothing here starts without a
 reviewer TASK or a direct order from the author.
@@ -53,6 +53,25 @@ Plan: `plans/261126-2130-english-two-modes-look-island/` — completed.
   Open: a backup of `.english-pack/` off this machine (the author decides where), one letter image
   with thin strokes to recut, the children's play-test feedback.
 
+## Twice as many different English questions
+
+Plan: `plans/261224-1440-english-twice-as-many-questions/`, approved on 2026-12-24.
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Something new before anything repeats; the game remembers 72 questions per skill | done (#436) |
+| 2–5 | Existing kinds for CEC and LOOK; more words, sentences and texts in all four books | done (#449) |
+| 6 | Measured again and documented | done; closes with the release |
+
+Over 20 runs of each of the 179 stages a child meets 20 057 different questions instead of
+10 455, and meets one again within five runs 4 times in 100 instead of 36. The 1 347 recordings
+made for them were checked by machine; nobody has listened to them yet.
+
+## Maths for the grade-1 child
+
+Plan: `plans/261227-1200-grade1-maths/` (#455): six blocks, 29 stages, things to count by touch,
+questions read aloud. It waits for the author's approval; no code before that.
+
 ## Toán 3 KNTT: đủ dạng bài (math)
 
 Plan: `plans/261130-1530-math3-full-exercise-types/`. Phases 1–11 merged (#127, #135,
@@ -75,14 +94,16 @@ No plan of its own; measured question by question in both languages.
 
 | Part | State |
 |---|---|
-| Practice dialog on phones and iPads | done (#422, #423, #425, #427) |
-| Ten maths levels on phones, sideways and upright, with Safari's bars and beside a notch | done (#430) |
-| Walking world and big map on phones held sideways | done (#430) |
-| Six step-card levels on iPads, with Safari's bars | in work (muse-min) |
-| Shop, sticker book, settings and profile picker on phones; the practice dialog on phones over 900 px high | in work (muse-88) |
-| Small letters inside pictures on phones | next (muse-88) |
-| Sums and unit names in one piece in every remark, hint and story | in work (reviewer) |
-| The other screens on iPads with Safari's bars | next (muse-min) |
+| Practice dialog on phones and iPads | done (#422, #423, #425, #427, #444, #447) |
+| Ten maths levels on phones, sideways and upright, with Safari's bars and beside a notch | done (#430, #434, #442) |
+| Ten maths levels on iPads, with Safari's bars | done (#433, #442, #444) |
+| English questions on phones and iPads | done (#440) |
+| Walking world and big map on phones | done (#430, #453); on phones under 720 px wide held sideways and on upright iPads the map's stage list still scrolls (muse-88) |
+| Shop, sticker book, settings and child picker on phones and iPads | done (#433, #434) |
+| Small letters inside pictures | done (#442) |
+| Laptops and Android tablets | done (#447, #453) |
+| A window shared with another app | done (#453, #454) |
+| Taps: twice, slipped, beside a resting finger; pinches | done (#442, #443, #448) |
 | A round on the children's own iPad and phone | author |
 
 ## Open tail (all plans)
@@ -102,4 +123,5 @@ iPad.
 ## Not chosen
 
 A Look card in the mode-1 English home and more books for the grade-1 child: asked on 2026-12-23,
-the author chose the kilogram question instead.
+the author chose the kilogram question instead. On 2026-12-27 the author chose maths for the
+grade-1 child as the next large piece of work.
