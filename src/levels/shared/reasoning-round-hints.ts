@@ -46,10 +46,9 @@ const STORY_HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   reduceTimesOp: ['lookReduceTimes', 'planReduceTimes'],
 };
 
-/** The ones column is worked out first: no 1 was carried to it or lent by it, so none is named. */
+/** The ones column of an addition is worked out first: no 1 was carried to it, so none is named. */
 const ONES_COLUMN: Readonly<Record<string, ArithmeticHintKey>> = {
   lookColumnDigitAdd: 'lookOnesDigitAdd',
-  lookColumnDigitSub: 'lookOnesDigitSub',
 };
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
