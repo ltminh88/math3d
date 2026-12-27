@@ -6,7 +6,7 @@ import { missedSums } from '../../learning/asked-sums';
 import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { randInt } from '../../learning/seeded-rng';
-import { skillTierOf } from '../../learning/skill-tiers';
+import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
 import { itemFingerprint } from '../../practice/item-fingerprint';
 import { itemForSkill } from '../../practice/item-for-skill';
 import type { PracticeItem } from '../../practice/practice-scene';
@@ -27,6 +27,9 @@ export function stageSkills(skills: readonly string[], stats: Stats, rounds: num
   const ranked = [...skills].sort((a, b) => box(a) - box(b));
   return Array.from({ length: rounds }, (_, i) => ranked[i % ranked.length] as string);
 }
+
+/** A child who has moved up since the last run still sees the same "3 + 4 = ?". */
+const STEPS: readonly SkillTier[] = [1, 2, 3];
 
 /** Sums of one run that went wrong before, beside the one with a zero; never two of them in a row. */
 const MOST_AGAIN = 3;
@@ -80,7 +83,7 @@ export function planGrade1Run(
       const unwanted = (other: PracticeItem): boolean =>
         Boolean((other as Grade1Item).rare) !== rare ||
         sums.has(sumAsked(other)) ||
-        previous.includes(itemFingerprint(other)) ||
+        STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step }))) ||
         tooMany(answerOf(other));
       const deal = () => itemForSkill(skillId, learning.rng, tier);
       const again = round > 0 && missedBefore.size < MOST_AGAIN && !missedBefore.has(round - 1);

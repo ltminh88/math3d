@@ -19,13 +19,15 @@ function play(
   stage: number,
   runs: number,
   child: number,
-  box: number,
+  box: number | ((run: number) => number),
   isRight: (sum: string, run: number) => boolean = () => true,
 ): readonly (readonly string[])[] {
   const key = skillKey(stage === 8 ? 'g1-add-within-10' : 'g1-take-within-10');
-  let stat: FactStat = { ...newFactStat(), attempts: 1, box };
+  let stat: FactStat = { ...newFactStat(), attempts: 1 };
   let previous: number[] = [];
+  let read: string[] = [];
   return Array.from({ length: runs }, (_, run) => {
+    stat = { ...stat, box: typeof box === 'number' ? box : box(run) };
     const plans = planGrade1Run(
       {
         stats: () => ({ [key]: stat }),
@@ -38,9 +40,10 @@ function play(
       ROUNDS,
       stage,
     );
-    const prints = plans.map(({ item }) => itemFingerprint(item));
-    for (const print of prints) expect(previous, `run ${run + 1}`).not.toContain(print);
-    previous = prints;
+    const stories = plans.map(({ item }) => JSON.stringify(item.story));
+    for (const story of stories) expect(read, `run ${run + 1}`).not.toContain(story);
+    read = stories;
+    previous = plans.map(({ item }) => itemFingerprint(item));
     return plans.map(({ item }) => {
       const sum = sumAsked(item) as string;
       stat = rememberSum(stat, sum, isRight(sum, run) ? RIGHT : WRONG);
@@ -59,12 +62,17 @@ const CHILDREN = [1, 2, 3, 4, 5, 6];
 const STEPS = [1, 3, 5]; // the boxes of the first, second and third step
 
 describe.each([8, 10])('stage %i, played again and again', (stage) => {
-  it.each(STEPS)('shows all 66 sums in the first run and twenty more, from box %i', (box) => {
+  it.each(STEPS)('shows 65 of the 66 sums at least in 21 runs, from box %i', (box) => {
     for (const child of CHILDREN) {
       const sums = new Set(play(stage, 21, child, box).flat());
       expect(sums.size, `child ${child}`).toBeGreaterThanOrEqual(65);
       expect([...sums].filter((sum) => !hasZero(sum)).length, `child ${child}`).toBe(45);
     }
+  });
+
+  it('repeats no question of the run before for a child who moves up between them', () => {
+    const missesSome = (sum: string): boolean => sum.length % 2 === 0 || !/[357]/.test(sum);
+    for (const child of CHILDREN) play(stage, 8, child, (run) => 1 + (run % 5), missesSome);
   });
 
   it.each(STEPS)('asks no sum twice in a run and one with a zero in each, from box %i', (box) => {
@@ -83,14 +91,26 @@ describe.each([8, 10])('stage %i, played again and again', (stage) => {
     }
   });
 
-  it('does not let missed sums take over a run', () => {
-    const first = play(stage, 1, 1, 1)[0] as readonly string[];
-    const runs = play(stage, 3, 1, 1, (_, run) => run > 0);
-    const back = runs[2]?.filter((sum) => first.includes(sum)) ?? [];
-    expect(back.length).toBeGreaterThanOrEqual(3);
-    expect(back.length).toBeLessThanOrEqual(4);
-    expect(first).not.toContain(runs[2]?.[0]);
-  });
+  it.each(STEPS)(
+    'asks at most three missed sums in a run, none beside another, from box %i',
+    (box) => {
+      const isHard = (sum: string): boolean => Number(sum[0]) % 2 === 1;
+      for (const child of CHILDREN) {
+        const missed = new Set<string>();
+        for (const [run, sums] of play(stage, 24, child, box, (sum) => !isHard(sum)).entries()) {
+          const again = sums.map((sum) => missed.has(sum) && !hasZero(sum));
+          const where = `child ${child}, run ${run + 1}: ${sums.join(' ')}`;
+          expect(again.filter(Boolean).length, where).toBeLessThanOrEqual(3);
+          expect(again[0], where).toBe(false);
+          expect(
+            again.some((one, i) => one && again[i + 1]),
+            where,
+          ).toBe(false);
+          for (const sum of sums) if (isHard(sum)) missed.add(sum);
+        }
+      }
+    },
+  );
 
   it('forgets nothing it was told', () => {
     const stat = rememberSum(rememberSum(newFactStat(), '3+4', WRONG), '2+2', RIGHT);

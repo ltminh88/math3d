@@ -99,9 +99,22 @@
     font-weight: 800;
     text-align: center;
   }
+  & :is(.kit-order__tile, .kit-match__left, .kit-match__right) {
+    padding: 4px 8px;
+  }
   & .kit-order__tile {
     flex: 1 1 var(--g1-tile, 60px);
-    padding: 4px 8px;
+  }
+  /* The number of a pair sits on the corner of its tile: inside, it would push the sum aside and, in
+     a narrow column, onto a second line just as the child taps the next one. */
+  & :is(.kit-match__left, .kit-match__right) {
+    position: relative;
+  }
+  & .kit-match__pair-no {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    margin: 0;
   }
   & :is(.kit-order__done, .kit-match__done, .kit-multi__done) {
     min-height: 48px;

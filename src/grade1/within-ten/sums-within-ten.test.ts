@@ -75,7 +75,7 @@ describe.each([
       const hints = TIERS.flatMap((tier) => deal(id, tier)).flatMap((item) => item.hints.flat());
       const nothing = hints
         .map(written)
-        .filter((hint) => /\b0 (ngón|bước|số|more|down)/.test(hint));
+        .filter((hint) => /\b0 (ngón|bước|số|more|down|fingers|steps)/.test(hint));
       expect(new Set(nothing)).toEqual(new Set());
     }
   });

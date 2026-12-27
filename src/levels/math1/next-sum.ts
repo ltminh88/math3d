@@ -24,15 +24,18 @@ export function nextSum(
   { again, rare, unwanted }: SumWanted,
 ): PracticeItem {
   const asked = askedSums(stat);
-  const missed = again ? missedSums(stat) : [];
-  /** The lower the sooner; 0 cannot be beaten. */
+  const missed = missedSums(stat);
+  const first = again && missed.length > 0 ? 0 : 1;
+  /** The lower the sooner: 0 went wrong, 1 was never asked. Where one that went wrong is not wanted
+   *  it waits behind all others, however long ago it was asked. */
   const placeOf = (sum: string): number => {
-    if (missed.includes(sum)) return 0;
-    return (missed.length > 0 ? 1 : 0) + asked.indexOf(sum) + 1;
+    const place = asked.indexOf(sum) + 2;
+    if (!missed.includes(sum)) return place;
+    return again ? 0 : asked.length + place;
   };
   let best: PracticeItem | undefined;
   let bestPlace = Number.POSITIVE_INFINITY;
-  for (let i = 0; i < (rare ? LOOKS_FOR_A_RARE_ONE : LOOKS) && bestPlace > 0; i++) {
+  for (let i = 0; i < (rare ? LOOKS_FOR_A_RARE_ONE : LOOKS) && bestPlace > first; i++) {
     const item = draw();
     const place = placeOf(sumAsked(item) ?? '');
     if (place >= bestPlace || unwanted(item)) continue;
