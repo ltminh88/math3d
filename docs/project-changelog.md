@@ -15,7 +15,7 @@
   seconds more for each thing to touch while counting. Save codes carry the stars of the new
   stages; codes of today are written and read as before.
 - Sums within ten are remembered one by one on the device: a sum that went wrong comes back in one of
-  the next two runs, and the first run and twenty more show all 66.
+  the next two runs, and a child who gets them right meets 65 or all 66 of them in 21 runs.
 
 ## 2026-12-27 — The big map on small phones held sideways and on upright iPads
 
