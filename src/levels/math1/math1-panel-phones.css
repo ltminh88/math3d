@@ -6,8 +6,8 @@
   .level-layer .math1-panel.math1-panel {
     --g1-letters: 21px;
     --g1-digits: 28px;
-    --g1-answer: 54px;
-    --g1-key: 44px;
+    --g1-answer: 62px;
+    --g1-key: 52px;
     --g1-hint: 16px;
     position: relative;
     inset: auto;
@@ -22,8 +22,8 @@
       "answers answers" min-content
       "ask said" minmax(48px, auto)
       "next next" min-content / auto minmax(0, 1fr);
-    gap: 5px;
-    padding: 10px 14px 12px;
+    gap: 8px;
+    padding: 12px 14px 14px;
 
     & > .numberfort-stage {
       font-size: 17px;
@@ -35,7 +35,7 @@
       min-height: 96px;
     }
     & > .numberfort-scene > svg {
-      max-height: 15vh;
+      max-height: 38vh;
     }
     & .kit-step-card__steps,
     & :is(.kit-choices, .kit-verdict) {
@@ -82,10 +82,10 @@
 @media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20),
   (max-height: 559px) and (min-width: 701px) and (max-width: 1100px) {
   .level-layer .math1-panel.math1-panel {
-    --g1-letters: 17px;
-    --g1-digits: 24px;
-    --g1-answer: 46px;
-    --g1-key: 44px;
+    --g1-letters: 19px;
+    --g1-digits: 27px;
+    --g1-answer: 58px;
+    --g1-key: 46px;
     --g1-keys: 4;
     --g1-hint: 14px;
     top: auto;
@@ -98,34 +98,34 @@
     grid-template:
       "picture answers answers" minmax(min-content, 1fr)
       "story ask said" min-content
-      "hint next next" minmax(40px, auto) / minmax(0, 1.4fr) auto minmax(0, 1fr);
-    gap: 4px 16px;
-    padding: 8px 14px;
+      "hint next next" minmax(62px, auto) / minmax(0, 1.4fr) auto minmax(0, 1fr);
+    gap: 6px 16px;
+    padding: 10px 14px;
 
     &:where(:not(:has(> .numberfort-scene > svg))) {
       --g1-letters: 22px;
     }
     & .kit-step-card__story {
-      min-height: 30px;
+      min-height: 44px;
     }
     & > .numberfort-stage {
       display: none;
     }
     & :is(.kit-choices, .kit-verdict) {
-      gap: 6px;
+      gap: 8px;
     }
     /* Four answers two by two. */
     & .kit-choices:has(> .kit-choices__pair) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     & .kit-step-card__steps {
-      gap: 4px;
+      gap: 6px;
     }
-    & > .numberfort-scene > svg {
-      max-height: 36vh;
+    & :is(.kit-order, .kit-match, .kit-match__columns, .kit-match__column, .kit-order__bank) {
+      gap: 6px;
     }
     & .kit-pad {
-      gap: 4px;
+      gap: 6px;
     }
     & > .numberfort-hint-button {
       min-height: 44px;
@@ -139,7 +139,7 @@
       line-height: 1.25;
     }
     & > .numberfort-next {
-      min-height: 44px;
+      min-height: 48px;
       font-size: 18px;
     }
   }
