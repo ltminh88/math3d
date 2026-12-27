@@ -29,7 +29,7 @@ export function renderQuizItemStep(
     run.shown.push(fp);
     run.lastRun.record(fp);
   }
-  openDialog(title, quizItemHtml(question, runItemNote(run)), run.kind);
+  if (!openDialog(title, quizItemHtml(question, runItemNote(run)), run.kind)) return;
   const missed = mountQuizItem(question, isLast, cb);
   run.current = { destroy: () => {}, missed };
 }

@@ -10,8 +10,9 @@ import { closeMap } from './map-overlay';
 import { finishQuizOnClose } from './quiz-answer';
 
 /** Shows `bodyHtml` under a translated `<h2 id="dialog-title">`, closing the map first. */
-export function openDialog(title: string, bodyHtml: string, kind: DialogKind): void {
-  if (kind !== 'notice' && isLevelRunning()) return;
+/** False when refused (a level loads or runs): the caller must not wire the dialog's elements. */
+export function openDialog(title: string, bodyHtml: string, kind: DialogKind): boolean {
+  if (kind !== 'notice' && isLevelRunning()) return false;
   if (gameState.mapOpen) {
     closeMap();
   }
@@ -34,6 +35,7 @@ export function openDialog(title: string, bodyHtml: string, kind: DialogKind): v
     // meant for the number pad and turn Enter into "close".
     byId('dialog-content').focus({ preventScroll: true });
   }
+  return true;
 }
 
 export function closeDialog(): void {

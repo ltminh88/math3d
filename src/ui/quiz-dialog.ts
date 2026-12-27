@@ -23,15 +23,18 @@ export function openQuiz(mode: QuizMode, lastKey = ''): void {
   gameState.questionStartedAt = performance.now();
   gameState.questionShownAt = gameState.questionStartedAt;
   const question = gameState.question;
-  openDialog(
-    gameState.quizMode === 'bridge' ? 'Cùng xây cây cầu!' : 'Mỗi ngày, giỏi hơn một chút',
-    quizBodyHtml(question, {
-      bridgeMode: gameState.quizMode === 'bridge',
-      bridge: gameState.progress.bridge,
-      segments: BRIDGE_SEGMENTS,
-    }),
-    'quiz',
-  );
+  if (
+    !openDialog(
+      gameState.quizMode === 'bridge' ? 'Cùng xây cây cầu!' : 'Mỗi ngày, giỏi hơn một chút',
+      quizBodyHtml(question, {
+        bridgeMode: gameState.quizMode === 'bridge',
+        bridge: gameState.progress.bridge,
+        segments: BRIDGE_SEGMENTS,
+      }),
+      'quiz',
+    )
+  )
+    return;
   for (const button of document.querySelectorAll<HTMLButtonElement>('.answer')) {
     button.onclick = () => answerQuestion(Number(button.dataset.value), button);
   }

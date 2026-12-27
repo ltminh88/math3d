@@ -70,11 +70,14 @@ function fromOtherChild(decoded: DecodedSaveCode): boolean {
 }
 
 function confirmOverwrite(decoded: DecodedSaveCode, draft: string, pinSaved = ''): void {
-  openDialog(
-    ts('overwriteTitle'),
-    `<p class="dialog-copy">${ts('overwriteCopy')}</p><p id="import-who" class="dialog-copy"></p><button id="overwrite-yes" class="primary danger-bg wide">${ts('overwriteYes')}</button><button id="overwrite-no" class="text-button centered">${ts('overwriteNo')}</button>`,
-    'save-code',
-  );
+  if (
+    !openDialog(
+      ts('overwriteTitle'),
+      `<p class="dialog-copy">${ts('overwriteCopy')}</p><p id="import-who" class="dialog-copy"></p><button id="overwrite-yes" class="primary danger-bg wide">${ts('overwriteYes')}</button><button id="overwrite-no" class="text-button centered">${ts('overwriteNo')}</button>`,
+      'save-code',
+    )
+  )
+    return;
   // As text: both names come from the device or the pasted code.
   const owner = fromOtherChild(decoded) && 'owner' in decoded ? decoded.owner.nickname : '';
   byId('import-who').textContent = [
@@ -108,11 +111,14 @@ function submitImport(): void {
 
 /** Start screen: paste a code. */
 export function openSaveCodeImport(draft = ''): void {
-  openDialog(
-    ts('importTitle'),
-    `<p class="dialog-copy">${ts('importIntro')}</p><p id="import-target" class="dialog-copy"></p><textarea id="save-code-input" class="save-code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${ts('codeLabel')}"></textarea><p id="save-code-error" class="feedback gentle save-code-error" role="alert" hidden></p><button id="save-code-confirm" class="primary wide">${ts('importConfirm')} ${icon('arrow')}</button>`,
-    'save-code',
-  );
+  if (
+    !openDialog(
+      ts('importTitle'),
+      `<p class="dialog-copy">${ts('importIntro')}</p><p id="import-target" class="dialog-copy"></p><textarea id="save-code-input" class="save-code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="${ts('codeLabel')}"></textarea><p id="save-code-error" class="feedback gentle save-code-error" role="alert" hidden></p><button id="save-code-confirm" class="primary wide">${ts('importConfirm')} ${icon('arrow')}</button>`,
+      'save-code',
+    )
+  )
+    return;
   byId('import-target').textContent = tp('importInto', { name: activeNickname() });
   const input = byId<HTMLTextAreaElement>('save-code-input');
   input.value = draft;
@@ -127,11 +133,14 @@ export async function openSaveCodeExport(): Promise<void> {
   if (!store) return;
   const { sound, music } = appSettings.get();
   const code = encodeSaveCodeCurrent(store.getSnapshot(), { sound, music });
-  openDialog(
-    ts('exportTitle'),
-    `<p class="dialog-copy">${ts('exportIntro')}</p><textarea id="save-code-output" class="save-code-input" readonly spellcheck="false" aria-label="${ts('codeLabel')}"></textarea><button id="save-code-copy" class="primary wide">${icon('save')} ${ts('copy')}</button><button id="save-code-back" class="text-button centered">${ts('back')}</button>`,
-    'save-code',
-  );
+  if (
+    !openDialog(
+      ts('exportTitle'),
+      `<p class="dialog-copy">${ts('exportIntro')}</p><textarea id="save-code-output" class="save-code-input" readonly spellcheck="false" aria-label="${ts('codeLabel')}"></textarea><button id="save-code-copy" class="primary wide">${icon('save')} ${ts('copy')}</button><button id="save-code-back" class="text-button centered">${ts('back')}</button>`,
+      'save-code',
+    )
+  )
+    return;
   // Set as a value, never through innerHTML/translation, so the code stays byte-exact.
   const output = byId<HTMLTextAreaElement>('save-code-output');
   output.value = code;

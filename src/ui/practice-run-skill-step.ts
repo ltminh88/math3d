@@ -39,7 +39,8 @@ export function renderSkillItemStep(
   run.shown.push(fp);
   run.lastRun.record(fp);
   run.plan = plan;
-  openDialog(title, skillItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind);
+  if (!openDialog(title, skillItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind))
+    return;
   const skill = mountSkillItem(plan, isLast, run.signal.signal, cb);
   run.current = { destroy: () => skill.destroy(), missed: () => null };
 }

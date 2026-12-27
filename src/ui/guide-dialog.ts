@@ -38,7 +38,7 @@ export function talkToGuide(): void {
   }
   gameState.audio.unlock();
   const bridgeDone = gameState.progress.bridge === BRIDGE_SEGMENTS;
-  openDialog('Chào bạn, mình là VLM!', miloBodyHtml(bridgeDone), 'milo');
+  if (!openDialog('Chào bạn, mình là VLM!', miloBodyHtml(bridgeDone), 'milo')) return;
   byId('accept-quest').onclick = () => {
     gameState.progress.questAccepted = true;
     void saveQuestAccepted();

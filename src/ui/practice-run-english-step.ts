@@ -95,7 +95,10 @@ export async function renderEnglishItemStep(
   const run = getRun();
   if (!run || run.keys[run.index] !== key) return;
   const { store } = run;
-  openDialog(title, mod.englishItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind);
+  if (
+    !openDialog(title, mod.englishItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind)
+  )
+    return;
   const stat = store.getSnapshot().factStats[key];
   const mounted = mod.mountEnglishDailyItem({
     skillId,

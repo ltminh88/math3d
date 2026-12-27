@@ -68,7 +68,7 @@ export function quickCheckFinishHtml(
 /** Shows the finish screen (the run already committed its answers). */
 export function showQuickCheckFinish(store: GameStore): void {
   const stats = store.getSnapshot().factStats;
-  openDialog(tq('finishTitle'), quickCheckFinishHtml(stats), 'daily');
+  if (!openDialog(tq('finishTitle'), quickCheckFinishHtml(stats), 'daily')) return;
   byId('quick-check-back').onclick = () => {
     destroyQuickCheckRun();
     closeDialog();

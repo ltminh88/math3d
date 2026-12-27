@@ -149,19 +149,22 @@ function showDailyFinish(
   // actually earned (tiered), never correctCount × 5.
   const coins = earned.coins + (counted ? DAILY_FINISH_COINS : 0);
   const eCoins = earned.eCoins;
-  openDialog(
-    td('finishTitle'),
-    finishScreenHtml(
-      daily,
-      coins,
-      eCoins,
-      counted,
-      earned.firstTry,
-      earned.total,
-      earned.replayTier,
-    ),
-    'daily',
-  );
+  if (
+    !openDialog(
+      td('finishTitle'),
+      finishScreenHtml(
+        daily,
+        coins,
+        eCoins,
+        counted,
+        earned.firstTry,
+        earned.total,
+        earned.replayTier,
+      ),
+      'daily',
+    )
+  )
+    return;
   byId('daily-back').onclick = () => {
     destroyPracticeRun();
     closeDialog();
