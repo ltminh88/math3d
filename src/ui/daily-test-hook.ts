@@ -2,8 +2,7 @@
 // the current `sk:` item's steps expect, so a spec can solve it by taps. Installed by the
 // daily run behind `import.meta.env.MODE === 'test'`, removed with it.
 import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
-import { renderPromptFor } from '../practice/family-prompt-registry';
-import { familyOfSkill } from '../practice/item-for-skill';
+import { wordsForSkill } from '../practice/words-for-skill';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import type { DailyRunState } from './daily-practice';
 
@@ -55,7 +54,7 @@ export function installDailyTestHook(getRun: () => DailyRunState | null): void {
       // return raw keys ("time.digital") that no button carries. The registry
       // is the single source: it falls back to reasoning for families with no
       // registered renderer.
-      const render = renderPromptFor(familyOfSkill(r.plan.skillId));
+      const render = wordsForSkill(r.plan.skillId);
       return playableSteps(r.plan.item).map((step): DailyPlannedStep => {
         if (step.kind === 'number') return { kind: 'number', answer: step.answer };
         if (step.kind === 'verdict') return { kind: 'verdict', answer: step.answer };

@@ -22,14 +22,14 @@ import { openReplayPayGate } from '../../ui/replay-pay-gate';
 import { trp } from '../../ui/replay-pay-strings';
 import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
+import { backAgainOf, leaveLabelOf, levelNameOf } from './home-levels';
 import type { LevelHostPorts, LevelRun } from './level-host';
-import { gateNameOf, tl } from './level-host-strings';
 import { isEnglishLevelId } from './level-run-result';
 import { saveLevelRun } from './level-run-saving';
 import { mountLevelRunUi } from './level-run-ui';
 import { takeRequestedStage } from './level-stage-override';
 import { nextStage } from './level-stages';
-import type { LevelDefinition, LevelResult } from './level-types';
+import type { LevelResult, PlayableLevel } from './level-types';
 import { saveRendererState } from './renderer-state-snapshot';
 import { stageProgressFor } from './stage-progress-for';
 
@@ -38,7 +38,7 @@ const byFluency = (tables: readonly number[]): number[] =>
 
 function openLevelRun(
   world: WorldPublicApi,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   disposer: SceneDisposer,
   exit: (result: LevelResult) => void,
 ): LevelRun {
@@ -65,7 +65,11 @@ function openLevelRun(
     coinKind: isEnglishLevelId(definition.id) ? 'E' : undefined,
   });
   const saving = saveLevelRun(recorder, definition.id);
-  const ui = mountLevelRunUi(gateNameOf(definition.id), () => exit({ completed: false }));
+  const ui = mountLevelRunUi(
+    levelNameOf(definition.id),
+    () => exit({ completed: false }),
+    leaveLabelOf(definition.id),
+  );
   const replay = openReplayPayGate(store, levelPlayKey(definition.id, stage));
   if (replay.tier === 'none') showToast(trp('noCoinsStart'));
   let closed = false;
@@ -138,7 +142,7 @@ function openLevelRun(
       replay.end();
       ui.unmount();
       saving.commit(result, replay.tier ?? (replay.half ? 'half' : 'full'));
-      announce(tl('backAtGate'));
+      announce(backAgainOf(definition.id));
     },
   };
 }

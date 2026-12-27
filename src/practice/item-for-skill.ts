@@ -11,6 +11,8 @@ import { arithmeticItemForSkill, isArithmeticSkill } from '../arithmetic/arithme
 import { dataItemForSkill, isDataSkill } from '../data/data-item-for-skill';
 import { fractionItemForSkill, isFractionSkill } from '../fractions/fraction-item-for-skill';
 import { geometryItemForSkill, isGeometrySkill } from '../geometry/geometry-item-for-skill';
+import { grade1ItemForSkill, isGrade1Skill } from '../grade1/grade1-item-for-skill';
+import { hasGrade1Picture } from '../grade1/pictures/grade1-picture-registry';
 import type { Rng } from '../learning/seeded-rng';
 import { type SkillFamily, skillEntry } from '../learning/skill-catalog';
 import type { SkillTier } from '../learning/skill-tiers';
@@ -51,6 +53,7 @@ export function itemForSkill(
   // Dev-only fixture (boost 2B): the step-kit e2e spec mounts it to drive the
   // order + match kinds. Never in production builds, never in the catalog.
   if (id === STEP_KIT_FIXTURE_ID && import.meta.env.MODE === 'test') return stepKitFixtureItem();
+  if (isGrade1Skill(id)) return grade1ItemForSkill(id, rng, tier);
   if (isReasoningSkill(id)) return reasoningItemForSkill(id, rng, tier);
   if (isGeometrySkill(id)) return geometryItemForSkill(id, rng, tier);
   if (isLengthSkill(id)) return lengthItemForSkill(id, rng, tier, undefined, options);
@@ -75,7 +78,8 @@ export function itemForSkill(
  */
 export function dialogRenderable(
   item: PracticeItem,
-  hasRenderer: (kind: string) => boolean = hasSceneRenderer,
+  hasRenderer: (kind: string) => boolean = (kind) =>
+    hasGrade1Picture(kind) || hasSceneRenderer(kind),
 ): boolean {
   return item.scene === undefined || hasRenderer(item.scene.kind);
 }

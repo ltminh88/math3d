@@ -4,7 +4,7 @@
 // mix. Tiers always come from the Leitner box, never from the stage number.
 import { mulFactsForTables } from '../../learning/curriculum-tables';
 import { type FactKey, parseFactKey } from '../../learning/fact-key';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   planReasoningRound,
   type ReasoningRoundPlan,
@@ -83,7 +83,7 @@ export function stageRoundType(
 /** The run's rounds for a stage: the host planner picks the facts over tables 3 and 4. */
 export function planFieldRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): FieldRun {
   const facts = learning.planSession(mulFactsForTables(definition.tables), definition.rounds);

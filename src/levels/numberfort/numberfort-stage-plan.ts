@@ -13,7 +13,7 @@
 import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
 import { skillTierOf } from '../../learning/skill-tiers';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 import { withBugChoiceRound } from './numberfort-bug-choice-slots';
 
@@ -166,7 +166,7 @@ export interface NumberfortRun {
 /** The numberfort's rounds for a stage: one generated item per skill, tier from its Leitner box. */
 export function planNumberfortRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): NumberfortRun {
   const stats = learning.stats();

@@ -18,11 +18,16 @@ import {
   compactV10ToImport,
   snapshotToCompactV10,
 } from './save-code-v10-payload';
+import {
+  compactHasMath1Stars,
+  compactV11ToImport,
+  snapshotToCompactV11,
+} from './save-code-v11-payload';
 
 /** A decoded code of a version that carries the whole snapshot (M3D2 and later). */
 export type ImportedSaveCode =
   | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
-  | { version: 8 | 9 | 10; data: SaveCodeImport; owner: SaveCodeOwner };
+  | { version: 8 | 9 | 10 | 11; data: SaveCodeImport; owner: SaveCodeOwner };
 
 const IMPORTERS: Record<string, (compact: unknown) => SaveCodeImport | null> = {
   '2': compactV2ToImport,
@@ -41,12 +46,14 @@ export function importCompactVersion(
   version: number,
   compact: unknown,
 ): ImportedSaveCode | null | undefined | 'version' {
-  if (version === 10) {
+  if (version === 10 || version === 11) {
     // A claimed M3D10 with no look-ex stars stays a version error: that rule
     // is what keeps the shipped "version 10 is rejected" tests green, since
-    // those hand-written codes carry no look-ex stars.
-    if (!compactHasLookExStars(compact)) return 'version';
-    const decoded = compactV10ToImport(compact);
+    // those hand-written codes carry no look-ex stars. The same holds for a
+    // claimed M3D11 with no math1 stars.
+    const hasStars = version === 10 ? compactHasLookExStars : compactHasMath1Stars;
+    if (!hasStars(compact)) return 'version';
+    const decoded = (version === 10 ? compactV10ToImport : compactV11ToImport)(compact);
     return decoded ? { version, ...decoded } : null;
   }
   if (version === 8 || version === 9) {
@@ -60,16 +67,18 @@ export function importCompactVersion(
 }
 
 /**
- * What export writes: M3D10 when look-ex has stars, else M3D9 when there is a
- * reward log to carry (stored entries or an old-style pending purchase), else
- * the exact M3D8.
+ * What export writes: M3D11 when grade-1 maths has stars, else M3D10 when
+ * look-ex has stars, else M3D9 when there is a reward log to carry (stored
+ * entries or an old-style pending purchase), else the exact M3D8.
  */
 export function currentSaveCodePayload(
   snapshot: GameSnapshot,
   audio: SaveCodeAudio,
-): { version: 8 | 9 | 10; compact: unknown } {
+): { version: 8 | 9 | 10 | 11; compact: unknown } {
   // Decide on the compact actually written, with the same check import
   // applies, so export can never write a code its own decoder refuses.
+  const withMath1 = snapshotToCompactV11(snapshot, audio);
+  if (compactHasMath1Stars(withMath1)) return { version: 11, compact: withMath1 };
   const compact = snapshotToCompactV10(snapshot, audio);
   if (compactHasLookExStars(compact)) return { version: 10, compact };
   return exportableRewardLog(snapshot).length > 0

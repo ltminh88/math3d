@@ -9,7 +9,7 @@
 // (as in every run) with word problems as the second reasoning format.
 import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   arrangeNoRepeat,
   buildCaveChambers,
@@ -92,7 +92,7 @@ export interface CaveRun {
  */
 export function planCaveRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): CaveRun {
   const stats = learning.stats();

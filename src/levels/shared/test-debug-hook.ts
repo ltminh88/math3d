@@ -7,8 +7,8 @@ import type { FactKey } from '../../learning/fact-key';
 import type { DeltaFact } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
+import { itemForSkill } from '../../practice/item-for-skill';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import { newId } from '../../store/new-id';
 import type { GameSnapshot } from '../../store/progress-repository';
 import { progressViewFromSnapshot } from '../../store/store-to-save-v1';
@@ -19,6 +19,7 @@ import { createStepCard } from '../../ui/kit/step-card';
 import { connectedStore, flushProgress } from '../../ui/progress-sync';
 import { renderProgress } from '../../ui/render-progress';
 import { openStickerBook, pendingEarningLines } from '../../ui/sticker-book';
+import { enterHomeLevel } from './level-entry';
 import { gateFrontPoint } from './level-gate-builder';
 import {
   currentGateStatus,
@@ -69,6 +70,8 @@ export interface TestGameHook {
    * book is empty — the gate and the map both refuse entry there.
    */
   enterLevel(levelId: string): Promise<EnterOutcome>;
+  /** Enters a stage of a level without a gate, as the page of the child it is for does. */
+  enterHomeLevel(levelId: string, stage: number): Promise<EnterOutcome>;
   snapshot(): GameSnapshot | undefined;
   /** `renderer.info.memory` (leak checks). */
   memory(): { geometries: number; textures: number };
@@ -139,7 +142,7 @@ function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedS
   // so it falls back to reasoning, which its verbatim keys need. The card
   // itself gets the same renderer, so the buttons carry the labels the hook
   // returns.
-  const render = renderPromptFor(familyOfSkill(skillId));
+  const render = wordsForSkill(skillId);
   const card = createStepCard(item, {
     render,
     onComplete: () => card.element.setAttribute('data-complete', 'true'),
@@ -181,6 +184,7 @@ export function installTestDebugHook(): void {
     },
     levelRunning: isLevelRunning,
     enterLevel: (levelId) => enterLevelFromMap(levelId),
+    enterHomeLevel,
     snapshot: () => connectedStore()?.getSnapshot(),
     memory: () => ({ ...getWorld().renderer.info.memory }),
     openStickerBook,

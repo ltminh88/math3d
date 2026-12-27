@@ -12,15 +12,10 @@ import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
 import { LAST_REASONING_RUNG, type ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
-import type { NumberfortPanel } from './numberfort-panel';
+import type { NumberfortPanel, StageWords } from './numberfort-panel';
+import type { NumberfortRoundHooks } from './numberfort-round-hooks';
 import { numberfortWrongText, openNumberfortRound } from './numberfort-round-presentation';
 import type { NumberfortStrings } from './numberfort-strings';
-
-export interface NumberfortRoundHooks {
-  /** Round `i` (0-based) is finished: reset the zoom for the next round. */
-  onRoundDone(i: number): void;
-  onLevelDone(earned: { xp: number; coins: number }, stars: number): void;
-}
 
 export class NumberfortRoundController {
   private idle = 0;
@@ -36,6 +31,8 @@ export class NumberfortRoundController {
     private readonly rounds: readonly ReasoningRoundPlan[],
     private readonly panel: NumberfortPanel,
     private readonly hooks: NumberfortRoundHooks,
+    /** Of a level that plays its own stages in the castle; absent = the castle's. */
+    private readonly stageWords?: StageWords,
   ) {}
 
   /** The round's step card (keys reach its buttons through it). */
@@ -87,12 +84,14 @@ export class NumberfortRoundController {
       total: this.total,
       previousCard: this.card,
       onAnswer: (event) => this.answer(event),
+      stageWords: this.stageWords,
     });
     this.flow = opened.flow;
     this.card = opened.card;
     this.picture = opened.picture;
     this.idle = 0;
     this.ctx.announce(opened.announcement);
+    this.hooks.onRoundShown?.(opened.card.element, plan);
   }
 
   private answer(event: StepAnswerEvent): void {
@@ -125,13 +124,17 @@ export class NumberfortRoundController {
     if (!result.outcome) {
       // A new step: its own hints from rung 1 (the last step's hint no longer applies).
       const text = this.cs(revealed ? 'revealed' : 'correctStep');
+      const next = this.hooks.nextStepAloud?.(event.stepIndex + 1) ?? '';
       this.panel.clearHint();
       this.panel.hint.disabled = false;
       this.panel.setFeedback(text, revealed ? 'gentle' : 'success');
       if (revealed) {
         this.ctx.audio.hint();
-        this.ctx.announce(text);
-      } else this.ctx.audio.tone(698, 0.12);
+        this.ctx.announce(next ? `${text} ${next}` : text);
+      } else {
+        this.ctx.audio.tone(698, 0.12);
+        if (next) this.ctx.announce(next);
+      }
       return;
     }
     this.finishRound(result.outcome.correct, result.outcome);
@@ -156,6 +159,7 @@ export class NumberfortRoundController {
     if (!flow || flow.done) return;
     const text = flow.takeHint();
     this.panel.showHint(flow.hint.rung, text);
+    this.picture?.hint?.(flow.hint.rung);
     this.panel.offerHint(false);
     // The last taught rung is shown: the button is spent until the next step.
     this.panel.hint.disabled = flow.hint.rung >= LAST_REASONING_RUNG;
@@ -173,6 +177,11 @@ export class NumberfortRoundController {
       this.card = null;
       this.hooks.onLevelDone(this.tally.earned(), this.tally.stars());
     } else this.startRound();
+  }
+
+  /** The child is at work without answering yet: the hint waits before it offers itself. */
+  stillBusy(): void {
+    this.idle = 0;
   }
 
   update(dt: number): void {

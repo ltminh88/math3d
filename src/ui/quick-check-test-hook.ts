@@ -2,8 +2,7 @@
 // screen and what the current item's steps expect, so a spec can solve it by
 // taps. Installed by the quick-check run behind `import.meta.env.MODE ===
 // 'test'`, removed with it. Mirrors daily-test-hook.ts.
-import { renderPromptFor } from '../practice/family-prompt-registry';
-import { familyOfSkill } from '../practice/item-for-skill';
+import { wordsForSkill } from '../practice/words-for-skill';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import type { DailyPlannedStep } from './daily-test-hook';
 import type { QuickCheckRunState } from './quick-check-run';
@@ -43,7 +42,7 @@ export function installQuickCheckTestHook(getRun: () => QuickCheckRunState | nul
     steps: () => {
       const r = getRun();
       if (!r?.plan) return null;
-      const render = renderPromptFor(familyOfSkill(r.plan.skillId));
+      const render = wordsForSkill(r.plan.skillId);
       return playableSteps(r.plan.item).map((step): DailyPlannedStep => {
         if (step.kind === 'number') return { kind: 'number', answer: step.answer };
         if (step.kind === 'verdict') return { kind: 'verdict', answer: step.answer };

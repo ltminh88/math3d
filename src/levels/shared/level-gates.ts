@@ -4,17 +4,14 @@
 // its level is not shipped yet, or enters the level through the level host.
 
 import type { LevelGate } from '../../config/level-gate-config';
-import { reloadForNewBuild } from '../../core/stale-build-reload';
 import { levelAllowed } from '../../learning/content-access';
 import { activeLearner } from '../../ui/active-learner';
-import { th } from '../../ui/english/english-home-strings';
-import { gameState } from '../../ui/game-state';
 import { byId } from '../../ui/icons';
-import { connectedStore } from '../../ui/progress-sync';
 import { showToast } from '../../ui/toast-and-persist';
 import { buildExpansionWorld } from '../../world/expansion-world-builder';
 import type { WorldBuildContext } from '../../world/world-build-context';
 import type { WorldPublicApi } from '../../world/world-public-api';
+import { enterLevel, enterRequestedStage, setUpLevelHost } from './level-entry';
 import { buildLevelGate, type LevelGateView } from './level-gate-builder';
 import {
   currentGateStatus,
@@ -23,13 +20,10 @@ import {
   interactLabel,
   lockedToast,
 } from './level-gate-status';
-import { type EnterOutcome, LevelHost } from './level-host';
-import { createLevelHostPorts } from './level-host-ports';
+import type { EnterOutcome } from './level-host';
 import { tl } from './level-host-strings';
 import type { GateStatus } from './level-progression';
 import { levelDefinition } from './level-registry';
-import { clearRequestedStage, requestStage } from './level-stage-override';
-import { blockedEntryHint } from './stage-entry-block';
 import { visibleLevelGates } from './visible-level-gates';
 import './level-host.css';
 import './level-toast-and-reward-pop.css';
@@ -41,6 +35,7 @@ import './math-panel-phone-upright.css';
 import './math-panel-phone-upright-pictures.css';
 import './math-panel-phone-upright-plain.css';
 import './math-panel-phone-upright-low.css';
+import './math-panel-phone-upright-low-rounds.css';
 import './math-panel-phone-upright-forest.css';
 import './math-panel-phone-upright-field.css';
 import './math-panel-landscape.css';
@@ -81,36 +76,9 @@ interface GateEntry {
 }
 
 const gates: GateEntry[] = [];
-let host: LevelHost | undefined;
 
+export { isLevelRunning } from './level-entry';
 export { currentGateStatus, gateName, gateStateText };
-
-/** A level is loading or running: world keys, map and settings stay out of its way. */
-export const isLevelRunning = (): boolean => host?.running ?? false;
-
-async function enterGate(gate: LevelGate, stage?: number): Promise<EnterOutcome> {
-  if (!levelAllowed(activeLearner(), gate.levelId)) {
-    showToast(th('notOpenYet'));
-    return 'failed';
-  }
-  const definition = levelDefinition(gate.levelId);
-  const store = connectedStore();
-  if (!definition || !host || !store) {
-    showToast(tl('loadFailed'));
-    return 'failed';
-  }
-  const blocked = blockedEntryHint(definition, store.getSnapshot().levelProgress, stage);
-  if (blocked) {
-    showToast(blocked);
-    return 'failed';
-  }
-  gameState.audio.unlock();
-  const outcome = await host.enter(definition);
-  // A tab older than the last deploy: reload onto the new build (progress is already saved).
-  if (outcome === 'stale' && reloadForNewBuild()) showToast(tl('reloadingNewBuild'));
-  else if (outcome === 'stale' || outcome === 'failed') showToast(tl('loadFailed'));
-  return outcome;
-}
 
 /**
  * Enters a level from the map panel — the next stage, or one completed stage to replay.
@@ -128,16 +96,11 @@ async function enterGate(gate: LevelGate, stage?: number): Promise<EnterOutcome>
  */
 export async function enterLevelFromMap(levelId: string, stage?: number): Promise<EnterOutcome> {
   const gate = visibleLevelGates().find((g) => g.levelId === levelId);
-  const definition = levelDefinition(levelId);
-  if (!gate || !definition || !host || !connectedStore()) {
-    showToast(tl('loadFailed'));
-    return 'failed';
-  }
-  if (stage !== undefined) requestStage(levelId, stage);
-  const outcome = await enterGate(gate, stage);
-  // A run that never started must not leave a stale stage armed for a later entry.
-  if (outcome !== 'entered') clearRequestedStage();
-  return outcome;
+  return enterRequestedStage(
+    gate && levelDefinition(levelId),
+    levelAllowed(activeLearner(), levelId),
+    stage,
+  );
 }
 
 function useGate(gate: LevelGate, world: WorldPublicApi): void {
@@ -148,7 +111,7 @@ function useGate(gate: LevelGate, world: WorldPublicApi): void {
   } else if (status === 'coming-soon') {
     showToast(tl('comingSoonToast'));
   } else {
-    void enterGate(gate);
+    void enterLevel(levelDefinition(gate.levelId), levelAllowed(activeLearner(), gate.levelId));
   }
 }
 
@@ -176,7 +139,7 @@ export function refreshLevelGates(): void {
 
 /** Builds the gates into the world (once, after the world is built) and sets up the host. */
 export function initLevelGates(world: WorldPublicApi & WorldBuildContext): void {
-  host = new LevelHost(createLevelHostPorts(world));
+  setUpLevelHost(world);
   for (const gate of visibleLevelGates()) {
     const entry: GateEntry = { gate, view: buildLevelGate(world, gate), rendered: '' };
     gates.push(entry);

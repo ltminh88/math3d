@@ -114,7 +114,9 @@ describe('every level', () => {
 
   it('is among those looked at', () => {
     expect(celebrations.map(({ file }) => file.split('/')[0]).sort()).toEqual(
-      'cave city field forest garden market numberfort shared tower valley workshop'.split(' '),
+      'cave city field forest garden market math1 numberfort shared tower valley workshop'.split(
+        ' ',
+      ),
     );
   });
 });

@@ -4,11 +4,11 @@
 // never block: their next stage is what the child plays today, locked or not.
 import { tl } from './level-host-strings';
 import { nextStage, type StageLevels, stageStatus, stagesCompleted } from './level-stages';
-import type { LevelDefinition } from './level-types';
+import type { PlayableLevel } from './level-types';
 import { stageProgressFor } from './stage-progress-for';
 
 export function blockedEntryHint(
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   levels: StageLevels,
   requested?: number,
 ): string | null {
@@ -23,7 +23,7 @@ export function blockedEntryHint(
  * The gate label's tail after its state: "Chặng n/m" for the stage the gate opens, the lock
  * hint when no stage is open, nothing for a one-stage level or when every stage is done.
  */
-export function gateStageSuffix(definition: LevelDefinition, levels: StageLevels): string | null {
+export function gateStageSuffix(definition: PlayableLevel, levels: StageLevels): string | null {
   if (definition.stages <= 1) return null;
   const progress = stageProgressFor(definition, levels);
   if (stagesCompleted(progress) >= definition.stages) return null;

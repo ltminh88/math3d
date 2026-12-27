@@ -17,6 +17,11 @@ export function dailySpeaker(): DailySpeaker {
   return speaker;
 }
 
+/** Ends what the last question was saying: the next one may be read aloud by another voice. */
+export function hushDailySpeaker(): void {
+  speaker?.stop();
+}
+
 /** Disposes the run's speaker and resets the per-run flags. */
 export function disposeDailySpeaker(): void {
   speaker?.dispose();

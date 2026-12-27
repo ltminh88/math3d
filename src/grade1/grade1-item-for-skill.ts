@@ -1,0 +1,20 @@
+// One question of a grade-1 skill.
+import type { Rng } from '../learning/seeded-rng';
+import type { SkillTier } from '../learning/skill-tiers';
+import type { Grade1Generator, Grade1Item } from './grade1-item';
+import { NUMBERS_TO_TEN_GENERATORS } from './numbers-to-ten/numbers-to-ten-generators';
+import { WITHIN_TEN_GENERATORS } from './within-ten/within-ten-generators';
+
+const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
+  ...NUMBERS_TO_TEN_GENERATORS,
+  ...WITHIN_TEN_GENERATORS,
+};
+
+export const isGrade1Skill = (id: string): boolean => Object.hasOwn(GENERATORS, id);
+
+/** Pure and deterministic for a seeded `rng`; throws only for a skill that is not of grade 1. */
+export function grade1ItemForSkill(id: string, rng: Rng, tier: SkillTier): Grade1Item {
+  const generate = isGrade1Skill(id) ? GENERATORS[id] : undefined;
+  if (!generate) throw new Error(`grade 1: no generator for skill "${id}"`);
+  return generate(rng, tier);
+}

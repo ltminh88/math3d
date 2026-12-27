@@ -1,0 +1,31 @@
+// The words of grade-1 maths in the child's language: a question, an answer, a hint, the name of a
+// stage. A key lives in one table only: the shared one or the one of its block.
+import type { PromptRef } from '../reasoning/reasoning-types';
+import { thingNamedBy } from './countable-things';
+import { sharedGrade1Words } from './grade1-strings';
+import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
+import { withinTenWords } from './within-ten/within-ten-strings';
+
+export const GRADE1_WORD_TABLES = [sharedGrade1Words, numbersToTenWords, withinTenWords] as const;
+
+export const hasGrade1Words = (key: string): boolean =>
+  GRADE1_WORD_TABLES.some((table) => table.has(key));
+
+/** The text of a prompt; `t:<thing>` parameters become the thing's name. No key means no words. */
+export function renderGrade1Prompt({ key, params = {} }: PromptRef): string {
+  const shown = Object.fromEntries(
+    Object.entries(params).map(([name, value]) => [name, thingNamedBy(value) ?? value]),
+  );
+  return GRADE1_WORD_TABLES.find((table) => table.has(key))?.text(key, shown) ?? key;
+}
+
+/** What stands on the card of a stage. */
+export const grade1StageName = (stage: number): string =>
+  renderGrade1Prompt({ key: `stage${stage}` });
+
+/** What VLM says while the stage is played. */
+export const grade1StageGuide = (stage: number): string =>
+  renderGrade1Prompt({ key: `guide${stage}` });
+
+export const grade1BlockName = (block: number): string =>
+  renderGrade1Prompt({ key: `block${block}` });

@@ -44,6 +44,11 @@ export interface LevelDefinition {
   load(): Promise<LevelModule>;
 }
 
+/** What the host runs: a level behind a gate of the map, or one opened from a child's own page. */
+export type PlayableLevel = Omit<LevelDefinition, 'id' | 'regionId' | 'requires'> & {
+  readonly id: string;
+};
+
 /** What a level reports when it ends. Answers are recorded as they happen (`learning.record`). */
 export interface LevelResult {
   /** All rounds played: the level counts as completed (stars, completedAt, one-time bonus). */
@@ -84,7 +89,7 @@ export interface LevelInput {
 }
 
 export interface LevelContext {
-  readonly definition: LevelDefinition;
+  readonly definition: PlayableLevel;
   /** Stage of this run (1-based): the next uncompleted stage when the run opened. */
   readonly stage: number;
   /**

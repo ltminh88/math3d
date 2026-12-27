@@ -5,7 +5,7 @@
 // its config, so the 7th-stage contingency (phase 00) is one more table row plus strings.
 import { mulFactsForTables } from '../../learning/curriculum-tables';
 import { type FactKey, parseFactKey } from '../../learning/fact-key';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   planReasoningRound,
   type ReasoningRoundPlan,
@@ -95,7 +95,7 @@ export function stageRoundKind(
 /** The run's rounds for a stage: the host planner picks the facts over tables 6-9. */
 export function planCityRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): CityRun {
   const stats = learning.stats();

@@ -12,6 +12,12 @@ export interface NumberfortPanelHandlers {
   onNext(): void;
 }
 
+/** What stands over a stage's questions, and what VLM says while it is played. */
+export interface StageWords {
+  readonly title: string;
+  readonly guide: string;
+}
+
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;

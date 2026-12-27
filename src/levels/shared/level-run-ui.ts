@@ -12,7 +12,11 @@ export interface LevelRunUi {
 }
 
 /** Mounts the overlay over the world canvas; `onLeave` ends the run as not completed. */
-export function mountLevelRunUi(title: string, onLeave: () => void): LevelRunUi {
+export function mountLevelRunUi(
+  title: string,
+  onLeave: () => void,
+  leaveLabel = tl('leave'),
+): LevelRunUi {
   const shell = byId('world').parentElement as HTMLElement;
   const canvas = byId('world');
   const hud = byId('hud');
@@ -27,7 +31,7 @@ export function mountLevelRunUi(title: string, onLeave: () => void): LevelRunUi 
   leave.type = 'button';
   leave.className = 'tool-button level-leave';
   leave.innerHTML = `${icon('close')}<span></span>`;
-  (leave.lastElementChild as HTMLElement).textContent = tl('leave');
+  (leave.lastElementChild as HTMLElement).textContent = leaveLabel;
   leave.addEventListener('click', onLeave);
   root.append(leave);
   shell.append(root);

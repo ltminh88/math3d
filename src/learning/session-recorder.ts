@@ -1,7 +1,11 @@
+import { countingMs } from '../grade1/counting-time';
+import { sumAsked } from '../grade1/grade1-item';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import type { Misconception, ReasoningItem } from '../reasoning/reasoning-types';
+import { rememberSum } from './asked-sums';
 import type { FactKey } from './fact-key';
+import { localStateOf } from './fact-local-state';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
 import { rememberSeen } from './recent-items';
@@ -102,9 +106,9 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       const wrongs: readonly WrongAttempt[] = !o.correct && derived.length === 0 ? [{}] : derived;
       const attempts = wrongs.length + (o.correct ? 1 : 0);
       const perAttemptMs = o.ms / attempts;
-      // The box/fluent thresholds scale by the item's step count (R213).
-      // Outcomes without an item (quiz questions, table facts) stay at 1
-      // step, so their 8 s / 3 s thresholds do not change.
+      // The box/fluent thresholds scale by the item's step count (R213) and grow by
+      // the time its things take to count. Outcomes without an item (quiz questions,
+      // table facts) stay at 1 step, so their 8 s / 3 s thresholds do not change.
       const steps = o.item ? Math.max(1, playableSteps(o.item).length) : 1;
       const at = opts.now();
       const entry = facts[o.factKey] ?? { a: 0, c: 0, ms: 0, box: stat.box, seenAt: at };
@@ -117,6 +121,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           usedHint: o.usedHint,
           ms: perAttemptMs,
           steps,
+          countingMs: o.item && countingMs(o.item),
           wrongAnswer: wrong?.wrongAnswer,
           sessionNo: opts.sessionNo,
           at,
@@ -148,7 +153,10 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       };
       // Recording "seen" is not an attempt: it runs after the attempt/bug
       // logic for every outcome and touches nothing else (R79 unchanged).
-      if (o.item !== undefined) stat = rememberSeen(stat, itemFingerprint(o.item), o.factKey);
+      if (o.item !== undefined) {
+        stat = rememberSeen(stat, itemFingerprint(o.item), o.factKey);
+        stat = rememberSum(stat, sumAsked(o.item), o);
+      }
       if (o.seenFingerprint !== undefined) stat = rememberSeen(stat, o.seenFingerprint, o.factKey);
 
       entry.box = stat.box;
@@ -180,16 +188,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
         ...(eCoins > 0 ? { eCoins } : {}),
       };
       const local: Record<FactKey, FactLocalState> = {};
-      for (const [key, s] of working)
-        local[key] = {
-          streak: s.streak,
-          fluent: s.fluent,
-          errs: s.errs,
-          bugs: s.bugs,
-          recent: s.recent,
-          recentCount: s.recentCount,
-          seen: s.seen,
-        };
+      for (const [key, stat] of working) local[key] = localStateOf(stat);
       const bonusPolicy = runBonusOf(policies);
       return bonusPolicy === 'full' ? { delta, local } : { delta, local, bonusPolicy };
     },

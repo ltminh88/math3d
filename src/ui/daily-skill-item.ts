@@ -2,11 +2,10 @@
 // same step/hint flow as the levels (ReasoningRoundFlow), so steps and hints behave exactly
 // as the child knows them. A solved item pays +5 coins, no XP; a revealed one pays nothing.
 
-import { skillKey } from '../learning/fact-key';
+import { isGrade1Skill } from '../grade1/grade1-item-for-skill';
+import { questionAloud, stepAloud } from '../grade1/question-aloud';
 import { dailyRewardPopText } from '../learning/scoring';
-import type { Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
-import { skillTierOf } from '../learning/skill-tiers';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import { trr } from '../levels/shared/reasoning-round-strings';
@@ -16,9 +15,7 @@ import {
   plainWrongSentence,
   wrongAnswerFeedback,
 } from '../levels/shared/wrong-answer-feedback';
-import { renderPromptFor } from '../practice/family-prompt-registry';
-import { familyOfSkill } from '../practice/item-for-skill';
-import { drawRunItem } from '../practice/run-item-draw';
+import { wordsForSkill } from '../practice/words-for-skill';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
 import '../styles/dialog-scene-numbers.css';
@@ -32,7 +29,10 @@ import { gameState } from './game-state';
 import { byId } from './icons';
 import { announce } from './kit/aria-announcer';
 import { setExpressionText } from './kit/expression-spans';
+import { mountQuestionSpeaker } from './kit/question-speaker';
 import { createStepCard } from './kit/step-card';
+
+export { skillPlan } from './skill-item-plan';
 
 export interface DailySkillCallbacks {
   /** The item is finished (solved or revealed): record it and pay the per-answer coins. */
@@ -41,29 +41,6 @@ export interface DailySkillCallbacks {
   onNext(): void;
   /** The child left mid-item (unfinished: nothing is recorded for it). */
   onLeave(): void;
-}
-
-/**
- * The step-kit's plan for one learned skill: its tier comes from the Leitner box.
- * Draws fresh (anti-repeat Phase 3): the candidate avoids
- * the skill's `seen` list, the previous run of this lesson / daily, and the
- * fingerprints already shown this run (drawRunItem).
- */
-export function skillPlan(
-  skillId: string,
-  box: number,
-  rng: Rng,
-  seen: readonly number[] = [],
-  shownThisRun: readonly number[] = [],
-  previousRun: readonly number[] = [],
-): ReasoningRoundPlan {
-  const tier = skillTierOf({ box });
-  return {
-    skillId,
-    tier,
-    factKey: skillKey(skillId),
-    item: drawRunItem(skillId, rng, tier, seen, previousRun, shownThisRun),
-  };
 }
 
 /** Body HTML for the item: an already-counted note, the badge, the scene picture host, and the step-card host. */
@@ -95,10 +72,14 @@ export function mountSkillItem(
   const hintButton = root.querySelector('.daily-hint') as HTMLButtonElement;
   const nextButton = root.querySelector('.daily-next') as HTMLButtonElement;
   const leaveButton = root.querySelector('.daily-leave') as HTMLButtonElement;
-  const say = (text: string, tone: 'success' | 'gentle' | '') => {
+  /** A grade-1 child hears the remark too, praise aside, and then what the next step asks. */
+  const say = (text: string, tone: 'success' | 'gentle' | '', nextStep?: number) => {
     setExpressionText(feedbackEl, text);
     feedbackEl.className = `feedback ${tone}`.trim();
     announce(text);
+    if (!speaker) return;
+    const asked = nextStep === undefined ? '' : stepAloud(plan.item, nextStep);
+    speaker.say(tone === 'success' ? asked : `${text} ${asked}`);
   };
 
   /** A new step: the hint on show spoke of the last one, so it goes; the button is back. */
@@ -137,10 +118,9 @@ export function mountSkillItem(
     nextButton.focus({ preventScroll: true });
   };
 
-  // The step card renders the item's story/steps through its family's prompt
-  // renderer from the registry (reasoning by default). Without this, prompts
-  // show as raw keys ("reasoning.rulerCm", "numbers.askNumber").
-  const render = renderPromptFor(familyOfSkill(plan.skillId));
+  // The step card renders the item's story/steps in the skill's own words. Without this,
+  // prompts show as raw keys ("reasoning.rulerCm", "numbers.askNumber").
+  const render = wordsForSkill(plan.skillId);
   const card = createStepCard(plan.item, {
     render,
     onAnswer: (event) => {
@@ -148,7 +128,7 @@ export function mountSkillItem(
       if (result.verdict === 'step') {
         picture.after(event.stepIndex + 1);
         clearHint();
-        say(trr('stepRight'), 'success');
+        say(trr('stepRight'), 'success', event.stepIndex + 1);
         gameState.audio.tone(698, 0.12);
       } else if (result.verdict === 'wrong') {
         // R35: a per-skill explanation when the mistake is recognised; otherwise the
@@ -171,7 +151,7 @@ export function mountSkillItem(
         card.reveal();
         picture.after(event.stepIndex + 1);
         clearHint();
-        say(trr('revealed'), 'gentle');
+        say(trr('revealed'), 'gentle', event.stepIndex + 1);
         gameState.audio.hint();
       }
     },
@@ -179,6 +159,14 @@ export function mountSkillItem(
     signal,
   });
   stepsHost.append(card.element);
+  const forGrade1 = isGrade1Skill(plan.skillId);
+  if (forGrade1) stepsHost.classList.add('daily-steps--grade1');
+  const speaker = forGrade1
+    ? mountQuestionSpeaker(card.element, {
+        question: () => questionAloud(plan.item, card.currentStep()),
+        signal,
+      })
+    : null;
   const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
   if (story) picture.caption(story);
 
@@ -186,15 +174,25 @@ export function mountSkillItem(
     if (!flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
+    picture.hint?.(flow.hint.rung);
     dropHintOffer(feedbackEl);
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;
     gameState.audio.hint();
     announce(hintArea.textContent);
+    speaker?.say(hintArea.textContent);
   };
   hintButton.addEventListener('click', hint);
-  nextButton.addEventListener('click', () => cb.onNext());
+  nextButton.addEventListener('click', () => {
+    speaker?.stop(); // The results come up while the last question is still mounted.
+    cb.onNext();
+  });
   leaveButton.addEventListener('click', () => cb.onLeave());
-  announce(`${trr('badge')} ${story?.textContent ?? ''}`);
-  return { destroy: () => card.destroy() };
+  announce(`${forGrade1 ? '' : trr('badge')} ${story?.textContent ?? ''}`.trim());
+  return {
+    destroy: () => {
+      speaker?.stop();
+      card.destroy();
+    },
+  };
 }

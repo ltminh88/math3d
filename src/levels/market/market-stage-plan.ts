@@ -13,7 +13,7 @@ import type { FactStat } from '../../learning/learning-types';
 import { skillTierOf } from '../../learning/skill-tiers';
 import { MONEY_SKILLS } from '../../money/money-item-for-skill';
 import { TIME_SKILLS } from '../../time/time-item-for-skill';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 
 /** Rounds per market run. */
@@ -119,7 +119,7 @@ export interface MarketRun {
 /** The market's rounds for a stage: one generated item per skill, tier from its Leitner box. */
 export function planMarketRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): MarketRun {
   const stats = learning.stats();

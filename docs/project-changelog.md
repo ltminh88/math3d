@@ -1,5 +1,39 @@
 # Project changelog
 
+## 2026-12-28 — The ground for grade-1 maths (nothing to see yet)
+
+- Everything the stages of grade-1 maths will stand on is in the game, with one sample stage and the
+  three stages that ask sums within ten without a picture. No child sees them: a stage opens only
+  once its questions have been read through.
+- The younger child's page will have two large tabs, English and maths. A maths stage is played in
+  the number castle on a card with large pictures and answers, and comes back to its tab with its
+  stars and coins.
+- A loudspeaker reads each question, its hints and what was wrong with an answer, for a child who
+  cannot read yet. It uses a voice of the device itself; where there is none, there is no button.
+  Parents can switch it off and try the voice in the settings.
+- Daily practice will ask up to 7 questions of grade-1 maths among its 15 and give a child 1.5
+  seconds more for each thing to touch while counting. Save codes carry the stars of the new
+  stages; codes of today are written and read as before.
+- Sums within ten are remembered one by one on the device: a sum that went wrong comes back in one of
+  the next two runs, and a child who gets them right meets 65 or all 66 of them in 21 runs.
+- In daily practice a word that is still being said stops when the next question comes up. It used
+  to go on into that question.
+
+## 2026-12-28 — First sounds are asked by ear
+
+- The question "which of these begin with this sound?" went by spelling. "Eleven" and "eraser" were
+  right answers for the e of "egg", "onion" and "one" for the o of "octopus", and "unicorn" counted
+  as wrong beside the y of "yellow". In the 34 stages that ask it 283 of 6,800 boards taught a wrong
+  sound; none does now. The boards that taught none stay as they were.
+
+## 2026-12-28 — The workshop's pictures on small upright phones, settings in half an iPad
+
+- At 375×553 and 320×568 the scale, the jug, the squares and the ladder of lengths lay up to 22 px
+  over the question. They keep clear of it now; answers with two weights or two jugs stand two to a
+  row there.
+- Settings and the sticker book fit an iPad's half screen (about 500–700 × 600–760) without
+  scrolling. They were 52 and 36 px too high.
+
 ## 2026-12-27 — The big map on small phones held sideways and on upright iPads
 
 - There the panel under the map scrolled its place's name and "Vào chơi" away, so a child saw rows of

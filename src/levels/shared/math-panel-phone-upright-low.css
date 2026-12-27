@@ -119,7 +119,7 @@
           .workshop-board,
           .workshop-fence,
           .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
-          :is(.workshop-area, .workshop-thermometers)
+          :is(.workshop-area, .workshop-thermometers, .workshop-balance, .workshop-jug)
         ) {
         min-height: 42px;
       }
@@ -128,6 +128,15 @@
       }
       & .workshop-board-host:has(.workshop-fence) {
         min-height: 126px;
+      }
+      /* Balance and jug keep their 72px picture floor below, so their host
+         stands that tall too; the ladder's board does not shrink at all
+         (ruler station, below), so its host covers the whole 88px ladder. */
+      & .workshop-board-host:has(.workshop-balance, .workshop-jug) {
+        min-height: 74px;
+      }
+      & .workshop-board-host:has(.dialog-scene) {
+        min-height: 92px;
       }
       &
         :is(
@@ -153,46 +162,5 @@
         flex: none;
       }
     }
-  }
-}
-
-/* Reasoning rounds on the same very low frames: the eyebrow and badge go,
-   title and story step down a size, and the pad display closes up. */
-@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer .reasoning-round {
-    padding-block: 4px;
-    & :is(.reasoning-round__eyebrow, .reasoning-round__badge) {
-      display: none;
-    }
-    & .reasoning-round__title {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.2;
-    }
-    & .kit-step-card__story {
-      font-size: 16px;
-      line-height: 1.3;
-    }
-    & .kit-pad__display {
-      display: block;
-      min-height: 24px;
-      line-height: 24px;
-    }
-    & .reasoning-round__hint-area {
-      margin: 0;
-    }
-    & .feedback {
-      margin-top: 2px;
-    }
-  }
-}
-
-@media (max-height: 600px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  /* Cave and workshop sheets may grow to just under the guide card. */
-  .level-layer :is(.cave-panel.cave-panel, .workshop-panel.workshop-panel) {
-    max-height: calc(100% - 84px);
-  }
-  .level-layer :is(.cave-panel, .workshop-panel) :is(.feedback, .hint-area) {
-    margin-block: 0;
   }
 }

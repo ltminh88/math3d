@@ -31,5 +31,6 @@ export function mergeFactStat(
     recent: local?.recent ?? prev.recent,
     recentCount: local?.recentCount ?? prev.recentCount,
     seen: local?.seen ?? prev.seen,
+    sums: local?.sums ?? prev.sums,
   };
 }

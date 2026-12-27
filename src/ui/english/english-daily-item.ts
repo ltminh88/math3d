@@ -20,6 +20,7 @@ import {
   dailySpeaker,
   dailyWidgetSpeech,
   disposeDailySpeaker,
+  hushDailySpeaker,
   takeMutedPrompt,
 } from './english-daily-speaker';
 import { setEnglishRunLive } from './english-run';
@@ -141,6 +142,7 @@ export function mountEnglishDailyItem(opts: {
     fingerprint,
     destroy: () => {
       widget?.destroy();
+      hushDailySpeaker();
       clearLive();
     },
   };

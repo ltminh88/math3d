@@ -1,0 +1,60 @@
+/* The grade-1 child's settings have one row more than the others, the switch for reading aloud with
+   the button to try the voice. They still open without scrolling where the others do: the switches
+   stand closer (each can be tapped 9 px above and below its drawing, touch-hit-areas.css), and on
+   low iPads the two last buttons share a line. */
+@media (max-height: 860px) {
+  #dialog:has(.settings-question-voice) .settings-row {
+    padding-block: 9px;
+  }
+}
+@media (min-width: 701px) and (min-height: 600px) and (max-height: 860px) {
+  #dialog:has(.settings-question-voice) {
+    padding-block: 26px;
+  }
+  #dialog-content:has(.settings-question-voice) > .text-button {
+    display: inline-flex;
+    width: 50%;
+    vertical-align: top;
+  }
+}
+#dialog .settings-row.settings-question-voice {
+  gap: 12px;
+  padding-block: 6px;
+}
+.settings-question-voice > span {
+  flex: 1;
+}
+.settings-question-voice > .switch {
+  flex: none;
+}
+#try-voice {
+  position: relative;
+  gap: 8px;
+  min-height: 45px;
+  padding: 8px 14px;
+}
+.settings-voice-note:not(:empty) {
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+/* On phones the button has a line of its own, clear of the taps of the switch above it. */
+@media (max-width: 600px) {
+  #dialog .settings-row.settings-question-voice {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-block: 9px 10px;
+  }
+  #try-voice {
+    order: 1;
+    flex: 1 1 100%;
+  }
+}
+/* On iPads a finger reaches it over the whole height of its row. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #try-voice::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+}

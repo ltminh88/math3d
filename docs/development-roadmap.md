@@ -70,7 +70,18 @@ made for them were checked by machine; nobody has listened to them yet.
 ## Maths for the grade-1 child
 
 Plan: `plans/261227-1200-grade1-maths/` (#455): six blocks, 29 stages, things to count by touch,
-questions read aloud. It waits for the author's approval; no code before that.
+questions read aloud. Approved by the author on 2026-12-27.
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | The level, the second tab, the loudspeaker, daily practice, save code; one sample stage | done |
+| 2–3 | Things to count by touch; stages 1–6, numbers to 10 | next |
+| 4 | Stages 7–12, adding and taking away within 10 | 8, 10 and 11 written; 7, 9 and 12 after phase 2 |
+| 5 | Every question read through and measured, then the first two blocks open | after phases 3 and 4 |
+| 6–7 | Numbers to 100, shapes, length and time | later |
+
+No child sees any of it before phase 5: a stage opens only once it is listed in
+`GRADE1_READY_STAGES`.
 
 ## Toán 3 KNTT: đủ dạng bài (math)
 

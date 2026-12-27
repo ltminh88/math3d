@@ -4,7 +4,7 @@
 // always come from the Leitner box, never from the stage number. The plan maps stage to
 // its config, so the 7th-stage contingency (phase 00) is one more table row plus strings.
 import type { FactKey } from '../../learning/fact-key';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   planReasoningRound,
   type ReasoningRoundPlan,
@@ -56,7 +56,7 @@ export function stageForcedFormat(stage: number): TowerFormat | undefined {
 /** The run's floors for a stage: the host planner picks the facts over tables 2-9. */
 export function planTowerRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): TowerRun {
   const stats = learning.stats();

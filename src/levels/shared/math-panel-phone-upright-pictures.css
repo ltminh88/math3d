@@ -17,9 +17,9 @@
       .market-panel,
       .numberfort-panel
     ) {
-    /* Picture hosts may shrink to the floor; naming the workshop area and
-       thermometers matters, because a squeezed host with a fixed picture
-       inside is what used to spill over the story. */
+    /* Picture hosts may shrink to the floor; naming every workshop drawing
+       matters, because a squeezed host with a fixed picture inside is what
+       used to spill over the story. */
     &
       :is(
         .market-scene,
@@ -28,7 +28,7 @@
         .workshop-board,
         .workshop-fence,
         .workshop-board-host:has(.workshop-fence, .workshop-svg, .dialog-scene),
-        :is(.workshop-area, .workshop-thermometers)
+        :is(.workshop-area, .workshop-thermometers, .workshop-balance, .workshop-jug)
       ) {
       flex: 0 1 auto;
       display: flex;
@@ -142,6 +142,15 @@
   /* Low frames: the last few pixels come from margins and the clock face,
      never from text or picture labels. */
   @media (max-height: 700px) {
+    /* Choosing two weights or two jugs: the answers are short measures, so
+       they stand two to a row and the balance or jug keeps its height
+       instead of lying on the story. Sentence answers keep a row each. */
+    .level-layer
+      .workshop-panel.workshop-panel:has(.workshop-balance, .workshop-jug)
+      .kit-multi:not(.kit-multi--short)
+      .kit-multi__option {
+      flex: 1 1 40%;
+    }
     .level-layer :is(.workshop-panel, .market-panel) {
       & :is(.workshop-unit, .workshop-walk) {
         margin-block: 0;

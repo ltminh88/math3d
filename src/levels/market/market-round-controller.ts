@@ -6,8 +6,7 @@
 
 import { shouldOfferHint } from '../../learning/hint-ladder';
 import type { QuestionOutcome } from '../../learning/session-recorder';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill } from '../../practice/item-for-skill';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import { renderScene } from '../../ui/dialog-scenes/dialog-scene-registry';
 import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
 import { createLevelRunTally } from '../shared/level-run-tally';
@@ -99,7 +98,7 @@ export class MarketRoundController {
       const svg = renderScene(scene);
       if (svg) this.panel.sceneHost.append(svg);
     }
-    const render = renderPromptFor(familyOfSkill(plan.skillId));
+    const render = wordsForSkill(plan.skillId);
     this.card = createStepCard(plan.item, {
       onAnswer: (event) => this.answer(event),
       onComplete: () => {},

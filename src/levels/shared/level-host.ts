@@ -7,7 +7,7 @@ import { SceneDisposer } from '../../core/scene-disposer';
 import { isStaleChunkError } from '../../core/stale-build-reload';
 import { getLevelExitTarget, runLevelExitTarget } from './level-exit-target';
 import { disposeSceneTextures } from './level-host-textures';
-import type { LevelContext, LevelDefinition, LevelResult, LevelSession } from './level-types';
+import type { LevelContext, LevelResult, LevelSession, PlayableLevel } from './level-types';
 
 /** Largest simulated level step, same as the world's (a hitch never jumps the simulation). */
 export const LEVEL_MAX_FRAME_DELTA = 0.05;
@@ -37,7 +37,7 @@ export interface LevelHostPorts {
   /** True while a finger is down or just lifted: the draw must not be skipped then. */
   touchNeedsFrame?(nowMs: number): boolean;
   openRun(
-    definition: LevelDefinition,
+    definition: PlayableLevel,
     disposer: SceneDisposer,
     exit: (result: LevelResult) => void,
   ): LevelRun;
@@ -66,10 +66,10 @@ export class LevelHost {
     return this.busy;
   }
 
-  async enter(definition: LevelDefinition): Promise<EnterOutcome> {
+  async enter(definition: PlayableLevel): Promise<EnterOutcome> {
     if (this.busy) return 'busy';
     this.busy = true;
-    let module: Awaited<ReturnType<LevelDefinition['load']>>;
+    let module: Awaited<ReturnType<PlayableLevel['load']>>;
     try {
       module = await definition.load();
     } catch (error) {

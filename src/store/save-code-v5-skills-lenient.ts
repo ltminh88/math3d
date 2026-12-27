@@ -6,7 +6,10 @@ import type { FactStat } from '../learning/learning-types';
 import { isSkillId } from '../learning/skill-catalog';
 import { parseSkillTuple } from './save-code-v3-skills';
 
-/** Cap on skill tuples in one code (the catalog is ~40 today, ~140 after all families). */
+/**
+ * Cap on skill tuples in one code: 270 skills of grade 3 and English today, plus the grade-1
+ * list. A full code with all of them is ~50 KB of the 64 KB limit (save-code-v11.test.ts).
+ */
 export const MAX_SKILL_TUPLES = 512;
 
 /**

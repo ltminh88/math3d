@@ -1,0 +1,164 @@
+/* The question of grade-1 maths. For a child of six the picture, the words and the answers come
+   first and the castle is only the place it happens in, so this card is laid out by itself: the
+   castle's own is fitted to the longer questions of older children. What stands on it is alike on
+   every screen: picture, question, answers, then the hint and what VLM says to an answer. The rows
+   under the answers keep their room while they are empty, so the answers stay under the finger.
+   Here: upright tablets, and tablets and computers held sideways. Phones have a sheet of their own
+   (math1-panel-phones.css), the letters and buttons too (math1-panel-parts.css). */
+.level-layer .math1-panel {
+  /* Letters of the question, digits on the answers, height of an answer and of a number key. */
+  --g1-letters: 28px;
+  --g1-digits: 36px;
+  --g1-answer: 88px;
+  --g1-key: 68px;
+  --g1-keys: 6;
+  position: absolute;
+  top: clamp(132px, calc(100% - 800px), 430px);
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  display: grid;
+  grid-template:
+    "title title" min-content
+    "picture picture" minmax(min-content, 1fr)
+    "story story" min-content
+    "answers answers" min-content
+    "ask said" minmax(56px, auto)
+    "below below" minmax(82px, auto) / auto minmax(0, 1fr);
+  gap: 12px;
+  overflow: auto;
+  padding: 18px 22px 20px;
+  border-radius: var(--radius-lg);
+  background: #fffdf4f2;
+
+  & > .numberfort-hint,
+  & > .numberfort-next {
+    grid-area: below;
+  }
+}
+/* A question in words alone is as high as it needs to be (phones have rows of their own). */
+@media (min-width: 701px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:not(:has(> .numberfort-scene > svg)) {
+    top: auto;
+    max-height: calc(100% - 148px);
+    grid-template-rows: min-content 0 min-content min-content minmax(56px, auto) minmax(82px, auto);
+  }
+}
+
+/* Wider than high: the picture and what is asked at the left, the answers at the right. */
+@media (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel {
+    --g1-letters: 26px;
+    --g1-key: 62px;
+    --g1-keys: 3;
+    --g1-flow: row;
+    --g1-tile: 40%;
+    --g1-said: 2;
+    top: 132px;
+    bottom: auto;
+    height: min(calc(100% - 148px), 760px);
+    grid-template:
+      "title answers answers" min-content
+      "picture answers answers" minmax(min-content, 1fr)
+      "story ask said" minmax(56px, auto)
+      "hint next next" minmax(106px, auto) / minmax(0, 1.9fr) auto minmax(0, 1fr);
+    column-gap: 26px;
+
+    & .kit-step-card__steps {
+      align-self: center;
+    }
+    /* In words alone the question stands where the picture would, in larger letters. */
+    &:where(:not(:has(> .numberfort-scene > svg))) {
+      --g1-letters: 31px;
+      --g1-question: picture;
+      height: auto;
+      max-height: min(calc(100% - 148px), 760px);
+    }
+    & > .numberfort-hint {
+      grid-area: hint;
+    }
+    & > .numberfort-next {
+      grid-area: next;
+    }
+  }
+}
+
+/* From this width on VLM's words stand beside the card instead of above it. */
+@media (min-aspect-ratio: 21 / 20) and (min-width: 1000px) {
+  .level-layer:has(> .math1-panel) {
+    --g1-width: clamp(600px, 64%, 800px);
+  }
+  .level-layer .math1-panel {
+    top: 76px;
+    left: auto;
+    width: var(--g1-width);
+    height: min(calc(100% - 92px), 760px);
+    &:where(:not(:has(> .numberfort-scene > svg))) {
+      height: auto;
+      max-height: min(calc(100% - 92px), 760px);
+    }
+  }
+  .level-layer:has(> .math1-panel) .numberfort-guide {
+    top: 76px;
+    left: max(16px, env(safe-area-inset-left));
+    width: calc(100% - var(--g1-width) - 48px);
+    transform: none;
+  }
+}
+
+/* Low windows of a computer or beside another app: smaller keys instead of a card that scrolls. */
+@media (min-aspect-ratio: 21 / 20) and (max-height: 700px) {
+  .level-layer .math1-panel {
+    --g1-letters: 23px;
+    --g1-digits: 30px;
+    --g1-answer: 62px;
+    --g1-key: 50px;
+    --g1-tile-height: 56px;
+    --g1-hint: 18px;
+    row-gap: 8px;
+    padding-block: 12px 14px;
+    grid-template-rows: min-content minmax(min-content, 1fr) minmax(56px, auto) minmax(92px, auto);
+  }
+}
+@media (min-aspect-ratio: 21 / 20) and (max-height: 600px) {
+  .level-layer .math1-panel.math1-panel {
+    --g1-answer: 52px;
+    --g1-key: 44px;
+    --g1-keys: 4;
+    --g1-tile-height: 44px;
+  }
+}
+
+/* The zoom buttons beside the way back, the coins that float up in the free room after them. */
+@media (min-width: 701px) and (min-height: 560px) {
+  .level-layer:has(> .math1-panel.math1-panel) .level-zoom {
+    top: max(16px, env(safe-area-inset-top));
+    right: auto;
+    bottom: auto;
+    left: 210px;
+    flex-direction: row;
+  }
+  .level-layer:has(> .math1-panel) .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 4px);
+    left: 330px;
+  }
+}
+
+/* A notice takes the place of VLM's words, which wait underneath. */
+.game-shell.in-level:has(.math1-panel) .toast {
+  top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+  left: max(12px, env(safe-area-inset-left));
+  max-width: min(420px, calc(100vw - 132px));
+  padding: 8px 14px;
+  font-size: 14px;
+}
+body:has(#toast:not([hidden])) .level-layer:has(> .math1-panel) .numberfort-guide {
+  visibility: hidden;
+}
+@media (min-aspect-ratio: 21 / 20) and (min-width: 1000px) and (min-height: 521px) {
+  .game-shell.in-level:has(.math1-panel) .toast {
+    top: 76px;
+    left: max(16px, env(safe-area-inset-left));
+    max-width: calc(100vw - clamp(600px, 64vw, 800px) - 48px);
+  }
+}

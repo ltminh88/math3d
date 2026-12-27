@@ -43,7 +43,10 @@ export function itemSignature(item: ReasoningItem): string {
     .map(stepSig)
     .join(';')}`;
   const scene = (item as GeoItem).scene;
-  return scene ? `${base}|${JSON.stringify(scene)}` : base;
+  if (!scene) return base;
+  // Where a picture strews its things is no part of the question: they lie elsewhere next time.
+  const drawn = 'seed' in scene ? { ...scene, seed: undefined } : scene;
+  return `${base}|${JSON.stringify(drawn)}`;
 }
 
 /** FNV-1a 32-bit hash of the item's signature, as an unsigned number. */
