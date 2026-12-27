@@ -25,8 +25,12 @@ export const drawTakeAway: DrawGrade1Picture<TakeAwayScene> = (scene) => {
   const leaving = counting.things.slice(scene.count - scene.taken);
   // The story already says these leave, so they stand marked from the first moment.
   for (const one of leaving) one.markLeaving();
+  let cleared = false;
   const takeAway = (byHint: boolean): void => {
-    for (const one of leaving) one.retire(byHint);
+    // Only the first hint that takes them away clears the counts; a later rung must not
+    // wipe the numbers the child has just counted again.
+    for (const one of leaving) one.retire(byHint && !cleared);
+    if (byHint) cleared = true;
   };
   return {
     element,
