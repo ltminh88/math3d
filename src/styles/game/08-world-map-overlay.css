@@ -110,9 +110,6 @@
   border-color: var(--gold);
   background: #fffcf0bf;
 }
-.map-region.locked {
-  opacity: 0.7;
-}
 .map-region-icon {
   width: 40px;
   height: 40px;
@@ -237,10 +234,6 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--muted-2);
-}
-.map-replay-stage.locked {
-  opacity: 0.55;
-  cursor: default;
 }
 dialog {
   width: min(560px, calc(100vw - 28px));

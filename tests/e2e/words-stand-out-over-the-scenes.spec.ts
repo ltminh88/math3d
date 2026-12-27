@@ -1,7 +1,8 @@
 // The cards of the game are half-clear cream and take on the colour of what stands behind them:
 // VLM's green words were left at 2.4 : 1 over the purple tower, at 3.1 : 1 over the workshop's wood
 // and the forest's trees. Every word in the levels, on the page of the English stages, on the start
-// page and in the village is measured against the picture behind it: 4.5 : 1, large ones 3 : 1.
+// page, in the village and on the map is measured against the picture behind it: 4.5 : 1, large ones
+// 3 : 1.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE1_NAME, GRADE3_NAME, openAs } from './two-profiles-stand-in';
@@ -17,10 +18,19 @@ const FRAMES = [
   { width: 412, height: 839 },
 ] as const;
 
+interface Word {
+  text: string;
+  color: string;
+  /** What the opacity of the element and of everything around it leaves of the colour. */
+  solid: number;
+  need: number;
+  lines: number[][];
+}
+
 /** The words in sight under `root`: where their lines stand, their colour and what they need. */
 function wordsInSight(page: Page, root: string) {
   return page.evaluate((selector) => {
-    const words: { text: string; color: string; need: number; lines: number[][] }[] = [];
+    const words: Word[] = [];
     const walk = document.createTreeWalker(
       document.querySelector(selector) as Element,
       NodeFilter.SHOW_TEXT,
@@ -28,13 +38,18 @@ function wordsInSight(page: Page, root: string) {
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
       const el = node.parentElement as HTMLElement;
       const text = (node.nodeValue ?? '').trim();
-      // Signs (the star before VLM's name, a lamp, an arrow) are no words.
+      // The star before VLM's name, a lamp or an arrow is no word.
       if (!/[\p{L}\p{N}?]/u.test(text) || !el.checkVisibility({ opacityProperty: true })) continue;
-      if (el.closest('button:disabled, svg.icon')) continue;
+      let solid = 1;
+      for (let up: Element | null = el; up; up = up.parentElement)
+        solid *= Number(getComputedStyle(up).opacity);
+      // The signs of the village fade with their distance.
+      if (solid < 1 && el.closest('.world-label')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const lines = [...range.getClientRects()].filter(
-        (r) => r.width > 4 && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight,
+        ({ width, top, right, bottom, left }) =>
+          width > 4 && top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth,
       );
       const [first] = lines;
       if (!first) continue;
@@ -49,6 +64,7 @@ function wordsInSight(page: Page, root: string) {
       words.push({
         text: text.slice(0, 40),
         color: el.closest('svg') ? style.fill : style.color,
+        solid,
         need: large ? 3 : 4.5,
         lines: lines.map((r) => [r.left, r.top, r.width, r.height].map(Math.round)),
       });
@@ -58,7 +74,7 @@ function wordsInSight(page: Page, root: string) {
 }
 
 /** Which of these words stand out too little on the picture that was taken without them. */
-function faint(page: Page, words: Awaited<ReturnType<typeof wordsInSight>>, png: string) {
+function faint(page: Page, words: Word[], png: string) {
   return page.evaluate(
     async ({ words, png }) => {
       const image = new Image();
@@ -76,12 +92,14 @@ function faint(page: Page, words: Awaited<ReturnType<typeof wordsInSight>>, png:
         });
         return 0.2126 * x + 0.7152 * y + 0.0722 * z;
       };
-      return words.flatMap(({ text, color, need, lines }) => {
-        const ink = light(...(color.match(/[\d.]+/g) ?? []).map(Number));
+      return words.flatMap(({ text, color, solid, need, lines }) => {
+        const own = (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
         const ratios = lines.flatMap(([x = 0, y = 0, width = 1, height = 1]) => {
           const { data } = context.getImageData(x, y, width, height);
           return Array.from({ length: data.length / 4 }, (_, i) => {
-            const ground = light(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+            const behind = [...data.subarray(i * 4, i * 4 + 3)];
+            const ground = light(...behind);
+            const ink = light(...behind.map((v, c) => v + ((own[c] ?? 0) - v) * solid));
             return (Math.max(ink, ground) + 0.05) / (Math.min(ink, ground) + 0.05);
           });
         });
@@ -155,7 +173,7 @@ test('words stand out on the page of the English stages', async ({ page }) => {
   await expectWordsToStandOut(page, '#english-home', 'English stages');
 });
 
-test('words stand out on the start page and in the village', async ({ page }) => {
+test('words stand out on the start page, in the village and on the map', async ({ page }) => {
   await openAs(page, GRADE3_NAME);
   await expect(page.locator('#play')).toBeVisible();
   await expectWordsToStandOut(page, '#welcome', 'start page');
@@ -163,4 +181,7 @@ test('words stand out on the start page and in the village', async ({ page }) =>
   await expect(page.locator('body')).toHaveClass(/playing/);
   await page.evaluate(() => window.__game?.settleCamera());
   await expectWordsToStandOut(page, '#hud', 'village');
+  await page.locator('#open-map').tap();
+  await expect(page.locator('#world-map')).toBeVisible();
+  await expectWordsToStandOut(page, '#world-map', 'map');
 });

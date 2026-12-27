@@ -1,5 +1,18 @@
 # Project changelog
 
+## 2026-12-27 — Words that stand out
+
+- The cards over the 3D scenes are half clear and took on the colour of what lay behind them, and
+  the softer words on them were pale: what VLM says, the progress cards, the start page, the page of
+  the English stages, the cards of the village. The weakest had 2.1 : 1. The softer colours are
+  darker now and the cards in the levels let less through; every word measured has at least 4.5 : 1
+  against what lies behind it, large ones 3 : 1. Signs in the village still fade with their distance.
+- A stage or a place still shut was drawn at half strength, its words too. It has a paler ground and
+  a dashed edge now, like a sticker not won yet, and its words can be read like the others.
+- The browser tests on GitHub draw the 3D picture at half the resolution, 0.5 instead of 1.25. In a
+  trial with twelve tests that took a third off their time. The game itself and the comparison of
+  its pictures are untouched.
+
 ## 2026-12-27 — Small words of the English pages, larger
 
 - On the page that lists the English stages, "Chặng 3" and the words of a stage still shut were

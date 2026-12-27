@@ -137,8 +137,12 @@
   background: var(--paper);
   box-shadow: 0 4px #32644d22;
 }
+/* A stage still shut has a paler card with a dashed edge, like a sticker not won yet. Its words say
+   what it is and how to open it: they stay as strong as the others. */
 .english-home-card:disabled {
-  opacity: 0.55;
+  border: 2px dashed #5f7d6a80;
+  background: #ffffff40;
+  color: var(--muted);
   cursor: default;
 }
 .english-home-card-lock {
