@@ -59,7 +59,9 @@
   align-items: center;
   gap: 14px;
   color: #fffdf0;
-  text-shadow: 0 2px 8px #1a523a90;
+  text-shadow:
+    0 0 3px #1a523ad9,
+    0 1px 8px #1a523ad9;
   font-family: var(--font-display);
 }
 .world-caption > span {

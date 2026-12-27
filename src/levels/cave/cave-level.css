@@ -7,9 +7,6 @@
   --glass: rgb(255 252 240 / 94%);
   --glass-strong: rgb(255 252 240 / 94%);
 }
-.level-layer:has(.cave-panel) .level-leave {
-  background: var(--glass);
-}
 
 .cave-guide {
   position: absolute;

@@ -4,6 +4,7 @@
 .lesson-button {
   min-height: 44px;
   justify-content: center;
+  background: var(--glass-strong);
 }
 
 /* Milo dialog entry (guide-dialog.ts adds two lines): button on top, like the daily one. */

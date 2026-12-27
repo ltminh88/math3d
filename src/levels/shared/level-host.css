@@ -21,6 +21,9 @@
   inset: 0;
   z-index: 6;
   pointer-events: none;
+  /* The cards let less of a scene through than those of the village: over the purple tower and the
+     brown workshop the words on them came down to 2.4 : 1. */
+  --glass: rgb(255 252 240 / 80%);
 }
 
 /* As wide as the strip on the left and as high as the one on top: it changes its size when they
@@ -47,6 +50,9 @@
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
   left: max(16px, env(safe-area-inset-left));
+}
+.level-layer .level-leave {
+  background: var(--glass);
 }
 
 /* The recovered tool button is 39 px tall on phones: touch screens get a 44 px leave target. */

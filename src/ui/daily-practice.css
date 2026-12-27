@@ -27,6 +27,7 @@
 .daily-button {
   min-height: 44px;
   justify-content: center;
+  background: var(--glass-strong);
 }
 
 /* Milo dialog entry (guide-dialog.ts adds one line): button on top, streak below it. */

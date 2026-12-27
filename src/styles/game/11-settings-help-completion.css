@@ -24,7 +24,7 @@
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-  color: #7d8b73;
+  color: var(--muted);
 }
 .progress-summary strong {
   display: block;
@@ -44,7 +44,7 @@
   padding-inline: 8px;
 }
 .danger {
-  color: #af624b;
+  color: #9a4a33;
 }
 .danger-bg {
   background: #a75040;
@@ -63,13 +63,13 @@
   place-items: center;
   border-radius: 50%;
   background: #ead499;
-  color: #776338;
+  color: #5f4c22;
 }
 .help-list p {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #76816b;
+  color: var(--muted);
 }
 .help-list strong {
   display: block;
@@ -99,5 +99,5 @@
   gap: 20px;
   font-size: 20px;
   font-weight: 900;
-  color: #927423;
+  color: var(--gold-deep);
 }
