@@ -6,12 +6,14 @@ import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
 import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
+import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
 export const GRADE1_WORD_TABLES = [
   sharedGrade1Words,
   numbersToTenWords,
   withinTenWords,
+  groupsAndStoriesWords,
   daysAndHoursWords,
 ] as const;
 
