@@ -101,8 +101,9 @@ jobs:
       # uploaded below: the mean of three runs, because one machine is up to a quarter slower
       # than the next. Playwright reads them as shares, so they stay about right while tests
       # are added; work them out again when a shard passes 80 minutes.
-      # The 3D picture is drawn on the processor here: at half the resolution twelve tests took
-      # 5.7 machine minutes instead of 8.5. The layout keeps its size; parity draws in full.
+      # The 3D picture is drawn on the processor here: with half a dot for each pixel of the page
+      # twelve tests took 5.7 machine minutes instead of 8.5. The layout keeps its size; parity
+      # draws in full.
       - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
         env:
           VITE_PIXEL_RATIO_CAP: '0.5'

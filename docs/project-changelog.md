@@ -5,13 +5,20 @@
 - There the panel under the map scrolled its place's name and "Vào chơi" away, so a child saw rows of
   stages without knowing of which place. Name, button, the gates and the row of places stay in sight
   now and only the list of stages scrolls: in two columns on a phone held sideways, one below the
-  other on an iPad 744–834 px wide, also in the part of the screen it keeps beside another app. No
-  place on the map lies under the panel.
+  other on an iPad 744–834 px wide, also in the part of the screen it keeps beside another app. On
+  these iPads no place on the map lies under the panel, nor its name.
+
+## 2026-12-27 — Two hints that fit their question
+
+- In the ones column of a subtraction the hint spoke of a third number that is never there. It says
+  now that the ten that was borrowed is in the number on top already.
+- The last hint of a change of unit spoke of "hai đơn vị", also where three lengths in three units
+  are put in order. It says "các đơn vị" now.
 
 ## 2026-12-27 — Pictures that say what the question says
 
 - Every kind of maths question with a picture was looked at beside its words, 257 pairs. None was
-  impossible to answer, but nine pictures said something else than the words, in the practice box
+  impossible to answer, but ten pictures said something else than the words, in the practice box
   and in the workshop:
   - "Đã khoanh 1/2 số đó" over marbles that were only coloured: a line is drawn round them now.
   - "Chọn hai quả cân để cân thăng bằng" over a scale that already stood level with one pan empty:
@@ -22,6 +29,8 @@
   - "Miếng giấy đỏ" was green. It is red.
   - "Buổi trưa mùa hè ở Hà Nội … khoảng bao nhiêu?" showed a thermometer that stood at a number.
     It shows a question mark.
+  - "Hộp sữa chua chứa được khoảng bao nhiêu mi-li-lít?" stood beside a jug marked "100 ml", which
+    is the answer. The jug has no size beside such a question now.
   - Circles "xếp sát nhau" had gaps between them, a path through a flower bed was called a gate, the
     outlines of money notes and dice were cut at the edge of the picture, and a length of two digits
     stood on the side it belongs to.
@@ -35,13 +44,15 @@
 - The cards over the 3D scenes are half clear and took on the colour of what lay behind them, and
   the softer words on them were pale: what VLM says, the progress cards, the start page, the page of
   the English stages, the cards of the village. The weakest had 2.1 : 1. The softer colours are
-  darker now and the cards in the levels let less through; every word measured has at least 4.5 : 1
-  against what lies behind it, large ones 3 : 1. Signs in the village still fade with their distance.
+  darker now and the cards in the levels let less through; every word in sight when one of these
+  screens opens has at least 4.5 : 1 against what lies behind it, large ones 3 : 1. Signs in the
+  village still fade with their distance.
 - A stage or a place still shut was drawn at half strength, its words too. It has a paler ground and
-  a dashed edge now, like a sticker not won yet, and its words can be read like the others.
-- The browser tests on GitHub draw the 3D picture at half the resolution, 0.5 instead of 1.25. In a
-  trial with twelve tests that took a third off their time. The game itself and the comparison of
-  its pictures are untouched.
+  a dashed edge now, like a sticker not won yet, and its words can be read like the others. So can
+  the two buttons in the field that rest while a child plants (2.5 : 1 before).
+- The browser tests on GitHub draw the 3D picture with half a dot for each pixel of the page
+  instead of 1 to 1.25. In a trial with twelve tests that took a third off their time. The game
+  itself and the comparison of its pictures are untouched.
 
 ## 2026-12-27 — Small words of the English pages, larger
 
@@ -49,8 +60,8 @@
   written in 11 px on phones and small tablets. They have 13 px there now.
 - In the three LOOK books the guide's opening sentence was written in 12 px on phones, and in
   English its last line lay behind the question. The sentence is shorter, has 13 px and stands
-  whole above the question; the question keeps its place. On the English island the guide's words
-  had 11 px on phones held upright: 13 px there too.
+  whole above the question. On the English island the guide's words had 11 px on phones held
+  upright: 13 px there too.
 - The browser tests on GitHub are split into jobs of about the same length again: the longest had
   taken 87 minutes while others were done after half an hour.
 

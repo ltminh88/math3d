@@ -35,7 +35,7 @@ export function createWorldRenderer(canvas: HTMLCanvasElement): WorldRendererSet
   const lowPower = matchMedia(LOW_POWER_QUERY).matches;
   // The browser tests on GitHub draw without a graphics card and ask what the game does, not how it
   // looks: they set a smaller cap (ci.yml) and take a third less time. No other build has one.
-  const cap = Number(import.meta.env.VITE_PIXEL_RATIO_CAP ?? (lowPower ? 1.25 : 1.75));
+  const cap = Number(import.meta.env.VITE_PIXEL_RATIO_CAP || (lowPower ? 1.25 : 1.75));
   renderer.setPixelRatio(Math.min(devicePixelRatio, cap));
   renderer.shadowMap.enabled = true;
   // r182+: PCFSoftShadowMap is gone; PCFShadowMap is the soft filter now.
