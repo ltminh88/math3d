@@ -1,0 +1,52 @@
+/* Half of a 9.7-inch iPad beside another app (507x694, 694x694): settings scrolled by 52 px and
+   the sticker book's first page by 36 px, so the last buttons stood below the fold for no reason.
+   The rows stand closer, as on a phone held sideways; words and buttons keep their size, and
+   phones (narrower, or shorter) keep the dialog they had. */
+@media (min-width: 480px) and (max-width: 700px) and (min-height: 600px) and (max-height: 760px) {
+  #dialog:has(.settings-row),
+  #dialog:has(.sticker-tabs) {
+    padding: 14px 22px;
+  }
+  #dialog:has(.settings-row) h2,
+  #dialog:has(.sticker-tabs) h2 {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+  #dialog .settings-row {
+    padding: 9px 0;
+  }
+  #dialog .progress-summary {
+    margin-top: 10px;
+    padding: 10px 9px;
+  }
+  #dialog .progress-summary strong {
+    font-size: 22px;
+  }
+  #dialog:has(.settings-row) .book-note {
+    margin: 8px 0;
+    line-height: 1.45;
+  }
+  #dialog:has(.settings-row) .wide {
+    margin: 8px 0 4px;
+    padding: 10px 18px;
+  }
+  #dialog:has(.sticker-tabs) .dialog-eyebrow {
+    margin-bottom: 4px;
+  }
+  #dialog .sticker-tabs {
+    gap: 4px;
+    margin: 4px 0 6px;
+  }
+  #dialog .sticker-tabs button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  #dialog .sticker-count {
+    margin: 2px 0 6px;
+    font-size: 18px;
+  }
+  #dialog .sticker-detail {
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+}

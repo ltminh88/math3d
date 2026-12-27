@@ -1,14 +1,20 @@
 // The questions of one run of a grade-1 stage: its skills take turns, the weakest first, each at
-// the step the child has reached in it.
+// the step the child has reached in it. Sums to know by heart are chosen one by one (next-sum.ts).
+import { type Grade1Item, sumAsked } from '../../grade1/grade1-item';
 import { GRADE1_STAGES } from '../../grade1/grade1-stages';
+import { missedSums } from '../../learning/asked-sums';
 import { type FactKey, skillKey } from '../../learning/fact-key';
 import type { FactStat } from '../../learning/learning-types';
-import { skillTierOf } from '../../learning/skill-tiers';
+import { randInt } from '../../learning/seeded-rng';
+import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
 import { itemFingerprint } from '../../practice/item-fingerprint';
+import { itemForSkill } from '../../practice/item-for-skill';
+import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 import type { LevelLearning } from '../shared/level-types';
 import { levelSkillItem, type ReasoningRoundPlan } from '../shared/reasoning-round-slot';
+import { nextSum } from './next-sum';
 
 type Stats = Readonly<Record<FactKey, FactStat | undefined>>;
 
@@ -21,6 +27,12 @@ export function stageSkills(skills: readonly string[], stats: Stats, rounds: num
   const ranked = [...skills].sort((a, b) => box(a) - box(b));
   return Array.from({ length: rounds }, (_, i) => ranked[i % ranked.length] as string);
 }
+
+/** A child who has moved up since the last run still sees the same "3 + 4 = ?". */
+const STEPS: readonly SkillTier[] = [1, 2, 3];
+
+/** Sums of one run that went wrong before, beside the one with a zero; never two of them in a row. */
+const MOST_AGAIN = 3;
 
 /** What the child has to give, so that two questions with the same answer can be told. */
 export function answerOf(item: ReasoningItem): string {
@@ -44,7 +56,11 @@ export function planGrade1Run(
   if (!skills?.length) throw new Error(`grade-1 maths: stage ${stage} has no questions`);
   const shown = new Set<number>();
   const answers: string[] = [];
-  return stageSkills(skills, stats, rounds).map((skillId) => {
+  const sums = new Set<string | undefined>();
+  const previous = learning.lastRun?.previous ?? [];
+  const missedBefore = new Set<number>();
+  let rareRound = -1;
+  return stageSkills(skills, stats, rounds).map((skillId, round) => {
     const factKey = skillKey(skillId);
     const tier = skillTierOf(stats[factKey]);
     const draw = () =>
@@ -59,7 +75,24 @@ export function planGrade1Run(
     const tooMany = (answer: string): boolean =>
       answers.length > 1 && answers.slice(-2).every((given) => given === answer);
     let item = draw();
-    for (let i = 1; i < OTHER_ANSWER_TRIES && tooMany(answerOf(item)); i++) item = draw();
+    if (sumAsked(item) === undefined) {
+      for (let i = 1; i < OTHER_ANSWER_TRIES && tooMany(answerOf(item)); i++) item = draw();
+    } else {
+      if (rareRound < 0) rareRound = randInt(learning.rng, round, rounds - 1);
+      const rare = round === rareRound;
+      const unwanted = (other: PracticeItem): boolean =>
+        Boolean((other as Grade1Item).rare) !== rare ||
+        sums.has(sumAsked(other)) ||
+        STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step }))) ||
+        tooMany(answerOf(other));
+      const deal = () => itemForSkill(skillId, learning.rng, tier);
+      const again = round > 0 && missedBefore.size < MOST_AGAIN && !missedBefore.has(round - 1);
+      item = nextSum(deal, stats[factKey], { again: rare || again, rare, unwanted });
+      const sum = sumAsked(item);
+      sums.add(sum);
+      if (!rare && missedSums(stats[factKey]).some((missed) => missed === sum))
+        missedBefore.add(round);
+    }
     shown.add(itemFingerprint(item));
     answers.push(answerOf(item));
     return { skillId, tier, factKey, item };

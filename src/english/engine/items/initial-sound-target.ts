@@ -6,7 +6,12 @@ import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/lo
 import { LOOK_WORD_BANK } from '../../content/look/look-units';
 import { ENGLISH_UNITS } from '../../content/units';
 import type { EnglishUnit, EnglishWord } from '../../english-types';
-import { isAnswerWord, isDistractorWord, soundOfLetter } from './initial-sound-rules';
+import {
+  isAnswerWord,
+  isDistractorWord,
+  isSpelledLikeAnswer,
+  soundOfLetter,
+} from './initial-sound-rules';
 
 const SINGLE_LETTER = /^[a-zA-Z]$/;
 
@@ -40,6 +45,7 @@ function earlierWords(unit: EnglishUnit): PicturedWord[] {
 export interface SoundTarget {
   readonly letter: string;
   readonly sound: string;
+  /** Spelled like answers; at least one of them is heard as one too. */
   readonly answerPool: readonly PicturedWord[];
   readonly distractorPool: readonly PicturedWord[];
 }
@@ -78,7 +84,7 @@ export function cecTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
   return {
     letter,
     sound,
-    answerPool: words.filter((w) => isAnswerWord(w.word, letter)),
+    answerPool: words.filter((w) => isSpelledLikeAnswer(w.word, letter)),
     // Stage 8 reviews everything, so its distractors come from the whole bank.
     distractorPool: unit.stage === 8 ? words : earlierWords(unit),
   };
@@ -93,13 +99,14 @@ export function lookTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
   const byLetter = new Map<string, PicturedWord[]>();
   for (const word of pool) {
     const letter = (word.word[0] as string).toLowerCase();
-    if (!isAnswerWord(word.word, letter)) continue;
+    if (!isSpelledLikeAnswer(word.word, letter)) continue;
     const list = byLetter.get(letter) ?? [];
     list.push(word);
     byLetter.set(letter, list);
   }
   const candidates = [...byLetter.entries()].filter(
-    ([letter, words]) => letter !== 'x' && words.length >= 1 && words.length <= 3,
+    ([letter, words]) =>
+      letter !== 'x' && words.length <= 3 && words.some((w) => isAnswerWord(w.word, letter)),
   );
   if (candidates.length === 0) {
     throw new Error(`same-initial-sound: no target letter for stage ${unit.stage}`);

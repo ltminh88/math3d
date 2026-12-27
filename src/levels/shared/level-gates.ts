@@ -35,6 +35,7 @@ import './math-panel-phone-upright.css';
 import './math-panel-phone-upright-pictures.css';
 import './math-panel-phone-upright-plain.css';
 import './math-panel-phone-upright-low.css';
+import './math-panel-phone-upright-low-rounds.css';
 import './math-panel-phone-upright-forest.css';
 import './math-panel-phone-upright-field.css';
 import './math-panel-landscape.css';

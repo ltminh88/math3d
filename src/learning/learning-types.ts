@@ -23,6 +23,8 @@ export interface FactStat {
   recentCount?: number;
   /** Fingerprints of the last shown items, newest last: 24, for an English skill 72. Device-only, never in a save code. */
   seen?: number[];
+  /** The sums a grade-1 skill has asked ("3+4"), see asked-sums.ts. Device-only, never in a save code. */
+  sums?: string[];
 }
 
 /** Device-only fields the server never receives. */
@@ -34,6 +36,7 @@ export interface FactLocalState {
   recent?: number;
   recentCount?: number;
   seen?: number[];
+  sums?: string[];
 }
 
 export interface DeltaFact {

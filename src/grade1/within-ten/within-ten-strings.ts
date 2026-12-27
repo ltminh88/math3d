@@ -1,6 +1,84 @@
 // Block 2, adding and taking away within ten: each stage's name on its card (`stage<n>`), what VLM
 // says while it is played (`guide<n>`), the questions and the hints. A question has at most 45
-// characters, a word problem at most 70.
+// characters, a word problem at most 70. Many of these children hear a hint instead of reading it:
+// no rows of numbers in one, and never the number that is asked for.
 import { defineBlockWords } from '../grade1-block-words';
 
-export const withinTenWords = defineBlockWords('grade1WithinTen', { vi: {}, en: {} });
+/** Sums look the same in both languages. */
+const SUMS = {
+  addUp: '{a} + {b} = ?',
+  addMissing: '{a} + ? = {c}',
+  addFirstMissing: '? + {b} = {c}',
+  takeAway: '{a} − {b} = ?',
+  takeMissing: '{a} − ? = {c}',
+  compareSides: '{left} … {right}',
+} as const;
+
+export const withinTenWords = defineBlockWords('grade1WithinTen', {
+  vi: {
+    ...SUMS,
+    stage8: 'Cộng trong 10',
+    guide8: 'Cộng nhẩm, hoặc giơ ngón tay ra đếm nhé.',
+    stage10: 'Trừ trong 10',
+    guide10: 'Trừ nhẩm, hoặc gập bớt ngón tay lại nhé.',
+    stage11: 'Bảng cộng, bảng trừ',
+    guide11: 'Tính xong rồi mới chọn nhé.',
+    matchResults: 'Nối phép tính với kết quả đúng.',
+    matchEqualSums: 'Nối hai phép tính có kết quả bằng nhau.',
+    lookFingersAdd: 'Giơ {a} ngón tay, rồi giơ thêm {b} ngón nữa.',
+    planCountOn: 'Nhớ số {a} trong đầu, rồi đếm thêm {b} số nữa.',
+    lookFingersMore: 'Giơ {a} ngón tay. Phải giơ thêm mấy ngón nữa để được {c}?',
+    planCountUpTo: 'Đếm tiếp sau {a} đến {c}, mỗi số giơ một ngón. Giơ mấy ngón thì bấm số đó.',
+    planAlreadyThere: 'Có sẵn {a} rồi. Muốn được {c} thì có cần thêm nữa không?',
+    lookFingersFold: 'Giơ {a} ngón tay, rồi gập {b} ngón lại.',
+    planSwap: '{b} thêm mấy thì được {c}?',
+    planStepBack: 'Đứng ở số {a}, lùi lại {b} bước. Dừng ở số nào thì bấm số đó.',
+    lookFingersLeave: 'Giơ {a} ngón tay. Phải gập mấy ngón để còn {c} ngón?',
+    lookFingersLeaveNone: 'Giơ {a} ngón tay. Phải gập mấy ngón thì hết?',
+    planStepsBetween: 'Đứng ở số {a}, lùi từng bước tới số {c}. Lùi mấy bước thì bấm số đó.',
+    planStillThere: 'Có {a}, bớt rồi vẫn còn {c}. Vậy có bớt đi cái nào không?',
+    lookNothing: 'Số 0 nghĩa là không có gì cả.',
+    planAddNothing: 'Cộng với 0 thì số kia vẫn giữ nguyên.',
+    planTakeNothing: 'Trừ đi 0 là không bớt gì: số kia vẫn giữ nguyên.',
+    lookFoldAll: 'Giơ {a} ngón tay, rồi gập hết lại.',
+    planTakeAll: 'Bớt đi hết thì có còn lại cái nào không?',
+    lookWorkOutSides: 'Tính từng bên xem được mấy, rồi mới so sánh.',
+    planSignPoints: 'Đầu nhọn của dấu chỉ vào số bé. Hai bên như nhau thì chọn dấu =.',
+    lookFirstSum: 'Làm phép tính đầu tiên trước nhé.',
+    planOneByOne: 'Làm xong phép nào thì nối phép đó, rồi mới sang phép sau.',
+    planBothSides: 'Tính cả hai bên. Hai phép cùng kết quả thì nối với nhau.',
+  },
+  en: {
+    ...SUMS,
+    stage8: 'Add within 10',
+    guide8: 'Add in your head, or count on your fingers.',
+    stage10: 'Subtract within 10',
+    guide10: 'Subtract in your head, or fold your fingers down.',
+    stage11: 'Number facts to 10',
+    guide11: 'Work it out first, then choose.',
+    matchResults: 'Join each sum to its answer.',
+    matchEqualSums: 'Join the sums that make the same number.',
+    lookFingersAdd: 'Hold up {a} fingers, then {b} more.',
+    planCountOn: 'Keep {a} in your head, then count on {b} more.',
+    lookFingersMore: 'Hold up {a} fingers. How many more make {c}?',
+    planCountUpTo: 'Count on after {a}, up to {c}: one finger for each number. How many?',
+    planAlreadyThere: 'There are {a} already. Do you need any more to make {c}?',
+    lookFingersFold: 'Hold up {a} fingers, then fold {b} down.',
+    planSwap: '{b} and how many more make {c}?',
+    planStepBack: 'Stand on {a} and take {b} steps back. Where do you stop?',
+    lookFingersLeave: 'Hold up {a} fingers. How many must you fold to leave {c}?',
+    lookFingersLeaveNone: 'Hold up {a} fingers. How many must you fold to leave none?',
+    planStepsBetween: 'Stand on {a} and step back to {c}. How many steps is that?',
+    planStillThere: 'There were {a} and there are still {c}. Did any go away?',
+    lookNothing: '0 means nothing at all.',
+    planAddNothing: 'Add 0, and the other number stays as it is.',
+    planTakeNothing: 'Take away 0, and the number stays as it is.',
+    lookFoldAll: 'Hold up {a} fingers, then fold every one down.',
+    planTakeAll: 'Take them all away. Is anything left?',
+    lookWorkOutSides: 'Work out what each side makes, then compare.',
+    planSignPoints: 'The sign points at the smaller number. If both are the same, pick =.',
+    lookFirstSum: 'Work out the first one.',
+    planOneByOne: 'Join each one as soon as you have worked it out.',
+    planBothSides: 'Work out both sides. Join two that make the same number.',
+  },
+});
