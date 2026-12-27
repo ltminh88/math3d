@@ -1,5 +1,6 @@
 // What a picture shows beyond its numbers, because the story says so: a red sheet is red, a
-// flower bed leaves a path open and not a gate, and two different packets are not "2 × sweets".
+// flower bed leaves a path open and not a gate, two different packets are not "2 × sweets", and a
+// jug does not say "100 ml" beside "how much does a yogurt cup hold?".
 // Only the drawing changes; the dealt question and its scene stay as they are.
 import type { PracticeItem, PracticeScene } from '../practice/practice-scene';
 
@@ -13,6 +14,7 @@ function asked(scene: PracticeScene | undefined, { key, params }: PracticeItem['
     if (BAG_BESIDE_A_SUM.test(key)) return { platform: true };
     if (key === 'gramTotal' && params?.x !== params?.y) return { pair: true };
   }
+  if (scene?.kind === 'jug' && key === 'estimateMl') return { hideCapacity: true };
   if (scene?.kind === 'rect') {
     if (RED_SHEET.test(key)) return { paper: 'red' };
     if (key === 'fenceBedGate') return { path: true };

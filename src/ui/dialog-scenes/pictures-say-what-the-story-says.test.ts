@@ -183,6 +183,14 @@ describe('what the picture shows is what the words say', () => {
         }
   });
 
+  it('leaves its size off the jug where the child is asked how much something holds', () => {
+    for (const skill of ['meas-ml', 'meas-ml-calc'])
+      for (const item of told(skill, 'estimateMl'))
+        expect(drawn(item).parts('ws-jug-capacity'), skill).toHaveLength(0);
+    for (const item of told('meas-ml', 'jugRead'))
+      expect(drawn(item).parts('ws-jug-capacity')).toHaveLength(1);
+  });
+
   it('asks the thermometer of an estimate with a "?", not with a reading of 0', () => {
     for (const item of told('meas-temperature', 'estimateTemp')) {
       const picture = drawn(item);
