@@ -12,6 +12,7 @@ import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
 import { pressedPlace, restAfterStepChange } from './next-step-rests';
+import { fillNextBlank } from './pattern-story-blanks';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -106,10 +107,8 @@ export function createStepCard(
     done.className = 'kit-step__answer';
     setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
     row.appendChild(done);
-    // A pattern's hidden terms stand in the story as "?": once one is
-    // settled, fill it in there too, in the order the steps ask them.
-    if (item.skillId.startsWith('pattern-') && step.kind === 'number') {
-      storyText = storyText.replace(/(^|[\s:])\?(?=[,\s.]|$)/, `$1${formatNumber(step.answer)}`);
+    if (item.skillId.startsWith('pattern-')) {
+      storyText = fillNextBlank(storyText, step);
       setExpressionText(story, storyText, doc);
     }
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
