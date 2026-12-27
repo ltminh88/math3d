@@ -79,7 +79,8 @@ export function createStepCard(
   element.setAttribute('data-steps', String(steps.length));
   const story = doc.createElement('p');
   story.className = 'kit-step-card__story';
-  setExpressionText(story, renderPrompt(item.story), doc);
+  let storyText = renderPrompt(item.story);
+  setExpressionText(story, storyText, doc);
   const list = doc.createElement('ol');
   list.className = 'kit-step-card__steps';
   list.setAttribute('aria-label', tk('steps'));
@@ -105,6 +106,12 @@ export function createStepCard(
     done.className = 'kit-step__answer';
     setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
     row.appendChild(done);
+    // A pattern's hidden terms stand in the story as "?": once one is
+    // settled, fill it in there too, in the order the steps ask them.
+    if (item.skillId.startsWith('pattern-') && step.kind === 'number') {
+      storyText = storyText.replace(/(^|[\s:])\?(?=[,\s.]|$)/, `$1${formatNumber(step.answer)}`);
+      setExpressionText(story, storyText, doc);
+    }
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
     index += 1;
     if (index < steps.length) showStep();
