@@ -65,6 +65,7 @@
       "story ask said" minmax(56px, auto)
       "hint next next" minmax(106px, auto) / minmax(0, 1.9fr) auto minmax(0, 1fr);
     column-gap: 26px;
+    row-gap: 8px;
 
     & .kit-step-card__steps {
       align-self: center;
@@ -120,15 +121,18 @@
 /* Low windows of a computer or beside another app: smaller keys instead of a card that scrolls. */
 @media (min-aspect-ratio: 21 / 20) and (max-height: 700px) {
   .level-layer .math1-panel {
-    --g1-letters: 23px;
-    --g1-digits: 30px;
-    --g1-answer: 62px;
-    --g1-key: 50px;
+    --g1-letters: 21px;
+    --g1-digits: 28px;
+    --g1-answer: 54px;
+    --g1-key: 44px;
     --g1-tile-height: 56px;
     --g1-hint: 18px;
     row-gap: 8px;
-    padding-block: 12px 14px;
-    grid-template-rows: min-content minmax(min-content, 1fr) minmax(56px, auto) minmax(92px, auto);
+    padding-block: 6px 8px;
+    grid-template-rows: min-content minmax(min-content, 1fr) minmax(36px, auto) minmax(48px, auto);
+    & > .numberfort-scene > svg {
+      max-height: 34vh;
+    }
   }
 }
 @media (min-aspect-ratio: 21 / 20) and (max-height: 600px) {
