@@ -1,5 +1,16 @@
 # Project changelog
 
+## 2026-12-27 — Small words of the English pages, larger
+
+- On the page that lists the English stages, "Chặng 3" and the words of a stage still shut were
+  written in 11 px on phones and small tablets. They have 13 px there now.
+- In the three LOOK books the guide's opening sentence was written in 12 px on phones, and in
+  English its last line lay behind the question. The sentence is shorter, has 13 px and stands
+  whole above the question; the question keeps its place. On the English island the guide's words
+  had 11 px on phones held upright: 13 px there too.
+- The browser tests on GitHub are split into jobs of about the same length again: the longest had
+  taken 87 minutes while others were done after half an hour.
+
 ## 2026-12-27 — Which letter is missing?
 
 - LOOK's questions for a missing vowel ("c_t", seven stages) could not be answered: they asked for

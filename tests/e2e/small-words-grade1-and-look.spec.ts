@@ -1,7 +1,7 @@
-// No word a child reads on the grade-1 page or the LOOK guide card is
-// smaller than 13px at window widths 320-694, and raising it neither
-// overflows the card nor makes the page scroll further.
-import { test } from '@playwright/test';
+// No word a child reads on the grade-1 page or on the guide's card of an
+// English level is smaller than 13px on phones, and with the larger words
+// neither the page scrolls sideways nor does the question cover the card.
+import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
@@ -11,7 +11,7 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'one touch project is enough');
 });
 
-const smallWords = (page: import('@playwright/test').Page, root: string) =>
+const smallWords = (page: Page, root: string) =>
   page.evaluate((selector) => {
     const out: string[] = [];
     for (const el of document.querySelectorAll(`${selector} *`)) {
@@ -29,7 +29,7 @@ const smallWords = (page: import('@playwright/test').Page, root: string) =>
     return out;
   }, root);
 
-const twoPictures = (page: import('@playwright/test').Page) =>
+const twoPictures = (page: Page) =>
   page.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
   );
@@ -59,16 +59,18 @@ const FRAMES = [
   [360, 640],
   [375, 553],
   [412, 740],
+  [412, 915],
   [694, 740],
   [568, 320],
   [694, 390],
 ] as const;
 
-for (const book of ['look', 'look-wb', 'look-ex'] as const)
+for (const book of ['island', 'look', 'look-wb', 'look-ex'] as const)
   for (const lang of ['vi', 'en'] as const)
     test(`the guide of ${book} in ${lang}: no word under 13px, none behind the question`, async ({
       page,
     }) => {
+      const card = book === 'island' ? 'island' : 'look';
       // The books with a gate of their own open without their pack.
       await page.addInitScript((language) => {
         Object.assign(globalThis, { __LOOK_WB_READY__: true, __LOOK_EX_READY__: true });
@@ -76,24 +78,27 @@ for (const book of ['look', 'look-wb', 'look-ex'] as const)
       }, lang);
       await startPlaying(page);
       await page.evaluate(async () => {
-        await window.__game?.seedProgress({ bridgeComplete: true, completedLevels: ['look'] });
+        await window.__game?.seedProgress({
+          bridgeComplete: true,
+          completedLevels: ['island', 'look'],
+        });
         const stars = Array.from({ length: 13 }, () => 2);
         await window.__game?.seedStageProgress('look', stars);
       });
       expect(await page.evaluate((id) => window.__game?.enterLevel(id), book)).toBe('entered');
-      await expect(page.locator('.look-panel.english-panel--asking')).toBeVisible();
+      await expect(page.locator(`.${card}-panel.english-panel--asking`)).toBeVisible();
       for (const [width, height] of FRAMES) {
         const at = `${width}x${height}`;
         await page.setViewportSize({ width, height });
         await twoPictures(page);
-        expect(await smallWords(page, '.look-guide'), at).toEqual([]);
-        const gap = await page.evaluate(() => {
+        expect(await smallWords(page, `.${card}-guide`), at).toEqual([]);
+        const gap = await page.evaluate((name) => {
           const box = (selector: string) =>
             (document.querySelector(selector) as Element).getBoundingClientRect();
-          const guide = box('.look-guide');
-          const panel = box('.look-panel');
+          const guide = box(`.${name}-guide`);
+          const panel = box(`.${name}-panel`);
           return Math.max(panel.top - guide.bottom, panel.left - guide.right);
-        });
+        }, card);
         expect(gap, at).toBeGreaterThanOrEqual(2);
       }
     });

@@ -35,9 +35,6 @@
   }
 }
 @media (max-width: 760px) and (min-height: 521px) {
-  .island-guide {
-    font-size: 11px;
-  }
   /* The folded chip lives in the top bar, between leave and zoom. Where
      the band exists the camera frames the islet below that row, so the
      chip never covers her; below the band height the panel covers the
