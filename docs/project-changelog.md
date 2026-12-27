@@ -6,6 +6,8 @@
   at its edges, and before a bare colour once the tablet was turned. The village stands there again,
   as one still picture that is drawn anew when the window changes: the page costs no more to show
   than before.
+- Coming back from another app draws the village once more wherever it is not drawn all the time:
+  behind that page, behind a dialog and behind the map. A browser may drop such a picture meanwhile.
 
 ## 2026-12-27 — The notice on upright phones, and a pattern that fills itself in
 

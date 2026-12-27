@@ -59,6 +59,13 @@ test('after a stage the village stands still behind the stages, however the tabl
 
   await playAndLeave(page, press);
   await expect.poll(async () => (await lastPicture(page)).calls).toBeGreaterThan(village / 2);
+  await page.waitForTimeout(300);
+
+  // A tablet may drop the picture while another app is in front: coming back draws a new one.
+  const away = (await lastPicture(page)).frame;
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect.poll(async () => (await lastPicture(page)).frame).toBeGreaterThan(away);
+  expect(await picturesDrawn(page)).toBe(0);
 });
 
 test('on the way back to the menu the village moves again', async ({ page }, info) => {

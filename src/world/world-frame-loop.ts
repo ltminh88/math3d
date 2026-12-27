@@ -146,8 +146,9 @@ export class WorldFrameLoop {
     // scene every frame — each software-rendered frame costs seconds on weak
     // hardware, which starves the modal UI (shop-purchase.spec.ts:143 timed out
     // this way). A redraw still happens on demand through the flag: entering
-    // pause, a resize, a context restore, a scene change while paused, or a
-    // parity capture (toDataURL reads black when no render happened in its task).
+    // pause, a resize, a context restore, the page seen again, a scene change
+    // while paused, or a parity capture (toDataURL reads black when no render
+    // happened in its task).
     // Exception: a reward effect that is still playing (a bridge segment dropping
     // in, a spark burst) keeps rendering every frame until it finishes — the
     // child watches it behind the quiz dialog, and the shop never spawns these
