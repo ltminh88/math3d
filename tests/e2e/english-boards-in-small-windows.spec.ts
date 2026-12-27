@@ -4,7 +4,7 @@
 // lay under it. Each board is looked at as asked, with its hints open, after a wrong answer and once
 // answered. The cards around it stand apart, and so does the notice that takes the place of VLM's
 // words for four seconds.
-import { type Page, test } from '@playwright/test';
+import { type Locator, type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { kindTraits } from '../../src/ui/english/english-kind-traits';
 import { overlapFaults } from './english-overlap-measure';
@@ -110,6 +110,17 @@ function faultsInPage(answered: boolean): string[] {
   return faults;
 }
 
+/** Whether `button` is there to be pressed. One that has come up under the last tap rests a moment. */
+async function canBePressed(button: Locator): Promise<boolean> {
+  if (!(await button.isVisible())) return false;
+  return expect(button)
+    .toBeEnabled({ timeout: 2_000 })
+    .then(
+      () => true,
+      () => false,
+    );
+}
+
 async function answer(page: Page, press: Press): Promise<void> {
   const root = page.locator('#english-test-run');
   const right = await currentAnswer(page);
@@ -169,7 +180,7 @@ for (const lang of ['vi', 'en'])
         const next = page.locator('.english-next');
         let opened = 0;
         for (let rung = 1; rung <= 3; rung += 1)
-          if ((await hint.isVisible()) && (await hint.isEnabled())) {
+          if (await canBePressed(hint)) {
             await press(hint);
             opened += 1;
           }
