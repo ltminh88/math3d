@@ -31,7 +31,8 @@ const moments: readonly Asked[] = MOMENTS.flatMap(({ doing, hours }) =>
 const oneAway = [...atEveryHour('inOneHour', 1), ...atEveryHour('oneHourAgo', -1)];
 const twoAway = [...atEveryHour('inTwoHours', 2), ...atEveryHour('twoHoursAgo', -2)];
 
-const setTheClock: readonly Asked[] = HOURS.map((hour) => ({
+// Its hands start at twelve, so that hour would be right before the child has touched them.
+const setTheClock: readonly Asked[] = HOURS.filter((hour) => hour !== 12).map((hour) => ({
   story: { key: 'setTheClock', params: { hour } },
   hour,
 }));

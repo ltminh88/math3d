@@ -41,7 +41,7 @@ export const daysAndHoursWords = defineBlockWords('grade1DaysAndHours', {
     lookShortHand: 'Nhìn kim ngắn trước nhé.',
     lookLongHand: 'Kim dài đứng đúng chỗ rồi. Chỉ dời kim ngắn thôi nhé.',
     planTapTheHour: 'Chạm vào số giờ trên mặt đồng hồ, kim ngắn sẽ chạy tới đó.',
-    planShortHandPoints: 'Kim dài chỉ thẳng lên là đúng giờ. Kim ngắn chỉ số nào thì bấm số đó.',
+    planShortHandPoints: 'Kim dài chỉ lên trên là đúng giờ. Kim ngắn chỉ vào số mấy?',
     planShortHandOn: 'Sau một giờ, kim ngắn đi tới số ngay sau.',
     planShortHandBack: 'Một giờ trước, kim ngắn còn ở số ngay trước.',
     planShortHandOnTwice: 'Mỗi giờ, kim ngắn đi tới một số. Cho kim đi hai lần nhé.',
@@ -137,8 +137,7 @@ export const daysAndHoursWords = defineBlockWords('grade1DaysAndHours', {
     lookShortHand: 'Look at the short hand first.',
     lookLongHand: 'The long hand is in its place. Move only the short one.',
     planTapTheHour: 'Tap the hour on the clock face, and the short hand goes there.',
-    planShortHandPoints:
-      'The long hand points straight up: a full hour. The short hand tells which.',
+    planShortHandPoints: 'The long hand points up. Where does the short hand point?',
     planShortHandOn: 'In one hour the short hand moves on to the next number.',
     planShortHandBack: 'One hour ago the short hand was at the number before.',
     planShortHandOnTwice: 'Each hour the short hand moves on by one number. Move it on twice.',

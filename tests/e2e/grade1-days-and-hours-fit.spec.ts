@@ -147,13 +147,13 @@ test('the clock to set is large, and a tap on a number brings the short hand the
       });
     const shortHand = page.locator('.math1-panel .kit-clock-setter__hand--hour');
     const done = page.locator('.math1-panel .kit-clock-setter__done');
-    // The question asks for 12. A wrong hour and three hints leave the clock where it is.
+    // The question asks for 11. A wrong hour and three hints leave the clock where it is.
     for (let i = 0; i < 3; i++) await page.locator('.numberfort-hint-button').click();
     await tap(4);
     await done.click();
     await expect(page.locator('.math1-panel .feedback'), size).not.toBeEmpty();
     expect(Math.abs(((await face.boundingBox())?.y ?? 0) - box.y), size).toBeLessThan(3);
-    for (const hour of [9, 12]) {
+    for (const hour of [12, 11]) {
       await tap(hour);
       await expect(shortHand, size).toHaveAttribute(
         'style',
@@ -161,6 +161,6 @@ test('the clock to set is large, and a tap on a number brings the short hand the
       );
     }
     await done.click();
-    await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('12:00');
+    await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('11:00');
   }
 });

@@ -42,7 +42,11 @@ describe('a clock on the full hour', () => {
   it('has the child set the clock itself to the hour it names, at every level', () => {
     for (const tier of TIERS)
       expect(toSet.filter((i) => i.tier === tier).length, `tier ${tier}`).toBeGreaterThan(40);
-    expect(new Set(toSet.map(({ item }) => item.story.params?.hour)).size).toBe(12);
+    // The clock starts at twelve, so that hour would be right before the child has touched it.
+    const hours = new Set(toSet.map(({ item }) => item.story.params?.hour));
+    expect([...hours].sort((a, b) => Number(a) - Number(b))).toEqual(
+      Array.from({ length: 11 }, (_, i) => i + 1),
+    );
     for (const { item } of toSet) {
       const { hour } = item.story.params ?? {};
       expect(item.steps).toMatchObject([{ kind: 'set-clock', h: hour, m: 0, snapMinutes: 60 }]);
