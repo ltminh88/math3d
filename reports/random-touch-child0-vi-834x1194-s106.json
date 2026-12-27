@@ -1,0 +1,45 @@
+{
+ "name": "child0-vi-834x1194-s106",
+ "events": [
+  {
+   "at": "2026-12-27T04:05:13.431Z",
+   "kind": "start",
+   "detail": "{\"profile\":\"de5666d4-2648-431c-854b-17353f935da0\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:08:48.809Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T04:09:24.317Z",
+   "kind": "console-error",
+   "detail": "Replaying a click held during boot failed TypeError: Cannot set properties of null (setting 'textContent')\n    at Nm (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:54243)\n    at http://localhost:4176/assets/index-m1ZtB_h-.js:4220:62310\n    at sd (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:21005)\n    at r_ (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:83126)"
+  },
+  {
+   "at": "2026-12-27T04:10:02.144Z",
+   "kind": "page-error",
+   "detail": "TypeError: Cannot set properties of null (setting 'onclick')\n    at ud (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:22798)\n    at V.onclick (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:23802)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:14:19.830Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T04:14:35.945Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T04:15:13.511Z",
+   "kind": "pre-reload",
+   "detail": "taps=312 {\"profile\":\"de5666d4-2648-431c-854b-17353f935da0\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:16:56.612Z",
+   "kind": "post-reload",
+   "detail": "{\"profile\":\"de5666d4-2648-431c-854b-17353f935da0\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}

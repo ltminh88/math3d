@@ -1,0 +1,70 @@
+{
+ "name": "child0-en-834x1194-s102",
+ "events": [
+  {
+   "at": "2026-12-27T03:24:03.379Z",
+   "kind": "start",
+   "detail": "{\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T03:24:36.927Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n    - locator resolved to <button id=\"language\" title=\"Switch language\" aria-label=\"Switch language\" class=\"icon-button language-button\">VI</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialo"
+  },
+  {
+   "at": "2026-12-27T03:25:09.445Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T03:25:25.999Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T03:25:32.151Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T03:28:23.574Z",
+   "kind": "went-down",
+   "detail": "coins 5->0 after anywhere | english-home-block-header Block 30/6 stages · 0 stars▾ | secondary english-home-tool Shop | secondary english-home-tool Practice today | level-zoom__button level-zoom__out − | valley-turn ⟳ | secondary english-home-tool Practice today | level-zoom__button level-zoom__in +"
+  },
+  {
+   "at": "2026-12-27T03:28:23.674Z",
+   "kind": "went-down",
+   "detail": "xp 15->0 after anywhere | english-home-block-header Block 30/6 stages · 0 stars▾ | secondary english-home-tool Shop | secondary english-home-tool Practice today | level-zoom__button level-zoom__out − | valley-turn ⟳ | secondary english-home-tool Practice today | level-zoom__button level-zoom__in +"
+  },
+  {
+   "at": "2026-12-27T03:28:23.679Z",
+   "kind": "went-down",
+   "detail": "stars 13->0 after anywhere | english-home-block-header Block 30/6 stages · 0 stars▾ | secondary english-home-tool Shop | secondary english-home-tool Practice today | level-zoom__button level-zoom__out − | valley-turn ⟳ | secondary english-home-tool Practice today | level-zoom__button level-zoom__in +"
+  },
+  {
+   "at": "2026-12-27T03:32:45.048Z",
+   "kind": "page-error",
+   "detail": "TypeError: Cannot set properties of null (setting 'onclick')\n    at HTMLButtonElement.Gh (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:66405)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T03:33:00.972Z",
+   "kind": "page-error",
+   "detail": "TypeError: Cannot set properties of null (setting 'onclick')\n    at HTMLButtonElement.Gh (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:66405)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T03:33:22.533Z",
+   "kind": "page-error",
+   "detail": "TypeError: Cannot set properties of null (setting 'onclick')\n    at HTMLButtonElement.Gh (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:66405)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T03:34:14.557Z",
+   "kind": "pre-reload",
+   "detail": "taps=347 {\"coins\":5,\"eCoins\":0,\"xp\":25,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T03:35:54.160Z",
+   "kind": "post-reload",
+   "detail": "{\"coins\":5,\"eCoins\":0,\"xp\":25,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}

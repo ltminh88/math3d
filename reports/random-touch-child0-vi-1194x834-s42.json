@@ -1,0 +1,25 @@
+{
+ "name": "child0-vi-1194x834-s42",
+ "events": [
+  {
+   "at": "2026-12-27T02:35:42.929Z",
+   "kind": "start",
+   "detail": "{\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T02:36:13.538Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n"
+  },
+  {
+   "at": "2026-12-27T02:36:45.932Z",
+   "kind": "pre-reload",
+   "detail": "taps=26 {\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T02:37:49.954Z",
+   "kind": "post-reload",
+   "detail": "{\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}

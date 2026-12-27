@@ -1,0 +1,100 @@
+{
+ "name": "child0-en-844x390-s204",
+ "events": [
+  {
+   "at": "2026-12-27T04:15:28.629Z",
+   "kind": "start",
+   "detail": "{\"profile\":\"71f5dd15-98f6-4725-9675-f8e7dfdecae3\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:16:44.240Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:16:45.921Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:16:51.711Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:16:52.520Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:18:09.122Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('.level-leave').first()\n    - locator resolved to <button type=\"button\" class=\"tool-button level-leave\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" class=\"english-unlock-dialog\">…</dialog> from <section aria-labelledby=\"island-stage\" cla"
+  },
+  {
+   "at": "2026-12-27T04:19:16.635Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:19:26.822Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n    - locator resolved to <button id=\"language\" title=\"Switch language\" aria-label=\"Switch language\" class=\"icon-button language-button\">VI</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialo"
+  },
+  {
+   "at": "2026-12-27T04:22:14.250Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T04:23:27.522Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:23:30.921Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:23:34.525Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n    - locator resolved to <button id=\"language\" title=\"Switch language\" aria-label=\"Switch language\" class=\"icon-button language-button\">EN</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialo"
+  },
+  {
+   "at": "2026-12-27T04:23:45.017Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:24:19.123Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n    - locator resolved to <button id=\"language\" title=\"Switch language\" aria-label=\"Switch language\" class=\"icon-button language-button\">EN</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialo"
+  },
+  {
+   "at": "2026-12-27T04:24:32.841Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: TypeError: button?.click is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:4:51)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  },
+  {
+   "at": "2026-12-27T04:24:38.215Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#settings').first()\n    - locator resolved to <button id=\"settings\" title=\"Cài đặt\" class=\"icon-button\" aria-label=\"Cài đặt\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialog-title\">…</dialog> intercepts po"
+  },
+  {
+   "at": "2026-12-27T04:24:59.524Z",
+   "kind": "tap-failed",
+   "detail": "locator.click: Timeout 1500ms exceeded.\nCall log:\n  - waiting for locator('#language').first()\n    - locator resolved to <button id=\"language\" title=\"Switch language\" aria-label=\"Switch language\" class=\"icon-button language-button\">EN</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"dialog\" aria-labelledby=\"dialo"
+  },
+  {
+   "at": "2026-12-27T04:25:29.415Z",
+   "kind": "pre-reload",
+   "detail": "taps=648 {\"profile\":\"82d911c2-e728-4a8d-9438-4633960c2122\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":0,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:27:02.829Z",
+   "kind": "post-reload",
+   "detail": "{\"profile\":\"71f5dd15-98f6-4725-9675-f8e7dfdecae3\",\"coins\":0,\"eCoins\":4,\"xp\":7,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "child0-vi-1194x834-s101",
+ "events": [
+  {
+   "at": "2026-12-27T04:32:03.819Z",
+   "kind": "start",
+   "detail": "{\"profile\":\"e50b7c79-0cbf-401a-b06c-e7ed3f2b25a3\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:37:28.214Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation."
+  },
+  {
+   "at": "2026-12-27T04:42:03.841Z",
+   "kind": "pre-reload",
+   "detail": "taps=215 {\"profile\":\"e50b7c79-0cbf-401a-b06c-e7ed3f2b25a3\",\"coins\":5,\"eCoins\":0,\"xp\":10,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:42:51.513Z",
+   "kind": "post-reload",
+   "detail": "{\"profile\":\"e50b7c79-0cbf-401a-b06c-e7ed3f2b25a3\",\"coins\":5,\"eCoins\":0,\"xp\":10,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}

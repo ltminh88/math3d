@@ -1,0 +1,20 @@
+{
+ "name": "child0-en-1194x834-s105",
+ "events": [
+  {
+   "at": "2026-12-27T04:44:07.945Z",
+   "kind": "start",
+   "detail": "{\"profile\":\"35ac2472-1360-47cb-8cca-786e7c7934df\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:54:14.611Z",
+   "kind": "pre-reload",
+   "detail": "taps=191 {\"profile\":\"35ac2472-1360-47cb-8cca-786e7c7934df\",\"coins\":5,\"eCoins\":4,\"xp\":12,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T04:55:14.845Z",
+   "kind": "post-reload",
+   "detail": "{\"profile\":\"35ac2472-1360-47cb-8cca-786e7c7934df\",\"coins\":5,\"eCoins\":4,\"xp\":12,\"stars\":13,\"owned\":0}"
+  }
+ ]
+}
