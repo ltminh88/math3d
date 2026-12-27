@@ -22,6 +22,7 @@ import { installMath1TestHook } from './math1-test-hook';
 import '../numberfort/numberfort-level.css';
 import '../numberfort/numberfort-small-upright.css';
 import './math1-panel.css';
+import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
 
