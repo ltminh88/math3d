@@ -1,5 +1,6 @@
 /* Windows of 560 to 640 px of height: a small Android tablet, a laptop whose browser shows two rows
-   of bars. The iPad's panels are a few pixels too high there, so their rows stand closer. */
+   of bars. The iPad's panels are a few pixels too high there, so their rows stand closer, and a hint
+   ends with its last line: the gap under a paragraph is meant for a next one. */
 @media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
     max-height: 640px
   ) {
@@ -10,6 +11,20 @@
     :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
     > .hint-area {
     margin-block: 4px;
+    & > p:last-child {
+      margin-bottom: 0;
+    }
+  }
+  /* The same for a question without a picture, whose one column names its own gap. */
+  .level-layer
+    :is(
+      .garden-panel:not(:has(> .garden-scene > svg)),
+      .numberfort-panel:not(:has(> .numberfort-scene > svg)),
+      .market-panel:not(:has(> .market-scene > svg)),
+      .workshop-panel:not(:has(.workshop-tiles, .workshop-board))
+    )
+    > .hint-area {
+    margin-bottom: 4px;
   }
 }
 
