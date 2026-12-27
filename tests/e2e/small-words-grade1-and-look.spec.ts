@@ -35,7 +35,8 @@ for (const width of [320, 412, 694])
     await page.goto('/');
     await page.waitForFunction(() => '__game' in window);
     await page.waitForFunction(
-      () => !!document.querySelector('#profile-picker button')?.offsetParent,
+      () =>
+        !!(document.querySelector('#profile-picker button') as HTMLElement | null)?.offsetParent,
     );
     await page.locator('#profile-picker button').nth(1).click();
     await page.waitForSelector('#english-home', { state: 'visible' });
@@ -64,8 +65,10 @@ for (const frame of [
       const guide = document.querySelector('.look-guide')?.getBoundingClientRect();
       const panel = document.querySelector('.look-panel')?.getBoundingClientRect();
       if (!guide || !panel) return 'missing';
-      return guide.bottom > panel.top && guide.top < panel.bottom &&
-        guide.right > panel.left && guide.left < panel.right
+      return guide.bottom > panel.top &&
+        guide.top < panel.bottom &&
+        guide.right > panel.left &&
+        guide.left < panel.right
         ? `guide ${guide.top}-${guide.bottom} panel ${panel.top}-${panel.bottom}`
         : '';
     });
