@@ -1,0 +1,69 @@
+// The pictures a child counts by touching, before they reach the glass: where the things stand,
+// that a strewn picture is the same every time its seed is asked for, and how many things each
+// kind of picture gives the child to touch.
+import { describe, expect, it } from 'vitest';
+import { thingsToTouch } from '../counting-time';
+import { hasGrade1Picture } from './grade1-picture-registry';
+import type { Grade1Scene } from './grade1-scenes';
+import { CELL, GROUND, gridSpots, strewnSpots } from './thing-layout';
+
+describe('where the things stand', () => {
+  it('keeps twenty things in four rows of five, grounds apart', () => {
+    const laid = gridSpots(20);
+    expect(laid.width).toBe(5 * CELL);
+    expect(laid.height).toBe(4 * CELL);
+    for (const [i, one] of laid.spots.entries())
+      for (const other of laid.spots.slice(i + 1)) {
+        const apart = Math.max(Math.abs(one.x - other.x), Math.abs(one.y - other.y));
+        expect(apart).toBeGreaterThanOrEqual(GROUND + 16);
+      }
+  });
+
+  it('draws few things in a narrower picture, so they stand larger', () => {
+    expect(gridSpots(1).width).toBe(3 * CELL);
+    expect(gridSpots(3).width).toBe(3 * CELL);
+    expect(gridSpots(5).width).toBe(5 * CELL);
+    expect(gridSpots(5).height).toBe(CELL);
+  });
+
+  it('strews the same way for the same seed, and another way for another', () => {
+    expect(strewnSpots(9, 42)).toEqual(strewnSpots(9, 42));
+    expect(strewnSpots(9, 42).spots).not.toEqual(strewnSpots(9, 43).spots);
+  });
+
+  it('never strews two grounds into each other or out of the picture', () => {
+    for (const seed of [1, 2, 3, 7, 42, 2026]) {
+      const laid = strewnSpots(20, seed);
+      for (const spot of laid.spots) {
+        expect(spot.x - GROUND / 2).toBeGreaterThanOrEqual(0);
+        expect(spot.x + GROUND / 2).toBeLessThanOrEqual(laid.width);
+        expect(spot.y - GROUND / 2).toBeGreaterThanOrEqual(0);
+        expect(spot.y + GROUND / 2).toBeLessThanOrEqual(laid.height);
+      }
+      for (const [i, one] of laid.spots.entries())
+        for (const other of laid.spots.slice(i + 1)) {
+          const apart = Math.max(Math.abs(one.x - other.x), Math.abs(one.y - other.y));
+          expect(apart, `seed ${seed}`).toBeGreaterThan(GROUND);
+        }
+    }
+  });
+});
+
+describe('the things a picture gives a child to touch', () => {
+  const scenes: readonly (readonly [Grade1Scene, number])[] = [
+    [{ kind: 'g1-things-to-count', thing: 'apple', count: 9, layout: 'strewn', seed: 1 }, 9],
+    [{ kind: 'g1-ten-frame', thing: 'apple', count: 7 }, 7],
+    [{ kind: 'g1-ten-frame', thing: 'apple', count: 0 }, 0],
+    [{ kind: 'g1-two-groups', thing: 'apple', first: 3, second: 4, mode: 'join' }, 7],
+    [{ kind: 'g1-two-groups', thing: 'apple', first: 3, second: 4, mode: 'hidden' }, 3],
+    [{ kind: 'g1-take-away', thing: 'apple', count: 8, taken: 3 }, 8],
+    [{ kind: 'g1-two-rows', thing: 'apple', top: 5, bottom: 3 }, 8],
+  ];
+
+  it('counts them for every kind of picture, and every kind can be drawn', () => {
+    for (const [scene, things] of scenes) {
+      expect(thingsToTouch(scene), scene.kind).toBe(things);
+      expect(hasGrade1Picture(scene.kind), scene.kind).toBe(true);
+    }
+  });
+});

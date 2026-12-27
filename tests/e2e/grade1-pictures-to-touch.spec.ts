@@ -232,7 +232,7 @@ test('two rows line up in columns and a hint joins each pair', async ({ page }) 
   expect(await picture.getAttribute('aria-label')).not.toMatch(/\d/);
   const boxes = await grounds(page);
   for (let column = 0; column < 3; column++)
-    expect(Math.abs(boxes[column].x - boxes[5 + column].x)).toBeLessThan(1);
+    expect(Math.abs((boxes[column]?.x ?? 0) - (boxes[5 + column]?.x ?? 0))).toBeLessThan(1);
   await expect(page.locator('.math1-panel .g1-pair-line')).toHaveCount(0);
   await hint(page, 3);
   await expect(page.locator('.math1-panel .g1-pair-line')).toHaveCount(3);

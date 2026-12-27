@@ -1,0 +1,163 @@
+/* The pictures of grade-1 maths a child counts by touching. A counted thing stands on a warm
+   ground with its number beside it; what leaves stays as a faint trace. Sizes are in units of the
+   drawing, so they grow and shrink with the picture. No touch-action here: the game's sheets own
+   it, and a thing counts at the touch itself. */
+.g1-thing {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.5s ease;
+}
+
+.g1-thing__ground {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 4;
+}
+
+.g1-thing__picture {
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.g1-thing__number {
+  font: 900 36px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  /* Paper round the digit, so it reads on any thing. */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.g1-thing[aria-pressed="true"] .g1-thing__ground {
+  fill: #ffe9a8;
+  stroke: #e0a93a;
+}
+
+.g1-thing:focus-visible .g1-thing__ground {
+  stroke: var(--ink);
+}
+
+/* About to leave, then gone: the place stays, faint, so the rest can be counted against it. */
+.g1-thing--leaving .g1-thing__ground {
+  stroke: #d96c33;
+  stroke-dasharray: 10 8;
+}
+
+.g1-thing--gone {
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* The recount button waits in the corner until something has been counted. */
+.g1-recount {
+  cursor: pointer;
+  outline: none;
+}
+
+.g1-recount--away {
+  visibility: hidden;
+}
+
+.g1-recount__ground {
+  fill: var(--paper);
+  stroke: #e0a93a;
+  stroke-width: 3;
+}
+
+.g1-recount__words {
+  font: 800 29px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.g1-recount:focus-visible .g1-recount__ground {
+  stroke: var(--ink);
+}
+
+/* A ten-frame and its empty cells. */
+.g1-frame {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.g1-frame__line {
+  stroke: #d8cfc0;
+  stroke-width: 3;
+}
+
+.g1-frame-cell--empty {
+  fill: none;
+  stroke: #c9bda6;
+  stroke-width: 4;
+  stroke-dasharray: 9 8;
+}
+
+/* Two groups drift together; the cloth never lifts. */
+.g1-group {
+  transition: transform 0.65s ease;
+}
+
+.g1-cloth__cloth {
+  fill: #8ecae6;
+  stroke: #457b9d;
+  stroke-width: 4;
+}
+
+.g1-cloth__dot {
+  fill: #ffffff;
+  opacity: 0.55;
+}
+
+.g1-cloth__mark {
+  font: 900 88px var(--font-display, var(--font));
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: #457b9d;
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A dotted line joins a pair of things, one in each row. */
+.g1-pair-line {
+  stroke: #d96c33;
+  stroke-width: 6;
+  stroke-dasharray: 1 13;
+  stroke-linecap: round;
+}
+
+/* What a hint adds: the second rung shows where to look, the third how to go about it. */
+.g1-hint-look .g1-thing[aria-pressed="false"]:not(.g1-thing--gone) .g1-thing__ground {
+  stroke: #e0a93a;
+  stroke-dasharray: 10 8;
+}
+
+.g1-hint-plan .g1-frame-cell--empty {
+  fill: #ffe9a8;
+  stroke: #d96c33;
+}
+
+.g1-hint-look .g1-frame,
+.g1-hint-look .g1-cloth__cloth {
+  stroke: #d96c33;
+  stroke-width: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g1-thing,
+  .g1-group {
+    transition: none;
+  }
+}

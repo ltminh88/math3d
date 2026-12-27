@@ -1,6 +1,9 @@
 // What every picture of grade-1 maths offers. A picture is an svg of the class `dialog-scene`, as
 // all pictures of the game are: the sheets give that class its room in a level and in the practice
 // box, on every size of screen. Its label names the things and never tells how many there are.
+import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
+import { type CountableThingId, thingParam } from '../countable-things';
+import { renderGrade1Prompt } from '../grade1-words';
 import type { Grade1Scene } from './grade1-scenes';
 
 export interface Grade1Picture {
@@ -12,3 +15,25 @@ export interface Grade1Picture {
 }
 
 export type DrawGrade1Picture<S extends Grade1Scene> = (scene: S) => Grade1Picture;
+
+/** The svg of a picture of one kind of thing, labelled with the thing's name alone. */
+export function pictureRoot(
+  width: number,
+  height: number,
+  thing: CountableThingId,
+): SVGSVGElement {
+  const element = sceneRoot(
+    width,
+    height,
+    renderGrade1Prompt({ key: 'pictureOf', params: { thing: thingParam(thing) } }),
+  );
+  // Each thing is a button of its own, which a drawing of one piece would hide.
+  element.setAttribute('role', 'group');
+  return element;
+}
+
+/** The classes a hint puts on the picture: rung 2 where to look, rung 3 how to go about it. */
+export function hintClasses(element: SVGSVGElement, rung: number): void {
+  if (rung >= 2) element.classList.add('g1-hint-look');
+  if (rung >= 3) element.classList.add('g1-hint-plan');
+}
