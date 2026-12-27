@@ -4,7 +4,7 @@
 // 2 on a second try, none from the third), +10 for a counted finish.
 // The run loop itself lives in practice-run.ts (phase 06 extraction, no behaviour change);
 // this module only plans the daily set and shows the streak finish screen.
-import { grade1StageReady } from '../grade1/grade1-readiness';
+import { anyGrade1StageReady, grade1StageReady } from '../grade1/grade1-readiness';
 import { type ContentAccess, contentAccessFor } from '../learning/content-access';
 import { dayNumber } from '../learning/daily-intervals';
 import { isGrade1MathsKey } from '../learning/daily-key-access';
@@ -85,7 +85,9 @@ export function openDailyPractice(): void {
   const learner = activeLearner();
   const access = contentAccessFor(learner);
   // A child without the big map's math opens it with English or with grade-1 maths.
-  const openers = access.math ? [DAILY_UNLOCK_LEVEL] : ['island', GRADE1_MATHS_LEVEL];
+  const grade1Maths = grade1MathsAllowed(learner) && anyGrade1StageReady();
+  const openers = access.math ? [DAILY_UNLOCK_LEVEL] : ['island'];
+  if (grade1Maths) openers.push(GRADE1_MATHS_LEVEL);
   if (!openers.some((level) => dailyUnlocked(snapshot.levelProgress, level))) {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
@@ -104,7 +106,7 @@ export function openDailyPractice(): void {
     islandUnlocked: gameState.progress.questComplete || !access.math,
     lookUnlocked: gameState.progress.questComplete,
     access,
-    grade1Maths: grade1MathsAllowed(learner),
+    grade1Maths,
   });
   if (keys.length === 0) {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');

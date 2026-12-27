@@ -50,6 +50,15 @@ function wordsOfStep(step: ReasoningStep): readonly PromptRef[] {
 const numbersIn = (prompt: PromptRef): readonly number[] =>
   Object.values(prompt.params ?? {}).filter((v): v is number => typeof v === 'number');
 
+/** The number that answers the step, typed or on a button; null when it is no number. */
+function numberThatAnswers(step: ReasoningStep): number | null {
+  if (step.kind === 'number') return step.answer;
+  if (step.kind !== 'choice') return null;
+  const right = step.options.find((o) => o.correct);
+  const label = right ? renderGrade1Prompt(right.label) : '';
+  return /^\d+$/.test(label) ? Number(label) : null;
+}
+
 const longest = (entry: SkillEntry): number =>
   entry.family === 'word-problem' ? LONGEST_WORD_PROBLEM : LONGEST_QUESTION;
 
@@ -188,8 +197,11 @@ describe.each(GRADE1_ENTRIES.map((entry) => [entry.id, entry] as const))('%s', (
           expect(renderGrade1Prompt(hint).length, `${where}: ${hint.key}`).toBeLessThanOrEqual(
             LONGEST_HINT,
           );
-          if (step.kind === 'number' && !inSight.has(step.answer))
-            expect(numbersIn(hint), `${where}: ${hint.key}`).not.toContain(step.answer);
+          // Counting words of the hint itself count too: "1, 2, 3…" says three to a child who hears it.
+          const said = (renderGrade1Prompt(hint).match(/\d+/g) ?? []).map(Number);
+          const answer = numberThatAnswers(step);
+          if (answer !== null && !inSight.has(answer))
+            expect(said, `${where}: ${hint.key}`).not.toContain(answer);
         }
         if (step.kind === 'number') inSight.add(step.answer);
       });

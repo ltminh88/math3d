@@ -22,9 +22,8 @@ import { openReplayPayGate } from '../../ui/replay-pay-gate';
 import { trp } from '../../ui/replay-pay-strings';
 import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
-import { leaveLabelOf, levelNameOf } from './home-levels';
+import { backAgainOf, leaveLabelOf, levelNameOf } from './home-levels';
 import type { LevelHostPorts, LevelRun } from './level-host';
-import { tl } from './level-host-strings';
 import { isEnglishLevelId } from './level-run-result';
 import { saveLevelRun } from './level-run-saving';
 import { mountLevelRunUi } from './level-run-ui';
@@ -143,7 +142,7 @@ function openLevelRun(
       replay.end();
       ui.unmount();
       saving.commit(result, replay.tier ?? (replay.half ? 'half' : 'full'));
-      announce(tl('backAtGate'));
+      announce(backAgainOf(definition.id));
     },
   };
 }

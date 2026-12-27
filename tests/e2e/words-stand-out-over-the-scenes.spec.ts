@@ -45,11 +45,23 @@ function wordsInSight(page: Page, root: string) {
         solid *= Number(getComputedStyle(up).opacity);
       // The signs of the village fade with their distance.
       if (solid < 1 && el.closest('.world-label')) continue;
+      // Half a line at the edge of a list that scrolls has the ground beside the list behind it.
+      const seen = { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
+      for (let up = el.parentElement; up; up = up.parentElement) {
+        if (!/auto|scroll/.test(getComputedStyle(up).overflowY)) continue;
+        const box = up.getBoundingClientRect();
+        seen.top = Math.max(seen.top, box.top);
+        seen.bottom = Math.min(seen.bottom, box.bottom);
+      }
       const range = document.createRange();
       range.selectNodeContents(node);
       const lines = [...range.getClientRects()].filter(
         ({ width, top, right, bottom, left }) =>
-          width > 4 && top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth,
+          width > 4 &&
+          top >= seen.top &&
+          left >= seen.left &&
+          bottom <= seen.bottom &&
+          right <= seen.right,
       );
       const [first] = lines;
       if (!first) continue;
@@ -83,7 +95,10 @@ function faint(page: Page, words: Word[], png: string) {
       const canvas = document.createElement('canvas');
       canvas.width = image.width;
       canvas.height = image.height;
-      const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+      // Not on the graphics card: there every reading waited until the village behind was drawn.
+      const context = canvas.getContext('2d', {
+        willReadFrequently: true,
+      }) as CanvasRenderingContext2D;
       context.drawImage(image, 0, 0);
       const light = (r = 0, g = 0, b = 0) => {
         const [x = 0, y = 0, z = 0] = [r, g, b].map((value) => {
@@ -126,7 +141,7 @@ async function expectWordsToStandOut(page: Page, root: string, what: string): Pr
       await without.evaluate((tag) => (tag as Element).remove());
       const at = `${what} ${frame.width}x${frame.height}`;
       expect(await faint(page, words, picture.toString('base64')), at).toEqual([]);
-    }).toPass({ timeout: 30_000 });
+    }).toPass({ timeout: 90_000 });
   }
 }
 
