@@ -1,12 +1,41 @@
 // "Khung có mấy quả cam?": up to ten things, in rows, strewn, or in a ten-frame. Zero stands in
 // an empty frame. The last tier types the number instead of choosing it.
-import { randInt } from '../../learning/seeded-rng';
+import { randInt, shuffle } from '../../learning/seeded-rng';
+import { COUNTABLE_THINGS } from '../countable-things';
 import { type Grade1Generator, NO_PROMPT } from '../grade1-item';
 import type { Grade1Scene } from '../pictures/grade1-scenes';
 import { countingHints, numberChoices, pickThing, thingParams } from './shared';
 
 export const countToTen: Grade1Generator = (rng, tier) => {
   const thing = pickThing(rng);
+  // Later tiers also ask the other way: which picture has exactly this many?
+  if (tier > 1 && rng() < 0.3) {
+    const count = randInt(rng, 6, 9);
+    const wrong = shuffle(rng, [count - 2, count - 1, count + 1, count + 2]).slice(0, 2);
+    const picture = COUNTABLE_THINGS[thing].picture;
+    return {
+      skillId: 'g1-count-to-10',
+      tier,
+      story: { key: 'whichPictureHas', params: { count, thing: thingParams(thing).thing } },
+      steps: [
+        {
+          kind: 'choice',
+          prompt: NO_PROMPT,
+          options: shuffle(
+            rng,
+            [count, ...wrong].map((n) => ({
+              id: String(n),
+              label: { key: 'picturesOf', params: { pictures: picture.repeat(n) } },
+              correct: n === count,
+            })),
+          ),
+        },
+      ],
+      work: [],
+      hints: [[{ key: 'lookCountEachPicture' }, { key: 'planPictureCount' }]],
+      numbers: `${thing}:${count}`,
+    };
+  }
   const count = tier === 1 ? (rng() < 0.15 ? 0 : randInt(rng, 5, 10)) : randInt(rng, 0, 10);
   const inFrame = count === 0 || rng() < 0.5;
   const scene: Grade1Scene = inFrame
@@ -29,6 +58,7 @@ export const countToTen: Grade1Generator = (rng, tier) => {
     ],
     work: [],
     scene,
+    numbers: `${thing}:${count}`,
     hints: [
       count === 0
         ? [{ key: 'lookEmptyFrame' }, { key: 'planNoneThere' }]

@@ -71,6 +71,12 @@ export interface HundredChartScene {
   readonly blank: number;
 }
 
+/** One big number on a card, to be read aloud by the child; the label never says it. */
+export interface NumberCardScene {
+  readonly kind: 'g1-number-card';
+  readonly n: number;
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -78,5 +84,6 @@ export type Grade1Scene =
   | TakeAwayScene
   | TwoRowsScene
   | BundlesScene
-  | HundredChartScene;
+  | HundredChartScene
+  | NumberCardScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

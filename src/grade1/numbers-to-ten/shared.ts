@@ -11,18 +11,22 @@ export const thingParams = (thing: CountableThingId): { thing: string } => ({
   thing: thingParam(thing),
 });
 
-/** Two wrong numbers beside the answer, as a child slips: one out, or 6 for 9 and 9 for 6. */
-export function slipsBeside(answer: number): readonly [number, number] {
-  if (answer === 6) return [5, 9];
-  if (answer === 9) return [6, 8];
-  if (answer === 0) return [1, 2];
-  if (answer === 10) return [9, 8];
-  return [answer - 1, answer + 1];
+/** Two wrong numbers drawn from beside the answer, so it is not always the middle button. */
+export function slipsBeside(rng: Rng, answer: number, most = 10): readonly [number, number] {
+  const pool = [
+    answer - 2,
+    answer - 1,
+    answer + 1,
+    answer + 2,
+    answer === 6 ? 9 : answer === 9 ? 6 : -1,
+  ].filter((n, i, all) => n >= 0 && n <= most && all.indexOf(n) === i);
+  const drawn = shuffle(rng, pool);
+  return [drawn[0] as number, drawn[1] as number];
 }
 
 /** Three number buttons, the right one among the slips, in no fixed place. */
-export function numberChoices(rng: Rng, answer: number): ChoiceOption[] {
-  const options: ChoiceOption[] = [answer, ...slipsBeside(answer)].map((n) => ({
+export function numberChoices(rng: Rng, answer: number, most = 10): ChoiceOption[] {
+  const options: ChoiceOption[] = [answer, ...slipsBeside(rng, answer, most)].map((n) => ({
     id: String(n),
     label: { key: 'n', params: { n } },
     correct: n === answer,

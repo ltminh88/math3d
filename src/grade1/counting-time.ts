@@ -26,6 +26,7 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-bundles':
       return scene.tens + scene.ones;
     case 'g1-hundred-chart':
+    case 'g1-number-card':
       return 0;
   }
 }

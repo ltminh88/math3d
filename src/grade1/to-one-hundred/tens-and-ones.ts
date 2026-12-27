@@ -20,9 +20,15 @@ export const tensAndOnes: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1I
     ...(pictured
       ? { scene: { kind: 'g1-bundles', tens: tensOf(n), ones: onesOf(n) } as const }
       : {}),
-    hints: [
-      [{ key: pictured ? 'lookBundles' : 'lookFirstDigit' }, { key: 'planTensFirst' }],
-      [{ key: pictured ? 'lookLooseSticks' : 'lookSecondDigit' }, { key: 'planOnesAfter' }],
-    ],
+    hints: pictured
+      ? [
+          [{ key: 'lookBundles' }, { key: 'planTensFirst' }],
+          [{ key: 'lookLooseSticks' }, { key: 'planOnesAfter' }],
+        ]
+      : [
+          [{ key: 'lookNumberInQuestion' }, { key: 'lookFirstDigit' }],
+          [{ key: 'lookNumberInQuestion' }, { key: 'lookSecondDigit' }],
+        ],
+    numbers: `${n}`,
   };
 };

@@ -7,7 +7,18 @@ import type { ChoiceOption } from '../../reasoning/reasoning-types';
 import { type Grade1Generator, type Grade1Item, NO_PROMPT } from '../grade1-item';
 import { numberChoices100, slipsBeside100, wordsParam } from './shared';
 
-const hints = [{ key: 'lookWordsSlowly' }, { key: 'planTensWordFirst' }] as const;
+const hintsFor = (n: number) =>
+  [
+    { key: 'lookWordsSlowly' },
+    {
+      key:
+        n >= 11 && n <= 19
+          ? 'planTeenWord'
+          : n % 10 === 0
+            ? 'planRoundTenWord'
+            : 'planTensWordFirst',
+    },
+  ] as const;
 
 /** A number to read: the tricky endings 1, 4, 5 after a ten come half the time. */
 function numberToRead(rng: Rng): number {
@@ -26,7 +37,8 @@ export const readWriteNumbers: Grade1Generator = (rng: Rng, tier: SkillTier): Gr
       story: { key: 'whichNumberReads', params: { words: wordsParam(n) } },
       steps: [{ kind: 'choice', prompt: NO_PROMPT, options: numberChoices100(rng, n) }],
       work: [],
-      hints: [hints],
+      hints: [hintsFor(n)],
+      numbers: `${n}`,
     };
   if (tier === 2) {
     const options: ChoiceOption[] = shuffle(
@@ -40,10 +52,12 @@ export const readWriteNumbers: Grade1Generator = (rng: Rng, tier: SkillTier): Gr
     return {
       skillId: 'g1-read-write-numbers',
       tier,
-      story: { key: 'howReads', params: { n } },
+      story: { key: 'howReads' },
       steps: [{ kind: 'choice', prompt: NO_PROMPT, options }],
       work: [],
-      hints: [hints],
+      scene: { kind: 'g1-number-card', n },
+      hints: [hintsFor(n)],
+      numbers: `${n}`,
     };
   }
   return {
@@ -52,6 +66,7 @@ export const readWriteNumbers: Grade1Generator = (rng: Rng, tier: SkillTier): Gr
     story: { key: 'writeNumber', params: { words: wordsParam(n) } },
     steps: [{ kind: 'number', prompt: NO_PROMPT, answer: n }],
     work: [],
-    hints: [hints],
+    hints: [hintsFor(n)],
+    numbers: `${n}`,
   };
 };

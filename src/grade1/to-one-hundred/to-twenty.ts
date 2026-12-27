@@ -20,6 +20,7 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       work: [],
       scene: { kind: 'g1-bundles', tens: 1, ones },
       hints: [bundleHints],
+      numbers: `sticks:${total}`,
     };
   if (form < 0.65) {
     const turned = tier > 1 && rng() < 0.5;
@@ -32,6 +33,7 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       scene: { kind: 'g1-bundles', tens: 1, ones },
       hints: [bundleHints],
       sum: `10+${ones}`,
+      numbers: `sum:${total}`,
     };
   }
   if (tier === 3 && form < 0.8)
@@ -44,6 +46,7 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       scene: { kind: 'g1-bundles', tens: 1, ones },
       hints: [bundleHints],
       sum: `10+${ones}`,
+      numbers: `missing:${total}`,
     };
   const thing = pickThing(rng);
   const count = randInt(rng, 11, 20);
@@ -53,11 +56,12 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
     story: { key: 'howMany', params: thingParams(thing) },
     steps: [
       tier === 1
-        ? { kind: 'choice', prompt: NO_PROMPT, options: numberChoices(rng, count) }
+        ? { kind: 'choice', prompt: NO_PROMPT, options: numberChoices(rng, count, 20) }
         : { kind: 'number', prompt: NO_PROMPT, answer: count },
     ],
     work: [],
     scene: { kind: 'g1-things-to-count', thing, count, layout: 'rows' },
     hints: [countingHints(thing)],
+    numbers: `${thing}:${count}`,
   };
 };

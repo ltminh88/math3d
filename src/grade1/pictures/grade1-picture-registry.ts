@@ -5,6 +5,7 @@ import { drawBundles } from './bundles-of-ten';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawHundredChart } from './hundred-chart';
+import { drawNumberCard } from './number-card';
 import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
@@ -21,6 +22,7 @@ const PICTURES: {
   'g1-two-rows': drawTwoRows,
   'g1-bundles': drawBundles,
   'g1-hundred-chart': drawHundredChart,
+  'g1-number-card': drawNumberCard,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);

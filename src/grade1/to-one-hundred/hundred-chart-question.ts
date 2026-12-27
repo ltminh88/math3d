@@ -27,5 +27,6 @@ export const hundredChart: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1
     work: [],
     scene: { kind: 'g1-hundred-chart', start, rows, columns, blank },
     hints: [[{ key: 'lookNeighbours' }, { key: 'planChartWalk' }]],
+    numbers: `${start + Math.floor(blank / columns) * 10 + (blank % columns)}`,
   };
 };

@@ -18,6 +18,7 @@ function compare(rng: Rng, tier: SkillTier): Grade1Item {
     steps: [{ kind: 'choice', prompt: NO_PROMPT, options: signOptions(a, b) }],
     work: [],
     hints: [signHints],
+    numbers: `${a}…${b}`,
   };
 }
 
@@ -44,6 +45,10 @@ function biggestOrSmallest(rng: Rng, tier: SkillTier): Grade1Item {
     steps: [{ kind: 'choice', prompt: NO_PROMPT, options }],
     work: [],
     hints: [signHints],
+    numbers: numbers
+      .slice()
+      .sort((x, y) => x - y)
+      .join(','),
   };
 }
 
@@ -53,6 +58,7 @@ function orderCards(rng: Rng, tier: SkillTier): Grade1Item {
   const tiles = shuffle(rng, [...numbers]);
   const down = rng() < 0.5;
   const sorted = [...tiles].sort((x, y) => (down ? y - x : x - y));
+  if (tiles.every((n, i) => n === sorted[i])) tiles.reverse();
   return {
     skillId: 'g1-compare-order-100',
     tier,
@@ -71,6 +77,7 @@ function orderCards(rng: Rng, tier: SkillTier): Grade1Item {
         ? [{ key: 'lookBiggestCard' }, { key: 'planOrderCardsDown' }]
         : [{ key: 'lookSmallestCard' }, { key: 'planOrderCards' }],
     ],
+    numbers: `cards:${sorted.join(',')}`,
   };
 }
 
