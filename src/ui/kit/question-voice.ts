@@ -68,7 +68,8 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
   const { synth, words } = engineOf(mode);
   const listeners = new Set<() => void>();
   /** What is being said. A browser may drop words nobody holds, and with them their events. */
-  let current: { readonly tell: OnSpeaking; words?: Words } | null = null;
+  let current: { readonly tell: OnSpeaking; readonly pressed: boolean; words?: Words } | null =
+    null;
   let saidSinceTheLastCut = false;
   let awake = false;
   let pressedFor = false;
@@ -131,7 +132,7 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
   const say = (text: string, onSpeaking: OnSpeaking = () => {}): boolean => {
     stop();
     if (!text.trim() || (typeof document !== 'undefined' && document.hidden)) return false;
-    current = { tell: onSpeaking };
+    current = { tell: onSpeaking, pressed: pressedFor };
     const said = narrator.speak(spokenQuestion(text, getLanguage()));
     if (said) saidSinceTheLastCut = true;
     else current = null;
@@ -143,7 +144,8 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
 
   narrator.onAvailabilityChange(changed);
   appSettings.subscribe(() => {
-    if (!switchedOn()) stop();
+    const goesOn = current?.pressed ? appSettings.get().sound : switchedOn();
+    if (!goesOn) stop();
     changed();
   });
   if (typeof document !== 'undefined')

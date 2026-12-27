@@ -353,6 +353,16 @@ describe('the voice stops', () => {
     appSettings.update({ music: !appSettings.get().music });
     expect(speech.cancels).toBe(0);
   });
+
+  it('nor then, when somebody has pressed for the words while reading aloud is off', () => {
+    const speech = new FakeSpeech();
+    appSettings.update({ readAloud: false });
+    inTestBuild(speech).sayOnPress('Có mấy quả táo?');
+    appSettings.update({ music: !appSettings.get().music });
+    expect(speech.cancels).toBe(0);
+    appSettings.update({ sound: false });
+    expect(speech.cancels).toBe(1);
+  });
 });
 
 describe('whether a question can be read', () => {

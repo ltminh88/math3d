@@ -91,7 +91,8 @@ export function mountQuestionSpeaker(
   return {
     say: (text) => {
       unread = false;
-      if (!retired) voice.say(text, lightUp);
+      // With reading aloud off it would only cut the words somebody has pressed for.
+      if (!retired && voice.mayRead()) voice.say(text, lightUp);
     },
     stop: () => {
       unread = false;

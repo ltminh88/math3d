@@ -27,6 +27,11 @@ describe('which stage of grade-1 maths a child may play', () => {
     expect(grade1StageOpen(8, [], without7)).toBe(true);
   });
 
+  it('never shuts a stage again that a child has a star in', () => {
+    // It was played while the one before it was still being written.
+    expect(grade1StageOpen(9, [0, 0, 0, 0, 0, 0, 1, 0, 2], everyStage)).toBe(true);
+  });
+
   it('never opens a stage that is not ready', () => {
     const upToSix = (stage: number) => stage <= 6;
     expect(grade1StageOpen(7, [1, 1, 1, 1, 1, 1], upToSix)).toBe(false);

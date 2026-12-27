@@ -234,6 +234,16 @@ describe('another text', () => {
     expect(speech.cancels).toBe(1);
   });
 
+  it('leaves the words somebody has pressed for alone while reading aloud is off', async () => {
+    await open({ readAloud: false });
+    const card = cardAsking();
+    const speaker = speakerOn(card);
+    buttonOf(card)?.click();
+    speaker.say('Đếm nhé.');
+    expect(speech.said).toEqual([QUESTION]);
+    expect(speech.cancels).toBe(0);
+  });
+
   it('is silence when there are no words in it', async () => {
     await open();
     speakerOn(cardAsking()).say('');
