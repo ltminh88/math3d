@@ -112,6 +112,8 @@ export function createStepCard(
   }
 
   function submit(answer: StepAnswer): void {
+    // A late tap on a finished card's button answers a step that is gone.
+    if (index >= steps.length) return;
     const correct = isStepAnswerCorrect(steps[index] as ReasoningStep, answer);
     options.onAnswer?.({ stepIndex: index, correct, answer });
     if (correct) finishStep();
