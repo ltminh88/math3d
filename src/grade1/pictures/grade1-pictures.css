@@ -2,6 +2,11 @@
    ground with its number beside it; what leaves stays as a faint trace. Sizes are in units of the
    drawing, so they grow and shrink with the picture. No touch-action here: the game's sheets own
    it, and a thing counts at the touch itself. */
+.g1-thing,
+.g1-recount {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .g1-thing {
   cursor: pointer;
   outline: none;
@@ -87,12 +92,9 @@
   -webkit-user-select: none;
 }
 
-.g1-recount:focus-visible .g1-recount__hit {
-  fill: transparent;
-}
-
-.g1-recount__ground {
+.g1-recount:focus-visible .g1-recount__ground {
   stroke: var(--ink);
+  stroke-width: 5;
 }
 
 /* A ten-frame and its empty cells. */

@@ -3,15 +3,21 @@
 import { countingThings } from './countable-thing';
 import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import type { ThingsToCountScene } from './grade1-scenes';
-import { CELL, countingShape, gridSpots, strewnSpots } from './thing-layout';
+import { countingShape, gridSpots, strewnSpots } from './thing-layout';
 
 export const drawThingsToCount: DrawGrade1Picture<ThingsToCountScene> = (scene) => {
   const shape = countingShape(scene.count);
-  const strip = recountStrip(Math.ceil(scene.count / (shape.perRow ?? 5)) * CELL);
-  const laid =
+  const bare =
     scene.layout === 'strewn'
-      ? strewnSpots(scene.count, scene.seed ?? 1, { ...shape, y: strip })
-      : gridSpots(scene.count, { ...shape, y: strip });
+      ? strewnSpots(scene.count, scene.seed ?? 1, shape)
+      : gridSpots(scene.count, shape);
+  // The strip is measured on the picture as laid: strewn things stand wider and lower than
+  // rows of the same count, and the button must never lie over a thing.
+  const strip = recountStrip(bare.height);
+  const laid = {
+    ...bare,
+    spots: bare.spots.map((spot) => ({ ...spot, y: spot.y + strip })),
+  };
   const element = pictureRoot(laid.width, laid.height + strip, scene.thing);
   const counting = countingThings(scene.thing, laid.spots);
   for (const one of counting.things) element.append(one.element);

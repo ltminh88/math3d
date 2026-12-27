@@ -9,12 +9,14 @@ import { thingNamedBy } from './countable-things';
 import { sharedGrade1Words } from './grade1-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
+import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
 export const GRADE1_WORD_TABLES = [
   sharedGrade1Words,
   numbersToTenWords,
   withinTenWords,
+  groupsAndStoriesWords,
   toOneHundredWords,
 ] as const;
 
