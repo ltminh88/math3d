@@ -97,8 +97,9 @@
   .look-guide {
     top: 70px;
     width: calc(100% - 32px);
-    /* 13 px floor; the asking panel starts lower to clear three lines. */
+    /* Three lines end at 133 px, above the asking panel. */
     font-size: 13px;
+    line-height: 1.3;
     padding: 6px 12px;
   }
   .look-panel {
@@ -111,17 +112,23 @@
     padding: 12px 14px;
   }
   /* R255: on narrow/short screens the asking panel starts below the guide
-     card (top: 164px clears its up-to-three lines at 13 px) and runs to the
+     card (top: 140px clears its up-to-three lines at 13 px) and runs to the
      bottom, instead of the 56% dock — the question still fits without inner
      scrolling. */
   .look-panel.english-panel--asking {
-    top: 164px;
+    top: 140px;
     bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
     width: auto;
     max-height: none;
     padding: 12px 14px;
+  }
+}
+/* The narrow strip an iPad gives a second app: the guide's words take four lines. */
+@media (max-width: 359px) {
+  .look-panel.english-panel--asking {
+    top: 156px;
   }
 }
 

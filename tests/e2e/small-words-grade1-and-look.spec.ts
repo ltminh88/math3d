@@ -2,8 +2,8 @@
 // smaller than 13px at window widths 320-694, and raising it neither
 // overflows the card nor makes the page scroll further.
 import { test } from '@playwright/test';
+import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { openLevel } from './phone-sideways-panel-faults';
 
 test.use({ locale: 'vi-VN' });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -29,6 +29,11 @@ const smallWords = (page: import('@playwright/test').Page, root: string) =>
     return out;
   }, root);
 
+const twoPictures = (page: import('@playwright/test').Page) =>
+  page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+
 for (const width of [320, 412, 694])
   test(`grade-1 page at ${width}px: no word under 13px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
@@ -49,28 +54,46 @@ for (const width of [320, 412, 694])
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-for (const frame of [
-  { width: 320, height: 640 },
-  { width: 412, height: 740 },
-  { width: 694, height: 740 },
-  { width: 694, height: 390 },
-])
-  test(`LOOK guide at ${frame.width}x${frame.height}: no word under 13px, panel clear`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(frame);
-    await openLevel(page, 'look', 'vi');
-    expect(await smallWords(page, '.look-guide')).toEqual([]);
-    const overlap = await page.evaluate(() => {
-      const guide = document.querySelector('.look-guide')?.getBoundingClientRect();
-      const panel = document.querySelector('.look-panel')?.getBoundingClientRect();
-      if (!guide || !panel) return 'missing';
-      return guide.bottom > panel.top &&
-        guide.top < panel.bottom &&
-        guide.right > panel.left &&
-        guide.left < panel.right
-        ? `guide ${guide.top}-${guide.bottom} panel ${panel.top}-${panel.bottom}`
-        : '';
+const FRAMES = [
+  [320, 640],
+  [360, 640],
+  [375, 553],
+  [412, 740],
+  [694, 740],
+  [568, 320],
+  [694, 390],
+] as const;
+
+for (const book of ['look', 'look-wb', 'look-ex'] as const)
+  for (const lang of ['vi', 'en'] as const)
+    test(`the guide of ${book} in ${lang}: no word under 13px, none behind the question`, async ({
+      page,
+    }) => {
+      // The books with a gate of their own open without their pack.
+      await page.addInitScript((language) => {
+        Object.assign(globalThis, { __LOOK_WB_READY__: true, __LOOK_EX_READY__: true });
+        localStorage.setItem('math3d.settings', JSON.stringify({ lang: language }));
+      }, lang);
+      await startPlaying(page);
+      await page.evaluate(async () => {
+        await window.__game?.seedProgress({ bridgeComplete: true, completedLevels: ['look'] });
+        const stars = Array.from({ length: 13 }, () => 2);
+        await window.__game?.seedStageProgress('look', stars);
+      });
+      expect(await page.evaluate((id) => window.__game?.enterLevel(id), book)).toBe('entered');
+      await expect(page.locator('.look-panel.english-panel--asking')).toBeVisible();
+      for (const [width, height] of FRAMES) {
+        const at = `${width}x${height}`;
+        await page.setViewportSize({ width, height });
+        await twoPictures(page);
+        expect(await smallWords(page, '.look-guide'), at).toEqual([]);
+        const gap = await page.evaluate(() => {
+          const box = (selector: string) =>
+            (document.querySelector(selector) as Element).getBoundingClientRect();
+          const guide = box('.look-guide');
+          const panel = box('.look-panel');
+          return Math.max(panel.top - guide.bottom, panel.left - guide.right);
+        });
+        expect(gap, at).toBeGreaterThanOrEqual(2);
+      }
     });
-    expect(overlap).toBe('');
-  });
