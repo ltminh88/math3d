@@ -13,11 +13,18 @@ export interface EnglishHomeBlockView {
   readonly expanded: boolean;
   readonly onToggle: () => void;
   readonly onEnterStage: (stage: number) => void;
+  /** What stands on a card; unset: the letters of an English stage, "Chữ A–D". */
+  readonly nameOf?: (card: EnglishHomeCard) => string;
 }
 
+const lettersOf = (card: EnglishHomeCard): string => th('stageName', { name: card.name });
+
 /** One stage card button — the same markup the flat home rendered before 2A. */
-function cardButton(card: EnglishHomeCard, onEnterStage: (stage: number) => void): HTMLElement {
-  const stageName = th('stageName', { name: card.name });
+function cardButton(
+  card: EnglishHomeCard,
+  { onEnterStage, nameOf = lettersOf }: EnglishHomeBlockView,
+): HTMLElement {
+  const stageName = nameOf(card);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `english-home-card${card.next ? ' next' : ''}${
@@ -72,7 +79,7 @@ export function renderEnglishHomeBlock(
   meta.className = 'english-home-block-meta';
   meta.textContent = th('blockMeta', {
     passed: block.passed,
-    total: block.to - block.from + 1,
+    total: block.cards.length,
     stars: block.stars,
   });
   const chevron = document.createElement('span');
@@ -85,7 +92,7 @@ export function renderEnglishHomeBlock(
   const cards = document.createElement('div');
   cards.className = 'english-home-block-cards';
   cards.hidden = !view.expanded;
-  cards.replaceChildren(...block.cards.map((card) => cardButton(card, view.onEnterStage)));
+  cards.replaceChildren(...block.cards.map((card) => cardButton(card, view)));
 
   section.append(header, cards);
   return section;
