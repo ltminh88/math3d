@@ -15,7 +15,14 @@ const MS_FOR_EACH_THING = 1500;
 export function thingsToTouch(scene: Grade1Scene): number {
   switch (scene.kind) {
     case 'g1-things-to-count':
+    case 'g1-ten-frame':
+    case 'g1-take-away':
       return scene.count;
+    case 'g1-two-groups':
+      // Under the cloth there is nothing to touch; the visible group is what the child counts.
+      return scene.mode === 'hidden' ? scene.first : scene.first + scene.second;
+    case 'g1-two-rows':
+      return scene.top + scene.bottom;
   }
 }
 
