@@ -3,6 +3,7 @@
 // takes the place of VLM's words, which wait hidden, and lies on no other card. The "+10 XP" of a
 // right answer floats above it.
 import { type Page, test } from '@playwright/test';
+import { enterFieldWithLongPlots } from './field-long-plots';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { openLevel, STEP_CARD_LEVELS } from './phone-sideways-panel-faults';
 
@@ -14,7 +15,7 @@ test.beforeEach(({ page: _page }, info) => {
 
 const NOTICE = {
   vi: 'Hôm nay bạn đã chơi phần này nhiều lần rồi. Lần này chơi để ôn, không có xu nhé.',
-  en: 'You have played this part many times today. This time is practice only, no coins.',
+  en: 'You have played this part many times today. This time is just for practice, with no coins.',
 } as const;
 type Lang = keyof typeof NOTICE;
 
@@ -33,18 +34,24 @@ async function faultsOfTheNotice([level, words]: readonly [string, string]): Pro
   notice.hidden = false;
   const faults: string[] = [];
   const box = notice.getBoundingClientRect();
+  if (box.width < 100 || box.height < 20) faults.push('no notice');
   if (box.left < 0 || box.top < 0 || box.right > innerWidth) faults.push('outside the screen');
-  const CARDS: Record<string, string> = {
+  const EVERY_LEVEL_HAS: Record<string, string> = {
     'the leave button': '.level-leave',
     'the zoom buttons': '.level-zoom',
-    'the progress': `.${level}-progress`,
     'the question': `.${level}-panel`,
-    'the picture': `.${level}-scene > svg`,
     'the reward': '.reward-pop',
   };
-  for (const [name, selector] of Object.entries(CARDS)) {
+  const SOME_HAVE: Record<string, string> = {
+    'the progress': `:is(.${level}-progress, .${level}-dots)`,
+    'the picture': `.${level}-scene > svg`,
+  };
+  for (const [name, selector] of Object.entries({ ...EVERY_LEVEL_HAS, ...SOME_HAVE })) {
     const card = layer.querySelector(selector)?.getBoundingClientRect();
-    if (!card) continue;
+    if (!card?.width || !card.height) {
+      if (name in EVERY_LEVEL_HAS) faults.push(`${name} is not there`);
+      continue;
+    }
     const across = Math.min(box.right, card.right) - Math.max(box.left, card.left);
     const down = Math.min(box.bottom, card.bottom) - Math.max(box.top, card.top);
     if (across > 1 && down > 1) faults.push(`on ${name} ${Math.round(across)}x${Math.round(down)}`);
@@ -90,3 +97,55 @@ for (const lang of ['vi', 'en'] as const)
       await openLevel(page, level, lang);
       expect(await noticeInEveryFrame(page, level, lang)).toEqual([]);
     });
+
+/** Runs in the page. Where the four sums of the Field ask their question while a notice is up. */
+async function questionBesideTheNotice(words: string): Promise<string[]> {
+  const notice = document.querySelector('#toast') as HTMLElement;
+  notice.style.animation = 'none';
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  notice.textContent = words;
+  notice.hidden = false;
+  const box = notice.getBoundingClientRect();
+  const panel = document.querySelector('.field-panel') as HTMLElement;
+  const asking = [...document.querySelectorAll<HTMLElement>('.field-speech, .field-prompt')].filter(
+    (el) => el.checkVisibility({ visibilityProperty: true }) && el.textContent?.trim(),
+  );
+  const faults = asking.length === 0 ? ['the question is nowhere'] : [];
+  for (const el of asking) {
+    const said = el.getBoundingClientRect();
+    if (said.top < box.bottom && said.bottom > box.top && said.left < box.right)
+      faults.push('the question lies under the notice');
+    if (said.top < 0 || said.bottom > innerHeight) faults.push('the question is off the screen');
+  }
+  if (panel.scrollHeight > panel.clientHeight + 1) faults.push('the panel scrolls');
+  notice.hidden = true;
+  return faults;
+}
+
+for (const lang of ['vi', 'en'] as const)
+  test(`field: the four sums keep their question while the notice is up (${lang})`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (chosen) => localStorage.setItem('math3d.settings', JSON.stringify({ lang: chosen })),
+      lang,
+    );
+    await enterFieldWithLongPlots(page, 2);
+    await expect(page.locator('.field-equations')).toBeVisible();
+    const wrong: string[] = [];
+    for (const [width, height] of [
+      [320, 568],
+      [375, 553],
+      [360, 640],
+      [390, 664],
+      [375, 667],
+      [412, 839],
+      [592, 700],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(400);
+      for (const fault of await page.evaluate(questionBesideTheNotice, NOTICE[lang]))
+        wrong.push(`${width}x${height}: ${fault}`);
+    }
+    expect(wrong).toEqual([]);
+  });

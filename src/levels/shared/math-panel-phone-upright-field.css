@@ -22,6 +22,10 @@
       padding-block: 11px;
     }
   }
+  /* Nor do the guide's words show while a notice stands in their place: there the title asks. */
+  body:has(#toast:not([hidden])) .level-layer .field-panel:has(.field-equations) > .field-prompt {
+    display: block;
+  }
   /* Over the four sums the tip only repeats the question and the Check button. While planting it
      is the one place that tells of the stake and the basket. */
   .level-layer .field-panel:has(.field-equations) .field-tip {
