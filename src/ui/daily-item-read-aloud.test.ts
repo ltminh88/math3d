@@ -88,7 +88,7 @@ describe('a question of grade 1', () => {
     press('💡 Gợi ý');
     expect(speech.said).toEqual([
       '34 gồm mấy chục và mấy đơn vị? Mấy chục?',
-      'Đọc lại đề thật chậm nhé. Bài cho biết gì? Bài hỏi gì?',
+      'Nghe lại hoặc đọc lại câu hỏi thật chậm nhé!',
       'Bạn đếm các bó chục nhé.',
       'Mỗi bó là một chục.',
     ]);
