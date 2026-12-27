@@ -67,13 +67,6 @@
       "hint next next" minmax(106px, auto) / minmax(0, 1.9fr) auto minmax(0, 1fr);
     column-gap: 26px;
 
-    /* The row is as high as the question, and never lower than the hint button that goes. */
-    &::after {
-      grid-area: ask;
-      width: 0;
-      height: 56px;
-      content: "";
-    }
     & .kit-step-card__steps {
       align-self: center;
     }
@@ -90,6 +83,16 @@
     & > .numberfort-next {
       grid-area: next;
     }
+  }
+}
+
+/* The question's row is as high as the question, and never lower than the hint button that goes. */
+@media (min-width: 701px) and (min-height: 521px) and (min-aspect-ratio: 9 / 10) {
+  .level-layer .math1-panel::after {
+    grid-area: ask;
+    width: 0;
+    height: 56px;
+    content: "";
   }
 }
 
