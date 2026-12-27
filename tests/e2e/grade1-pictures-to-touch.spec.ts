@@ -54,8 +54,7 @@ async function show(page: Page, scene: Scene, answer: 'choice' | 'number' = 'cho
 }
 
 const things = (page: Page) => page.locator('.math1-panel .g1-thing');
-const numbers = (page: Page) =>
-  page.locator('.math1-panel .g1-thing__number').allTextContents();
+const numbers = (page: Page) => page.locator('.math1-panel .g1-thing__number').allTextContents();
 
 async function hint(page: Page, times: number): Promise<void> {
   for (let i = 0; i < times; i++) await page.locator('.numberfort-hint-button').click();
@@ -174,9 +173,7 @@ test('two groups come together on the last hint, at once when motion is reduced'
   const groups = page.locator('.math1-panel .g1-group');
   await expect(groups).toHaveCount(2);
   const apart = await groups.nth(1).evaluate((el) => el.getBoundingClientRect().x);
-  const resting = await groups
-    .nth(1)
-    .evaluate((el) => getComputedStyle(el).transitionDuration);
+  const resting = await groups.nth(1).evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(resting).toBe('0s'); // reduced motion: no drifting
   await hint(page, 3);
   await expect

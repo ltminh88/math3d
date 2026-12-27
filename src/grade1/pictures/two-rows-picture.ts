@@ -4,12 +4,7 @@
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { thingName } from '../countable-things';
 import { countingThings } from './countable-thing';
-import {
-  type DrawGrade1Picture,
-  hintClasses,
-  pictureRoot,
-  recountStrip,
-} from './grade1-picture';
+import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import { grade1PictureWords } from './grade1-picture-strings';
 import type { TwoRowsScene } from './grade1-scenes';
 import { CELL, gridSpots } from './thing-layout';

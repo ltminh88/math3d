@@ -3,12 +3,7 @@
 // things in the frame count by touch like any others.
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { countingThings } from './countable-thing';
-import {
-  type DrawGrade1Picture,
-  hintClasses,
-  pictureRoot,
-  recountStrip,
-} from './grade1-picture';
+import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import type { TenFrameScene } from './grade1-scenes';
 import { CELL, gridSpots, PER_ROW } from './thing-layout';
 

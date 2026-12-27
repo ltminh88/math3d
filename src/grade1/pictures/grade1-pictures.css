@@ -43,7 +43,7 @@
 }
 
 /* About to leave, then gone: the place stays, faint, so the rest can be counted against it. */
-.g1-thing--leaving .g1-thing__ground {
+.g1-thing.g1-thing--leaving .g1-thing__ground {
   stroke: #d96c33;
   stroke-dasharray: 10 8;
 }

@@ -78,7 +78,9 @@ export function countingThings(
     recount?.setAttribute('tabindex', counted() === 0 ? '-1' : '0');
   };
   const renumber = (): void => {
-    order.forEach((one, i) => one.setNumber(i + 1));
+    order.forEach((one, i) => {
+      one.setNumber(i + 1);
+    });
     counter.showRecount();
   };
 

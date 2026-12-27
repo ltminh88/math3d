@@ -5,12 +5,7 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { thingName, thingParam } from '../countable-things';
 import { renderGrade1Prompt } from '../grade1-words';
 import { countingThings } from './countable-thing';
-import {
-  type DrawGrade1Picture,
-  hintClasses,
-  pictureRoot,
-  recountStrip,
-} from './grade1-picture';
+import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import { grade1PictureWords } from './grade1-picture-strings';
 import type { TwoGroupsScene } from './grade1-scenes';
 import { CELL, gridSpots, strewnSpots } from './thing-layout';
@@ -83,9 +78,7 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
       x,
       y: strip + ((rows - rowsOf(count)) * CELL) / 2,
     };
-    return scene.seed === undefined
-      ? gridSpots(count, shape)
-      : strewnSpots(count, seed, shape);
+    return scene.seed === undefined ? gridSpots(count, shape) : strewnSpots(count, seed, shape);
   };
   const first = countingThings(scene.thing, laid(scene.first, 0, scene.seed ?? 1).spots);
   const second = hidden
@@ -105,9 +98,7 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
     return groupEl;
   });
   if (hidden)
-    element.append(
-      cloth(firstWidth + APART, strip + (height - CLOTH.height) / 2, scene.thing),
-    );
+    element.append(cloth(firstWidth + APART, strip + (height - CLOTH.height) / 2, scene.thing));
   element.append(first.recountButton(width));
 
   const join = (): void => {

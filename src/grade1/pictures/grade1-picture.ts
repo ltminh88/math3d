@@ -18,11 +18,7 @@ export interface Grade1Picture {
 export type DrawGrade1Picture<S extends Grade1Scene> = (scene: S) => Grade1Picture;
 
 /** The svg of a picture of one kind of thing, labelled with the thing's name alone. */
-export function pictureRoot(
-  width: number,
-  height: number,
-  thing: CountableThingId,
-): SVGSVGElement {
+export function pictureRoot(width: number, height: number, thing: CountableThingId): SVGSVGElement {
   const element = sceneRoot(
     width,
     height,
@@ -44,5 +40,4 @@ export function hintClasses(element: SVGSVGElement, rung: number): void {
  * or its number. A tall picture (four rows) has no strip: there the button waits in the corner,
  * because the strip would shrink twenty things under the size a finger needs.
  */
-export const recountStrip = (thingsHeight: number): number =>
-  thingsHeight <= 3 * CELL ? 60 : 0;
+export const recountStrip = (thingsHeight: number): number => (thingsHeight <= 3 * CELL ? 60 : 0);

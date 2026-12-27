@@ -1,12 +1,7 @@
 // Things to count, in rows of five or strewn about. A tap lights a thing up and gives it its
 // number, so a child counts with a finger as on a table; the recount button clears the numbers.
 import { countingThings } from './countable-thing';
-import {
-  type DrawGrade1Picture,
-  hintClasses,
-  pictureRoot,
-  recountStrip,
-} from './grade1-picture';
+import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import type { ThingsToCountScene } from './grade1-scenes';
 import { CELL, gridSpots, PER_ROW, strewnSpots } from './thing-layout';
 

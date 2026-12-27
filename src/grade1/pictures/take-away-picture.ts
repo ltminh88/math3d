@@ -3,12 +3,7 @@
 // is left against what was there. A thing already counted and then taken away gives its number
 // back, and the rest are numbered again in the order they were touched.
 import { countingThings } from './countable-thing';
-import {
-  type DrawGrade1Picture,
-  hintClasses,
-  pictureRoot,
-  recountStrip,
-} from './grade1-picture';
+import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import type { TakeAwayScene } from './grade1-scenes';
 import { CELL, gridSpots, PER_ROW, strewnSpots } from './thing-layout';
 
