@@ -2,20 +2,22 @@
 // hide a number of the sum itself: "3 + ? = 7". The hints go from the ten fingers to counting on.
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import { COUNTABLE_THING_IDS } from '../countable-things';
 import {
   type Grade1Generator,
   type Grade1Item,
   type Grade1StepHints,
   NO_PROMPT,
 } from '../grade1-item';
-import { COUNTABLE_THING_IDS } from '../countable-things';
 import type { Grade1Scene } from '../pictures/grade1-scenes';
 import { pairToAdd, pairToTake } from './pairs-within-ten';
 
 /** The ten-frame of the second hint: the number the child starts from, filled in. */
 const frameOf = (count: number, seed: number): Grade1Scene => ({
   kind: 'g1-ten-frame',
-  thing: COUNTABLE_THING_IDS[seed % COUNTABLE_THING_IDS.length] as (typeof COUNTABLE_THING_IDS)[number],
+  thing: COUNTABLE_THING_IDS[
+    seed % COUNTABLE_THING_IDS.length
+  ] as (typeof COUNTABLE_THING_IDS)[number],
   count,
 });
 

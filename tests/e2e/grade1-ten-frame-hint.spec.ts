@@ -35,7 +35,12 @@ test('the ten-frame waits for the second hint and the pad stays put', async ({ p
       steps: [{ kind: 'number', prompt: { key: '' }, answer: 7 }],
       work: [],
       hintScene: { kind: 'g1-ten-frame', thing: 'apple', count: 4 },
-      hints: [[{ key: 'lookFingersAdd', params: { a: 4, b: 3 } }, { key: 'planCountOn', params: { a: 4, b: 3 } }]],
+      hints: [
+        [
+          { key: 'lookFingersAdd', params: { a: 4, b: 3 } },
+          { key: 'planCountOn', params: { a: 4, b: 3 } },
+        ],
+      ],
       sum: '4+3',
     };
     await page.evaluate(

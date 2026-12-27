@@ -52,9 +52,8 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
     const pairs = Math.min(scene.top, scene.bottom);
     if (twoLines) {
       for (const group of [top, bottom])
-        group.things
-          .slice(0, pairs)
-          .forEach((one) => one.element.classList.add('g1-thing--paired'));
+        for (const one of group.things.slice(0, pairs))
+          one.element.classList.add('g1-thing--paired');
       return;
     }
     for (let column = 0; column < pairs; column++)
