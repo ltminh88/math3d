@@ -18,6 +18,12 @@ const NARROW = [
   [693, 320],
   [568, 320],
 ] as const;
+const SPLIT = [
+  [748, 790],
+  [782, 796],
+  [795, 810],
+  [795, 834],
+] as const;
 const IPAD_PORTRAIT = [
   [744, 1058],
   [768, 1024],
@@ -65,7 +71,7 @@ async function openLookOnMap(page: Page, width: number, height: number, en = fal
   await page.waitForTimeout(500);
 }
 
-async function faults(page: Page, rowsWanted: number): Promise<string[]> {
+async function faults(page: Page, rowsWanted: number, nameFoot = 11): Promise<string[]> {
   const size = page.viewportSize();
   if (!size) throw new Error('no viewport');
   const view = computeWorldMapView(size.width, size.height);
@@ -75,7 +81,7 @@ async function faults(page: Page, rowsWanted: number): Promise<string[]> {
     y: size.height / 2 + (center[1] - view.cz) * view.scale,
   }));
   return page.evaluate(
-    ({ places, rowsWanted }) => {
+    ({ places, rowsWanted, nameFoot }) => {
       const out: string[] = [];
       const panel = document.querySelector('.map-panel');
       if (!panel) return ['no panel'];
@@ -95,10 +101,33 @@ async function faults(page: Page, rowsWanted: number): Promise<string[]> {
             `${label} outside panel ${Math.round(r.top)}-${Math.round(r.bottom)} vs ${Math.round(pb.top)}-${Math.round(pb.bottom)}`,
           );
       };
-      inside('name', document.querySelector('.map-detail > strong'));
+      const name = document.querySelector('.map-detail > strong');
+      inside('name', name);
+      if (name && name.scrollWidth > name.clientWidth + 1)
+        out.push(`name cut: ${name.textContent}`);
       inside('enter', document.querySelector('.map-enter'));
       inside('places row', document.querySelector('.map-regions'));
       inside('gate switches', document.querySelector('.map-level-switches'));
+      // One gate switch whole and the edge of the next: a child can tell there is another book.
+      const switches = document.querySelector('.map-level-switches')?.getBoundingClientRect();
+      const buttons = [...document.querySelectorAll('.map-level-switch')].map((b) =>
+        b.getBoundingClientRect(),
+      );
+      if (switches && buttons.length > 1) {
+        const whole = buttons.some(
+          (b) => b.left >= switches.left - 1 && b.right <= switches.right + 1,
+        );
+        const edge = buttons.some(
+          (b) =>
+            (b.left < switches.right - 1 && b.right > switches.right + 1) ||
+            (b.left < switches.left - 1 && b.right > switches.left + 1),
+        );
+        if (!whole) out.push('no gate switch whole in sight');
+        const hidden = buttons.some(
+          (b) => b.right <= switches.left + 1 || b.left >= switches.right - 1,
+        );
+        if (hidden && !edge) out.push('no edge of the next gate switch in sight');
+      }
       const list = document.querySelector('.map-replay-list')?.getBoundingClientRect();
       const rows = [...document.querySelectorAll('.map-replay-stage')].filter((row) => {
         const r = row.getBoundingClientRect();
@@ -111,13 +140,13 @@ async function faults(page: Page, rowsWanted: number): Promise<string[]> {
         if (
           place.x + 11 > pb.left &&
           place.x - 11 < pb.right &&
-          place.y + 11 > pb.top &&
+          place.y + nameFoot > pb.top &&
           place.y - 11 < pb.bottom
         )
           out.push(`${place.id} under the panel`);
       return out;
     },
-    { places, rowsWanted },
+    { places, rowsWanted, nameFoot },
   );
 }
 
@@ -137,6 +166,32 @@ test.describe('vi', () => {
       await openLookOnMap(page, width, height);
       expect(await faults(page, 3)).toEqual([]);
     });
+  test('narrow sideways 568x320: long place names stand whole', async ({ page }) => {
+    await openLookOnMap(page, 568, 320);
+    for (const place of ['meadow', 'valley']) {
+      // Bring the place into its row first, as a child scrolling the row would.
+      await page.evaluate((id) => {
+        const button = document.querySelector<HTMLElement>(`[data-region="${id}"]`);
+        const row = button?.parentElement;
+        if (button && row) row.scrollLeft = button.offsetLeft - row.offsetLeft;
+      }, place);
+      await page.locator(`[data-region="${place}"]`).tap();
+      await page.waitForTimeout(400);
+      const cut = await page.evaluate(() => {
+        const name = document.querySelector('.map-detail > strong');
+        return name ? name.scrollWidth - name.clientWidth : 999;
+      });
+      expect(cut, place).toBeLessThanOrEqual(1);
+    }
+  });
+  test('half an iPad vi: no place or its name under the panel', async ({ page }) => {
+    await openLookOnMap(page, 748, 790);
+    for (const [width, height] of SPLIT) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(400);
+      expect(await faults(page, 1, 32), `${width}x${height}`).toEqual([]);
+    }
+  });
 });
 
 test.describe('en', () => {
@@ -148,4 +203,12 @@ test.describe('en', () => {
       await openLookOnMap(page, width, height, true);
       expect(await faults(page, 3)).toEqual([]);
     });
+  test('half an iPad en: no place or its name under the panel', async ({ page }) => {
+    await openLookOnMap(page, 748, 790, true);
+    for (const [width, height] of SPLIT) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(400);
+      expect(await faults(page, 1, 32), `${width}x${height}`).toEqual([]);
+    }
+  });
 });
