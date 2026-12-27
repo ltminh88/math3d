@@ -103,7 +103,7 @@
     .english-widget[data-kind="letter-pick"]
     .english-prompt {
     min-height: calc(var(--en-pic) * 1.1);
-    display: flex;
+    display: grid;
     align-items: center;
     justify-content: center;
   }
