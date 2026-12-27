@@ -37,7 +37,7 @@
   }
 }
 /* A question in words alone is as high as it needs to be (phones have rows of their own). */
-@media (min-width: 701px) and (max-aspect-ratio: 9 / 10) {
+@media (min-width: 701px) and (max-aspect-ratio: 899 / 1000) {
   .level-layer .math1-panel:not(:has(> .numberfort-scene > svg)) {
     top: auto;
     max-height: calc(100% - 148px);
