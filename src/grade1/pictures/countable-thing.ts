@@ -86,7 +86,7 @@ export function countingThings(
 
   const things = spots.map((spot) => {
     const element = svgEl('g', { class: `g1-thing ${spot.className ?? ''}`.trim() });
-    if (spot.turn) element.setAttribute('transform', `rotate(${spot.turn} ${spot.x} ${spot.y})`);
+
     const number = svgEl('text', {
       x: spot.x + ground / 2 - 21,
       y: spot.y + ground / 2 - 23,
@@ -94,9 +94,14 @@ export function countingThings(
     });
     const picture = svgEl(
       'text',
-      { x: spot.x, y: spot.y, class: 'g1-thing__picture' },
+      { x: spot.x + (spot.dx ?? 0), y: spot.y + (spot.dy ?? 0), class: 'g1-thing__picture' },
       COUNTABLE_THINGS[thing].picture,
     );
+    if (spot.turn)
+      picture.setAttribute(
+        'transform',
+        `rotate(${spot.turn} ${spot.x + (spot.dx ?? 0)} ${spot.y + (spot.dy ?? 0)})`,
+      );
     picture.style.fontSize = `${Math.round(ground * 0.66)}px`;
     element.append(
       svgEl('rect', {

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { thingsToTouch } from '../counting-time';
 import { hasGrade1Picture } from './grade1-picture-registry';
 import type { Grade1Scene } from './grade1-scenes';
-import { CELL, GROUND, gridSpots, strewnSpots } from './thing-layout';
+import { CELL, countingShape, GROUND, gridSpots, strewnSpots } from './thing-layout';
 
 describe('where the things stand', () => {
   it('keeps twenty things in four rows of five, grounds apart', () => {
@@ -46,6 +46,26 @@ describe('where the things stand', () => {
           expect(apart, `seed ${seed}`).toBeGreaterThan(GROUND);
         }
     }
+  });
+});
+
+describe('the shape of a picture of things to count', () => {
+  it('stands five things in two rows and ten in three columns', () => {
+    const five = gridSpots(5, countingShape(5));
+    expect(five.width).toBe(3 * CELL);
+    expect(new Set(five.spots.map((spot) => spot.y)).size).toBe(2);
+    const ten = gridSpots(10, countingShape(10));
+    expect(ten.width).toBe(3 * CELL);
+    expect(new Set(ten.spots.map((spot) => spot.x)).size).toBe(3);
+    expect(gridSpots(20, countingShape(20)).width).toBe(5 * CELL);
+  });
+
+  it('strews the pictures inside grounds that keep their grid', () => {
+    const rows = gridSpots(9, countingShape(9));
+    const strewn = strewnSpots(9, 42, countingShape(9));
+    expect(strewn.spots.map(({ x, y }) => [x, y])).toEqual(rows.spots.map(({ x, y }) => [x, y]));
+    expect(strewn.spots.some((spot) => spot.dx !== 0 || spot.dy !== 0)).toBe(true);
+    expect(strewnSpots(9, 43, countingShape(9)).spots).not.toEqual(strewn.spots);
   });
 });
 

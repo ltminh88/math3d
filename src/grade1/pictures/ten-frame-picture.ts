@@ -5,11 +5,14 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { countingThings } from './countable-thing';
 import { type DrawGrade1Picture, hintClasses, pictureRoot, recountStrip } from './grade1-picture';
 import type { TenFrameScene } from './grade1-scenes';
-import { CELL, gridSpots, PER_ROW } from './thing-layout';
+import { gridSpots, PER_ROW } from './thing-layout';
+
+/** Five cells across must fit the narrow picture room: the air gives way before the thing. */
+const PITCH = 120;
 
 export const drawTenFrame: DrawGrade1Picture<TenFrameScene> = (scene) => {
-  const width = PER_ROW * CELL;
-  const height = 2 * CELL;
+  const width = PER_ROW * PITCH;
+  const height = 2 * PITCH;
   const strip = recountStrip(height);
   const element = pictureRoot(width, height + strip, scene.thing);
   element.append(
@@ -25,9 +28,9 @@ export const drawTenFrame: DrawGrade1Picture<TenFrameScene> = (scene) => {
   for (let column = 1; column < PER_ROW; column++)
     element.append(
       svgEl('line', {
-        x1: column * CELL,
+        x1: column * PITCH,
         y1: strip + 8,
-        x2: column * CELL,
+        x2: column * PITCH,
         y2: strip + height - 8,
         class: 'g1-frame__line',
       }),
@@ -35,13 +38,13 @@ export const drawTenFrame: DrawGrade1Picture<TenFrameScene> = (scene) => {
   element.append(
     svgEl('line', {
       x1: 8,
-      y1: strip + CELL,
+      y1: strip + PITCH,
       x2: width - 8,
-      y2: strip + CELL,
+      y2: strip + PITCH,
       class: 'g1-frame__line',
     }),
   );
-  const cells = gridSpots(10, { columns: PER_ROW, left: true, y: strip }).spots;
+  const cells = gridSpots(10, { columns: PER_ROW, left: true, y: strip, pitch: PITCH }).spots;
   for (const cell of cells.slice(scene.count))
     element.append(
       svgEl('circle', { cx: cell.x, cy: cell.y, r: 36, class: 'g1-frame-cell--empty' }),
