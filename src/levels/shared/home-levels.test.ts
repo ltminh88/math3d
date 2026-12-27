@@ -35,6 +35,7 @@ describe('levels without a gate', () => {
   });
 
   it('counts the stages of grade-1 maths up to the last one that is ready', () => {
+    globalThis.__MATH1_READY__ = false;
     expect(maths?.definition.stages).toBe(0);
     globalThis.__MATH1_READY__ = true;
     expect(maths?.definition.stages).toBe(GRADE1_STAGES.at(-1)?.stage);
@@ -44,6 +45,7 @@ describe('levels without a gate', () => {
   it('keeps every stage shut until it is ready', () => {
     if (!maths) throw new Error('grade-1 maths is not among the levels');
     const progress = () => stageProgressFor(maths.definition, {});
+    globalThis.__MATH1_READY__ = false;
     expect(stageStatus(progress(), 1)).toBe('locked');
     globalThis.__MATH1_READY__ = true;
     expect(stageStatus(progress(), 1)).toBe('open');
