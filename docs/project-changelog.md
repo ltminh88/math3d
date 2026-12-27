@@ -4,9 +4,14 @@
 
 - On a phone held upright the notice at the start of a run ("Hôm nay bạn đã chơi phần này nhiều lần
   rồi…") stood for four seconds over the ruler, the clock or another picture of the question. It
-  takes the place of VLM's words now, and the "+10 XP" of a right answer floats above it.
+  takes the place of VLM's words now, and the "+10 XP" of a right answer floats above it. Where those
+  words are the question itself, as with the four sums of the Field on a low phone, the panel asks it.
 - In "Các số xếp theo một quy luật" a number the child had found stayed a "?" in the question. It is
-  written in there now, one after the other, in the levels and in the practice box.
+  written in there now, one after the other, typed or picked, in the levels and in the practice box.
+- Changing a length to another unit: the last hint said only to write down the numbers one knows. It
+  tells the child to count the steps between the two units now. The hint of the ones column of a sum
+  spoke of a carried 1 there cannot be; it names the two digits.
+- A hint box takes only the room of its words on low screens, so that no key is pushed below the edge.
 - In a window shared with another app VLM's words touched the floor card of the tower in English,
   and up to 760 px of width a first-sound question showed its letter small.
 
