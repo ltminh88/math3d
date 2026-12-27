@@ -7,6 +7,7 @@
 import { grade1StageReady } from '../grade1/grade1-readiness';
 import { type ContentAccess, contentAccessFor } from '../learning/content-access';
 import { dayNumber } from '../learning/daily-intervals';
+import { isGrade1MathsKey } from '../learning/daily-key-access';
 import {
   DAILY_UNLOCK_LEVEL,
   dailySeed,
@@ -30,6 +31,7 @@ import { closeDialog, openDialog } from './dialog';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId } from './icons';
+import { unlockQuestionVoice } from './kit/question-voice';
 import { englishHomeOpen } from './learner-landing';
 import {
   destroyPracticeRun,
@@ -108,6 +110,8 @@ export function openDailyPractice(): void {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
   }
+  // An iPad lets a page speak only after a tap that it was asked to speak in: this one.
+  if (keys.some(isGrade1MathsKey)) unlockQuestionVoice();
   // The set stays the day's set; the items re-draw on each start of the day, so a set
   // left before an answer (nothing committed) never shows the same item again.
   const itemSeed = runStartSeeds.seedFor(`${snapshot.profile.id}:daily:${today}`, seed);

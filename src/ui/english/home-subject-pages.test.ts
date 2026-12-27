@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
+  unlock: vi.fn(),
   learner: 'grade1',
   stars: {} as Record<string, { stageStars: number[] }>,
   entered: [] as [string, number | undefined][],
@@ -13,6 +14,7 @@ const enter = (levelId: string, stage?: number) => {
 vi.mock('../../levels/shared/level-entry', () => ({ enterHomeLevel: enter }));
 vi.mock('../../levels/shared/level-gates', () => ({ enterLevelFromMap: enter }));
 vi.mock('../active-learner', () => ({ activeLearner: () => h.learner }));
+vi.mock('../kit/question-voice', () => ({ unlockQuestionVoice: h.unlock }));
 vi.mock('../progress-sync', () => ({
   connectedStore: () => ({ getSnapshot: () => ({ levelProgress: h.stars }) }),
 }));
@@ -60,9 +62,11 @@ describe('the page of each subject', () => {
   });
 
   it('starts the run of the subject inside the tap, before anything is waited for', () => {
-    void homeSubjectPage('maths').enter(4);
-    expect(h.entered).toEqual([['math1', 4]]);
     void homeSubjectPage('english').enter(9);
-    expect(h.entered.at(-1)).toEqual(['island', 9]);
+    expect(h.entered).toEqual([['island', 9]]);
+    expect(h.unlock).not.toHaveBeenCalled();
+    void homeSubjectPage('maths').enter(4);
+    expect(h.entered.at(-1)).toEqual(['math1', 4]);
+    expect(h.unlock).toHaveBeenCalledOnce();
   });
 });

@@ -5,6 +5,7 @@ import { enterHomeLevel } from '../../levels/shared/level-entry';
 import { enterLevelFromMap } from '../../levels/shared/level-gates';
 import type { EnterOutcome } from '../../levels/shared/level-host';
 import { activeLearner } from '../active-learner';
+import { unlockQuestionVoice } from '../kit/question-voice';
 import { connectedStore } from '../progress-sync';
 import type { EnglishHomeBlockView } from './english-home-stage-block';
 import { type EnglishHomeBlock, englishHomeBlocks } from './english-home-stage-cards';
@@ -29,8 +30,9 @@ export interface HomeSubjectPage {
 const starsOf = (levelId: string): readonly number[] =>
   connectedStore()?.getSnapshot().levelProgress[levelId]?.stageStars ?? [];
 
-/** Not async: whatever a browser allows only inside a tap (a voice) has to start in here. */
+/** Not async: a browser lets a page speak only after a tap that it was asked to speak in. */
 function enterMathsStage(stage: number): Promise<EnterOutcome> {
+  unlockQuestionVoice();
   return enterHomeLevel(GRADE1_MATHS_LEVEL, stage);
 }
 
