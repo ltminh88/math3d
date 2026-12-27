@@ -1,5 +1,26 @@
 # Project changelog
 
+## 2026-12-27 — The notice on upright phones, and a pattern that fills itself in
+
+- On a phone held upright the notice at the start of a run ("Hôm nay bạn đã chơi phần này nhiều lần
+  rồi…") stood for four seconds over the ruler, the clock or another picture of the question. It
+  takes the place of VLM's words now, and the "+10 XP" of a right answer floats above it. Where those
+  words are the question itself, as with the four sums of the Field on a low phone, the panel asks it
+  in the place of its two tools, so that the plot keeps its size while it is counted.
+- In "Các số xếp theo một quy luật" a number the child had found stayed a "?" in the question. It is
+  written in there now, one after the other, typed or picked, in the levels and in the practice box.
+- Changing, comparing and sorting lengths: the last hint said only to write down the numbers one
+  knows. It tells the child to count the steps between the two units now. In an addition the hint of
+  the ones column spoke of a carried 1 there cannot be; it names the two digits.
+- In the garden a hint takes only the room of its words on low screens, so that no key is pushed
+  below the edge.
+- Behind the English home the 3D village is drawn on one frame of three until a stage is played
+  (after that nothing is drawn there, as before): a tablet shows little more than its edges.
+- The settings opened over the English home: "Về màn hình chính", "Đổi người chơi" and a new journey
+  left that home standing on the start menu, whose buttons no finger could reach. It gives way now.
+- In a window shared with another app VLM's words touched the floor card of the tower in English,
+  and up to 760 px of width a first-sound question showed its letter small.
+
 ## 2026-12-27 — The big map on phones: the stages in sight, not below the edge
 
 - On a phone the list of stages lay under the map's places, a blurb and the gates, so that one to

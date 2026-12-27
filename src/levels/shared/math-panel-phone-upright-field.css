@@ -35,3 +35,21 @@
     display: none;
   }
 }
+/* While a notice stands in the place of the guide's words, the title asks. It takes the room of the
+   two tools for those seconds: were the panel to grow, the plot would be drawn smaller, and larger
+   again in the middle of the counting. */
+@media (max-height: 700px) and (max-width: 700px) and (orientation: portrait) {
+  body:has(#toast:not([hidden])) .level-layer .field-panel:has(.field-equations) {
+    & > .field-prompt {
+      display: grid;
+      align-content: center;
+      min-height: 44px;
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    & > .field-tools {
+      display: none;
+    }
+  }
+}

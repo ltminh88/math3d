@@ -21,6 +21,12 @@ export function openEnglishHome(): void {
     .catch(() => showToast(th('homeLoadFailed')));
 }
 
+/** Takes the open English home away; the welcome menu comes in its place. */
+export async function leaveEnglishHome(): Promise<void> {
+  const home = await import('./english/english-home');
+  home.leaveEnglishMode();
+}
+
 /** Leaves the 3D world (if it is active) for the English home. */
 export function landOnEnglishHome(): void {
   closeMap();
@@ -43,8 +49,5 @@ export async function landAfterPick(before: LearnerKind): Promise<void> {
     landOnEnglishHome();
     return;
   }
-  if (englishHomeOpen() && !contentAccessFor(before).math) {
-    const home = await import('./english/english-home');
-    home.leaveEnglishMode();
-  }
+  if (englishHomeOpen() && !contentAccessFor(before).math) await leaveEnglishHome();
 }

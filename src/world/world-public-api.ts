@@ -22,6 +22,8 @@ export interface WorldPublicApi {
   /** Freezes movement and pointer input (dialogs, map). */
   paused: boolean;
   pausedForHook: boolean;
+  /** A page (the English home) lies over the title screen: the village is drawn less often. */
+  behindPage: boolean;
   /** Ask the frame loop for one fresh frame (while paused the loop skips its render). */
   requestRedraw(): void;
   /** Lower-cased `KeyboardEvent.key` values currently held. */

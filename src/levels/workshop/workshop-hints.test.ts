@@ -80,7 +80,7 @@ describe('workshop hint ladder', () => {
       expect(workshopHint(item, 1, 0).key).toBe('h1');
       expect(workshopHint(item, 2, 0).key).toBe('h2Ladder');
       expect(render(workshopHint(item, 2, 0))).toContain('10 dm');
-      expect(workshopHint(item, 3, 0).key).toBe('h3Look');
+      expect(workshopHint(item, 3, 0).key).toBe('h3Ladder');
     }
   });
 

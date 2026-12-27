@@ -12,6 +12,7 @@ import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
 import { pressedPlace, restAfterStepChange } from './next-step-rests';
+import { fillNextBlank } from './pattern-story-blanks';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -79,7 +80,8 @@ export function createStepCard(
   element.setAttribute('data-steps', String(steps.length));
   const story = doc.createElement('p');
   story.className = 'kit-step-card__story';
-  setExpressionText(story, renderPrompt(item.story), doc);
+  let storyText = renderPrompt(item.story);
+  setExpressionText(story, storyText, doc);
   const list = doc.createElement('ol');
   list.className = 'kit-step-card__steps';
   list.setAttribute('aria-label', tk('steps'));
@@ -105,6 +107,10 @@ export function createStepCard(
     done.className = 'kit-step__answer';
     setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
     row.appendChild(done);
+    if (item.skillId.startsWith('pattern-')) {
+      storyText = fillNextBlank(storyText, step);
+      setExpressionText(story, storyText, doc);
+    }
     announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
     index += 1;
     if (index < steps.length) showStep();

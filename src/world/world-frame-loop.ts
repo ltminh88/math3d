@@ -3,6 +3,7 @@
 // sparks and river ripples (in this order).
 import type { Group, Mesh, Object3D, Scene, Timer, WebGLRenderer } from 'three';
 import { createTouchFrameGate, type TouchFrameGate } from '../core/touch-frame-gate';
+import { BackdropFrames } from './backdrop-frames';
 import { type Spark, updateSparks } from './burst-sparks';
 import { type CameraRigState, updateCameraRig } from './camera-rig';
 import { createFirstFrameGate, type FirstFrameGate } from './first-frame-gate';
@@ -68,6 +69,7 @@ export type WorldFrameState = PlayerControlState &
     readonly timer: Timer;
     readonly paused: boolean;
     readonly pausedForHook: boolean;
+    readonly behindPage: boolean;
     time: number;
     onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
     nearMilo(): boolean;
@@ -103,6 +105,8 @@ export class WorldFrameLoop {
   private frame = 0;
 
   private firstFrame: FirstFrameGate | undefined;
+
+  private readonly backdrop = new BackdropFrames();
 
   private readonly touchGate: TouchFrameGate;
 
@@ -147,13 +151,14 @@ export class WorldFrameLoop {
     // in, a spark burst) keeps rendering every frame until it finishes — the
     // child watches it behind the quiz dialog, and the shop never spawns these
     // effects, so shop:143 keeps its one-frame-while-paused behaviour.
-    if (
-      shouldRenderWorldFrame(
-        world,
-        this.redraw.take(),
-        this.touchGate.needsFrame(performance.now()),
-      )
-    ) {
+    const owed = this.redraw.take();
+    const wanted = shouldRenderWorldFrame(
+      world,
+      owed,
+      this.touchGate.needsFrame(performance.now()),
+    );
+    // A picture that is owed never waits for its turn behind a page.
+    if (wanted && (owed || this.backdrop.due(world.behindPage && !world.active))) {
       // Only the first frame waits for shaders to compile (first-frame-gate.ts);
       // the picker and play button are DOM and answer at once either way.
       this.firstFrame ??= createFirstFrameGate({

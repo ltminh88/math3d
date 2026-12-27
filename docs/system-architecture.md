@@ -22,7 +22,8 @@ remembered button is pre-selected, but the child still taps one every time.
   loads no 3D. The home shows the 49 CEC stage cards, grouped by block, with stars from
   `levelProgress.island.stageStars`; a card tap enters that island stage via
   `enterLevelFromMap('island', stage)`. "Về menu" returns to the welcome (a child
-  without math never sees the welcome: see "Two children" below).
+  without math never sees the welcome: see "Two children" below), and so does the menu
+  asked for in the settings, which open over the home too.
 - **Exit target** (`src/levels/shared/level-exit-target.ts`, `'world' | 'english-home'`):
   the home sets the target when it opens and the level host reads it on every exit
   path. In English mode a run ends back on the home, and the world stays built but
@@ -117,8 +118,12 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 ## The rest of the app
 
 - **World** (`src/world/`, `src/config/`): renderer, builders, scatter, characters,
-  player, camera, frame loop. `REGIONS`, `ROADS` and `WALKABLE_BOUNDS` stay byte-equal
-  (golden traces); chapter-2/3 regions, roads and gates live in `config/expansion-*`.
+  player, camera, frame loop. The first frame waits until the shaders are compiled, at
+  most four seconds (`first-frame-gate.ts`), so that the page and the child picker do not
+  wait for them. Behind the English home one frame in three is drawn
+  (`backdrop-frames.ts`) until the first run suspends the world there. `REGIONS`,
+  `ROADS` and `WALKABLE_BOUNDS` stay byte-equal (golden traces); chapter-2/3 regions,
+  roads and gates live in `config/expansion-*`.
 - **Levels** (`src/levels/<id>/`, host in `src/levels/shared/`): one renderer — the
   world loop is suspended while a level runs. Each level default-exports a
   `LevelDefinition` and loads its scene with a dynamic `import()`, so it stays its own

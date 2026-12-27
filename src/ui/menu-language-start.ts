@@ -11,7 +11,13 @@ import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { placePlayerAtLastArea } from './last-area-game-hooks';
-import { landOnEnglishHome, mathAllowed, openEnglishHome } from './learner-landing';
+import {
+  englishHomeOpen,
+  landOnEnglishHome,
+  leaveEnglishHome,
+  mathAllowed,
+  openEnglishHome,
+} from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
 import { openSaveCodeImport } from './save-code-dialog';
@@ -57,6 +63,11 @@ export function returnToMenu(): void {
   closeMap();
   if (!mathAllowed()) {
     landOnEnglishHome();
+    return;
+  }
+  // The settings open over the English home too: it goes first and then calls for the menu itself.
+  if (englishHomeOpen()) {
+    void leaveEnglishHome();
     return;
   }
   const world = getWorld();

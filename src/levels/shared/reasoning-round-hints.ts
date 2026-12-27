@@ -5,7 +5,7 @@
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
-import { isArithmeticHintKey, tah } from './arithmetic-hint-strings';
+import { type ArithmeticHintKey, isArithmeticHintKey, tah } from './arithmetic-hint-strings';
 import { isMixedHintKey, trm } from './mixed-hint-strings';
 import { isNumberHintKey, trn } from './number-hint-strings';
 import { questionFormHint } from './question-form-hints';
@@ -44,6 +44,11 @@ const STORY_HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   divDigitsFirst: ['lookQuotientDigits', 'planQuotientDigits'],
   divRemPick: ['lookRemCheck', 'planRemCheck'],
   reduceTimesOp: ['lookReduceTimes', 'planReduceTimes'],
+};
+
+/** The ones column of an addition is worked out first: no 1 was carried to it, so none is named. */
+const ONES_COLUMN: Readonly<Record<string, ArithmeticHintKey>> = {
+  lookColumnDigitAdd: 'lookOnesDigitAdd',
 };
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -108,6 +113,7 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
   if (rung === 2) {
     // Only the box story packs into boxes; groups, rope and cars take the part wording.
     if (look === 'lookDiv' && item.story.key !== 'divRemFloor') return rungText('lookDivPart');
+    if (stepKey === 'columnDigitOnes') return rungText(ONES_COLUMN[look] ?? look);
     return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   }
   const planKey = compare

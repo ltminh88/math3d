@@ -73,9 +73,9 @@ async function enter(page: Page, gate: string, done: string[] = []): Promise<voi
   await page.waitForTimeout(500);
 }
 
-test('field next-bed button stays in frame on short portrait phones', async ({ page }, info) => {
-  const tap = !!info.project.use.hasTouch;
-  for (const { width, height } of PORTRAIT) {
+for (const { width, height } of PORTRAIT)
+  test(`field next-bed button stays in frame at ${width}x${height}`, async ({ page }, info) => {
+    const tap = !!info.project.use.hasTouch;
     await page.setViewportSize({ width, height });
     await enter(page, 'field');
     await page.waitForFunction(() => window.__field?.state().phase === 'planting');
@@ -106,8 +106,7 @@ test('field next-bed button stays in frame on short portrait phones', async ({ p
     }));
     expect(panel.scroll, 'field panel scroll').toBeLessThanOrEqual(1);
     await expectReachable(page, page.locator('.field-next'), 'field-next', width, height);
-  }
-});
+  });
 
 test('workshop hint and first pad key stay in frame on short portrait phones', async ({
   page,
