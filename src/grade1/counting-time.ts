@@ -16,6 +16,8 @@ export function thingsToTouch(scene: Grade1Scene): number {
   switch (scene.kind) {
     case 'g1-things-to-count':
       return scene.count;
+    case 'g1-week-strip':
+      return 0;
   }
 }
 

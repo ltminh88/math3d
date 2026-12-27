@@ -1,0 +1,20 @@
+/* The row of seven days (week-strip-picture.ts). */
+.g1-day__box {
+  fill: var(--paper);
+  stroke: #c9bda6;
+  stroke-width: 3;
+}
+
+.g1-day__name {
+  font: 900 44px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* A day the question names, from the second hint on. */
+.g1-day--named .g1-day__box {
+  fill: #ffe9a8;
+  stroke: #d96c33;
+  stroke-width: 6;
+}

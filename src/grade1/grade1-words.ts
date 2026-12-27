@@ -2,19 +2,31 @@
 // stage. A key lives in one table only: the shared one or the one of its block.
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { thingNamedBy } from './countable-things';
+import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
+import { lengthAndTimeWords } from './length-and-time/length-and-time-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
-export const GRADE1_WORD_TABLES = [sharedGrade1Words, numbersToTenWords, withinTenWords] as const;
+export const GRADE1_WORD_TABLES = [
+  sharedGrade1Words,
+  numbersToTenWords,
+  withinTenWords,
+  lengthAndTimeWords,
+] as const;
 
 export const hasGrade1Words = (key: string): boolean =>
   GRADE1_WORD_TABLES.some((table) => table.has(key));
 
-/** The text of a prompt; `t:<thing>` parameters become the thing's name. No key means no words. */
+function shownAs(value: string | number): string | number {
+  const key = keyNamedBy(value);
+  return key ? renderGrade1Prompt({ key }) : (thingNamedBy(value) ?? value);
+}
+
+/** The text of a prompt, with the things and days its parameters name. No key means no words. */
 export function renderGrade1Prompt({ key, params = {} }: PromptRef): string {
   const shown = Object.fromEntries(
-    Object.entries(params).map(([name, value]) => [name, thingNamedBy(value) ?? value]),
+    Object.entries(params).map(([name, value]) => [name, shownAs(value)]),
   );
   return GRADE1_WORD_TABLES.find((table) => table.has(key))?.text(key, shown) ?? key;
 }

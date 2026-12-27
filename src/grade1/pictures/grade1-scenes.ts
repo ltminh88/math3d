@@ -12,5 +12,12 @@ export interface ThingsToCountScene {
   readonly seed?: number;
 }
 
-export type Grade1Scene = ThingsToCountScene;
+/** The seven days of a week in a row, Monday first. */
+export interface WeekStripScene {
+  readonly kind: 'g1-week-strip';
+  /** The days the question names, 0 for Monday: the second hint rings them. */
+  readonly named: readonly number[];
+}
+
+export type Grade1Scene = ThingsToCountScene | WeekStripScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

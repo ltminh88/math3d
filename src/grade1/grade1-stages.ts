@@ -1,6 +1,7 @@
 // The stages of grade-1 maths in the order a child meets them. Every block lists its own, so two
 // blocks can grow side by side. A stage's number is its place in the child's saved stars: it never
 // changes its meaning, and new stages only come after the last one.
+import { LENGTH_AND_TIME_STAGES } from './length-and-time/length-and-time-stages';
 import { NUMBERS_TO_TEN_STAGES } from './numbers-to-ten/numbers-to-ten-stages';
 import { WITHIN_TEN_STAGES } from './within-ten/within-ten-stages';
 
@@ -29,6 +30,7 @@ export const GRADE1_BLOCKS: readonly Grade1Block[] = [
 export const GRADE1_STAGES: readonly Grade1Stage[] = [
   ...NUMBERS_TO_TEN_STAGES,
   ...WITHIN_TEN_STAGES,
+  ...LENGTH_AND_TIME_STAGES,
 ];
 
 /** Stages finished and read through. Only these reach a child. */

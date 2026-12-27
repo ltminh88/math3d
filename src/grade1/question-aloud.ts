@@ -21,12 +21,25 @@ function promptsOfStep(item: ReasoningItem, stepIndex: number): readonly PromptR
   return step.kind === 'verdict' ? [step.prompt, step.statement] : [step.prompt];
 }
 
+/** "Thứ ba, Thứ hai hay Chủ nhật?" for answers in words; numbers and signs a child knows by sight. */
+function answersAloud(item: ReasoningItem, stepIndex: number): string {
+  const step = playableSteps(item)[stepIndex];
+  if (step?.kind !== 'choice') return '';
+  const labels = step.options.map(({ label }) => renderGrade1Prompt(label));
+  if (!labels.every((label) => /\p{L}{2}/u.test(label))) return '';
+  const params = { others: labels.slice(0, -1).join(', '), last: labels.at(-1) ?? '' };
+  return renderGrade1Prompt({ key: 'oneOfThese', params });
+}
+
+const together = (...parts: readonly string[]): string => parts.filter(Boolean).join(' ');
+
 /** The story, then what the step asks. */
 export function questionAloud(item: ReasoningItem, stepIndex: number): string {
-  return inTurn([item.story, ...promptsOfStep(item, stepIndex)]);
+  const asked = inTurn([item.story, ...promptsOfStep(item, stepIndex)]);
+  return together(asked, answersAloud(item, stepIndex));
 }
 
 /** What the step asks beside the story; empty when the story has asked it all. */
 export function stepAloud(item: ReasoningItem, stepIndex: number): string {
-  return inTurn(promptsOfStep(item, stepIndex));
+  return together(inTurn(promptsOfStep(item, stepIndex)), answersAloud(item, stepIndex));
 }

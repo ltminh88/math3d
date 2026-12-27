@@ -4,11 +4,13 @@ import type { PracticeScene } from '../../practice/practice-scene';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawThingsToCount } from './things-to-count-picture';
+import { drawWeekStrip } from './week-strip-picture';
 
 const PICTURES: {
   readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
 } = {
   'g1-things-to-count': drawThingsToCount,
+  'g1-week-strip': drawWeekStrip,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);
