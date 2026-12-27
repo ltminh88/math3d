@@ -1,0 +1,43 @@
+/* The loudspeaker at the start of a question, with the words beside it. */
+.kit-question-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  text-align: start;
+  vertical-align: top;
+}
+.kit-question-line > span {
+  min-width: 0;
+}
+/* Named twice: the sheets of the panels size every button in a card. Its rings lie inside it, for the
+   question can stand at the edge of a box that scrolls and cuts off what lies outside. */
+.kit-question-line > .kit-question-speaker.kit-question-speaker {
+  flex: none;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  outline-offset: -3px;
+  background: var(--leaf-soft);
+  font-size: 20px;
+  line-height: 1;
+}
+/* Drawn here and not in the page, so the question's text gets no sign it does not have. */
+.kit-question-speaker::before {
+  content: "🔊";
+}
+.kit-question-line > .kit-question-speaker.kit-question-speaker--speaking {
+  background: var(--gold-soft);
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+@media (min-width: 701px) and (min-height: 600px) {
+  .kit-question-line > .kit-question-speaker.kit-question-speaker {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+  }
+}

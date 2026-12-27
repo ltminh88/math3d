@@ -9,7 +9,7 @@ import { ENGLISH, FakeSpeech, VIETNAMESE } from './question-voice-fakes';
 
 /** A tab as far as the voice looks at it: it can be hidden. */
 let page: { hidden: boolean; addEventListener(type: string, listener: () => void): void };
-let hide: () => void;
+let hide: (hidden?: boolean) => void;
 
 /** The computer's own speech; a test build that so much as looks at it fails. */
 const forbidden = new Proxy(
@@ -48,8 +48,8 @@ beforeEach(() => {
       if (type === 'visibilitychange') listeners.push(listener);
     },
   };
-  hide = () => {
-    page.hidden = true;
+  hide = (hidden = true) => {
+    page.hidden = hidden;
     for (const listener of listeners) listener();
   };
   vi.stubGlobal('document', page);
@@ -180,6 +180,15 @@ describe('two texts', () => {
     expect(speech.cancels).toBe(2);
   });
 
+  it('give way to silence as well: no words are the end of the older ones', () => {
+    const speech = new FakeSpeech();
+    const voice = inTestBuild(speech);
+    voice.say('Có mấy quả táo?');
+    expect(voice.say(' ')).toBe(false);
+    expect(speech.said).toEqual(['Có mấy quả táo?']);
+    expect(speech.cancels).toBe(1);
+  });
+
   it('are not cut without need: some engines drop words that follow a cut', () => {
     const speech = new FakeSpeech();
     const voice = inTestBuild(speech);
@@ -277,6 +286,19 @@ describe('the voice stops', () => {
     inTestBuild(speech).say('Có mấy quả táo?');
     hide();
     expect(speech.cancels).toBe(1);
+  });
+
+  it('and says nothing to a hidden page, which hears of it when it is back', () => {
+    const speech = new FakeSpeech();
+    const voice = inTestBuild(speech);
+    const seen: boolean[] = [];
+    voice.onChange(() => seen.push(voice.say('Có mấy quả táo?')));
+    hide();
+    expect(voice.say('Có mấy quả táo?')).toBe(false);
+    expect(voice.tryOut('Chào bạn!')).toBe(false);
+    expect(speech.said).toEqual([]);
+    hide(false);
+    expect(seen).toEqual([true]);
   });
 
   it.each([{ sound: false }, { readAloud: false }])('when %o is chosen', (off) => {

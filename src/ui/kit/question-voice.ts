@@ -23,14 +23,20 @@ export interface QuestionVoice {
   hasVoice(): boolean;
   /** It has, and both the sound and reading aloud are switched on. */
   mayRead(): boolean;
-  /** Says the text in place of what is being said; false when it may not or cannot. */
+  /**
+   * Says the text in place of what is being said. False when nothing is said: no words, no voice,
+   * a switch turned off or a page out of sight.
+   */
   say(text: string, onSpeaking?: OnSpeaking): boolean;
   /** Says it even while reading aloud is switched off: a parent tries the voice. */
   tryOut(text: string, onSpeaking?: OnSpeaking): boolean;
   stop(): void;
   /** Lets an iPad speak later on, when called inside a tap. */
   unlock(): void;
-  /** Calls the listener when `mayRead()` may have changed; returns the way to end that. */
+  /**
+   * Calls the listener when more or less may be said than before: voices have come, a switch is
+   * turned, the page is back in sight. Returns the way to end that.
+   */
   onChange(listener: () => void): () => void;
 }
 
@@ -114,18 +120,18 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
     if (!narrator.isAvailable()) readVoicesAgain();
     return narrator.isAvailable();
   };
-  const say = (text: string, onSpeaking: OnSpeaking = () => {}): boolean => {
-    if (!text.trim()) return false;
+  const stop = (): void => {
     over();
+    narrator.cancel();
+  };
+  const say = (text: string, onSpeaking: OnSpeaking = () => {}): boolean => {
+    stop();
+    if (!text.trim() || (typeof document !== 'undefined' && document.hidden)) return false;
     current = { tell: onSpeaking };
     const said = narrator.speak(spokenQuestion(text, getLanguage()));
     if (said) saidSinceTheLastCut = true;
     else current = null;
     return said;
-  };
-  const stop = (): void => {
-    over();
-    narrator.cancel();
   };
   const changed = (): void => {
     for (const listener of [...listeners]) listener();
@@ -139,6 +145,7 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
   if (typeof document !== 'undefined')
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop();
+      else changed();
     });
 
   return {
