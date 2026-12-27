@@ -161,5 +161,6 @@ export function showEnglishHome(): void {
 export function startEnglishHome(): void {
   if (mathAllowed()) appSettings.update({ playMode: 'english' });
   setLevelExitTarget('english-home', showEnglishHome);
-  showEnglishHome();
+  // A level may have begun while this file was on its way: then the page comes at its end.
+  if (!isLevelRunning()) showEnglishHome();
 }

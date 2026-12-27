@@ -113,10 +113,8 @@ test('on the way back to the menu the village moves again', async ({ page }, inf
   expect((await lastView(page)).heading).toBeGreaterThan(heading);
 });
 
-test('the page of the stages stops a walk that began while it was on its way', async ({
-  page,
-}, info) => {
-  const press = presser(info);
+/** Taps "Tiếng Anh" and then "Chơi" while the page of the stages is on its way; returns its arrival. */
+async function playBeforeTheStagesCome(page: Page, press: Press): Promise<() => void> {
   let arrive = (): void => {};
   const onItsWay = new Promise<void>((resolve) => {
     arrive = resolve;
@@ -129,7 +127,30 @@ test('the page of the stages stops a walk that began while it was on its way', a
   await press(page.locator('#play-english'));
   await press(page.locator('#play'));
   await expect(page.locator('body')).toHaveClass(/playing/);
+  return arrive;
+}
+
+test('the page of the stages stops a walk that began while it was on its way', async ({
+  page,
+}, info) => {
+  const arrive = await playBeforeTheStagesCome(page, presser(info));
   arrive();
+  await expect(page.locator('#english-home')).toBeVisible();
+  expect(await page.evaluate(() => window.__parity?.active)).toBe(false);
+});
+
+test('it waits for the end of a level that began meanwhile', async ({ page }, info) => {
+  const press = presser(info);
+  const arrive = await playBeforeTheStagesCome(page, press);
+  await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+  expect(await page.evaluate(() => window.__game?.enterLevel('field'))).toBe('entered');
+  arrive();
+  // The page remembers the choice in the same step in which it would show itself.
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('math3d.settings')))
+    .toContain('"playMode":"english"');
+  await expect(page.locator('#english-home')).toBeHidden();
+  await press(page.locator('.level-leave'));
   await expect(page.locator('#english-home')).toBeVisible();
   expect(await page.evaluate(() => window.__parity?.active)).toBe(false);
 });

@@ -1,6 +1,6 @@
-// "c_t" with a picture of a cat: which letter is missing? The picture and the word with its gap are
-// one row over the answers. On an iPad the picture was drawn wider than its box and ran into the
-// word, and the practice box pushes a picture and what stands beside it apart by its margins.
+// "c_t" with a picture of a cat: which letter is missing? The picture stands in the middle over the
+// answers and the word with its gap beside it. On an iPad the picture was drawn wider than its box
+// and ran into the word, and the practice box pushes the two apart by the margins of its pictures.
 import { type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { enterLookLevel } from './english-run-in-level-panel';
@@ -37,7 +37,7 @@ async function askInTheLevel(page: Page): Promise<void> {
   }, slot);
 }
 
-/** From the drawn picture to the word, and how far the two stand from the middle of the answers. */
+/** From the drawn picture to the word, and how far the picture is from the middle of the answers. */
 const row = (page: Page) =>
   page.evaluate(() => {
     const drawn = (selector: string): DOMRect => {
@@ -51,11 +51,8 @@ const row = (page: Page) =>
     const word = drawn('.english-word');
     const answers = document.querySelector('.english-choice-grid')?.getBoundingClientRect();
     if (!answers) throw new Error('no answers');
-    const middle = (picture.left + word.right) / 2;
-    return {
-      between: word.left - picture.right,
-      offCentre: Math.abs(middle - (answers.left + answers.right) / 2),
-    };
+    const aside = (picture.left + picture.right - answers.left - answers.right) / 2;
+    return { between: word.left - picture.right, offCentre: Math.abs(aside) };
   });
 
 async function expectOneRowAndAnswer(page: Page, press: Press): Promise<void> {
@@ -66,7 +63,7 @@ async function expectOneRowAndAnswer(page: Page, press: Press): Promise<void> {
     await page.setViewportSize({ width, height });
     await expect
       .poll(async () => (await row(page)).offCentre, { message: `${width}x${height}` })
-      .toBeLessThan(8);
+      .toBeLessThan(3);
     const { between } = await row(page);
     expect(between, `${width}x${height}`).toBeGreaterThan(8);
     expect(between, `${width}x${height}`).toBeLessThan(40);

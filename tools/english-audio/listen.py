@@ -42,11 +42,19 @@ def recordings() -> dict[Path, str]:
 
 
 def not_committed() -> set[Path]:
-    listed = subprocess.run(
-        ['git', 'ls-files', '--others', '--exclude-standard', 'public/english-audio'],
-        cwd=REPO, check=True, capture_output=True, text=True,
-    ).stdout
-    return {REPO / line for line in listed.splitlines()}
+    """The new files, whether they are already added to the next commit or not."""
+    folder = 'public/english-audio'
+    lists = (
+        ['ls-files', '--others', '--exclude-standard', folder],
+        ['diff', '--cached', '--name-only', '--diff-filter=A', '--', folder],
+    )
+    return {
+        REPO / line
+        for args in lists
+        for line in subprocess.run(
+            ['git', *args], cwd=REPO, check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+    }
 
 
 def words(text: str) -> str:

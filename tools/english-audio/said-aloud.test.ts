@@ -11,7 +11,7 @@ import {
   textHash,
   ttsTextFor,
 } from './generate-clips.mjs';
-import { LEAD_IN, SENTENCES_BEHIND_LEAD_IN, saidAs } from './said-aloud.mjs';
+import { LEAD_IN, SENTENCES_BEHIND_LEAD_IN, saidAs, WORDS_SAID_ALONE } from './said-aloud.mjs';
 
 function read<T>(file: string): T {
   return JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')) as T;
@@ -34,6 +34,12 @@ describe('what the voice is given to say', () => {
 
   it('is the lead-in too, for a sentence that sounded wrong alone', () => {
     expect(saidAs('I look in the mirror.')).toBe(`${LEAD_IN}I look in the mirror.`);
+  });
+
+  it('is the word alone, where the lead-in made another word of it', () => {
+    expect(saidAs('bed.')).toBe('bed.');
+    expect(saidAs('vest.')).toBe('vest.');
+    expect(saidAs('hen.')).toBe(`${LEAD_IN}hen.`);
   });
 
   it('has the names of A and H, which the voice reads as "eye" and "ich"', () => {
@@ -65,16 +71,18 @@ describe('what the voice is given to say', () => {
   it('tells words from sentences for everything that is recorded', () => {
     const wrong = listed.filter((item) => {
       const text = ttsTextFor(item);
-      const behind = item.kind !== 'sentence' || SENTENCES_BEHIND_LEAD_IN.has(text);
+      const behind =
+        item.kind === 'sentence' ? SENTENCES_BEHIND_LEAD_IN.has(text) : !WORDS_SAID_ALONE.has(text);
       return saidAs(text).startsWith(LEAD_IN) !== behind;
     });
     expect(wrong.map((item) => item.text)).toEqual([]);
     expect(listed.length).toBeGreaterThan(3000);
   });
 
-  it('names no sentence that is not recorded', () => {
+  it('names no word and no sentence that is not recorded', () => {
     const texts = new Set(listed.map(ttsTextFor));
-    expect([...SENTENCES_BEHIND_LEAD_IN].filter((text) => !texts.has(text))).toEqual([]);
+    const named = [...SENTENCES_BEHIND_LEAD_IN, ...WORDS_SAID_ALONE];
+    expect(named.filter((text) => !texts.has(text))).toEqual([]);
   });
 });
 
@@ -87,9 +95,10 @@ describe('a recording made before', () => {
     expect(plan[0]?.hash).not.toBe(hash);
   });
 
-  it('of a sentence that was fine keeps its name', () => {
+  it('of a text that is said as before keeps its name', () => {
     // sha256 of "af_heart|0.9|This is a cat.", the name the sentence has had from the start.
     expect(textHash('This is a cat.')).toBe('f4d5e9a49c79');
+    expect(textHash('bed.')).toBe('59d8709e2082');
   });
 
   it.each([

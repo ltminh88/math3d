@@ -127,15 +127,14 @@ function main(): void {
 /**
  * Every speakable Look text, in deterministic order: bank words (bank
  * order), phonics key words missing from the bank (initial order, then
- * short-vowel order), short-vowel skeletons (`c_t` — the letter-pick
- * prompt, one per distinct skeleton), then pattern sentences as
+ * short-vowel order), short-vowel skeletons (`c_t`, one per distinct
+ * skeleton; the game says the whole word now), then pattern sentences as
  * `question + sentence` (Look sentences always carry their question, so
  * the bare sentence is never spoken and gets no clip — unlike CEC, whose
  * patterns have no question). Phase 4 adds the question-form sentences,
  * the reading lines and the reading question prompts, in that order.
  * No seed flag: the seed list is the CEC step-1 subset. Nothing here is
- * a bare letter: Look letter-pick prompts are key words (phonics-initial)
- * or skeletons (short vowels).
+ * a bare letter: a Look letter-pick says the word whose letter it asks for.
  */
 export function collectLookClipTexts(): ClipText[] {
   const texts: ClipText[] = [];

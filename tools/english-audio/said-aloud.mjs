@@ -71,6 +71,22 @@ export const SENTENCES_BEHIND_LEAD_IN = new Set([
   'Where is my bag?',
 ]);
 
+/**
+ * The lead-in makes a word's vowel shorter, and these became other words: "bed" was heard as
+ * "bad", "nest" as "nast", "owl" as "ow". Their recordings without it say the word.
+ */
+export const WORDS_SAID_ALONE = new Set([
+  'bed.',
+  'book.',
+  'cheese.',
+  'nest.',
+  'owl.',
+  'pen.',
+  'pin.',
+  'vest.',
+  'vet.',
+]);
+
 /** Words the voice reads wrongly, and the sounds it is to make instead. */
 const SOUNDS = [
   // It reads the spelled names of A and H as "eye" and "ich", and the letter A as the article.
@@ -88,6 +104,7 @@ const SOUNDS = [
 /** What the voice is given: a sentence alone, a word or a letter's name behind the lead-in. */
 export function saidAs(ttsText) {
   const isSentence = /^[A-Z].* /.test(ttsText);
-  const leadIn = !isSentence || SENTENCES_BEHIND_LEAD_IN.has(ttsText) ? LEAD_IN : '';
-  return leadIn + SOUNDS.reduce((text, [word, sounds]) => text.replace(word, sounds), ttsText);
+  const alone = isSentence ? !SENTENCES_BEHIND_LEAD_IN.has(ttsText) : WORDS_SAID_ALONE.has(ttsText);
+  const text = SOUNDS.reduce((said, [word, sounds]) => said.replace(word, sounds), ttsText);
+  return alone ? text : LEAD_IN + text;
 }

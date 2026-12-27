@@ -27,20 +27,22 @@
   second: "eat" sounded like "meet", "fox" like "vox", "leaf" like "belief". The letters A and H
   were called "eye" and "ich", "What can't a pig do?" was asked as "What can a pig do?", eight
   sentences with "I read" or "We read" were in the past, and some sentences ended in a hiss, as if
-  one mirror were two. 514 recordings were made again: words are said behind another word now and
-  cut out, and the voice is told the sounds it does not find by itself.
+  one mirror were two. 505 recordings were made again: words are said behind another word now and
+  cut out, and the voice is told the sounds it does not find by itself. Nine words keep their old
+  recording: behind another word their vowel came out wrong, "bed" as "bad" and "vest" as "vast".
 - Length and loudness of a recording say nothing about such faults, so a speech recogniser hears
-  new recordings before they are committed (`tools/english-audio/listen.py`). It took 84 of the 526
-  replaced ones for something else, and 17 of the new ones: 13 of those are other spellings of the
-  same sound ("sea" and "c"), the rest the wide vowels of an American voice ("vet" as "vat").
+  new recordings before they are committed (`tools/english-audio/listen.py`). It took 84 of the 517
+  replaced ones for something else, and 14 of the new ones: 13 of those are other spellings of the
+  same sound ("sea" and "c"), the last is the wide vowel of "ball".
 
 ## 2026-12-27 — The village comes back behind the English home
 
 - After a stage the page that lists the stages stood before that stage's own last picture, cut off
   at its edges, and before a bare colour once the tablet was turned. The village stands there again,
-  as one still picture: between two changes of the window nothing is drawn behind the page.
+  as one still picture: it is drawn again when the window changes or a dialog opens, not otherwise.
 - On a slow network a child could press "Tiếng Anh" and then "Chơi": the page came up over a village
-  that went on moving, and the arrow keys walked about behind it. The page stops it now.
+  that went on moving, and the arrow keys walked about behind it. The page stops it now. Over a
+  level its cards did nothing: there the page waits until the level ends.
 - Coming back from another app draws the village once more wherever it is not drawn all the time:
   behind that page, behind a dialog and behind the map. A browser may drop such a picture meanwhile.
 
