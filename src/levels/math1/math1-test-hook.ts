@@ -1,5 +1,6 @@
 // Test builds only: `window.__math1` tells a browser spec what the question on the panel expects,
 // and `window.__levelSweep` puts a chosen question there. Removed when the level exits.
+import type { Grade1Item } from '../../grade1/grade1-item';
 import { GRADE1_ENTRIES } from '../../grade1/grade1-skill-entries';
 import { skillKey } from '../../learning/fact-key';
 import type { NumberfortRoundController } from '../numberfort/numberfort-round-controller';
@@ -24,6 +25,11 @@ export interface Math1TestHook {
     answered: boolean;
     hintRung: number;
   };
+  /**
+   * Puts a question on the panel that no skill asks yet: a prompt whose key is in no table shows
+   * the key itself. So a spec can see every kind of answer at every size.
+   */
+  show(item: Grade1Item): void;
 }
 
 declare global {
@@ -33,6 +39,11 @@ declare global {
 }
 
 export function installMath1TestHook(controller: NumberfortRoundController): () => void {
+  const put = (plan: ReasoningRoundPlan): void => {
+    (controller.plans as ReasoningRoundPlan[])[0] = plan;
+    (controller as unknown as { index: number }).index = 0;
+    controller.startRound();
+  };
   window.__math1 = {
     state: () => ({
       round: controller.round,
@@ -44,6 +55,10 @@ export function installMath1TestHook(controller: NumberfortRoundController): () 
       answered: controller.roundFlow?.done ?? false,
       hintRung: controller.roundFlow?.hint.rung ?? 0,
     }),
+    show: (item) => {
+      const { skillId, tier } = item;
+      put({ skillId, tier, factKey: skillKey(skillId), item });
+    },
   };
   const removeSweep = installLevelSweepHook({
     level: 'math1',
@@ -51,10 +66,7 @@ export function installMath1TestHook(controller: NumberfortRoundController): () 
     present(skillId, seed, tier) {
       const stats = sweepStats(skillId, tier);
       const item = levelSkillItem(skillId, sweepRng(seed), tier, stats, new Set());
-      const plan: ReasoningRoundPlan = { skillId, tier, factKey: skillKey(skillId), item };
-      (controller.plans as ReasoningRoundPlan[])[0] = plan;
-      (controller as unknown as { index: number }).index = 0;
-      controller.startRound();
+      put({ skillId, tier, factKey: skillKey(skillId), item });
       return sweepSteps(item);
     },
   });

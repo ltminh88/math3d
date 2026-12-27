@@ -18,6 +18,9 @@ import { math1Strings } from './math1-strings';
 import { installMath1TestHook } from './math1-test-hook';
 import '../numberfort/numberfort-level.css';
 import '../numberfort/numberfort-small-upright.css';
+import './math1-panel.css';
+import './math1-panel-parts.css';
+import './math1-panel-phones.css';
 
 function start(ctx: LevelContext): LevelSession {
   const cs = math1Strings(ctx.defineStrings);
@@ -36,7 +39,8 @@ function start(ctx: LevelContext): LevelSession {
     onHint: () => controller.current?.hint(),
     onNext: () => controller.current?.next(),
   });
-  panel.panel.classList.add('math1-panel');
+  // Laid out by this level's own sheets: none of the castle's many sizes of the card fits.
+  panel.panel.classList.replace('numberfort-panel', 'math1-panel');
   let size = { width: 1, height: 1 };
 
   const frame = (): void => {
@@ -69,6 +73,12 @@ function start(ctx: LevelContext): LevelSession {
         const stageLine = cs('stageLine', { n: ctx.stage, stars });
         showNumberfortCelebration(ctx.ui, cs, earned, stars, exit, bonus, stageLine, false);
         frame();
+      },
+      // "bên trái" needs smaller letters on its button than "8" (math1-panel-parts.css).
+      onRoundShown: (card) => {
+        const answers = card.querySelectorAll('.kit-choices button');
+        const words = [...answers].some((button) => /\p{L}{2}/u.test(button.textContent ?? ''));
+        card.toggleAttribute('data-words', words);
       },
     },
     words,

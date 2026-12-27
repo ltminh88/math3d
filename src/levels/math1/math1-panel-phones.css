@@ -1,0 +1,173 @@
+/* The question of grade-1 maths on phones (math1-panel.css has the larger screens). */
+
+/* Upright: under VLM's words, as high as it needs to be. The hint comes in above the question, so
+   the answers keep their place under the finger. */
+@media (max-height: 1000px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20),
+  (min-width: 560px) and (max-width: 700px) and (max-height: 1100px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel {
+    --g1-letters: 21px;
+    --g1-digits: 28px;
+    --g1-answer: 62px;
+    --g1-key: 52px;
+    --g1-hint: 16px;
+    position: relative;
+    inset: auto;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin: auto 12px max(12px, env(safe-area-inset-bottom));
+    grid-template:
+      "title title" min-content
+      "picture picture" auto
+      "hint hint" min-content
+      "story story" min-content
+      "answers answers" min-content
+      "ask said" minmax(48px, auto)
+      "next next" min-content / auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 14px 14px;
+
+    & > .numberfort-stage {
+      font-size: 17px;
+    }
+    & > .numberfort-scene {
+      contain: none;
+    }
+    & > .numberfort-scene:has(> svg) {
+      min-height: 96px;
+    }
+    & > .numberfort-scene > svg {
+      max-height: 38vh;
+    }
+    & .kit-step-card__steps,
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 8px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & > .numberfort-hint-button {
+      min-height: 48px;
+      font-size: 16px;
+    }
+    & > .feedback {
+      font-size: 16px;
+    }
+    & > .numberfort-hint {
+      grid-area: hint;
+      padding: 8px 12px;
+    }
+    & > .numberfort-next {
+      grid-area: next;
+      min-height: 54px;
+      font-size: 19px;
+    }
+  }
+  .level-layer:has(> .math1-panel) .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 100px);
+  }
+}
+/* Under Safari's bars on a small phone the name of the stage makes room, and the keys are lower. */
+@media (max-height: 620px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel {
+    --g1-answer: 56px;
+    --g1-key: 44px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+  }
+}
+
+/* Held sideways: at the right of the column with the buttons and VLM's words, over the whole
+   height. The name of the stage gives its line to the picture. */
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20),
+  (max-height: 559px) and (min-width: 701px) and (max-width: 1100px) {
+  .level-layer .math1-panel.math1-panel {
+    --g1-letters: 19px;
+    --g1-digits: 27px;
+    --g1-answer: 58px;
+    --g1-key: 46px;
+    --g1-keys: 4;
+    --g1-hint: 14px;
+    top: auto;
+    right: calc(12px + var(--notch-right, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: auto;
+    width: calc(100% - 204px - var(--notch-left, 0px) - var(--notch-right, 0px));
+    height: calc(100% - 24px);
+    max-height: none;
+    grid-template:
+      "picture answers answers" minmax(min-content, 1fr)
+      "story ask said" minmax(44px, auto)
+      "hint next next" minmax(62px, auto) / minmax(0, 1.4fr) auto minmax(0, 1fr);
+    gap: 6px 16px;
+    padding: 10px 14px;
+
+    &:where(:not(:has(> .numberfort-scene > svg))) {
+      --g1-letters: 22px;
+    }
+    & > .numberfort-stage {
+      display: none;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 8px;
+    }
+    /* Four answers two by two. */
+    & .kit-choices:has(> .kit-choices__pair) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+    & :is(.kit-order, .kit-match, .kit-match__columns, .kit-match__column, .kit-order__bank) {
+      gap: 6px;
+    }
+    & .kit-pad {
+      gap: 6px;
+    }
+    & > .numberfort-hint-button {
+      min-height: 44px;
+      font-size: 15px;
+    }
+    & > .feedback {
+      font-size: 15px;
+    }
+    & > .numberfort-hint {
+      padding: 4px 10px;
+      line-height: 1.25;
+    }
+    & > .numberfort-next {
+      min-height: 48px;
+      font-size: 18px;
+    }
+  }
+  .level-layer:has(> .math1-panel) {
+    & .numberfort-guide {
+      width: 168px;
+    }
+    & .reward-pop {
+      top: calc(max(16px, env(safe-area-inset-top)) + 126px);
+    }
+  }
+  .game-shell.in-level:has(.math1-panel) .toast {
+    width: 168px;
+    font-size: 13px;
+  }
+}
+/* The lowest phones: four answers and a hint in 320 px. */
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .math1-panel.math1-panel.math1-panel {
+    --g1-answer: 46px;
+    --g1-key: 44px;
+    grid-template-rows: minmax(min-content, 1fr) 44px minmax(50px, auto);
+    padding-block: 8px;
+
+    & .kit-pad {
+      gap: 5px;
+    }
+    & .kit-pad__display {
+      min-height: 30px;
+      font-size: 22px;
+    }
+  }
+}
