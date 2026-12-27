@@ -129,7 +129,7 @@ describe('grade-1 maths from the child’s own page', () => {
     h.learner = 'grade3';
     expect(await enterHomeLevel('math1', 1)).toBe('failed');
     h.learner = 'grade1';
-    globalThis.__MATH1_READY__ = undefined;
+    globalThis.__MATH1_READY__ = false;
     expect(await enterHomeLevel('math1', 1)).toBe('failed');
     expect(h.entered).toEqual([]);
   });
