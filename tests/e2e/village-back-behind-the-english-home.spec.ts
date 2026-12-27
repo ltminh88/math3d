@@ -11,6 +11,9 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-landscape', 'one touch project is enough');
 });
 
+/** A picture of the village can take a second where the renderer has no graphics card. */
+const DRAWN = { timeout: 60_000 };
+
 /** The last picture on the canvas: its number, and how many draw calls it took. */
 const lastPicture = (page: Page) =>
   page.evaluate(() => {
@@ -18,11 +21,29 @@ const lastPicture = (page: Page) =>
     return { frame, calls };
   });
 
-/** How many pictures are drawn in half a second. */
-async function picturesDrawn(page: Page): Promise<number> {
-  const { frame } = await lastPicture(page);
-  await page.waitForTimeout(500);
-  return (await lastPicture(page)).frame - frame;
+/** Notes for every picture of the village how far off the camera stood and which way it looked. */
+const noteViews = (page: Page) =>
+  page.evaluate(() => {
+    const world = window.__parity;
+    if (!world) throw new Error('no village');
+    world.scene.onAfterRender = () => {
+      const { x, y, z } = world.camera.position;
+      world.scene.userData.view = { far: Math.hypot(x - 8, y, z), heading: world.heading };
+    };
+  });
+
+const lastView = (page: Page) =>
+  page.evaluate(() => window.__parity?.scene.userData.view as { far: number; heading: number });
+
+/** Nothing is drawn any more, for longer than a slow picture takes. */
+async function expectStill(page: Page): Promise<void> {
+  await expect
+    .poll(async () => {
+      const { frame } = await lastPicture(page);
+      await page.waitForTimeout(1_500);
+      return (await lastPicture(page)).frame - frame;
+    }, DRAWN)
+    .toBe(0);
 }
 
 async function playAndLeave(page: Page, press: Press): Promise<void> {
@@ -38,34 +59,43 @@ test('after a stage the village stands still behind the stages, however the tabl
   const press = presser(info);
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect.poll(async () => (await lastPicture(page)).calls).toBeGreaterThan(0);
+  await expect.poll(async () => (await lastPicture(page)).calls, DRAWN).toBeGreaterThan(0);
   const village = (await lastPicture(page)).calls;
+  await noteViews(page);
 
   await press(page.locator('.english-home-card[data-stage="1"]'));
   await expect(page.locator('.island-panel')).toBeVisible();
   // The two scenes are far enough apart to tell one's picture from the other's.
-  await expect.poll(async () => (await lastPicture(page)).calls).toBeLessThan(village / 2);
+  await expect.poll(async () => (await lastPicture(page)).calls, DRAWN).toBeLessThan(village / 2);
   await press(page.locator('.level-leave'));
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect.poll(async () => (await lastPicture(page)).calls).toBeGreaterThan(village / 2);
-  expect(await picturesDrawn(page)).toBe(0);
+  await expect
+    .poll(async () => (await lastPicture(page)).calls, DRAWN)
+    .toBeGreaterThan(village / 2);
+  await expectStill(page);
 
+  // The village upright is seen from further away: one picture has to be enough for that.
+  expect((await lastView(page)).far).toBeCloseTo(120, 0);
   const { frame } = await lastPicture(page);
   await page.setViewportSize({ width: 834, height: 1194 });
-  await expect.poll(async () => (await lastPicture(page)).frame).toBeGreaterThan(frame);
+  await expect.poll(async () => (await lastPicture(page)).frame, DRAWN).toBeGreaterThan(frame);
+  await expectStill(page);
   expect((await lastPicture(page)).calls).toBeGreaterThan(village / 2);
-  await page.waitForTimeout(300);
-  expect(await picturesDrawn(page)).toBe(0);
+  expect((await lastView(page)).far).toBeCloseTo(175, 0);
 
   await playAndLeave(page, press);
-  await expect.poll(async () => (await lastPicture(page)).calls).toBeGreaterThan(village / 2);
-  await page.waitForTimeout(300);
+  await expect
+    .poll(async () => (await lastPicture(page)).calls, DRAWN)
+    .toBeGreaterThan(village / 2);
+  await expectStill(page);
 
-  // A tablet may drop the picture while another app is in front: coming back draws a new one.
-  const away = (await lastPicture(page)).frame;
+  // A tablet may drop the picture while another app is in front: coming back draws a new one,
+  // and the village has not turned meanwhile.
+  const away = { ...(await lastPicture(page)), ...(await lastView(page)) };
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  await expect.poll(async () => (await lastPicture(page)).frame).toBeGreaterThan(away);
-  expect(await picturesDrawn(page)).toBe(0);
+  await expect.poll(async () => (await lastPicture(page)).frame, DRAWN).toBeGreaterThan(away.frame);
+  expect((await lastView(page)).heading).toBe(away.heading);
+  await expectStill(page);
 });
 
 test('on the way back to the menu the village moves again', async ({ page }, info) => {
@@ -75,8 +105,31 @@ test('on the way back to the menu the village moves again', async ({ page }, inf
   await playAndLeave(page, press);
   await press(page.locator('#english-home-menu'));
   await expect(page.locator('#welcome')).toBeVisible();
-  await expect.poll(() => picturesDrawn(page)).toBeGreaterThan(1);
+  await noteViews(page);
+  const { frame } = await lastPicture(page);
+  await expect.poll(async () => (await lastPicture(page)).frame, DRAWN).toBeGreaterThan(frame);
+  const { heading } = await lastView(page);
+  await expect.poll(async () => (await lastPicture(page)).frame, DRAWN).toBeGreaterThan(frame + 3);
+  expect((await lastView(page)).heading).toBeGreaterThan(heading);
+});
+
+test('the page of the stages stops a walk that began while it was on its way', async ({
+  page,
+}, info) => {
+  const press = presser(info);
+  let arrive = (): void => {};
+  const onItsWay = new Promise<void>((resolve) => {
+    arrive = resolve;
+  });
+  await page.route('**/assets/english-home-*.js', async (route) => {
+    await onItsWay;
+    await route.continue();
+  });
+  await openAs(page, GRADE3_NAME);
+  await press(page.locator('#play-english'));
   await press(page.locator('#play'));
   await expect(page.locator('body')).toHaveClass(/playing/);
-  await expect.poll(() => picturesDrawn(page)).toBeGreaterThan(1);
+  arrive();
+  await expect(page.locator('#english-home')).toBeVisible();
+  expect(await page.evaluate(() => window.__parity?.active)).toBe(false);
 });

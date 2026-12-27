@@ -108,11 +108,13 @@ async function enterStage(stage: number): Promise<void> {
 
 /**
  * The village behind this page. A stage leaves the world asleep and its own last picture on the
- * canvas: waking the world owes one picture of the village, and that one stays until the menu.
+ * canvas: waking the world owes one picture of the village, and that view stays until the menu.
  */
 function putVillageBehind(): void {
   const { world } = gameState;
   if (!world) return;
+  // On a slow network "Chơi" may have been tapped while this page was on its way.
+  world.active = false;
   world.behindPage = true;
   if (!world.suspended) return;
   world.stillBehindPage = true;
