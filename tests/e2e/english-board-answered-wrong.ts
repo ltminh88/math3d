@@ -43,10 +43,13 @@ export async function answerBoardWrong(page: Page, root: Locator, press: Press):
       await press(check);
       return true;
     }
-    case 'same-initial-sound':
-      await press(root.locator('.english-initial-sound-grid button').first());
+    case 'same-initial-sound': {
+      const cards = root.locator('.english-initial-sound-grid button');
+      const words = await cards.evaluateAll((all) => all.map((card) => card.ariaLabel ?? ''));
+      await press(cards.nth(words.findIndex((word) => !right.words.includes(word))));
       await press(check);
       return true;
+    }
     case 'number-pictures':
       for (const picture of [...right.order].reverse())
         await press(root.locator(`.english-np-picture[data-picture-index="${picture}"]`));

@@ -9,14 +9,17 @@ import { lookWordByName } from '../look/look-units';
 import { LOOK_EX_UNITS } from '../look-ex/look-ex-units';
 import { LOOK_WB_UNITS } from './look-wb-units';
 
-/** The kinds of question that show the pictures of several words at once. */
+/** The kinds of question in which a child tells the pictures of a unit's own words apart. */
 const BOARDS = ['match-pairs', 'listen-pick-picture', 'true-false', 'place-sticker'];
-/** Matches sentences, which the extra book keeps in its pack. */
+/** Matches sentences, not words. */
 const SENTENCES = 'en-lwb-sentence-match';
 const GREETINGS = ['hello', 'hi', 'goodbye'].map((word) => lookWordByName(word)?.picture);
 
+/** Where the extra book keeps a question in its pack, the one asked while the pack is missing. */
 const wordBoards = (unit: EnglishUnit) =>
-  (unit.script ?? []).filter((slot) => BOARDS.includes(slot.kind) && slot.skillId !== SENTENCES);
+  (unit.script ?? [])
+    .map((slot) => slot.ownFallback ?? slot)
+    .filter((slot) => BOARDS.includes(slot.kind) && slot.skillId !== SENTENCES);
 
 /** The pictures a child has to tell apart on the question. */
 function pictures(item: EnglishItem): string[] {
