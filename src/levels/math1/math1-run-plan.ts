@@ -80,7 +80,12 @@ export function planGrade1Run(
     if (sumAsked(item) === undefined) {
       const tooAlike = (other: PracticeItem): boolean => {
         const { numbers: seen, rare } = other as Grade1Item;
-        return tooMany(answerOf(other)) || numbers.has(seen ?? '') || (rare === true && rareMet);
+        return (
+          tooMany(answerOf(other)) ||
+          numbers.has(seen ?? '') ||
+          (rare === true && rareMet) ||
+          STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step })))
+        );
       };
       for (let i = 1; i < OTHER_TRIES && tooAlike(item); i++) item = draw();
       const { numbers: shows, rare } = item as Grade1Item;

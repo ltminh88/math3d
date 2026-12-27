@@ -21,6 +21,9 @@ export const drawThingsToCount: DrawGrade1Picture<ThingsToCountScene> = (scene) 
   const element = pictureRoot(laid.width, laid.height + strip, scene.thing);
   const counting = countingThings(scene.thing, laid.spots);
   for (const one of counting.things) element.append(one.element);
-  element.append(counting.numbers, counting.recountButton(laid.width, strip > 0));
+  element.append(
+    counting.numbers,
+    counting.recountButton(laid.width, strip > 0, laid.height + strip),
+  );
   return { element, hint: (rung) => hintClasses(element, rung) };
 };
