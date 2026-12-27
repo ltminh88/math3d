@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ReasoningStep } from '../reasoning/reasoning-types';
+import { wordsParam } from './grade1-block-words';
 import { type Grade1Item, NO_PROMPT } from './grade1-item';
 import { grade1ItemForSkill } from './grade1-item-for-skill';
 import { questionAloud, stepAloud } from './question-aloud';
@@ -16,7 +17,7 @@ const choice = (...keys: string[]): ReasoningStep => ({
 const item = (...steps: ReasoningStep[]): Grade1Item => ({
   skillId: 'g1-days-of-the-week',
   tier: 1,
-  story: { key: 'rightAfter', params: { day: 'w:day0' } },
+  story: { key: 'rightAfter', params: { day: wordsParam('day0') } },
   steps,
   work: [],
   hints: [],
@@ -39,6 +40,11 @@ describe('the answers of a question read aloud', () => {
   it('are read for a later step as well', () => {
     const asked = item(choice('today', 'tomorrow'), choice('pickDay3', 'pickDay4'));
     expect(stepAloud(asked, 1)).toBe('Thứ năm hay Thứ sáu?');
+  });
+
+  it('are read without the sign that stands before a word', () => {
+    const rows = item(choice('▲ Hàng trên', '▼ Hàng dưới', '= Bằng nhau'));
+    expect(stepAloud(rows, 0)).toBe('Hàng trên, Hàng dưới hay Bằng nhau?');
   });
 
   it('stay unread where they are numbers or signs', () => {

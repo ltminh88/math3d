@@ -17,7 +17,7 @@ const items = TIERS.flatMap((tier) =>
 const byKey = (...keys: string[]) => items.filter(({ item }) => keys.includes(item.story.key));
 
 /** The place in the week of the day a parameter names; Monday is 0. */
-const placeOf = (value: unknown): number => Number(/^w:day(\d)$/.exec(String(value))?.[1] ?? NaN);
+const placeOf = (value: unknown): number => Number(/^k:day(\d)$/.exec(String(value))?.[1] ?? NaN);
 const dayNamed = (item: Grade1Item, name = 'day') => placeOf(item.story.params?.[name]);
 const options = (item: Grade1Item) => {
   const [step] = item.steps;

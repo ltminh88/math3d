@@ -2,7 +2,7 @@
 // grade1-words.ts can find the table a question's key belongs to.
 import { defineStrings, type Params, type StringTable } from '../i18n/i18n';
 
-const WORDS = 'w:';
+const WORDS = 'k:';
 /** A parameter that stands for the words of another key: a sentence names a day in either language. */
 export const wordsParam = (key: string): string => `${WORDS}${key}`;
 export const keyNamedBy = (value: string | number): string | null =>

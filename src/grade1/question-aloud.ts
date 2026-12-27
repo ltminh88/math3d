@@ -21,11 +21,14 @@ function promptsOfStep(item: ReasoningItem, stepIndex: number): readonly PromptR
   return step.kind === 'verdict' ? [step.prompt, step.statement] : [step.prompt];
 }
 
-/** "Thứ ba, Thứ hai hay Chủ nhật?" for answers in words; numbers and signs a child knows by sight. */
+/** "Thứ ba, Thứ hai hay Chủ nhật?" for answers in words; numbers and signs a child knows by sight.
+    A voice would spell out the arrow of "▲ Hàng trên", so a sign in front of the words is left out. */
 function answersAloud(item: ReasoningItem, stepIndex: number): string {
   const step = playableSteps(item)[stepIndex];
   if (step?.kind !== 'choice') return '';
-  const labels = step.options.map(({ label }) => renderGrade1Prompt(label));
+  const labels = step.options.map(({ label }) =>
+    renderGrade1Prompt(label).replace(/^[^\p{L}\d]+/u, ''),
+  );
   if (!labels.every((label) => /\p{L}{2}/u.test(label))) return '';
   const params = { others: labels.slice(0, -1).join(', '), last: labels.at(-1) ?? '' };
   return renderGrade1Prompt({ key: 'oneOfThese', params });
