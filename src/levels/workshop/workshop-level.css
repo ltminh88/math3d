@@ -91,7 +91,7 @@
   font-weight: 900;
   letter-spacing: normal;
 }
-.workshop-panel .kit-step-card .kit-pad__key--ok {
+.workshop-panel .kit-step-card :is(.kit-pad__key--ok, [class*="__done"]) {
   background: var(--ink);
   color: #fffbea;
 }
