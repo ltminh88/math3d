@@ -66,27 +66,27 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@media (min-width: 701px) and (max-width: 899px) and (max-height: 899px) and (orientation: portrait) {
-  .level-layer .english-panel--asking .english-run .english-np-picture {
-    min-height: 132px;
+/* First sounds in a window about as high as wide: large pictures, and no row higher for a drawn one
+   than for the others. */
+@media (min-width: 701px) and (max-width: 899px) and (min-height: 780px) and (max-height: 899px) {
+  .level-layer .english-panel--asking .english-run .english-widget[data-kind="same-initial-sound"] {
+    .english-choice {
+      min-height: 104px;
+    }
+    img {
+      width: 88px;
+      height: 88px;
+    }
+    @media (max-height: 799px) {
+      .english-picture-emoji {
+        font-size: 72px;
+      }
+    }
   }
 }
 /* The installed game under the iPad's status bar: some 25 px less again. */
 @media (min-width: 701px) and (max-width: 899px) and (max-height: 819px) and (orientation: portrait) {
   .level-layer .english-panel--asking .english-run .trace-pad {
     width: min(100%, 460px, calc(100dvh - 340px));
-  }
-  .level-layer .english-panel--asking .english-run .english-np-picture {
-    min-height: 112px;
-  }
-  /* Under 800 px of height the cells are smaller than this already. */
-  @media (min-height: 800px) {
-    .level-layer
-      .english-panel--asking
-      .english-run
-      .english-widget[data-kind="same-initial-sound"]
-      .english-choice {
-      min-height: 104px;
-    }
   }
 }

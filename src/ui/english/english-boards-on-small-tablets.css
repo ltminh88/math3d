@@ -71,9 +71,27 @@
   .level-layer .english-panel--asking .english-run .english-np-line {
     font-size: 18px;
   }
+  /* What is still to do stands beside the check button, not in a line of its own under both. */
+  .level-layer .english-panel--asking .english-run .english-np-lines {
+    grid-row: 1;
+  }
+  .level-layer .english-panel--asking .english-run .english-np-status {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
   .level-layer .english-panel--asking .english-run .english-np-pictures .english-np-picture {
     min-height: clamp(68px, 12vw, 104px);
     font-size: clamp(36px, 6.4vw, 60px);
+  }
+  /* All found, all numbered: the meanings take the place of the instruction. */
+  .level-layer
+    .english-panel--asking
+    .english-run
+    .english-widget:is([data-kind="number-pictures"], [data-kind="word-search"]):has(
+      > .english-gloss:not([hidden])
+    )
+    > .english-cue {
+    display: none;
   }
 }
 
@@ -96,13 +114,5 @@
     align-items: stretch;
     /* The tick of a found word stands out over its corner. */
     margin-right: 8px;
-  }
-  /* All found: the meanings take the place of the instruction. */
-  .level-layer
-    .english-panel--asking
-    .english-run
-    .english-widget[data-kind="word-search"]:has(> .english-gloss:not([hidden]))
-    > .english-cue {
-    display: none;
   }
 }

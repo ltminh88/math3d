@@ -7,10 +7,12 @@
 import { type Locator, type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { kindTraits } from '../../src/ui/english/english-kind-traits';
+import { answerBoardWrong } from './english-board-answered-wrong';
 import { overlapFaults } from './english-overlap-measure';
 import { askInLevelPanel, enterLookLevel, pinDraws } from './english-run-in-level-panel';
-import { answerRight, answerWrongGrid } from './island-run-play-helpers';
+import { answerRight } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { startScript } from './look-wb-number-pictures-helpers';
 import { currentAnswer } from './look-wb-variants-helpers';
 import { answerWorkbookRight } from './phone-landscape-tap-checks';
 import { openLevel } from './phone-sideways-panel-faults';
@@ -30,18 +32,23 @@ const WINDOWS = [
   { width: 748, height: 670 },
   { width: 795, height: 760 },
   { width: 981, height: 950 },
-  // The 11-inch one with the game installed, with and without a status bar above it.
+  // With the game installed, with and without a status bar above it: two 11-inch ones, a 10-inch one.
   { width: 782, height: 820 },
   { width: 782, height: 796 },
+  { width: 795, height: 810 },
+  { width: 750, height: 790 },
 ];
 /** Where the buttons are pressed; the windows above are only looked at. */
 const PRESSED_IN = { width: 1194, height: 834 };
 
-type Board = [stage: number, slot: EnglishScriptSlot];
-const board = (stage: number, skillId: string, kind: string, more = {}): Board => [
-  stage,
-  { skillId, kind, ...more } as EnglishScriptSlot,
-];
+type Board = [stage: number, slot: EnglishScriptSlot, pictures?: number];
+const board = (
+  stage: number,
+  skillId: string,
+  kind: string,
+  more = {},
+  pictures?: number,
+): Board => [stage, { skillId, kind, ...more } as EnglishScriptSlot, pictures];
 const GROUPS: Record<string, Board[]> = {
   'words and letters': [
     board(1, 'en-words-a-d', 'listen-pick-picture'),
@@ -61,6 +68,7 @@ const GROUPS: Record<string, Board[]> = {
     board(1, 'en-lwb-true-false', 'true-false'),
     board(1, 'en-lwb-true-false', 'true-false', { trueFalseLayout: 'row' }),
     board(6, 'en-lwb-picture-order', 'number-pictures'),
+    board(12, 'en-lwb-picture-order', 'number-pictures', {}, 4),
     board(2, 'en-lwb-place-sticker', 'place-sticker'),
     board(2, 'en-lwb-color-by-text', 'color-by-text'),
   ],
@@ -144,6 +152,26 @@ async function answer(page: Page, press: Press): Promise<void> {
   await expect(root.locator('.english-next')).toBeVisible();
 }
 
+/** `askInLevelPanel` always draws the same story: this asks the first one with `pictures`. */
+async function askStoryOf(page: Page, pictures: number, stage: number): Promise<void> {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    await startScript(page, 1, seed, stage);
+    if ((await page.locator('.english-np-picture').count()) === pictures) {
+      await page.evaluate(() => {
+        const run = document.querySelector<HTMLElement>('#english-test-run');
+        if (!run) throw new Error('no run');
+        for (const panel of document.querySelectorAll('.level-layer .look-panel')) panel.remove();
+        run.className = 'look-panel glass english-panel--asking';
+        run.style.cssText = 'z-index: 10000';
+        document.querySelector('.level-layer')?.append(run);
+      });
+      return;
+    }
+    await page.evaluate(() => window.__game?.island.abort());
+  }
+  throw new Error(`no story of ${pictures} pictures`);
+}
+
 for (const lang of ['vi', 'en'])
   for (const [name, boards] of Object.entries(GROUPS))
     test(`${name}: every board fits small and shared windows (${lang})`, async ({ page }, info) => {
@@ -156,7 +184,7 @@ for (const lang of ['vi', 'en'])
       await enterLookLevel(page, press, 15);
       page.setDefaultTimeout(15_000);
       const wrong: string[] = [];
-      for (const [stage, slot] of boards) {
+      for (const [stage, slot, pictures] of boards) {
         const look = async (state: string) => {
           for (const size of WINDOWS) {
             await page.setViewportSize(size);
@@ -171,7 +199,8 @@ for (const lang of ['vi', 'en'])
         };
         const ask = async () => {
           await page.setViewportSize(PRESSED_IN);
-          await askInLevelPanel(page, [slot], stage);
+          if (pictures) await askStoryOf(page, pictures, stage);
+          else await askInLevelPanel(page, [slot], stage);
           await expect(page.locator(`.english-widget[data-kind="${slot.kind}"]`)).toBeVisible();
         };
         await ask();
@@ -190,10 +219,11 @@ for (const lang of ['vi', 'en'])
         await look((await next.isVisible()) ? 'answered by its hints' : 'with its hints');
         // A hint may have joined a pair or taken an answer away: the same question once more.
         await ask();
-        if (await answerWrongGrid(page, true)) {
+        if (await answerBoardWrong(page, page.locator('#english-test-run'), press)) {
+          await expect(page.locator('.english-feedback'), `${slot.kind}: wrong`).not.toBeEmpty();
           await look('answered wrong');
           await ask();
-        }
+        } else expect(slot.kind, 'answered wrong').toBe('trace-letter');
         await answer(page, press);
         await look('answered');
       }
