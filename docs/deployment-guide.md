@@ -131,10 +131,17 @@ text, voice or speed changed.
 What the voice is given is decided in `tools/english-audio/said-aloud.mjs`. Said alone, a
 word starts with a murmur ("eat" is heard as "meet") and some sentences end in a hiss
 ("mirror" as "mirrors"). So words, phrases, letter names and the sentences listed there are
-said behind "Listen." and cut out in the pause after it. Length and loudness of a clip say
-nothing about such faults: before new clips are committed, let
-`tools/english-audio/listen.py` hear them (its head says how), and add a sentence that
-sounds wrong to the list.
+said behind "Listen." and cut out in the pause after it. That makes a vowel shorter, so the
+words that turn into others by it ("bed" into "bad") are listed too, and said alone. Length
+and loudness of a clip say nothing about such faults: before new clips are committed, let
+`tools/english-audio/listen.py` hear them (its head says how), and add what sounds wrong to
+one of the two lists.
+
+A clip recorded again has a new file name, and a page that is still open asks for the old one
+until it is loaded again. For a release that replaces clips, copy the live release's clips
+into the new folder before the deploy, without overwriting
+(`cp -Rn <live release>/english-audio/ .preview/deploy/english-audio/`); leave them out again
+one release later.
 
 CEC clips live in `public/english-audio/` with the map
 `src/english/content/audio-map.ts`; Look clips in `public/english-audio/look/` with
