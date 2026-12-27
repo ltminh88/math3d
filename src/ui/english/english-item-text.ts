@@ -14,7 +14,7 @@ function glossCandidates(item: EnglishItem): readonly string[] {
     case 'listen-pick-picture':
       return [item.word];
     case 'letter-pick':
-      return [item.prompt];
+      return [item.word ?? item.prompt];
     case 'fill-pattern':
       return [item.sentence[item.blankIndex] as string];
     case 'match-pairs':
@@ -113,7 +113,7 @@ export function speakTextFor(item: EnglishItem): string {
     case 'listen-pick-picture':
       return item.word;
     case 'letter-pick':
-      return item.prompt;
+      return item.word ?? item.prompt;
     case 'fill-pattern':
       return item.question
         ? `${item.question} ${item.sentence.join(' ')}`

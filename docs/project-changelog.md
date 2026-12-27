@@ -1,11 +1,22 @@
 # Project changelog
 
+## 2026-12-27 — Which letter is missing?
+
+- LOOK's questions for a missing vowel ("c_t", seven stages) could not be answered: they asked for
+  the first letter of the word, over an empty picture frame, and the speaker said "see tee". They
+  ask "Từ này còn thiếu chữ cái nào?" now, with the word's picture beside it; the speaker says the
+  word, and the letter goes into its place once it is found.
+- On an iPad the picture over the answers of an English question stood 13 px beside the middle.
+- A practice set none of whose questions could be fetched ended with "Xong rồi!", ten coins and a day
+  of the streak. It closes without counting; a set in which one question came up counts as before.
+
 ## 2026-12-27 — The village comes back behind the English home
 
 - After a stage the page that lists the stages stood before that stage's own last picture, cut off
   at its edges, and before a bare colour once the tablet was turned. The village stands there again,
-  as one still picture that is drawn anew when the window changes: the page costs no more to show
-  than before.
+  as one still picture: between two changes of the window nothing is drawn behind the page.
+- On a slow network a child could press "Tiếng Anh" and then "Chơi": the page came up over a village
+  that went on moving, and the arrow keys walked about behind it. The page stops it now.
 - Coming back from another app draws the village once more wherever it is not drawn all the time:
   behind that page, behind a dialog and behind the map. A browser may drop such a picture meanwhile.
 

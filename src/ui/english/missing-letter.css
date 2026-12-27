@@ -1,0 +1,22 @@
+/* "c_t": the word with its gap stands beside the picture of the word, in the picture's own row, so
+   the question needs no more height than one that shows the picture alone. */
+.english-prompt--gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+/* The boards give a drawn picture a width of its own, and the glyph ran over it into the word. */
+.english-prompt--gap .english-picture-emoji {
+  min-width: max-content;
+}
+
+/* The practice box centres a picture by its margins: they would push the word to the far edge. */
+#dialog-content .english-prompt--gap .english-picture-emoji {
+  margin-inline: 0;
+}
+
+.english-prompt--gap .english-word {
+  letter-spacing: 0.08em;
+}

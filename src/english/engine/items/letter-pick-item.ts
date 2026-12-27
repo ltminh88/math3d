@@ -87,8 +87,10 @@ export function letterPickItem(
       skillId,
       source: 'own',
       prompt,
+      word: word.word,
       choices: letterChoices(answer, tier, ['a', 'e', 'i', 'o', 'u'], rng),
       answer,
+      picture: word.picture ?? null,
     };
   }
   // R241: phrases stay out of the letter/sound pool — only single words.

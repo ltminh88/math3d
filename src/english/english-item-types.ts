@@ -75,6 +75,8 @@ export interface LetterPickItem {
   readonly skillId: EnglishSkillId;
   readonly source: EnglishItemSource;
   readonly prompt: string;
+  /** The whole word, when `prompt` leaves a letter out ("c_t"): pictured, spoken, then written. */
+  readonly word?: string;
   readonly choices: readonly string[];
   readonly answer: string;
   /**
