@@ -14,8 +14,10 @@
   the ones column spoke of a carried 1 there cannot be; it names the two digits.
 - In the garden a hint takes only the room of its words on low screens, so that no key is pushed
   below the edge.
-- Behind the English home the 3D village is drawn on one frame of three. It goes on moving, but it
-  asks a third of the work of a tablet that shows little more than its edges there.
+- Behind the English home the 3D village is drawn on one frame of three until a stage is played
+  (after that it stands still, as before): a tablet shows little more than its edges there.
+- The settings opened over the English home: "Về màn hình chính", "Đổi người chơi" and a new journey
+  left that home standing on the start menu, whose buttons no finger could reach. It gives way now.
 - In a window shared with another app VLM's words touched the floor card of the tower in English,
   and up to 760 px of width a first-sound question showed its letter small.
 

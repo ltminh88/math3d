@@ -81,9 +81,9 @@ describe('the village behind a page', () => {
 
   it('is drawn at once when a picture is owed, as after the window changed its size', async () => {
     const { redraw, render, tick } = await village(true);
-    tick();
-    expect(render).toHaveBeenCalledTimes(0);
     redraw.request();
+    tick();
+    expect(render).toHaveBeenCalledTimes(1);
     tick();
     expect(render).toHaveBeenCalledTimes(1);
   });

@@ -1,4 +1,4 @@
-// The English home lies over the title screen's village and leaves little more than its edges in
+// On a tablet the English home leaves little more than the edges of the title screen's village in
 // sight, for as long as a child looks for a stage there. The mill, the clouds and the slow turn go
 // on, but only one frame in three draws them. Each of the others saves some 460 draw calls: a
 // cooler tablet, and a page that scrolls without waiting for the scene behind it.
