@@ -23,7 +23,9 @@ describe('a run of grade-1 maths', () => {
         for (const { item } of planGrade1Run(learning(seed), 8, stage)) {
           const numbers = (item as { numbers?: string }).numbers;
           if (!numbers) continue;
-          const wording = renderGrade1Prompt((item as { story: never }).story);
+          const wording = renderGrade1Prompt(
+            (item as unknown as { story: Parameters<typeof renderGrade1Prompt>[0] }).story,
+          );
           const key = `${wording}|${numbers}`;
           expect(seen.has(key), `stage ${stage} seed ${seed}: ${key}`).toBe(false);
           seen.add(key);
