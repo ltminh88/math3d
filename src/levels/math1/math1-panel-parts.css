@@ -147,3 +147,13 @@
     display: none;
   }
 }
+/* A question that is only a sum, on every screen with room for it; "10 − 2 … 10 − 1" stays in one
+   line beside the loudspeaker. */
+@media (min-width: 701px) and (min-height: 560px) {
+  .level-layer .math1-panel .kit-step-card[data-sum] > .kit-step-card__story {
+    font-size: calc(var(--g1-digits) * 1.25);
+  }
+  .level-layer .math1-panel .kit-step-card[data-sum="long"] > .kit-step-card__story {
+    font-size: var(--g1-digits);
+  }
+}
