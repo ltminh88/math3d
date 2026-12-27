@@ -12,6 +12,8 @@ export interface CameraRigState {
   readonly canvas: HTMLCanvasElement;
   readonly player: Object3D;
   readonly active: boolean;
+  /** One still picture behind a page: the camera stands at its goal and does not turn. */
+  readonly stillBehindPage?: boolean;
   /** Smoothed focus point and the point it eases towards. */
   readonly target: Vector3;
   readonly wanted: Vector3;
@@ -36,14 +38,17 @@ export function clampPitch(pitch: number): number {
 /** Eases focus, distance, pitch and view shift by `dt`, then places and aims the camera. */
 export function updateCameraRig(state: CameraRigState, dt: number): void {
   const { camera } = state;
+  // A still picture is drawn once: a glide would leave it framed for the view before it.
+  const still = !state.active && state.stillBehindPage;
+  const eased = (rate: number): number => (still ? 1 : 1 - Math.exp(-dt * rate));
   if (state.active) {
     state.wanted.copy(state.player.position).setY(0);
   } else {
     state.wanted.set(8, 0, 0);
-    state.yaw += dt * 0.03;
+    if (!still) state.yaw += dt * 0.03;
   }
-  state.target.lerp(state.wanted, 1 - Math.exp(-dt * 3));
-  const ease = 1 - Math.exp(-dt * 2.2);
+  state.target.lerp(state.wanted, eased(3));
+  const ease = eased(2.2);
   const idleDistance = camera.aspect < 0.85 ? 175 : 120;
   state.viewDistance +=
     ((state.active ? state.distance : idleDistance) - state.viewDistance) * ease;

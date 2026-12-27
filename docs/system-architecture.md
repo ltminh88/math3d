@@ -26,10 +26,11 @@ remembered button is pre-selected, but the child still taps one every time.
   asked for in the settings, which open over the home too.
 - **Exit target** (`src/levels/shared/level-exit-target.ts`, `'world' | 'english-home'`):
   the home sets the target when it opens and the level host reads it on every exit
-  path. In English mode a run ends back on the home, and the world stays built but
-  suspended behind it — never resumed — until the child goes back to the menu, when
-  `startAdventure` / `returnToMenu` resume it. A start failure, a loop crash and an
-  abort all land on the home, never on a dead world.
+  path. In English mode a run ends back on the home and the world stays inactive: the host
+  leaves it asleep, and the home wakes it for one still picture of the village
+  (`stillBehindPage`; the canvas still held the stage's last picture). The village moves
+  again on the menu. A start failure, a loop crash and an abort all land on the home, never
+  on a dead world.
 
 Progress is shared between the modes: `levelProgress.island`, the sticker book and the
 `en-*` / `en-look-*` skill stats are the same whichever mode the child plays in.
@@ -120,10 +121,10 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **World** (`src/world/`, `src/config/`): renderer, builders, scatter, characters,
   player, camera, frame loop. The first frame waits until the shaders are compiled, at
   most four seconds (`first-frame-gate.ts`), so that the page and the child picker do not
-  wait for them. Behind the English home one frame in three is drawn
-  (`backdrop-frames.ts`) until the first run suspends the world there. `REGIONS`,
-  `ROADS` and `WALKABLE_BOUNDS` stay byte-equal (golden traces); chapter-2/3 regions,
-  roads and gates live in `config/expansion-*`.
+  wait for them. Behind the English home one frame in three is drawn, and after the first
+  run there only the frames somebody asks for (`backdrop-frames.ts`). `REGIONS`, `ROADS`
+  and `WALKABLE_BOUNDS` stay byte-equal (golden traces); chapter-2/3 regions, roads and
+  gates live in `config/expansion-*`.
 - **Levels** (`src/levels/<id>/`, host in `src/levels/shared/`): one renderer — the
   world loop is suspended while a level runs. Each level default-exports a
   `LevelDefinition` and loads its scene with a dynamic `import()`, so it stays its own

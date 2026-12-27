@@ -1,8 +1,8 @@
 // Level exit target (two-modes Phase 2): where a level run returns when it ends. In normal
 // play the run returns to the world; in English mode it returns to the English home, and
-// the world stays built but inactive — suspended, never resumed — behind the home. The host
-// reads this module on its exit paths; the English home sets it when it opens and clears
-// it when the child goes back to the menu.
+// the world stays built but inactive behind it: the host leaves it asleep, and the home wakes
+// it for one still picture of the village. The host reads this module on its exit paths; the
+// English home sets it when it opens and clears it when the child goes back to the menu.
 export type LevelExitTarget = 'world' | 'english-home';
 
 let target: LevelExitTarget = 'world';

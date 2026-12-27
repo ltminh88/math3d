@@ -103,11 +103,12 @@
     .english-widget[data-kind="letter-pick"]
     .english-prompt {
     min-height: calc(var(--en-pic) * 1.1);
-    display: flex;
+    display: grid;
     align-items: center;
     justify-content: center;
   }
   .level-layer .english-panel--asking .english-run .english-prompt--picture .english-picture-emoji {
+    width: auto;
     font-size: var(--en-pic);
     line-height: 1.1;
   }

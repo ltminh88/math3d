@@ -1,7 +1,10 @@
 // The text of one English item: the words whose gloss may show once it is done, and the text
 // the "🔊 Nghe" button speaks. Split from the widget mount so each kind adds its cases here
 // without growing the mount.
-import { keyWordForLetter } from '../../english/content/look/look-phonics';
+import {
+  keyWordForLetter,
+  LOOK_PHONICS_SHORT_VOWELS,
+} from '../../english/content/look/look-phonics';
 import { LOOK_WORD_BANK } from '../../english/content/look/look-units';
 import { verbSenseGloss } from '../../english/content/look/look-verb-senses';
 import { ENGLISH_WORD_BANK } from '../../english/content/word-bank';
@@ -67,6 +70,11 @@ function glossCandidates(item: EnglishItem): readonly string[] {
  * book's gloss wins (orange is the fruit in CEC, the color in Look).
  */
 export function glossesFor(item: EnglishItem): { word: string; vi: string }[] {
+  if (item.kind === 'letter-pick' && item.word) {
+    // The word behind "b_t" is the bat of its picture; the book's bank only knows the one for balls.
+    const pictured = LOOK_PHONICS_SHORT_VOWELS.find(({ word }) => word === item.word);
+    return pictured ? [{ word: pictured.word, vi: pictured.gloss }] : [];
+  }
   const cecByWord = new Map(ENGLISH_WORD_BANK.map((w) => [w.word, w.gloss]));
   const lookByWord = new Map(LOOK_WORD_BANK.map((w) => [w.word, w.gloss]));
   const [primary, secondary] = /^en-(look|lwb)-/.test(item.skillId)
@@ -113,7 +121,7 @@ export function speakTextFor(item: EnglishItem): string {
     case 'listen-pick-picture':
       return item.word;
     case 'letter-pick':
-      return item.prompt;
+      return item.word ?? item.prompt;
     case 'fill-pattern':
       return item.question
         ? `${item.question} ${item.sentence.join(' ')}`

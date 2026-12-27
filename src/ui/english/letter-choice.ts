@@ -1,6 +1,7 @@
-// Letter choice (Phase 1B): hear the word, tap its first letter — or, for
-// alphabet-order, tap the letter that comes next. Same tap flow as the
-// picture grid: wrong taps stay enabled, the right tap locks the widget.
+// Letter choice (Phase 1B): hear the word, tap its first letter — or the
+// letter missing from it ("c_t"), or, for alphabet-order, the letter that
+// comes next. Same tap flow as the picture grid: wrong taps stay enabled,
+// the right tap locks the widget.
 // R146: the word itself is never shown before the answer (except
 // alphabet-order, where the letter IS the question) — the child hears the
 // word and sees its picture instead, and the spelling appears only once the
@@ -18,6 +19,12 @@ import {
   renderGloss,
   widgetRoot,
 } from './english-widget-layout';
+import './missing-letter.css';
+
+function cueFor(item: LetterPickItem): string {
+  if (item.skillId === 'en-alphabet-order') return tei('cueNextLetter');
+  return tei(item.word ? 'cueMissingLetter' : 'cueFirstLetter');
+}
 
 export function mountLetterChoice(
   item: LetterPickItem,
@@ -26,8 +33,7 @@ export function mountLetterChoice(
 ): EnglishWidget {
   const doc = options.doc ?? document;
   const isAlphabetOrder = item.skillId === 'en-alphabet-order';
-  const cue = isAlphabetOrder ? tei('cueNextLetter') : tei('cueFirstLetter');
-  const { root, body, gloss } = widgetRoot(item, cue, doc, options);
+  const { root, body, gloss } = widgetRoot(item, cueFor(item), doc, options);
   const prompt = doc.createElement('p');
   prompt.className = 'english-prompt';
   // R146: the spelling stays hidden until the answer is known. The picture
@@ -39,14 +45,25 @@ export function mountLetterChoice(
   } else {
     // R146: the item's own picture first (a pack word's picture lives on
     // the item), then the bank lookup, then a generic picture.
-    const picture = item.picture ?? pictureForWord(item.prompt) ?? '🖼️';
+    const { word } = item;
+    const picture = item.picture ?? pictureForWord(word ?? item.prompt) ?? '🖼️';
     prompt.appendChild(pictureEl(picture, doc));
     prompt.classList.add('english-prompt--picture');
-    showWord = () => {
-      prompt.textContent = '';
-      prompt.classList.remove('english-prompt--picture');
-      prompt.append(englishWordEl(item.prompt, doc));
-    };
+    if (word) {
+      // The gap is the question: it stands beside the picture, and the letter goes in.
+      const gapped = englishWordEl(item.prompt, doc);
+      prompt.append(gapped);
+      prompt.classList.add('english-prompt--gap');
+      showWord = () => {
+        gapped.textContent = word;
+      };
+    } else {
+      showWord = () => {
+        prompt.textContent = '';
+        prompt.classList.remove('english-prompt--picture');
+        prompt.append(englishWordEl(item.prompt, doc));
+      };
+    }
     options.speak?.autoSpeak();
   }
   body.appendChild(prompt);

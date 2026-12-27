@@ -165,8 +165,8 @@ export class LevelHost {
 
   /**
    * Restarts the world loop after a run — unless the exit target is the English home,
-   * where the world stays suspended and inactive behind the home (resume() would start
-   * the loop rendering the village again, even though the world was never activated).
+   * where the world stays inactive: the home decides how much of the village is drawn
+   * behind it (putVillageBehind in english-home.ts).
    */
   private resumeWorld(): void {
     if (getLevelExitTarget() !== 'english-home') this.ports.world.resume();

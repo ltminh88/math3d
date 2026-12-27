@@ -2,7 +2,7 @@
 // stars, a card tap enters the island, "Về menu" goes back to the welcome menu. Lazily
 // imported from the welcome, so it stays out of the main chunk. The world is never
 // activated here: while this page is open the level exit target is 'english-home', so a
-// run's exit shows this page again with fresh stars and the world stays suspended.
+// run's exit shows this page again with fresh stars.
 
 import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gates';
@@ -106,10 +106,26 @@ async function enterStage(stage: number): Promise<void> {
   if (outcome !== 'entered' && !isLevelRunning()) showEnglishHome();
 }
 
+/**
+ * The village behind this page. A stage leaves the world asleep and its own last picture on the
+ * canvas: waking the world owes one picture of the village, and that view stays until the menu.
+ */
+function putVillageBehind(): void {
+  const { world } = gameState;
+  if (!world) return;
+  // On a slow network "Chơi" may have been tapped while this page was on its way.
+  world.active = false;
+  world.behindPage = true;
+  if (!world.suspended) return;
+  world.stillBehindPage = true;
+  world.resume();
+}
+
 /** Back to the welcome menu: exits English mode, so later runs return to the world. */
 export function leaveEnglishMode(): void {
   setLevelExitTarget('world');
-  if (gameState.world) gameState.world.behindPage = false;
+  const { world } = gameState;
+  if (world) world.behindPage = world.stillBehindPage = false;
   unsubscribe?.();
   unsubscribe = undefined;
   if (home) home.hidden = true;
@@ -123,7 +139,7 @@ export function leaveEnglishMode(): void {
  */
 export function showEnglishHome(): void {
   const section = ensureHome();
-  if (gameState.world) gameState.world.behindPage = true;
+  putVillageBehind();
   renderHome(section);
   byId('welcome').hidden = true;
   byId('hud').hidden = true;
@@ -145,5 +161,6 @@ export function showEnglishHome(): void {
 export function startEnglishHome(): void {
   if (mathAllowed()) appSettings.update({ playMode: 'english' });
   setLevelExitTarget('english-home', showEnglishHome);
-  showEnglishHome();
+  // A level may have begun while this file was on its way: then the page comes at its end.
+  if (!isLevelRunning()) showEnglishHome();
 }

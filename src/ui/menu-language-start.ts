@@ -34,8 +34,7 @@ export function startAdventure(): void {
   gameState.audio.music(appSettings.get().music);
   gameState.progress.started = true;
   const world = getWorld();
-  // Coming from the English home the world loop is suspended (a run's exit skips the
-  // resume there); restart it. A no-op when the world was never suspended.
+  // Wakes a world that still sleeps after a level; the English home has done so already.
   world.resume();
   world.active = true;
   world.paused = false;
@@ -71,8 +70,8 @@ export function returnToMenu(): void {
     return;
   }
   const world = getWorld();
-  // Back from the English home the world loop may be suspended; restart it so the
-  // welcome shows the live village again. A no-op when it was never suspended.
+  // The welcome shows the live village: a world that still sleeps after a level is woken. The
+  // English home has done so already, and has let the village move again.
   world.resume();
   world.active = false;
   world.clearInput();

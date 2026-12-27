@@ -4,7 +4,6 @@ export declare const VOICE: string;
 export declare const SPEED: number;
 export declare const SAMPLE_RATE: number;
 export declare const AUDIO_URL_PREFIX: string;
-export declare const LETTER_NAMES: Readonly<Record<string, string>>;
 export declare const SEED_TEXTS: readonly string[];
 
 export interface ClipItem {
