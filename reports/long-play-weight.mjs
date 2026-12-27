@@ -85,10 +85,12 @@ async function measure(cycle) {
   const rest = await page.evaluate(async () => {
     let keys = 0;
     let chars = 0;
+    const byKey = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       keys += 1;
       chars += k.length + (localStorage.getItem(k)?.length ?? 0);
+      byKey[k] = localStorage.getItem(k)?.length ?? 0;
     }
     // One frame's draw time standing still: rAF delta median over 10 frames.
     const deltas = await new Promise((resolve) => {
@@ -107,6 +109,8 @@ async function measure(cycle) {
       memory: window.__game.memory(),
       lsKeys: keys,
       lsChars: chars,
+      lsByKey: byKey,
+      iframes: document.querySelectorAll('iframe').length,
       frameMs: Math.round(deltas[5] * 10) / 10,
     };
   });
@@ -120,6 +124,8 @@ async function measure(cycle) {
     textures: rest.memory.textures,
     lsKeys: rest.lsKeys,
     lsChars: rest.lsChars,
+    lsByKey: rest.lsByKey,
+    iframes: rest.iframes,
     frameMs: rest.frameMs,
   };
   console.log(JSON.stringify(row));
