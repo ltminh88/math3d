@@ -69,10 +69,10 @@ export function mapStageListHtml(input: MapStageListInput): string {
   return `<div class="map-replay-list">${list}</div>`;
 }
 
-/** The phones on which places are one sideways row above a stage list that scrolls on its own:
- * the screens `map-stages-phone.css` asks for. */
+/** The phones and iPads on which places are one sideways row above a stage list that scrolls on
+ * its own: the screens `map-stages-phone.css` asks for. */
 export const STAGE_PANEL =
-  '(max-width: 700px) and (orientation: portrait), (min-width: 540px) and (max-height: 480px) and (orientation: landscape), (min-width: 744px) and (max-width: 834px) and (orientation: portrait)';
+  '(max-width: 700px) and (orientation: portrait), (min-width: 540px) and (max-height: 480px) and (orientation: landscape), (min-width: 744px) and (max-width: 834px) and (max-aspect-ratio: 21 / 20)';
 
 /** Scrolls the current block (holding the next stage) into view inside the list. */
 export function scrollCurrentMapBlockIntoView(detail: HTMLElement): void {

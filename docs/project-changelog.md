@@ -1,5 +1,13 @@
 # Project changelog
 
+## 2026-12-27 — The big map on small phones held sideways and on upright iPads
+
+- There the panel under the map scrolled its place's name and "Vào chơi" away, so a child saw rows of
+  stages without knowing of which place. Name, button, the gates and the row of places stay in sight
+  now and only the list of stages scrolls: in two columns on a phone held sideways, one below the
+  other on an iPad 744–834 px wide, also in the part of the screen it keeps beside another app. No
+  place on the map lies under the panel.
+
 ## 2026-12-27 — Pictures that say what the question says
 
 - Every kind of maths question with a picture was looked at beside its words, 257 pairs. None was
