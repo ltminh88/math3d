@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · `src/geometry/` · `src/levels/workshop/` · `src/ui/kit/`
 
 ## Overview
-Ưu tiên vừa. Trạng thái: pending. Chuyến cuối, hoàn tất 29 chặng.
+Ưu tiên vừa. Trạng thái: in-progress (chặng 28, 29 viết trước, 28/12). Chuyến cuối, hoàn tất 29 chặng.
 
 ## Key Insights
 - Thước, đồng hồ và mặt đồng hồ chỉnh kim đã có: chỉ giới hạn ở số tròn và giờ đúng.
@@ -26,7 +26,7 @@
 
 ## Implementation Steps
 1. Test đỏ: không nút nào vừa là hình vuông vừa là đáp án sai của "hình chữ nhật"; câu vị trí luôn có mốc và đúng một đáp án.
-2. Chặng 22–25 (muse-88), chặng 26–29 (muse-min).
+2. Chặng 22–25 (muse-88), chặng 26, 27 (muse-min), chặng 28, 29 (reviewer).
 3. Đo, đọc câu, soát độc lập, xin phép lên trang thật như phase 5.
 
 ## Todo list
@@ -34,7 +34,10 @@
 - [ ] Chặng 24
 - [ ] Chặng 25
 - [ ] Chặng 26, 27
-- [ ] Chặng 28, 29
+- [x] Chặng 29: các ngày trong tuần
+- [x] Chặng 28: đọc giờ đúng, một và hai giờ trước, sau
+- [ ] Chặng 28: câu chỉnh kim (chỉ giờ đúng: kim dài đứng ở số 12, bé chỉ dời kim ngắn)
+- [ ] Soát độc lập chặng 28, 29
 - [ ] Đo, đọc câu, soát
 
 ## Success Criteria
