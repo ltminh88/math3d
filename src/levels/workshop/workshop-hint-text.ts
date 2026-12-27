@@ -45,6 +45,7 @@ export function workshopHintText(
   const partial = text(3);
   if (answer === undefined || !Number.isInteger(answer)) return partial;
   if (!numbersIn(partial).includes(answer)) return partial;
-  const words = step && stepInWords(step.prompt.key);
+  const onLadder = item.scene.kind === 'length-ladder';
+  const words = onLadder ? { key: 'h3LadderInWords' } : step && stepInWords(step.prompt.key);
   return words ? formatDigitRuns(render(words)) : text(2);
 }

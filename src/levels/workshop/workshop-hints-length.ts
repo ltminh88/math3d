@@ -14,7 +14,7 @@ export function lengthHint(item: WorkshopHintItem, rung: 2 | 3, asked: PromptRef
     return rung === 2
       ? { key: 'h2PickUnit', params: { n: item.story.params?.n as number } }
       : { key: 'h3PickUnit' };
-  if (item.skillId !== 'meas-len-add-sub') return { key: rung === 2 ? 'h2Ladder' : 'h3Look' };
+  if (item.skillId !== 'meas-len-add-sub') return { key: rung === 2 ? 'h2Ladder' : 'h3Ladder' };
   if (inOneUnit(item)) return { key: rung === 2 ? 'h2SameUnit' : 'h3JoinOrCut' };
   return rung === 2
     ? { key: 'h2Ladder' }

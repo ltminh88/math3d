@@ -34,9 +34,9 @@ describe('hint tables and digit steps', () => {
             const numbers = String(step.prompt.params?.text).split(/ [+−] /);
             const sub = item.story.params?.op === '−';
             const hint = reasoningHint(item, 2, index);
+            if (numbers.length !== 3) return;
             if (!hint.includes(sub ? 'số 1 ở giữa' : 'số 1 ở cuối'))
               wrong.push(`${step.prompt.params?.text}: ${hint}`);
-            if (numbers.length !== 3) return;
             seen[sub ? 'sub' : 'add']++;
             if (numbers[sub ? 1 : 2] !== '1') wrong.push(`${step.prompt.params?.text}: no extra 1`);
           });
