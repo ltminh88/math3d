@@ -55,10 +55,28 @@ export interface TwoRowsScene {
   readonly sparse?: 'top' | 'bottom';
 }
 
+/** Bundles of ten sticks and loose sticks: `tens` bundles, `ones` loose. Tapped bundle first. */
+export interface BundlesScene {
+  readonly kind: 'g1-bundles';
+  readonly tens: number;
+  readonly ones: number;
+}
+
+/** A piece of the hundred chart: `rows` by `columns` cells from `start`, one cell `blank`. */
+export interface HundredChartScene {
+  readonly kind: 'g1-hundred-chart';
+  readonly start: number;
+  readonly rows: number;
+  readonly columns: number;
+  readonly blank: number;
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
   | TwoGroupsScene
   | TakeAwayScene
-  | TwoRowsScene;
+  | TwoRowsScene
+  | BundlesScene
+  | HundredChartScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

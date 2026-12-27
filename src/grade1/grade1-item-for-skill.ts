@@ -3,11 +3,13 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { Grade1Generator, Grade1Item } from './grade1-item';
 import { NUMBERS_TO_TEN_GENERATORS } from './numbers-to-ten/numbers-to-ten-generators';
+import { TO_ONE_HUNDRED_GENERATORS } from './to-one-hundred/to-one-hundred-generators';
 import { WITHIN_TEN_GENERATORS } from './within-ten/within-ten-generators';
 
 const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
   ...NUMBERS_TO_TEN_GENERATORS,
   ...WITHIN_TEN_GENERATORS,
+  ...TO_ONE_HUNDRED_GENERATORS,
 };
 
 export const isGrade1Skill = (id: string): boolean => Object.hasOwn(GENERATORS, id);
