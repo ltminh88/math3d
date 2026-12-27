@@ -103,14 +103,15 @@ async function questionBesideTheNotice(words: string): Promise<string[]> {
   const notice = document.querySelector('#toast') as HTMLElement;
   notice.style.animation = 'none';
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const panel = document.querySelector('.field-panel') as HTMLElement;
+  const without = panel.getBoundingClientRect().top;
   notice.textContent = words;
   notice.hidden = false;
   const box = notice.getBoundingClientRect();
-  const panel = document.querySelector('.field-panel') as HTMLElement;
   const asking = [...document.querySelectorAll<HTMLElement>('.field-speech, .field-prompt')].filter(
     (el) => el.checkVisibility({ visibilityProperty: true }) && el.textContent?.trim(),
   );
-  const faults = asking.length === 0 ? ['the question is nowhere'] : [];
+  const faults = asking.length === 1 ? [] : [`the question stands in ${asking.length} places`];
   for (const el of asking) {
     const said = el.getBoundingClientRect();
     if (said.top < box.bottom && said.bottom > box.top && said.left < box.right)
@@ -118,6 +119,10 @@ async function questionBesideTheNotice(words: string): Promise<string[]> {
     if (said.top < 0 || said.bottom > innerHeight) faults.push('the question is off the screen');
   }
   if (panel.scrollHeight > panel.clientHeight + 1) faults.push('the panel scrolls');
+  // The plot is drawn in what the panel leaves free: it must not change its size under a child's
+  // counting finger when the notice goes.
+  const higher = Math.round(without - panel.getBoundingClientRect().top);
+  if (Math.abs(higher) > 1) faults.push(`the panel is ${higher} px higher until the notice goes`);
   notice.hidden = true;
   return faults;
 }
@@ -141,6 +146,7 @@ for (const lang of ['vi', 'en'] as const)
       [375, 667],
       [412, 839],
       [592, 700],
+      [620, 600],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(400);
