@@ -1,7 +1,7 @@
 // What a grade-1 picture shows and its question names. The Vietnamese name carries its classifier
 // ("quả táo"); the English one is the plural, and the shared renderer makes "1 apples" one apple.
 // Only pictures a child names at a glance, each unlike the others.
-import { defineStrings } from '../i18n/i18n';
+import { defineStrings, getLanguage } from '../i18n/i18n';
 
 export const COUNTABLE_THINGS = {
   apple: { picture: '🍎', vi: 'quả táo', en: 'apples' },
@@ -42,8 +42,16 @@ const MARK = 't:';
 /** The thing as a prompt's parameter: the renderer puts its name there. */
 export const thingParam = (id: CountableThingId): string => `${MARK}${id}`;
 
-/** The name a parameter made by `thingParam` stands for; null for every other value. */
+const COUNTER_MARK = 'c:';
+
+/** The thing when it is spoken of again: "2 con", "mấy quả". English says its whole name. */
+export const counterParam = (id: CountableThingId): string => `${COUNTER_MARK}${id}`;
+
+/** What a parameter made by `thingParam` or `counterParam` stands for; null for any other value. */
 export function thingNamedBy(value: string | number): string | null {
-  if (typeof value !== 'string' || !value.startsWith(MARK)) return null;
-  return thingName(value.slice(MARK.length) as CountableThingId);
+  if (typeof value !== 'string') return null;
+  if (value.startsWith(MARK)) return thingName(value.slice(MARK.length) as CountableThingId);
+  if (!value.startsWith(COUNTER_MARK)) return null;
+  const name = thingName(value.slice(COUNTER_MARK.length) as CountableThingId);
+  return getLanguage() === 'vi' ? (name.split(' ')[0] as string) : name;
 }
