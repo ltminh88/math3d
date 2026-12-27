@@ -41,6 +41,7 @@ export const tei = defineStrings('english-island', {
     wrongTrueFalse: 'Chưa đúng rồi. Bạn nhìn kĩ hình, đọc lại câu rồi thử lại nhé.',
     wrongPictureOrder: 'Có hình chưa đúng số. Bạn đọc lại từng dòng rồi sửa các hình có dấu ✗ nhé.',
     cueFirstLetter: 'Chữ cái đầu của từ này là gì?',
+    cueMissingLetter: 'Từ này còn thiếu chữ cái nào?',
     cueNextLetter: 'Chữ cái nào đứng sau chữ này?',
     cueListen: 'Chạm vào hình đúng với từ này.',
     cuePairs: 'Nối mỗi từ với hình đúng của nó.',
@@ -135,6 +136,7 @@ export const tei = defineStrings('english-island', {
     wrongPictureOrder:
       'Some numbers are not right. Read each line again and fix the pictures marked ✗.',
     cueFirstLetter: 'What is the first letter of this word?',
+    cueMissingLetter: 'Which letter is missing?',
     cueNextLetter: 'Which letter comes after this one?',
     cueListen: 'Tap the picture for this word.',
     cuePairs: 'Match each word with its picture.',

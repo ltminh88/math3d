@@ -1,0 +1,19 @@
+/* "c_t": the picture of the word stands in the middle like every other, and the word with its gap
+   beside it, so the question needs no more height than one that shows the picture alone. */
+.english-prompt--gap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 0.5em;
+}
+
+/* The boards give a drawn picture a width of its own, and the glyph ran over it into the word. */
+.english-prompt--gap .english-picture-emoji {
+  grid-column: 2;
+  min-width: max-content;
+}
+
+.english-prompt--gap .english-word {
+  justify-self: start;
+  letter-spacing: 0.08em;
+}

@@ -5,71 +5,71 @@
   "clips": {
     "astronaut": {
       "text": "astronaut",
-      "hash": "0efda331f1a1"
+      "hash": "7f0f2e6166df"
     },
     "bread": {
       "text": "bread",
-      "hash": "0cf12f74605f"
+      "hash": "6d0745ba3518"
     },
     "brother": {
       "text": "brother",
-      "hash": "f9383a418d7d"
+      "hash": "3ab37f07284e"
     },
     "elephant": {
       "text": "elephant",
-      "hash": "4c94bbc85cc6"
+      "hash": "ffcfcab83740"
     },
     "island": {
       "text": "island",
-      "hash": "7e79a7ff4862"
+      "hash": "50f7886209ee"
     },
     "snow": {
       "text": "snow",
-      "hash": "862bf37d1a06"
+      "hash": "d0b14aacbf68"
     },
     "star": {
       "text": "star",
-      "hash": "8205feb237cf"
+      "hash": "bae7b13036a1"
     },
     "teacher": {
       "text": "teacher",
-      "hash": "6a9868fe76ae"
+      "hash": "5af1a6f97a90"
     },
     "tiger": {
       "text": "tiger",
-      "hash": "e23991424749"
+      "hash": "127d59cadd7e"
     },
     "umbrella": {
       "text": "umbrella",
-      "hash": "8ae82a085b79"
+      "hash": "9986c2113c16"
     },
     "unicorn": {
       "text": "unicorn",
-      "hash": "7eff9e47ee4c"
+      "hash": "c9bce3956913"
     },
     "yellow": {
       "text": "yellow",
-      "hash": "cc70b1a797e6"
+      "hash": "2d799412219f"
     },
     "letter-a": {
       "text": "a",
-      "hash": "d1d25f5391c2"
+      "hash": "fe7e3448dfa7"
     },
     "letter-b": {
       "text": "b",
-      "hash": "a753cea1064f"
+      "hash": "98f9c2125b26"
     },
     "letter-e": {
       "text": "e",
-      "hash": "14e2a03b4506"
+      "hash": "acd3efafa6fc"
     },
     "letter-h": {
       "text": "h",
-      "hash": "ec7b2b5105ca"
+      "hash": "2e5cd6a52584"
     },
     "letter-z": {
       "text": "z",
-      "hash": "05605dddedf9"
+      "hash": "2684e434d128"
     },
     "this-is-a-cat": {
       "text": "This is a cat",
@@ -89,31 +89,31 @@
     },
     "apple": {
       "text": "apple",
-      "hash": "3f1254a11940"
+      "hash": "41e1c974e20d"
     },
     "ant": {
       "text": "ant",
-      "hash": "570fc21b548c"
+      "hash": "c5f77e96b251"
     },
     "arm": {
       "text": "arm",
-      "hash": "9d71a457f68e"
+      "hash": "d2201308f91b"
     },
     "baby": {
       "text": "baby",
-      "hash": "1b69ecf2de06"
+      "hash": "c2b301ac664a"
     },
     "bag": {
       "text": "bag",
-      "hash": "b6f7805c802f"
+      "hash": "bc0aa00bffdd"
     },
     "ball": {
       "text": "ball",
-      "hash": "1c5dbc3c75dd"
+      "hash": "f62bda4bc9d0"
     },
     "banana": {
       "text": "banana",
-      "hash": "6cba664cdfad"
+      "hash": "050282d8ffe8"
     },
     "bed": {
       "text": "bed",
@@ -121,27 +121,27 @@
     },
     "bike": {
       "text": "bike",
-      "hash": "8c40b44e018e"
+      "hash": "e2df3bc46905"
     },
     "bird": {
       "text": "bird",
-      "hash": "26c1af67c215"
+      "hash": "916bc55e9897"
     },
     "black": {
       "text": "black",
-      "hash": "db3496ff8242"
+      "hash": "1838079e6917"
     },
     "blocks": {
       "text": "blocks",
-      "hash": "dda9a7e21504"
+      "hash": "9a205db85ecf"
     },
     "blue": {
       "text": "blue",
-      "hash": "a2f228edffb4"
+      "hash": "6e6967175d4b"
     },
     "boat": {
       "text": "boat",
-      "hash": "8ca63ecd7740"
+      "hash": "b049510165a2"
     },
     "book": {
       "text": "book",
@@ -149,31 +149,31 @@
     },
     "box": {
       "text": "box",
-      "hash": "219690c4fd22"
+      "hash": "cecde3fa0389"
     },
     "bus": {
       "text": "bus",
-      "hash": "72d1b326c689"
+      "hash": "23288c891e59"
     },
     "cake": {
       "text": "cake",
-      "hash": "77380dfac45b"
+      "hash": "858e36384ff9"
     },
     "cap": {
       "text": "cap",
-      "hash": "e7c17541acff"
+      "hash": "651c7aa91bcb"
     },
     "car": {
       "text": "car",
-      "hash": "e545c538a8dc"
+      "hash": "2220011c03ed"
     },
     "cat": {
       "text": "cat",
-      "hash": "1fd6647cab41"
+      "hash": "039a665f7b5a"
     },
     "chair": {
       "text": "chair",
-      "hash": "a43b054de30e"
+      "hash": "2fbc80fe547d"
     },
     "cheese": {
       "text": "cheese",
@@ -181,223 +181,223 @@
     },
     "clock": {
       "text": "clock",
-      "hash": "19b5e5eacd3e"
+      "hash": "af2ea87168d4"
     },
     "cloud": {
       "text": "cloud",
-      "hash": "f555063a8ac2"
+      "hash": "dbc920c982c4"
     },
     "cookie": {
       "text": "cookie",
-      "hash": "9a553c16b356"
+      "hash": "4b946aeccbb7"
     },
     "cow": {
       "text": "cow",
-      "hash": "d2dc4321fd0a"
+      "hash": "c054bff05087"
     },
     "crayon": {
       "text": "crayon",
-      "hash": "0be15c6d637c"
+      "hash": "de664ef71093"
     },
     "dance": {
       "text": "dance",
-      "hash": "bde00273d211"
+      "hash": "49883a06e10c"
     },
     "dog": {
       "text": "dog",
-      "hash": "239d9ada684d"
+      "hash": "bca818b17d02"
     },
     "doll": {
       "text": "doll",
-      "hash": "baf427c1c92d"
+      "hash": "cf47a3a8244a"
     },
     "door": {
       "text": "door",
-      "hash": "164c972af4a0"
+      "hash": "d90c82e99e73"
     },
     "draw": {
       "text": "draw",
-      "hash": "72bb79801cec"
+      "hash": "80d2c18237df"
     },
     "dress": {
       "text": "dress",
-      "hash": "6757286aba7e"
+      "hash": "47239dd2c1a8"
     },
     "duck": {
       "text": "duck",
-      "hash": "5963b2b3b4e9"
+      "hash": "a82adc49c87b"
     },
     "eat": {
       "text": "eat",
-      "hash": "3525511eaf29"
+      "hash": "72f206137ea7"
     },
     "egg": {
       "text": "egg",
-      "hash": "21afb31baaf6"
+      "hash": "6e74c1e50d80"
     },
     "eye": {
       "text": "eye",
-      "hash": "03687c8cf37d"
+      "hash": "d9a4a68bddb7"
     },
     "ear": {
       "text": "ear",
-      "hash": "4269cf30ade1"
+      "hash": "0efa5944b6a4"
     },
     "father": {
       "text": "father",
-      "hash": "c1b1fb193e77"
+      "hash": "6bdf82c9e053"
     },
     "fish": {
       "text": "fish",
-      "hash": "750e9fa069db"
+      "hash": "f0c80d99ea90"
     },
     "flower": {
       "text": "flower",
-      "hash": "8812aef44c53"
+      "hash": "a6d56f540467"
     },
     "foot": {
       "text": "foot",
-      "hash": "42338a799fd8"
+      "hash": "fe3a702007c3"
     },
     "fox": {
       "text": "fox",
-      "hash": "9854e5253f64"
+      "hash": "9a72af087991"
     },
     "frog": {
       "text": "frog",
-      "hash": "2b70e335ff12"
+      "hash": "34d0208e394e"
     },
     "goat": {
       "text": "goat",
-      "hash": "4413a21f1e89"
+      "hash": "be84d849ca7c"
     },
     "grapes": {
       "text": "grapes",
-      "hash": "4d012e2270ff"
+      "hash": "a3668ce5c547"
     },
     "green": {
       "text": "green",
-      "hash": "351478340622"
+      "hash": "db192f3ee74b"
     },
     "guitar": {
       "text": "guitar",
-      "hash": "fce132b8a74d"
+      "hash": "cbd60dca40ec"
     },
     "grandma": {
       "text": "grandma",
-      "hash": "8ce8956a944e"
+      "hash": "1b08f953e2fb"
     },
     "grandpa": {
       "text": "grandpa",
-      "hash": "033f9653b031"
+      "hash": "4cc5d2950ed0"
     },
     "hand": {
       "text": "hand",
-      "hash": "b300d3975ba2"
+      "hash": "72854714c50d"
     },
     "hat": {
       "text": "hat",
-      "hash": "6d99d9ca14e5"
+      "hash": "1256809e98d7"
     },
     "horse": {
       "text": "horse",
-      "hash": "c985373e354c"
+      "hash": "7410b0a77614"
     },
     "house": {
       "text": "house",
-      "hash": "7f6f8814ccbb"
+      "hash": "d39ab9492d6b"
     },
     "ice": {
       "text": "ice",
-      "hash": "e4523e497111"
+      "hash": "8b1a534a9b64"
     },
     "insect": {
       "text": "insect",
-      "hash": "f6ddf519e66f"
+      "hash": "76052500c1c0"
     },
     "ink": {
       "text": "ink",
-      "hash": "a4bfcaf9659d"
+      "hash": "257adde6a208"
     },
     "jacket": {
       "text": "jacket",
-      "hash": "22c7158d40ae"
+      "hash": "eef47224b535"
     },
     "jellyfish": {
       "text": "jellyfish",
-      "hash": "38f32b438b7e"
+      "hash": "85f4a65e710a"
     },
     "juice": {
       "text": "juice",
-      "hash": "05abe9b9fa0b"
+      "hash": "b85b7e48f339"
     },
     "jump": {
       "text": "jump",
-      "hash": "e2a62a7f072f"
+      "hash": "e19581716b60"
     },
     "key": {
       "text": "key",
-      "hash": "34438e1e99f2"
+      "hash": "b1a8727c764d"
     },
     "king": {
       "text": "king",
-      "hash": "8d2a13105ccd"
+      "hash": "c1ea0ecc1568"
     },
     "kite": {
       "text": "kite",
-      "hash": "5157546caa2f"
+      "hash": "f09b7603323f"
     },
     "koala": {
       "text": "koala",
-      "hash": "9b6380defb29"
+      "hash": "b0e44313bdd2"
     },
     "lamp": {
       "text": "lamp",
-      "hash": "68e6fb0abc12"
+      "hash": "8d52c3b65036"
     },
     "leaf": {
       "text": "leaf",
-      "hash": "8736b587b172"
+      "hash": "1278b2f03a80"
     },
     "leg": {
       "text": "leg",
-      "hash": "e6a98f793f77"
+      "hash": "193421d3e69a"
     },
     "lemon": {
       "text": "lemon",
-      "hash": "7186e1bc0e1e"
+      "hash": "43ee3061ea31"
     },
     "lion": {
       "text": "lion",
-      "hash": "63e09342ea0f"
+      "hash": "7041b6580044"
     },
     "look": {
       "text": "look",
-      "hash": "50348234267c"
+      "hash": "f67b75649deb"
     },
     "milk": {
       "text": "milk",
-      "hash": "dac243752dac"
+      "hash": "5b2e1addd6e8"
     },
     "monkey": {
       "text": "monkey",
-      "hash": "18055e29ce94"
+      "hash": "2a8272dd458b"
     },
     "moon": {
       "text": "moon",
-      "hash": "e5437e95ebbb"
+      "hash": "a5c35568752d"
     },
     "mother": {
       "text": "mother",
-      "hash": "d18a537f2295"
+      "hash": "55e8d1ba5580"
     },
     "mouse": {
       "text": "mouse",
-      "hash": "69427551e7b3"
+      "hash": "fae7ae4f4c66"
     },
     "mouth": {
       "text": "mouth",
-      "hash": "0fc66bb5aed7"
+      "hash": "59f1ae3a3d11"
     },
     "nest": {
       "text": "nest",
@@ -405,27 +405,27 @@
     },
     "night": {
       "text": "night",
-      "hash": "04b961c023ed"
+      "hash": "24063af7e5a0"
     },
     "nose": {
       "text": "nose",
-      "hash": "50aa5df39c0a"
+      "hash": "d1063d1edaeb"
     },
     "nut": {
       "text": "nut",
-      "hash": "cf409d84a5c5"
+      "hash": "342c8767e25e"
     },
     "octopus": {
       "text": "octopus",
-      "hash": "50d47ac82c25"
+      "hash": "4ef3c04fb25e"
     },
     "onion": {
       "text": "onion",
-      "hash": "47b4e9fc6818"
+      "hash": "ffb589fcf52d"
     },
     "orange": {
       "text": "orange",
-      "hash": "cd12031d94bc"
+      "hash": "01c353e1139c"
     },
     "owl": {
       "text": "owl",
@@ -433,11 +433,11 @@
     },
     "panda": {
       "text": "panda",
-      "hash": "928cd196ce22"
+      "hash": "2a6e8c06ff53"
     },
     "pants": {
       "text": "pants",
-      "hash": "5702acbb6b3c"
+      "hash": "1f484bbe1a31"
     },
     "pen": {
       "text": "pen",
@@ -445,315 +445,315 @@
     },
     "pencil": {
       "text": "pencil",
-      "hash": "300aaa216f66"
+      "hash": "ea95eea2dd89"
     },
     "pig": {
       "text": "pig",
-      "hash": "fa15b2295725"
+      "hash": "6703cba2bbbf"
     },
     "pink": {
       "text": "pink",
-      "hash": "656e4eff165a"
+      "hash": "513c385f842d"
     },
     "pizza": {
       "text": "pizza",
-      "hash": "dfcca0819a9e"
+      "hash": "5ee8d7f6481b"
     },
     "plane": {
       "text": "plane",
-      "hash": "e6be128cd052"
+      "hash": "5ce07f3d219a"
     },
     "play": {
       "text": "play",
-      "hash": "12374e413955"
+      "hash": "2ccc7558efbf"
     },
     "question": {
       "text": "question",
-      "hash": "9e66743e87f2"
+      "hash": "0bc790ba98f0"
     },
     "queen": {
       "text": "queen",
-      "hash": "0d6892d55959"
+      "hash": "5eaed6320b72"
     },
     "quilt": {
       "text": "quilt",
-      "hash": "8830b1f0030c"
+      "hash": "bc43d0ed88c7"
     },
     "quiz": {
       "text": "quiz",
-      "hash": "4be2088fc9fd"
+      "hash": "d53de7e7f71a"
     },
     "rabbit": {
       "text": "rabbit",
-      "hash": "58e24ee3b031"
+      "hash": "a247694e716b"
     },
     "rain": {
       "text": "rain",
-      "hash": "d4a529a1ef6f"
+      "hash": "fced969a8f3b"
     },
     "rainbow": {
       "text": "rainbow",
-      "hash": "d08971d41f62"
+      "hash": "71da01b5a724"
     },
     "red": {
       "text": "red",
-      "hash": "f0fae619e47d"
+      "hash": "90ad29188bd9"
     },
     "rice": {
       "text": "rice",
-      "hash": "2d924a9a0187"
+      "hash": "af0ad67c85b3"
     },
     "robot": {
       "text": "robot",
-      "hash": "c402706102c7"
+      "hash": "0c7e972056a2"
     },
     "ruler": {
       "text": "ruler",
-      "hash": "cc74ade0ab7e"
+      "hash": "7c05dd55706b"
     },
     "run": {
       "text": "run",
-      "hash": "1f40f57c0499"
+      "hash": "707ff25cc82b"
     },
     "school": {
       "text": "school",
-      "hash": "99b04ce56c7e"
+      "hash": "81ad2fe7e41d"
     },
     "ship": {
       "text": "ship",
-      "hash": "ccc601b795ff"
+      "hash": "bea1a474cc2b"
     },
     "shoe": {
       "text": "shoe",
-      "hash": "23359161c88e"
+      "hash": "199d264e8421"
     },
     "shirt": {
       "text": "shirt",
-      "hash": "3068549cfbdf"
+      "hash": "4240904284ee"
     },
     "sing": {
       "text": "sing",
-      "hash": "e7fadeb6ba61"
+      "hash": "ec852ddae49a"
     },
     "sister": {
       "text": "sister",
-      "hash": "7baebee0dd4f"
+      "hash": "64923d3507ae"
     },
     "sleep": {
       "text": "sleep",
-      "hash": "e50f0b08d832"
+      "hash": "cba328a45747"
     },
     "snake": {
       "text": "snake",
-      "hash": "580a8c3ace92"
+      "hash": "581131d145f0"
     },
     "sock": {
       "text": "sock",
-      "hash": "49ff76bb6d58"
+      "hash": "9b3e9474c2aa"
     },
     "storm": {
       "text": "storm",
-      "hash": "f01fcd137471"
+      "hash": "64815d75b6f7"
     },
     "sun": {
       "text": "sun",
-      "hash": "6c75e688e217"
+      "hash": "14703629ff0e"
     },
     "swim": {
       "text": "swim",
-      "hash": "9c039acdee12"
+      "hash": "a4473f1b1392"
     },
     "teddy": {
       "text": "teddy",
-      "hash": "e5eb3fe03493"
+      "hash": "b214cd36de29"
     },
     "train": {
       "text": "train",
-      "hash": "185ff13a6860"
+      "hash": "6fd3485ca6a9"
     },
     "tree": {
       "text": "tree",
-      "hash": "78a23dc3324b"
+      "hash": "a317cec19545"
     },
     "turtle": {
       "text": "turtle",
-      "hash": "2c08054a2992"
+      "hash": "21655ad8cb7f"
     },
     "uncle": {
       "text": "uncle",
-      "hash": "91483b087852"
+      "hash": "99f5acc54210"
     },
     "up": {
       "text": "up",
-      "hash": "58523a0832f4"
+      "hash": "24e20e6aec6a"
     },
     "van": {
       "text": "van",
-      "hash": "3cb9902a8e7a"
+      "hash": "22336bb0b570"
     },
     "vase": {
       "text": "vase",
-      "hash": "33be05bdc26c"
+      "hash": "d5cf243328c7"
     },
     "violin": {
       "text": "violin",
-      "hash": "3e9b5dd843a7"
+      "hash": "dc6011538e72"
     },
     "volcano": {
       "text": "volcano",
-      "hash": "4c61afbefdc8"
+      "hash": "fa0b33445371"
     },
     "water": {
       "text": "water",
-      "hash": "ed5d3b40c783"
+      "hash": "18ab278d2ac0"
     },
     "whale": {
       "text": "whale",
-      "hash": "d5c78f6eae73"
+      "hash": "d27d3c9558ba"
     },
     "white": {
       "text": "white",
-      "hash": "1e1f542ef75d"
+      "hash": "416879079ee5"
     },
     "wind": {
       "text": "wind",
-      "hash": "c7a1efd3e556"
+      "hash": "ab56742418d9"
     },
     "window": {
       "text": "window",
-      "hash": "29b2bde5d2ed"
+      "hash": "9711624a9d0e"
     },
     "wolf": {
       "text": "wolf",
-      "hash": "549bdca5d75b"
+      "hash": "f5d881512386"
     },
     "write": {
       "text": "write",
-      "hash": "b828d26150d7"
+      "hash": "0530c01dbfd7"
     },
     "six": {
       "text": "six",
-      "hash": "2c0196147884"
+      "hash": "cb76d712ab02"
     },
     "x-ray": {
       "text": "x-ray",
-      "hash": "e4b1d089e2d0"
+      "hash": "0797eb60d718"
     },
     "xylophone": {
       "text": "xylophone",
-      "hash": "91a5a942099d"
+      "hash": "994a92fed245"
     },
     "yo-yo": {
       "text": "yo-yo",
-      "hash": "c1d31b59cce5"
+      "hash": "985c4eec9c2e"
     },
     "yarn": {
       "text": "yarn",
-      "hash": "59044ce755e2"
+      "hash": "4fe906148894"
     },
     "yogurt": {
       "text": "yogurt",
-      "hash": "cf8c03bbeb9d"
+      "hash": "01736a27e328"
     },
     "zebra": {
       "text": "zebra",
-      "hash": "7968a81afb46"
+      "hash": "fc0913206e62"
     },
     "zero": {
       "text": "zero",
-      "hash": "7e0b15860b3d"
+      "hash": "787034793dfd"
     },
     "zigzag": {
       "text": "zigzag",
-      "hash": "308630a67e3b"
+      "hash": "8c027a45acfb"
     },
     "zoo": {
       "text": "zoo",
-      "hash": "5f3a39186e1e"
+      "hash": "cbfeda824122"
     },
     "letter-c": {
       "text": "c",
-      "hash": "be03268779f8"
+      "hash": "b566abfde3b8"
     },
     "letter-d": {
       "text": "d",
-      "hash": "66da2ad46794"
+      "hash": "379c1bc70ffa"
     },
     "letter-f": {
       "text": "f",
-      "hash": "2ab8633f4976"
+      "hash": "d2490488e147"
     },
     "letter-g": {
       "text": "g",
-      "hash": "3074f59d4f7d"
+      "hash": "bc782d27885f"
     },
     "letter-i": {
       "text": "i",
-      "hash": "03687c8cf37d"
+      "hash": "d9a4a68bddb7"
     },
     "letter-j": {
       "text": "j",
-      "hash": "bebe55452d8f"
+      "hash": "9737016b2801"
     },
     "letter-k": {
       "text": "k",
-      "hash": "c55c753585e1"
+      "hash": "9c019d5e5373"
     },
     "letter-l": {
       "text": "l",
-      "hash": "daac9bdb85b2"
+      "hash": "abec3b089f45"
     },
     "letter-m": {
       "text": "m",
-      "hash": "ab90ee5a24f1"
+      "hash": "4d86c27c61ca"
     },
     "letter-n": {
       "text": "n",
-      "hash": "a4b9b815cff9"
+      "hash": "ba1ad20d6ef4"
     },
     "letter-o": {
       "text": "o",
-      "hash": "560f109ba093"
+      "hash": "fc3e49e05676"
     },
     "letter-p": {
       "text": "p",
-      "hash": "0edae205ead6"
+      "hash": "984f7487ed95"
     },
     "letter-q": {
       "text": "q",
-      "hash": "d4956fb1f873"
+      "hash": "647bd589b761"
     },
     "letter-r": {
       "text": "r",
-      "hash": "ae212bcad6d0"
+      "hash": "a9978c38e795"
     },
     "letter-s": {
       "text": "s",
-      "hash": "0dee200bd506"
+      "hash": "0cf7ee934606"
     },
     "letter-t": {
       "text": "t",
-      "hash": "7d1b7276e9a4"
+      "hash": "396f014cc4e5"
     },
     "letter-u": {
       "text": "u",
-      "hash": "a9b2d8b4e311"
+      "hash": "e5ce3b99c215"
     },
     "letter-v": {
       "text": "v",
-      "hash": "771eb0806a02"
+      "hash": "11871f9c57d3"
     },
     "letter-w": {
       "text": "w",
-      "hash": "ebd6c6dd6db3"
+      "hash": "4e6833d822dd"
     },
     "letter-x": {
       "text": "x",
-      "hash": "d83873cff4de"
+      "hash": "eb9b6aefa51c"
     },
     "letter-y": {
       "text": "y",
-      "hash": "da493b4a3a72"
+      "hash": "4bec4c6e500a"
     },
     "this-is-a-dog": {
       "text": "This is a dog",
@@ -917,279 +917,279 @@
     },
     "alligator": {
       "text": "alligator",
-      "hash": "504737a564e6"
+      "hash": "5947911bb2f7"
     },
     "axe": {
       "text": "axe",
-      "hash": "9883ed5fff33"
+      "hash": "8bd0f6eba7d6"
     },
     "bat": {
       "text": "bat",
-      "hash": "9b4952cc9941"
+      "hash": "8e9c95dba95b"
     },
     "bear": {
       "text": "bear",
-      "hash": "dd369cd2da58"
+      "hash": "f542b5509ae8"
     },
     "butterfly": {
       "text": "butterfly",
-      "hash": "ab5a37642892"
+      "hash": "7a3ba19feba0"
     },
     "cabbage": {
       "text": "cabbage",
-      "hash": "c7a236e9a7ea"
+      "hash": "0fb9a6559d7a"
     },
     "carrot": {
       "text": "carrot",
-      "hash": "9aceb60104cf"
+      "hash": "c489c50592ad"
     },
     "circle": {
       "text": "circle",
-      "hash": "694242812883"
+      "hash": "dbb2aa66110e"
     },
     "corn": {
       "text": "corn",
-      "hash": "194896dac2e4"
+      "hash": "85e7753af16b"
     },
     "dinosaur": {
       "text": "dinosaur",
-      "hash": "db7da610b3f2"
+      "hash": "3550a6491d71"
     },
     "drum": {
       "text": "drum",
-      "hash": "7962a6184d87"
+      "hash": "fa5bcc1b95ce"
     },
     "eat-breakfast": {
       "text": "eat breakfast",
-      "hash": "cfae6f8ddc76"
+      "hash": "69d467265483"
     },
     "eight": {
       "text": "eight",
-      "hash": "c151cfccecd2"
+      "hash": "6246c21759fe"
     },
     "eleven": {
       "text": "eleven",
-      "hash": "f28418350772"
+      "hash": "adc67258da47"
     },
     "face": {
       "text": "face",
-      "hash": "5f92f6d85e51"
+      "hash": "c3c9c91c57bc"
     },
     "fairy": {
       "text": "fairy",
-      "hash": "afb4fb4a8b38"
+      "hash": "de2d6f8a30eb"
     },
     "five": {
       "text": "five",
-      "hash": "d27313fd56bb"
+      "hash": "95b21892e7d8"
     },
     "four": {
       "text": "four",
-      "hash": "39abf6466e94"
+      "hash": "bdfc31c975d2"
     },
     "girl": {
       "text": "girl",
-      "hash": "f5de6f6e349f"
+      "hash": "485b32c44bf9"
     },
     "go-to-school": {
       "text": "go to school",
-      "hash": "e87ec519fa0b"
+      "hash": "b5620cea0eec"
     },
     "gorilla": {
       "text": "gorilla",
-      "hash": "6292e5b04927"
+      "hash": "a510d9c1777b"
     },
     "hair": {
       "text": "hair",
-      "hash": "441bec6dd591"
+      "hash": "8649fc87bf52"
     },
     "happy": {
       "text": "happy",
-      "hash": "c49bd3d85045"
+      "hash": "c9c1db99c411"
     },
     "hay": {
       "text": "hay",
-      "hash": "84b4d741254a"
+      "hash": "c90832edd94f"
     },
     "heart": {
       "text": "heart",
-      "hash": "27374e636558"
+      "hash": "42f25d3b52bc"
     },
     "hippo": {
       "text": "hippo",
-      "hash": "ff0481cc82db"
+      "hash": "c4014d6e0ca1"
     },
     "hungry": {
       "text": "hungry",
-      "hash": "11aa2a410450"
+      "hash": "44c5922fd6cb"
     },
     "igloo": {
       "text": "igloo",
-      "hash": "10c33cf2398b"
+      "hash": "8a8286deab16"
     },
     "iguana": {
       "text": "iguana",
-      "hash": "64ef1275fc8b"
+      "hash": "3159e7d8094a"
     },
     "jam": {
       "text": "jam",
-      "hash": "b692b6e5d96f"
+      "hash": "122e7e7609dd"
     },
     "jelly": {
       "text": "jelly",
-      "hash": "087d5ee1ce1e"
+      "hash": "737cb399fae8"
     },
     "kangaroo": {
       "text": "kangaroo",
-      "hash": "e28e5c7ac161"
+      "hash": "bacd57b929db"
     },
     "lamb": {
       "text": "lamb",
-      "hash": "30218ba23dff"
+      "hash": "48be707b65f0"
     },
     "leaves": {
       "text": "leaves",
-      "hash": "7eb6718846ab"
+      "hash": "df660a030f18"
     },
     "lollipop": {
       "text": "lollipop",
-      "hash": "a2d4b4819f0c"
+      "hash": "68a1a26e5c87"
     },
     "monster": {
       "text": "monster",
-      "hash": "5ec6bdfd9c97"
+      "hash": "0a2691b19523"
     },
     "mushroom": {
       "text": "mushroom",
-      "hash": "9b7bbc0c8893"
+      "hash": "98ff1e77ded5"
     },
     "nap": {
       "text": "nap",
-      "hash": "13932069b3e1"
+      "hash": "f4ce75b9cea4"
     },
     "nine": {
       "text": "nine",
-      "hash": "e598d0dbb99d"
+      "hash": "efd27feea2a1"
     },
     "ninja": {
       "text": "ninja",
-      "hash": "fd661cf23d6c"
+      "hash": "5c9a468dd050"
     },
     "one": {
       "text": "one",
-      "hash": "c33eed169c61"
+      "hash": "72a6b0e777f6"
     },
     "ostrich": {
       "text": "ostrich",
-      "hash": "7f0db168a9a3"
+      "hash": "af77f1e5ebaf"
     },
     "pear": {
       "text": "pear",
-      "hash": "7843e09b2dda"
+      "hash": "969c5f67948e"
     },
     "parrot": {
       "text": "parrot",
-      "hash": "f0b5fff4b8bc"
+      "hash": "dbab7bc43638"
     },
     "pirate": {
       "text": "pirate",
-      "hash": "97212ea202d7"
+      "hash": "cdaeab963614"
     },
     "popcorn": {
       "text": "popcorn",
-      "hash": "82a9710373db"
+      "hash": "497ee2ce322a"
     },
     "potato": {
       "text": "potato",
-      "hash": "348339cde7de"
+      "hash": "7510bf3c5312"
     },
     "princess": {
       "text": "princess",
-      "hash": "1412e3059019"
+      "hash": "aadd8597bb58"
     },
     "quack": {
       "text": "quack",
-      "hash": "ee58069b111a"
+      "hash": "6489af15dea6"
     },
     "quiet": {
       "text": "quiet",
-      "hash": "2378bc6d0c00"
+      "hash": "e9e5073c4f10"
     },
     "racket": {
       "text": "racket",
-      "hash": "e89af2443691"
+      "hash": "3cb798bcb564"
     },
     "rag": {
       "text": "rag",
-      "hash": "72e53d53acd8"
+      "hash": "555d34674138"
     },
     "rectangle": {
       "text": "rectangle",
-      "hash": "8c68c98077d2"
+      "hash": "588c75390f93"
     },
     "sad": {
       "text": "sad",
-      "hash": "0d1aabe60512"
+      "hash": "5cefb104212e"
     },
     "seven": {
       "text": "seven",
-      "hash": "1a5936a0400d"
+      "hash": "3623c3fe3503"
     },
     "snail": {
       "text": "snail",
-      "hash": "7fb28f5d6125"
+      "hash": "f8d2f5a0ee71"
     },
     "spider": {
       "text": "spider",
-      "hash": "93f350e3a68a"
+      "hash": "d81911925724"
     },
     "square": {
       "text": "square",
-      "hash": "7c0198c3ce8c"
+      "hash": "3ed321078cee"
     },
     "superhero": {
       "text": "superhero",
-      "hash": "b29a598c73ce"
+      "hash": "36b39308bc74"
     },
     "ten": {
       "text": "ten",
-      "hash": "58ad7ada3e11"
+      "hash": "58c089e5dc0a"
     },
     "tennis": {
       "text": "tennis",
-      "hash": "7a699ee49d05"
+      "hash": "b1d9bfe32b1b"
     },
     "tent": {
       "text": "tent",
-      "hash": "8e874078b46c"
+      "hash": "9cbcc53d6090"
     },
     "three": {
       "text": "three",
-      "hash": "de017614dd9c"
+      "hash": "011064841b69"
     },
     "tired": {
       "text": "tired",
-      "hash": "481265245514"
+      "hash": "8b01e1be23cb"
     },
     "tomato": {
       "text": "tomato",
-      "hash": "5e601d996d03"
+      "hash": "c7d918540eb9"
     },
     "triangle": {
       "text": "triangle",
-      "hash": "e14ef145a739"
+      "hash": "29af8dde6ef7"
     },
     "twelve": {
       "text": "twelve",
-      "hash": "ec57c7ecd6e2"
+      "hash": "26792fc29051"
     },
     "two": {
       "text": "two",
-      "hash": "12ac4573326f"
+      "hash": "28186b9ce872"
     },
     "vampire": {
       "text": "vampire",
-      "hash": "1b19e484714a"
+      "hash": "adff0a1761db"
     },
     "vet": {
       "text": "vet",
@@ -1197,31 +1197,31 @@
     },
     "wake-up": {
       "text": "wake up",
-      "hash": "b52233f44918"
+      "hash": "e08aaefa365a"
     },
     "wash": {
       "text": "wash",
-      "hash": "ba2e149a2267"
+      "hash": "e5cef5a98b7c"
     },
     "watch": {
       "text": "watch",
-      "hash": "023de03f7252"
+      "hash": "2e789c6f0a84"
     },
     "witch": {
       "text": "witch",
-      "hash": "0645a6949189"
+      "hash": "7104730ab5f6"
     },
     "yeti": {
       "text": "yeti",
-      "hash": "d25968e1af78"
+      "hash": "7f8adda37734"
     },
     "zip": {
       "text": "zip",
-      "hash": "81eb8aa1d2c5"
+      "hash": "f6c53257122d"
     },
     "zombie": {
       "text": "zombie",
-      "hash": "2cd682f30e23"
+      "hash": "9fc617e31918"
     },
     "the-ant-likes-apples": {
       "text": "The ant likes apples",
@@ -1513,99 +1513,99 @@
     },
     "ambulance": {
       "text": "ambulance",
-      "hash": "8e3b30667d92"
+      "hash": "1dccfe8b6bb1"
     },
     "avocado": {
       "text": "avocado",
-      "hash": "dd29848abc0c"
+      "hash": "ceffc95b65db"
     },
     "envelope": {
       "text": "envelope",
-      "hash": "7691d5430129"
+      "hash": "0cae8358fd82"
     },
     "fix": {
       "text": "fix",
-      "hash": "799cd902d1d0"
+      "hash": "dbe4fb54d86a"
     },
     "ill": {
       "text": "ill",
-      "hash": "234f5a8b05ce"
+      "hash": "cfb7b121817e"
     },
     "iron": {
       "text": "iron",
-      "hash": "9b9a4e45f6b9"
+      "hash": "46cced50da33"
     },
     "jug": {
       "text": "jug",
-      "hash": "6be533f6ee57"
+      "hash": "504fab20802b"
     },
     "jewel": {
       "text": "jewel",
-      "hash": "226d53b609f5"
+      "hash": "c6ac3a5d3736"
     },
     "kiwi": {
       "text": "kiwi",
-      "hash": "e41d990fd51e"
+      "hash": "115f256a21a7"
     },
     "karate": {
       "text": "karate",
-      "hash": "5894f6b7d7ee"
+      "hash": "5c845c2ae3ed"
     },
     "kettle": {
       "text": "kettle",
-      "hash": "853614b31353"
+      "hash": "3aea3f47e5bc"
     },
     "mix": {
       "text": "mix",
-      "hash": "63bb54078099"
+      "hash": "cf637d6eaf8c"
     },
     "noodles": {
       "text": "noodles",
-      "hash": "70ed9e09b319"
+      "hash": "522a3e5663f7"
     },
     "olive": {
       "text": "olive",
-      "hash": "fccf6526b34c"
+      "hash": "ec274e8c8a05"
     },
     "otter": {
       "text": "otter",
-      "hash": "a1b0f7080ecf"
+      "hash": "c9a683f60bc4"
     },
     "oven": {
       "text": "oven",
-      "hash": "a03eb09fd5b6"
+      "hash": "4fb05bd8cad7"
     },
     "quail": {
       "text": "quail",
-      "hash": "4ac99b6ec37f"
+      "hash": "873ef7a559b9"
     },
     "saxophone": {
       "text": "saxophone",
-      "hash": "bf0ee8711b75"
+      "hash": "3464ba448b3e"
     },
     "taxi": {
       "text": "taxi",
-      "hash": "d6ab71a7fd68"
+      "hash": "3fc2e0e18c36"
     },
     "unlock": {
       "text": "unlock",
-      "hash": "f85b0ce071a1"
+      "hash": "e40524e9f41f"
     },
     "uniform": {
       "text": "uniform",
-      "hash": "a347d8e2dee3"
+      "hash": "423e4c260a5e"
     },
     "unicycle": {
       "text": "unicycle",
-      "hash": "f61b817091e6"
+      "hash": "7e34e3545a14"
     },
     "upstairs": {
       "text": "upstairs",
-      "hash": "fbf617bd6c90"
+      "hash": "8dc65e65e9d7"
     },
     "volleyball": {
       "text": "volleyball",
-      "hash": "cf5a179996a0"
+      "hash": "1741e1c944d4"
     },
     "vest": {
       "text": "vest",
@@ -1613,23 +1613,23 @@
     },
     "yoga": {
       "text": "yoga",
-      "hash": "509fc8144bbf"
+      "hash": "5c61214439ea"
     },
     "yummy": {
       "text": "yummy",
-      "hash": "d9e6d756a612"
+      "hash": "16b62a66b44f"
     },
     "yolk": {
       "text": "yolk",
-      "hash": "ce985f6d6fb4"
+      "hash": "1a63e6e0ec79"
     },
     "zoom": {
       "text": "zoom",
-      "hash": "06564ba69d9d"
+      "hash": "3e87109e6ad9"
     },
     "zucchini": {
       "text": "zucchini",
-      "hash": "019a7be9340f"
+      "hash": "794a79bbd687"
     },
     "this-is-a-horse": {
       "text": "This is a horse",

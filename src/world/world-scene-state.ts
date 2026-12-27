@@ -69,6 +69,7 @@ export class WorldSceneState {
   /** Paused by the test hook's full-screen run, not by a dialog or the map. */
   pausedForHook = false;
   behindPage = false;
+  stillBehindPage = false;
   joystick: JoystickVector = { x: 0, y: 0 };
   onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
   onJump: (() => void) | undefined;

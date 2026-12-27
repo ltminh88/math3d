@@ -10,10 +10,13 @@ export class BackdropFrames {
   /** The very first frame is due at once: the shaders are compiled with it. */
   private sinceDrawn = BACKDROP_EVERY;
 
-  /** Whether the village is drawn in this frame: always in full view, every third time behind a page. */
-  due(behindPage: boolean): boolean {
+  /**
+   * Whether the village is drawn in this frame: always in full view, every third time behind a
+   * page, and there only when somebody asks for a picture once it stands still.
+   */
+  due(behindPage: boolean, still = false): boolean {
     this.sinceDrawn += 1;
-    if (behindPage && this.sinceDrawn < BACKDROP_EVERY) return false;
+    if (behindPage && (still || this.sinceDrawn < BACKDROP_EVERY)) return false;
     this.sinceDrawn = 0;
     return true;
   }

@@ -70,6 +70,7 @@ export type WorldFrameState = PlayerControlState &
     readonly paused: boolean;
     readonly pausedForHook: boolean;
     readonly behindPage: boolean;
+    readonly stillBehindPage: boolean;
     time: number;
     onFrame: ((nearMilo: boolean, crossedBridge: boolean, fps: number) => void) | undefined;
     nearMilo(): boolean;
@@ -145,8 +146,9 @@ export class WorldFrameLoop {
     // scene every frame — each software-rendered frame costs seconds on weak
     // hardware, which starves the modal UI (shop-purchase.spec.ts:143 timed out
     // this way). A redraw still happens on demand through the flag: entering
-    // pause, a resize, a context restore, a scene change while paused, or a
-    // parity capture (toDataURL reads black when no render happened in its task).
+    // pause, a resize, a context restore, the page seen again, a scene change
+    // while paused, or a parity capture (toDataURL reads black when no render
+    // happened in its task).
     // Exception: a reward effect that is still playing (a bridge segment dropping
     // in, a spark burst) keeps rendering every frame until it finishes — the
     // child watches it behind the quiz dialog, and the shop never spawns these
@@ -158,7 +160,8 @@ export class WorldFrameLoop {
       this.touchGate.needsFrame(performance.now()),
     );
     // A picture that is owed never waits for its turn behind a page.
-    if (wanted && (owed || this.backdrop.due(world.behindPage && !world.active))) {
+    const behindPage = world.behindPage && !world.active;
+    if (wanted && (owed || this.backdrop.due(behindPage, world.stillBehindPage))) {
       // Only the first frame waits for shaders to compile (first-frame-gate.ts);
       // the picker and play button are DOM and answer at once either way.
       this.firstFrame ??= createFirstFrameGate({

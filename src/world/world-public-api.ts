@@ -24,6 +24,8 @@ export interface WorldPublicApi {
   pausedForHook: boolean;
   /** A page (the English home) lies over the title screen: the village is drawn less often. */
   behindPage: boolean;
+  /** Behind that page the village is one still picture, drawn again only when one is owed. */
+  stillBehindPage: boolean;
   /** Ask the frame loop for one fresh frame (while paused the loop skips its render). */
   requestRedraw(): void;
   /** Lower-cased `KeyboardEvent.key` values currently held. */
@@ -66,6 +68,8 @@ export interface WorldPublicApi {
    */
   registerInteractable(item: Interactable): () => void;
   nearestInteractable(): Interactable | undefined;
+  /** A level owns the renderer, or owned it last: the canvas shows the level's picture. */
+  readonly suspended: boolean;
   /** Stops rendering and input while a level owns the renderer (no-op when suspended). */
   suspend(): void;
   /** Restarts the world loop after `suspend()`. */

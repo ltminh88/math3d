@@ -1,5 +1,40 @@
 # Project changelog
 
+## 2026-12-27 — Which letter is missing?
+
+- LOOK's questions for a missing vowel ("c_t", seven stages) could not be answered: they asked for
+  the first letter of the word, over an empty picture frame, and the speaker said "see tee". They
+  ask "Từ này còn thiếu chữ cái nào?" now, with the word's picture beside it; the speaker says the
+  word, and once the letter is found it goes into its place and the word's meaning is shown.
+- On an iPad the picture over the answers of an English question stood 13 px beside the middle.
+- A practice set none of whose questions could be fetched ended with "Xong rồi!", ten coins and a day
+  of the streak. It ends without counting; a set in which one question came up counts as before.
+
+## 2026-12-27 — English words said cleanly
+
+- Every word, phrase and letter name recorded on its own began with a murmur of a tenth of a
+  second: "eat" sounded like "meet", "fox" like "vox", "leaf" like "belief". The letters A and H
+  were called "eye" and "ich", "What can't a pig do?" was asked as "What can a pig do?", eight
+  sentences with "I read" or "We read" were in the past, and some sentences ended in a hiss, as if
+  one mirror were two. 505 recordings were made again: words are said behind another word now and
+  cut out, and the voice is told the sounds it does not find by itself. Nine words keep their old
+  recording: behind another word their vowel came out wrong, "bed" as "bad" and "vest" as "vast".
+- Length and loudness of a recording say nothing about such faults, so a speech recogniser hears
+  new recordings before they are committed (`tools/english-audio/listen.py`). It took 84 of the 517
+  replaced ones for something else, and 14 of the new ones: 13 of those are other spellings of the
+  same sound ("sea" and "c"), the last is the wide vowel of "ball".
+
+## 2026-12-27 — The village comes back behind the English home
+
+- After a stage the page that lists the stages stood before that stage's own last picture, cut off
+  at its edges, and before a bare colour once the tablet was turned. The village stands there again,
+  as one still picture: it is drawn again when the window changes or a dialog opens, not otherwise.
+- On a slow network a child could press "Tiếng Anh" and then "Chơi": the page came up over a village
+  that went on moving, and the arrow keys walked about behind it. The page stops it now. Over a
+  level its cards did nothing: there the page waits until the level ends.
+- Coming back from another app draws the village once more wherever it is not drawn all the time:
+  behind that page, behind a dialog and behind the map. A browser may drop such a picture meanwhile.
+
 ## 2026-12-27 — The notice on upright phones, and a pattern that fills itself in
 
 - On a phone held upright the notice at the start of a run ("Hôm nay bạn đã chơi phần này nhiều lần
@@ -14,8 +49,8 @@
   the ones column spoke of a carried 1 there cannot be; it names the two digits.
 - In the garden a hint takes only the room of its words on low screens, so that no key is pushed
   below the edge.
-- Behind the English home the 3D village is drawn on one frame of three until a stage is played
-  (after that nothing is drawn there, as before): a tablet shows little more than its edges.
+- Behind the English home the 3D village is drawn on one frame of three until a stage is played: a
+  tablet shows little more than its edges.
 - The settings opened over the English home: "Về màn hình chính", "Đổi người chơi" and a new journey
   left that home standing on the start menu, whose buttons no finger could reach. It gives way now.
 - In a window shared with another app VLM's words touched the floor card of the tower in English,

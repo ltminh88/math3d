@@ -3,6 +3,7 @@
 // its close step (unmount, commit through progress-sync, HUD + announcement).
 import { InteractionController } from '../../core/input/interaction-controller';
 import { PointerInput } from '../../core/input/pointer-input';
+import { watchPageShownAgain } from '../../core/page-shown-again';
 import type { SceneDisposer } from '../../core/scene-disposer';
 import { createTouchFrameGate } from '../../core/touch-frame-gate';
 import { defineStrings } from '../../i18n/i18n';
@@ -169,13 +170,10 @@ export function createLevelHostPorts(world: WorldPublicApi): LevelHostPorts {
     },
     watchRedraw(onRedraw) {
       const canvas = world.renderer.domElement;
-      const onVisible = () => {
-        if (document.visibilityState === 'visible') onRedraw();
-      };
-      document.addEventListener('visibilitychange', onVisible);
+      const stopPageWatch = watchPageShownAgain(onRedraw);
       canvas.addEventListener('webglcontextrestored', onRedraw);
       return () => {
-        document.removeEventListener('visibilitychange', onVisible);
+        stopPageWatch();
         canvas.removeEventListener('webglcontextrestored', onRedraw);
       };
     },

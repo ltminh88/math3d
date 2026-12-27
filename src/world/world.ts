@@ -4,6 +4,7 @@
 // modules (controller, camera rig, input, ambient animation).
 import type { Mesh, Vector3 } from 'three';
 import { attachContextLossHandler } from '../core/context-loss-handler';
+import { watchPageShownAgain } from '../core/page-shown-again';
 import type { Avatar } from '../save/save-types';
 import { showBridgeSegments } from './bridge-segments';
 import { bridgeWaypoints } from './bridge-waypoints';
@@ -30,6 +31,7 @@ export class World extends WorldSceneState implements WorldPublicApi {
   private readonly suspension = new WorldSuspension();
   private readonly loop = new WorldFrameLoop(this, this.redraw);
   private readonly detachContextLoss: () => void;
+  private readonly stopPageWatch: () => void;
   private readonly observer: ResizeObserver;
   constructor(canvas: HTMLCanvasElement) {
     super(canvas);
@@ -41,6 +43,7 @@ export class World extends WorldSceneState implements WorldPublicApi {
       // The drawing buffer is blank after a restore, so draw one fresh frame.
       onRestored: () => this.redraw.request(),
     });
+    this.stopPageWatch = watchPageShownAgain(() => this.redraw.request());
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(container);
     this.resize();
@@ -170,6 +173,7 @@ export class World extends WorldSceneState implements WorldPublicApi {
     this.loop.stop();
     this.observer.disconnect();
     this.detachContextLoss();
+    this.stopPageWatch();
     this.timer.dispose();
     this.renderer.dispose();
   }
