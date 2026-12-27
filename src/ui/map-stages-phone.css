@@ -8,8 +8,9 @@
    same screens. */
 @media (max-width: 700px) and (orientation: portrait),
   (max-height: 480px) and (min-width: 720px) and (orientation: landscape) {
-  /* The map is fitted above the lower half of the screen (`computeWorldMapView`). On a low phone
-     that half shows one stage or none: there the panel covers the foot of the map. */
+  /* The map is fitted into the upper 62% of the screen (`computeWorldMapView`); on a phone its width
+     ends it before that, so the panel may take the lower half. On a low phone that half shows one
+     stage or none: there the panel covers the foot of the map. */
   #world-map .map-panel:has(.map-gate) {
     height: max(50dvh - 16px, 356px);
     gap: 8px;
@@ -118,6 +119,22 @@
   }
   #world-map .map-panel:has(.map-gate) .map-replay-stage small {
     font-size: 13px;
+  }
+}
+
+/* A window beside another app is wide for its height: there the map does reach down to its 62%, and
+   the names of its lowest places a little further. The panel starts below them, with less air. */
+@media (min-width: 500px) and (max-width: 700px) and (orientation: portrait) and (
+    min-aspect-ratio: 3 / 5
+  ) {
+  #world-map .map-panel:has(.map-gate) {
+    height: max(41.5dvh, 278px);
+    padding: 8px;
+    gap: 6px;
+  }
+  #world-map .map-panel:has(.map-gate) .map-detail {
+    padding: 8px;
+    gap: 4px 8px;
   }
 }
 

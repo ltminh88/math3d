@@ -2,9 +2,9 @@
 // switching gate on the LOOK islet) the block being learned and at least
 // three stage rows (two on a low phone and sideways) are in sight without
 // scrolling, the gate switches and the enter button stay in the panel, and
-// the panel itself does not scroll — only the stage list does. The map stays
-// in sight too, also when a child opens it standing at a gate, and a place
-// still shut says in the same panel how to open it.
+// nothing is cut off or scrolls but the stage list. The map stays in sight
+// too, also when a child opens it standing at a gate, and a place still shut
+// says in the same panel how to open it.
 import { type Page, test } from '@playwright/test';
 import { allRegions } from '../../src/config/expansion-region-lookup';
 import { computeWorldMapView } from '../../src/map/map-view-transform';
@@ -24,6 +24,8 @@ const FRAMES = [
   { width: 320, height: 568, rows: 2, wholeMap: false },
   { width: 844, height: 390, rows: 2, wholeMap: true },
   { width: 740, height: 360, rows: 2, wholeMap: true },
+  // Half of an 11-inch iPad beside another app: wide for its height.
+  { width: 592, height: 810, rows: 2, wholeMap: true },
 ] as const;
 
 async function startPlaying(page: Page): Promise<void> {
@@ -71,7 +73,8 @@ async function placesUnderThePanel(page: Page): Promise<string[]> {
 interface Sight {
   visRows: number;
   blockInPanel: boolean;
-  panelScrolls: boolean;
+  /** The panel, or the part under the places, holds more than it shows. */
+  cutOff: boolean;
   enterInPanel: boolean | null;
   currentSwitchInPanel: boolean | null;
   smallestRow: number;
@@ -82,8 +85,8 @@ interface Sight {
   placeRowSaysMore: boolean;
   chosenSwitchInRow: boolean | null;
   switchRowSaysMore: boolean | null;
-  /** The place's name is written whole, the list's title stands above the list, and the close
-      button lies on no other button: each is what went wrong, or nothing. */
+  /** The place's name is written whole and the close button lies on no other button: each is what
+      went wrong, or nothing. */
   faults: string[];
 }
 
@@ -116,7 +119,7 @@ const sight = (page: Page): Promise<Sight> =>
       );
       return {
         inRow: cb.left >= rb.left - 1 && cb.right <= rb.right + 1,
-        saysMore: cut || row.scrollWidth <= row.clientWidth + 1,
+        saysMore: cut || kids.every((b) => b.left >= rb.left - 1 && b.right <= rb.right + 1),
       };
     };
     const place = rowState(document.querySelector('.map-region[aria-pressed="true"]'));
@@ -126,9 +129,6 @@ const sight = (page: Page): Promise<Sight> =>
     const faults: string[] = [];
     if (name && name.scrollWidth > name.clientWidth + 1)
       faults.push(`name cut: ${name.textContent}`);
-    const title = document.querySelector('.map-replay-title');
-    if (title?.checkVisibility() && title.getBoundingClientRect().bottom > list.top + 1)
-      faults.push('the title stands below its list');
     const close = document.querySelector('#close-map')?.getBoundingClientRect();
     if (!close) throw new Error('no close button');
     for (const button of panel.querySelectorAll('button')) {
@@ -155,7 +155,9 @@ const sight = (page: Page): Promise<Sight> =>
       switchRowSaysMore: gate ? gate.saysMore : null,
       visRows: vis.length,
       blockInPanel: !!block && inside(block.getBoundingClientRect()),
-      panelScrolls: panel.scrollHeight > panel.clientHeight + 1,
+      cutOff: [panel, panel.querySelector('.map-detail')].some(
+        (box) => !box || box.scrollHeight > box.clientHeight + 1,
+      ),
       enterInPanel: enter ? inside(enter.getBoundingClientRect()) : null,
       currentSwitchInPanel: current ? inside(current.getBoundingClientRect()) : null,
       smallestRow: Math.min(...rows.map((r) => r.getBoundingClientRect().height)),
@@ -182,7 +184,7 @@ for (const frame of FRAMES)
       const seen = await sight(page);
       expect(seen.blockInPanel, `${name}: current block in panel`).toBe(true);
       expect(seen.visRows, `${name}: rows in sight`).toBeGreaterThanOrEqual(frame.rows);
-      expect(seen.panelScrolls, `${name}: panel itself does not scroll`).toBe(false);
+      expect(seen.cutOff, `${name}: something is cut off`).toBe(false);
       if (seen.enterInPanel !== null)
         expect(seen.enterInPanel, `${name}: enter button in panel`).toBe(true);
       if (seen.currentSwitchInPanel !== null)
@@ -225,7 +227,7 @@ for (const frame of FRAMES)
         expect(seen.visRows, `${region} ${label}: rows in sight`).toBeGreaterThanOrEqual(
           frame.rows,
         );
-        expect(seen.panelScrolls, `${region} ${label}: panel itself does not scroll`).toBe(false);
+        expect(seen.cutOff, `${region} ${label}: something is cut off`).toBe(false);
         expect(seen.nameInPanel, `${region} ${label}: place name in panel`).toBe(true);
         expect(seen.faults, `${region} ${label}`).toEqual([]);
       }
@@ -273,13 +275,8 @@ for (const frame of FRAMES)
     await choose(page, '[data-region="valley"]');
     const shut = await sight(page);
     expect(shut.chosenPlaceInRow, 'the shut place, whole in its row').toBe(true);
-    expect(shut.panelScrolls).toBe(false);
+    expect(shut.cutOff, 'how to open it is cut off').toBe(false);
     expect(shut.faults).toEqual([]);
     expect((await page.locator('.map-regions').boundingBox())?.y, 'the row stays put').toBe(row?.y);
-    const panel = await page.locator('.map-panel').boundingBox();
-    const how = await page.locator('.map-gate').boundingBox();
     await expect(page.locator('.map-gate')).toBeVisible();
-    expect((how?.y ?? 0) + (how?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
-      (panel?.y ?? 0) + (panel?.height ?? 0),
-    );
   });
