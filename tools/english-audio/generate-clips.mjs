@@ -24,41 +24,12 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LEAD_IN, LETTER_NAMES, saidAs } from './said-aloud.mjs';
 
 export const VOICE = 'af_heart';
 export const SPEED = 0.9;
 export const SAMPLE_RATE = 24000;
 export const AUDIO_URL_PREFIX = '/english-audio';
-
-/** Letter name spellings: the TTS must hear "bee", never a bare "b". */
-export const LETTER_NAMES = {
-  a: 'ay',
-  b: 'bee',
-  c: 'cee',
-  d: 'dee',
-  e: 'ee',
-  f: 'ef',
-  g: 'gee',
-  h: 'aych',
-  i: 'eye',
-  j: 'jay',
-  k: 'kay',
-  l: 'el',
-  m: 'em',
-  n: 'en',
-  o: 'oh',
-  p: 'pee',
-  q: 'cue',
-  r: 'ar',
-  s: 'ess',
-  t: 'tee',
-  u: 'you',
-  v: 'vee',
-  w: 'double-you',
-  x: 'ex',
-  y: 'why',
-  z: 'zee',
-};
 
 /** The fixed step-1 seed list (12 words + 5 letters + 4 sentences). */
 export const SEED_TEXTS = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url), 'utf8'));
@@ -72,18 +43,18 @@ export function clipIdFor(item) {
     .replace(/^-+|-+$/g, '');
 }
 
-/** What Kokoro hears: words get a trailing period (bare short inputs glitch),
+/** The text to say: words get a trailing period (bare short inputs glitch),
  * letters are spelled phonetically, sentences keep their punctuation. */
 export function ttsTextFor(item) {
   if (item.kind === 'letter') return `${LETTER_NAMES[item.text]}.`;
   return /[.!?]$/.test(item.text) ? item.text : `${item.text}.`;
 }
 
-/** Short stable hash of the TTS input, voice and speed; changing any of the
- * three changes the hash, so a voice/speed change regenerates the clip. */
+/** Short stable hash of what the voice is given, the voice and the speed;
+ * changing any of the three changes the hash and regenerates the clip. */
 export function textHash(ttsText, voice = VOICE, speed = SPEED) {
   return createHash('sha256')
-    .update(`${voice}|${speed}|${ttsText}`, 'utf8')
+    .update(`${voice}|${speed}|${saidAs(ttsText)}`, 'utf8')
     .digest('hex')
     .slice(0, 12);
 }
@@ -387,7 +358,7 @@ function main() {
     writeFileSync(
       ttsInput,
       JSON.stringify(
-        toGenerate.map((p) => ({ id: p.id, tts: ttsTextFor(p) })),
+        toGenerate.map((p) => ({ id: p.id, tts: saidAs(ttsTextFor(p)) })),
         null,
         2,
       ),
@@ -399,12 +370,16 @@ function main() {
       ttsInput,
       '--out',
       wavDir,
+      '--lead-in',
+      LEAD_IN,
     ]);
 
-    // 2. RMS-normalise the WAVs (per-file -20 dBFS), then convert each to MP3.
+    // 2. RMS-normalise the WAVs (per-file -20 dBFS), then convert each to MP3. Without `-f` the
+    // tool keeps a file left by an earlier round, and the new clip would hold the old recording.
     const wavs = toGenerate.map((p) => join(wavDir, `${p.id}.wav`));
     run(join(venv, 'bin', 'ffmpeg-normalize'), [
       ...wavs,
+      '-f',
       '-nt',
       'rms',
       '-t',
