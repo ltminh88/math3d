@@ -26,7 +26,7 @@ const define = (defineFn: typeof defineStrings) =>
     en: {
       title: 'English Island',
       intro:
-        'The island is open! Every right answer is a step on the island. {count} answers and you walk all the way around.',
+        'The island is open! Every right answer is a step. {count} steps take you all the way around.',
       stageName: 'Stage {n}/{total} · Letters {block}',
       doneTitle: 'You walked all the way around the island!',
       doneLine: 'You listened, looked and picked the right English words. Well done!',

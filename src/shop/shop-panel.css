@@ -169,17 +169,17 @@
 /* Shop Phase 2 (S5): one round coin per currency — gold T, teal E. Kept last so the
  * higher-specificity coin rules do not trip noDescendingSpecificity on the svg rules above. */
 .shop-wallet .coin-t svg {
-  color: var(--gold-deep);
+  color: #5c4512;
   fill: var(--gold);
 }
 
 .shop-wallet .coin-e svg {
-  color: #0e7490;
+  color: #0b5f77;
   fill: #a5f3fc;
 }
 
 .shop-price .coin-e svg {
-  color: #0e7490;
+  color: #0b5f77;
   fill: #a5f3fc;
 }
 

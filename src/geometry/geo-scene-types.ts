@@ -64,7 +64,8 @@ export type SceneBody =
    * `platform` (R254) is a flat platform scale for kg estimates: the object
    * sits on a base, no beam, pans or weights — a beam balance cannot weigh
    * a 5 kg watermelon. `dial` gives that platform a face from 0 to `max` kg
-   * whose needle stands at `kg`, for a child to read. */
+   * whose needle stands at `kg`, for a child to read. `pair` (scene-as-told.ts): the two
+   * things on the pan are different ones. */
   | {
       readonly kind: 'balance';
       readonly item: string;
@@ -72,6 +73,7 @@ export type SceneBody =
       readonly weights: readonly number[];
       readonly platform?: boolean;
       readonly dial?: { readonly kg: number; readonly max: number };
+      readonly pair?: boolean;
     }
   /** Jug of `capacity` ml split in `marks` equal marks; water up to `level` marks.
    * `hideCapacity` (R254) draws the vessel without its capacity label, for
@@ -101,7 +103,8 @@ export type SceneBody =
       readonly sides: readonly number[];
       readonly hidden: readonly number[];
     }
-  /** Rectangle (square when equal); optional corner square cut, gate, wall side (unit `unit`). */
+  /** Rectangle (square when equal); optional corner square cut, gate, wall side (unit `unit`).
+   * `paper` and `path` (scene-as-told.ts): a sheet of that colour; the gate is only a path. */
   | {
       readonly kind: 'rect';
       readonly width: number;
@@ -112,6 +115,8 @@ export type SceneBody =
       readonly cut?: number;
       readonly gate?: number;
       readonly wall?: boolean;
+      readonly paper?: 'red';
+      readonly path?: boolean;
     }
   /** Shapes made of 1 cm² cells (grid units); each group is drawn in its own grid. */
   | {

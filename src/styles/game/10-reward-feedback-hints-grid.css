@@ -43,10 +43,10 @@
   display: none;
 }
 .success {
-  color: #378455;
+  color: #2a6d44;
 }
 .gentle {
-  color: #976436;
+  color: #82522a;
 }
 .quiz-footer {
   display: flex;
@@ -70,7 +70,7 @@
   margin: 0 0 10px;
   font-size: 14px;
   line-height: 1.5;
-  color: #8a7346;
+  color: #6f5a2e;
 }
 .stone-groups {
   display: flex;
@@ -136,7 +136,7 @@
 }
 .multiplication-grid small {
   width: 12px;
-  color: #5a9262;
+  color: #3f7248;
 }
 .settings-row {
   display: flex;

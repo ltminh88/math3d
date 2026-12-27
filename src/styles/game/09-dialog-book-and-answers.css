@@ -111,18 +111,18 @@ dialog h2 {
   letter-spacing: 1px;
 }
 .equation > span {
-  color: #6a8f72;
+  color: #4d7358;
 }
 .equation .stone-symbol {
   font-size: 38px;
-  color: #b6ac8e;
+  color: #7d7250;
 }
 .equation small {
   font-family: var(--font);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 0;
-  color: #8b957b;
+  color: var(--muted);
 }
 .answers {
   display: grid;
@@ -157,7 +157,7 @@ dialog h2 {
   font-size: 9px;
   border: 0;
   background: #dfe6d4;
-  color: #74826c;
+  color: var(--muted);
 }
 .answer.correct {
   background: #daefd1;
@@ -168,7 +168,7 @@ dialog h2 {
 .answer.incorrect {
   background: #f9e5d6;
   border-color: #e1ad82;
-  color: #a27350;
+  color: #85552f;
   animation: shake 0.35s;
 }
 @keyframes shake {

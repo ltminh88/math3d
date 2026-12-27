@@ -74,7 +74,7 @@
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: 22px;
-  color: #9c5a3c;
+  color: #7d4329;
 }
 .workshop-card-host {
   margin-top: 10px;
@@ -91,7 +91,7 @@
   font-weight: 900;
   letter-spacing: normal;
 }
-.workshop-panel .kit-step-card .kit-pad__key--ok {
+.workshop-panel .kit-step-card :is(.kit-pad__key--ok, [class*="__done"]) {
   background: var(--ink);
   color: #fffbea;
 }

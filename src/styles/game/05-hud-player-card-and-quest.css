@@ -208,7 +208,7 @@
   place-items: center;
   border-radius: 9px;
   background: #eee9d88c;
-  color: #9e9e83;
+  color: var(--muted-2);
   font-size: 12px;
   font-weight: 800;
 }
@@ -222,11 +222,11 @@
 /* Shop Phase 2 (S5): one round coin per currency — gold T, teal E. Kept last so the
  * higher-specificity coin rules do not trip noDescendingSpecificity on the svg rules above. */
 .wallet .coin-t svg {
-  color: var(--gold-deep);
+  color: #5c4512;
   fill: var(--gold);
 }
 .wallet .coin-e svg {
-  color: #0e7490;
+  color: #0b5f77;
   fill: #a5f3fc;
 }
 .wallet .coin-sep {

@@ -19,6 +19,8 @@ export const ARITHMETIC_HINT_STRINGS = {
     planColumnDigitAdd: 'Tổng từ 10 trở lên thì viết chữ số cuối của tổng, còn 1 nhớ sang trái.',
     lookColumnDigitSub:
       'Chỉ tính ở hàng này. Nếu có ba số, số 1 ở giữa là 1 đã cho hàng bên phải vay.',
+    lookOnesDigitSub:
+      'Chỉ tính ở hàng này. Nếu đã vay, số trên đã thêm một chục rồi, cứ thế trừ nhé.',
     planColumnDigitSub: 'Lấy số trên trừ số dưới, rồi viết kết quả thẳng hàng này nhé.',
     planColumnDigitSubLent: 'Trừ phần đã cho vay trước, rồi trừ tiếp số cuối nhé.',
     lookMentalRound: 'Số tròn chục, tròn trăm thì tính theo chục, theo trăm như số bé nhé.',
@@ -104,6 +106,7 @@ export const ARITHMETIC_HINT_STRINGS = {
     lookOnesDigitAdd: 'Only this column: add the two ones digits. Nothing has been carried yet.',
     planColumnDigitAdd: 'If the total is 10 or more, write its last digit and carry 1 left.',
     lookColumnDigitSub: 'Only this column. With three numbers, the middle 1 was lent to the right.',
+    lookOnesDigitSub: 'Only this column. If you borrowed, the top number already has ten more.',
     planColumnDigitSub:
       'Take the bottom number from the top one, then write the result in this column.',
     planColumnDigitSubLent: 'Take away what you lent first, then the last number.',

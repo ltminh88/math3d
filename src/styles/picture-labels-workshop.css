@@ -64,6 +64,10 @@
 :is(.level-layer, #dialog-content) .workshop-thermometers svg .ws-unit-label {
   transform: translate(var(--grow), calc(var(--grow) * -0.8));
 }
+/* The "?" of a tube to estimate stands where the red column would, as wide as the tube allows. */
+:is(.level-layer, #dialog-content) svg .ws-label.ws-asked {
+  font-size: 24px;
+}
 :is(.level-layer, #dialog-content) .workshop-balance svg .ws-balance-caption {
   font-size: max(14px, min(var(--readable, 0px), 18px));
   transform: translateX(calc(var(--grow) * 2));

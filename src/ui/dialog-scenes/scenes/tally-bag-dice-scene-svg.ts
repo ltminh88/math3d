@@ -117,23 +117,28 @@ function renderBag(scene: BagScene): SVGElement {
   return svg;
 }
 
+const DIE = 90;
+/** Half of a die's outline: without this room the edge of the picture cut it off. */
+const EDGE = 1.5;
+
 function renderDie(x: number, face: number, hidden: boolean): SVGElement[] {
   const parts: SVGElement[] = [
     svgEl('rect', {
       x,
-      y: 0,
-      width: 90,
-      height: 90,
+      y: EDGE,
+      width: DIE,
+      height: DIE,
       rx: 12,
       class: hidden ? 'ds-die-hidden' : 'ds-die',
     }),
   ];
   if (hidden) {
-    parts.push(dsLabel(x + 45, 45, '?'));
+    parts.push(dsLabel(x + DIE / 2, EDGE + DIE / 2, '?'));
     return parts;
   }
   for (const [gx, gy] of PIPS[face] ?? []) {
-    parts.push(svgEl('circle', { cx: x + 16 + gx * 29, cy: 16 + gy * 29, r: 7, class: 'ds-pip' }));
+    const [cx, cy] = [x + 16 + gx * 29, EDGE + 16 + gy * 29];
+    parts.push(svgEl('circle', { cx, cy, r: 7, class: 'ds-pip' }));
   }
   return parts;
 }
@@ -142,9 +147,9 @@ function renderDice(scene: DiceScene): SVGElement {
   const faces: { face: number; hidden: boolean }[] = [{ face: scene.up, hidden: false }];
   if (scene.other !== undefined) faces.push({ face: scene.other, hidden: false });
   for (const face of scene.hidden ?? []) faces.push({ face, hidden: true });
-  const svg = sceneRoot(faces.length * 102 - 12, 90, 'Xúc xắc');
+  const svg = sceneRoot(faces.length * 102 - 12 + 2 * EDGE, DIE + 2 * EDGE, 'Xúc xắc');
   faces.forEach((f, i) => {
-    svg.append(...renderDie(i * 102, f.face, f.hidden));
+    svg.append(...renderDie(EDGE + i * 102, f.face, f.hidden));
   });
   return svg;
 }

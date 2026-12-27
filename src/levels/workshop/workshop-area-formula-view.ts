@@ -19,7 +19,7 @@ export function createAreaFormulaView(scene: GeoScene, ws: WorkshopStrings): HTM
   element.className = 'workshop-area';
   const outline = shapeOutline(scene);
   const svg = svgRoot(outline.width, outline.height, ws('board'));
-  svg.append(outlinePolygon(outline, 'ws-floor'));
+  svg.append(outlinePolygon(outline, 'ws-floor', scene));
   if (scene.kind === 'rect') {
     const [tl, tr, , bl] = outline.corners as Pt[];
     const [x0, y0] = tl as Pt;

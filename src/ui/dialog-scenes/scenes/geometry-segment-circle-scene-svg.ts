@@ -122,12 +122,12 @@ function renderCircle(scene: Circle): SVGElement {
 
 function renderCircleRow(scene: CircleRow): SVGElement {
   const r = 28;
-  const step = 64;
-  const width = 30 + scene.count * step;
-  const svg = sceneRoot(width, 120, 'Hàng hình tròn');
-  const cy = 60;
+  const edge = 6;
+  const cy = edge + r;
+  const svg = sceneRoot(2 * (edge + scene.count * r), 2 * cy, 'Hàng hình tròn');
   for (let i = 0; i < scene.count; i++) {
-    const cx = 30 + step / 2 + i * step;
+    // They touch, as the story says: the row is as long as its diameters together.
+    const cx = edge + r + 2 * r * i;
     svg.append(svgEl('circle', { cx, cy, r, class: 'ds-circle' }));
     if (i === 0) {
       // The length sits inside the circle, just above the radius segment it

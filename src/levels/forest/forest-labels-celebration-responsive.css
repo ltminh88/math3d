@@ -25,7 +25,7 @@
 .forest-chip.tooMany,
 .forest-chip.tooFew {
   background: #f9e5d6;
-  color: #a27350;
+  color: #85552f;
 }
 /* Friends and baskets that stand closer together than a count is wide: forest-count-labels.ts
    measures it. First the sign of a marked count goes above its number, then all get smaller. */

@@ -175,7 +175,9 @@ export function createStepCard(
     const row = list.lastElementChild as HTMLElement | null;
     if (row) revealStep(row, true);
   };
-  view?.addEventListener('resize', onResize);
+  // Listens from its first frame on: before it a slow device may still tell of the turn under
+  // the question before, and this one starts at its top.
+  const firstFrame = view?.requestAnimationFrame(() => view.addEventListener('resize', onResize));
   return {
     element,
     currentStep: () => index,
@@ -183,6 +185,7 @@ export function createStepCard(
       if (index < steps.length) finishStep();
     },
     destroy: () => {
+      if (firstFrame) view?.cancelAnimationFrame(firstFrame);
       view?.removeEventListener('resize', onResize);
       const row = list.lastElementChild as HTMLElement | null;
       if (row) forgetStep(row);

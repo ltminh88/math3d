@@ -26,7 +26,7 @@ const define = (defineFn: typeof defineStrings): LookStrings =>
     en: {
       title: 'LOOK Extra Book',
       intro:
-        'Open the LOOK extra book! Every right answer is a beam for the lighthouse — {count} answers and the lesson is done.',
+        'Open the LOOK extra book! Every right answer is a beam of light. {count} answers and the lesson is done.',
       stageName: 'Extra Book · Stage {n}/{total} · {block}',
       doneTitle: 'One extra-book lesson done!',
       doneLine: 'You practised the words from the Look book some more. Well done!',

@@ -71,7 +71,7 @@
 }
 
 .gift-row[data-status="used"] .gift-status {
-  color: var(--leaf);
+  color: #2f6630;
 }
 
 .gift-step {
