@@ -18,6 +18,8 @@ export type Grade1Item = Omit<PracticeItem, 'scene'> & {
   readonly hints: readonly Grade1StepHints[];
   /** The sum it is about, whichever number is missing: "3+4". Such sums are remembered one by one. */
   readonly sum?: string;
+  /** The numbers its picture shows, whatever the things are: "7−2". A run asks them once. */
+  readonly numbers?: string;
   /** Worth meeting now and then, not more: a run asks one of these. */
   readonly rare?: boolean;
 };

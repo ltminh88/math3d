@@ -4,14 +4,20 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import { thingNamedBy } from './countable-things';
 import { sharedGrade1Words } from './grade1-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
+import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
-export const GRADE1_WORD_TABLES = [sharedGrade1Words, numbersToTenWords, withinTenWords] as const;
+export const GRADE1_WORD_TABLES = [
+  sharedGrade1Words,
+  numbersToTenWords,
+  withinTenWords,
+  groupsAndStoriesWords,
+] as const;
 
 export const hasGrade1Words = (key: string): boolean =>
   GRADE1_WORD_TABLES.some((table) => table.has(key));
 
-/** The text of a prompt; `t:<thing>` parameters become the thing's name. No key means no words. */
+/** The text of a prompt; a parameter that stands for a thing becomes its name. No key, no words. */
 export function renderGrade1Prompt({ key, params = {} }: PromptRef): string {
   const shown = Object.fromEntries(
     Object.entries(params).map(([name, value]) => [name, thingNamedBy(value) ?? value]),

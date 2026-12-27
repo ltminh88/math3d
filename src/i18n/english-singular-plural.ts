@@ -34,6 +34,7 @@ const SINGULAR: Readonly<Record<string, string>> = {
   rabbits: 'rabbit',
   butterflies: 'butterfly',
   bees: 'bee',
+  birds: 'bird',
   flowers: 'flower',
   days: 'day',
   months: 'month',

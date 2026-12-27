@@ -97,6 +97,8 @@ function start(ctx: LevelContext): LevelSession {
         // "4 + 3 = ?" has room for larger signs than a sentence.
         const story = card.querySelector('.kit-step-card__story')?.textContent?.trim();
         if (story && !/\p{L}/u.test(story)) card.dataset.sum = story.length > 11 ? 'long' : 'short';
+        // A little story is longer than every other question: phones give it smaller letters.
+        card.toggleAttribute('data-tale', (story?.length ?? 0) > 45);
       },
     },
     words,

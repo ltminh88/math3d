@@ -430,3 +430,26 @@ test('a finger resting on the glass does not stop the other finger counting', as
   await expect.poll(() => numbers(page)).toEqual(['', '', '', '1', '', '']);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 });
+
+test('the recount button never lies over a strewn thing, whatever the seed', async ({ page }) => {
+  await openMath1(page);
+  for (const seed of [1, 7, 42, 1234, 98765]) {
+    await show(page, {
+      kind: 'g1-things-to-count',
+      thing: 'apple',
+      count: 10,
+      layout: 'strewn',
+      seed,
+    });
+    await things(page).first().click();
+    const button = await page.locator('.math1-panel .g1-recount__ground').boundingBox();
+    if (!button) throw new Error('no recount button');
+    for (const ground of await grounds(page)) {
+      const overlapX =
+        Math.min(ground.x + ground.width, button.x + button.width) - Math.max(ground.x, button.x);
+      const overlapY =
+        Math.min(ground.y + ground.height, button.y + button.height) - Math.max(ground.y, button.y);
+      expect(Math.min(overlapX, overlapY), `seed ${seed}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
