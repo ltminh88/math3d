@@ -13,7 +13,7 @@
   --g1-key: 68px;
   --g1-keys: 6;
   position: absolute;
-  top: clamp(132px, calc(100% - 900px), 430px);
+  top: clamp(132px, calc(100% - 800px), 430px);
   right: 16px;
   bottom: max(16px, env(safe-area-inset-bottom));
   left: 16px;
@@ -37,7 +37,7 @@
   }
 }
 /* A question in words alone is as high as it needs to be (phones have rows of their own). */
-@media (min-width: 701px) and (max-aspect-ratio: 899 / 1000) {
+@media (min-width: 701px) and (max-aspect-ratio: 21 / 20) {
   .level-layer .math1-panel:not(:has(> .numberfort-scene > svg)) {
     top: auto;
     max-height: calc(100% - 148px);
@@ -45,10 +45,8 @@
   }
 }
 
-/* Wider than high, or nearly as wide: the picture and what is asked at the left, the answers at the
-   right. In an iPad's window beside another app (795 x 834) a number pad under the picture left it
-   so little height that the things to touch were 37 px. */
-@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 9 / 10) {
+/* Wider than high: the picture and what is asked at the left, the answers at the right. */
+@media (min-aspect-ratio: 21 / 20) {
   .level-layer .math1-panel {
     --g1-letters: 26px;
     --g1-key: 62px;
@@ -65,7 +63,6 @@
       "story ask said" minmax(56px, auto)
       "hint next next" minmax(106px, auto) / minmax(0, 1.9fr) auto minmax(0, 1fr);
     column-gap: 26px;
-    row-gap: 8px;
 
     & .kit-step-card__steps {
       align-self: center;
@@ -83,15 +80,6 @@
     & > .numberfort-next {
       grid-area: next;
     }
-  }
-}
-
-/* Nearly as wide as high: room for number keys as large as on an upright tablet. */
-@media (min-width: 701px) and (min-height: 780px) and (min-aspect-ratio: 9 / 10) and (
-    max-aspect-ratio: 21 / 20
-  ) {
-  .level-layer .math1-panel {
-    --g1-key: 68px;
   }
 }
 
@@ -121,18 +109,15 @@
 /* Low windows of a computer or beside another app: smaller keys instead of a card that scrolls. */
 @media (min-aspect-ratio: 21 / 20) and (max-height: 700px) {
   .level-layer .math1-panel {
-    --g1-letters: 21px;
-    --g1-digits: 28px;
-    --g1-answer: 54px;
-    --g1-key: 44px;
+    --g1-letters: 23px;
+    --g1-digits: 30px;
+    --g1-answer: 62px;
+    --g1-key: 46px;
     --g1-tile-height: 56px;
     --g1-hint: 18px;
     row-gap: 8px;
-    padding-block: 6px 8px;
-    grid-template-rows: min-content minmax(min-content, 1fr) minmax(36px, auto) minmax(48px, auto);
-    & > .numberfort-scene > svg {
-      max-height: 34vh;
-    }
+    padding-block: 8px 10px;
+    grid-template-rows: min-content minmax(min-content, 1fr) minmax(48px, auto) minmax(76px, auto);
   }
 }
 @media (min-aspect-ratio: 21 / 20) and (max-height: 600px) {
