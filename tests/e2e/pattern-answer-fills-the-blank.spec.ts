@@ -22,6 +22,7 @@ async function typeAnswer(page: import('@playwright/test').Page, value: number):
 test('garden pattern: the third miss fills the first blank in the story', async ({ page }) => {
   await openLevel(page, 'garden', 'vi');
   const steps = await page.evaluate(() => window.__levelSweep?.present('pattern-add', 3, 2));
+  if (!steps) throw new Error('no steps');
   const story = page.locator('.kit-step-card__story');
   await expect(story).toContainText('?, ?');
   const first = (steps[0] as { answer: number }).answer;
@@ -41,6 +42,7 @@ test('practice pattern: a right answer fills the blank in the story', async ({ p
   await page.evaluate(() => document.querySelector<HTMLElement>('.level-leave')?.click());
   await page.waitForTimeout(600);
   const opened = await page.evaluate(() => window.__game?.openPracticeItem('pattern-add', 3, 2));
+  if (!opened) throw new Error('practice item did not open');
   const story = page.locator('#dialog-content .kit-step-card__story');
   await expect(story).toContainText('?, ?');
   const first = (opened.steps[0] as { answer: number }).answer;
