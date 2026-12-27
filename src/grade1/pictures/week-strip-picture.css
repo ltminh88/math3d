@@ -29,7 +29,7 @@
 /* Seven boxes in a row are wide and low. Where the card has its picture beside the answers, the
    question stands right under them and not below the number keys: there a sentence of three lines
    would push the hint off a phone, and on a tablet the days would be far from the words. */
-@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 9 / 10) {
+@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 43 / 50) {
   .level-layer .math1-panel.math1-panel.math1-panel:has(.g1-day) {
     grid-template-areas:
       "title answers answers"
@@ -55,7 +55,7 @@
 }
 /* Upright tablets: the row is as high as the strip (the card is 76 px wider), and the card no higher
    than what stands on it, so the castle stays in sight. */
-@media (min-width: 701px) and (max-aspect-ratio: 9 / 10) {
+@media (min-width: 701px) and (max-aspect-ratio: 859 / 1000) {
   .level-layer .math1-panel:has(.g1-day) {
     top: auto;
     max-height: calc(100% - 148px);
