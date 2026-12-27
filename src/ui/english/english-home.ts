@@ -8,6 +8,7 @@ import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { enterLevelFromMap, isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
 import { activeProfile } from '../active-learner';
+import { gameState } from '../game-state';
 import { byId } from '../icons';
 import { restDoubleTaps } from '../kit/next-step-rests';
 import { mathAllowed } from '../learner-landing';
@@ -108,6 +109,7 @@ async function enterStage(stage: number): Promise<void> {
 /** Back to the welcome menu: exits English mode, so later runs return to the world. */
 export function leaveEnglishMode(): void {
   setLevelExitTarget('world');
+  if (gameState.world) gameState.world.behindPage = false;
   unsubscribe?.();
   unsubscribe = undefined;
   if (home) home.hidden = true;
@@ -121,6 +123,7 @@ export function leaveEnglishMode(): void {
  */
 export function showEnglishHome(): void {
   const section = ensureHome();
+  if (gameState.world) gameState.world.behindPage = true;
   renderHome(section);
   byId('welcome').hidden = true;
   byId('hud').hidden = true;
