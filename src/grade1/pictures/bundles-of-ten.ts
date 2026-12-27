@@ -43,6 +43,7 @@ export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
   const width = Math.max(bundlesWidth, onesWidth, BUNDLE_W);
   const height = bundleRows * BUNDLE_H + (bundleRows - 1) * GAP + (scene.ones > 0 ? 104 : 0);
   const element = sceneRoot(width, height, renderGrade1Prompt({ key: 'pictureOfSticks' }));
+  element.setAttribute('viewBox', `-10 -10 ${width + 20} ${height + 20}`);
   element.setAttribute('role', 'group');
   const numbers = svgEl('g', { class: 'g1-bundle-numbers' });
 

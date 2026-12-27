@@ -67,6 +67,7 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   const height = rows * CELL;
   const strip = recountStrip(height);
   const element = pictureRoot(width, height + strip, scene.thing);
+  if (hidden) element.setAttribute('viewBox', `-10 -10 ${width + 20} ${height + strip + 20}`);
   if (hidden)
     element.setAttribute(
       'aria-label',
