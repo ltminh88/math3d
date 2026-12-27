@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-27 — The notice on upright phones, and a pattern that fills itself in
+
+- On a phone held upright the notice at the start of a run ("Hôm nay bạn đã chơi phần này nhiều lần
+  rồi…") stood for four seconds over the ruler, the clock or another picture of the question. It
+  takes the place of VLM's words now, and the "+10 XP" of a right answer floats above it.
+- In "Các số xếp theo một quy luật" a number the child had found stayed a "?" in the question. It is
+  written in there now, one after the other, in the levels and in the practice box.
+- In a window shared with another app VLM's words touched the floor card of the tower in English,
+  and up to 760 px of width a first-sound question showed its letter small.
+
 ## 2026-12-27 — The big map on phones: the stages in sight, not below the edge
 
 - On a phone the list of stages lay under the map's places, a blurb and the gates, so that one to
