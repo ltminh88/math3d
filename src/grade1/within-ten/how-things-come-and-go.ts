@@ -2,12 +2,22 @@
 // butterflies fly, somebody takes an apple out of the basket. Nobody gives or shares out animals.
 import type { CountableThingId } from '../countable-things';
 
-export type StoryWay = 'fly' | 'float' | 'swim' | 'run' | 'drive' | 'basket' | 'toys' | 'vase';
+export type StoryWay =
+  | 'perch'
+  | 'fly'
+  | 'float'
+  | 'swim'
+  | 'run'
+  | 'drive'
+  | 'basket'
+  | 'toys'
+  | 'vase';
 
 /** Stars neither come nor go. */
 export type StoryThing = Exclude<CountableThingId, 'star'>;
 
 export const WAY_OF: Readonly<Record<StoryThing, StoryWay>> = {
+  bird: 'perch',
   butterfly: 'fly',
   bee: 'fly',
   balloon: 'float',

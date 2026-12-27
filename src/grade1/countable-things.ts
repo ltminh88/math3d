@@ -14,6 +14,7 @@ export const COUNTABLE_THINGS = {
   dog: { picture: '🐶', vi: 'con chó', en: 'dogs' },
   rabbit: { picture: '🐰', vi: 'con thỏ', en: 'rabbits' },
   butterfly: { picture: '🦋', vi: 'con bướm', en: 'butterflies' },
+  bird: { picture: '🐦', vi: 'con chim', en: 'birds' },
   bee: { picture: '🐝', vi: 'con ong', en: 'bees' },
   ball: { picture: '⚽', vi: 'quả bóng', en: 'balls' },
   balloon: { picture: '🎈', vi: 'quả bóng bay', en: 'balloons' },

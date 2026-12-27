@@ -189,7 +189,9 @@ describe('the forms a stage asks in', () => {
 const MAY: Readonly<Record<Language, readonly (readonly [RegExp, readonly CountableThingId[]])[]>> =
   {
     vi: [
-      [/bay (đi|tới)/, ['bee', 'butterfly']],
+      [/bay (đi|tới)/, ['bee', 'butterfly', 'bird']],
+      [/[Tt]rên cây/, ['bird']],
+      [/[Tt]rong vườn/, ['bee', 'butterfly']],
       [/bay mất|mua thêm/, ['balloon']],
       [/bơi/, ['fish']],
       [/chạy (đi|tới)/, ['rabbit', 'cat', 'dog', 'car']],
@@ -200,7 +202,9 @@ const MAY: Readonly<Record<Language, readonly (readonly [RegExp, readonly Counta
       [/lấy (đi|ra)/, ['apple', 'orange', 'banana', 'strawberry', 'carrot', 'ball', 'flower']],
     ],
     en: [
-      [/flew (away|in)/, ['bee', 'butterfly', 'balloon']],
+      [/flew (away|in)/, ['bee', 'butterfly', 'bird', 'balloon']],
+      [/\btree\b/, ['bird']],
+      [/garden/, ['bee', 'butterfly']],
       [/swam/, ['fish']],
       [/\bran\b/, ['rabbit', 'cat', 'dog']],
       [/drove/, ['car']],
@@ -217,6 +221,19 @@ describe('the stories', () => {
       for (const [pattern, things] of MAY[language])
         if (pattern.test(words)) expect(things, `${id}: ${words}`).toContain(thing);
     });
+  });
+
+  it('let every one of these happen', () => {
+    for (const language of ['vi', 'en'] as const) {
+      setLanguage(language);
+      const told: string[] = [];
+      everyItem((_item, _id, words) => told.push(words));
+      for (const [pattern] of MAY[language])
+        expect(
+          told.some((words) => pattern.test(words)),
+          String(pattern),
+        ).toBe(true);
+    }
   });
 
   it('count each thing with its own word: "con", "quả", "bông"', () => {

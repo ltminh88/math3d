@@ -13,6 +13,11 @@ interface WayWords {
 }
 
 const VI: Readonly<Record<StoryWay, WayWords>> = {
+  perch: {
+    gone: 'bay đi {b} {counter}',
+    more: 'Trên cây có {a} {thing}, thêm {b} {counter} bay tới.',
+    fewer: 'Trên cây có {a} {thing}, {b} {counter} bay đi.',
+  },
   fly: {
     gone: 'bay đi {b} {counter}',
     more: 'Trong vườn có {a} {thing}, thêm {b} {counter} bay tới.',
@@ -56,6 +61,11 @@ const VI: Readonly<Record<StoryWay, WayWords>> = {
 };
 
 const EN: Readonly<Record<StoryWay, WayWords>> = {
+  perch: {
+    gone: '{b} flew away',
+    more: 'There were {a} {thing} in the tree. {b} more flew in.',
+    fewer: 'There were {a} {thing} in the tree. {b} flew away.',
+  },
   fly: {
     gone: '{b} flew away',
     more: 'There were {a} {thing} in the garden. {b} more flew in.',
