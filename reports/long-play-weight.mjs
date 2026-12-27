@@ -44,6 +44,14 @@ await page.evaluate(async () => {
     completedLevels: ['field', 'forest', 'city', 'tower', 'valley', 'garden',
       'numberfort', 'market', 'workshop', 'cave', 'island', 'look'],
   });
+  // Learned facts, so the daily set has real items from the first cycle.
+  await window.__game.seedFactStats({
+    'mul:3x4': { box: 1 }, 'mul:3x5': { box: 1 }, 'mul:3x6': { box: 1 },
+    'mul:4x4': { box: 1 }, 'mul:4x5': { box: 2 }, 'mul:6x7': { box: 1 },
+    'sk:geo-midpoint': { box: 1 }, 'sk:meas-gram': { box: 1 },
+    'sk:wp-times-then-add': { box: 2 }, 'sk:pattern-skip-count': { box: 1 },
+    'sk:en-letters-a-d': { box: 1 }, 'sk:en-words-a-d': { box: 1 },
+  });
 });
 await sleep(600);
 

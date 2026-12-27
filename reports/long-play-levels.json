@@ -1,0 +1,619 @@
+[
+ {
+  "cycle": 0,
+  "heapMB": 12.15,
+  "nodes": 705,
+  "listeners": 116,
+  "documents": 1,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 2,
+  "lsChars": 234,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.lastArea": 50
+  },
+  "iframes": 0,
+  "frameMs": 1483.2
+ },
+ {
+  "cycle": 1,
+  "heapMB": 15.75,
+  "nodes": 694,
+  "listeners": 154,
+  "documents": 1,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 1583,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 627,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 668
+  },
+  "iframes": 0,
+  "frameMs": 466.6
+ },
+ {
+  "cycle": 2,
+  "heapMB": 16.45,
+  "nodes": 696,
+  "listeners": 154,
+  "documents": 2,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 2217,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 1261,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 668
+  },
+  "iframes": 0,
+  "frameMs": 883.3
+ },
+ {
+  "cycle": 3,
+  "heapMB": 17.2,
+  "nodes": 699,
+  "listeners": 154,
+  "documents": 3,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 2870,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 1895,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 687
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 4,
+  "heapMB": 17.38,
+  "nodes": 693,
+  "listeners": 150,
+  "documents": 5,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 3495,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 2529,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 678
+  },
+  "iframes": 0,
+  "frameMs": 683.3
+ },
+ {
+  "cycle": 5,
+  "heapMB": 17.78,
+  "nodes": 806,
+  "listeners": 172,
+  "documents": 7,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 4140,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 3163,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 689
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 6,
+  "heapMB": 17.78,
+  "nodes": 726,
+  "listeners": 154,
+  "documents": 7,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 4754,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 3797,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 669
+  },
+  "iframes": 0,
+  "frameMs": 716.7
+ },
+ {
+  "cycle": 7,
+  "heapMB": 18.14,
+  "nodes": 800,
+  "listeners": 172,
+  "documents": 7,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 5405,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 4431,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 686
+  },
+  "iframes": 0,
+  "frameMs": 600.1
+ },
+ {
+  "cycle": 8,
+  "heapMB": 18.3,
+  "nodes": 799,
+  "listeners": 173,
+  "documents": 8,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 6029,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 5065,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 676
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 9,
+  "heapMB": 19.01,
+  "nodes": 804,
+  "listeners": 166,
+  "documents": 9,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 6678,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 5699,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 691
+  },
+  "iframes": 0,
+  "frameMs": 500
+ },
+ {
+  "cycle": 10,
+  "heapMB": 19.17,
+  "nodes": 737,
+  "listeners": 154,
+  "documents": 9,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 7309,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 6344,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 677
+  },
+  "iframes": 0,
+  "frameMs": 783.4
+ },
+ {
+  "cycle": 11,
+  "heapMB": 19.04,
+  "nodes": 815,
+  "listeners": 172,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 7955,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 6990,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 677
+  },
+  "iframes": 0,
+  "frameMs": 883.3
+ },
+ {
+  "cycle": 12,
+  "heapMB": 19.16,
+  "nodes": 808,
+  "listeners": 173,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 8604,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 7636,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 680
+  },
+  "iframes": 0,
+  "frameMs": 700
+ },
+ {
+  "cycle": 13,
+  "heapMB": 19.07,
+  "nodes": 809,
+  "listeners": 166,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 9268,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 8282,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 698
+  },
+  "iframes": 0,
+  "frameMs": 483.3
+ },
+ {
+  "cycle": 14,
+  "heapMB": 19.17,
+  "nodes": 816,
+  "listeners": 169,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 9925,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 8928,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 709
+  },
+  "iframes": 0,
+  "frameMs": 349.9
+ },
+ {
+  "cycle": 15,
+  "heapMB": 19.24,
+  "nodes": 814,
+  "listeners": 169,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 10572,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 9574,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 710
+  },
+  "iframes": 0,
+  "frameMs": 283.3
+ },
+ {
+  "cycle": 16,
+  "heapMB": 19.31,
+  "nodes": 806,
+  "listeners": 166,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11216,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10220,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 708
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 17,
+  "heapMB": 19.2,
+  "nodes": 742,
+  "listeners": 154,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11632,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10656,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 688
+  },
+  "iframes": 0,
+  "frameMs": 299.9
+ },
+ {
+  "cycle": 18,
+  "heapMB": 19.72,
+  "nodes": 810,
+  "listeners": 168,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11646,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10672,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 686
+  },
+  "iframes": 0,
+  "frameMs": 399.9
+ },
+ {
+  "cycle": 19,
+  "heapMB": 19.52,
+  "nodes": 742,
+  "listeners": 154,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11637,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10684,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 665
+  },
+  "iframes": 0,
+  "frameMs": 400
+ },
+ {
+  "cycle": 20,
+  "heapMB": 19.64,
+  "nodes": 820,
+  "listeners": 167,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11687,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10696,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 703
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 21,
+  "heapMB": 19.82,
+  "nodes": 819,
+  "listeners": 170,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11683,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10708,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 687
+  },
+  "iframes": 0,
+  "frameMs": 366.7
+ },
+ {
+  "cycle": 22,
+  "heapMB": 19.81,
+  "nodes": 807,
+  "listeners": 169,
+  "documents": 10,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11716,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10720,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 708
+  },
+  "iframes": 0,
+  "frameMs": 300
+ },
+ {
+  "cycle": 23,
+  "heapMB": 19.96,
+  "nodes": 724,
+  "listeners": 150,
+  "documents": 11,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11706,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10732,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 686
+  },
+  "iframes": 0,
+  "frameMs": 383.4
+ },
+ {
+  "cycle": 24,
+  "heapMB": 19.86,
+  "nodes": 746,
+  "listeners": 154,
+  "documents": 11,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11721,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10744,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 689
+  },
+  "iframes": 0,
+  "frameMs": 283.3
+ },
+ {
+  "cycle": 25,
+  "heapMB": 20.13,
+  "nodes": 829,
+  "listeners": 168,
+  "documents": 11,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11733,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10756,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 689
+  },
+  "iframes": 0,
+  "frameMs": 500
+ },
+ {
+  "cycle": 26,
+  "heapMB": 20.42,
+  "nodes": 844,
+  "listeners": 239,
+  "documents": 12,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11733,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10765,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 680
+  },
+  "iframes": 0,
+  "frameMs": 383.2
+ },
+ {
+  "cycle": 27,
+  "heapMB": 20.15,
+  "nodes": 818,
+  "listeners": 169,
+  "documents": 12,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11764,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10765,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 711
+  },
+  "iframes": 0,
+  "frameMs": 383.3
+ },
+ {
+  "cycle": 28,
+  "heapMB": 20.2,
+  "nodes": 752,
+  "listeners": 154,
+  "documents": 12,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11717,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10765,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 664
+  },
+  "iframes": 0,
+  "frameMs": 900
+ },
+ {
+  "cycle": 29,
+  "heapMB": 20.62,
+  "nodes": 731,
+  "listeners": 150,
+  "documents": 12,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11746,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10765,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 693
+  },
+  "iframes": 0,
+  "frameMs": 333.3
+ },
+ {
+  "cycle": 30,
+  "heapMB": 20.26,
+  "nodes": 752,
+  "listeners": 154,
+  "documents": 12,
+  "geometries": 316,
+  "textures": 31,
+  "lsKeys": 5,
+  "lsChars": 11727,
+  "lsByKey": {
+   "math3d.settings": 154,
+   "math3d.runsInHand": 2,
+   "math3d.runStarts": 10765,
+   "math3d.lastArea": 50,
+   "math3d.lastRunItems": 674
+  },
+  "iframes": 0,
+  "frameMs": 616.6
+ }
+]
