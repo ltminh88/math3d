@@ -1,5 +1,5 @@
 // What a child of six does in a day, each with the full hours at which it really happens. The words
-// stand in length-and-time-strings.ts under the same name.
+// stand in days-and-hours-strings.ts under the same name.
 export interface MomentOfTheDay {
   readonly doing: string;
   readonly hours: readonly number[];

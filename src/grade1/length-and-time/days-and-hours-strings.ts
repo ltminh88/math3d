@@ -1,9 +1,9 @@
-// Block 6, length and time: each stage's name on its card (`stage<n>`), what VLM says while it is
+// Block 6, the stages about time: each one's name on its card (`stage<n>`), what VLM says while it is
 // played (`guide<n>`), the questions and the hints. A question has at most 45 characters, and no
 // hint names the day that is asked for.
 import { defineBlockWords } from '../grade1-block-words';
 
-export const lengthAndTimeWords = defineBlockWords('grade1LengthAndTime', {
+export const daysAndHoursWords = defineBlockWords('grade1DaysAndHours', {
   vi: {
     stage28: 'Giờ đúng',
     guide28: 'Nhìn kim ngắn, rồi nhìn kim dài nhé.',
@@ -14,6 +14,7 @@ export const lengthAndTimeWords = defineBlockWords('grade1LengthAndTime', {
     oneHourAgo: 'Một giờ trước là mấy giờ?',
     inTwoHours: 'Hai giờ nữa là mấy giờ?',
     twoHoursAgo: 'Hai giờ trước là mấy giờ?',
+    setTheClock: 'Chỉnh kim cho đúng {hour} giờ nhé!',
     wakeUp: 'thức dậy',
     brushTeeth: 'đánh răng',
     eatBreakfast: 'ăn sáng',
@@ -38,6 +39,8 @@ export const lengthAndTimeWords = defineBlockWords('grade1LengthAndTime', {
     watchCartoon: 'xem hoạt hình',
     callGrandpa: 'gọi điện cho ông',
     lookShortHand: 'Nhìn kim ngắn trước nhé.',
+    lookLongHand: 'Kim dài đứng đúng chỗ rồi. Chỉ dời kim ngắn thôi nhé.',
+    planTapTheHour: 'Chạm vào số giờ trên mặt đồng hồ, kim ngắn sẽ chạy tới đó.',
     planShortHandPoints: 'Kim dài chỉ thẳng lên là đúng giờ. Kim ngắn chỉ số nào thì bấm số đó.',
     planShortHandOn: 'Sau một giờ, kim ngắn đi tới số ngay sau.',
     planShortHandBack: 'Một giờ trước, kim ngắn còn ở số ngay trước.',
@@ -107,6 +110,7 @@ export const lengthAndTimeWords = defineBlockWords('grade1LengthAndTime', {
     oneHourAgo: 'What time was it one hour ago?',
     inTwoHours: 'What time will it be in two hours?',
     twoHoursAgo: 'What time was it two hours ago?',
+    setTheClock: "Set the clock to {hour} o'clock!",
     wakeUp: 'wake up',
     brushTeeth: 'brush her teeth',
     eatBreakfast: 'eat breakfast',
@@ -131,6 +135,8 @@ export const lengthAndTimeWords = defineBlockWords('grade1LengthAndTime', {
     watchCartoon: 'watch a cartoon',
     callGrandpa: 'call Grandpa',
     lookShortHand: 'Look at the short hand first.',
+    lookLongHand: 'The long hand is in its place. Move only the short one.',
+    planTapTheHour: 'Tap the hour on the clock face, and the short hand goes there.',
     planShortHandPoints:
       'The long hand points straight up: a full hour. The short hand tells which.',
     planShortHandOn: 'In one hour the short hand moves on to the next number.',

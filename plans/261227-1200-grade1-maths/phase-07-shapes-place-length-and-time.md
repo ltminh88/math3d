@@ -36,7 +36,7 @@
 - [ ] Chặng 26, 27
 - [x] Chặng 29: các ngày trong tuần
 - [x] Chặng 28: đọc giờ đúng, một và hai giờ trước, sau
-- [ ] Chặng 28: câu chỉnh kim (chỉ giờ đúng: kim dài đứng ở số 12, bé chỉ dời kim ngắn)
+- [x] Chặng 28: câu chỉnh kim (chỉ giờ đúng: kim dài đứng ở số 12, bé chỉ dời kim ngắn)
 - [ ] Soát độc lập chặng 28, 29
 - [ ] Đo, đọc câu, soát
 

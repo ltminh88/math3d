@@ -9,9 +9,11 @@ import { MOMENTS } from './moments-of-the-day';
 
 const TIERS = [1, 2, 3] as const;
 const SEEDS = Array.from({ length: 600 }, (_, i) => i + 1);
-const items = TIERS.flatMap((tier) =>
+const everyItem = TIERS.flatMap((tier) =>
   SEEDS.map((seed) => ({ tier, seed, item: hoursOnTheClock(mulberry32(seed), tier) })),
 );
+const toSet = everyItem.filter(({ item }) => item.story.key === 'setTheClock');
+const items = everyItem.filter(({ item }) => item.story.key !== 'setTheClock');
 const LATER: Readonly<Record<string, number>> = {
   readClock: 0,
   momentOfDay: 0,
@@ -37,6 +39,17 @@ describe('a clock on the full hour', () => {
     }
   });
 
+  it('has the child set the clock itself to the hour it names, at every level', () => {
+    for (const tier of TIERS)
+      expect(toSet.filter((i) => i.tier === tier).length, `tier ${tier}`).toBeGreaterThan(40);
+    expect(new Set(toSet.map(({ item }) => item.story.params?.hour)).size).toBe(12);
+    for (const { item } of toSet) {
+      const { hour } = item.story.params ?? {};
+      expect(item.steps).toMatchObject([{ kind: 'set-clock', h: hour, m: 0, snapMinutes: 60 }]);
+      expect(item.scene, 'a second clock beside it').toBeUndefined();
+    }
+  });
+
   it('shows a moment of the day only at an hour it really happens', () => {
     for (const { item } of items.filter((i) => i.item.story.key === 'momentOfDay')) {
       const doing = String(item.story.params?.doing).slice(2);
@@ -57,14 +70,14 @@ describe('a clock on the full hour', () => {
   });
 
   it('meets some sixty different questions at the first tier', () => {
-    const first = items.filter((i) => i.tier === 1).map(({ item }) => itemFingerprint(item));
+    const first = everyItem.filter((i) => i.tier === 1).map(({ item }) => itemFingerprint(item));
     expect(new Set(first).size).toBeGreaterThanOrEqual(58);
   });
 
   it('asks in few words, for on a low phone the question has two lines beside the clock', () => {
     for (const language of ['vi', 'en'] as const) {
       setLanguage(language);
-      for (const { item } of items)
+      for (const { item } of everyItem)
         expect(renderGrade1Prompt(item.story).length).toBeLessThanOrEqual(34);
     }
   });
@@ -72,7 +85,7 @@ describe('a clock on the full hour', () => {
   it('speaks of the hands in its hints, never of a number', () => {
     for (const language of ['vi', 'en'] as const) {
       setLanguage(language);
-      for (const { item } of items)
+      for (const { item } of everyItem)
         for (const hint of item.hints.flat()) expect(renderGrade1Prompt(hint)).not.toMatch(/\d/);
     }
   });

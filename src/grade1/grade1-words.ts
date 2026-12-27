@@ -4,7 +4,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import { thingNamedBy } from './countable-things';
 import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
-import { lengthAndTimeWords } from './length-and-time/length-and-time-strings';
+import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
@@ -12,7 +12,7 @@ export const GRADE1_WORD_TABLES = [
   sharedGrade1Words,
   numbersToTenWords,
   withinTenWords,
-  lengthAndTimeWords,
+  daysAndHoursWords,
 ] as const;
 
 export const hasGrade1Words = (key: string): boolean =>

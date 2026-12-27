@@ -8,26 +8,28 @@ import type { WeekStripScene } from './grade1-scenes';
 import './week-strip-picture.css';
 
 const DAYS = 7;
-const BOX = 100;
+const WIDE = 100;
+/** Higher than wide, as a leaf of a calendar: seven in a row stay large enough on a phone. */
+const HIGH = 130;
 const AIR = 4;
 
 export const drawWeekStrip: DrawGrade1Picture<WeekStripScene> = ({ named }) => {
-  const element = sceneRoot(DAYS * BOX, BOX, renderGrade1Prompt({ key: 'weekStrip' }));
+  const element = sceneRoot(DAYS * WIDE, HIGH, renderGrade1Prompt({ key: 'weekStrip' }));
   const boxes = Array.from({ length: DAYS }, (_, place) => {
     const box = svgEl('g', { class: 'g1-day' });
     const name = svgEl('text', {
-      x: place * BOX + BOX / 2,
-      y: BOX / 2 + 2,
+      x: place * WIDE + WIDE / 2,
+      y: HIGH / 2 + 2,
       class: 'g1-day__name',
     });
     name.textContent = renderGrade1Prompt({ key: `shortDay${place}` });
     name.style.fontSize = `${name.textContent.length > 2 ? 33 : 44}px`;
     box.append(
       svgEl('rect', {
-        x: place * BOX + AIR,
+        x: place * WIDE + AIR,
         y: AIR,
-        width: BOX - 2 * AIR,
-        height: BOX - 2 * AIR,
+        width: WIDE - 2 * AIR,
+        height: HIGH - 2 * AIR,
         rx: 16,
         class: 'g1-day__box',
       }),

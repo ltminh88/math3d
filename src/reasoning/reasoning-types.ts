@@ -3,6 +3,7 @@
 
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import type { ClockSnap } from '../time/clock-setter';
 import type { Misconception } from './reasoning-misconceptions';
 
 export type { Misconception } from './reasoning-misconceptions';
@@ -45,13 +46,13 @@ export type ReasoningStep =
       readonly fix?: { readonly prompt: PromptRef; readonly answer: number };
     }
   /** Set the clock hands to the target time (R37): the child drags the hands or uses
-   * the +/− buttons, then "Xong". `snapMinutes` is the minute-hand grid (5 or 1). */
+   * the +/− buttons, then "Xong". `snapMinutes` is the minute-hand grid; 60 asks for full hours. */
   | {
       readonly kind: 'set-clock';
       readonly prompt: PromptRef;
       readonly h: number;
       readonly m: number;
-      readonly snapMinutes: 5 | 1;
+      readonly snapMinutes: ClockSnap;
     }
   /** Tap the tiles into the slots in order, then "Xong". `tiles` is the display
    * order (already shuffled by the generator); `answer` lists tile indices in

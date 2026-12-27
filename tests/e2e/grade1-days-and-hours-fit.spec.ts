@@ -103,3 +103,38 @@ test('the strip of days stands right above its question', async ({ page }) => {
     expect(gap, `${width}x${height}`).toBeLessThan(width > height ? 56 : 90);
   }
 });
+
+test('the clock to set is large, and a tap on a number brings the short hand there', async ({
+  page,
+}) => {
+  await openStage(page, 'vi');
+  for (const [width, height] of SCREENS) {
+    const size = `${width}x${height}`;
+    await page.setViewportSize({ width, height });
+    await page.evaluate((skill) => window.__levelSweep?.present(skill, 43, 1), HOURS);
+    const face = page.locator('.math1-panel .kit-clock-setter__face');
+    await expect(face, size).toBeVisible();
+    await page.waitForTimeout(100);
+    const box = await face.boundingBox();
+    if (!box) throw new Error(`no clock at ${size}`);
+    expect(box.width, size).toBeGreaterThanOrEqual(Math.min(width, height) < 700 ? 200 : 330);
+    // The question asks for 12, where both hands stand already: away from it and back.
+    const tap = (hour: number) =>
+      face.click({
+        position: {
+          x: box.width * (0.5 + 0.38 * Math.sin((hour * Math.PI) / 6)),
+          y: box.height * (0.5 - 0.38 * Math.cos((hour * Math.PI) / 6)),
+        },
+      });
+    const shortHand = page.locator('.math1-panel .kit-clock-setter__hand--hour');
+    for (const hour of [4, 9, 12]) {
+      await tap(hour);
+      await expect(shortHand, size).toHaveAttribute(
+        'style',
+        new RegExp(`rotate\\(${(hour % 12) * 30}deg\\)`),
+      );
+    }
+    await page.locator('.math1-panel .kit-clock-setter__done').click();
+    await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('12:00');
+  }
+});
