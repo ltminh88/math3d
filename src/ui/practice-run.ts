@@ -117,8 +117,9 @@ const onAnswered = (outcome: QuestionOutcome): void => {
 const onNext = (): void => {
   if (!run) return;
   run.index += 1;
-  if (run.index >= run.keys.length) void finishRun();
-  else renderItem();
+  if (run.index < run.keys.length) renderItem();
+  else if (run.batch.size > 0) void finishRun();
+  else destroyPracticeRun(); // every question was skipped, its code did not arrive: no practice
 };
 
 const callbacks = { onAnswered, onNext, onLeave: () => void leaveRun() };
