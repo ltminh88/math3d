@@ -57,18 +57,19 @@
   }
 }
 
-/* Very low upright phones: the tile picture floor drops with the other
-   pictures, so a hint and feedback still fit under it. */
+/* Very low upright phones: the squares stand 18px, but the picture keeps
+   its 72px floor, so its row stands that tall inside the frame instead of
+   letting the squares lie on the story below it. */
 @media (max-width: 700px) and (min-height: 521px) and (max-height: 600px) {
   .level-layer .workshop-panel .workshop-board > .workshop-tiles.workshop-tiles {
     --square: min(18px, (100cqw - 134px) / var(--columns));
     grid-template-columns: var(--shapes) 92px;
-    grid-template-rows: auto minmax(0, calc(var(--rows) * var(--square)));
+    grid-template-rows: auto minmax(72px, calc(var(--rows) * var(--square)));
     min-height: max(124px, calc(var(--rows) * 18px + 32px));
     padding-block: 2px;
     & .workshop-tile-picture {
       position: static;
-      max-height: calc(var(--rows) * 18px);
+      max-height: none;
     }
     & > .workshop-tiles__tools {
       position: absolute;

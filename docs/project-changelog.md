@@ -19,6 +19,21 @@
 - In daily practice a word that is still being said stops when the next question comes up. It used
   to go on into that question.
 
+## 2026-12-28 — First sounds are asked by ear
+
+- The question "which of these begin with this sound?" went by spelling. "Eleven" and "eraser" were
+  right answers for the e of "egg", "onion" and "one" for the o of "octopus", and "unicorn" counted
+  as wrong beside the y of "yellow". In the 34 stages that ask it 283 of 6,800 boards taught a wrong
+  sound; none does now.
+
+## 2026-12-28 — The workshop's pictures on small upright phones, settings in half an iPad
+
+- At 375×553 and 320×568 the scale, the jug, the squares and the ladder of lengths lay up to 22 px
+  over the question. They keep clear of it now; answers with two weights or two jugs stand two to a
+  row there.
+- Settings and the sticker book fit an iPad's half screen (about 500–700 × 600–760) without
+  scrolling. They were 52 and 36 px too high.
+
 ## 2026-12-27 — The big map on small phones held sideways and on upright iPads
 
 - There the panel under the map scrolled its place's name and "Vào chơi" away, so a child saw rows of
