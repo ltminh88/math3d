@@ -16,7 +16,8 @@ async function openMath1(page: Page, width: number, height: number): Promise<voi
   await page.setViewportSize({ width, height });
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
-  expect(await page.evaluate(() => window.__game?.enterHomeLevel('math1', 8))).toBe('entered');
+  // The question is handed in, so any stage will do; the first one is open to every child.
+  expect(await page.evaluate(() => window.__game?.enterHomeLevel('math1', 1))).toBe('entered');
   await expect(page.locator('.math1-panel .kit-step')).toBeVisible();
 }
 

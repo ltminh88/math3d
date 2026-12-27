@@ -85,6 +85,15 @@
   }
 }
 
+/* Nearly as wide as high: room for number keys as large as on an upright tablet. */
+@media (min-width: 701px) and (min-height: 780px) and (min-aspect-ratio: 9 / 10) and (
+    max-aspect-ratio: 21 / 20
+  ) {
+  .level-layer .math1-panel {
+    --g1-key: 68px;
+  }
+}
+
 /* From this width on VLM's words stand beside the card instead of above it. */
 @media (min-aspect-ratio: 21 / 20) and (min-width: 1000px) {
   .level-layer:has(> .math1-panel) {
