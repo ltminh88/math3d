@@ -23,6 +23,7 @@ const HOURS = 'g1-hours-on-the-clock';
 const SCREENS = [
   [1194, 834],
   [834, 1194],
+  [795, 834],
   [748, 720],
   [561, 670],
   [412, 839],
@@ -101,6 +102,25 @@ test('the strip of days stands right above its question', async ({ page }) => {
     });
     expect(gap, `${width}x${height}`).toBeGreaterThanOrEqual(4);
     expect(gap, `${width}x${height}`).toBeLessThan(width > height ? 56 : 90);
+    // On an upright tablet the card ends above the strip and leaves the castle in sight, also when
+    // number keys stand on it.
+    if (width > 800 && height > width * 1.2) {
+      const card = await page.locator('.math1-panel').boundingBox();
+      expect(card?.height, `${width}x${height}`).toBeLessThan(height * 0.6);
+    }
+  }
+});
+
+test('the clock to read is large on every screen', async ({ page }) => {
+  await openStage(page, 'vi');
+  for (const [width, height] of SCREENS) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate((skill) => window.__levelSweep?.present(skill, 5, 1), HOURS);
+    const face = page.locator('.math1-panel .g1-clock__face');
+    await expect(face).toBeVisible();
+    await page.waitForTimeout(100);
+    const box = await face.boundingBox();
+    expect(box?.width, `${width}x${height}`).toBeGreaterThanOrEqual(150);
   }
 });
 
@@ -118,7 +138,6 @@ test('the clock to set is large, and a tap on a number brings the short hand the
     const box = await face.boundingBox();
     if (!box) throw new Error(`no clock at ${size}`);
     expect(box.width, size).toBeGreaterThanOrEqual(Math.min(width, height) < 700 ? 200 : 330);
-    // The question asks for 12, where both hands stand already: away from it and back.
     const tap = (hour: number) =>
       face.click({
         position: {
@@ -127,14 +146,21 @@ test('the clock to set is large, and a tap on a number brings the short hand the
         },
       });
     const shortHand = page.locator('.math1-panel .kit-clock-setter__hand--hour');
-    for (const hour of [4, 9, 12]) {
+    const done = page.locator('.math1-panel .kit-clock-setter__done');
+    // The question asks for 12. A wrong hour and three hints leave the clock where it is.
+    for (let i = 0; i < 3; i++) await page.locator('.numberfort-hint-button').click();
+    await tap(4);
+    await done.click();
+    await expect(page.locator('.math1-panel .feedback'), size).not.toBeEmpty();
+    expect(Math.abs(((await face.boundingBox())?.y ?? 0) - box.y), size).toBeLessThan(3);
+    for (const hour of [9, 12]) {
       await tap(hour);
       await expect(shortHand, size).toHaveAttribute(
         'style',
         new RegExp(`rotate\\(${(hour % 12) * 30}deg\\)`),
       );
     }
-    await page.locator('.math1-panel .kit-clock-setter__done').click();
+    await done.click();
     await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('12:00');
   }
 });

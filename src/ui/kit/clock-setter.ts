@@ -47,7 +47,7 @@ export function createClockSetter(
   const fullHours = snapMinutes === 60;
 
   const element = doc.createElement('div');
-  element.className = 'kit-clock-setter';
+  element.className = `kit-clock-setter${fullHours ? ' kit-clock-setter--full-hours' : ''}`;
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('clockSetter'));
 

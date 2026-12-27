@@ -39,8 +39,52 @@
   stroke-width: 20;
 }
 
-/* The clock the child sets (src/ui/kit/clock-setter.ts) on the card of grade-1 maths: in the colours
-   of the picture above, as large as the screen lets it be, for a finger aims at one of its numbers. */
+/* The clock the child sets (src/ui/kit/clock-setter.ts), wherever a question of grade-1 maths is
+   asked: in the colours of the picture above. Both hands end below the numbers, or the long one
+   would hide the 12 all the time. */
+.kit-clock-setter--full-hours {
+  & .kit-clock-setter__face {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  & .kit-clock-setter__num {
+    font-weight: 900;
+  }
+  & .kit-clock-setter__hand--hour {
+    height: 19.5%;
+  }
+  & .kit-clock-setter__hand--minute {
+    height: 28.5%;
+  }
+  & .kit-clock-setter__hand-line {
+    width: 12px;
+    border-radius: 6px;
+    background: #d1495b;
+  }
+  & .kit-clock-setter__hand--minute .kit-clock-setter__hand-line {
+    width: 7px;
+    background: #457b9d;
+  }
+  & .kit-clock-setter__dot {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* In the practice box on an upright phone: two buttons instead of four, "Xong" beside them. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content .kit-clock-setter--full-hours {
+    & .kit-clock-setter__controls {
+      grid-template-columns: repeat(2, auto);
+      grid-column: 1;
+    }
+    & .kit-clock-setter__done {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
+
+/* On the card of a stage it is as large as the screen lets it be: a finger aims at its numbers. */
 .level-layer .math1-panel:has(.kit-clock-setter) {
   --g1-face: 340px;
   --g1-set: 56px;
@@ -58,32 +102,7 @@
     justify-self: center;
     width: min(100%, var(--g1-face));
     border-width: 6px;
-    background: var(--paper);
-    color: var(--ink);
     font-size: calc(var(--g1-face) * 0.11);
-  }
-  & .kit-clock-setter__num {
-    font-weight: 900;
-  }
-  /* Both end below the numbers: the long one would hide the 12 all the time. */
-  & .kit-clock-setter__hand--hour {
-    height: 19.5%;
-  }
-  & .kit-clock-setter__hand--minute {
-    height: 28.5%;
-  }
-  & .kit-clock-setter__hand-line {
-    width: 14px;
-    border-radius: 7px;
-    background: #d1495b;
-  }
-  & .kit-clock-setter__hand--minute .kit-clock-setter__hand-line {
-    width: 8px;
-    background: #457b9d;
-  }
-  & .kit-clock-setter__dot {
-    width: 18px;
-    height: 18px;
   }
   & .kit-clock-setter__controls {
     flex-wrap: nowrap;
@@ -110,8 +129,8 @@
       "title answers" min-content
       "picture answers" minmax(min-content, 1fr)
       "ask answers" min-content
-      "said answers" minmax(28px, auto)
-      "hint answers" minmax(82px, auto) / minmax(0, 1fr) var(--g1-face);
+      "said answers" minmax(54px, auto)
+      "hint answers" minmax(106px, auto) / minmax(0, 1fr) var(--g1-face);
 
     & > .numberfort-hint-button {
       justify-self: start;
@@ -126,8 +145,12 @@
   }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer .math1-panel:has(.kit-clock-setter) {
+  .level-layer .math1-panel.math1-panel.math1-panel.math1-panel:has(.kit-clock-setter) {
     --g1-face: clamp(190px, calc(100dvh - 116px), 34vw);
     --g1-set: 46px;
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content minmax(20px, auto) minmax(
+        62px,
+        auto
+      );
   }
 }
