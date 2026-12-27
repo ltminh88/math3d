@@ -64,6 +64,7 @@ export function mountItemPicture(host: HTMLElement, item: PracticeItem): ItemPic
     // answers do not move when it appears.
     const picture = drawGrade1Picture(hintScene);
     picture.element.style.visibility = 'hidden';
+    picture.element.dataset.waits = '';
     picture.element.setAttribute('aria-hidden', 'true');
     place(picture.element);
     return {
@@ -71,6 +72,7 @@ export function mountItemPicture(host: HTMLElement, item: PracticeItem): ItemPic
       hint: (rung) => {
         if (rung >= 2) {
           picture.element.style.visibility = '';
+          delete picture.element.dataset.waits;
           picture.element.removeAttribute('aria-hidden');
         }
         picture.hint?.(rung);

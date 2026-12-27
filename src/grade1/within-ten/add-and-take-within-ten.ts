@@ -57,7 +57,7 @@ function sumOf(a: number, b: number): Question {
     ...behind(a, '+', b),
     story: { key: 'addUp', params: { a, b } },
     answer: a + b,
-    hintScene: frameOf(a, a * 3 + b),
+    hintScene: frameOf(Math.max(a, b), a * 3 + b),
     hints: withZero
       ? [{ key: 'lookNothing' }, { key: 'planAddNothing' }]
       : [

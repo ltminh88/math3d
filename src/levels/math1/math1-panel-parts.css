@@ -26,6 +26,12 @@
     max-height: none;
     margin: 0;
   }
+  /* While a hint picture still waits hidden, the question stands in its room, in the larger
+     letters of a question in words alone; the answers keep their place either way. */
+  &:has(> .numberfort-scene > svg[data-waits]) {
+    --g1-question: picture;
+    --g1-letters: 31px;
+  }
   & .kit-step-card__story {
     grid-area: var(--g1-question, story);
     align-self: center;

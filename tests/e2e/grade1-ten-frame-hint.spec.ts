@@ -53,6 +53,12 @@ test('the ten-frame waits for the second hint and the pad stays put', async ({ p
     const pad = page.locator('.math1-panel .kit-pad');
     await expect(pad).toBeVisible();
     await expect(frame).toBeHidden();
+    // While the frame waits, the question stands in the picture's room, not under a blank.
+    const story = await page.locator('.math1-panel .kit-step-card__story').boundingBox();
+    const room = await page.locator('.math1-panel .numberfort-scene').boundingBox();
+    if (!story || !room) throw new Error('the question is not on the glass');
+    expect(story.y, `${width}x${height} story in picture room`).toBeGreaterThanOrEqual(room.y - 1);
+    expect(story.y + story.height).toBeLessThanOrEqual(room.y + room.height + 1);
     const before = await pad.boundingBox();
     await page.locator('.numberfort-hint-button').click();
     await expect(frame).toBeHidden();
