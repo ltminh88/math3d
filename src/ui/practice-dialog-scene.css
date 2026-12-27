@@ -106,6 +106,10 @@
 /* An upright window lower than any upright iPad, as an 11-inch one leaves beside another app:
    four keys a row, as on phones. The fullest measuring questions scrolled by up to 39 px. */
 @media (orientation: portrait) and (min-width: 701px) and (max-height: 900px) {
+  /* Room for a hint that takes two lines where the letters are a little wider. */
+  #dialog-content:has(.daily-scene > .dialog-scene) {
+    gap: 9px;
+  }
   #dialog-content:has(.daily-scene > .dialog-scene) .kit-step-card .kit-pad {
     grid-template-columns: repeat(4, minmax(44px, 1fr));
     max-width: none;
