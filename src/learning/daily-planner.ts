@@ -4,21 +4,24 @@
 // never repeats within one day; on a focus day (Phase 4A) a focus skill may
 // appear twice (a re-rolled skill is a new question). Due uses calendar days
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
-import { isEnglishSkillPlannable, kindsForSkill } from '../english/engine/item-planner';
-import type { EnglishSkillId } from '../english/english-types';
-import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
 import type { ContentAccess } from './content-access';
 import { FLUENCY_ORDER } from './curriculum-tables';
 import { FOCUS_MIN_POOL, planFocusDay } from './daily-focus-slots';
 import { dailyIntervalDays, dayNumber } from './daily-intervals';
-import { capPicked } from './daily-picked-cap';
+import {
+  bookGateOpen,
+  isEnglishKey,
+  isGrade1MathsKey,
+  isPlayableEnglishKey,
+  isTraceKey,
+  keyAllowed,
+} from './daily-key-access';
+import { capLists, capPicked } from './daily-picked-cap';
 import type { FactKey } from './fact-key';
-import { parseKey } from './fact-key';
 import { isFocusSkillKey } from './focus-skills';
 import type { FactStat } from './learning-types';
 import { mulberry32, shuffle } from './seeded-rng';
-import { interleaveFacts } from './session-planner';
-import { skillEntry } from './skill-catalog';
+import { interleaveFacts, spreadEvenly } from './session-planner';
 import { isWorkbookOnlyKey } from './workbook-only-keys';
 
 export const DAILY_UNLOCK_LEVEL = 'field';
@@ -30,6 +33,8 @@ export const DAILY_MASTERED_COUNT = 2;
 export const DAILY_ENGLISH_MAX = 3;
 /** Letter tracing (3A): at most 1 trace item in one daily run. */
 export const DAILY_TRACE_MAX = 1;
+/** Grade-1 maths: at most 7 items in one daily run, the rest stays English. */
+export const DAILY_GRADE1_MATHS_MAX = 7;
 
 /** Deterministic seed for (today, profile): the same day replays the same set. */
 export function dailySeed(today: number, profileId: string): number {
@@ -55,6 +60,9 @@ export interface PlanDailyInput {
   lookUnlocked?: boolean;
   /** What the child may open (content-access.ts); absent = everything. */
   access?: ContentAccess;
+  /** The child plays grade-1 maths (grade1-maths-access.ts). Without it no such key is drawn,
+   * whatever `access` says: the other child's stats may have come with a save code. */
+  grade1Maths?: boolean;
 }
 
 export interface LevelStarsView {
@@ -77,53 +85,6 @@ const statOf = (
 /** Learned pool: every fact/skill with at least one attempt. */
 const learnedPool = (stats: Readonly<Record<FactKey, FactStat | undefined>>): FactKey[] =>
   (Object.keys(stats) as FactKey[]).filter((k) => (statOf(stats, k)?.attempts ?? 0) > 0);
-
-/** True when the key is an English Island skill (family from the catalog, never the id). */
-const isEnglishKey = (key: FactKey): boolean => {
-  const parsed = parseKey(key);
-  return parsed?.op === 'skill' && skillEntry(parsed.id)?.family === 'english';
-};
-
-/** True when the key is a Look 1 skill (the Look book's id list). */
-const isLookKey = (key: FactKey): boolean => {
-  const parsed = parseKey(key);
-  return parsed?.op === 'skill' && (LOOK_SKILL_IDS as readonly string[]).includes(parsed.id);
-};
-
-/** True when the key's book gate is open: CEC keys need the island, Look keys need Look. */
-const bookGateOpen = (key: FactKey, islandUnlocked: boolean, lookUnlocked: boolean): boolean => {
-  if (isLookKey(key)) return lookUnlocked;
-  if (isEnglishKey(key)) return islandUnlocked;
-  return true;
-};
-
-/** True when the child may open the key's content: its English book, or math. */
-const keyAllowed = (key: FactKey, access: ContentAccess | undefined): boolean => {
-  if (!access) return true;
-  if (isLookKey(key)) return access.books.includes('look');
-  if (isEnglishKey(key)) return access.books.includes('cec');
-  return access.math;
-};
-
-/**
- * True when an English skill key can be played (R204): a skill whose kinds
- * are all new kinds no stage map schedules can hold no attempts in practice,
- * but a stale or hand-edited stat must not surface it in daily practice —
- * the daily item builder would hit the still-stub generator for its kind.
- */
-const isPlayableEnglishKey = (key: FactKey): boolean => {
-  const parsed = parseKey(key);
-  if (parsed?.op !== 'skill' || !isEnglishKey(key)) return true;
-  return isEnglishSkillPlannable(parsed.id as EnglishSkillId);
-};
-
-/** True when the key is a trace skill (its only kind is trace-letter). */
-const isTraceKey = (key: FactKey): boolean => {
-  const parsed = parseKey(key);
-  return (
-    parsed?.op === 'skill' && kindsForSkill(parsed.id as EnglishSkillId).includes('trace-letter')
-  );
-};
 
 /** Due: box < 5 and enough calendar days since it was last seen. */
 const isDue = (stat: FactStat, today: number): boolean =>
@@ -150,6 +111,7 @@ export function pickDailyItems({
   islandUnlocked = false,
   lookUnlocked = false,
   access,
+  grade1Maths = false,
 }: PlanDailyInput): FactKey[] {
   const rng = mulberry32(seed);
   // English books (Phase 6 + two-modes Phase 4): a locked book contributes no
@@ -164,7 +126,7 @@ export function pickDailyItems({
     learnedPool(stats).filter(
       (k) =>
         !isWorkbookOnlyKey(k) &&
-        keyAllowed(k, access) &&
+        keyAllowed(k, access, grade1Maths) &&
         bookGateOpen(k, islandUnlocked, lookUnlocked) &&
         isPlayableEnglishKey(k),
     ),
@@ -181,6 +143,8 @@ export function pickDailyItems({
   const notDue = pool
     .filter((k) => !due.includes(k) && !mastered.includes(k))
     .sort((a, b) => weakFirst(statOf(stats, a) as FactStat, statOf(stats, b) as FactStat));
+  // Grade-1 maths past its share of the day: the keys that need it most stay, due ones first.
+  capLists([due, notDue, mastered], isGrade1MathsKey, DAILY_GRADE1_MATHS_MAX);
   let picked: FactKey[];
   let spill: FactKey[];
   if (pool.filter(isFocusSkillKey).length >= FOCUS_MIN_POOL) {
@@ -210,7 +174,16 @@ export function pickDailyItems({
   return picked.slice(0, DAILY_LENGTH);
 }
 
-/** The day's set: picks interleaved so no two neighbours share a group where avoidable. */
+/**
+ * The day's set: picks interleaved so no two neighbours share a group where avoidable. Grade-1
+ * maths is spread over the whole set: a child used to English alone never meets a block of it.
+ */
 export function planDailySet(input: PlanDailyInput): FactKey[] {
-  return interleaveFacts(pickDailyItems(input), FLUENCY_ORDER);
+  const picked = pickDailyItems(input);
+  const maths = picked.filter(isGrade1MathsKey);
+  const others = picked.filter((k) => !isGrade1MathsKey(k));
+  return spreadEvenly(
+    interleaveFacts(others, FLUENCY_ORDER),
+    interleaveFacts(maths, FLUENCY_ORDER),
+  );
 }

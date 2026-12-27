@@ -50,6 +50,14 @@ export function interleaveFacts(keys: FactKey[], tables: readonly number[]): Fac
   return out;
 }
 
+/** One row of both lists, each spread evenly over the whole of it; `a` goes first on a tie. */
+export function spreadEvenly(a: readonly FactKey[], b: readonly FactKey[]): FactKey[] {
+  return [a, b]
+    .flatMap((list) => list.map((key, i) => ({ key, at: (i + 0.5) / list.length })))
+    .sort((x, y) => x.at - y.at)
+    .map(({ key }) => key);
+}
+
 /**
  * ~60% due/weak, ~30% new (at most three new facts, six on the bridge), ~10% mastered check;
  * shortages spill to the next source and finally repeat the chosen facts. Interleaves tables

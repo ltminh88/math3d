@@ -90,10 +90,11 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   asks an own question the child has not met before a pack item comes back
   (`book-or-own-item.ts`); only a value check always plays the pack's.
   The pack never joins daily practice.
-- **Daily practice**: at most 3 English items per run (the whole set for a child
-  without maths), only once the island is unlocked; Look items join only when the
-  Look gate is open. Daily items are dynamically imported, so the English widgets,
-  speaker and CSS stay out of the daily dialog's chunk until the first English item.
+- **Daily practice**: at most 3 English items per run (for the grade-1 child the whole
+  set but at most 7 items of grade-1 maths, spread among the English ones), only once
+  the island is unlocked; Look items join only when the Look gate is open. Daily items
+  are dynamically imported, so the English widgets, speaker and CSS stay out of the
+  daily dialog's chunk until the first English item.
 
 ## Two children, rewards and the shop
 
@@ -133,7 +134,10 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   definition and stars per stage in `stageStars`.
 - **Learning** (`src/learning/`, `src/practice/`, `src/arithmetic/` and the other
   skill families): pure logic, no `three`, no DOM — Leitner planner, distractors,
-  recorder, fresh-draw item selection. `src/practice/item-for-skill.ts` dispatches one
+  recorder, fresh-draw item selection. The recorder moves a skill up a box for a right
+  first try within 8 s per step, and calls it fluent within 3 s; a grade-1 question adds
+  1.5 s to both for each thing of its picture the child may touch to count
+  (`src/grade1/counting-time.ts`). `src/practice/item-for-skill.ts` dispatches one
   skill id + rng + tier to the family that generates it. Inside a family, a skill with
   several question forms picks one by tier through `pickForm`
   (`src/practice/item-form-picker.ts`); seed-equal digest tests pin every skill's draws.

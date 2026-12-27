@@ -1,3 +1,4 @@
+import { countingMs } from '../grade1/counting-time';
 import { itemFingerprint } from '../practice/item-fingerprint';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import type { Misconception, ReasoningItem } from '../reasoning/reasoning-types';
@@ -102,9 +103,9 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
       const wrongs: readonly WrongAttempt[] = !o.correct && derived.length === 0 ? [{}] : derived;
       const attempts = wrongs.length + (o.correct ? 1 : 0);
       const perAttemptMs = o.ms / attempts;
-      // The box/fluent thresholds scale by the item's step count (R213).
-      // Outcomes without an item (quiz questions, table facts) stay at 1
-      // step, so their 8 s / 3 s thresholds do not change.
+      // The box/fluent thresholds scale by the item's step count (R213) and grow by
+      // the time its things take to count. Outcomes without an item (quiz questions,
+      // table facts) stay at 1 step, so their 8 s / 3 s thresholds do not change.
       const steps = o.item ? Math.max(1, playableSteps(o.item).length) : 1;
       const at = opts.now();
       const entry = facts[o.factKey] ?? { a: 0, c: 0, ms: 0, box: stat.box, seenAt: at };
@@ -117,6 +118,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           usedHint: o.usedHint,
           ms: perAttemptMs,
           steps,
+          countingMs: o.item && countingMs(o.item),
           wrongAnswer: wrong?.wrongAnswer,
           sessionNo: opts.sessionNo,
           at,

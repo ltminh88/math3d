@@ -8,6 +8,8 @@ export const td = defineStrings('daily', {
     title: 'Luyện tập hôm nay',
     locked: 'Luyện tập hôm nay sẽ mở sau khi bạn xong chặng 1 ở Cánh Đồng Phép Tính.',
     lockedEnglish: 'Luyện tập hôm nay sẽ mở sau khi em xong chặng 1 trên Đảo Tiếng Anh.',
+    lockedEnglishOrMaths:
+      'Luyện tập hôm nay sẽ mở sau khi bạn xong chặng 1 của Tiếng Anh hoặc chặng 1 của Toán.',
     itemOf: 'Câu {n}/{total}',
     alreadyDone: 'Hôm nay bạn đã luyện rồi. Muốn luyện thêm cho vui không?',
     streak: 'Bạn đã luyện {n} ngày liên tiếp!',
@@ -34,6 +36,8 @@ export const td = defineStrings('daily', {
     title: 'Daily practice',
     locked: 'Daily practice opens after you finish stage 1 of the Math Meadow.',
     lockedEnglish: 'Daily practice opens after you finish stage 1 on English Island.',
+    lockedEnglishOrMaths:
+      'Daily practice opens after you finish stage 1 of English or stage 1 of Math.',
     itemOf: 'Question {n} of {total}',
     alreadyDone: 'You already practiced today. Want an extra round for fun?',
     streak: 'You have practiced {n} days in a row!',
