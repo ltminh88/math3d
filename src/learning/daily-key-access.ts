@@ -52,7 +52,7 @@ export const keyAllowed = (
 };
 
 /**
- * True when an English skill key can be played (R204): a skill whose kinds
+ * True when an English skill key can be played: a skill whose kinds
  * are all new kinds no stage map schedules can hold no attempts in practice,
  * but a stale or hand-edited stat must not surface it in daily practice —
  * the daily item builder would hit the still-stub generator for its kind.
