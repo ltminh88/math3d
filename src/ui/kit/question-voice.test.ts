@@ -74,7 +74,7 @@ describe('a test build', () => {
     expect(voice.hasVoice()).toBe(false);
     expect(voice.mayRead()).toBe(false);
     expect(voice.say('Có mấy quả táo?')).toBe(false);
-    expect(voice.tryOut('Chào bạn!')).toBe(false);
+    expect(voice.sayOnPress('Chào bạn!')).toBe(false);
     voice.unlock();
     voice.stop();
     hide();
@@ -107,7 +107,7 @@ describe('the game itself', () => {
     const voice = inTheGame(speech);
     expect(voice.hasVoice()).toBe(false);
     expect(voice.say('Có mấy quả táo?')).toBe(false);
-    expect(voice.tryOut('Chào bạn!')).toBe(false);
+    expect(voice.sayOnPress('Chào bạn!')).toBe(false);
     expect(speech.words).toEqual([]);
   });
 
@@ -156,15 +156,27 @@ describe('what is said', () => {
     expect([...speech.words, ...speech.wakes]).toEqual([]);
   });
 
-  it('is said while reading aloud is off when a parent tries the voice, but not without sound', () => {
+  it('is said while reading aloud is off when somebody presses for it, but not without sound', () => {
     const speech = new FakeSpeech();
     const voice = inTestBuild(speech);
     appSettings.update({ readAloud: false });
-    expect(voice.tryOut('Chào bạn!')).toBe(true);
+    expect(voice.sayOnPress('Chào bạn!')).toBe(true);
     expect(voice.say('Có mấy quả táo?')).toBe(false);
     appSettings.update({ sound: false });
-    expect(voice.tryOut('Chào bạn!')).toBe(false);
+    expect(voice.sayOnPress('Chào bạn!')).toBe(false);
     expect(speech.said).toEqual(['Chào bạn!']);
+  });
+
+  it('can be asked for with reading aloud off, not without sound or without a voice', () => {
+    const speech = new FakeSpeech();
+    const voice = inTestBuild(speech);
+    appSettings.update({ readAloud: false });
+    expect(voice.canSay()).toBe(true);
+    appSettings.update({ readAloud: true, sound: false });
+    expect(voice.canSay()).toBe(false);
+    appSettings.update({ sound: true });
+    speech.list([]);
+    expect(voice.canSay()).toBe(false);
   });
 });
 
@@ -197,6 +209,33 @@ describe('two texts', () => {
     voice.stop();
     voice.say('Có mấy quả táo?');
     expect(speech.cancels).toBe(0);
+  });
+});
+
+describe('words that have ended', () => {
+  it('are no reason to cut before the next ones', () => {
+    const speech = new FakeSpeech();
+    const voice = inTestBuild(speech);
+    for (const how of ['onend', 'onerror'] as const) {
+      voice.say('Có mấy quả táo?');
+      speech.last.onstart?.();
+      speech.last[how]?.();
+    }
+    voice.say('Có mấy con cá?');
+    expect(speech.cancels).toBe(0);
+    voice.stop();
+    expect(speech.cancels).toBe(1);
+  });
+
+  it('leave the newer ones to be cut when they end late', () => {
+    const speech = new FakeSpeech();
+    const voice = inTestBuild(speech);
+    voice.say('Có mấy quả táo?');
+    const older = speech.last;
+    voice.say('Có mấy con cá?');
+    older.onend?.();
+    voice.stop();
+    expect(speech.cancels).toBe(2);
   });
 });
 
@@ -295,7 +334,7 @@ describe('the voice stops', () => {
     voice.onChange(() => seen.push(voice.say('Có mấy quả táo?')));
     hide();
     expect(voice.say('Có mấy quả táo?')).toBe(false);
-    expect(voice.tryOut('Chào bạn!')).toBe(false);
+    expect(voice.sayOnPress('Chào bạn!')).toBe(false);
     expect(speech.said).toEqual([]);
     hide(false);
     expect(seen).toEqual([true]);

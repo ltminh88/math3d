@@ -1,5 +1,6 @@
 // The loudspeaker of a question for a child who cannot read yet: it reads the question when it
-// comes up and again on every press, and whatever else the host gives it to say.
+// comes up and again on every press, and whatever else the host gives it to say. With reading aloud
+// switched off it only speaks when it is pressed.
 import './question-speaker.css';
 import { defineStrings } from '../../i18n/i18n';
 import { questionVoice } from './question-voice';
@@ -58,19 +59,18 @@ export function mountQuestionSpeaker(
   let unread = true;
   let retired = false;
 
-  const say = (text: string): boolean =>
-    voice.say(text, (speaking) =>
-      button?.classList.toggle('kit-question-speaker--speaking', speaking),
-    );
-  const ask = (): void => {
+  const lightUp = (speaking: boolean): void => {
+    button?.classList.toggle('kit-question-speaker--speaking', speaking);
+  };
+  const ask = (say: typeof voice.say): void => {
     const asked = typeof question === 'string' ? question : question();
-    if (!retired && say(asked)) unread = false;
+    if (!retired && say(asked, lightUp)) unread = false;
   };
   const refresh = (): void => {
-    const mayRead = voice.mayRead();
-    if (mayRead && story) button ??= putButtonBefore(story, ask);
-    if (button) button.hidden = !mayRead;
-    if (unread) ask();
+    const canSay = voice.canSay();
+    if (canSay && story) button ??= putButtonBefore(story, () => ask(voice.sayOnPress));
+    if (button) button.hidden = !canSay;
+    if (unread) ask(voice.say);
   };
 
   const forget = voice.onChange(refresh);
@@ -91,7 +91,7 @@ export function mountQuestionSpeaker(
   return {
     say: (text) => {
       unread = false;
-      if (!retired) say(text);
+      if (!retired) voice.say(text, lightUp);
     },
     stop: () => {
       unread = false;

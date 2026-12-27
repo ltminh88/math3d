@@ -7,26 +7,37 @@ import { mountQuestionSpeaker, type QuestionSpeaker } from '../../ui/kit/questio
 export interface RunVoice {
   /** A new question is on the card. */
   ask(card: HTMLElement, item: ReasoningItem, currentStep: () => number): void;
-  /** A hint, or what was wrong; it takes the place of what is being read. */
+  /** A hint, what was wrong or the next step; it takes the place of what is being read. */
   remark(text: string): void;
   /** The question is over: its last words, if there are any, and nothing after them. */
   over(lastWords: string): void;
+  /** The run is over: whatever is still being said stops. */
+  end(): void;
 }
 
 export function createRunVoice(signal: AbortSignal): RunVoice {
   let speaker: QuestionSpeaker | null = null;
+  let answering = false;
   return {
     ask(card, item, currentStep) {
       speaker = mountQuestionSpeaker(card, {
         question: () => questionAloud(item, currentStep()),
         signal,
       });
+      answering = true;
     },
-    remark: (text) => speaker?.say(text),
+    remark(text) {
+      if (answering) speaker?.say(text);
+    },
     over(lastWords) {
       if (lastWords) speaker?.say(lastWords);
       else speaker?.stop();
+      answering = false;
+    },
+    end() {
+      speaker?.stop();
       speaker = null;
+      answering = false;
     },
   };
 }

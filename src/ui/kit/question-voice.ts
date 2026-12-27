@@ -21,15 +21,17 @@ export type OnSpeaking = (speaking: boolean) => void;
 export interface QuestionVoice {
   /** The device itself has a voice for the language of the game. */
   hasVoice(): boolean;
-  /** It has, and both the sound and reading aloud are switched on. */
+  /** It has, and the sound is on: words can be had for a press. */
+  canSay(): boolean;
+  /** Reading aloud is switched on as well: the words come by themselves. */
   mayRead(): boolean;
   /**
    * Says the text in place of what is being said. False when nothing is said: no words, no voice,
    * a switch turned off or a page out of sight.
    */
   say(text: string, onSpeaking?: OnSpeaking): boolean;
-  /** Says it even while reading aloud is switched off: a parent tries the voice. */
-  tryOut(text: string, onSpeaking?: OnSpeaking): boolean;
+  /** Says it even while reading aloud is switched off: somebody has pressed for the words. */
+  sayOnPress(text: string, onSpeaking?: OnSpeaking): boolean;
   stop(): void;
   /** Lets an iPad speak later on, when called inside a tap. */
   unlock(): void;
@@ -69,7 +71,7 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
   let current: { readonly tell: OnSpeaking; words?: Words } | null = null;
   let saidSinceTheLastCut = false;
   let awake = false;
-  let trying = false;
+  let pressedFor = false;
   let readVoicesAgain = (): void => {};
 
   const over = (): void => {
@@ -99,7 +101,9 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
       const mine = text.trim() ? current : null;
       if (mine) mine.words = utterance;
       const ended = (): void => {
-        if (mine && mine === current) over();
+        if (!mine || mine !== current) return;
+        saidSinceTheLastCut = false; // Nothing is left to cut.
+        over();
       };
       utterance.onstart = () => {
         awake = true;
@@ -111,7 +115,7 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
     },
     getLanguage,
     isMuted: () => !appSettings.get().sound,
-    isReadAloudEnabled: () => trying || appSettings.get().readAloud,
+    isReadAloudEnabled: () => pressedFor || appSettings.get().readAloud,
   });
 
   const switchedOn = (): boolean => appSettings.get().sound && appSettings.get().readAloud;
@@ -150,14 +154,15 @@ export function createQuestionVoice(mode: string = import.meta.env.MODE): Questi
 
   return {
     hasVoice,
+    canSay: () => appSettings.get().sound && hasVoice(),
     mayRead: () => switchedOn() && hasVoice(),
     say,
-    tryOut: (text, onSpeaking) => {
-      trying = true;
+    sayOnPress: (text, onSpeaking) => {
+      pressedFor = true;
       try {
         return say(text, onSpeaking);
       } finally {
-        trying = false;
+        pressedFor = false;
       }
     },
     stop,

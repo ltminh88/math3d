@@ -27,3 +27,7 @@ export const levelNameOf = (levelId: string): string =>
 /** What the button that ends a run says: where the child comes back to. */
 export const leaveLabelOf = (levelId: string): string =>
   homeLevel(levelId) ? tl('leaveToStages') : tl('leave');
+
+/** Told once the child is back there. */
+export const backAgainOf = (levelId: string): string =>
+  homeLevel(levelId) ? tl('backAtStages') : tl('backAtGate');

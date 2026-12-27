@@ -47,6 +47,15 @@ describe('the voice of a run of grade-1 maths', () => {
     expect(heard).toEqual(['card: apples, step 0', 'card: here is the answer']);
   });
 
+  it('is quiet once the run is over, also in the middle of the last words', () => {
+    const voice = createRunVoice(new AbortController().signal);
+    voice.ask(card('card'), item('apples'), () => 0);
+    voice.over('here is the answer');
+    voice.end();
+    voice.remark('too late');
+    expect(heard.slice(1)).toEqual(['card: here is the answer', 'card is quiet']);
+  });
+
   it('asks for the step the child is at when the loudspeaker is pressed later', () => {
     let step = 0;
     createRunVoice(new AbortController().signal).ask(card('card'), item('apples'), () => step);

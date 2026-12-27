@@ -62,6 +62,7 @@ beforeEach(() => {
   learner = 'grade1';
   levelProgress = {};
   factStats = played([...ENGLISH, MATHS]);
+  globalThis.__MATH1_READY__ = true;
 });
 afterEach(() => {
   globalThis.__MATH1_READY__ = undefined;
@@ -102,6 +103,15 @@ describe('daily practice of the grade-1 child', () => {
     expect(unlockQuestionVoice).not.toHaveBeenCalled();
   });
 
+  it('knows nothing of the maths while no stage is ready, whatever a save holds', () => {
+    globalThis.__MATH1_READY__ = undefined;
+    levelProgress = { math1: { stars: 3 } };
+    expect(open()).toMatch(/^Luyện tập hôm nay sẽ mở/);
+    levelProgress = { island: { stars: 1 }, math1: { stars: 3 } };
+    expect(open()).not.toContain(MATHS);
+    expect(open()).toHaveLength(ENGLISH.length);
+  });
+
   it('stays closed without stage 1 of either', () => {
     const closed: (typeof levelProgress)[] = [
       {},
@@ -115,6 +125,7 @@ describe('daily practice of the grade-1 child', () => {
   });
 
   it('names English alone while maths is not open, and both once it is', () => {
+    globalThis.__MATH1_READY__ = undefined;
     expect(open()).toBe('Luyện tập hôm nay sẽ mở sau khi em xong chặng 1 trên Đảo Tiếng Anh.');
     globalThis.__MATH1_READY__ = true;
     expect(open()).toBe(
@@ -122,7 +133,7 @@ describe('daily practice of the grade-1 child', () => {
     );
     setLanguage('en');
     expect(open()).toBe(
-      'Daily practice opens after you finish stage 1 of English or stage 1 of Math.',
+      'Daily practice opens after you finish stage 1 of English or stage 1 of Maths.',
     );
   });
 });

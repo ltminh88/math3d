@@ -37,7 +37,7 @@ export const td = defineStrings('daily', {
     locked: 'Daily practice opens after you finish stage 1 of the Math Meadow.',
     lockedEnglish: 'Daily practice opens after you finish stage 1 on English Island.',
     lockedEnglishOrMaths:
-      'Daily practice opens after you finish stage 1 of English or stage 1 of Math.',
+      'Daily practice opens after you finish stage 1 of English or stage 1 of Maths.',
     itemOf: 'Question {n} of {total}',
     alreadyDone: 'You already practiced today. Want an extra round for fun?',
     streak: 'You have practiced {n} days in a row!',

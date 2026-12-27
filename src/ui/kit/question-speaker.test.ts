@@ -103,15 +103,28 @@ describe('the button', () => {
     expect(card.querySelectorAll('button')).toHaveLength(1);
   });
 
-  it.each([{ sound: false }, { readAloud: false }])('is away while %o is chosen', async (off) => {
-    const { settings } = await open(off);
+  it('is away while the sound is off', async () => {
+    const { settings } = await open({ sound: false });
     const card = cardAsking();
     speakerOn(card);
     expect(buttonOf(card)).toBeNull();
-    settings.update({ sound: true, readAloud: true });
+    settings.update({ sound: true });
     expect(buttonOf(card)?.hidden).toBe(false);
-    settings.update(off);
+    settings.update({ sound: false });
     expect(buttonOf(card)?.hidden).toBe(true);
+  });
+
+  it('stays while reading aloud is off: a child who cannot read asks for the words', async () => {
+    const { settings } = await open({ readAloud: false });
+    const card = cardAsking();
+    const speaker = speakerOn(card);
+    speaker.say('Đếm nhé.');
+    expect(speech.said).toEqual([]);
+    expect(buttonOf(card)?.hidden).toBe(false);
+    buttonOf(card)?.click();
+    expect(speech.said).toEqual([QUESTION]);
+    settings.update({ readAloud: true });
+    expect(speech.said).toEqual([QUESTION]);
   });
 
   it('shows that it is speaking, and only then', async () => {

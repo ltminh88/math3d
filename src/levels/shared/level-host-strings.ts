@@ -58,6 +58,7 @@ export const tl = defineStrings('levelHost', {
     reloadingNewBuild: 'Game vừa có bản mới, đang tải lại. Bạn chờ chút nhé!',
     levelDone: 'Hoàn thành màn chơi! +{xp} XP, +{coins} xu',
     backAtGate: 'Bạn đã trở lại cổng.',
+    backAtStages: 'Bạn đã trở lại trang các chặng.',
   },
   en: {
     gateField: 'Math Meadow Gate',
@@ -114,6 +115,7 @@ export const tl = defineStrings('levelHost', {
     reloadingNewBuild: 'A new version is ready, reloading. One moment!',
     levelDone: 'Level complete! +{xp} XP, +{coins} coins',
     backAtGate: 'You are back at the gate.',
+    backAtStages: 'You are back at the stages.',
   },
 });
 

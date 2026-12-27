@@ -53,7 +53,7 @@ function tryVoice(): void {
     const silent = setTimeout(() => {
       note.textContent = tv('notStarted');
     }, SILENT_AFTER_MS);
-    voice.tryOut(tv('trial'), (speaking) => {
+    voice.sayOnPress(tv('trial'), (speaking) => {
       clearTimeout(silent);
       if (speaking) note.textContent = '';
     });

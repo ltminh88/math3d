@@ -2,6 +2,7 @@
 // panel, keys and camera, and with questions, words and stages of its own.
 import { Scene } from 'three';
 import { grade1StageGuide, grade1StageName } from '../../grade1/grade1-words';
+import { stepAloud } from '../../grade1/question-aloud';
 import { NumberfortCamera } from '../numberfort/numberfort-camera';
 import { showNumberfortCelebration } from '../numberfort/numberfort-celebration';
 import { buildNumberfortDiorama } from '../numberfort/numberfort-diorama-builder';
@@ -13,6 +14,7 @@ import type { LevelContext, LevelModule, LevelSession } from '../shared/level-ty
 import { attachLevelZoom } from '../shared/level-zoom';
 import { panelCover } from '../shared/panel-cover';
 import '../shared/level-zoom.css';
+import { buttonWithNumber } from './button-with-number';
 import { planGrade1Run } from './math1-run-plan';
 import { createRunVoice } from './math1-run-voice';
 import { math1Strings } from './math1-strings';
@@ -70,7 +72,9 @@ function start(ctx: LevelContext): LevelSession {
         // Only what the card says of an answer it had to show; praise stays unread.
         voice.over(panel.panel.querySelector('.feedback.gentle')?.textContent ?? '');
       },
+      nextStepAloud: (stepIndex) => (c.plan ? stepAloud(c.plan.item, stepIndex) : ''),
       onLevelDone(earned, stars) {
+        voice.end();
         ctx.finished?.();
         // The zoom buttons would lie over the card, and nothing is left to look at closer.
         zoomHandle.dispose();
@@ -95,7 +99,11 @@ function start(ctx: LevelContext): LevelSession {
     words,
   );
   controller.current = c;
-  listenNumberfortKeys(c, ctx.ui, ctx.disposer.signal);
+  listenNumberfortKeys(c, ctx.ui, ctx.disposer.signal, buttonWithNumber);
+  // Touching things to count is work too: no hint offers itself meanwhile.
+  const { signal } = ctx.disposer;
+  for (const work of ['pointerdown', 'keydown'] as const)
+    panel.panel.addEventListener(work, () => c.stillBusy(), { signal });
   if (import.meta.env.MODE === 'test') ctx.disposer.onDispose(installMath1TestHook(c));
   c.startRound();
 

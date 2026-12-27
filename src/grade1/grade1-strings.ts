@@ -34,7 +34,7 @@ export const sharedGrade1Words = defineBlockWords('grade1', {
     less: '<',
     same: '=',
     pictureOf: 'Picture: {thing}',
-    oneThing: '{thing}',
+    oneThing: '1 {thing}',
     onceMore: 'Listen to the question or read it again, slowly!',
   },
 });

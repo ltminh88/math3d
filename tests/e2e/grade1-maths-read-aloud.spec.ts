@@ -60,3 +60,14 @@ test('a run of grade-1 maths is read to the child', async ({ page }) => {
   await expect(page.locator('#english-home')).toBeVisible();
   expect(await lastHeard(page), 'cut in the middle').toBe('—');
 });
+
+test('the tap on a stage is what lets an iPad read its first question', async ({ page }) => {
+  test.setTimeout(SLOW_TEST_MS);
+  await page.addInitScript(() => Object.assign(globalThis, { __MATH1_READY__: true }));
+  await giveTheDeviceAVoice(page, true);
+  await openAs(page, GRADE1_NAME);
+  await page.getByRole('button', { name: 'Toán', exact: true }).tap();
+  await page.locator('.english-home-card[data-stage="1"]').tap();
+  await expect(page.locator('.math1-panel .kit-step')).toBeVisible();
+  await expect.poll(() => lastHeard(page)).toBe(await story(page));
+});

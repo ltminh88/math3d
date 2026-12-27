@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grade1StageOpen } from './grade1-stage-rule';
+import { grade1StageOpen, stageBefore } from './grade1-stage-rule';
 
 const everyStage = () => true;
 
@@ -15,6 +15,16 @@ describe('which stage of grade-1 maths a child may play', () => {
     expect(grade1StageOpen(2, [1], everyStage)).toBe(true);
     expect(grade1StageOpen(3, [1], everyStage)).toBe(false);
     expect(grade1StageOpen(9, [0, 0, 0, 0, 0, 0, 1, 1], everyStage)).toBe(true);
+  });
+
+  it('goes by the last ready stage before it where one in between is still being written', () => {
+    const without8 = (stage: number) => stage !== 8;
+    expect(stageBefore(9, without8)).toBe(7);
+    expect(grade1StageOpen(9, [0, 0, 0, 0, 0, 0, 0], without8)).toBe(false);
+    expect(grade1StageOpen(9, [0, 0, 0, 0, 0, 0, 1], without8)).toBe(true);
+    const without7 = (stage: number) => stage !== 7;
+    expect(stageBefore(8, without7)).toBeNull();
+    expect(grade1StageOpen(8, [], without7)).toBe(true);
   });
 
   it('never opens a stage that is not ready', () => {

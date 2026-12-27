@@ -7,7 +7,15 @@
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { NumberfortRoundController } from './numberfort-round-controller';
 
-const OPTION_KEY = /^[1-4]$/;
+/** The answer button a digit presses, if any. */
+export type ButtonForDigit = (
+  buttons: readonly HTMLButtonElement[],
+  digit: string,
+) => HTMLButtonElement | undefined;
+
+/** 1 is the first answer, 4 the fourth. */
+export const buttonAtPlace: ButtonForDigit = (buttons, digit) =>
+  /^[1-4]$/.test(digit) ? buttons[Number(digit) - 1] : undefined;
 
 function buttonsOf(card: HTMLElement | null, selector: string): HTMLButtonElement[] {
   return card ? [...card.querySelectorAll<HTMLButtonElement>(selector)] : [];
@@ -17,6 +25,7 @@ export function listenNumberfortKeys(
   controller: NumberfortRoundController,
   layer: HTMLElement,
   signal: AbortSignal,
+  buttonFor: ButtonForDigit = buttonAtPlace,
 ): void {
   const onKey = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -48,14 +57,14 @@ export function listenNumberfortKeys(
       event.preventDefault();
       return;
     }
-    if (!OPTION_KEY.test(event.key)) return;
+    if (!/^\d$/.test(event.key)) return;
     const selector =
       kind === 'choice'
         ? '.kit-choices button'
         : kind === 'multi'
           ? '.kit-multi__option'
           : '.kit-verdict button';
-    const target = buttonsOf(card, selector)[Number(event.key) - 1];
+    const target = buttonFor(buttonsOf(card, selector), event.key);
     if (!target || target.disabled) return;
     event.preventDefault();
     target.click();

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LEVEL_GATES } from '../../config/level-gate-config';
 import { GRADE1_STAGES } from '../../grade1/grade1-stages';
-import { homeLevel, leaveLabelOf, levelNameOf } from './home-levels';
+import { backAgainOf, homeLevel, leaveLabelOf, levelNameOf } from './home-levels';
 import { gateNameOf, tl } from './level-host-strings';
 import { stageStatus } from './level-stages';
 import { stageProgressFor } from './stage-progress-for';
@@ -30,6 +30,8 @@ describe('levels without a gate', () => {
   it('leads back to the world from a level with a gate, else to the page of the stages', () => {
     expect(leaveLabelOf('field')).toBe(tl('leave'));
     expect(leaveLabelOf('math1')).toBe('Về các chặng');
+    expect(backAgainOf('field')).toBe(tl('backAtGate'));
+    expect(backAgainOf('math1')).toBe('Bạn đã trở lại trang các chặng.');
   });
 
   it('counts the stages of grade-1 maths up to the last one that is ready', () => {
