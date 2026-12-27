@@ -17,6 +17,7 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-things-to-count':
       return scene.count;
     case 'g1-week-strip':
+    case 'g1-clock':
       return 0;
   }
 }

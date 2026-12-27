@@ -21,7 +21,7 @@ export const drawWeekStrip: DrawGrade1Picture<WeekStripScene> = ({ named }) => {
       class: 'g1-day__name',
     });
     name.textContent = renderGrade1Prompt({ key: `shortDay${place}` });
-    name.style.fontSize = `${name.textContent.length > 2 ? 35 : 44}px`;
+    name.style.fontSize = `${name.textContent.length > 2 ? 33 : 44}px`;
     box.append(
       svgEl('rect', {
         x: place * BOX + AIR,

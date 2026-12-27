@@ -1,0 +1,40 @@
+/* A clock face on the full hour (clock-on-the-hour-picture.ts). */
+.g1-clock__face {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+.g1-clock__number {
+  font: 900 34px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.g1-clock__hand {
+  stroke-linecap: round;
+}
+
+.g1-clock__hand--long {
+  stroke: #457b9d;
+  stroke-width: 8;
+}
+
+.g1-clock__hand--short {
+  stroke: #d1495b;
+  stroke-width: 14;
+}
+
+.g1-clock__pin {
+  fill: var(--ink);
+}
+
+/* From the second hint on the long hand steps back, so the short one is looked at first. */
+.g1-clock--look .g1-clock__hand--long {
+  opacity: 0.3;
+}
+
+.g1-clock--look .g1-clock__hand--short {
+  stroke-width: 20;
+}

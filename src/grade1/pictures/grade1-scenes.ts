@@ -19,5 +19,11 @@ export interface WeekStripScene {
   readonly named: readonly number[];
 }
 
-export type Grade1Scene = ThingsToCountScene | WeekStripScene;
+/** A clock face on the full hour, 1 to 12. */
+export interface ClockScene {
+  readonly kind: 'g1-clock';
+  readonly hour: number;
+}
+
+export type Grade1Scene = ThingsToCountScene | WeekStripScene | ClockScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

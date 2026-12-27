@@ -3,5 +3,6 @@
 import type { Grade1Stage } from '../grade1-stages';
 
 export const LENGTH_AND_TIME_STAGES: readonly Grade1Stage[] = [
+  { stage: 28, skills: ['g1-hours-on-the-clock'] },
   { stage: 29, skills: ['g1-days-of-the-week'] },
 ];

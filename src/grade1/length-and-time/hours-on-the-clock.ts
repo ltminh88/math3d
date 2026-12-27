@@ -1,0 +1,58 @@
+// "Đồng hồ chỉ mấy giờ?": a clock face, always on the full hour. First the hour itself, alone or as
+// a moment of the child's day; later the hour before and after it.
+import { pick } from '../../learning/seeded-rng';
+import type { SkillTier } from '../../learning/skill-tiers';
+import type { PromptRef } from '../../reasoning/reasoning-types';
+import { wordsParam } from '../grade1-block-words';
+import { type Grade1Generator, NO_PROMPT } from '../grade1-item';
+import { MOMENTS } from './moments-of-the-day';
+
+const HOURS = Array.from({ length: 12 }, (_, i) => i + 1);
+
+interface Asked {
+  readonly story: PromptRef;
+  readonly hour: number;
+  /** From the hour on the face to the one asked for. */
+  readonly later: number;
+}
+
+const atEveryHour = (key: string, later: number): readonly Asked[] =>
+  HOURS.map((hour) => ({ story: { key }, hour, later }));
+
+const read = atEveryHour('readClock', 0);
+const moments: readonly Asked[] = MOMENTS.flatMap(({ doing, hours }) =>
+  hours.map((hour) => ({
+    story: { key: 'momentOfDay', params: { doing: wordsParam(doing) } },
+    hour,
+    later: 0,
+  })),
+);
+const oneAway = [...atEveryHour('inOneHour', 1), ...atEveryHour('oneHourAgo', -1)];
+const twoAway = [...atEveryHour('inTwoHours', 2), ...atEveryHour('twoHoursAgo', -2)];
+
+const QUESTIONS: Readonly<Record<SkillTier, readonly Asked[]>> = {
+  1: [...read, ...moments],
+  2: [...read, ...oneAway, ...oneAway],
+  3: [...oneAway, ...twoAway],
+};
+
+const PLANS: Readonly<Record<string, string>> = {
+  '0': 'planShortHandPoints',
+  '1': 'planShortHandOn',
+  '-1': 'planShortHandBack',
+  '2': 'planShortHandOnTwice',
+  '-2': 'planShortHandBackTwice',
+};
+
+export const hoursOnTheClock: Grade1Generator = (rng, tier) => {
+  const { story, hour, later } = pick(rng, QUESTIONS[tier]);
+  return {
+    skillId: 'g1-hours-on-the-clock',
+    tier,
+    story,
+    steps: [{ kind: 'number', prompt: NO_PROMPT, answer: ((hour - 1 + later + 12) % 12) + 1 }],
+    work: [],
+    scene: { kind: 'g1-clock', hour },
+    hints: [[{ key: 'lookShortHand' }, { key: PLANS[later] ?? '' }]],
+  };
+};

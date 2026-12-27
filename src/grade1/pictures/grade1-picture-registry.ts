@@ -1,6 +1,7 @@
 // The pictures of grade-1 maths, one file for each kind. They have a list of their own because a
 // child touches them, while the pictures of the other levels stand still.
 import type { PracticeScene } from '../../practice/practice-scene';
+import { drawClockOnTheHour } from './clock-on-the-hour-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawThingsToCount } from './things-to-count-picture';
@@ -11,6 +12,7 @@ const PICTURES: {
 } = {
   'g1-things-to-count': drawThingsToCount,
   'g1-week-strip': drawWeekStrip,
+  'g1-clock': drawClockOnTheHour,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);
