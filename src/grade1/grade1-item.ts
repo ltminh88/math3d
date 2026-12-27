@@ -4,7 +4,7 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PracticeItem } from '../practice/practice-scene';
-import type { PromptRef } from '../reasoning/reasoning-types';
+import type { PromptRef, ReasoningItem } from '../reasoning/reasoning-types';
 import type { Grade1Scene } from './pictures/grade1-scenes';
 
 /** Second and third hint of one step: where to look, then how to go about it. Never the answer. */
@@ -14,7 +14,15 @@ export type Grade1Item = Omit<PracticeItem, 'scene'> & {
   readonly scene?: Grade1Scene;
   /** One pair for each playable step, in step order. */
   readonly hints: readonly Grade1StepHints[];
+  /** The sum it is about, whichever number is missing: "3+4". Such sums are remembered one by one. */
+  readonly sum?: string;
+  /** Worth meeting now and then, not more: a run asks one of these. */
+  readonly rare?: boolean;
 };
+
+/** Undefined for a question that is about no sum to know by heart. */
+export const sumAsked = (item: ReasoningItem): string | undefined =>
+  (item as Partial<Grade1Item>).sum;
 
 /** Pure and deterministic for a seeded `rng`, like every generator of the game. */
 export type Grade1Generator = (rng: Rng, tier: SkillTier) => Grade1Item;

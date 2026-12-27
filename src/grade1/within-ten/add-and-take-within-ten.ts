@@ -16,7 +16,15 @@ interface Question {
   readonly story: PromptRef;
   readonly answer: number;
   readonly hints: Grade1StepHints;
+  readonly sum: string;
+  readonly rare: boolean;
 }
+
+/** The sum behind a question, whichever of its numbers is missing; one with a zero is rare. */
+const behind = (a: number, sign: '+' | '−', b: number): Pick<Question, 'sum' | 'rare'> => ({
+  sum: `${a}${sign}${b}`,
+  rare: a === 0 || b === 0 || (sign === '−' && a === b),
+});
 
 const typed = (skillId: string, tier: SkillTier, question: Question): Grade1Item => ({
   skillId,
@@ -25,12 +33,15 @@ const typed = (skillId: string, tier: SkillTier, question: Question): Grade1Item
   steps: [{ kind: 'number', prompt: NO_PROMPT, answer: question.answer }],
   work: [],
   hints: [question.hints],
+  sum: question.sum,
+  rare: question.rare,
 });
 
 function sumOf(a: number, b: number): Question {
   const withZero = a === 0 || b === 0;
   const params = { a: Math.max(a, b), b: Math.min(a, b) };
   return {
+    ...behind(a, '+', b),
     story: { key: 'addUp', params: { a, b } },
     answer: a + b,
     hints: withZero
@@ -46,6 +57,7 @@ function sumOf(a: number, b: number): Question {
 function secondOf(a: number, hidden: number): Question {
   const params = { a, c: a + hidden };
   return {
+    ...behind(a, '+', hidden),
     story: { key: 'addMissing', params },
     answer: hidden,
     hints: [
@@ -59,6 +71,7 @@ function secondOf(a: number, hidden: number): Question {
 function firstOf(hidden: number, b: number): Question {
   const c = hidden + b;
   return {
+    ...behind(hidden, '+', b),
     story: { key: 'addFirstMissing', params: { b, c } },
     answer: hidden,
     hints: [
@@ -82,6 +95,7 @@ export const addWithinTen: Grade1Generator = (rng, tier) => {
 function differenceOf(a: number, b: number): Question {
   const params = { a, b };
   return {
+    ...behind(a, '−', b),
     story: { key: 'takeAway', params },
     answer: a - b,
     hints:
@@ -100,6 +114,7 @@ function differenceOf(a: number, b: number): Question {
 function goneOf(a: number, hidden: number): Question {
   const params = { a, c: a - hidden };
   return {
+    ...behind(a, '−', hidden),
     story: { key: 'takeMissing', params },
     answer: hidden,
     hints: [
