@@ -9,7 +9,7 @@ import type { BundlesScene } from './grade1-scenes';
 import './grade1-bundles.css';
 
 const BUNDLE_W = 96;
-const BUNDLE_H = 168;
+const BUNDLE_H = 128;
 const GAP = 28;
 const STICK_W = 14;
 const STICK_GAP = 10;
@@ -37,7 +37,7 @@ export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
   const onesWidth = scene.ones === 0 ? 0 : scene.ones * (STICK_W + STICK_GAP) - STICK_GAP;
   const bundlesWidth = Math.min(scene.tens, perRow) * (BUNDLE_W + GAP) - GAP;
   const width = Math.max(bundlesWidth, onesWidth, BUNDLE_W);
-  const height = bundleRows * BUNDLE_H + (bundleRows - 1) * GAP + (scene.ones > 0 ? 132 : 0);
+  const height = bundleRows * BUNDLE_H + (bundleRows - 1) * GAP + (scene.ones > 0 ? 104 : 0);
   const element = sceneRoot(width, height, renderGrade1Prompt({ key: 'pictureOfSticks' }));
   element.setAttribute('role', 'group');
   const numbers = svgEl('g', { class: 'g1-bundle-numbers' });
@@ -98,11 +98,11 @@ export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
         x: x - 8,
         y: onesY - 8,
         width: STICK_W + 16,
-        height: 116,
+        height: 92,
         rx: 14,
         class: 'g1-bundle__ground',
       }),
-      stick(x, onesY, 100),
+      stick(x, onesY, 76),
     );
     counted(
       group,
