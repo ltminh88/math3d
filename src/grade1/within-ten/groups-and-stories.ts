@@ -49,6 +49,10 @@ function stepOf(rng: Rng, { pair, sign, form }: Asked): ReasoningStep {
   return { kind: 'choice', prompt: NO_PROMPT, options: offer(rng, pair, sign) };
 }
 
+/** Two groups are the same two whichever stands first. */
+const numbersOf = ({ pair: { a, b }, sign }: Asked): string =>
+  sign === '+' ? `${Math.min(a, b)}+${Math.max(a, b)}` : `${a}−${b}`;
+
 function item(
   rng: Rng,
   tier: SkillTier,
@@ -72,6 +76,8 @@ function item(
     work: [],
     scene: pictureOf(rng, tier, asked),
     hints: [[hint(look), hint(plan)]],
+    numbers: numbersOf(asked),
+    rare: sign === '−' && pair.a === pair.b,
   };
 }
 
