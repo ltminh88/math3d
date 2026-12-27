@@ -3,6 +3,7 @@
 // stays as dealt.
 import type { ColumnCalcScene } from '../arithmetic/column-calc-scene-types';
 import { columnSceneAfter } from '../arithmetic/column-scene-progress';
+import { drawGrade1Picture, isGrade1Scene } from '../grade1/pictures/grade1-picture-registry';
 import { sceneAsTold } from '../measurement/scene-as-told';
 import type { PracticeItem, PracticeScene } from '../practice/practice-scene';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
@@ -11,6 +12,8 @@ import { renderScene } from './dialog-scenes/dialog-scene-registry';
 export interface ItemPicture {
   /** Shows the picture as it stands after `done` answered steps. */
   after(done: number): void;
+  /** Shows in the picture what the hint of `rung` speaks of; most pictures stay as they are. */
+  hint?(rung: number): void;
   /**
    * Moves the question's words from the step card to the picture they speak of: on top of
    * the steps they scrolled out of sight with them on a phone held sideways.
@@ -37,19 +40,30 @@ function setPictureShape(host: HTMLElement, picture: SVGElement): void {
 export function mountItemPicture(host: HTMLElement, item: PracticeItem): ItemPicture {
   const scene = sceneAsTold(item);
   const steps = playableSteps(item);
-  const draw = (shown: PracticeScene): void => {
-    // A scene kind without a renderer never reaches the dialog (the daily filter plans only
-    // renderable skills), so a null is a no-op.
-    const picture = renderScene(shown);
-    if (!picture) return;
+  const place = (picture: SVGElement): void => {
     host.querySelector('svg')?.remove();
     host.prepend(picture);
     setPictureShape(host, picture);
   };
-  if (scene) draw(scene);
   const caption = (story: HTMLElement): void => {
     if (host.firstChild) host.append(story);
   };
+  if (scene && isGrade1Scene(scene)) {
+    const picture = drawGrade1Picture(scene);
+    place(picture.element);
+    return {
+      after: (done) => picture.after?.(done),
+      hint: (rung) => picture.hint?.(rung),
+      caption,
+    };
+  }
+  const draw = (shown: PracticeScene): void => {
+    // A scene kind without a renderer never reaches the dialog (the daily filter plans only
+    // renderable skills), so a null is a no-op.
+    const picture = renderScene(shown);
+    if (picture) place(picture);
+  };
+  if (scene) draw(scene);
   if (!scene || !isColumnSum(scene) || scene.buggy) return { after: () => {}, caption };
   // The answers stay readable in the picture, so the list may fold its older steps
   // (practice-dialog-picture-room.css).

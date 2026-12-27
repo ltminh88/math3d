@@ -7,8 +7,8 @@ import type { FactKey } from '../../learning/fact-key';
 import type { DeltaFact } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
+import { itemForSkill } from '../../practice/item-for-skill';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import { newId } from '../../store/new-id';
 import type { GameSnapshot } from '../../store/progress-repository';
 import { progressViewFromSnapshot } from '../../store/store-to-save-v1';
@@ -139,7 +139,7 @@ function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedS
   // so it falls back to reasoning, which its verbatim keys need. The card
   // itself gets the same renderer, so the buttons carry the labels the hook
   // returns.
-  const render = renderPromptFor(familyOfSkill(skillId));
+  const render = wordsForSkill(skillId);
   const card = createStepCard(item, {
     render,
     onComplete: () => card.element.setAttribute('data-complete', 'true'),

@@ -2,6 +2,7 @@
 // plus the operation of the step the child is on, with "?" where its result goes. A hint never
 // states the current step's answer; it only reuses numbers already on screen (the story, the
 // prompts and the answers of the steps already done).
+import { grade1Hint } from '../../grade1/grade1-hints';
 import type { PracticeItem } from '../../practice/practice-scene';
 import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
@@ -98,6 +99,8 @@ function hintStepOperation(item: ReasoningItem, stepIndex: number): string | nul
 
 /** Hint text for `rung` (1-3) while the child is on playable step `stepIndex`. */
 export function reasoningHint(item: PracticeItem, rung: number, stepIndex: number): string {
+  const ownHint = grade1Hint(item, rung, stepIndex);
+  if (ownHint !== null) return ownHint;
   const story = item.story.key.startsWith('chainShop');
   const pair =
     questionFormHint(item, stepIndex) ??

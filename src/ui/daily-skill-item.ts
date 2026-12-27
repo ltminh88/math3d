@@ -16,9 +16,8 @@ import {
   plainWrongSentence,
   wrongAnswerFeedback,
 } from '../levels/shared/wrong-answer-feedback';
-import { renderPromptFor } from '../practice/family-prompt-registry';
-import { familyOfSkill } from '../practice/item-for-skill';
 import { drawRunItem } from '../practice/run-item-draw';
+import { wordsForSkill } from '../practice/words-for-skill';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
 import '../styles/dialog-scene-numbers.css';
@@ -137,10 +136,9 @@ export function mountSkillItem(
     nextButton.focus({ preventScroll: true });
   };
 
-  // The step card renders the item's story/steps through its family's prompt
-  // renderer from the registry (reasoning by default). Without this, prompts
-  // show as raw keys ("reasoning.rulerCm", "numbers.askNumber").
-  const render = renderPromptFor(familyOfSkill(plan.skillId));
+  // The step card renders the item's story/steps in the skill's own words. Without this,
+  // prompts show as raw keys ("reasoning.rulerCm", "numbers.askNumber").
+  const render = wordsForSkill(plan.skillId);
   const card = createStepCard(plan.item, {
     render,
     onAnswer: (event) => {
@@ -186,6 +184,7 @@ export function mountSkillItem(
     if (!flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
+    picture.hint?.(flow.hint.rung);
     dropHintOffer(feedbackEl);
     hintButton.classList.remove('offer');
     hintButton.disabled = !flow.canHint;

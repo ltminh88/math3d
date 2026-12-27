@@ -17,6 +17,7 @@ import { DATA_ENTRIES } from '../data/data-skill-entries';
 import { ENGLISH_ENTRIES } from '../english/english-skill-entries';
 import { FRACTION_ENTRIES } from '../fractions/fraction-skill-entries';
 import { GEOMETRY_ENTRIES } from '../geometry/geometry-skill-entries';
+import { GRADE1_ENTRIES } from '../grade1/grade1-skill-entries';
 import { LENGTH_SKILL_ENTRIES } from '../measurement/length-skill-entries';
 import { MONEY_ENTRIES } from '../money/money-skill-entries';
 import { NUMBER_ENTRIES } from '../numbers/number-skill-entries';
@@ -109,7 +110,10 @@ export const SKILL_CATALOG: readonly SkillEntry[] = Object.freeze([
   ...MATH_P9_ENTRIES,
 ]);
 
-const BY_ID: ReadonlyMap<string, SkillEntry> = new Map(SKILL_CATALOG.map((s) => [s.id, s]));
+/** Grade-1 maths has a list of its own: what is made from the catalog above is for grade 3. */
+const BY_ID: ReadonlyMap<string, SkillEntry> = new Map(
+  [...SKILL_CATALOG, ...GRADE1_ENTRIES].map((s) => [s.id, s]),
+);
 
 export type SkillId = string;
 

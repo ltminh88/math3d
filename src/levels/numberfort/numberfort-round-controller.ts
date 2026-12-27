@@ -156,6 +156,7 @@ export class NumberfortRoundController {
     if (!flow || flow.done) return;
     const text = flow.takeHint();
     this.panel.showHint(flow.hint.rung, text);
+    this.picture?.hint?.(flow.hint.rung);
     this.panel.offerHint(false);
     // The last taught rung is shown: the button is spent until the next step.
     this.panel.hint.disabled = flow.hint.rung >= LAST_REASONING_RUNG;

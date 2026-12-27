@@ -4,9 +4,9 @@
 import { skillKey } from '../../learning/fact-key';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill, itemForSkill } from '../../practice/item-for-skill';
+import { itemForSkill } from '../../practice/item-for-skill';
 import type { PracticeItem } from '../../practice/practice-scene';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import { mountSkillItem, skillItemHtml } from '../../ui/daily-skill-item';
 import { openDialog } from '../../ui/dialog';
 import { type PlannedStep, plannedSteps } from './planned-steps';
@@ -35,7 +35,7 @@ export function openPracticeItem(
     { onAnswered: () => {}, onNext: () => {}, onLeave: () => {} },
   );
   return {
-    steps: plannedSteps(item, renderPromptFor(familyOfSkill(skillId))),
+    steps: plannedSteps(item, wordsForSkill(skillId)),
     picture: item.scene?.kind ?? null,
   };
 }

@@ -2,8 +2,7 @@
 // the step card mounted over it, and the wording of a wrong answer. The controller
 // keeps the round state and decides when each of these runs.
 
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill } from '../../practice/item-for-skill';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import type { ItemPicture } from '../../ui/daily-item-picture';
 import { createStepCard, type StepAnswerEvent, type StepCard } from '../../ui/kit/step-card';
 import type { LevelContext } from '../shared/level-types';
@@ -50,7 +49,7 @@ export function openNumberfortRound(args: {
   const flow = new ReasoningRoundFlow(plan, () => performance.now(), ctx.learning.lastRun);
   args.previousCard?.destroy();
   const picture = showRoundPicture(panel.sceneHost, plan.item);
-  const render = renderPromptFor(familyOfSkill(plan.skillId));
+  const render = wordsForSkill(plan.skillId);
   const card = createStepCard(plan.item, {
     onAnswer: args.onAnswer,
     onComplete: () => {},

@@ -7,8 +7,7 @@ import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
 import '../shared/level-zoom.css';
-import { renderPromptFor } from '../../practice/family-prompt-registry';
-import { familyOfSkill } from '../../practice/item-for-skill';
+import { wordsForSkill } from '../../practice/words-for-skill';
 import { withGardenAddSubRound } from './garden-add-sub-slots';
 import { GardenBalanceView } from './garden-balance-view';
 import { GardenCamera } from './garden-camera';
@@ -70,7 +69,7 @@ function start(ctx: LevelContext): LevelSession {
   const render: PromptRenderer = (prompt) => {
     const skillId = flow.round?.skillId;
     if (skillId && !GARDEN_SKILLS.includes(skillId)) {
-      return renderPromptFor(familyOfSkill(skillId))(prompt);
+      return wordsForSkill(skillId)(prompt);
     }
     return gardenRender(prompt);
   };

@@ -1,0 +1,10 @@
+// Every skill of grade-1 maths. They stay out of SKILL_CATALOG: stickers, lessons and the daily
+// practice of grade 3 are made from that list. `isSkillId` and `skillEntry` know both.
+import type { SkillEntry } from '../learning/skill-entry';
+import { NUMBERS_TO_TEN_ENTRIES } from './numbers-to-ten/numbers-to-ten-skill-entries';
+import { WITHIN_TEN_ENTRIES } from './within-ten/within-ten-skill-entries';
+
+export const GRADE1_ENTRIES: readonly SkillEntry[] = Object.freeze([
+  ...NUMBERS_TO_TEN_ENTRIES,
+  ...WITHIN_TEN_ENTRIES,
+]);

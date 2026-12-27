@@ -1,0 +1,24 @@
+// The pictures of grade-1 maths, one file for each kind. They have a list of their own because a
+// child touches them, while the pictures of the other levels stand still.
+import type { PracticeScene } from '../../practice/practice-scene';
+import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
+import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
+import { drawThingsToCount } from './things-to-count-picture';
+
+const PICTURES: {
+  readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
+} = {
+  'g1-things-to-count': drawThingsToCount,
+};
+
+export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);
+
+export const isGrade1Scene = (scene: PracticeScene): scene is Grade1Scene =>
+  hasGrade1Picture(scene.kind);
+
+export function drawGrade1Picture(scene: Grade1Scene): Grade1Picture {
+  // The kind names the one renderer that takes this very shape of scene.
+  const picture = (PICTURES[scene.kind] as DrawGrade1Picture<Grade1Scene>)(scene);
+  picture.element.classList.add(`dialog-scene--${scene.kind}`);
+  return picture;
+}

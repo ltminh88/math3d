@@ -1,0 +1,5 @@
+/* A question of one sentence is asked above its answers: the only step has no words of its own, so
+   no "1." stands beside them. */
+.kit-step--without-words {
+  list-style: none;
+}

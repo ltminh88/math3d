@@ -1,4 +1,5 @@
 import './step-kit.css';
+import './step-without-words.css';
 import './wrong-picks.css';
 import { formatNumber } from '../../numbers/numbers-format';
 import {
@@ -143,8 +144,10 @@ export function createStepCard(
     row.className = `kit-step kit-step--${step.kind}`;
     const prompt = doc.createElement('p');
     prompt.className = 'kit-step__prompt';
-    setExpressionText(prompt, renderPrompt(step.prompt), doc);
-    row.appendChild(prompt);
+    const asked = renderPrompt(step.prompt);
+    setExpressionText(prompt, asked, doc);
+    if (asked) row.appendChild(prompt);
+    else row.classList.add('kit-step--without-words');
     if (step.kind === 'verdict') {
       const statement = doc.createElement('p');
       statement.className = 'kit-step__statement';
