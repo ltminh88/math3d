@@ -6,9 +6,9 @@ import type { ChoiceOption } from '../../reasoning/reasoning-types';
 import { type Grade1Generator, NO_PROMPT } from '../grade1-item';
 import { pickThing } from './shared';
 
-const rowOptions = (top: number, bottom: number): ChoiceOption[] => [
-  { id: 'top', label: { key: 'topRow' }, correct: top > bottom },
-  { id: 'bottom', label: { key: 'bottomRow' }, correct: bottom > top },
+const rowOptions = (top: number, bottom: number, fewer: boolean): ChoiceOption[] => [
+  { id: 'top', label: { key: 'topRow' }, correct: fewer ? top < bottom : top > bottom },
+  { id: 'bottom', label: { key: 'bottomRow' }, correct: fewer ? bottom < top : bottom > top },
   { id: 'same', label: { key: 'rowsSame' }, correct: top === bottom },
 ];
 
@@ -22,11 +22,12 @@ export const moreLess: Grade1Generator = (rng, tier) => {
   const bottom = top + (choices[randInt(rng, 0, choices.length - 1)] as number);
   const bottomThing = tier === 1 ? thing : pickThing(rng);
   const sparse = tier === 3 ? (rng() < 0.5 ? ('top' as const) : ('bottom' as const)) : undefined;
+  const fewer = tier > 1 && rng() < 0.5;
   return {
     skillId: 'g1-more-less',
     tier,
-    story: { key: 'whichRowMore' },
-    steps: [{ kind: 'choice', prompt: NO_PROMPT, options: rowOptions(top, bottom) }],
+    story: { key: fewer ? 'whichRowFewer' : 'whichRowMore' },
+    steps: [{ kind: 'choice', prompt: NO_PROMPT, options: rowOptions(top, bottom, fewer) }],
     work: [],
     scene: {
       kind: 'g1-two-rows',
@@ -36,6 +37,7 @@ export const moreLess: Grade1Generator = (rng, tier) => {
       bottom,
       ...(sparse ? { sparse } : {}),
     },
-    hints: [[{ key: 'lookCountRows' }, { key: 'planPairUp' }]],
+    hints: [[{ key: 'lookCountRows' }, { key: fewer ? 'planPairUpFewer' : 'planPairUp' }]],
+    numbers: `${top}…${bottom}${fewer ? 'fewer' : 'more'}`,
   };
 };
