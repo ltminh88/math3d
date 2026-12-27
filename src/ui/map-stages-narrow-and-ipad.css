@@ -8,7 +8,7 @@
    one row and the stage list scrolls on its own. */
 @media (min-width: 744px) and (max-width: 834px) and (orientation: portrait) {
   #world-map .map-panel:has(.map-gate) {
-    height: min(44dvh, 520px);
+    height: min(43dvh, 520px);
     gap: 6px;
     padding: 10px;
   }
@@ -25,8 +25,9 @@
    splits in two columns — name and gate switches, the enter button and the places row on the
    left, the stage list on the right. Three 44 px rows and the gaps make 152 px, so the sheet
    still starts below the lowest places on the map. */
-@media (min-width: 540px) and (max-width: 719px) and (max-height: 480px) and
-  (orientation: landscape) {
+@media (min-width: 540px) and (max-width: 719px) and (max-height: 480px) and (
+    orientation: landscape
+  ) {
   #world-map .map-panel:has(.map-gate) {
     display: grid;
     grid-template-columns: minmax(240px, 300px) 1fr;

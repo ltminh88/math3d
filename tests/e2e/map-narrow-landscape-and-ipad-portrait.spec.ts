@@ -85,8 +85,15 @@ async function faults(page: Page, rowsWanted: number): Promise<string[]> {
       const inside = (label: string, el: Element | null) => {
         if (!el) return out.push(`${label} missing`);
         const r = el.getBoundingClientRect();
-        if (r.top < pb.top - 1 || r.bottom > pb.bottom + 1 || r.left < pb.left - 1 || r.right > pb.right + 1)
-          out.push(`${label} outside panel ${Math.round(r.top)}-${Math.round(r.bottom)} vs ${Math.round(pb.top)}-${Math.round(pb.bottom)}`);
+        if (
+          r.top < pb.top - 1 ||
+          r.bottom > pb.bottom + 1 ||
+          r.left < pb.left - 1 ||
+          r.right > pb.right + 1
+        )
+          out.push(
+            `${label} outside panel ${Math.round(r.top)}-${Math.round(r.bottom)} vs ${Math.round(pb.top)}-${Math.round(pb.bottom)}`,
+          );
       };
       inside('name', document.querySelector('.map-detail > strong'));
       inside('enter', document.querySelector('.map-enter'));
@@ -95,7 +102,9 @@ async function faults(page: Page, rowsWanted: number): Promise<string[]> {
       const list = document.querySelector('.map-replay-list')?.getBoundingClientRect();
       const rows = [...document.querySelectorAll('.map-replay-stage')].filter((row) => {
         const r = row.getBoundingClientRect();
-        return list && r.top >= list.top - 1 && r.bottom <= list.bottom + 1 && r.bottom <= pb.bottom + 1;
+        return (
+          list && r.top >= list.top - 1 && r.bottom <= list.bottom + 1 && r.bottom <= pb.bottom + 1
+        );
       }).length;
       if (rows < rowsWanted) out.push(`only ${rows} whole stage rows in sight`);
       for (const place of places)
