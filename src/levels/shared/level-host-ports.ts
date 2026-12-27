@@ -22,7 +22,7 @@ import { openReplayPayGate } from '../../ui/replay-pay-gate';
 import { trp } from '../../ui/replay-pay-strings';
 import { showToast } from '../../ui/toast-and-persist';
 import type { WorldPublicApi } from '../../world/world-public-api';
-import { levelNameOf } from './home-levels';
+import { leaveLabelOf, levelNameOf } from './home-levels';
 import type { LevelHostPorts, LevelRun } from './level-host';
 import { tl } from './level-host-strings';
 import { isEnglishLevelId } from './level-run-result';
@@ -66,7 +66,11 @@ function openLevelRun(
     coinKind: isEnglishLevelId(definition.id) ? 'E' : undefined,
   });
   const saving = saveLevelRun(recorder, definition.id);
-  const ui = mountLevelRunUi(levelNameOf(definition.id), () => exit({ completed: false }));
+  const ui = mountLevelRunUi(
+    levelNameOf(definition.id),
+    () => exit({ completed: false }),
+    leaveLabelOf(definition.id),
+  );
   const replay = openReplayPayGate(store, levelPlayKey(definition.id, stage));
   if (replay.tier === 'none') showToast(trp('noCoinsStart'));
   let closed = false;

@@ -24,6 +24,13 @@ export function grade1StageReady(stage: number, env: Grade1ReadinessEnv = curren
   return written && (forced || GRADE1_READY_STAGES.includes(stage));
 }
 
-export function anyGrade1StageReady(env: Grade1ReadinessEnv = currentEnv()): boolean {
-  return GRADE1_STAGES.some(({ stage }) => grade1StageReady(stage, env));
+/** The last stage a child can reach; 0 while there is none. */
+export function lastReadyGrade1Stage(env: Grade1ReadinessEnv = currentEnv()): number {
+  return GRADE1_STAGES.reduce(
+    (last, { stage }) => (grade1StageReady(stage, env) ? Math.max(last, stage) : last),
+    0,
+  );
 }
+
+export const anyGrade1StageReady = (env: Grade1ReadinessEnv = currentEnv()): boolean =>
+  lastReadyGrade1Stage(env) > 0;

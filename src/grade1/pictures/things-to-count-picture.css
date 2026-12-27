@@ -2,7 +2,6 @@
    with its number beside it. */
 .g1-thing {
   cursor: pointer;
-  touch-action: manipulation;
   outline: none;
 }
 

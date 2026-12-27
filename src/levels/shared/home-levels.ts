@@ -23,3 +23,7 @@ export const homeLevel = (levelId: string): HomeLevel | undefined =>
 /** What a run is called on its screen: its gate's name, or the level's own when it has no gate. */
 export const levelNameOf = (levelId: string): string =>
   homeLevel(levelId)?.name() ?? gateNameOf(levelId as LevelGate['levelId']);
+
+/** What the button that ends a run says: where the child comes back to. */
+export const leaveLabelOf = (levelId: string): string =>
+  homeLevel(levelId) ? tl('leaveToStages') : tl('leave');
