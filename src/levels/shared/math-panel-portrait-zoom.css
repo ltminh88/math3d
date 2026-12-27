@@ -44,4 +44,10 @@
   .level-layer .tower-guide:has(+ :not([hidden])) {
     width: calc(100% - 144px);
   }
+  /* On a phone the words need every pixel; a window beside another app has room for a gap. */
+  @media (min-width: 701px) {
+    .level-layer .tower-guide:has(+ :not([hidden])) {
+      width: calc(100% - 152px);
+    }
+  }
 }
