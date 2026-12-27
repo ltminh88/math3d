@@ -1,18 +1,18 @@
 ---
 title: "Toán lớp 1 cho bé lớp 1"
 description: "Trang của bé lớp 1 có thêm mục Toán: sáu khối, 29 chặng, đếm bằng cách chạm vào hình, nút loa đọc câu hỏi. Làm ba chuyến; chuyến đầu là số đến 10 và cộng, trừ trong 10."
-status: pending
+status: in-progress
 priority: P1
 effort: "8-9 PR, ba chuyến"
 branch: main
 tags: [math, grade1, two-profiles]
 created: 2026-12-27
-updated: "2026-12-27T12:40:00+07:00"
+updated: "2026-12-27T21:31:42+07:00"
 ---
 
 # Toán lớp 1 cho bé lớp 1
 
-Anh chốt (Q211 = a, 27/12): việc lớn tiếp theo là toán lớp 1. Bản này **chờ anh duyệt**: chưa viết mã, chưa mở gì cho bé.
+Anh chốt (Q211 = a, 27/12): việc lớn tiếp theo là toán lớp 1. **Anh đã duyệt kế hoạch này** (Q216 = a, Q213 = a cả ba ý, 27/12 21:30, trong khung chat).
 
 ## Bé sẽ thấy gì
 - Trang của bé có hai mục **Tiếng Anh** (như hôm nay) và **Toán**. Bé lớp 3 không thấy gì khác.
@@ -20,8 +20,8 @@ Anh chốt (Q211 = a, 27/12): việc lớn tiếp theo là toán lớp 1. Bản 
 - **Nút loa** đọc câu hỏi bằng tiếng Việt, bé chưa đọc trôi vẫn tự chơi được.
 - Sao, gợi ý ba bậc, "chơi lại thì gặp câu mới" giống các màn khác. "Luyện tập hôm nay" của bé có thêm câu toán, nhiều nhất một nửa.
 
-## Bốn điểm chờ anh chốt
-| Điểm | Kế hoạch đang viết theo | Nếu anh chọn khác |
+## Bốn điểm anh đã chốt (đều là a)
+| Điểm | Đã chốt | Cách khác, không chọn |
 |---|---|---|
 | 1. Bộ sách (Q213) | a: Kết nối tri thức, như bé lớp 3 | đổi thứ tự khối và tên bài, mã không đổi |
 | 2. Mở chặng (Q213) | a: chặng đầu của mọi khối mở sẵn | b: chỉ khối 1 mở, xong khối trước mới mở khối sau |
@@ -46,7 +46,7 @@ ghi tên bài vào game. Chuyến 2 đi ngay sau chuyến 1 vì lớp học tớ
 ## Phases
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Nền: danh mục riêng, mục Toán, màn mới, nút loa, mã lưu](phase-01-foundation-and-math-tab.md): reviewer | pending |
+| 01 | [Nền: danh mục riêng, mục Toán, màn mới, nút loa, mã lưu](phase-01-foundation-and-math-tab.md): reviewer | in-progress |
 | 02 | [Hình đếm bằng cách chạm](phase-02-pictures-to-count-by-touch.md): muse-88; cần: 1 | pending |
 | 03 | [Khối 1: số đến 10](phase-03-numbers-to-ten.md): muse-88; cần: 1, 2 | pending |
 | 04 | [Khối 2: cộng, trừ trong 10](phase-04-add-and-subtract-within-ten.md): muse-min (từ 29/12); cần: 1, 2 | pending |

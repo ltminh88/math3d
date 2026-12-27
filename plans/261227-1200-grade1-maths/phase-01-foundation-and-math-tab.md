@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · [khảo sát của muse-88](https://github.com/ltminh88/math3d/blob/muse-88/grade1-maths-survey/reports/grade1-maths-survey.md) · `docs/system-architecture.md`
 
 ## Overview
-Ưu tiên cao nhất, làm trước mọi phase khác. Trạng thái: pending. Xong phase này bé **chưa thấy gì khác**: mục Toán còn ẩn cho tới khi có chặng
+Ưu tiên cao nhất, làm trước mọi phase khác. Trạng thái: đang làm (từ 27/12). Xong phase này bé **chưa thấy gì khác**: mục Toán còn ẩn cho tới khi có chặng
 chơi được, nên có thể gộp và đưa lên trang thật mà không phải chờ nội dung.
 
 ## Key Insights
