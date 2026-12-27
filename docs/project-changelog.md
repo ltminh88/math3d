@@ -8,7 +8,7 @@
   word, and once the letter is found it goes into its place and the word's meaning is shown.
 - On an iPad the picture over the answers of an English question stood 13 px beside the middle.
 - A practice set none of whose questions could be fetched ended with "Xong rồi!", ten coins and a day
-  of the streak. It closes without counting; a set in which one question came up counts as before.
+  of the streak. It ends without counting; a set in which one question came up counts as before.
 
 ## 2026-12-27 — English words said cleanly
 
