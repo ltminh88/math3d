@@ -3,7 +3,7 @@
 // or skipped. Stage 1 is today's run; later stages reuse the same formats with a different
 // mix. Tiers always come from the Leitner box, never from the stage number.
 import { type FactKey, parseFactKey } from '../../learning/fact-key';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   planReasoningRound,
   type ReasoningRoundPlan,
@@ -77,7 +77,7 @@ export function stageAnimalOrder(stage: number): readonly AnimalKind[] {
 /** The run's rounds for a stage: the host planner picks the facts over tables 2 to 5. */
 export function planForestRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): ForestRun {
   const stats = learning.stats();

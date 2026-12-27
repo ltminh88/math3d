@@ -7,7 +7,7 @@ import type { FactStat } from '../../learning/learning-types';
 import type { Rng } from '../../learning/seeded-rng';
 import { type SkillTier, skillTierOf } from '../../learning/skill-tiers';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import {
   drawGardenItem,
   GARDEN_SKILLS,
@@ -139,7 +139,7 @@ export function stageTierFloor(stage: number): number | undefined {
 /** The run's rounds for a stage: the host planner picks the facts, the stage picks the subset + tier floor. Stage 5 drills the weakest skills first (lowest box). */
 export function planGardenRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): GardenRound[] {
   const stats = learning.stats();

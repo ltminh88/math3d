@@ -19,6 +19,7 @@ import { createStepCard } from '../../ui/kit/step-card';
 import { connectedStore, flushProgress } from '../../ui/progress-sync';
 import { renderProgress } from '../../ui/render-progress';
 import { openStickerBook, pendingEarningLines } from '../../ui/sticker-book';
+import { enterHomeLevel } from './level-entry';
 import { gateFrontPoint } from './level-gate-builder';
 import {
   currentGateStatus,
@@ -69,6 +70,8 @@ export interface TestGameHook {
    * book is empty — the gate and the map both refuse entry there.
    */
   enterLevel(levelId: string): Promise<EnterOutcome>;
+  /** Enters a stage of a level without a gate, as the page of the child it is for does. */
+  enterHomeLevel(levelId: string, stage: number): Promise<EnterOutcome>;
   snapshot(): GameSnapshot | undefined;
   /** `renderer.info.memory` (leak checks). */
   memory(): { geometries: number; textures: number };
@@ -181,6 +184,7 @@ export function installTestDebugHook(): void {
     },
     levelRunning: isLevelRunning,
     enterLevel: (levelId) => enterLevelFromMap(levelId),
+    enterHomeLevel,
     snapshot: () => connectedStore()?.getSnapshot(),
     memory: () => ({ ...getWorld().renderer.info.memory }),
     openStickerBook,

@@ -13,7 +13,7 @@ import type { LengthItem } from '../../measurement/length-scene-types';
 import { workshopItemForSkill } from '../../measurement/measurement-item-for-skill';
 import { itemFingerprint } from '../../practice/item-fingerprint';
 import { drawAroundPreviousRun } from '../../practice/run-item-draw';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import { planWorkshopSkills, STATION_OF, type WorkshopStation } from './workshop-stations';
 import { tileTargets } from './workshop-tile-grid';
 
@@ -138,7 +138,7 @@ export function planWorkshopRounds(
  */
 export function planWorkshopRunRounds(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage: number,
 ): WorkshopRound[] {
   const stats = learning.stats();

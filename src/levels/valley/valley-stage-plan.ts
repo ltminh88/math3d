@@ -17,7 +17,7 @@
 import { GEOMETRY_SKILLS } from '../../geometry/geometry-item-for-skill';
 import { skillKey } from '../../learning/fact-key';
 import type { SkillTier } from '../../learning/skill-tiers';
-import type { LevelDefinition, LevelLearning } from '../shared/level-types';
+import type { LevelLearning, PlayableLevel } from '../shared/level-types';
 import { buildValleyRounds, type ValleyRound } from './valley-round-flow';
 import { planValleyRounds, type ValleyRoundSpec, valleyFactPool } from './valley-round-plan';
 
@@ -79,7 +79,7 @@ export interface ValleyRun {
 /** The run's round specs for a stage: the host planner picks the skills over the pool. */
 export function planValleyRun(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage = 1,
 ): ValleyRun {
   const config = stageConfig(stage);
@@ -102,7 +102,7 @@ export function planValleyRun(
  */
 export function planValleyRunRounds(
   learning: LevelLearning,
-  definition: LevelDefinition,
+  definition: PlayableLevel,
   stage: number,
   forced?: readonly ValleyRoundSpec[],
 ): ValleyRound[] {

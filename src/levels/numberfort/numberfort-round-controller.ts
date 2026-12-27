@@ -12,7 +12,7 @@ import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
 import { LAST_REASONING_RUNG, type ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
-import type { NumberfortPanel } from './numberfort-panel';
+import type { NumberfortPanel, StageWords } from './numberfort-panel';
 import { numberfortWrongText, openNumberfortRound } from './numberfort-round-presentation';
 import type { NumberfortStrings } from './numberfort-strings';
 
@@ -20,6 +20,8 @@ export interface NumberfortRoundHooks {
   /** Round `i` (0-based) is finished: reset the zoom for the next round. */
   onRoundDone(i: number): void;
   onLevelDone(earned: { xp: number; coins: number }, stars: number): void;
+  /** A question is on the panel. */
+  onRoundShown?(card: HTMLElement, plan: ReasoningRoundPlan): void;
 }
 
 export class NumberfortRoundController {
@@ -36,6 +38,8 @@ export class NumberfortRoundController {
     private readonly rounds: readonly ReasoningRoundPlan[],
     private readonly panel: NumberfortPanel,
     private readonly hooks: NumberfortRoundHooks,
+    /** Of a level that plays its own stages in the castle; absent = the castle's. */
+    private readonly stageWords?: StageWords,
   ) {}
 
   /** The round's step card (keys reach its buttons through it). */
@@ -87,12 +91,14 @@ export class NumberfortRoundController {
       total: this.total,
       previousCard: this.card,
       onAnswer: (event) => this.answer(event),
+      stageWords: this.stageWords,
     });
     this.flow = opened.flow;
     this.card = opened.card;
     this.picture = opened.picture;
     this.idle = 0;
     this.ctx.announce(opened.announcement);
+    this.hooks.onRoundShown?.(opened.card.element, plan);
   }
 
   private answer(event: StepAnswerEvent): void {
