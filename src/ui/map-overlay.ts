@@ -17,8 +17,9 @@ import {
 import { gameState, getWorld } from './game-state';
 import { byId, icon } from './icons';
 import './map-overlay-short-landscape.css';
+import './map-stages-phone.css';
 import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
-import { scrollCurrentMapBlockIntoView } from './map-stage-list';
+import { STAGE_PANEL, scrollCurrentMapBlockIntoView } from './map-stage-list';
 
 function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
   const world = getWorld();
@@ -63,6 +64,37 @@ function regionButtonHtml(region: AnyRegion): string {
   return `<button class="map-region${unlocked ? '' : ' locked'}" data-region="${region.id}" aria-pressed="${gameState.selectedRegionId === region.id}"><span class="map-region-icon" style="--tint:${region.color}">${unlocked ? region.icon : '🔒'}</span><span><strong>${panelText(region, 'name')}</strong><small>${panelText(region, 'subtitle')}</small></span>${gameState.currentRegionId === region.id ? '<em>Bạn ở đây</em>' : ''}</button>`;
 }
 
+/** On a phone the places and the gate switches are sideways rows; keep the
+ * chosen one in sight inside its row without scrolling anything else. */
+function centreChosenInRow(root: HTMLElement, selector: string): void {
+  if (!matchMedia(STAGE_PANEL).matches) return;
+  const chosen = root.querySelector<HTMLElement>(selector);
+  const row = chosen?.parentElement;
+  if (!chosen || !row || row.scrollWidth <= row.clientWidth) return;
+  row.scrollLeft = chosen.offsetLeft - row.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
+  // A button cut at the row's edge is what tells a child the row goes on:
+  // when centring happens to leave whole buttons and a gap, nudge the row
+  // so the next button is cut, keeping the chosen one whole.
+  const rowBox = row.getBoundingClientRect();
+  const cut = [...row.children].some((child) => {
+    const b = child.getBoundingClientRect();
+    return (
+      (b.left < rowBox.left - 1 && b.right > rowBox.left + 1) ||
+      (b.left < rowBox.right - 1 && b.right > rowBox.right + 1)
+    );
+  });
+  const chosenBox = chosen.getBoundingClientRect();
+  if (
+    !cut &&
+    chosenBox.left - 20 >= rowBox.left &&
+    row.scrollLeft < row.scrollWidth - row.clientWidth - 1
+  )
+    row.scrollLeft += 20;
+  else if (!cut && chosenBox.right + 20 <= rowBox.right && row.scrollLeft > 1) row.scrollLeft -= 20;
+  else if (!cut)
+    row.scrollLeft += chosenBox.left - rowBox.left - Math.min(40, rowBox.width - chosenBox.width);
+}
+
 function renderMapPanel(): void {
   byId('map-regions').innerHTML = translateLongText(allRegions().map(regionButtonHtml).join(''));
   const selected = anyRegionById(gameState.selectedRegionId);
@@ -74,6 +106,8 @@ function renderMapPanel(): void {
   // The current block (holding the next stage) scrolls into view inside the
   // replay list, so the next stage is visible without scrolling after load.
   scrollCurrentMapBlockIntoView(byId('map-detail'));
+  centreChosenInRow(byId('map-regions'), '[aria-pressed="true"]');
+  centreChosenInRow(byId('map-detail'), '.map-level-switch.current');
   wireMapLevelSwitches(byId('map-detail'), renderMapPanel);
   for (const button of document.querySelectorAll<HTMLElement>('[data-region]')) {
     button.onclick = () => {

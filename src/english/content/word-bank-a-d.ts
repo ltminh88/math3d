@@ -53,4 +53,6 @@ export const WORD_BANK_A_D: readonly EnglishWord[] = [
   { word: 'dinosaur', gloss: 'con khủng long', picture: '🦕' },
   { word: 'drum', gloss: 'cái trống', picture: '🥁' },
   { word: 'duck', gloss: 'con vịt', picture: '🦆' },
+  { word: 'ambulance', gloss: 'xe cứu thương', picture: '🚑' },
+  { word: 'avocado', gloss: 'quả bơ', picture: '🥑' },
 ];

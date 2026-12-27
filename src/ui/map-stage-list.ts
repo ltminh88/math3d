@@ -69,7 +69,18 @@ export function mapStageListHtml(input: MapStageListInput): string {
   return `<div class="map-replay-list">${list}</div>`;
 }
 
+/** The phones on which places are one sideways row above a stage list that scrolls on its own:
+ * the screens `map-stages-phone.css` asks for. */
+export const STAGE_PANEL =
+  '(max-width: 700px) and (orientation: portrait), (max-height: 480px) and (min-width: 720px) and (orientation: landscape)';
+
 /** Scrolls the current block (holding the next stage) into view inside the list. */
 export function scrollCurrentMapBlockIntoView(detail: HTMLElement): void {
-  detail.querySelector('.map-stage-block.current')?.scrollIntoView({ block: 'nearest' });
+  // On a phone the block goes to the top of the list, so its rows follow it
+  // into sight; 'nearest' would leave the title at the list's lower edge
+  // with the rows below the panel. Wider screens keep the gentler scroll.
+  const phone = matchMedia(STAGE_PANEL).matches;
+  detail
+    .querySelector('.map-stage-block.current')
+    ?.scrollIntoView({ block: phone ? 'start' : 'nearest' });
 }

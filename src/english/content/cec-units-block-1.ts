@@ -3,7 +3,7 @@
 // (numbers 1–12, colours, animals). Every appended stage has 10 rounds;
 // `block: 'cec-1'` groups the block on the home and the map replay list.
 import type { EnglishUnit } from '../english-types';
-import { cecUnit, topicWords, unitWords } from './cec-unit-helpers';
+import { blockWords, cecUnit, letterWords, topicWords, unitWords } from './cec-unit-helpers';
 
 /** Stages 9–15, in stage order. */
 export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
@@ -11,7 +11,7 @@ export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
     9,
     'A–D nhận biết',
     ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'],
-    unitWords('apple', 'banana', 'cat', 'dog'),
+    blockWords('abcd', 'apple', 'banana', 'cat', 'dog'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
@@ -20,7 +20,7 @@ export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
     ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'],
     // `arm` is not a syllabus key word: the A unit has 3 key words and the
     // pool needs ≥ 4, so the body word `arm` fills the sound hunt.
-    unitWords('apple', 'ant', 'alligator', 'arm'),
+    letterWords('a', 'apple', 'ant', 'alligator', 'arm'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
@@ -29,7 +29,7 @@ export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
     ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'],
     // The 5th B key word is not pinned down (ball/bird — see the coverage
     // report); both ride along so the hunt has ≥ 4 pictures either way.
-    unitWords('banana', 'bear', 'bat', 'butterfly', 'ball', 'bird'),
+    letterWords('b', 'banana', 'bear', 'bat', 'butterfly', 'ball', 'bird'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
@@ -38,21 +38,21 @@ export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
     ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'],
     // The 4th C key word is not pinned down (`clock` here; cookie/cow/cap
     // are the other candidates — see the coverage report).
-    unitWords('cat', 'cake', 'car', 'clock'),
+    letterWords('c', 'cat', 'cake', 'car', 'clock'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
     13,
     'D',
     ['en-letters-a-d', 'en-sounds-a-d', 'en-words-a-d'],
-    unitWords('dog', 'duck', 'dinosaur', 'drum'),
+    letterWords('d', 'dog', 'duck', 'dinosaur', 'drum'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
     14,
     'E–H nhận biết',
     ['en-letters-e-h', 'en-sounds-e-h', 'en-words-e-h'],
-    unitWords('elephant', 'fish', 'guitar', 'hat'),
+    blockWords('efgh', 'elephant', 'fish', 'guitar', 'hat'),
     { rounds: 10, block: 'cec-1' },
   ),
   cecUnit(
@@ -75,6 +75,7 @@ export const CEC_UNITS_BLOCK_1: readonly EnglishUnit[] = [
       // Animals the child has met by now (A–H letters only); guitar/hat
       // fill the e-h pool (fish + elephant are only 2 e-h words here).
       ...unitWords('cat', 'dog', 'bird', 'fish', 'elephant', 'bear', 'guitar', 'hat'),
+      ...blockWords('abcdefgh'),
     ],
     { rounds: 10, kind: 'review', block: 'cec-1' },
   ),

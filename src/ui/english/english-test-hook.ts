@@ -5,7 +5,7 @@
 import { lookWbUnitForStage } from '../../english/content/look-wb/look-wb-units';
 import { type EnglishExpected, expectedOf } from '../../english/engine/answer-check';
 import { ENGLISH_BOOKS, type EnglishBook } from '../../english/english-books';
-import type { EnglishScriptSlot } from '../../english/english-types';
+import type { EnglishBookId, EnglishScriptSlot } from '../../english/english-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { planSession } from '../../learning/session-planner';
 import { createSessionRecorder } from '../../learning/session-recorder';
@@ -30,6 +30,13 @@ export interface IslandTestHook {
   start(stage: number, seed?: number): void;
   /** Mounts a LOOK workbook run on `stage` (default 1) that plays `slots` instead of its script. */
   startWorkbookScript(slots: readonly EnglishScriptSlot[], seed?: number, stage?: number): void;
+  /** Mounts a run of `bookId` on `stage` that plays `slots` instead of its planner. */
+  startScript(
+    bookId: EnglishBookId,
+    slots: readonly EnglishScriptSlot[],
+    seed?: number,
+    stage?: number,
+  ): void;
   /** The live run, or null before the first start. */
   state(): IslandRunState | null;
   /** What the current item expects, in the terms a spec taps. */
@@ -112,6 +119,11 @@ export function createIslandTestHook(): IslandTestHook {
     startWorkbookScript(slots, seed, stage = 1) {
       const base = ENGLISH_BOOKS['look-wb'];
       const unit = { ...lookWbUnitForStage(stage), script: slots, rounds: slots.length };
+      run({ ...base, roundsFor: () => slots.length, unitForStage: () => unit }, stage, seed);
+    },
+    startScript(bookId, slots, seed, stage = 1) {
+      const base = ENGLISH_BOOKS[bookId];
+      const unit = { ...base.unitForStage(stage), script: slots, rounds: slots.length };
       run({ ...base, roundsFor: () => slots.length, unitForStage: () => unit }, stage, seed);
     },
     abort() {

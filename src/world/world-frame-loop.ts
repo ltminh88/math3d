@@ -5,6 +5,7 @@ import type { Group, Mesh, Object3D, Scene, Timer, WebGLRenderer } from 'three';
 import { createTouchFrameGate, type TouchFrameGate } from '../core/touch-frame-gate';
 import { type Spark, updateSparks } from './burst-sparks';
 import { type CameraRigState, updateCameraRig } from './camera-rig';
+import { createFirstFrameGate, type FirstFrameGate } from './first-frame-gate';
 import { type PlayerControlState, stepPlayer } from './player-controller';
 import type { RedrawFlag } from './redraw-flag';
 import type { Floater } from './world-build-context';
@@ -101,6 +102,8 @@ export function shouldRenderWorldFrame(
 export class WorldFrameLoop {
   private frame = 0;
 
+  private firstFrame: FirstFrameGate | undefined;
+
   private readonly touchGate: TouchFrameGate;
 
   constructor(
@@ -151,7 +154,17 @@ export class WorldFrameLoop {
         this.touchGate.needsFrame(performance.now()),
       )
     ) {
-      world.renderer.render(world.scene, world.camera);
+      // Only the first frame waits for shaders to compile (first-frame-gate.ts);
+      // the picker and play button are DOM and answer at once either way.
+      this.firstFrame ??= createFirstFrameGate({
+        compile: () => world.renderer.compileAsync(world.scene, world.camera),
+        timeoutMs: 4000,
+      });
+      if (!this.firstFrame.tryDraw(() => world.renderer.render(world.scene, world.camera))) {
+        // The gate ate this frame; owe it back, or a dialog opened before
+        // compiling finishes leaves an empty backdrop until it closes.
+        this.redraw.request();
+      }
     }
     const { x, z } = world.player.position;
     world.onFrame?.(world.nearMilo(), x > 12 && Math.abs(z) < 4, 1 / Math.max(dt, 0.001));

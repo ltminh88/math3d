@@ -4,6 +4,7 @@ import { pick, type Rng, shuffle } from '../../../learning/seeded-rng';
 import type { SkillTier } from '../../../learning/skill-tiers';
 import { phonicsInitialPool, phonicsShortVowelPool } from '../../content/look/look-phonics';
 import { LOOK_SKILL_WORDS } from '../../content/look/look-units';
+import { picturesLookAlike } from '../../content/look-alike-pictures';
 import { contentStageOf } from '../../content/look-ex/look-ex-stage-table';
 import {
   lookWbBoardWords,
@@ -67,7 +68,14 @@ export function poolFor(skillId: EnglishSkillId, unit: EnglishUnit): EnglishWord
   const range = blockRange(skillId);
   if (!range) return [...unit.words];
   const [start, end] = range;
-  return unit.words.filter((w) => (w.word[0] as string) >= start && (w.word[0] as string) <= end);
+  // The X stage drills words containing x (box, fox, taxi…), which start
+  // outside u–x, so that block also takes any stage word with an x in it.
+  // First-letter questions filter back to u–x starts (letter-pick-item).
+  return unit.words.filter(
+    (w) =>
+      ((w.word[0] as string) >= start && (w.word[0] as string) <= end) ||
+      (start === 'u' && end === 'x' && w.word.includes('x')),
+  );
 }
 
 export function pickWord(skillId: EnglishSkillId, unit: EnglishUnit, rng: Rng): EnglishWord {
@@ -103,6 +111,24 @@ export function letterChoices(answer: string, tier: SkillTier, pool: string[], r
   return shuffle(rng, [...picked]);
 }
 
+/**
+ * The first `count` words whose pictures a child can tell apart, from each other and from `taken`.
+ * A pool too small for that fills up with the words passed over.
+ */
+export function firstToldApart(
+  words: readonly EnglishWord[],
+  count: number,
+  taken: readonly EnglishWord[] = [],
+): EnglishWord[] {
+  const chosen: EnglishWord[] = [];
+  const passedOver: EnglishWord[] = [];
+  for (const word of words) {
+    const alike = [...taken, ...chosen].some((other) => picturesLookAlike(word, other));
+    (alike ? passedOver : chosen).push(word);
+  }
+  return [...chosen, ...passedOver].slice(0, count);
+}
+
 export function choiceWords(
   answer: EnglishWord,
   count: number,
@@ -113,5 +139,5 @@ export function choiceWords(
   if (others.length < count) {
     throw new Error(`generateItem: need ${count + 1} words, pool has ${pool.length}`);
   }
-  return shuffle(rng, [answer, ...shuffle(rng, others).slice(0, count)]);
+  return shuffle(rng, [answer, ...firstToldApart(shuffle(rng, others), count, [answer])]);
 }

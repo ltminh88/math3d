@@ -93,7 +93,7 @@
    never covers the leave button, the progress or the zoom group; the panel and the
    done card dock at the bottom instead of the right side. */
 @media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .look-guide {
     top: 70px;
     width: calc(100% - 32px);
@@ -127,13 +127,13 @@
   }
 }
 
-/* Phone landscape (short screens, e.g. 740×360, 844×390, 915×412): a frame below
+/* Held sideways, phones (740×360, 844×390) and small tablets (853×533, 962×601): a frame below
    the top bar is too short for a question, so the panel docks on the right at full
    height, clear of the leave and zoom buttons (they end at 306 px), and the guide
    line sits in the left column under them — the two never overlap, and every kind
    fits without scrolling inside the frame. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .look-guide {
     left: max(16px, env(safe-area-inset-left));
     transform: none;

@@ -16,7 +16,7 @@
     bottom: 16px;
   }
 }
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 830px) {
+@media (orientation: landscape) and (min-height: 830px) {
   .level-layer :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel) {
     top: auto;
     bottom: 16px;
@@ -42,7 +42,8 @@
 }
 
 /* Three lines of a remark are as high as the hint button beside them. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 800px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 800px),
+  (orientation: landscape) and (min-height: 830px) {
   .level-layer
     :is(.garden-panel, .numberfort-panel, .cave-panel, .market-panel, .workshop-panel)
     > .feedback {

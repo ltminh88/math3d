@@ -69,7 +69,7 @@ export const LOOK_U2_WORDS: readonly EnglishWord[] = [
 
 /** Unit 3 — people and roles (8 core + 3 reading, + 7 in 2B). */
 export const LOOK_U3_WORDS: readonly EnglishWord[] = [
-  { word: 'teacher', gloss: 'cô giáo', picture: '👩‍🏫' },
+  { word: 'teacher', gloss: 'giáo viên', picture: '👩‍🏫' },
   { word: 'doctor', gloss: 'bác sĩ', picture: '🧑‍⚕️' },
   { word: 'farmer', gloss: 'nông dân', picture: '🧑‍🌾' },
   { word: 'cook', gloss: 'đầu bếp', picture: '🧑‍🍳' },

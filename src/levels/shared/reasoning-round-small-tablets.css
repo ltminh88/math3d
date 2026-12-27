@@ -1,7 +1,7 @@
-/* Small Android tablets 560-601 px high: the challenge still stands beside a column of cards, as on
-   phones held sideways, while the levels' own panels lie along the bottom there. The zoom buttons
-   stood on its heading and the guide ran on under it, so both keep the phones' column here. */
-@media (min-height: 560px) and (max-height: 601px) and (min-width: 1001px) and (max-width: 1100px) {
+/* Windows 560-601 px high, as small Android tablets have: the challenge still stands beside a column
+   of cards, as on phones held sideways, while the levels' own panels have the iPad's places there.
+   The zoom buttons stood on its heading and the guide ran on under it, so both keep the column. */
+@media (min-height: 560px) and (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .level-layer:has(.reasoning-round) .level-zoom {
     top: auto;
     left: 12px;

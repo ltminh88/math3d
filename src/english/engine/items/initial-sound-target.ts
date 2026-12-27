@@ -49,8 +49,20 @@ export function cecTarget(unit: EnglishUnit, rng: Rng): SoundTarget {
   // Letters with at least one answer word in this unit (never 'x'): the
   // unit's own letter when it qualifies, else a draw among the letters that
   // do — a recog unit (E–H, W–Z) has four, the X unit drills 'u'/'v'.
+  // Only the letters this stage's sound skills cover: the X stage now also
+  // holds x-containing words (box, taxi), whose first letters are outside
+  // u–x and must not become the target sound there.
+  const covered = new Set<string>();
+  for (const skillId of unit.skillIds) {
+    const match = /^en-sounds-([a-z])-([a-z])$/.exec(skillId);
+    if (!match) continue;
+    for (let c = (match[1] as string).charCodeAt(0); c <= (match[2] as string).charCodeAt(0); c++) {
+      covered.add(String.fromCharCode(c));
+    }
+  }
   const answerable = [...new Set(words.map((w) => (w.word[0] ?? '').toLowerCase()))].filter(
     (letter) =>
+      (covered.size === 0 || covered.has(letter)) &&
       letter !== 'x' &&
       SINGLE_LETTER.test(letter) &&
       words.some((w) => isAnswerWord(w.word, letter)),

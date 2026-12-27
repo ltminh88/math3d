@@ -1,3 +1,4 @@
+import { playsOn } from '../learning/replay-pay';
 import { assertActiveProfile } from './active-profile-guard';
 import type { GameStore } from './game-store-api';
 import { type GameStoreContext, notify } from './game-store-context';
@@ -77,6 +78,7 @@ export function gameStoreProfileWrites(
         });
         ctx.snapshot = { ...ctx.snapshot, playedToday };
         notify(snapshotListeners, ctx.snapshot);
+        return playsOn(playedToday, day, key);
       });
     },
 

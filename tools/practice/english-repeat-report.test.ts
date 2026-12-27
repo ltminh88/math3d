@@ -114,12 +114,17 @@ describe('English repeat rows (after E2)', () => {
     const letters = slots.find((s) => s.planned.skillId === 'en-letters-a-d');
     const sounds = slots.find((s) => s.planned.skillId === 'en-sounds-a-d');
     if (!letters || !sounds) throw new Error('CEC 9 plays letters and sounds of A-D');
-    expect(slotPool(letters).size).toBe(4);
-    expect(forcedInRunRepeats(Array.from({ length: 4 }, () => letters))).toBe(0);
-    expect(forcedInRunRepeats(Array.from({ length: 7 }, () => letters))).toBe(3);
-    // Letters and sounds of A-D ask the same 4 questions: 6 rounds force 2 repeats.
+    expect(slotPool(letters).size).toBe(48);
+    expect(forcedInRunRepeats(Array.from({ length: 48 }, () => letters))).toBe(0);
+    expect(forcedInRunRepeats(Array.from({ length: 51 }, () => letters))).toBe(3);
+    // Letters and sounds of A-D ask the same 48 questions: 50 rounds force 2 repeats.
     expect(slotPool(sounds)).toEqual(slotPool(letters));
-    expect(forcedInRunRepeats([letters, letters, letters, sounds, sounds, sounds])).toBe(2);
+    expect(
+      forcedInRunRepeats([
+        ...Array.from({ length: 25 }, () => letters),
+        ...Array.from({ length: 25 }, () => sounds),
+      ]),
+    ).toBe(2);
   });
 
   it('every stage repeats inside a run only where the slot pool forces it', () => {

@@ -2,11 +2,13 @@
    takes few rows: the answers stand side by side in the order of the houses or parcels over them,
    the number of lit floors stands beside the sum, the keys fill two rows, and a solved round needs
    neither its keys nor its light and hint buttons. That is every screen up to 799 px high, narrow
-   ones up to 900 px, and phones and small iPads held upright. Phones held sideways have rules of
-   their own (city-phone-landscape.css). */
-@media (min-height: 521px) and (max-height: 799px),
-  (min-height: 521px) and (max-height: 900px) and (max-width: 999px),
-  (min-height: 521px) and (max-width: 760px) {
+   ones up to 829 px, or 900 px held upright, and phones and small iPads held upright. Phones and
+   small tablets held sideways have rules of their own (city-phone-landscape.css). */
+@media (min-height: 560px) and (max-height: 799px),
+  (min-height: 560px) and (max-height: 829px) and (max-width: 999px),
+  (orientation: portrait) and (min-height: 521px) and (max-height: 900px) and (max-width: 999px),
+  (min-height: 560px) and (max-width: 760px), (min-height: 521px) and (max-width: 700px),
+  (min-height: 521px) and (min-width: 1101px) and (max-height: 799px) {
   .level-layer .city-choices {
     grid-template-columns: none;
     grid-auto-flow: column;

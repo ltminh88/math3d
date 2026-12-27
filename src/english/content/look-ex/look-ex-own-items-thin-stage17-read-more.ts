@@ -1,0 +1,133 @@
+// More own-written reading items for thin extra-book stage 17: the stage plays so many
+// reading rounds that the first set kept coming back within a few runs.
+import { read } from './look-ex-own-entry-helpers';
+import type { LookExOwnEntry } from './look-ex-own-item-types';
+
+export const LOOK_EX_OWN_ITEMS_THIN_STAGE17_READ_MORE: readonly LookExOwnEntry[] = [
+  read(
+    17,
+    ['I have three small red drums.', 'We have two big blue guitars.'],
+    'How many drums do I have?',
+    ['three', 'two', 'five'],
+    'three',
+  ),
+  read(
+    17,
+    ['We have four small green planes.', 'I have six big yellow bikes.'],
+    'How many planes do we have?',
+    ['four', 'six', 'two'],
+    'four',
+  ),
+  read(
+    17,
+    ['I have seven small pink balloons.', 'We have five big orange kites.'],
+    'How many balloons do I have?',
+    ['seven', 'five', 'three'],
+    'seven',
+  ),
+  read(
+    17,
+    ['We have eight small brown blocks.', 'I have nine big purple puzzles.'],
+    'How many blocks do we have?',
+    ['eight', 'nine', 'four'],
+    'eight',
+  ),
+  read(
+    17,
+    ['I have ten small white marbles.', 'We have three big black cars.'],
+    'How many marbles do I have?',
+    ['ten', 'three', 'six'],
+    'ten',
+  ),
+  read(
+    17,
+    ['My sister likes my small purple drum.', 'My brother likes my big green guitar.'],
+    'What color is my drum?',
+    ['purple', 'green', 'red'],
+    'purple',
+  ),
+  read(
+    17,
+    ['My grandpa likes my big orange plane.', 'My grandma likes my small blue bike.'],
+    'What color is my plane?',
+    ['orange', 'blue', 'pink'],
+    'orange',
+  ),
+  read(
+    17,
+    ['My cousin likes my small brown puzzle.', 'My aunt likes my big yellow yo-yo.'],
+    'What color is my puzzle?',
+    ['brown', 'yellow', 'black'],
+    'brown',
+  ),
+  read(
+    17,
+    ['My uncle likes my big white lunchbox.', 'My dad likes my red pencil case.'],
+    'What color is my lunchbox?',
+    ['white', 'red', 'green'],
+    'white',
+  ),
+  read(
+    17,
+    ['My happy teacher is in my classroom.', 'My tired friend is at home.'],
+    'Where is my teacher?',
+    ['classroom', 'home', 'museum'],
+    'classroom',
+  ),
+  read(
+    17,
+    ['My small cousin is at the museum.', 'My big sister is at home.'],
+    'Where is my cousin?',
+    ['museum', 'home', 'classroom'],
+    'museum',
+  ),
+  read(
+    17,
+    ['My happy uncle is at home.', 'My tired aunt is at the museum.'],
+    'Where is my uncle?',
+    ['home', 'museum', 'classroom'],
+    'home',
+  ),
+  read(
+    17,
+    ['My small cousin is happy.', 'My big sister is sad.'],
+    'How is my small cousin?',
+    ['happy', 'sad', 'tired'],
+    'happy',
+  ),
+  read(
+    17,
+    ['My mom is happy and fine.', 'My dad is tired and sad.'],
+    'How is my dad?',
+    ['tired', 'happy', 'fine'],
+    'tired',
+  ),
+  read(
+    17,
+    ['My grandpa is happy and fine.', 'My grandma is sad and tired.'],
+    'How is my grandma?',
+    ['sad', 'happy', 'fine'],
+    'sad',
+  ),
+  read(
+    17,
+    ['I need my small green scissors.', 'We like big blue notebooks.'],
+    'What do I need?',
+    ['scissors', 'notebook', 'ruler'],
+    'scissors',
+  ),
+  read(
+    17,
+    ['My cousin likes my big purple plane.', 'My friend likes my small green bike.'],
+    'What is big?',
+    ['plane', 'bike', 'kite'],
+    'plane',
+  ),
+  read(
+    17,
+    ['My teacher likes my small brown bag.', 'My doctor likes my big green book.'],
+    'What is small?',
+    ['bag', 'book', 'kite'],
+    'bag',
+  ),
+];

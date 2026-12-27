@@ -56,6 +56,10 @@ const LONG_VOWEL_ANSWERS = new Set([
   'island',
   'owl',
   'ocean',
+  'iron',
+  'uniform',
+  'unicycle',
+  'oven',
 ]);
 
 /**

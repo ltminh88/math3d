@@ -7,7 +7,7 @@
    level layer's asking panel, so daily practice and phones are untouched.
    How the parts of a question stand: english-ipad-question-layout.css.
    Board-specific sizes: english-ipad-boards.css. */
-@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 700px) and (min-height: 602px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   .level-layer .english-panel--asking .english-run {
     --en-font: 22px;

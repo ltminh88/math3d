@@ -37,9 +37,18 @@ export function fitsPlannedRound(
   planned: Pick<PlannedRound, 'skillId' | 'kind' | 'pictureFill' | 'ownFallback'>,
   unit: Pick<EnglishUnit, 'stage'>,
 ): boolean {
+  if (entry.stage !== unit.stage) return false;
+  // A picture-fill slot whose generated pool cannot serve it falls back to another kind,
+  // but an own-written picture fill for the slot itself still fits (and wins in the draw).
+  if (
+    planned.pictureFill === true &&
+    entry.kind === 'fill-pattern' &&
+    entry.skillId === planned.skillId
+  ) {
+    return true;
+  }
   const own = planned.ownFallback ?? planned;
   return (
-    entry.stage === unit.stage &&
     entry.skillId === own.skillId &&
     entry.kind === own.kind &&
     (planned.pictureFill !== true ||
@@ -63,7 +72,11 @@ export function drawLookExOwnItem(
 ): FreshEnglishItem | null {
   if (!isLookExUnit(unit)) return null;
   const fitting = LOOK_EX_OWN_ITEMS.filter((entry) => fitsPlannedRound(entry, planned, unit));
-  const fresh = fitting.filter((entry) => !seen.includes(entryFingerprint(entry, tier)));
+  const unseen = fitting.filter((entry) => !seen.includes(entryFingerprint(entry, tier)));
+  const pictured = unseen.filter(
+    (entry) => entry.kind === 'fill-pattern' && entry.pictureWord !== undefined,
+  );
+  const fresh = planned.pictureFill === true && pictured.length > 0 ? pictured : unseen;
   if (fresh.length === 0) return null;
   const item = buildLookExOwnItem(pick(rng, fresh), tier, rng);
   return { item, fingerprint: englishItemFingerprint(item) };

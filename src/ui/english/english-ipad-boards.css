@@ -3,7 +3,7 @@
    (18 px under 740 px tall, through --en-font), pictures about 1.4x the
    compact sizes, answer cells at least 56 px and the trace pad at least
    420 px. Number pictures and word search: english-ipad-tall-boards.css. */
-@media (min-width: 700px) and (min-height: 600px) and (max-width: 1279px),
+@media (min-width: 700px) and (min-height: 602px) and (max-width: 1279px),
   (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
   /* True/false, read-and-answer, picture fill. */
   .level-layer .english-panel--asking .english-run .english-tf-sentence {

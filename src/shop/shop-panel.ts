@@ -3,6 +3,7 @@
 // while a level runs. Every action goes through the pure purchase flow; coins spent are taken
 // off the HUD's progress view once the store confirms.
 import { isLevelRunning } from '../levels/shared/level-gates';
+import { formatNumber } from '../numbers/numbers-format';
 import { appParentPin } from '../store/parent-pin-settings';
 import { openDialog } from '../ui/dialog';
 import { gameState } from '../ui/game-state';
@@ -96,7 +97,11 @@ async function run(store: PanelStore, action: string, id: string): Promise<void>
   if (action === 'ask') {
     const missing = item.price - store.getSnapshot().wallet.coins;
     if (missing > 0)
-      return setView(store, { message: tshop('notEnough', { missing }) }, cardFocus(id));
+      return setView(
+        store,
+        { message: tshop('notEnough', { missing: formatNumber(missing) }) },
+        cardFocus(id),
+      );
     return setView(
       store,
       { confirming: id, message: '' },
@@ -112,7 +117,7 @@ async function run(store: PanelStore, action: string, id: string): Promise<void>
     const message = result.ok
       ? tshop('bought', { name, action: useVerb(item.slot) })
       : result.reason === 'insufficient-coins'
-        ? tshop('notEnough', { missing: result.missing })
+        ? tshop('notEnough', { missing: formatNumber(result.missing) })
         : '';
     return setView(store, { confirming: undefined, message }, cardFocus(id));
   }

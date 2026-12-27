@@ -117,14 +117,34 @@ export function createSettingsStore(
     get: () => current,
     isPersistent: () => persistent,
     update(patch) {
-      current = sanitizeSettings({ ...current, ...patch });
+      // Two windows share the stored settings: re-read them and overwrite only
+      // the fields this patch changes, so a toggle here cannot erase a mark
+      // the other window just wrote. Quick-check marks merge per child. The
+      // language this window shows stays its own unless the patch sets it.
+      let stored = current;
+      // Once a write has failed, the stored record is stale: build on this
+      // session's settings instead of resurrecting the old stored values.
+      if (storage && persistent) {
+        try {
+          const raw = storage.getItem(SETTINGS_STORAGE_KEY);
+          if (raw !== null) stored = sanitizeSettings(JSON.parse(raw));
+        } catch {
+          persistent = false;
+        }
+      }
+      const merged = sanitizeSettings({
+        ...stored,
+        ...patch,
+        quickCheckByProfile: { ...stored.quickCheckByProfile, ...patch.quickCheckByProfile },
+      });
       if (storage) {
         try {
-          storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(current));
+          storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(merged));
         } catch {
           persistent = false; // quota or private mode: keep working in memory
         }
       }
+      current = { ...merged, lang: patch.lang ?? current.lang };
       for (const l of listeners) l(current);
       return current;
     },

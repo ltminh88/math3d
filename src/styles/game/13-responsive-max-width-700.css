@@ -366,12 +366,3 @@
     padding: 15px 18px;
   }
 }
-
-/* Very narrow phones (320px): show the daily button as icon-only (aria-label kept,
-   touch target stays ≥ 44px). The wallet stacks its two coins from the 700px rule
-   above, so it stays narrow at this width too. */
-@media (max-width: 380px) {
-  #open-daily span {
-    display: none;
-  }
-}

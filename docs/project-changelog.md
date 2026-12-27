@@ -1,5 +1,56 @@
 # Project changelog
 
+## 2026-12-27 — The big map on phones: the stages in sight, not below the edge
+
+- On a phone the list of stages lay under the map's places, a blurb and the gates, so that one to
+  four stages were in sight and the list scrolled inside a panel that scrolled as well. The panel
+  stands still now: the places are one row to push sideways, the place's name stands beside "Vào
+  chơi", and at least three stages are in sight upright, two on a low phone and sideways, first
+  those of the block a child is in. A place still shut says in the same panel how to open it. Phones
+  under 720 px of width held sideways keep the panel they had.
+- On phones up to 380 px wide the button "Luyện tập hôm nay" showed a calendar and no words. It
+  says its name there too.
+
+## 2026-12-27 — The game beside another app, and on an 8-inch tablet held sideways
+
+- An iPad that gives another app a part of its screen, and a small Android tablet held sideways,
+  leave the game a window no layout was made for, 700 to 1000 px wide. In the maths levels the zoom
+  buttons lay on the progress there and the question on VLM's words, and clocks, areas and long
+  sentences had to be scrolled; in the practice box the keys, the hint and the way on lay below the
+  edge. Every question of the levels, the English boards and the practice box stands whole in the
+  usual sizes of such windows now, in Safari and with the game installed, with its hints, its
+  remarks and the way on.
+- Settings and the sticker book use the width of those windows too.
+- Phones, whole iPads and computers look as before.
+
+## 2026-12-27 — Two windows at once, big numbers, a quicker start
+
+- With the game open in two windows, one wrote its settings over the other's, and with them the
+  marks that say when each child had the quick check. Each window now changes only what was changed
+  in it. A stage played in both at the same time paid in full twice; it pays in full once.
+- Coins, XP and prices from 1 000 up are written in groups of three, as in the textbook: "99 999",
+  not "99999".
+- The first picture of the world waits until its colours and shadows are ready to be drawn, instead
+  of holding up the page. On a computer slowed down four times "Ai đang chơi?" came after 7.4 seconds
+  instead of 11.1. Until then the sky's colour stands behind the buttons.
+
+## 2026-12-26 — Nearly twice as many different English questions
+
+- A child who plays an English stage again meets new questions. Over twenty runs of each of the
+  179 stages there are 20 057 different ones instead of 10 455, and of all that were asked 4 per
+  cent had come in the five runs before instead of 36. A run is as long as before and pays the same
+  coins.
+- CEC has thirty more words, each with a picture, a meaning and a recording, three sentences for
+  every letter instead of one, and twice as many pattern and review sentences. Its questions about
+  the time know all twelve hours.
+- A letter stage of CEC also asks which letter the words of other letters begin with. The answer
+  was nearly always the letter of the stage.
+- CEC and the word stages of LOOK ask kinds of question that the workbook has: true or false, putting
+  a word together from letters, and in CEC and two stages of LOOK a capital with its small letter.
+- LOOK has twice as many pattern sentences, and four reading texts a unit instead of two. The extra
+  book and the workbook have more questions in thirteen stages that had few.
+- Every new sentence is spoken: 1 347 new recordings.
+
 ## 2026-12-26 — Two hands on the glass
 
 - Two fingers on a question, a dialog or a start screen enlarged the whole page, up to three times.

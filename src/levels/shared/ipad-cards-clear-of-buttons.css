@@ -15,7 +15,8 @@
    the free place beside the leave button, as in landscape, instead of
    covering the badge. Lower windows stack the group under the badge instead
    (math-panel-portrait-zoom.css). */
-@media (orientation: portrait) and (min-width: 701px) and (min-height: 901px) {
+@media (orientation: portrait) and (min-width: 701px) and (min-height: 901px),
+  (orientation: landscape) and (max-aspect-ratio: 21 / 20) and (min-height: 830px) {
   .level-layer .level-zoom {
     left: 210px;
     right: auto;
@@ -25,11 +26,12 @@
 /* Landscape: the field speech card was centred across the top, running under
    the right-hand panel and over the zoom group. It moves to the second row
    on the left and stops before the panel (360 px wide, 16 px from the edge),
-   at every landscape height, since the field panel never docks at the
-   bottom there. */
+   at every landscape height, since the field panel docks at the bottom only
+   where the window is nearly square. */
 @media (orientation: landscape) and (min-width: 900px) and (max-width: 1400px) and (
     min-height: 521px
-  ) {
+  ),
+  (min-aspect-ratio: 21 / 20) and (min-width: 701px) and (max-width: 899px) and (min-height: 521px) {
   .level-layer .field-speech {
     top: 76px;
     left: max(16px, env(safe-area-inset-left));
@@ -43,9 +45,10 @@
    same second row on the left as the field speech, stopping before the
    widest panel; the cave card, which already sat on the left, drops below
    the leave and zoom buttons it used to cover. */
-@media (orientation: landscape) and (min-width: 900px) and (max-width: 1400px) and (
+@media (orientation: landscape) and (min-width: 1000px) and (max-width: 1400px) and (
     min-height: 800px
-  ) {
+  ),
+  (orientation: landscape) and (max-width: 999px) and (min-height: 830px) {
   .level-layer
     :is(
       .forest-guide,
@@ -69,7 +72,8 @@
 
 /* The tower floor badge is taller than the other badges, so on tall frames
    the panel starts below it, as it already does on the narrower iPads. */
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 800px),
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 800px),
+  (orientation: landscape) and (min-height: 830px),
   (orientation: portrait) and (min-width: 834px) and (min-height: 1000px) {
   .level-layer .tower-panel {
     top: 112px;
@@ -83,11 +87,13 @@
    edge) instead of running under it. Small Android tablets up to 559 px high
    stand the panel beside the cards, as phones held sideways do: there the
    guide keeps to its narrow column. */
-@media (orientation: landscape) and (min-width: 900px) and (max-width: 1000px) and (
-    min-height: 521px
-  ) and (max-height: 799px),
-  (orientation: landscape) and (min-width: 1001px) and (min-height: 560px) and (max-height: 799px),
-  (orientation: landscape) and (min-width: 1101px) and (min-height: 521px) and (max-height: 799px) {
+@media (orientation: landscape) and (min-width: 701px) and (min-height: 560px) and (
+    max-height: 799px
+  ),
+  (orientation: landscape) and (min-width: 701px) and (max-width: 999px) and (
+    min-height: 800px
+  ) and (max-height: 829px),
+  (orientation: landscape) and (min-width: 1101px) and (min-height: 521px) and (max-height: 559px) {
   .level-layer .tower-guide {
     width: calc(100% - 158px);
   }

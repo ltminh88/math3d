@@ -18,6 +18,11 @@ export type PracticeCoinStore = Pick<GameStore, 'getSnapshot' | 'markPlayedToday
 // capped even if persisting fails, and only a reload could pay once more.
 // (The replay gate has no latch, so a failing write there keeps paying in
 // full.) Chosen over making the child wait for storage before any coin shows.
+// Two windows answering at once can therefore each pay this one coin: the
+// reward is decided synchronously, before the stored mark can be read back.
+// The latch caps every later answer in the window, and the stored mark caps
+// every later window, so the leak is at most one extra coin per extra window
+// open at the same moment.
 const paidThisSitting = new Set<string>();
 
 /**

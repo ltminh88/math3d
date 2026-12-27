@@ -6,6 +6,7 @@
 // is the draw before E2 (ignores it), `freshDraw` the game's draw since E2.
 // Runs without a pack; `english-draw-with-book-pack.ts` is the draw with one.
 
+import { extraKindsForUnit } from '../../src/english/content/extra-kinds-by-stage';
 import { englishItemFingerprint } from '../../src/english/engine/english-item-fingerprint';
 import { freshPlannedItem } from '../../src/english/engine/fresh-english-item';
 import { generateItem } from '../../src/english/engine/item-generators';
@@ -38,6 +39,8 @@ export interface EnglishDrawInput {
   readonly rng: Rng;
   /** The skill's remembered fingerprints, then this run's shown ones. */
   readonly seen: readonly number[];
+  /** What the run before and this run have shown. */
+  readonly lately: readonly number[];
 }
 
 export type EnglishDraw = (input: EnglishDrawInput) => EnglishItem;
@@ -48,12 +51,13 @@ export const generateDraw: EnglishDraw = ({ planned, tier, unit, rng }) => {
   return generateItem(own.skillId, own.kind, tier, unit, rng, {
     pictureFill: planned.ownFallback ? false : planned.pictureFill === true,
     trueFalseLayout: planned.trueFalseLayout,
+    extraKind: planned.extraKind,
   });
 };
 
 /** The game's draw since E2 (`english-run-round.ts`): re-rolls what `seen` holds. */
-export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen }) =>
-  freshPlannedItem(planned, tier, unit, rng, seen).item;
+export const freshDraw: EnglishDraw = ({ planned, tier, unit, rng, seen, lately }) =>
+  freshPlannedItem(planned, tier, unit, rng, seen, lately).item;
 
 /** The level definitions' `legacyStages`: review rounds start after these. */
 const LEGACY_STAGES: Readonly<Record<EnglishBookId, number>> = {
@@ -91,24 +95,29 @@ export function simulateEnglishStageRuns(
   for (let sessionNo = 1; sessionNo <= runs; sessionNo++) {
     const lastRun = lastRunItems.begin(`english:${book.id}:${stage}`);
     const planner = plannerForUnit(unit, () =>
-      createItemPlanner({ skills: own, stats, seed: sessionNo, rounds, earlierSkills: earlier }),
+      createItemPlanner({
+        skills: own,
+        stats,
+        seed: sessionNo,
+        rounds,
+        earlierSkills: earlier,
+        extraKinds: extraKindsForUnit(book.id, unit),
+      }),
     );
     const shown: { key: FactKey; fp: number }[] = [];
     let last: PlannedRound | null = null;
     for (let round = 0; round < rounds; round++) {
       const planned = planner.next(last);
       const key = skillKey(planned.skillId);
+      const shownFps = shown.map((s) => s.fp);
       const item = draw({
         runNo: sessionNo,
         planned,
         tier: skillTierOf(stats[key]),
         unit: planned.source === 'review' ? unitForSkill(book, stage, planned.skillId) : unit,
         rng,
-        seen: mergeAvoid(
-          stats[key]?.seen ?? [],
-          lastRun.previous,
-          shown.map((s) => s.fp),
-        ),
+        seen: mergeAvoid(stats[key]?.seen ?? [], lastRun.previous, shownFps),
+        lately: [...lastRun.previous, ...shownFps],
       });
       const fp = shownFingerprint(item);
       shown.push({ key, fp });
