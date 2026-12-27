@@ -33,7 +33,8 @@
   .level-layer .english-panel--asking .english-run .trace-pad {
     width: min(100%, 460px, calc(100dvh - 224px));
   }
-  /* First sounds: the listen button and the letter it says share one row. */
+  /* First sounds: the listen button and the letter it says share one row. Up to 760 px wide the
+     phones' sheet would make the letter small and move the instruction to the left. */
   .level-layer .english-panel--asking .english-run .english-widget[data-kind="same-initial-sound"] {
     display: grid;
     grid-template-columns: 1fr auto auto 1fr;
@@ -41,6 +42,9 @@
     gap: 10px 24px;
     > * {
       grid-column: 1 / -1;
+    }
+    > .english-cue {
+      text-align: center;
     }
     > .english-widget__body {
       display: contents;
@@ -50,6 +54,7 @@
       > .english-sound-letter {
         grid-column: 3;
         margin: 0;
+        font-size: 48px;
       }
     }
     > .english-listen {
