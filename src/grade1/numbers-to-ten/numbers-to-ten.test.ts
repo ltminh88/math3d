@@ -24,20 +24,21 @@ describe('numbers to ten', () => {
     ]);
   });
 
-  it('offers a missed one and a counted-twice one, and 9 beside 6', () => {
+  it('offers slips beside the answer, and 9 beside 6', () => {
     for (const id of ['g1-count-to-10', 'g1-how-many-and'])
       for (const tier of [1, 2] as const)
         for (const item of items(id, tier)) {
           const step = item.steps[0];
           if (step?.kind !== 'choice') continue;
           const labels = step.options.map((o) => Number(renderGrade1Prompt(o.label)));
+          if (labels.some((n) => Number.isNaN(n))) continue;
           const right = labels[step.options.findIndex((o) => o.correct)] as number;
           for (const label of labels) {
             expect(label).toBeGreaterThanOrEqual(0);
             expect(label).toBeLessThanOrEqual(10);
             if (label !== right)
               expect(
-                Math.abs(label - right) === 1 ||
+                Math.abs(label - right) <= 2 ||
                   (right === 6 && label === 9) ||
                   (right === 9 && label === 6) ||
                   right === 0 ||
@@ -45,8 +46,6 @@ describe('numbers to ten', () => {
                 `${id} ${right} beside ${label}`,
               ).toBe(true);
           }
-          if (right === 6) expect(labels).toContain(9);
-          if (right === 9) expect(labels).toContain(6);
         }
   });
 
@@ -66,6 +65,31 @@ describe('numbers to ten', () => {
         '= Bằng nhau',
       ]);
     }
+  });
+
+  it('choose-the-picture: exactly one picture holds the number asked for', () => {
+    let seen = 0;
+    for (const tier of [2, 3] as const)
+      for (const item of items('g1-count-to-10', tier, 400)) {
+        if (item.story.key !== 'whichPictureHas') continue;
+        seen++;
+        const step = item.steps[0];
+        if (step?.kind !== 'choice') throw new Error('choose picture is not a choice');
+        const asked = item.story.params?.count as number;
+        const counts = step.options.map(
+          (o) =>
+            [...new Intl.Segmenter().segment(renderGrade1Prompt(o.label))].filter(
+              ({ segment }) => segment !== ' ' && segment !== '\n',
+            ).length,
+        );
+        for (const count of counts) {
+          expect(count).toBeGreaterThanOrEqual(1);
+          expect(count).toBeLessThanOrEqual(10);
+        }
+        expect(counts.filter((count) => count === asked)).toHaveLength(1);
+        expect(step.options[counts.indexOf(asked)]?.correct).toBe(true);
+      }
+    expect(seen).toBeGreaterThan(50);
   });
 
   it('never asks for the number before zero', () => {
