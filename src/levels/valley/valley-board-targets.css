@@ -94,7 +94,7 @@
 .valley-target.is-miss {
   border: 4px solid #e1ad82;
   background: rgb(255 236 220 / 0.85);
-  color: #a27350;
+  color: #85552f;
 }
 .valley-target:disabled {
   opacity: 0.6;

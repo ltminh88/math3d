@@ -33,7 +33,8 @@ const vi = {
   h2PickUnit: 'Thử ghép số {n} với từng đơn vị rồi tưởng tượng: dài cỡ nào mới giống vật thật?',
   h2SameUnit: 'Các số đo cùng một đơn vị rồi, nên cứ cộng hoặc trừ như với số thường.',
   h3Look: 'Làm từng bước một: viết ra những số đã biết trước nhé.',
-  h3Ladder: 'Đếm xem hai đơn vị cách nhau mấy bậc: mỗi bậc nhân hoặc chia 10 một lần nhé.',
+  // "Các", not "hai": three lengths to put in order can have three units.
+  h3Ladder: 'Đếm xem các đơn vị cách nhau mấy bậc: mỗi bậc nhân hoặc chia 10 một lần nhé.',
   // For an answer of 10, which the "chia 10" would give away.
   h3LadderInWords: 'Đếm xem hai đơn vị cách nhau mấy bậc trên thang, rồi đi từng bậc một nhé.',
   // One decimetre by its centimetres: a hand span is one of the things to measure.
@@ -112,7 +113,7 @@ const en: Record<keyof typeof vi, string> = {
   h2PickUnit: 'Try {n} with each unit and picture it: which length looks like the real thing?',
   h2SameUnit: 'The lengths are already in one unit: add or subtract them like plain numbers.',
   h3Look: 'Go one step at a time: write down the numbers you know first.',
-  h3Ladder: 'Count the rungs between the two units: each one is ×10 or ÷10 once.',
+  h3Ladder: 'Count the rungs between the units: each one is ×10 or ÷10 once.',
   h3LadderInWords: 'Count the rungs between the two units, then go one rung at a time.',
   h3PickUnit: '1 mm is like a pencil tip, 1 cm a fingernail, 1 dm is 10 cm, 1 m open arms.',
   h3JoinOrCut: 'Joining makes it longer, so add. Cutting makes it shorter, so subtract.',

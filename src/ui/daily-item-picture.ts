@@ -3,6 +3,7 @@
 // stays as dealt.
 import type { ColumnCalcScene } from '../arithmetic/column-calc-scene-types';
 import { columnSceneAfter } from '../arithmetic/column-scene-progress';
+import { sceneAsTold } from '../measurement/scene-as-told';
 import type { PracticeItem, PracticeScene } from '../practice/practice-scene';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { renderScene } from './dialog-scenes/dialog-scene-registry';
@@ -34,7 +35,7 @@ function setPictureShape(host: HTMLElement, picture: SVGElement): void {
 
 /** Draws the item's scene into `host`; an item without one leaves the host empty. */
 export function mountItemPicture(host: HTMLElement, item: PracticeItem): ItemPicture {
-  const { scene } = item;
+  const scene = sceneAsTold(item);
   const steps = playableSteps(item);
   const draw = (shown: PracticeScene): void => {
     // A scene kind without a renderer never reaches the dialog (the daily filter plans only

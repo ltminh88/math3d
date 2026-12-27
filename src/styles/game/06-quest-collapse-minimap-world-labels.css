@@ -102,7 +102,7 @@
   margin-top: 2px;
   font-size: 13px;
   font-weight: 700;
-  color: #778569;
+  color: var(--muted);
 }
 .world-label:after {
   content: "";
@@ -130,7 +130,7 @@
   border: 3px solid #fff9e6;
   border-radius: 50%;
   background: var(--gold);
-  color: #6e531a;
+  color: #5c4512;
   font-weight: 900;
   font-size: 15px;
   animation: nudge 1.6s infinite ease-in-out;
@@ -173,7 +173,7 @@
   background: #ecf0e47f;
 }
 .region-label.locked strong {
-  color: #6f7c6c;
+  color: var(--muted);
 }
 .bottom-bar {
   position: absolute;

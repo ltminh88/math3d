@@ -106,9 +106,9 @@
   font-size: 14px;
   gap: 6px;
 }
-
 .field-tool:disabled {
-  opacity: 0.5;
+  background: #ffffff38;
+  color: var(--muted);
 }
 
 .field-pad {

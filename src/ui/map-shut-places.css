@@ -1,0 +1,18 @@
+/* On the big map a place or a stage still shut is paler than the open ones and has a dashed edge,
+   like the shut places in the picture of the map. Its words say what it is and what opens it: they
+   stay as strong as the others. */
+.map-region.locked,
+.map-replay-stage.locked {
+  border: 2px dashed #5f7d6a80;
+  background: #ffffff38;
+  color: var(--muted);
+}
+.map-region.locked[aria-pressed="true"] {
+  border: 2px solid var(--gold);
+}
+.map-region.locked .map-region-icon {
+  opacity: 0.6;
+}
+.map-replay-stage.locked {
+  cursor: default;
+}

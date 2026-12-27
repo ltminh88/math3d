@@ -41,7 +41,7 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
   element.className = 'workshop-fence';
   const outline = shapeOutline(scene);
   const svg = svgRoot(outline.width, outline.height, ws('board'));
-  svg.append(outlinePolygon(outline, 'ws-garden'));
+  svg.append(outlinePolygon(outline, 'ws-garden', scene));
   const walk = new WorkshopFenceWalk(fenceSides(scene));
   const line = document.createElement('p');
   line.className = 'workshop-walk';
@@ -100,7 +100,7 @@ export function createFenceView(scene: GeoScene, ws: WorkshopStrings): FenceView
       svgEl('rect', { x: mid - 14, y: bl[1] - 4, width: 28, height: 8, class: 'ws-gate' }),
       label(
         [mid, bl[1] - 16],
-        ws('gate', { g: scene.gate }),
+        ws(scene.path ? 'path' : 'gate', { g: scene.gate }),
         'ws-label ws-label--small ws-gate-label',
       ),
     );

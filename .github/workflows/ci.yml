@@ -98,16 +98,21 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # How many tests each shard takes, in file order, worked out from the e2e-timing files
-      # uploaded below. Playwright reads them as shares, so they stay about right while tests
+      # uploaded below: the mean of three runs, because one machine is up to a quarter slower
+      # than the next. Playwright reads them as shares, so they stay about right while tests
       # are added; work them out again when a shard passes 80 minutes.
+      # The 3D picture is drawn on the processor here: with half a dot for each pixel of the page
+      # twelve tests took 5.7 machine minutes instead of 8.5. The layout keeps its size; parity
+      # draws in full.
       - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
         env:
+          VITE_PIXEL_RATIO_CAP: '0.5'
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "270:254:478:338",
-            "tablet-portrait": "254:230:87:114:353:118:184",
-            "mobile-pixel": "213:256:281:195:217",
-            "tablet-landscape": "210:276:443:233"
+            "desktop-chromium": "286:276:525:309",
+            "tablet-portrait": "216:151:166:75:459:123:206",
+            "mobile-pixel": "234:372:214:173:225",
+            "tablet-landscape": "276:332:349:261"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in
