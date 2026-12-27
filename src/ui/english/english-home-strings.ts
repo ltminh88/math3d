@@ -25,7 +25,7 @@ export const th = defineStrings('englishHome', {
     mathsTitle: 'Toán lớp 1',
     mathsSubtitle: 'Chọn một chặng để chơi trong Lâu Đài Số.',
     mathsCardsGroup: 'Các chặng trong Lâu Đài Số',
-    twoSubjectsNote: 'Tiếng Anh và Toán đã mở rồi. Sách LOOK sẽ mở sau nhé!',
+    twoSubjectsNote: 'Bây giờ mình cùng học tiếng Anh và Toán nhé! Sách LOOK sẽ mở sau.',
   },
   en: {
     title: 'English Grade 1',
@@ -50,6 +50,6 @@ export const th = defineStrings('englishHome', {
     mathsTitle: 'Grade 1 Maths',
     mathsSubtitle: 'Pick a stage to play in the Number Castle.',
     mathsCardsGroup: 'Stages in the Number Castle',
-    twoSubjectsNote: 'English and Maths are open. The LOOK book opens later!',
+    twoSubjectsNote: "Let's learn English and maths for now! The LOOK book opens later.",
   },
 });

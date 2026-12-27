@@ -29,11 +29,11 @@ const pressedTab = (page: Page): Locator =>
   page.locator('#english-home .home-subject-tab[aria-pressed="true"]');
 const cards = (page: Page): Locator => page.locator('.english-home-card');
 
-/** A child whose maths stages are ready: a test build opens every stage that has questions. */
-const withMathsReady = (page: Page) =>
-  page.addInitScript(() => {
-    globalThis.__MATH1_READY__ = true;
-  });
+/** A test build opens every maths stage that has questions, or shuts them all. */
+const withMaths = (page: Page, ready: boolean) =>
+  page.addInitScript((open) => {
+    globalThis.__MATH1_READY__ = open;
+  }, ready);
 
 const coins = (page: Page) => page.evaluate(() => window.__game?.snapshot()?.wallet.coins ?? -1);
 const maths = async (page: Page) => {
@@ -59,6 +59,7 @@ async function playStageOne(page: Page, press: Press): Promise<void> {
 }
 
 test('while no maths stage is ready the page is the English one alone', async ({ page }) => {
+  await withMaths(page, false);
   await openAs(page, GRADE1_NAME);
   await expectEnglishHomeOnly(page);
   await expect(page.locator('.home-subject-tab')).toHaveCount(0);
@@ -70,7 +71,7 @@ test('a maths stage comes back to the maths tab with its stars', async ({ page }
   const press = presser(info);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await withMathsReady(page);
+  await withMaths(page, true);
   await openAs(page, GRADE1_NAME);
   await expectEnglishHomeOnly(page);
   await expect(pressedTab(page)).toHaveText('Tiếng Anh');
@@ -110,7 +111,7 @@ test('the grade-3 child has no tabs, not even right after the younger one', asyn
   page,
 }, info) => {
   const press = presser(info);
-  await withMathsReady(page);
+  await withMaths(page, true);
   await openAs(page, GRADE1_NAME);
   await press(tab(page, 'Toán'));
   await expect(pressedTab(page)).toHaveText('Toán');
@@ -136,7 +137,7 @@ const SCREENS = [
 ] as const;
 
 test('the tabs stay under the finger, so an eager second tap opens nothing', async ({ page }) => {
-  await withMathsReady(page);
+  await withMaths(page, true);
   await openAs(page, GRADE1_NAME);
   await expectEnglishHomeOnly(page);
   // A later block is the current one: the page opens scrolled down to it where it is too long.

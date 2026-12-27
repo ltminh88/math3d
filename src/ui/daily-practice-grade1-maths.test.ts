@@ -104,7 +104,7 @@ describe('daily practice of the grade-1 child', () => {
   });
 
   it('knows nothing of the maths while no stage is ready, whatever a save holds', () => {
-    globalThis.__MATH1_READY__ = undefined;
+    globalThis.__MATH1_READY__ = false;
     levelProgress = { math1: { stars: 3 } };
     expect(open()).toMatch(/^Luyện tập hôm nay sẽ mở/);
     levelProgress = { island: { stars: 1 }, math1: { stars: 3 } };
@@ -125,7 +125,7 @@ describe('daily practice of the grade-1 child', () => {
   });
 
   it('names English alone while maths is not open, and both once it is', () => {
-    globalThis.__MATH1_READY__ = undefined;
+    globalThis.__MATH1_READY__ = false;
     expect(open()).toBe('Luyện tập hôm nay sẽ mở sau khi em xong chặng 1 trên Đảo Tiếng Anh.');
     globalThis.__MATH1_READY__ = true;
     expect(open()).toBe(

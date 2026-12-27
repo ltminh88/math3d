@@ -63,7 +63,7 @@ describe('the settings', () => {
   });
 
   it('show nothing new before a stage of maths is ready', async () => {
-    vi.stubGlobal('__MATH1_READY__', undefined);
+    vi.stubGlobal('__MATH1_READY__', false);
     await open();
     expect(content.childNodes).toEqual([]);
   });
@@ -201,7 +201,7 @@ describe('the settings dialog', () => {
       'reset-progress',
     ]);
     const ready = content.outerHTML;
-    vi.stubGlobal('__MATH1_READY__', undefined);
+    vi.stubGlobal('__MATH1_READY__', false);
     await buttonsOf('grade3');
     expect(content.outerHTML).toBe(ready);
   });
