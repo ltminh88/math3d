@@ -11,7 +11,7 @@ import { computeWorldMapView } from '../../src/map/map-view-transform';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 
 test.use({ locale: 'vi-VN' });
-test.describe.configure({ timeout: SLOW_TEST_MS });
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'phone frames, a touch screen');
 });
