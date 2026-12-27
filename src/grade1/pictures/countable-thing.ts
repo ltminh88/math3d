@@ -11,8 +11,8 @@ import './grade1-pictures.css';
 
 export interface CountableThing {
   readonly element: SVGGElement;
-  /** The thing leaves the picture: a faint trace, no longer counted or touched. */
-  retire(): void;
+  /** The thing leaves: a faint trace, untouched. `clearCounts` wipes every number given. */
+  retire(clearCounts?: boolean): void;
   /** Rings the thing as one that is about to leave. */
   markLeaving(): void;
 }
@@ -21,8 +21,13 @@ export interface Counting {
   readonly things: readonly CountableThing[];
   /** The order numbers, drawn after every thing so no thing covers a number. */
   readonly numbers: SVGGElement;
-  /** The "Đếm lại" button for the top right of a drawing `width` units wide; away until counted. */
-  recountButton(width: number, strip: boolean): SVGGElement;
+  /** The "Đếm lại" button; in its strip, or in a corner no thing stands in. Away until counted. */
+  recountButton(
+    width: number,
+    strip: boolean,
+    height?: number,
+    allSpots?: readonly Spot[],
+  ): SVGGElement;
   /** The shared count, so a second group can count on from the first. */
   readonly counter: Counter;
 }
@@ -46,10 +51,13 @@ function pressable(element: SVGGElement, label: string, press: () => void): void
   // The touch itself counts. The click after a touch is let pass: the recount button hides as it
   // clears the numbers, and that click would land on the thing under it and count it again. A
   // click with no touch before it is a screen reader pressing the button, and that counts.
-  element.addEventListener('pointerdown', () => {
+  element.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
     lastTouch = Date.now();
     press();
   });
+  // A mouse press must not leave the focus on the thing: the number keys answer the question.
+  element.addEventListener('mousedown', (event) => event.preventDefault());
   element.addEventListener('click', () => {
     if (Date.now() - lastTouch > 700) press();
   });
@@ -133,14 +141,20 @@ export function countingThings(
     return {
       element,
       markLeaving: () => element.classList.add('g1-thing--leaving'),
-      retire: () => {
+      retire: (clearCounts = false) => {
         element.classList.add('g1-thing--gone');
         element.setAttribute('aria-hidden', 'true');
         element.setAttribute('tabindex', '-1');
-        const at = order.indexOf(self);
-        if (at >= 0) order.splice(at, 1);
-        self.setNumber(null);
-        renumber();
+        if (clearCounts) {
+          // A hint must not renumber what is left into the answer: counting starts again.
+          for (const one of order) one.setNumber(null);
+          order.length = 0;
+        } else {
+          const at = order.indexOf(self);
+          if (at >= 0) order.splice(at, 1);
+          self.setNumber(null);
+          renumber();
+        }
       },
     };
   });
@@ -148,30 +162,50 @@ export function countingThings(
   return {
     things,
     numbers: numberLayer,
-    recountButton(width, strip) {
+    recountButton(width, strip, height = 0, allSpots = spots) {
       const wide = 212;
-      const top = strip ? 22 : 4;
+      const tall = 52;
+      // Without a strip the button stands in a corner where no thing's ground lies under it,
+      // so a tap meant for a thing never clears the count instead.
+      const corners = [
+        { x: width - wide - 8, y: height - tall - 4 },
+        { x: 8, y: height - tall - 4 },
+        { x: width - wide - 8, y: 4 },
+        { x: 8, y: 4 },
+      ];
+      const clear = ({ x, y }: { x: number; y: number }): boolean =>
+        allSpots.every(
+          (spot) =>
+            spot.x + ground / 2 <= x ||
+            spot.x - ground / 2 >= x + wide ||
+            spot.y + ground / 2 <= y ||
+            spot.y - ground / 2 >= y + tall,
+        );
+      const at = strip
+        ? { x: width - wide - 8, y: 22 }
+        : (corners.find(clear) ?? (corners[0] as { x: number; y: number }));
       recount = svgEl('g', { class: 'g1-recount g1-recount--away' });
       recount.append(
-        // The touch area is the whole strip above the things, taller than the words it holds.
+        // In its strip the touch area is the whole strip, taller than the words it holds;
+        // in a corner it is the button itself, so it reaches over no thing.
         svgEl('rect', {
-          x: width - wide - 32,
-          y: 0,
-          width: wide + 32,
-          height: 96,
+          x: strip ? width - wide - 32 : at.x - 8,
+          y: strip ? 0 : at.y - 8,
+          width: strip ? wide + 32 : wide + 16,
+          height: strip ? 96 : tall + 16,
           class: 'g1-recount__hit',
         }),
         svgEl('rect', {
-          x: width - wide - 8,
-          y: top,
+          x: at.x,
+          y: at.y,
           width: wide,
-          height: 52,
+          height: tall,
           rx: 26,
           class: 'g1-recount__ground',
         }),
         svgEl(
           'text',
-          { x: width - wide / 2 - 8, y: top + 27, class: 'g1-recount__words' },
+          { x: at.x + wide / 2, y: at.y + 27, class: 'g1-recount__words' },
           `↺ ${grade1PictureWords('recount')}`,
         ),
       );

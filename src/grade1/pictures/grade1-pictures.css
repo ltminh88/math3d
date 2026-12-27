@@ -45,6 +45,8 @@
 
 .g1-thing:focus-visible .g1-thing__ground {
   stroke: var(--ink);
+  stroke-width: 7;
+  stroke-dasharray: none;
 }
 
 /* About to leave, then gone: the place stays, faint, so the rest can be counted against it. */
@@ -155,7 +157,9 @@
 }
 
 /* What a hint adds: the second rung shows where to look, the third how to go about it. */
-.g1-hint-look .g1-thing[aria-pressed="false"]:not(.g1-thing--gone) .g1-thing__ground {
+.g1-hint-look
+  .g1-thing[aria-pressed="false"]:not(.g1-thing--gone):not(.g1-thing--leaving)
+  .g1-thing__ground {
   stroke: #e0a93a;
   stroke-width: 5;
   stroke-dasharray: 1 11;

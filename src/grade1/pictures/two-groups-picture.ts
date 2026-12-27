@@ -17,7 +17,7 @@ const CLOTH = { width: 256, height: 200 } as const;
 
 // A group stands in two or three columns, never in one long row: two rows of five side by side
 // would draw the things too small to touch on the child's iPad.
-const columnsOf = (count: number): number => (count <= 2 ? Math.max(1, count) : count <= 6 ? 2 : 3);
+const columnsOf = (count: number): number => (count <= 2 ? Math.max(1, count) : count <= 8 ? 2 : 3);
 const rowsOf = (count: number): number => Math.max(1, Math.ceil(count / columnsOf(count)));
 
 function cloth(x: number, y: number, thing: TwoGroupsScene['thing']): SVGGElement {
@@ -82,15 +82,12 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
     };
     return scene.seed === undefined ? gridSpots(count, shape) : strewnSpots(count, seed, shape);
   };
-  const first = countingThings(scene.thing, laid(scene.first, 0, scene.seed ?? 1).spots);
-  const second = hidden
-    ? null
-    : countingThings(
-        scene.thing,
-        laid(scene.second, firstWidth + APART, (scene.seed ?? 1) + 1).spots,
-        undefined,
-        first.counter,
-      );
+  const firstSpots = laid(scene.first, 0, scene.seed ?? 1).spots;
+  const secondSpots = hidden
+    ? []
+    : laid(scene.second, firstWidth + APART, (scene.seed ?? 1) + 1).spots;
+  const first = countingThings(scene.thing, firstSpots);
+  const second = hidden ? null : countingThings(scene.thing, secondSpots, undefined, first.counter);
   // One counting over both groups: the child counts on from the first group into the second.
   const groups = [first, second].filter((group) => group !== null);
   const groupEls = groups.map((group) => {
@@ -107,7 +104,9 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
     element.append(group.numbers);
     return group.numbers;
   });
-  element.append(first.recountButton(width, strip > 0));
+  element.append(
+    first.recountButton(width, strip > 0, height + strip, [...firstSpots, ...secondSpots]),
+  );
 
   const join = (): void => {
     if (hidden || scene.mode === 'apart') return;

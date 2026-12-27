@@ -62,7 +62,9 @@ function item(
 ): Grade1Item {
   const { thing, pair, sign, form } = asked;
   const params = { thing: thingParam(thing), counter: counterParam(thing) };
-  const [look, plan] = words.hints ?? HINTS[sign][form === 'sum' ? 'sum' : 'number'];
+  const [look, askedPlan] = words.hints ?? HINTS[sign][form === 'sum' ? 'sum' : 'number'];
+  // "Count only the ones that are left" says nothing when none are left.
+  const plan = sign === '−' && pair.a === pair.b && form !== 'sum' ? 'planNoneStaying' : askedPlan;
   const hint = (key: string): PromptRef => ({ key, params });
   return {
     skillId,
