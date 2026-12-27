@@ -1,0 +1,57 @@
+/* What stands around the card of grade-1 maths (math1-panel.css): the progress, VLM's words, the
+   zoom buttons, the coins and the notices, each clear of the card on tablets and computers. */
+
+/* Upright tablets: the castle hangs the progress lower and, on the wider ones, gives VLM two short
+   lines. Both would lie under this card. */
+@media (min-width: 701px) and (max-aspect-ratio: 899 / 1000) {
+  .level-layer:has(> .math1-panel) .numberfort-progress {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+  .level-layer:has(> .math1-panel) .numberfort-guide {
+    width: calc(100% - 32px);
+  }
+}
+/* Wide enough for VLM's words beside the card instead of above it. */
+@media (min-aspect-ratio: 21 / 20) and (min-width: 1000px) {
+  .level-layer:has(> .math1-panel) .numberfort-guide {
+    top: 76px;
+    left: max(16px, env(safe-area-inset-left));
+    width: calc(100% - var(--g1-width) - 48px);
+    transform: none;
+  }
+}
+
+/* The zoom buttons beside the way back, the coins that float up in the free room after them. */
+@media (min-width: 701px) and (min-height: 560px) {
+  .level-layer:has(> .math1-panel.math1-panel) .level-zoom {
+    top: max(16px, env(safe-area-inset-top));
+    right: auto;
+    bottom: auto;
+    left: 210px;
+    flex-direction: row;
+  }
+  .level-layer:has(> .math1-panel) .reward-pop {
+    top: calc(max(16px, env(safe-area-inset-top)) + 4px);
+    left: 330px;
+  }
+}
+
+/* A notice takes the place of VLM's words, which wait underneath. */
+.game-shell.in-level:has(.math1-panel) .toast {
+  top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+  left: max(12px, env(safe-area-inset-left));
+  max-width: min(420px, calc(100vw - 132px));
+  padding: 8px 14px;
+  font-size: 14px;
+}
+body:has(#toast:not([hidden])) .level-layer:has(> .math1-panel) .numberfort-guide {
+  visibility: hidden;
+}
+@media (min-aspect-ratio: 21 / 20) and (min-width: 1000px) and (min-height: 521px) {
+  .game-shell.in-level:has(.math1-panel) .toast {
+    top: 76px;
+    left: max(16px, env(safe-area-inset-left));
+    max-width: calc(100vw - clamp(600px, 64vw, 800px) - 48px);
+  }
+}
