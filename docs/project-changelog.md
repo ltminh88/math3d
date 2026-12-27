@@ -27,6 +27,8 @@
     stood on the side it belongs to.
 - In the workshop "Xong" could hardly be read until everything was chosen (1.8 : 1), and it paled
   once it could be pressed. It looks like the ✓ key of the same card now, as in the other levels.
+- A question that came up just while a slow tablet was being turned was scrolled down to its number
+  keys, and its heading was gone. It starts at its top now.
 
 ## 2026-12-27 — Words that stand out
 
