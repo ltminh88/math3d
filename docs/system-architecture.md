@@ -90,10 +90,11 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   asks an own question the child has not met before a pack item comes back
   (`book-or-own-item.ts`); only a value check always plays the pack's.
   The pack never joins daily practice.
-- **Daily practice**: at most 3 English items per run (the whole set for a child
-  without maths), only once the island is unlocked; Look items join only when the
-  Look gate is open. Daily items are dynamically imported, so the English widgets,
-  speaker and CSS stay out of the daily dialog's chunk until the first English item.
+- **Daily practice**: at most 3 English items per run (for the grade-1 child the whole
+  set but at most 7 items of grade-1 maths, spread among the English ones), only once
+  the island is unlocked; Look items join only when the Look gate is open. Daily items
+  are dynamically imported, so the English widgets, speaker and CSS stay out of the
+  daily dialog's chunk until the first English item.
 
 ## Two children, rewards and the shop
 
@@ -114,7 +115,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   both sit in the child's `wallet` and on the HUD. Cosmetics cost T; the "Phần thưởng
   thật" shelf (`src/shop/real-rewards.ts`) costs E, one reward per week. A bought reward
   goes into the reward log (waiting → given → used up), each step behind the device-wide
-  parent PIN; the log travels in save code M3D9 (and in M3D10, where `rl` is optional).
+  parent PIN; the log travels in save code M3D9 (and in M3D10 and M3D11, where `rl` is
+  optional).
 
 ## The rest of the app
 
@@ -132,7 +134,10 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   definition and stars per stage in `stageStars`.
 - **Learning** (`src/learning/`, `src/practice/`, `src/arithmetic/` and the other
   skill families): pure logic, no `three`, no DOM — Leitner planner, distractors,
-  recorder, fresh-draw item selection. `src/practice/item-for-skill.ts` dispatches one
+  recorder, fresh-draw item selection. The recorder moves a skill up a box for a right
+  first try within 8 s per step, and calls it fluent within 3 s; a grade-1 question adds
+  1.5 s to both for each thing of its picture the child may touch to count
+  (`src/grade1/counting-time.ts`). `src/practice/item-for-skill.ts` dispatches one
   skill id + rng + tier to the family that generates it. Inside a family, a skill with
   several question forms picks one by tier through `pickForm`
   (`src/practice/item-form-picker.ts`); seed-equal digest tests pin every skill's draws.
@@ -140,7 +145,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   its catalog family (`src/levels/shared/reasoning-family-hints.ts`).
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
-  export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when look-ex has stars); shipped
+  export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when
+  look-ex has stars, `M3D11` when grade-1 maths has stars); shipped
   versions never change format. Four small device-only stores sit beside it in
   `localStorage`, outside save codes, the outbox and Supabase: `math3d.runStarts`
   (`src/learning/run-start-seed.ts`, start count per scope, so a re-entered run deals a

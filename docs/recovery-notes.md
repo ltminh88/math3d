@@ -180,6 +180,14 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   when there is a log to carry, decoded as in M3D9 when present). A claimed M3D10
   with no look-ex stars is a `version` error, and an app from before M3D10 shows
   the "newer version" error and touches nothing.
+  **M3D11** (`save-code-v11-payload.ts`): M3D10's fields with one more level slot, `math1`
+  (`M3D11_LEVELS`), where every grade-1 maths stage keeps its stars. Written only when the
+  compact carries `math1` stars, by the same check import applies; without them export still
+  writes the exact M3D8/M3D9/M3D10 code. The look-ex stars and `rl` travel in it when there
+  are any. A claimed M3D11 with no `math1` stars is a `version` error; an M3D8/M3D9/M3D10 code
+  that names `math1` drops that level and imports the rest. Skill stats of grade 1 (`g1-…`)
+  travel in `k` like every other skill, in whichever version export writes; an app that does
+  not know an id drops it.
 - Reward log: meta `reward-log:<profileId>` (no IndexedDB version bump), newest first, at most
   52 entries (the cut drops `used` oldest first, then `given`; `pending` only past 52 undelivered;
   a purchase clamps its time to the decoder's range and refuses an id outside the grammar); written with the E debit in the purchase transaction, one status step per

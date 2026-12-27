@@ -26,6 +26,9 @@ export interface Attempt {
    * thresholds scale by step count (R213): a 5-step item advances under
    * 40 s, a 9-step item under 72 s. */
   steps?: number;
+  /** Time to touch the things of the question's picture one by one (grade-1 counting), added to
+   * both thresholds after the step count scaled them; absent = nothing to count. */
+  countingMs?: number;
   /** The wrong answer given, kept in the error bank. */
   wrongAnswer?: number;
   /** The bug the wrong pick stands for, kept in the bug bank (boost Phase 0). */
@@ -82,9 +85,10 @@ export function applyAttempt(stat: FactStat, attempt: Attempt): FactStat {
   // advance the box and 3 s per step to count as fluent. A 1-step item (or
   // an attempt without a step count) keeps the old 8 s / 3 s.
   const steps = Math.max(1, Math.floor(attempt.steps ?? 1));
-  if (clean && attempt.ms < LEITNER.advanceMs * steps)
+  const counting = attempt.countingMs ?? 0;
+  if (clean && attempt.ms < LEITNER.advanceMs * steps + counting)
     next.box = Math.min(LEITNER.maxBox, stat.box + 1);
   next.streak = clean ? stat.streak + 1 : 0;
-  if (clean && attempt.ms < LEITNER.fluentMs * steps) next.fluent = true;
+  if (clean && attempt.ms < LEITNER.fluentMs * steps + counting) next.fluent = true;
   return next;
 }
