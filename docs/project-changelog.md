@@ -10,6 +10,19 @@
 - A practice set none of whose questions could be fetched ended with "Xong rồi!", ten coins and a day
   of the streak. It closes without counting; a set in which one question came up counts as before.
 
+## 2026-12-27 — English words said cleanly
+
+- Every word, phrase and letter name recorded on its own began with a murmur of a tenth of a
+  second: "eat" sounded like "meet", "fox" like "vox", "leaf" like "belief". The letters A and H
+  were called "eye" and "ich", "What can't a pig do?" was asked as "What can a pig do?", eight
+  sentences with "I read" or "We read" were in the past, and some sentences ended in a hiss, as if
+  one mirror were two. 514 recordings were made again: words are said behind another word now and
+  cut out, and the voice is told the sounds it does not find by itself.
+- Length and loudness of a recording say nothing about such faults, so a speech recogniser hears
+  new recordings before they are committed (`tools/english-audio/listen.py`). It took 84 of the 526
+  replaced ones for something else, and 17 of the new ones: 13 of those are other spellings of the
+  same sound ("sea" and "c"), the rest the wide vowels of an American voice ("vet" as "vat").
+
 ## 2026-12-27 — The village comes back behind the English home
 
 - After a stage the page that lists the stages stood before that stage's own last picture, cut off
@@ -40,19 +53,6 @@
   left that home standing on the start menu, whose buttons no finger could reach. It gives way now.
 - In a window shared with another app VLM's words touched the floor card of the tower in English,
   and up to 760 px of width a first-sound question showed its letter small.
-
-## 2026-12-27 — English words said cleanly
-
-- Every word, phrase and letter name recorded on its own began with a murmur of a tenth of a
-  second: "eat" sounded like "meet", "fox" like "vox", "leaf" like "belief". The letters A and H
-  were called "eye" and "ich", "What can't a pig do?" was asked as "What can a pig do?", eight
-  sentences with "I read" or "We read" were in the past, and some sentences ended in a hiss, as if
-  one mirror were two. 514 recordings were made again: words are said behind another word now and
-  cut out, and the voice is told the sounds it does not find by itself.
-- Length and loudness of a recording say nothing about such faults, so a speech recogniser hears
-  new recordings before they are committed (`tools/english-audio/listen.py`). It took 84 of the 526
-  replaced ones for something else, and 17 of the new ones: 13 of those are other spellings of the
-  same sound ("sea" and "c"), the rest the wide vowels of an American voice ("vet" as "vat").
 
 ## 2026-12-27 — The big map on phones: the stages in sight, not below the edge
 
