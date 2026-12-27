@@ -5,18 +5,25 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { thingName, thingParam } from '../countable-things';
 import { renderGrade1Prompt } from '../grade1-words';
 import { countingThings } from './countable-thing';
-import { type DrawGrade1Picture, hintClasses, pictureRoot } from './grade1-picture';
+import {
+  type DrawGrade1Picture,
+  hintClasses,
+  pictureRoot,
+  recountStrip,
+} from './grade1-picture';
 import { grade1PictureWords } from './grade1-picture-strings';
 import type { TwoGroupsScene } from './grade1-scenes';
-import { CELL, gridSpots, PER_ROW, strewnSpots } from './thing-layout';
+import { CELL, gridSpots, strewnSpots } from './thing-layout';
 
 /** The air between the groups before they join. */
 const APART = 96;
 /** The cloth is one size for every hidden group, so it cannot tell how many lie under it. */
 const CLOTH = { width: 288, height: 224 } as const;
 
-const columnsOf = (count: number): number => Math.max(1, Math.min(PER_ROW, count));
-const rowsOf = (count: number): number => Math.max(1, Math.ceil(count / PER_ROW));
+// A group stands in two or three columns, never in one long row: two rows of five side by side
+// would draw the things too small to touch on the child's iPad.
+const columnsOf = (count: number): number => (count <= 2 ? Math.max(1, count) : count <= 6 ? 2 : 3);
+const rowsOf = (count: number): number => Math.max(1, Math.ceil(count / columnsOf(count)));
 
 function cloth(x: number, y: number, thing: TwoGroupsScene['thing']): SVGGElement {
   const group = svgEl('g', {
@@ -61,17 +68,25 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   const rows = Math.max(rowsOf(scene.first), hidden ? 2 : rowsOf(scene.second));
   const width = firstWidth + APART + secondWidth;
   const height = rows * CELL;
-  const element = pictureRoot(width, height, scene.thing);
+  const strip = recountStrip(height);
+  const element = pictureRoot(width, height + strip, scene.thing);
   if (hidden)
     element.setAttribute(
       'aria-label',
       `${renderGrade1Prompt({ key: 'pictureOf', params: { thing: thingParam(scene.thing) } })} · ${grade1PictureWords('clothOver', { thing: thingName(scene.thing) })}`,
     );
 
-  const laid = (count: number, x: number, seed: number) =>
-    scene.seed === undefined
-      ? gridSpots(count, { columns: columnsOf(count), x })
-      : strewnSpots(count, seed, { columns: columnsOf(count), x });
+  const laid = (count: number, x: number, seed: number) => {
+    const shape = {
+      perRow: columnsOf(count),
+      columns: columnsOf(count),
+      x,
+      y: strip + ((rows - rowsOf(count)) * CELL) / 2,
+    };
+    return scene.seed === undefined
+      ? gridSpots(count, shape)
+      : strewnSpots(count, seed, shape);
+  };
   const first = countingThings(scene.thing, laid(scene.first, 0, scene.seed ?? 1).spots);
   const second = hidden
     ? null
@@ -90,7 +105,9 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
     return groupEl;
   });
   if (hidden)
-    element.append(cloth(firstWidth + APART, (height - CLOTH.height) / 2, scene.thing));
+    element.append(
+      cloth(firstWidth + APART, strip + (height - CLOTH.height) / 2, scene.thing),
+    );
   element.append(first.recountButton(width));
 
   const join = (): void => {

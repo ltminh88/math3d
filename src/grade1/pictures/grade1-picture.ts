@@ -5,6 +5,7 @@ import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import { type CountableThingId, thingParam } from '../countable-things';
 import { renderGrade1Prompt } from '../grade1-words';
 import type { Grade1Scene } from './grade1-scenes';
+import { CELL } from './thing-layout';
 
 export interface Grade1Picture {
   readonly element: SVGSVGElement;
@@ -37,3 +38,11 @@ export function hintClasses(element: SVGSVGElement, rung: number): void {
   if (rung >= 2) element.classList.add('g1-hint-look');
   if (rung >= 3) element.classList.add('g1-hint-plan');
 }
+
+/**
+ * The strip of drawing kept above the things for the recount button, so it never covers a thing
+ * or its number. A tall picture (four rows) has no strip: there the button waits in the corner,
+ * because the strip would shrink twenty things under the size a finger needs.
+ */
+export const recountStrip = (thingsHeight: number): number =>
+  thingsHeight <= 3 * CELL ? 60 : 0;

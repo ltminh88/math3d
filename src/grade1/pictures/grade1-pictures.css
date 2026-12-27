@@ -133,15 +133,17 @@
 /* A dotted line joins a pair of things, one in each row. */
 .g1-pair-line {
   stroke: #d96c33;
-  stroke-width: 6;
-  stroke-dasharray: 1 13;
+  stroke-width: 7;
+  stroke-dasharray: 1 11;
   stroke-linecap: round;
 }
 
 /* What a hint adds: the second rung shows where to look, the third how to go about it. */
 .g1-hint-look .g1-thing[aria-pressed="false"]:not(.g1-thing--gone) .g1-thing__ground {
   stroke: #e0a93a;
-  stroke-dasharray: 10 8;
+  stroke-width: 5;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
 }
 
 .g1-hint-plan .g1-frame-cell--empty {

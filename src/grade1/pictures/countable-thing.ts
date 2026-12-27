@@ -87,7 +87,7 @@ export function countingThings(
     if (spot.turn) element.setAttribute('transform', `rotate(${spot.turn} ${spot.x} ${spot.y})`);
     const number = svgEl('text', {
       x: spot.x + ground / 2 - 21,
-      y: spot.y - ground / 2 + 23,
+      y: spot.y + ground / 2 - 23,
       class: 'g1-thing__number',
     });
     const picture = svgEl(
