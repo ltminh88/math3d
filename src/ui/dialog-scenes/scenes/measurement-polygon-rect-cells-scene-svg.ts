@@ -33,7 +33,7 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
   const geo = { ...scene, minUnitPx: MIN_UNIT_PX };
   const outline = shapeOutline(geo);
   const svg = sceneRoot(outline.width, outline.height, 'Hình cần đo');
-  svg.append(outlinePolygon(outline, 'ws-garden'));
+  svg.append(outlinePolygon(outline, 'ws-garden', geo));
   const sides = fenceSides(geo);
   sides.forEach((side, i) => {
     const c = outline.corners;
@@ -59,7 +59,11 @@ function renderFence(scene: SidePolygon | Rect): SVGElement {
       const mid = (bl[0] + br[0]) / 2;
       svg.append(
         svgEl('rect', { x: mid - 14, y: bl[1] - 4, width: 28, height: 8, class: 'ws-gate' }),
-        label([mid, bl[1] - 16], ws('gate', { g: scene.gate }), 'ws-label ws-label--small'),
+        label(
+          [mid, bl[1] - 16],
+          ws(scene.path ? 'path' : 'gate', { g: scene.gate }),
+          'ws-label ws-label--small',
+        ),
       );
     }
     if (scene.cut) {

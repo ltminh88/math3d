@@ -40,6 +40,13 @@
   stroke-width: 2;
 }
 
+/* The pencil line round the things that are circled. */
+.ds-set-loop {
+  fill: none;
+  stroke: #d9480f;
+  stroke-width: 3;
+}
+
 /* The digits of a column sum are the task itself, not a caption: at the label size they
    came out 8 px high on a small phone. Two classes, so the sheets may load in any order. */
 .ds-label.ds-digit {

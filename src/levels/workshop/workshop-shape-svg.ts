@@ -107,6 +107,9 @@ export function sideLabelPoint(outline: ShapeOutline, i: number): Pt {
   return [(a[0] + b[0]) / 2 + nx * out, (a[1] + b[1]) / 2 + ny * out];
 }
 
+/** How much further out of an upright side a length of two digits stands than one of one digit. */
+const TWO_DIGITS_OUT = 3;
+
 /** A side label carrying its outward normal, so a sheet can push it further from the side
  * as its letters grow, without moving any coordinate. */
 export function sideLabel(
@@ -116,7 +119,8 @@ export function sideLabel(
   point: Pt = sideLabelPoint(outline, i),
 ): SVGTextElement {
   const [nx, ny] = sideLabelNormal(outline, i);
-  return label(point, text, 'ws-label ws-side-label', 'middle', `--nx:${nx};--ny:${ny}`);
+  const at: Pt = [point[0] + (text.length > 4 ? nx * TWO_DIGITS_OUT : 0), point[1]];
+  return label(at, text, 'ws-label ws-side-label', 'middle', `--nx:${nx};--ny:${ny}`);
 }
 
 /** Where the length of a fence side goes: a gate stands on the bottom side, its label below it. */
@@ -147,10 +151,16 @@ export function label(
   );
 }
 
-/** The closed outline as one polygon. */
-export function outlinePolygon(outline: ShapeOutline, className: string): SVGPolygonElement {
+/** The closed outline as one polygon. A sheet whose colour the story names (scene-as-told.ts)
+ * brings that colour along; every other shape is coloured by its class. */
+export function outlinePolygon(
+  outline: ShapeOutline,
+  className: string,
+  scene?: GeoScene,
+): SVGPolygonElement {
+  const red = scene?.kind === 'rect' && scene.paper === 'red';
   return svgEl('polygon', {
     points: outline.corners.map((p) => p.join(',')).join(' '),
-    class: className,
+    ...(red ? { class: 'ws-paper-red', fill: '#e5534b' } : { class: className }),
   });
 }

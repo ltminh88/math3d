@@ -26,17 +26,19 @@ const CARD_W = 132;
 const CARD_H = 84;
 const GAP = 12;
 const PER_ROW = 3;
+/** Half of a card's outline: without this room the edge of the picture cut it off. */
+const EDGE = 1;
 
 function renderNotes(scene: MoneyScene): SVGElement {
   const n = scene.notes.length;
   const cols = Math.min(PER_ROW, n);
   const rows = Math.ceil(n / PER_ROW);
-  const width = cols * CARD_W + (cols - 1) * GAP;
-  const height = rows * CARD_H + (rows - 1) * GAP;
+  const width = cols * CARD_W + (cols - 1) * GAP + 2 * EDGE;
+  const height = rows * CARD_H + (rows - 1) * GAP + 2 * EDGE;
   const svg = sceneRoot(width, height, 'Các tờ tiền');
   scene.notes.forEach((note, i) => {
-    const x = (i % PER_ROW) * (CARD_W + GAP);
-    const y = Math.floor(i / PER_ROW) * (CARD_H + GAP);
+    const x = EDGE + (i % PER_ROW) * (CARD_W + GAP);
+    const y = EDGE + Math.floor(i / PER_ROW) * (CARD_H + GAP);
     const fill = NOTE_FILLS[DENOMINATIONS.indexOf(note.value)] ?? '#f2efe9';
     svg.append(
       svgEl('rect', { x, y, width: CARD_W, height: CARD_H, rx: 8, class: 'ds-note', fill }),

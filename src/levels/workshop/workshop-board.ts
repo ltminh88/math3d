@@ -2,6 +2,7 @@
 // formula floor, balance, jug, thermometers) and exposes the two board actions the keys and
 // buttons share: walk the next fence side, lay the next row of tiles.
 import { renderMeasurementPrompt } from '../../measurement/measurement-strings';
+import { sceneAsTold } from '../../measurement/scene-as-told';
 import { sceneRenderer as lengthLadderRenderer } from '../../ui/dialog-scenes/scenes/length-ladder-scene-svg';
 import { watchReadable } from '../shared/readable-picture';
 import { createAreaFormulaView } from './workshop-area-formula-view';
@@ -34,7 +35,7 @@ function sceneView(
   ws: WorkshopStrings,
   onTiles: (grids: readonly WorkshopTileGrid[]) => void,
 ): { element: Element; fence: FenceView | null; tiles: TileGridView | null } {
-  const scene = round.item.scene;
+  const scene = sceneAsTold(round.item);
   const story = round.item.story.params ?? {};
   const none = { fence: null, tiles: null };
   switch (scene.kind) {

@@ -1,5 +1,25 @@
 # Project changelog
 
+## 2026-12-27 — Pictures that say what the question says
+
+- Every kind of maths question with a picture was looked at beside its words, 257 pairs. None was
+  impossible to answer, but nine pictures said something else than the words, in the practice box
+  and in the workshop:
+  - "Đã khoanh 1/2 số đó" over marbles that were only coloured: a line is drawn round them now.
+  - "Chọn hai quả cân để cân thăng bằng" over a scale that already stood level with one pan empty:
+    it leans to the heavier side, and stands level when both pans are laden. "1 kg = 500 g + ? g"
+    has no weights to compare; its bag lies on a plain scale.
+  - Two things weighed together were drawn as two of the same, with the name of the first one. They
+    have two colours and are called "cả hai thứ".
+  - "Miếng giấy đỏ" was green. It is red.
+  - "Buổi trưa mùa hè ở Hà Nội … khoảng bao nhiêu?" showed a thermometer that stood at a number.
+    It shows a question mark.
+  - Circles "xếp sát nhau" had gaps between them, a path through a flower bed was called a gate, the
+    outlines of money notes and dice were cut at the edge of the picture, and a length of two digits
+    stood on the side it belongs to.
+- In the workshop "Xong" could hardly be read until everything was chosen (1.8 : 1), and it paled
+  once it could be pressed. It looks like the ✓ key of the same card now, as in the other levels.
+
 ## 2026-12-27 — Words that stand out
 
 - The cards over the 3D scenes are half clear and took on the colour of what lay behind them, and
