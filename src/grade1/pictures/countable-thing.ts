@@ -39,8 +39,9 @@ function pressable(element: SVGGElement, label: string, press: () => void): void
   element.setAttribute('role', 'button');
   element.setAttribute('tabindex', '0');
   element.setAttribute('aria-label', label);
+  // The touch itself, not the click after it: the recount button hides as it clears the numbers,
+  // and a click then would land on the thing under it and count that thing again.
   element.addEventListener('pointerdown', press);
-  element.addEventListener('click', press);
   element.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     // The level would take the key as an answer, and the page would scroll.
@@ -133,15 +134,15 @@ export function countingThings(
       recount.append(
         svgEl('rect', {
           x: width - wide - 8,
-          y: 8,
+          y: 4,
           width: wide,
-          height: 58,
-          rx: 29,
+          height: 52,
+          rx: 26,
           class: 'g1-recount__ground',
         }),
         svgEl(
           'text',
-          { x: width - wide / 2 - 8, y: 38, class: 'g1-recount__words' },
+          { x: width - wide / 2 - 8, y: 31, class: 'g1-recount__words' },
           `↺ ${grade1PictureWords('recount')}`,
         ),
       );

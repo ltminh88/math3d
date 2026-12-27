@@ -211,7 +211,7 @@ test('things taken away leave a faint trace and the rest still count', async ({ 
   await hint(page, 3);
   await expect(page.locator('.math1-panel .g1-thing--gone')).toHaveCount(3);
   const gone = page.locator('.math1-panel .g1-thing--gone').first();
-  expect(await gone.evaluate((el) => getComputedStyle(el).opacity)).toBeLessThan(0.4);
+  expect(Number(await gone.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.4);
   const left = page.locator('.math1-panel .g1-thing:not(.g1-thing--gone)');
   await expect(left).toHaveCount(5);
   await left.nth(0).tap();
