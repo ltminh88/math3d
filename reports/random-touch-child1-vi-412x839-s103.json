@@ -1,0 +1,45 @@
+{
+ "name": "child1-vi-412x839-s103",
+ "events": [
+  {
+   "at": "2026-12-27T05:45:16.514Z",
+   "kind": "start",
+   "detail": "{\"profile\":\"79a0e7e8-08da-4c92-b173-f16f81fa2241\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T05:45:46.220Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T05:45:53.517Z",
+   "kind": "console-error",
+   "detail": "Saving progress failed Error: Game store is not connected\n    at $ (http://localhost:4176/assets/item-planner-ewnS9o2S.js:1:107265)\n    at oo (http://localhost:4176/assets/item-planner-ewnS9o2S.js:1:107792)\n    at Gh.V.onclick (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:66605)"
+  },
+  {
+   "at": "2026-12-27T05:46:54.925Z",
+   "kind": "page-error",
+   "detail": "TypeError: Cannot set properties of null (setting 'textContent')\n    at Nm (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:54243)\n    at Object.onCancelled (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:53719)\n    at Object.cancel (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:50856)\n    at a (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:52103)\n    at i.onclick (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:51692)\nlast: 1798350411078 anywhere | 1798350412010 text-bu"
+  },
+  {
+   "at": "2026-12-27T05:50:39.936Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T05:52:24.724Z",
+   "kind": "tap-failed",
+   "detail": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "at": "2026-12-27T05:55:16.817Z",
+   "kind": "pre-reload",
+   "detail": "taps=320 {\"profile\":\"f20b12a6-e453-4431-9ae8-7788a2198c33\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":0,\"owned\":0}"
+  },
+  {
+   "at": "2026-12-27T05:55:53.847Z",
+   "kind": "post-reload",
+   "detail": "{\"profile\":\"f20b12a6-e453-4431-9ae8-7788a2198c33\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":0,\"owned\":0}"
+  }
+ ]
+}

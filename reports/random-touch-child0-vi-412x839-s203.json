@@ -2,29 +2,19 @@
  "name": "child0-vi-412x839-s203",
  "events": [
   {
-   "at": "2026-12-27T04:56:03.531Z",
+   "at": "2026-12-27T06:21:14.229Z",
    "kind": "start",
-   "detail": "{\"profile\":\"b7126ab5-dd94-4512-b8bf-75c0c7888a1c\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
+   "detail": "{\"profile\":\"6f33c21b-edb8-4784-bc07-c772cf7a73be\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":13,\"owned\":0}"
   },
   {
-   "at": "2026-12-27T04:58:24.293Z",
-   "kind": "page-error",
-   "detail": "TypeError: Cannot set properties of null (setting 'textContent')\n    at Nm (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:54243)\n    at Object.onCancelled (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:53719)\n    at Object.cancel (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:50856)\n    at a (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:52103)\n    at i.onclick (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:51692)\nlast: 1798347500806 anywhere | 1798347501568 anywher"
-  },
-  {
-   "at": "2026-12-27T05:03:34.392Z",
-   "kind": "page-error",
-   "detail": "TypeError: Cannot set properties of null (setting 'textContent')\n    at Nm (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:54243)\n    at Object.onCancelled (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:53719)\n    at Object.cancel (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:50856)\n    at HTMLDialogElement.r (http://localhost:4176/assets/index-m1ZtB_h-.js:4220:51241)\nlast: 1798347809018 kit-button kit-button--secondary 6 × 2 | 1798347810811 pin-key 8 | 1798347811830 kit-button"
-  },
-  {
-   "at": "2026-12-27T05:06:31.818Z",
+   "at": "2026-12-27T06:31:17.204Z",
    "kind": "pre-reload",
-   "detail": "taps=288 {\"profile\":\"b7126ab5-dd94-4512-b8bf-75c0c7888a1c\",\"coins\":7,\"eCoins\":0,\"xp\":10,\"stars\":13,\"owned\":0}"
+   "detail": "taps=285 {\"profile\":\"9f81286e-3dc9-4790-9e98-652bbee77721\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":0,\"owned\":0}"
   },
   {
-   "at": "2026-12-27T05:07:05.225Z",
+   "at": "2026-12-27T06:32:02.330Z",
    "kind": "post-reload",
-   "detail": "{\"profile\":\"b7126ab5-dd94-4512-b8bf-75c0c7888a1c\",\"coins\":7,\"eCoins\":0,\"xp\":10,\"stars\":13,\"owned\":0}"
+   "detail": "{\"profile\":\"9f81286e-3dc9-4790-9e98-652bbee77721\",\"coins\":0,\"eCoins\":0,\"xp\":0,\"stars\":0,\"owned\":0}"
   }
  ]
 }

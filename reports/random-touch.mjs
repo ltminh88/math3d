@@ -57,7 +57,7 @@ async function enterWorld() {
   const cards = page.locator('#profile-picker button');
   const count = await cards.count();
   await cards.nth(Math.min(Number(child), count - 1)).click({ timeout: 180000 });
-  await sleep(1500);
+  await sleep(6000);
   // The grade-1 child's Play opens the English home over the button.
   const englishHome = await page.evaluate(() =>
     (() => {
@@ -128,23 +128,21 @@ while (Date.now() < deadline) {
   const roll = rng();
   try {
     if (roll < 0.03) {
-      const levels = [
-        'field',
-        'forest',
-        'city',
-        'tower',
-        'valley',
-        'garden',
-        'numberfort',
-        'market',
-        'workshop',
-        'cave',
-        'island',
-        'look',
-      ];
-      const level = levels[Math.floor(rng() * levels.length)];
-      await page.evaluate((l) => window.__game.enterLevel(l), level).catch(() => {});
-      recent.push(`enter ${level}`);
+      // Enter by a real tap: interact prompt, map enter button, or a stage
+      // card on the grade-1 English home. Never enterLevel().
+      const target = await page.evaluate(() => {
+        for (const sel of ['#interact', '.map-enter', '.english-home-card:not([disabled])']) {
+          const el = document.querySelector(sel);
+          const r = el?.getBoundingClientRect();
+          if (r && r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight)
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2, sel };
+        }
+        return null;
+      });
+      if (target) {
+        await Promise.race([page.touchscreen.tap(target.x, target.y), sleep(3000)]);
+        recent.push(`enter ${target.sel}`);
+      }
     } else if (roll < 0.08) {
       const special = [
         '.level-leave',
@@ -235,13 +233,16 @@ while (Date.now() < deadline) {
     if (/không lưu|chưa lưu|could not save|save failed|not saved/i.test(notice ?? ''))
       record('save-notice', notice);
   }
+  await page
+    .evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+    .catch(() => {});
   await sleep(350 + rng() * 450);
 }
 const preReload = await wallet();
 record('pre-reload', `taps=${taps} ${JSON.stringify(preReload)}`);
 await page.reload();
 await enterWorld();
-await sleep(1500);
+await sleep(6000);
 const postReload = await wallet();
 record('post-reload', JSON.stringify(postReload));
 if (preReload && postReload && preReload.profile === postReload.profile)
