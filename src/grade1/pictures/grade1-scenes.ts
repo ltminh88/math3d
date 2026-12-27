@@ -21,16 +21,17 @@ export interface TenFrameScene {
 }
 
 /**
- * Two groups of one thing. `join`: the groups stand apart and come together. `hidden`: the second
- * group lies under a cloth marked "?", and the cloth is always the same size, so its size tells
- * nothing about how many lie under it.
+ * Two groups of one thing. `join`: the groups stand apart and come together. `apart`: they stand
+ * apart and stay there, to be compared. `hidden`: the second group lies under a cloth marked
+ * "?", and the cloth is always the same size, so its size tells nothing about how many lie
+ * under it.
  */
 export interface TwoGroupsScene {
   readonly kind: 'g1-two-groups';
   readonly thing: CountableThingId;
   readonly first: number;
   readonly second: number;
-  readonly mode: 'join' | 'hidden';
+  readonly mode: 'join' | 'apart' | 'hidden';
   readonly seed?: number;
 }
 
@@ -50,6 +51,8 @@ export interface TwoRowsScene {
   readonly bottomThing?: CountableThingId;
   readonly top: number;
   readonly bottom: number;
+  /** One row spread wider, so the longer row is not always the one with more. */
+  readonly sparse?: 'top' | 'bottom';
 }
 
 export type Grade1Scene =

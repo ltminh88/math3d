@@ -110,7 +110,7 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   element.append(first.recountButton(width, strip > 0));
 
   const join = (): void => {
-    if (hidden) return;
+    if (hidden || scene.mode === 'apart') return;
     for (const el of [groupEls[0], numberEls[0]])
       el?.style.setProperty('transform', `translateX(${APART / 2}px)`);
     for (const el of [groupEls[1], numberEls[1]])
