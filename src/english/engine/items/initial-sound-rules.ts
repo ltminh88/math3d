@@ -14,10 +14,29 @@ const DIGRAPH_SOUND: Readonly<Record<string, string>> = {
   qu: 'kw',
 };
 
-/** Words whose first sound is not the short sound of their first letter. */
+/**
+ * Words whose first sound is not the short sound of their first letter. Where that sound is the
+ * one of another letter it is named, so the word is no wrong picture beside that letter either:
+ * "onion" begins like "umbrella", "uniform" like "yellow", and "arm" like the "octopus" of the
+ * American voice that reads them. "Eat" and "ear" stand with "insect": a Vietnamese ear makes no
+ * difference between the two.
+ */
 const SPECIAL_SOUND: Readonly<Record<string, string>> = {
+  arm: 'o',
+  artist: 'o',
+  cinema: 's',
   circle: 's',
+  ear: 'i',
+  eat: 'i',
+  eleven: 'i',
+  eraser: 'i',
   eye: 'ai',
+  one: 'w',
+  onion: 'u',
+  oven: 'u',
+  unicorn: 'y',
+  unicycle: 'y',
+  uniform: 'y',
   xylophone: 'z',
 };
 
@@ -77,8 +96,9 @@ export function isAnswerWord(word: string, letter: string): boolean {
   return initialSoundOf(word) === soundOfLetter(letter);
 }
 
-/** Sounds that confuse a target sound (a 'qu' word sounds near-'k' to a child). */
+/** Sounds that confuse a target sound (a 'qu' word sounds near-'k' to a child, "x-ray" begins /eks/). */
 const CONFLICT_SOUNDS: Readonly<Record<string, readonly string[]>> = {
+  e: ['e', 'x'],
   k: ['k', 'kw'],
 };
 
