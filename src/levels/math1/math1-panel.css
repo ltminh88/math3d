@@ -13,7 +13,7 @@
   --g1-key: 68px;
   --g1-keys: 6;
   position: absolute;
-  top: clamp(132px, calc(100% - 800px), 430px);
+  top: clamp(132px, calc(100% - 900px), 430px);
   right: 16px;
   bottom: max(16px, env(safe-area-inset-bottom));
   left: 16px;
@@ -37,7 +37,7 @@
   }
 }
 /* A question in words alone is as high as it needs to be (phones have rows of their own). */
-@media (min-width: 701px) and (max-aspect-ratio: 21 / 20) {
+@media (min-width: 701px) and (max-aspect-ratio: 9 / 10) {
   .level-layer .math1-panel:not(:has(> .numberfort-scene > svg)) {
     top: auto;
     max-height: calc(100% - 148px);
@@ -45,8 +45,10 @@
   }
 }
 
-/* Wider than high: the picture and what is asked at the left, the answers at the right. */
-@media (min-aspect-ratio: 21 / 20) {
+/* Wider than high, or nearly as wide: the picture and what is asked at the left, the answers at the
+   right. In an iPad's window beside another app (795 x 834) a number pad under the picture left it
+   so little height that the things to touch were 37 px. */
+@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 9 / 10) {
   .level-layer .math1-panel {
     --g1-letters: 26px;
     --g1-key: 62px;
