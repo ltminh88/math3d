@@ -51,7 +51,7 @@ export function startAdventure(): void {
   refreshHud();
   gameState.currentRegionId = '';
   updateCurrentArea();
-  requestAnimationFrame(drawMinimap);
+  requestAnimationFrame(() => drawMinimap());
   // The greeting points at VLM in the village: not for a child who opens in another area.
   if (!openedAwayFromVillage) showToast('Chào bạn! Di chuyển đến VLM, hoặc chạm xuống đất để đi.');
 }
