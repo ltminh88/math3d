@@ -144,10 +144,19 @@ function laterTier(rng: Rng, tier: SkillTier): CompareAsked {
   if (form === 'threeDiff') return threeExtreme(rng, false, least);
   if (form === 'equalSame') return threeEqual(rng, true, least);
   if (form === 'equalDiff') return threeEqual(rng, false, least);
+  // Thick or thin says nothing about long: the thick one is the shorter, the longer or just as long.
+  const alike = form === 'trap' && rng() < 1 / 3;
   let things = twoThings(rng, rng() < 0.5);
   let lengths: readonly [number, number] | null = null;
   for (let tries = 0; tries < 50 && !lengths; tries++) {
     things = twoThings(rng, rng() < 0.5);
+    if (alike) {
+      const both = lengthsOf(things[0]).filter((length) => lengthsOf(things[1]).includes(length));
+      if (both.length === 0) continue;
+      const length = pick(rng, both);
+      lengths = [length, length];
+      continue;
+    }
     try {
       lengths = pairApart(rng, things, least, form === 'close' ? 1.25 : 99);
     } catch {
@@ -158,11 +167,12 @@ function laterTier(rng: Rng, tier: SkillTier): CompareAsked {
   const ask = pick(rng, ['Longer', 'Shorter'] as const);
   if (form === 'close') return { things, lengths, ask };
   const shortAt = lengths.indexOf(Math.min(...lengths));
+  const thickAt = rng() < (alike ? 0.5 : 0.65) ? shortAt : 1 - shortAt;
   return {
     things,
     lengths,
     ask,
-    builds: lengths.map((_, i) => (i === shortAt ? 'thick' : 'thin')),
+    builds: lengths.map((_, i) => (i === thickAt ? 'thick' : 'thin')),
   };
 }
 

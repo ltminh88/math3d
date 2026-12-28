@@ -5,13 +5,15 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import type { LengthObject, LengthThingId } from '../length-and-time/length-things';
 
 export const LENGTH_COLOURS = ['#d1495b', '#457b9d', '#588157', '#e07a2f'] as const;
+/** Leaves have colours of their own: no leaf is blue. */
+const LEAF_COLOURS = ['#c8553d', '#9aa83a', '#588157', '#e0a030'] as const;
 
 /** How thick each thing is drawn, in picture units, before a thick or thin build changes it. */
 const THICKNESS: Readonly<Record<LengthThingId, number>> = {
   pencil: 20,
   crayon: 24,
   eraser: 34,
-  chalk: 28,
+  leaf: 40,
   key: 38,
   comb: 40,
   toothbrush: 32,
@@ -58,11 +60,29 @@ function parts(object: LengthObject, x: number, y: number, w: number, h: number)
         rect(x + w * 0.34, y, w * 0.32, h, colour),
         rect(x + w * 0.34, y + h * 0.38, w * 0.32, h * 0.24, '#fff3d6'),
       ];
-    case 'chalk':
+    case 'leaf': {
+      // A short stalk, then the blade: its tip is the end that is measured.
+      const from = x + 16;
+      const blade = w - 16;
+      const bulge = h * 0.66;
+      const green = LEAF_COLOURS[object.colour % LEAF_COLOURS.length] as string;
       return [
-        rect(x, y, w, h, colour, h / 2),
-        rect(x + 6, y + h * 0.22, w - 12, h * 0.2, '#ffffff88', h * 0.1),
+        rect(x, mid - 2.5, 20, 5, '#8a6b45', 2),
+        shape(
+          `M${from},${mid} C${from + blade * 0.2},${mid - bulge} ${from + blade * 0.7},${mid - bulge} ` +
+            `${x + w},${mid} C${from + blade * 0.7},${mid + bulge} ${from + blade * 0.2},${mid + bulge} ` +
+            `${from},${mid} Z`,
+          green,
+        ),
+        // Pale and thin, right up to the tip: a dark vein that stops short would look like the end.
+        svgEl('path', {
+          d: `M${from},${mid} L${x + w - 3},${mid}`,
+          stroke: '#fff3d6',
+          'stroke-width': 1.5,
+          'stroke-opacity': 0.75,
+        }),
       ];
+    }
     case 'key': {
       const shaft = h * 0.26;
       return [
@@ -115,6 +135,10 @@ function parts(object: LengthObject, x: number, y: number, w: number, h: number)
   }
 }
 
+/** How high the thing is drawn, in picture units. */
+export const heightOf = ({ thing, build }: LengthObject): number =>
+  Math.min(54, THICKNESS[thing] * (build === 'thick' ? 1.55 : build === 'thin' ? 0.55 : 1));
+
 /** The thing drawn with its left end at `left`, centred on `middle`, `unit` picture units a cm. */
 export function drawLengthObject(
   object: LengthObject,
@@ -122,11 +146,7 @@ export function drawLengthObject(
   middle: number,
   unit: number,
 ): SVGElement {
-  const base = THICKNESS[object.thing];
-  const height = Math.min(
-    54,
-    base * (object.build === 'thick' ? 1.55 : object.build === 'thin' ? 0.55 : 1),
-  );
+  const height = heightOf(object);
   const width = object.length * unit;
   const group = svgEl('g', {
     class: `g1-length-object g1-length-object--${object.thing}`,

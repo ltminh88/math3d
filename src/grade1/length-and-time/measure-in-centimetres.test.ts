@@ -13,7 +13,7 @@ import { measureInCentimetres } from './measure-in-centimetres';
 const RANGES: Readonly<Record<string, readonly [number, number]>> = {
   eraser: [3, 5],
   key: [4, 7],
-  chalk: [4, 8],
+  leaf: [5, 12],
   crayon: [6, 9],
   pencil: [7, 15],
   comb: [10, 15],
@@ -24,11 +24,11 @@ const NAMES: Readonly<Record<string, string>> = {
   pencil: 'Bút chì',
   crayon: 'Bút sáp',
   eraser: 'Cục tẩy',
-  chalk: 'Viên phấn',
+  leaf: 'Chiếc lá',
   key: 'Chìa khóa',
   comb: 'Chiếc lược',
   toothbrush: 'Bàn chải',
-  ribbon: 'Dải ruy băng',
+  ribbon: 'Ruy băng',
 };
 const TIERS = [1, 2, 3] as const;
 const SEEDS = Array.from({ length: 800 }, (_, i) => i + 1);
@@ -93,42 +93,59 @@ describe('measuring in centimetres', () => {
     expect(english).not.toContain('centimeters');
   });
 
-  it('later asks which thing is 8 centimetres, one of them exactly', () => {
-    const asked = everyItem.filter(({ item }) => item.story.key === 'whichEightCm');
+  it('later asks which thing has the length named, one of them exactly', () => {
+    const asked = everyItem.filter(({ item }) => item.story.key === 'whichThingIsCm');
     for (const tier of [2, 3] as const)
       expect(asked.filter((i) => i.tier === tier).length, `tier ${tier}`).toBeGreaterThan(80);
     expect(asked.filter((i) => i.tier === 1)).toEqual([]);
     for (const { item } of asked) {
       const drawn = drawnOf(item);
-      expect(drawn.filter((d) => d.length === 8).length).toBe(1);
+      const words = renderGrade1Prompt(item.story);
+      const named = Number(/dài (\d+) xăng/.exec(words)?.[1]);
+      expect(named, words).toBeGreaterThanOrEqual(3);
+      expect(drawn.filter((d) => d.length === named).length).toBe(1);
       expect(new Set(drawn.map((d) => d.thing)).size).toBe(2);
       const step = item.steps[0];
-      if (step?.kind !== 'choice') throw new Error('which eight chooses');
+      if (step?.kind !== 'choice') throw new Error('which thing chooses');
       expect(step.options.map((o) => renderGrade1Prompt(o.label))).toEqual(
         drawn.map((d) => NAMES[d.thing]),
       );
       const right = step.options.find((o) => o.correct);
-      expect(right?.id).toBe(drawn.find((d) => d.length === 8)?.thing);
-      expect(renderGrade1Prompt(item.story)).toBe('Vật nào dài 8 xăng-ti-mét?');
+      expect(right?.id).toBe(drawn.find((d) => d.length === named)?.thing);
     }
   });
 
-  it('later asks how much longer the pencil is than the rubber, with no borrowing', () => {
-    const asked = everyItem.filter(({ item }) => item.story.key === 'pencilLongerThanEraser');
+  it('later asks how much longer one thing is than another, with no borrowing', () => {
+    const asked = everyItem.filter(({ item }) => item.story.key === 'howMuchLongerCm');
     for (const tier of [2, 3] as const)
       expect(asked.filter((i) => i.tier === tier).length, `tier ${tier}`).toBeGreaterThan(80);
     expect(asked.filter((i) => i.tier === 1)).toEqual([]);
+    const THAN: Readonly<Record<string, string>> = {
+      pencil: 'bút chì',
+      crayon: 'bút sáp',
+      eraser: 'cục tẩy',
+      leaf: 'chiếc lá',
+      key: 'chìa khóa',
+      comb: 'chiếc lược',
+      toothbrush: 'bàn chải',
+      ribbon: 'ruy băng',
+    };
     for (const { item } of asked) {
       const drawn = drawnOf(item);
-      const pencil = drawn.find((d) => d.thing === 'pencil');
-      const eraser = drawn.find((d) => d.thing === 'eraser');
-      expect(pencil).toBeDefined();
-      expect(eraser).toBeDefined();
-      const [long, short] = [pencil?.length ?? 0, eraser?.length ?? 0];
-      expect(long - short).toBeGreaterThanOrEqual(2);
-      expect(long % 10, `${long} - ${short} borrows`).toBeGreaterThanOrEqual(short % 10);
-      expect(item.steps).toMatchObject([{ kind: 'number', answer: long - short, unit: 'cm' }]);
-      expect(renderGrade1Prompt(item.story)).toBe('Bút chì dài hơn cục tẩy mấy xăng-ti-mét?');
+      const [long, short] = [...drawn].sort((a, b) => b.length - a.length) as [
+        (typeof drawn)[number],
+        (typeof drawn)[number],
+      ];
+      expect(long.length - short.length).toBeGreaterThanOrEqual(2);
+      expect(long.length % 10, `${long.length} - ${short.length} borrows`).toBeGreaterThanOrEqual(
+        short.length % 10,
+      );
+      expect(item.steps).toMatchObject([
+        { kind: 'number', answer: long.length - short.length, unit: 'cm' },
+      ]);
+      expect(renderGrade1Prompt(item.story)).toBe(
+        `${NAMES[long.thing]} dài hơn ${THAN[short.thing]} mấy xăng-ti-mét?`,
+      );
     }
   });
 
@@ -151,7 +168,7 @@ describe('measuring in centimetres', () => {
       ).size;
     expect(met([1])).toBeGreaterThanOrEqual(48);
     expect(met([2, 3])).toBeGreaterThanOrEqual(48);
-    // Without colour, the first tier still holds every thing at every length it can be: 49.
+    // Without colour, the first tier still holds every thing at every length it can be: 52.
     const plain = new Set(
       everyItem
         .filter((i) => i.tier === 1)
@@ -160,7 +177,7 @@ describe('measuring in centimetres', () => {
           return `${drawn?.thing}:${drawn?.length}`;
         }),
     );
-    expect(plain.size).toBe(49);
+    expect(plain.size).toBe(52);
   });
 
   it('hints at reading the ruler, in the words agreed, and reads no answer aloud', () => {
@@ -178,9 +195,10 @@ describe('measuring in centimetres', () => {
     const plans = new Set(
       everyItem.map(({ item }) => renderGrade1Prompt(item.hints[0]?.[1] as never)),
     );
-    expect(plans.has('Đầu trái ở vạch 0 rồi. Nhìn đầu phải chạm vạch nào nhé.')).toBe(true);
-    for (const plan of plans)
-      expect(plan.startsWith('Đầu trái ở vạch 0 rồi. Nhìn đầu phải chạm vạch nào nhé.')).toBe(true);
+    expect([...plans].sort()).toEqual([
+      'Đầu trái ở vạch 0 rồi. Nhìn đầu phải chạm vạch nào nhé.',
+      'Đọc số ở đầu phải của mỗi vật, rồi lấy số lớn trừ số bé nhé.',
+    ]);
     const looks = new Set(
       everyItem.map(({ item }) => renderGrade1Prompt(item.hints[0]?.[0] as never)),
     );
@@ -189,9 +207,10 @@ describe('measuring in centimetres', () => {
     const englishPlans = new Set(
       everyItem.map(({ item }) => renderGrade1Prompt(item.hints[0]?.[1] as never)),
     );
-    expect(englishPlans.has('The left end is at 0. See which mark the right end touches.')).toBe(
-      true,
-    );
+    expect([...englishPlans].sort()).toEqual([
+      'Read the number at the right end of each thing, then subtract.',
+      'The left end is at 0. See which mark the right end touches.',
+    ]);
     setLanguage('vi');
     for (const { item } of everyItem.slice(0, 300)) {
       const aloud = questionAloud(item, 0);
@@ -200,5 +219,38 @@ describe('measuring in centimetres', () => {
       if (step?.kind === 'number') expect(aloud).not.toMatch(new RegExp(`\\b${step.answer}\\b`));
     }
     for (const { item } of everyItem.slice(0, 200)) expect(dialogRenderable(item)).toBe(true);
+  });
+
+  it('over 400 later questions asks many lengths, many pairs, no difference too often', () => {
+    const later = Array.from({ length: 1200 }, (_, i) =>
+      measureInCentimetres(mulberry32(i + 1), 2),
+    );
+    const which = later.filter((item) => item.story.key === 'whichThingIsCm');
+    const lengths = new Set(
+      which.map((item) => Number(/dài (\d+) xăng/.exec(renderGrade1Prompt(item.story))?.[1])),
+    );
+    expect(lengths.size).toBeGreaterThanOrEqual(8);
+    const longer = later.filter((item) => item.story.key === 'howMuchLongerCm');
+    const pairs = new Set(
+      longer.map((item) => {
+        const drawn = [...drawnOf(item)].sort((a, b) => b.length - a.length);
+        return `${drawn[0]?.thing}>${drawn[1]?.thing}`;
+      }),
+    );
+    expect(pairs.size).toBeGreaterThanOrEqual(20);
+    const differences = longer.map((item) => {
+      const step = item.steps[0];
+      return step?.kind === 'number' ? step.answer : 0;
+    });
+    for (const difference of new Set(differences))
+      expect(
+        differences.filter((d) => d === difference).length / differences.length,
+        `difference ${difference}`,
+      ).toBeLessThanOrEqual(0.25);
+    for (const item of longer) {
+      const drawn = [...drawnOf(item)].sort((a, b) => b.length - a.length);
+      const [long, short] = [drawn[0]?.length ?? 0, drawn[1]?.length ?? 0];
+      expect(long % 10, `${long} - ${short} borrows`).toBeGreaterThanOrEqual(short % 10);
+    }
   });
 });

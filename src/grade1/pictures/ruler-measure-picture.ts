@@ -7,37 +7,41 @@ import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import { renderGrade1Prompt } from '../grade1-words';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { MeasureCmScene } from './grade1-scenes';
-import { drawLengthObject } from './length-object';
+import { drawLengthObject, heightOf } from './length-object';
 import { LENGTH_UNIT } from './lengths-compare-picture';
 import './lengths-pictures.css';
 
 export const RULER_MAX_CM = 15;
-export const RULER_ZERO_X = 32;
-const WIDTH = 440;
-const BLOCK = 116;
-const BOARD_TOP = 64;
+export const RULER_ZERO_X = 26;
+const WIDTH = 436;
+const BLOCK = 106;
+const BOARD_TOP = 46;
 
 export const drawRulerMeasure: DrawGrade1Picture<MeasureCmScene> = ({ objects }) => {
-  const height = objects.length * BLOCK + 8;
+  const height = objects.length * BLOCK - 4;
   const element = sceneRoot(WIDTH, height, renderGrade1Prompt({ key: 'lenMeasurePicture' }));
   element.classList.add(objects.length === 2 ? 'g1-measure--two' : 'g1-measure--one');
   objects.forEach((object, i) => {
     const top = i * BLOCK + BOARD_TOP;
-    element.append(drawLengthObject(object, RULER_ZERO_X, top - 32, LENGTH_UNIT));
+    // It lies on the edge of the ruler, so its end touches the mark a child reads.
+    const middle = top - 3 - heightOf(object) / 2;
+    element.append(drawLengthObject(object, RULER_ZERO_X, middle, LENGTH_UNIT));
     element.append(
       ...drawRulerBoard({
         maxCm: RULER_MAX_CM,
         zeroX: RULER_ZERO_X,
         top,
         mmPx: LENGTH_UNIT / 10,
-        boardX: 10,
-        boardWidth: WIDTH - 20,
+        boardX: 4,
+        boardWidth: WIDTH - 8,
         boardHeight: 52,
         cmOnly: true,
         cmTick: 18,
         numberY: top + 39,
-        numberWidth: 21,
-        unitX: WIDTH - 22,
+        numberWidth: 18,
+        // In the corner: beside 15 it would read as one more digit.
+        unitX: WIDTH - 26,
+        unitY: top + 14,
         classes: {
           board: 'g1-ruler__board',
           ticks: 'g1-ruler__ticks',

@@ -21,6 +21,8 @@ export interface RulerDrawing {
   /** Squeeze two-digit numbers to this many picture units, so neighbours never touch. */
   readonly numberWidth?: number;
   readonly unitX: number;
+  /** The unit stands on the line of the numbers unless it is given a height of its own. */
+  readonly unitY?: number;
   readonly classes: {
     readonly board: string;
     readonly ticks: string;
@@ -59,6 +61,6 @@ export function drawRulerBoard(ruler: RulerDrawing): SVGElement[] {
     }
     parts.push(number);
   }
-  parts.push(label([ruler.unitX, ruler.numberY], 'cm', classes.unit));
+  parts.push(label([ruler.unitX, ruler.unitY ?? ruler.numberY], 'cm', classes.unit));
   return parts;
 }

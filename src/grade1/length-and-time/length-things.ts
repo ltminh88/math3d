@@ -5,7 +5,7 @@ export const LENGTH_THINGS = {
   pencil: { from: 7, to: 15 },
   crayon: { from: 6, to: 9 },
   eraser: { from: 3, to: 5 },
-  chalk: { from: 4, to: 8 },
+  leaf: { from: 5, to: 12 },
   key: { from: 4, to: 7 },
   comb: { from: 10, to: 15 },
   toothbrush: { from: 12, to: 15 },

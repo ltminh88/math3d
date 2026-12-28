@@ -50,7 +50,14 @@ export const longerShorter: Grade1Generator = (rng, tier) => {
   const story = {
     key: `${sameKind ? 'same' : 'thing'}${ask}`,
     ...(sameKind || ask === 'EqualToFirst'
-      ? { params: { thing: wordsParam(`len${capital(things[0] as LengthThingId)}`) } }
+      ? {
+          params: {
+            thing: wordsParam(`len${capital(things[0] as LengthThingId)}`),
+            ...(sameKind && ask === 'EqualToFirst'
+              ? { other: wordsParam(`thanLen${capital(things[0] as LengthThingId)}`) }
+              : {}),
+          },
+        }
       : {}),
   };
   return {

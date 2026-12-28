@@ -13,7 +13,7 @@ const RANGES: Readonly<Record<string, readonly [number, number]>> = {
   pencil: [7, 15],
   crayon: [6, 9],
   eraser: [3, 5],
-  chalk: [4, 8],
+  leaf: [5, 12],
   key: [4, 7],
   comb: [10, 15],
   toothbrush: [12, 15],
@@ -23,11 +23,11 @@ const NAMES: Readonly<Record<string, string>> = {
   pencil: 'Bút chì',
   crayon: 'Bút sáp',
   eraser: 'Cục tẩy',
-  chalk: 'Viên phấn',
+  leaf: 'Chiếc lá',
   key: 'Chìa khóa',
   comb: 'Chiếc lược',
   toothbrush: 'Bàn chải',
-  ribbon: 'Dải ruy băng',
+  ribbon: 'Ruy băng',
 };
 const TIERS = [1, 2, 3] as const;
 const SEEDS = Array.from({ length: 800 }, (_, i) => i + 1);
@@ -165,20 +165,31 @@ describe('longer and shorter', () => {
     }
   });
 
-  it('lays a short thick thing against a long thin one later, never first', () => {
+  it('lays thick against thin later, never first, and thick says nothing about long', () => {
     const traps = everyItem.filter(({ item }) =>
       drawnOf(item).some(({ build }) => build === 'thick'),
     );
     expect(traps.filter(({ tier }) => tier === 1)).toEqual([]);
     for (const tier of [2, 3] as const)
       expect(traps.filter((i) => i.tier === tier).length, `tier ${tier}`).toBeGreaterThan(40);
+    let equal = 0;
+    let thickShorter = 0;
+    let unequal = 0;
     for (const { item } of traps) {
       const drawn = drawnOf(item);
       const thick = drawn.find(({ build }) => build === 'thick');
       const thin = drawn.find(({ build }) => build === 'thin');
       expect(thin, 'a thin one beside the thick one').toBeDefined();
-      expect(thick?.length).toBeLessThan(thin?.length ?? 0);
+      if (!thick || !thin) continue;
+      if (thick.length === thin.length) equal++;
+      else {
+        unequal++;
+        if (thick.length < thin.length) thickShorter++;
+      }
     }
+    expect(equal / traps.length).toBeGreaterThanOrEqual(0.2);
+    expect(equal / traps.length).toBeLessThanOrEqual(0.45);
+    expect(thickShorter / unequal).toBeLessThanOrEqual(0.75);
   });
 
   it('never lets colour be the only cue: one colour serves for all, often', () => {
@@ -247,7 +258,7 @@ describe('longer and shorter', () => {
     expect([...hints].sort()).toEqual([
       'Nhìn đầu bên trái của mỗi vật nhé.',
       'Đầu trái thẳng hàng rồi. So đầu bên phải của mỗi vật nhé.',
-      'Đầu trái thẳng hàng rồi. Đầu phải nào dừng cùng một chỗ?',
+      'Đầu trái thẳng hàng rồi. Tìm hai đầu phải ngang nhau nhé.',
     ]);
     setLanguage('en');
     const englishHints = new Set(
@@ -256,7 +267,7 @@ describe('longer and shorter', () => {
     expect([...englishHints].sort()).toEqual([
       'Look at the left end of each thing.',
       'The left ends line up. Compare the right ends.',
-      'The left ends line up. Which right end stops at the same place?',
+      'The left ends line up. Find two right ends that stop together.',
     ]);
     // The practice box can draw every one of these questions too.
     for (const { item } of everyItem.slice(0, 200)) expect(dialogRenderable(item)).toBe(true);

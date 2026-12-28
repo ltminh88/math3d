@@ -76,6 +76,27 @@
   }
 }
 
+/* A question about the ruler stands in a narrow column beside its loudspeaker: letters as small as
+   in a little story keep a third line from pushing the keys out of a low window. */
+@media (max-height: 380px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .math1-panel.math1-panel:has(.g1-ruler__board)
+    .kit-step-card
+    > .kit-step-card__story {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+@media (max-height: 520px) and (max-width: 700px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .math1-panel.math1-panel:has(.g1-ruler__board)
+    .kit-step-card
+    > .kit-step-card__story {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+}
+
 /* Upright on a low phone, a ruler picture gives room back: it is wide, so even drawn lower its
    numbers stay readable, and the keys keep the size a finger needs. */
 @media (max-width: 700px) and (max-aspect-ratio: 21 / 20) and (max-height: 700px) {

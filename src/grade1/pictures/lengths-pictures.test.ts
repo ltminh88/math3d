@@ -157,7 +157,7 @@ describe('a thing lying on a ruler', () => {
     expect(root.byClass('g1-ruler__number').length).toBe(32);
     const objects = root.byClass('g1-length-object');
     expect(objects.map((o) => o.getAttribute('data-thing'))).toEqual(['pencil', 'eraser']);
-    for (const object of objects) expect(num(object, 'data-left')).toBe(32);
+    for (const object of objects) expect(num(object, 'data-left')).toBe(26);
     expect(drawn.hint).toBeUndefined();
     expect(root.all().filter((n) => n.tag === 'line')).toEqual([]);
   });
