@@ -24,6 +24,9 @@ const FRAMES = [
   [375, 667, 18],
 ] as const;
 
+/** The sideways phone the longest story is also measured on. */
+const LONGEST_FRAME = [740, 360, 14] as const;
+
 const COLUMN = {
   skillId: 'g1-column-sums',
   tier: 1,
@@ -64,6 +67,8 @@ interface Picture {
   readonly count: number;
   /** The picture waits for the second hint instead of standing from the start. */
   readonly atHint?: boolean;
+  /** The longest story of one language only, where the two languages differ. */
+  readonly lang?: 'vi' | 'en';
   /** The ones digit to type to reach the column sum's second step. */
   readonly secondStep?: string;
   readonly digits?: boolean;
@@ -154,6 +159,43 @@ const PICTURES: readonly Picture[] = [
     atHint: true,
   },
   {
+    // The longest story a child meets at tier 2 in Vietnamese, its bar waiting
+    // for the second hint: the story stands in the bar's room until then.
+    name: 'the longest story at the second hint, tier 2',
+    lang: 'vi',
+    item: {
+      skillId: 'g1-word-problems-100',
+      tier: 2,
+      story: { key: 'treeOranges', params: { a: 69, b: 26 } },
+      steps: [{ kind: 'number', prompt: { key: '' }, answer: 43 }],
+      work: [],
+      hintScene: { kind: 'g1-two-part-bar', mode: 'take', first: 43, second: 26, unknown: 'first' },
+      hints: [[{ key: 'lookOranges' }, { key: 'planOranges' }]],
+      numbers: '69−26',
+    },
+    drawn: '.math1-panel .g1-bar__part',
+    count: 2,
+    atHint: true,
+  },
+  {
+    // The longest story a child meets at tier 2 in English, likewise.
+    name: 'the longest story at the second hint, tier 2',
+    lang: 'en',
+    item: {
+      skillId: 'g1-word-problems-100',
+      tier: 2,
+      story: { key: 'gardenTrees', params: { a: 30, b: 30 } },
+      steps: [{ kind: 'number', prompt: { key: '' }, answer: 60 }],
+      work: [],
+      hintScene: { kind: 'g1-two-part-bar', mode: 'join', first: 30, second: 30, unknown: 'total' },
+      hints: [[{ key: 'lookBarParts' }, { key: 'planJoinParts' }]],
+      numbers: '30+30',
+    },
+    drawn: '.math1-panel .g1-bar__part',
+    count: 2,
+    atHint: true,
+  },
+  {
     name: 'the known bundles at the second hint, tier 3',
     item: {
       skillId: 'g1-two-digit-one-digit',
@@ -239,9 +281,12 @@ for (const lang of ['vi', 'en'] as const)
   test(`block 4 pictures fit every frame and the pad stays put (${lang})`, async ({ page }) => {
     await openMath1(page, lang);
     const faults: string[] = [];
-    for (const [width, height, digitFloor] of FRAMES) {
+    for (const [width, height, digitFloor] of [...FRAMES, LONGEST_FRAME]) {
       await page.setViewportSize({ width, height });
       for (const picture of PICTURES) {
+        if (picture.lang && picture.lang !== lang) continue;
+        // The sideways phone frame is for the longest story alone.
+        if (width === LONGEST_FRAME[0] && !picture.lang) continue;
         await page.evaluate(
           (question) =>
             (window as unknown as { __math1: { show(q: unknown): void } }).__math1.show(question),
@@ -288,9 +333,9 @@ for (const lang of ['vi', 'en'] as const)
     await giveTheDeviceAVoice(page, true);
     await openAs(page, GRADE1_NAME);
     await expect(page.locator('#english-home')).toBeVisible();
-    await page.evaluate(() => {
-      window.__game?.seedFactStats({ 'sk:g1-column-sums': { box: 1 } });
-      window.__game?.seedStageProgress('math1', [1]);
+    await page.evaluate(async () => {
+      await window.__game?.seedFactStats({ 'sk:g1-column-sums': { box: 1 } });
+      await window.__game?.seedStageProgress('math1', [1]);
     });
     await page.locator('#english-home-daily').tap();
     await waitDialogSettled(page);

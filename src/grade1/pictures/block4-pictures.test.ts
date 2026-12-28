@@ -117,6 +117,97 @@ describe('two numbers in bundles and loose sticks', () => {
   });
 });
 
+interface Box {
+  readonly kind: string;
+  readonly group: string;
+  readonly x: number;
+  readonly y: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
+/** The ground of every bundle and loose stick, as the child sees them stand. */
+const boxesOf = (root: FakeSvgElement): Box[] =>
+  [...root.byClass('g1-bundle'), ...root.byClass('g1-loose-stick')].map((thing) => {
+    const ground = thing.children[0] as FakeSvgElement;
+    const x = Number(ground.getAttribute('x'));
+    const y = Number(ground.getAttribute('y'));
+    return {
+      kind: thing.getAttribute('class') ?? '',
+      group: thing.getAttribute('data-group') ?? '',
+      x,
+      y,
+      right: x + Number(ground.getAttribute('width')),
+      bottom: y + Number(ground.getAttribute('height')),
+    };
+  });
+
+describe('the layout of two joining groups', () => {
+  it('never overlaps, keeps each group to two rows, and leaves wider air between groups', () => {
+    stubDocument();
+    const faults: string[] = [];
+    // Every pair that can join: the bundles of both numbers together at most
+    // nine, and the loose sticks together at most nine.
+    for (let firstTens = 0; firstTens <= 9; firstTens++)
+      for (let secondTens = 0; secondTens <= 9 - firstTens; secondTens++)
+        for (let firstOnes = 0; firstOnes <= 9; firstOnes++)
+          for (let secondOnes = 0; secondOnes <= 9 - firstOnes; secondOnes++) {
+            const where = `${firstTens}${firstOnes} joining ${secondTens}${secondOnes}`;
+            const root = drawn(
+              drawBundlesTwoGroups({
+                kind: 'g1-bundles',
+                tens: firstTens,
+                ones: firstOnes,
+                second: { tens: secondTens, ones: secondOnes, way: 'join' },
+              }).element,
+            );
+            const boxes = boxesOf(root);
+            if (boxes.length !== firstTens + secondTens + firstOnes + secondOnes)
+              faults.push(`${where}: ${boxes.length} things drawn`);
+            for (let i = 0; i < boxes.length; i++)
+              for (let j = i + 1; j < boxes.length; j++) {
+                const a = boxes[i] as Box;
+                const b = boxes[j] as Box;
+                const overlap = a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom;
+                if (overlap) faults.push(`${where}: things ${i} and ${j} overlap`);
+              }
+            for (const kind of ['g1-bundle', 'g1-loose-stick']) {
+              const ofKind = boxes.filter((box) => box.kind === kind);
+              // The air between two neighbours of one group, on one row.
+              let within = Number.POSITIVE_INFINITY;
+              for (const group of ['first', 'second']) {
+                const own = ofKind.filter((box) => box.group === group);
+                const rows = new Set(own.map((box) => box.y));
+                if (rows.size > 2)
+                  faults.push(`${where}: ${kind} of the ${group} group in ${rows.size} rows`);
+                // No group spreads into one long row: at most five columns,
+                // so a bundle stays a finger wide.
+                const columns = new Set(own.map((box) => box.x));
+                if (columns.size > 5)
+                  faults.push(`${where}: ${kind} of the ${group} group in ${columns.size} columns`);
+                for (const a of own)
+                  for (const b of own)
+                    if (a.y === b.y && b.x > a.x) within = Math.min(within, b.x - a.right);
+              }
+              const first = ofKind.filter((box) => box.group === 'first');
+              const second = ofKind.filter((box) => box.group === 'second');
+              if (first.length === 0 || second.length === 0) continue;
+              const between =
+                Math.min(...second.map((box) => box.x)) -
+                Math.max(...first.map((box) => box.right));
+              // Where a group stands in one column there is no neighbour to
+              // measure: bundles stand 12 apart in a group, loose sticks 8.
+              const neighbour = Number.isFinite(within) ? within : kind === 'g1-bundle' ? 12 : 8;
+              if (between <= neighbour)
+                faults.push(
+                  `${where}: air between the ${kind} groups ${between}, neighbours ${neighbour}`,
+                );
+            }
+          }
+    expect(faults.slice(0, 20)).toEqual([]);
+  });
+});
+
 describe('the column sum picture', () => {
   it('moves the gold band to the tens after the ones digit, bundles beside it', () => {
     stubDocument();
@@ -205,5 +296,65 @@ describe('the two-part bar', () => {
     expect(Number(parts[0]?.getAttribute('width'))).toBeGreaterThan(
       Number(parts[1]?.getAttribute('width')),
     );
+  });
+
+  /** The bracket line's highest and lowest points, and its number's height. */
+  const bracketOf = (root: FakeSvgElement): { top: number; bottom: number; numberY: number } => {
+    const path = root.byClass('g1-bar__bracket-line')[0]?.getAttribute('d') ?? '';
+    const ys = [...path.matchAll(/V (-?[\d.]+)|M -?[\d.]+ (-?[\d.]+)/g)].map((match) =>
+      Number(match[1] ?? match[2]),
+    );
+    const number = root.byClass('g1-bar__label--bracket')[0];
+    return {
+      top: Math.min(...ys),
+      bottom: Math.max(...ys),
+      numberY: Number(number?.getAttribute('y')),
+    };
+  };
+  const barEdges = (root: FakeSvgElement): { top: number; bottom: number }[] =>
+    root.byClass('g1-bar__part').map((part) => {
+      const y = Number(part.getAttribute('y'));
+      return { top: y, bottom: y + Number(part.getAttribute('height')) };
+    });
+
+  it('stands the difference bracket under the second bar, its number under it', () => {
+    stubDocument();
+    for (const [first, second] of [
+      [46, 43],
+      [43, 46],
+      [99, 10],
+    ] as const) {
+      const root = drawn(
+        drawTwoPartBar({
+          kind: 'g1-two-part-bar',
+          mode: 'compare',
+          first,
+          second,
+          unknown: 'difference',
+        }).element,
+      );
+      const bracket = bracketOf(root);
+      const secondBar = barEdges(root)[1] as { top: number; bottom: number };
+      expect(bracket.top, `${first} against ${second}`).toBeGreaterThan(secondBar.bottom);
+      expect(bracket.numberY, `${first} against ${second}`).toBeGreaterThan(bracket.bottom);
+    }
+  });
+
+  it('stands the whole bracket over the joined bar, its number over it', () => {
+    stubDocument();
+    for (const mode of ['join', 'take'] as const) {
+      const root = drawn(
+        drawTwoPartBar({
+          kind: 'g1-two-part-bar',
+          mode,
+          first: 43,
+          second: 26,
+          unknown: mode === 'join' ? 'total' : 'first',
+        }).element,
+      );
+      const bracket = bracketOf(root);
+      for (const bar of barEdges(root)) expect(bracket.bottom, mode).toBeLessThan(bar.top);
+      expect(bracket.numberY, mode).toBeLessThan(bracket.top);
+    }
   });
 });
