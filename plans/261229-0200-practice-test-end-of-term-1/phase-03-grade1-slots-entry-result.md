@@ -77,8 +77,9 @@
    đúng chặng của kỹ năng sai (một ca chặng khoá: nhãn và chặng mở đều là chặng lùi trong khối),
    ví không đổi. Đo màn câu hỏi (đếm hình, chọn hình, nối phép tính, sai, đúng) và màn kết quả
    (0/3/10 vùng sai) ở danh sách cỡ chung trong plan.md (gồm 740×360, 667×375, 852×393), tiếng
-   Việt và tiếng Anh: màn câu hỏi không cuộn; màn kết quả đúng luật cuộn (chỉ lưới vùng cuộn ở
-   khung thấp, điểm + nút luôn thấy); nút và vật chạm ≥ 56/44 px.
+   Việt và tiếng Anh: màn câu hỏi không cuộn; màn kết quả đúng luật cuộn (ngang cao ≥ 360 px
+   không cuộn gì cả; chỉ lưới vùng cuộn ở khung ngang thấp hơn 360 px và dọc ≤ 568 px, điểm +
+   nút luôn thấy); nút và vật chạm ≥ 56/44 px.
 6. Chạy test cũ: `tests/e2e/grade1-maths-daily.spec.ts`, `tests/e2e/grade1-maths-beside-english.spec.ts`,
    `src/ui/english/english-home-stage-cards.test.ts` (spec bị chạm, desktop); lint, typecheck,
    unit, build. PR đổi giao diện nhưng **không gắn nhãn `parity-change`** (reviewer gắn khi gộp

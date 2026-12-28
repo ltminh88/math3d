@@ -15,7 +15,7 @@ sẵn có của game, `tools/practice/variety-floor-lists.ts`) không vào bể.
 
 ## Lớp 3 — bài 1–44
 | Ô | Vùng (bài) | Bậc | Bể mã kỹ năng |
-|---|---|---|---|---|
+|---|---|---|---|
 | 1 | Số đến 1 000 (1) | 1 | `num-read-write-1000` `num-place-value-1000` `num-compare-1000` `num-order-1000` `num-neighbors-1000` `num-sequence-1000` |
 | 2 | Cộng, trừ trong 1 000 (2–3) | 1 | `add-sub-1000` `add-sub-mental-round` `add-sub-1000-wp` `unknown-add-sub` `unknown-add-sub-wp` |
 | 3 | Bảng nhân, bảng chia (4–6, 8–13) | 1 | `table-facts-compare` `pattern-skip-count` `unknown-mul-div` `unknown-mul-div-wp` `mul-div-zero-one` |
@@ -63,13 +63,13 @@ kỹ năng. Theo luật đó: ô 1 mọi mã → Bài 1; `add-sub-1000`, `add-su
 → Bài 24, `wp-divide-then-add`, `wp-divide-then-sub` → Bài 27, `wp-more-less-then-total`,
 `wp-unit-then-times` → Bài 28.
 Ngoại lệ (không bài riêng nào chứa kỹ năng): `table-facts-compare`, `pattern-skip-count` trải các
-bài bảng nhân 4–6, 9–12 → mở Bài 9; `mul-div-zero-one` chỉ gắn Bài 8 (luyện tập chung) → mở
+bài bảng nhân 4–6, 9–12 → mở Bài 15 (luyện tập chung của chủ đề bảng nhân, chứa cả hai mã); `mul-div-zero-one` chỉ gắn Bài 8 (luyện tập chung) → mở
 Bài 8; `geo-polyline-length` chỉ gắn bài ôn 7 và 43 → mở Bài 43. Mọi bài mở đều chứa kỹ năng
 trong `skillsOfLesson(n)`.
 
 ## Lớp 1 — số, cộng trừ trong 10, hình và vị trí
 | Ô | Vùng (khối, chặng) | Bậc | Bể mã kỹ năng |
-|---|---|---|---|---|
+|---|---|---|---|
 | 1 | Đếm (khối 1, chặng 1–2) | 1 | `g1-count-to-10` `g1-count-to-5` |
 | 2 | Nhiều hơn, ít hơn, dấu (khối 1, chặng 3–4) | 1 | `g1-more-less` `g1-signs` |
 | 3 | Mấy và mấy, dãy số (khối 1, chặng 5–6) | 1 | `g1-how-many-and` `g1-number-sequence` |

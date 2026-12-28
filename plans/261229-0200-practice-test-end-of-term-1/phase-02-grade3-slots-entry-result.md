@@ -30,7 +30,7 @@ cùng, đề 10 ô phủ bài 1–44, nút ôn lại mở bài của đúng kỹ
 - Màn kết quả của phase 1; nút ôn lại ghi "Ôn lại: {vùng} (Bài {n})" và mở `startLessonRun(n)`
   với **bài của kỹ năng thật đã sai**: bài gắn thẻ sớm nhất trong 1–44 không phải bài luyện tập
   chung (`kind: 'mix'`) chứa kỹ năng đó. Ngoại lệ duy nhất: `table-facts-compare` và
-  `pattern-skip-count` (trải các bài bảng nhân 4–6, 9–12, không bài nào là nhà riêng) mở Bài 9;
+  `pattern-skip-count` (trải các bài bảng nhân 4–6, 9–12, không bài nào là nhà riêng) mở Bài 15;
   `mul-div-zero-one` (chỉ gắn Bài 8) mở Bài 8; `geo-polyline-length` (chỉ gắn bài ôn 7 và 43) mở
   Bài 43. Bảng ánh xạ đầy đủ ở slots-and-sample-tests.md. "Làm đề khác" rút đề mới ngay.
 - Bé lớp 1 không thấy thẻ này (hộp chọn bài chỉ của lớp 3); bé lớp 3 không thấy gì khác đổi.
@@ -59,7 +59,7 @@ cùng, đề 10 ô phủ bài 1–44, nút ôn lại mở bài của đúng kỹ
    khác nhau trong 2 000 lần rút; không mã nào ngoài bảng loại trừ lọt vào.
 2. Mô phỏng 200 đề liên tiếp (seed nối nhau, phạm vi đề trước thật): 0 câu trùng đề ngay
    trước, 0 đề lặp kỹ năng. Test `reviewLessonOf` cho mọi mã trong bể: bài trả về chứa kỹ năng
-   (`skillsOfLesson(n)` có mã đó, trừ hai ngoại lệ bảng nhân mở Bài 9 cũng chứa), đúng ba ngoại
+   (`skillsOfLesson(n)` có mã đó, trừ hai ngoại lệ bảng nhân mở Bài 15 cũng chứa), đúng ba ngoại
    lệ, không mã nào mở bài đại diện cũ của ô nếu bài đó không chứa kỹ năng. In hai đề mẫu seed
    20261229 và 20261230, so với bảng mẫu trong kế hoạch.
 3. Thẻ vào hộp chọn bài + `startGrade3TermTest`; test hộp chọn bài cũ vẫn xanh, thêm test thẻ

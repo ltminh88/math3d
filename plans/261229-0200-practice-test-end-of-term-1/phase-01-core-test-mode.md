@@ -63,9 +63,10 @@
   không đổi hành vi, test cũ phải xanh nguyên.
 - CSS màn kết quả và thẻ vào: `src/ui/term-test.css`, nút min-height 56 px, trong khung điện
   thoại 44 px; lưới vùng 2 cột × 5 hàng (điện thoại dọc) / 5 cột × 2 hàng (ngang, iPad).
-  Luật cuộn màn kết quả: khung thấp (ngang ≤ 393 px cao, dọc ≤ 568 px cao) chỉ lưới vùng cuộn
-  trong khung của nó (`overflow-y: auto` trên lưới), điểm + nút hành động đứng yên trong tầm
-  nhìn; cỡ còn lại không cuộn gì cả. Màn câu hỏi không cuộn ở mọi cỡ.
+  Luật cuộn màn kết quả: khung ngang cao ≥ 360 px (740×360, 667×375, 852×393…) không cuộn gì
+  cả, lưới 10 vùng cũng không; chỉ khung ngang thấp hơn 360 px và khung dọc ≤ 568 px cao mới cho
+  lưới vùng cuộn trong khung của nó (`overflow-y: auto` trên lưới), điểm + nút hành động đứng yên
+  trong tầm nhìn. Màn câu hỏi không cuộn ở mọi cỡ.
 
 ## Related code files
 - Tạo: `src/learning/term-test-plan.ts` (~110 dòng), `src/learning/term-test-plan.test.ts`
@@ -91,7 +92,7 @@
 4. Màn kết quả: test HTML với 0, 3 và 10 vùng sai (điểm, dấu vùng, đúng số nút ôn lại), hai
    thứ tiếng.
 5. Đo màn kết quả ở mọi cỡ máy (danh sách cỡ chung ở plan.md), tiếng Việt/Anh, 0/3/10 vùng sai:
-   đúng luật cuộn ở trên (chỉ lưới vùng cuộn ở khung thấp, điểm + nút luôn thấy), nút ≥ 56/44 px;
+   đúng luật cuộn ở trên (ngang ≥ 360 px không cuộn, lưới cũng không), nút ≥ 56/44 px;
    test nhãn nút ôn lại ghi đúng số `resolveReview` trả cho kỹ năng sai, không ghi số của ô.
 6. Chạy test cũ: `src/ui/practice-run-*.test.ts`, `src/ui/daily-practice-*.test.ts`,
    `src/ui/quick-check-*.test.ts`, `src/learning/quick-check-plan.test.ts`,
