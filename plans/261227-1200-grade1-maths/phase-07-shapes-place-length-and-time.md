@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · `src/geometry/` · `src/levels/workshop/` · `src/ui/kit/`
 
 ## Overview
-Ưu tiên vừa. Trạng thái: in-progress (chặng 28, 29 viết trước, 28/12). Chuyến cuối, hoàn tất 29 chặng.
+Ưu tiên vừa. Trạng thái: in-progress (chặng 28, 29 xong 28/12, chặng 26, 27 xong 29/12). Chuyến cuối, hoàn tất 29 chặng.
 
 ## Key Insights
 - Thước, đồng hồ và mặt đồng hồ chỉnh kim đã có: chỉ giới hạn ở số tròn và giờ đúng.
@@ -33,7 +33,7 @@
 - [ ] Chặng 22, 23
 - [ ] Chặng 24
 - [ ] Chặng 25
-- [ ] Chặng 26, 27
+- [x] Chặng 26, 27
 - [x] Chặng 29: các ngày trong tuần
 - [x] Chặng 28: đọc giờ đúng, một và hai giờ trước, sau
 - [x] Chặng 28: câu chỉnh kim (chỉ giờ đúng: kim dài đứng ở số 12, bé chỉ dời kim ngắn)
