@@ -1,14 +1,17 @@
 /* What stands around the card of grade-1 maths (math1-panel.css): the progress, VLM's words, the
    zoom buttons, the coins and the notices, each clear of the card on tablets and computers. */
 
-/* Upright tablets: the castle hangs the progress lower and, on the wider ones, gives VLM two short
-   lines. Both would lie under this card. */
-@media (min-width: 701px) and (max-aspect-ratio: 899 / 1000) {
+/* The castle hangs the progress lower on upright tablets, and gives VLM's words two short lines
+   there or, in the widest windows, the line of the way out. All of it would lie under something. */
+@media (min-width: 701px) and (max-aspect-ratio: 859 / 1000) {
   .level-layer:has(> .math1-panel) .numberfort-progress {
     top: max(16px, env(safe-area-inset-top));
     bottom: auto;
   }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 1049 / 1000) {
   .level-layer:has(> .math1-panel) .numberfort-guide {
+    top: 76px;
     width: calc(100% - 32px);
   }
 }

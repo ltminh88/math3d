@@ -6,7 +6,9 @@ import { numberToEnglishWords } from '../numbers/number-words-en';
 import { numberToVietnameseWords } from '../numbers/number-words-vi';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { thingNamedBy } from './countable-things';
+import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
+import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
 import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
@@ -18,6 +20,7 @@ export const GRADE1_WORD_TABLES = [
   withinTenWords,
   groupsAndStoriesWords,
   toOneHundredWords,
+  daysAndHoursWords,
 ] as const;
 
 export const hasGrade1Words = (key: string): boolean =>
@@ -30,13 +33,15 @@ const wordsNamedBy = (value: string | number): string | null => {
   return getLanguage() === 'en' ? numberToEnglishWords(n) : numberToVietnameseWords(n);
 };
 
-/** The text of a prompt; `t:<thing>` and `w:<n>` parameters become words. No key means no words. */
+function shownAs(value: string | number): string | number {
+  const key = keyNamedBy(value);
+  return key ? renderGrade1Prompt({ key }) : (thingNamedBy(value) ?? wordsNamedBy(value) ?? value);
+}
+
+/** The text of a prompt, with the things, days and numbers its parameters name. No key means no words. */
 export function renderGrade1Prompt({ key, params = {} }: PromptRef): string {
   const shown = Object.fromEntries(
-    Object.entries(params).map(([name, value]) => [
-      name,
-      thingNamedBy(value) ?? wordsNamedBy(value) ?? value,
-    ]),
+    Object.entries(params).map(([name, value]) => [name, shownAs(value)]),
   );
   return GRADE1_WORD_TABLES.find((table) => table.has(key))?.text(key, shown) ?? key;
 }

@@ -1,0 +1,66 @@
+/* The row of seven days (week-strip-picture.ts). */
+.g1-day__box {
+  fill: var(--paper);
+  stroke: #c9bda6;
+  stroke-width: 3;
+}
+
+.g1-day__name {
+  font: 900 44px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* A day the question names, from the second hint on. */
+.g1-day--named .g1-day__box {
+  fill: #ffe9a8;
+  stroke: #d96c33;
+  stroke-width: 6;
+}
+
+/* The card leaves a picture all the height there is; this one stands at its foot, by the question. */
+@media (min-width: 701px), (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel > .numberfort-scene > svg:has(.g1-day) {
+    align-self: end;
+    height: auto;
+  }
+}
+/* Seven boxes in a row are wide and low. Where the card has its picture beside the answers, the
+   question stands right under them and not below the number keys: there a sentence of three lines
+   would push the hint off a phone, and on a tablet the days would be far from the words. */
+@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer .math1-panel.math1-panel.math1-panel:has(.g1-day) {
+    grid-template-areas:
+      "title answers answers"
+      "picture answers answers"
+      "story answers answers"
+      "hint ask said"
+      "hint next next";
+    grid-template-rows:
+      min-content minmax(min-content, 1fr) minmax(min-content, 1fr)
+      minmax(44px, auto) minmax(18px, auto);
+
+    & .kit-step-card__story {
+      align-self: start;
+    }
+  }
+}
+/* "Wednesday" on one of three buttons side by side. */
+@media (max-width: 480px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel:has(.g1-day) .kit-choices button {
+    padding-inline: 0;
+    font-size: 4.3vw;
+  }
+}
+/* Upright tablets: the row is as high as the strip (the card is 76 px wider), and the card no higher
+   than what stands on it, so the castle stays in sight. */
+@media (min-width: 701px) and (max-aspect-ratio: 859 / 1000) {
+  .level-layer .math1-panel:has(.g1-day) {
+    top: auto;
+    max-height: calc(100% - 148px);
+    grid-template-rows:
+      min-content calc((100vw - 76px) * 0.19) min-content min-content
+      minmax(56px, auto) minmax(82px, auto);
+  }
+}

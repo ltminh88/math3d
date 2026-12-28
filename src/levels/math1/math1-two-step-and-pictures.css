@@ -1,0 +1,178 @@
+/* Two questions on one card, and pictures to choose between.
+   A typed two-step question ("7 gồm 3 và mấy?", then another split of 7) used to grow
+   by a whole line when the first step was done: the card scrolled in low windows, the
+   pad jumped down under the finger, and on a small phone the things to touch shrank
+   under 44 px. Here the box the digits stand in stands beside the step's words, about
+   72 px wide for its one or two digits, and the step already done leaves the pad's
+   column: in a two-column frame it stands where the stage's name stood, and in an
+   upright frame its answer stands on a line kept for it above the step in hand.
+   The room for it is kept from the first step, so nothing moves when it arrives.
+   Pictures to count stand in rows of five on their buttons: the row break in the
+   label is kept, so eight birds are five over three on every screen. */
+.level-layer .math1-panel .kit-step-card[data-steps="2"] {
+  & .kit-step-card__steps {
+    position: relative;
+    /* A line kept for the done step's answer from the first step, so the pad
+       never moves when it arrives and it lies over nothing. */
+    padding-top: 26px;
+  }
+  /* The step in hand: its words, the digit box beside them, the keys below. */
+  & .kit-step--number:not(.kit-step--done) {
+    display: grid;
+    grid-template-columns: repeat(var(--g1-keys), minmax(44px, 1fr));
+    gap: 10px;
+    align-items: center;
+  }
+  & .kit-step--number:not(.kit-step--done) > .kit-step__prompt {
+    grid-column: 1 / -2;
+    margin: 0;
+  }
+  & .kit-step--number:not(.kit-step--done) > .kit-pad {
+    display: contents;
+  }
+  & .kit-step--number:not(.kit-step--done) .kit-pad__display {
+    grid-column: -2 / -1;
+    justify-self: end;
+    width: min(72px, 100%);
+    min-height: 48px;
+  }
+  /* The step already done, upright: its answer on the line kept for it. */
+  & .kit-step--done {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    font-size: calc(var(--g1-digits) * 0.55);
+    line-height: 1.2;
+    text-align: left;
+  }
+  & .kit-step--done .kit-step__prompt {
+    display: none;
+  }
+  & .kit-step--done .kit-step__answer {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e7f6df;
+  }
+  & .kit-step--done + .kit-step--done {
+    left: 56px;
+  }
+}
+
+/* Low and upright frames: the keys give way to the 44 px a finger needs, and the
+   gaps between them, before the picture or the card gives way. The steps stand
+   at the top of their place, so the word of praise for the first step, which
+   shortens the picture's row, cannot lift the pad. On an upright phone the
+   panel's own gaps give way too, so a hint opening above the question does not
+   shrink the things to touch under a finger. */
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20),
+  (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel .kit-step-card[data-steps="2"] {
+    & .kit-step-card__steps {
+      align-self: start;
+    }
+    & .kit-step--number:not(.kit-step--done) {
+      gap: 4px;
+    }
+    & .kit-step--number:not(.kit-step--done) .kit-pad__display {
+      min-height: 36px;
+    }
+    & .kit-step--number:not(.kit-step--done) .kit-pad__key {
+      min-height: 44px;
+    }
+  }
+}
+
+/* Two columns with room for the stage's name: the done step stands in its place,
+   whole, and the name gives way until the next question. The steps stand at the top
+   of their column, so a hint opening below never lifts the pad. */
+@media (min-width: 701px) and (min-height: 560px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer .math1-panel .kit-step-card[data-steps="2"] .kit-step-card__steps {
+    align-self: start;
+    padding-top: 0;
+  }
+  .level-layer .math1-panel:has(.kit-step-card[data-steps="2"] .kit-step--done) {
+    & > .numberfort-stage {
+      visibility: hidden;
+    }
+    & .kit-step-card__steps {
+      display: contents;
+    }
+    & .kit-step-card[data-steps="2"] .kit-step--done {
+      position: static;
+      grid-area: title;
+      align-self: center;
+      justify-self: start;
+      font-size: calc(var(--g1-letters) * 0.78);
+      text-align: left;
+    }
+    & .kit-step-card[data-steps="2"] .kit-step--done .kit-step__prompt {
+      display: inline;
+      font-size: inherit;
+      text-align: left;
+    }
+    & .kit-step-card[data-steps="2"] .kit-step--done .kit-step__answer {
+      padding: 2px 8px;
+    }
+    & .kit-step-card[data-steps="2"] .kit-step--number:not(.kit-step--done) {
+      grid-area: answers;
+      align-self: start;
+    }
+    /* Both done: the two answers stand as pills side by side in the name's
+       place; their whole questions would lie over each other there. */
+    & .kit-step-card[data-steps="2"]:has(.kit-step--done + .kit-step--done) .kit-step--done {
+      justify-self: start;
+    }
+    &
+      .kit-step-card[data-steps="2"]:has(.kit-step--done + .kit-step--done)
+      .kit-step--done
+      .kit-step__prompt {
+      display: none;
+    }
+    & .kit-step-card[data-steps="2"] .kit-step--done + .kit-step--done {
+      left: auto;
+      margin-left: 56px;
+    }
+  }
+}
+
+/* Pictures to count on the answer buttons: five in a row, then the rest. */
+.level-layer .math1-panel .kit-step-card[data-pictures] .kit-choices button {
+  white-space: pre-line;
+  font-size: min(var(--g1-digits), 32px);
+  line-height: 1.2;
+}
+/* Upright on a phone three buttons across leave no room for five pictures:
+   they stand one under another, each as wide as the card. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel .kit-step-card[data-pictures] .kit-choices {
+    grid-auto-flow: row;
+  }
+  .level-layer .math1-panel .kit-step-card[data-pictures] .kit-choices button {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.kit-step-card[data-steps="2"]) {
+    gap: 4px;
+  }
+}
+
+/* The kept line is paid for by the hint row in a low frame: the hint button
+   needs 44 px, not the 62 the row keeps for taller cards. */
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.kit-step-card[data-steps="2"]) {
+    grid-template-rows: minmax(min-content, 1fr) min-content minmax(48px, auto);
+  }
+}
+
+/* In a low frame the picture buttons give way a little, or the card scrolls. */
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel .kit-step-card[data-pictures] .kit-choices button {
+    font-size: 24px;
+    line-height: 1.1;
+    padding: 2px 4px;
+  }
+}

@@ -45,7 +45,7 @@ export const numbersToTenWords = defineBlockWords('grade1NumbersToTen', {
     planCountOnToTotal: 'Đếm tiếp từ phần đã thấy đến số trong câu hỏi.',
     splitTwoWays: 'Có {total} {thing}. Tách hai cách nhé.',
     lookCountOutFirst: 'Đếm ra {first} {thing} trước nhé.',
-    planCountRest: 'Đếm tiếp số {thing} còn lại.',
+    planCountRest: 'Đếm riêng số {thing} còn lại.',
     lookZeroFirst: 'Số 0 đứng đầu dãy số.',
     sequenceMissing: '{a}, {b}, ?, {d}: số nào còn thiếu?',
     sequenceMissingThree: '{a}, {b}, ?: số nào còn thiếu?',

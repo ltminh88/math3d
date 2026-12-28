@@ -13,6 +13,10 @@ export interface ClockSetting {
   readonly m: number;
 }
 
+/** The grid of the minute hand. 60 is the clock of the youngest: full hours only, the long hand
+ * stays at 12. */
+export type ClockSnap = 5 | 1 | 60;
+
 /** Minute-hand snap by tier: 5 minutes on tiers 1–2, 1 minute on tier 3. */
 export function snapMinutesForTier(tier: SkillTier): 5 | 1 {
   return tier === 3 ? 1 : 5;
@@ -22,7 +26,7 @@ export function snapMinutesForTier(tier: SkillTier): 5 | 1 {
 const normAngle = (angleDeg: number): number => ((angleDeg % 360) + 360) % 360;
 
 /** Minutes 0..59 from a pointer angle, snapped to the grid. */
-export function angleToMinutes(angleDeg: number, snapMinutes: 5 | 1): number {
+export function angleToMinutes(angleDeg: number, snapMinutes: ClockSnap): number {
   const steps = Math.round(normAngle(angleDeg) / 6 / snapMinutes);
   return (steps * snapMinutes) % 60;
 }
@@ -52,7 +56,7 @@ export function angularDiff(a: number, b: number): number {
 export function isSetClockCorrect(
   set: ClockSetting,
   target: ClockSetting,
-  snapMinutes: 5 | 1,
+  snapMinutes: ClockSnap,
 ): boolean {
   const minuteTol = snapMinutes * 3;
   const hourTol = 15;

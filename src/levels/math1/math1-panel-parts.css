@@ -52,10 +52,13 @@
     font-size: calc(var(--g1-letters) * 0.86);
     text-align: center;
   }
-  /* The right answer, once it is found. */
+  /* The right answer, once it is found. A word is longer than a number: "Wednesday". */
   & .kit-step--done {
     font-size: var(--g1-digits);
     text-align: center;
+  }
+  & [data-words] .kit-step--done {
+    font-size: calc(var(--g1-digits) * 0.8);
   }
 
   & :is(.kit-choices, .kit-verdict) {

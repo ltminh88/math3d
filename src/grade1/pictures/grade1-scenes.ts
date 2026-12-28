@@ -77,6 +77,19 @@ export interface NumberCardScene {
   readonly n: number;
 }
 
+/** The seven days of a week in a row, Monday first. */
+export interface WeekStripScene {
+  readonly kind: 'g1-week-strip';
+  /** The days the question names, 0 for Monday: the second hint rings them. */
+  readonly named: readonly number[];
+}
+
+/** A clock face on the full hour, 1 to 12. */
+export interface ClockScene {
+  readonly kind: 'g1-clock';
+  readonly hour: number;
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -85,5 +98,7 @@ export type Grade1Scene =
   | TwoRowsScene
   | BundlesScene
   | HundredChartScene
-  | NumberCardScene;
+  | NumberCardScene
+  | WeekStripScene
+  | ClockScene;
 export type Grade1SceneKind = Grade1Scene['kind'];
