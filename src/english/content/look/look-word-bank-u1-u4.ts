@@ -3,10 +3,13 @@
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
 import {
+  SVG_BALL,
   SVG_BAT,
   SVG_BOARD,
   SVG_DESK,
   SVG_ERASER,
+  SVG_FRIEND,
+  SVG_MUSEUM,
   SVG_MARBLE,
   SVG_NURSE_CAP,
   SVG_PENCIL_CASE,
@@ -42,7 +45,7 @@ export const LOOK_U1_WORDS: readonly EnglishWord[] = [
 
 /** Unit 2 — toys (8 core + 3 reading, + 5 in 2B). */
 export const LOOK_U2_WORDS: readonly EnglishWord[] = [
-  { word: 'ball', gloss: 'quả bóng', picture: '⚽' },
+  { word: 'ball', gloss: 'quả bóng', picture: SVG_BALL },
   { word: 'doll', gloss: 'búp bê', picture: '🪆' },
   { word: 'kite', gloss: 'con diều', picture: '🪁' },
   { word: 'robot', gloss: 'rô-bốt', picture: '🤖' },
@@ -95,8 +98,8 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   // Museum and dinosaur are reading-extra words (museum reuses the U7
   // entry — same word, same picture).
   { word: 'classmate', gloss: 'bạn cùng lớp', picture: '🧑‍🤝‍🧑' },
-  { word: 'friend', gloss: 'bạn', picture: '🧑' },
-  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
+  { word: 'friend', gloss: 'bạn', picture: SVG_FRIEND },
+  { word: 'museum', gloss: 'bảo tàng', picture: SVG_MUSEUM },
   { word: 'dinosaur', gloss: 'khủng long', picture: '🦕' },
 ];
 
@@ -113,7 +116,7 @@ export const LOOK_U4_WORDS: readonly EnglishWord[] = [
   { word: 'cousin', gloss: 'anh/chị/em họ', picture: '🧒' },
   { word: 'aunt', gloss: 'dì, cô', picture: '👱‍♀️' },
   { word: 'uncle', gloss: 'chú, bác', picture: '👱' },
-  { word: 'friend', gloss: 'bạn', picture: '🧑' },
+  { word: 'friend', gloss: 'bạn', picture: SVG_FRIEND },
   // 2B: son/daughter would reuse brother/sister's pictures, so the unit
   // adds parents + twins instead (each picture distinct in this pool).
   { word: 'parents', gloss: 'bố mẹ', picture: '👨‍👩' },

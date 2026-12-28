@@ -3,8 +3,10 @@
 // Unit 8 adds the action verbs the farm pattern drills (can/can't).
 import type { EnglishWord } from '../../english-types';
 import {
+  SVG_BANK,
   SVG_BED,
   SVG_FACE,
+  SVG_MUSEUM,
   SVG_SHOWER,
   SVG_SKELETON,
   SVG_TABLE,
@@ -69,7 +71,7 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'park', gloss: 'công viên', picture: '🌳' },
   { word: 'hospital', gloss: 'bệnh viện', picture: '🏥' },
   { word: 'shop', gloss: 'cửa hàng', picture: '🏪' },
-  { word: 'bank', gloss: 'ngân hàng', picture: '🏦' },
+  { word: 'bank', gloss: 'ngân hàng', picture: SVG_BANK },
   { word: 'store', gloss: 'cửa hiệu', picture: '🏬' },
   { word: 'library', gloss: 'thư viện', picture: '📚' },
   { word: 'cinema', gloss: 'rạp chiếu phim', picture: '🎬' },
@@ -79,7 +81,7 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'bridge', gloss: 'cây cầu', picture: '🌉' },
   // 2B: more town places.
   { word: 'zoo', gloss: 'sở thú', picture: '🦒' },
-  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
+  { word: 'museum', gloss: 'bảo tàng', picture: SVG_MUSEUM },
   { word: 'market', gloss: 'chợ', picture: '🛒' },
   { word: 'police station', gloss: 'đồn cảnh sát', picture: '🚔' },
   { word: 'fire station', gloss: 'trạm cứu hỏa', picture: '🚒' },

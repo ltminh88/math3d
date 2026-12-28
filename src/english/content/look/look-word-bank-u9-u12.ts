@@ -3,6 +3,7 @@
 // American spelling (pants, candy, soccer). Unit 12 vocab is verb phrases.
 import type { EnglishWord } from '../../english-types';
 import {
+  SVG_APPLE,
   SVG_BEACH_BALL,
   SVG_FLIPPERS,
   SVG_JEANS,
@@ -42,7 +43,7 @@ export const LOOK_U9_WORDS: readonly EnglishWord[] = [
 
 /** Unit 10 — food and drink (9 core + 4 reading, + 4 in 2B). */
 export const LOOK_U10_WORDS: readonly EnglishWord[] = [
-  { word: 'apple', gloss: 'quả táo', picture: '🍎' },
+  { word: 'apple', gloss: 'quả táo', picture: SVG_APPLE },
   { word: 'banana', gloss: 'quả chuối', picture: '🍌' },
   { word: 'bread', gloss: 'bánh mì', picture: '🍞' },
   { word: 'milk', gloss: 'sữa', picture: '🥛' },

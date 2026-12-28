@@ -204,6 +204,59 @@ export const SVG_FLIPPERS = svg(
     `%3Crect x='40' y='14' width='10' height='8' fill='%231e3a8a'/%3E`,
 );
 
+
+/** Two children holding hands (word `friend`): one face alone read as
+ * `child`/`boy`/`girl`, never as a friend. DRAFT: reviewer to measure. */
+export const SVG_FRIEND = svg(
+  `%3Ccircle cx='22' cy='18' r='8' fill='%23f2c89b' stroke='%2392400e' stroke-width='2'/%3E` +
+    `%3Ccircle cx='42' cy='18' r='8' fill='%23c68642' stroke='%2378350f' stroke-width='2'/%3E` +
+    `%3Crect x='14' y='26' width='16' height='18' rx='4' fill='%233b82f6'/%3E` +
+    `%3Crect x='34' y='26' width='16' height='18' rx='4' fill='%23ef4444'/%3E` +
+    `%3Cpath d='M30 32 L34 32' stroke='%2392400e' stroke-width='4'/%3E` +
+    `%3Crect x='16' y='44' width='5' height='12' fill='%231e3a8a'/%3E` +
+    `%3Crect x='23' y='44' width='5' height='12' fill='%231e3a8a'/%3E` +
+    `%3Crect x='36' y='44' width='5' height='12' fill='%237f1d1d'/%3E` +
+    `%3Crect x='43' y='44' width='5' height='12' fill='%237f1d1d'/%3E`,
+);
+
+/** A museum: columns, steps and a dinosaur over the door (word `museum`),
+ * told apart from the bank's coin. DRAFT: reviewer to measure. */
+export const SVG_MUSEUM = svg(
+  `%3Cpolygon points='8,16 56,16 32,6' fill='%23b45309' stroke='%2378350f' stroke-width='2'/%3E` +
+    `%3Crect x='10' y='18' width='44' height='4' fill='%23d97706'/%3E` +
+    `%3Crect x='13' y='22' width='5' height='24' fill='%23e7e5e4' stroke='%2378716c'/%3E` +
+    `%3Crect x='46' y='22' width='5' height='24' fill='%23e7e5e4' stroke='%2378716c'/%3E` +
+    `%3Cpath d='M24 40 Q28 30 34 32 L40 28 L42 32 L36 36 L38 42 L34 42 L32 38 L28 42 L25 42 Z' fill='%234d7c0f'/%3E` +
+    `%3Crect x='8' y='46' width='48' height='4' fill='%23a8a29e'/%3E` +
+    `%3Crect x='5' y='50' width='54' height='4' fill='%2378716c'/%3E`,
+);
+
+/** A bank: a plain building with a big gold coin (word `bank`), told
+ * apart from the museum's columns and dinosaur. DRAFT. */
+export const SVG_BANK = svg(
+  `%3Crect x='12' y='24' width='40' height='30' fill='%23fde68a' stroke='%2392400e' stroke-width='2'/%3E` +
+    `%3Cpolygon points='8,24 56,24 32,12' fill='%2392400e'/%3E` +
+    `%3Ccircle cx='32' cy='38' r='10' fill='%23facc15' stroke='%23a16207' stroke-width='2'/%3E` +
+    `%3Cpath d='M32 31 L32 45 M28 35 Q32 32 36 35 Q36 39 32 39 Q28 39 28 43 Q32 46 36 43' fill='none' stroke='%23a16207' stroke-width='2'/%3E` +
+    `%3Crect x='8' y='54' width='48' height='4' fill='%2378716c'/%3E`,
+);
+
+/** A blue-and-white striped ball (word `ball`): the football read as a
+ * red spinning top's pair on toy boards. DRAFT. */
+export const SVG_BALL = svg(
+  `%3Ccircle cx='32' cy='32' r='22' fill='%23ffffff' stroke='%231e3a8a' stroke-width='2'/%3E` +
+    `%3Cpath d='M14 20 Q32 30 50 20 L50 30 Q32 40 14 30 Z' fill='%232563eb'/%3E` +
+    `%3Cpath d='M14 44 Q32 34 50 44 L46 52 Q32 44 18 52 Z' fill='%232563eb'/%3E`,
+);
+
+/** A green apple with a leaf (word `apple`), told apart from the red
+ * tomato beside it. DRAFT. */
+export const SVG_APPLE = svg(
+  `%3Cpath d='M32 22 Q26 14 18 18 Q10 24 14 38 Q18 52 26 52 Q30 52 32 50 Q34 52 38 52 Q46 52 50 38 Q54 24 46 18 Q38 14 32 22 Z' fill='%2384cc16' stroke='%233f6212' stroke-width='2'/%3E` +
+    `%3Cpath d='M32 20 Q32 12 38 8' fill='none' stroke='%2378350f' stroke-width='3'/%3E` +
+    `%3Cpath d='M38 8 Q48 6 48 14 Q40 16 38 8 Z' fill='%2316a34a'/%3E`,
+);
+
 /** Word → self-drawn SVG picture, for Look words with no good emoji. */
 export const LOOK_SVG_PICTURES: Readonly<Record<string, string>> = {
   eraser: SVG_ERASER,
@@ -229,4 +282,9 @@ export const LOOK_SVG_PICTURES: Readonly<Record<string, string>> = {
   tray: SVG_TRAY,
   snorkel: SVG_SNORKEL,
   flippers: SVG_FLIPPERS,
+  friend: SVG_FRIEND,
+  museum: SVG_MUSEUM,
+  bank: SVG_BANK,
+  ball: SVG_BALL,
+  apple: SVG_APPLE,
 };
