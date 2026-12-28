@@ -64,6 +64,7 @@ function openResetConfirm(): void {
     '<p class="dialog-copy">XP, xu, cây cầu và lịch sử luyện tập trên thiết bị này sẽ bị xóa. Không thể hoàn tác.</p><p id="reset-who" class="dialog-copy"></p><button id="confirm-reset" class="primary danger-bg wide">Xóa tiến trình và chơi lại</button><button id="cancel-reset" class="text-button centered">Giữ lại hành trình</button>',
     'reset',
   );
+  if (gameState.dialogKind !== 'reset') return;
   // As text: the name comes from IndexedDB.
   byId('reset-who').textContent = tp('resetWho', {
     name: connectedStore()?.getSnapshot().profile.nickname ?? '',
@@ -75,6 +76,8 @@ function openResetConfirm(): void {
 /** Opens settings (also on Esc and, as in the original, whenever the window loses focus). */
 export function openSettings(): void {
   openDialog('Một chút cài đặt', settingsBodyHtml(), 'settings');
+  // openDialog refuses while a level runs: nothing to wire then.
+  if (gameState.dialogKind !== 'settings') return;
   const audio = gameState.audio;
   byId('toggle-sound').onclick = () => {
     audio.unlock();
