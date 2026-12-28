@@ -21,13 +21,30 @@ const PITCH = 120;
  * things a row stands in two lines of five, and counting all of them made the
  * drawing half as wide again, shrinking every ground under a finger.
  */
+const pitchOf = (row: 'top' | 'bottom', sparse?: 'top' | 'bottom'): number =>
+  sparse === row ? PITCH * 1.25 : PITCH;
+
+/**
+ * Where a pair's joining line ends: the middle of the thing above and the middle of its
+ * partner below. A sparse row stands wider, so the line slants; a straight line at the
+ * column's place would touch the wrong things and leave the sparse row's last thing bare.
+ */
+export function pairLineEnds(
+  column: number,
+  sparse?: 'top' | 'bottom',
+): { x1: number; x2: number } {
+  return {
+    x1: column * pitchOf('top', sparse) + pitchOf('top', sparse) / 2,
+    x2: column * pitchOf('bottom', sparse) + pitchOf('bottom', sparse) / 2,
+  };
+}
+
 export function twoRowsWidth(top: number, bottom: number, sparse?: 'top' | 'bottom'): number {
   const columns = Math.max(top, bottom) >= 7 ? 5 : Math.max(3, top, bottom);
-  const pitchOf = (row: 'top' | 'bottom'): number => (sparse === row ? PITCH * 1.25 : PITCH);
   return Math.max(
     columns * PITCH,
-    Math.min(top, columns) * pitchOf('top'),
-    Math.min(bottom, columns) * pitchOf('bottom'),
+    Math.min(top, columns) * pitchOf('top', sparse),
+    Math.min(bottom, columns) * pitchOf('bottom', sparse),
   );
 }
 
@@ -36,7 +53,6 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
   const columns = twoLines ? 5 : Math.max(3, scene.top, scene.bottom);
   const lines = (count: number): number => (twoLines ? Math.ceil(count / 5) : 1);
   // A sparse row stands wider, thing to thing, so length alone does not answer the question.
-  const pitchOf = (row: 'top' | 'bottom'): number => (scene.sparse === row ? PITCH * 1.25 : PITCH);
   const width = twoRowsWidth(scene.top, scene.bottom, scene.sparse);
   const strip = recountStrip(2 * PITCH);
   const topHeight = lines(scene.top) * PITCH;
@@ -56,7 +72,7 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
       columns: Math.max(columns, Math.min(count, columns)),
       left: true,
       y,
-      pitch: pitchOf(which),
+      pitch: pitchOf(which, scene.sparse),
     }).spots;
   const top = countingThings(scene.thing, row(scene.top, strip, 'top'));
   const bottom = countingThings(
@@ -82,9 +98,8 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
     for (let column = 0; column < pairs; column++)
       element.append(
         svgEl('line', {
-          x1: column * PITCH + PITCH / 2,
+          ...pairLineEnds(column, scene.sparse),
           y1: strip + PITCH - 4,
-          x2: column * PITCH + PITCH / 2,
           y2: strip + PITCH + ROW_AIR + 4,
           class: 'g1-pair-line',
         }),

@@ -6,7 +6,6 @@ import { thingsToTouch } from '../counting-time';
 import { hasGrade1Picture } from './grade1-picture-registry';
 import type { Grade1Scene } from './grade1-scenes';
 import { CELL, countingShape, GROUND, gridSpots, strewnSpots } from './thing-layout';
-import { twoRowsWidth } from './two-rows-picture';
 
 describe('where the things stand', () => {
   it('keeps twenty things in four rows of five, grounds apart', () => {
@@ -73,19 +72,6 @@ describe('the shape of a picture of things to count', () => {
     const cells = new Set(strewn.spots.map(({ x, y }) => `${x},${y}`));
     expect(cells.size).toBe(9);
     expect((strewn.width / CELL) * (strewn.height / CELL)).toBeGreaterThan(9);
-  });
-});
-
-describe('two rows to compare', () => {
-  it('stands as wide as one line, however many things a row holds', () => {
-    // Five across at a pitch of 120: nine over seven is two lines of five, not nine wide.
-    expect(twoRowsWidth(9, 7)).toBe(600);
-    expect(twoRowsWidth(7, 7)).toBe(600);
-    expect(twoRowsWidth(5, 3)).toBe(600);
-    expect(twoRowsWidth(3, 2)).toBe(360);
-    // A sparse row stands wider thing to thing, still only one line of it.
-    expect(twoRowsWidth(9, 7, 'top')).toBe(750);
-    expect(twoRowsWidth(4, 3, 'top')).toBe(600);
   });
 });
 

@@ -43,8 +43,8 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       story: { key: 'tenAndMissing', params: { total } },
       steps: [{ kind: 'number', prompt: NO_PROMPT, answer: ones }],
       work: [],
-      scene: { kind: 'g1-bundles', tens: 1, ones },
-      hints: [bundleHints],
+      scene: { kind: 'g1-bundles', tens: 1, ones, looseApart: true },
+      hints: [[{ key: 'lookBundleIsTen' }, { key: 'planCountLooseOnly' }]],
       sum: `10+${ones}`,
       numbers: `missing:${total}`,
     };

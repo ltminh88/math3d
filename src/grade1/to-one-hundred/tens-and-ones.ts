@@ -18,7 +18,14 @@ export const tensAndOnes: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1I
     ],
     work: [],
     ...(pictured
-      ? { scene: { kind: 'g1-bundles', tens: tensOf(n), ones: onesOf(n) } as const }
+      ? {
+          scene: {
+            kind: 'g1-bundles',
+            tens: tensOf(n),
+            ones: onesOf(n),
+            looseApart: true,
+          } as const,
+        }
       : {}),
     hints: pictured
       ? [

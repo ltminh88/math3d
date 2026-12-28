@@ -121,7 +121,7 @@ export const numberSequence: Grade1Generator = (rng, tier) => {
   if (form === 'between') {
     const a = randInt(rng, 0, 8);
     return typed(tier, { key: 'numberBetween', params: { a, b: a + 2 } }, a + 1, [
-      { key: 'lookCountTo', params: { a } },
+      a === 0 ? { key: 'lookZeroFirst' } : { key: 'lookCountTo', params: { a } },
       { key: 'planOneMore' },
     ]);
   }

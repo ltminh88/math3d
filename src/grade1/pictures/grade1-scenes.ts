@@ -60,6 +60,11 @@ export interface BundlesScene {
   readonly kind: 'g1-bundles';
   readonly tens: number;
   readonly ones: number;
+  /**
+   * The loose sticks are the answer by themselves, so they count from one while the
+   * bundles count 10, 20, 30: counting on from a bundle would lead past the answer.
+   */
+  readonly looseApart?: boolean;
 }
 
 /** A piece of the hundred chart: `rows` by `columns` cells from `start`, one cell `blank`. */
