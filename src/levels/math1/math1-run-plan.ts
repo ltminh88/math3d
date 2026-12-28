@@ -45,14 +45,17 @@ function printsBefore(item: PracticeItem): number[] {
             kind: 'choice' as const,
             prompt: step.prompt,
             options: [
-              { id: String(step.answer), label: { key: 'n', params: { n: step.answer } }, correct: true },
+              {
+                id: String(step.answer),
+                label: { key: 'n', params: { n: step.answer } },
+                correct: true,
+              },
               { id: 'x', label: { key: 'n', params: { n: step.answer + 1 } }, correct: false },
               { id: 'y', label: { key: 'n', params: { n: step.answer + 2 } }, correct: false },
             ],
           },
         ]
-      : step?.kind === 'choice' &&
-          step.options.find((option) => option.correct)?.label.key === 'n'
+      : step?.kind === 'choice' && step.options.find((option) => option.correct)?.label.key === 'n'
         ? [
             {
               kind: 'number' as const,

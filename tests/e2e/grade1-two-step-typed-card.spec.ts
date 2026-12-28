@@ -193,7 +193,9 @@ test('the choose-the-picture answers stand five and three', async ({ page }) => 
         if (!node) return [];
         const range = document.createRange();
         range.selectNodeContents(node);
-        return [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.width));
+        return [...range.getClientRects()]
+          .filter((r) => r.width > 0)
+          .map((r) => Math.round(r.width));
       }),
     );
     const eight = lines[1] ?? [];
