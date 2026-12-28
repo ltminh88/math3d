@@ -116,18 +116,18 @@ test('every bundle holds ten sticks, and the grounds fit a finger', async ({ pag
       });
       expect(grounds.bundles, `${width}x${height} bundles`).toHaveLength(scene.tens);
       expect(grounds.loose, `${width}x${height} loose`).toHaveLength(scene.ones);
-      // A loose stick's ground is 116 units wide, a bundle's 112: the bundle keeps
-      // the same share of the floor.
-      for (const [kind, list, floor] of [
+      // A loose stick's ground is 116 wide and 112 tall, a bundle's 112 wide: the
+      // width floor is the loose stick's, the height floor is 112/116 of it for both.
+      for (const [kind, list, widthFloor] of [
         ['loose', grounds.loose, least],
         ['bundle', grounds.bundles, (least * 112) / 116],
       ] as const)
         for (const ground of list) {
           expect(ground.width, `${width}x${height} ${kind} width`).toBeGreaterThanOrEqual(
-            floor - 0.5,
+            widthFloor - 0.5,
           );
           expect(ground.height, `${width}x${height} ${kind} height`).toBeGreaterThanOrEqual(
-            floor - 0.5,
+            (least * 112) / 116 - 0.5,
           );
         }
       const scroll = await page

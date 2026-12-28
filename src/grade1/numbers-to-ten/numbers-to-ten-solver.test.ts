@@ -346,9 +346,20 @@ describe('block 1 solved from what the child sees', () => {
         }
     // The other way round the hint table: every form in it was met.
     expect([...seen].sort()).toEqual(Object.keys(HINTS).sort());
-    // Zero is rare among the signs, equality comes about a third of the time later,
-    // and 6 still stands beside 9 among the slips.
-    expect(zeroSigns / signQuestions).toBeLessThan(1 / 6);
+    // Zero is rare among the signs — at most one time in eight, counted over a
+    // longer sweep so the share is steady — equality comes about a third of the
+    // time later, and 6 still stands beside 9 among the slips.
+    let zero = zeroSigns;
+    let signs = signQuestions;
+    const generateSigns = NUMBERS_TO_TEN_GENERATORS['g1-signs'];
+    for (const tier of [1, 2, 3] as SkillTier[])
+      for (let seed = 201; seed <= 2000; seed++) {
+        const item = generateSigns?.(mulberry32(seed * 104729 + tier), tier);
+        if (!item) continue;
+        signs++;
+        if (param(item, 'a') === 0 || param(item, 'b') === 0) zero++;
+      }
+    expect(zero / signs).toBeLessThan(1 / 8);
     expect(equalSigns / laterSigns).toBeGreaterThan(0.2);
     expect(equalSigns / laterSigns).toBeLessThan(0.45);
     expect(sixNineTogether).toBeGreaterThan(20);
