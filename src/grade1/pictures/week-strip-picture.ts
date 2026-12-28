@@ -11,7 +11,6 @@ const DAYS = 7;
 const WIDE = 100;
 /** Higher than wide, as a leaf of a calendar: seven in a row stay large enough on a phone. */
 const HIGH = 130;
-const AIR = 4;
 
 export const drawWeekStrip: DrawGrade1Picture<WeekStripScene> = ({ named }) => {
   const element = sceneRoot(DAYS * WIDE, HIGH, renderGrade1Prompt({ key: 'weekStrip' }));
@@ -25,12 +24,13 @@ export const drawWeekStrip: DrawGrade1Picture<WeekStripScene> = ({ named }) => {
     name.textContent = renderGrade1Prompt({ key: `shortDay${place}` });
     name.style.fontSize = `${name.textContent.length > 2 ? 33 : 44}px`;
     box.append(
+      // One strip, not seven buttons: the days share their edges, with no gap and no rounded
+      // corner of their own, so nothing here looks like a thing to tap.
       svgEl('rect', {
-        x: place * WIDE + AIR,
-        y: AIR,
-        width: WIDE - 2 * AIR,
-        height: HIGH - 2 * AIR,
-        rx: 16,
+        x: place * WIDE,
+        y: 0,
+        width: WIDE,
+        height: HIGH,
         class: 'g1-day__box',
       }),
       name,

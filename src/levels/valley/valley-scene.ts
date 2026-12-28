@@ -2,6 +2,7 @@
 // (weak geo-* skills first, kinds taking turns, tiers from the Leitner box) and wires the board
 // taps, the step card, keys, the view turn, the garden stones and the celebration.
 import { Scene } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -142,6 +143,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: camera.camera,
+    wantsRender: drawOnlyChanges(scene, camera.camera),
     update(dt) {
       // Cards can move without changing their size: re-fit the board now and then (cheap), before
       // the lengths and rings are placed over it.

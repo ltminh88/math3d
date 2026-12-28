@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · [phase 2](phase-02-pictures-to-count-by-touch.md)
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Gộp, cộng, bớt, trừ, bảng cộng trừ, bài toán bằng tranh. Chạy song song với phase 3.
+Ưu tiên cao. Trạng thái: done (28/12). Gộp, cộng, bớt, trừ, bảng cộng trừ, bài toán bằng tranh. Chạy song song với phase 3.
 
 ## Key Insights
 - `src/arithmetic/add-sub-generators.ts` và `add-sub-match-generator.ts` đã có cách chọn cặp số; chỉ cần trần 10.
@@ -29,11 +29,11 @@
 3. Thử chặng 11 với bàn phím và chạm: nối phép tính với kết quả dùng lại bước "nối cặp" có sẵn.
 
 ## Todo list
-- [ ] Chặng 7, 8
-- [ ] Chặng 9, 10
-- [ ] Chặng 11
-- [ ] Chặng 12
-- [ ] Đọc từng câu mẫu, hai thứ tiếng
+- [x] Chặng 7, 8
+- [x] Chặng 9, 10
+- [x] Chặng 11
+- [x] Chặng 12
+- [x] Đọc từng câu mẫu, hai thứ tiếng
 
 ## Success Criteria
 Đủ 66 + 66 phép tính xuất hiện khi chơi lại 20 lượt. Không câu chuyện nào vô lý trong 200 câu đọc thử.
