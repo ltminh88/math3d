@@ -9,7 +9,7 @@ import { type Grade1Generator, type Grade1Item, NO_PROMPT } from '../grade1-item
 import type { TwoPartBarScene } from '../pictures/grade1-scenes';
 import { noBorrow, noCarry } from './shared';
 
-type HintForm = 'join' | 'take' | 'younger' | 'older' | 'howMuchOlder';
+type HintForm = 'join' | 'classGirls' | 'oranges' | 'pages' | 'younger' | 'older' | 'howMuchOlder';
 
 interface Story {
   readonly key: string;
@@ -71,7 +71,7 @@ const STORIES: readonly Story[] = [
   },
   {
     key: 'classGirls',
-    form: 'take',
+    form: 'classGirls',
     draw: (rng) => drawn(rng, [24, 39], [10, 29], (a, b) => a - b >= 10 && noBorrow(a, b)),
     answer: (a, b) => a - b,
     bar: (a, b) => ({
@@ -93,7 +93,7 @@ const STORIES: readonly Story[] = [
   },
   {
     key: 'treeOranges',
-    form: 'take',
+    form: 'oranges',
     draw: (rng) => drawn(rng, [25, 98], [10, 40], (a, b) => a - b >= 10 && noBorrow(a, b)),
     answer: (a, b) => a - b,
     bar: takeBar,
@@ -101,7 +101,7 @@ const STORIES: readonly Story[] = [
   },
   {
     key: 'bookPages',
-    form: 'take',
+    form: 'pages',
     draw: (rng) => drawn(rng, [24, 96], [10, 86], (a, b) => a - b >= 10 && noBorrow(a, b)),
     answer: (a, b) => a - b,
     bar: takeBar,
@@ -128,7 +128,7 @@ const STORIES: readonly Story[] = [
     form: 'older',
     draw: (rng) => drawn(rng, [28, 45], [1, 6], noCarry),
     answer: (a, b) => a + b,
-    bar: (a, b) => compareBar('second')(a + b, a),
+    bar: (a, b) => compareBar('first')(a + b, a),
     numbers: (a, b) => `${a}+${b}`,
   },
   {
@@ -149,10 +149,12 @@ const STORIES: readonly Story[] = [
 
 const HINTS: Readonly<Record<HintForm, readonly [string, string]>> = {
   join: ['lookBarParts', 'planJoinParts'],
-  take: ['lookBarWhole', 'planTakeAwayPart'],
-  younger: ['lookTwoBars', 'planYounger'],
-  older: ['lookTwoBars', 'planOlder'],
-  howMuchOlder: ['lookTwoBars', 'planHowMuchOlder'],
+  classGirls: ['lookClassGirls', 'planClassGirls'],
+  oranges: ['lookOranges', 'planOranges'],
+  pages: ['lookPages', 'planPages'],
+  younger: ['lookYounger', 'planYounger'],
+  older: ['lookOlder', 'planOlder'],
+  howMuchOlder: ['lookHowMuchOlder', 'planHowMuchOlder'],
 };
 
 export const wordProblems100: Grade1Generator = (rng, tier: SkillTier): Grade1Item => {

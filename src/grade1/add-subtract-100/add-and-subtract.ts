@@ -1,8 +1,7 @@
-// Stages 18 and 19: round tens, then a two-digit number with a one-digit one.
-// No column carries or borrows. The first tier draws both numbers in bundles
-// and loose sticks, the second group joining or standing faded as the part
-// taken away; higher tiers hide one number and show only the known part at
-// the second hint, never the number to find.
+// Stages 18 and 19: round tens, then a two-digit number with a one-digit one. No column
+// carries or borrows. The first tier draws both numbers in bundles and loose sticks, the
+// second group joining or faded as the part taken away; higher tiers hide one number and
+// show only the known part at the second hint, never the number to find.
 import { randInt } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { type Grade1Generator, type Grade1Item, NO_PROMPT } from '../grade1-item';
@@ -14,22 +13,20 @@ const bundlesOf = (n: number): BundlesScene => ({
   tens: tensOf(n),
   ones: onesOf(n),
 });
-
 const bothNumbers = (a: number, b: number, adding: boolean): BundlesScene => ({
   ...bundlesOf(a),
   second: { tens: tensOf(b), ones: onesOf(b), way: adding ? 'join' : 'gone' },
 });
-
 interface Form {
   readonly storyKey: string;
   readonly params: Readonly<Record<string, number>>;
   readonly answer: number;
   readonly look: string;
+  readonly lookParams?: Readonly<Record<string, number>>;
   readonly planKey: string;
   readonly planParams?: Readonly<Record<string, number>>;
   readonly picture: BundlesScene;
 }
-
 function item(skillId: string, tier: SkillTier, form: Form, numbers: string): Grade1Item {
   return {
     skillId,
@@ -38,11 +35,15 @@ function item(skillId: string, tier: SkillTier, form: Form, numbers: string): Gr
     steps: [{ kind: 'number', prompt: NO_PROMPT, answer: form.answer }],
     work: [],
     ...(tier === 1 ? { scene: form.picture } : { hintScene: form.picture }),
-    hints: [[{ key: form.look }, { key: form.planKey, params: form.planParams }]],
+    hints: [
+      [
+        { key: form.look, params: form.lookParams },
+        { key: form.planKey, params: form.planParams },
+      ],
+    ],
     numbers,
   };
 }
-
 /** Stage 18: both numbers round tens, the result from 10 to 90. */
 export const roundTens: Grade1Generator = (rng, tier) => {
   const adding = rng() < 0.5;
@@ -63,8 +64,9 @@ export const roundTens: Grade1Generator = (rng, tier) => {
         storyKey: adding ? 'add100' : 'subtract100',
         params: { a, b },
         answer: c,
-        look: 'lookRoundTens',
+        look: adding ? 'lookBundlesJoin' : 'lookBundlesGone',
         planKey: adding ? 'planAddRoundTens' : 'planSubtractRoundTens',
+        planParams: { x: tensOf(a), y: tensOf(b) },
         picture: bothNumbers(a, b, adding),
       },
       `${a}${adding ? '+' : '−'}${b}`,
@@ -77,9 +79,10 @@ export const roundTens: Grade1Generator = (rng, tier) => {
         storyKey: 'subtractMissing',
         params: { a, c },
         answer: b,
-        look: 'lookMissingPart',
-        planKey: 'planStepsBetweenTens',
-        planParams: { a, c },
+        look: 'lookMissingSubtractTens',
+        lookParams: { a, x: tensOf(a), z: tensOf(c) },
+        planKey: 'planMissingSubtractTens',
+        planParams: { x: tensOf(a), z: tensOf(c) },
         picture: bundlesOf(a),
       },
       `${a}−${b}`,
@@ -93,24 +96,25 @@ export const roundTens: Grade1Generator = (rng, tier) => {
           storyKey: 'addMissingFirst',
           params: { b, c },
           answer: a,
-          look: 'lookMissingPart',
-          planKey: 'planCountUpTens',
-          planParams: { a: b, c },
+          look: 'lookMissingAddTens',
+          lookParams: { n: b, x: tensOf(b), z: tensOf(c) },
+          planKey: 'planMissingAddTens',
+          planParams: { x: tensOf(b), z: tensOf(c) },
           picture: bundlesOf(b),
         }
       : {
           storyKey: 'addMissingSecond',
           params: { a, c },
           answer: b,
-          look: 'lookMissingPart',
-          planKey: 'planCountUpTens',
-          planParams: { a, c },
+          look: 'lookMissingAddTens',
+          lookParams: { n: a, x: tensOf(a), z: tensOf(c) },
+          planKey: 'planMissingAddTens',
+          planParams: { x: tensOf(a), z: tensOf(c) },
           picture: bundlesOf(a),
         },
     `${a}+${b}`,
   );
 };
-
 /** Stage 19: a two-digit number with a one-digit one, ones column quiet. */
 export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
   const adding = rng() < 0.5;
@@ -131,8 +135,9 @@ export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
         storyKey: adding ? 'add100' : 'subtract100',
         params: { a, b },
         answer: c,
-        look: 'lookOnesColumn',
+        look: adding ? 'lookOnesStayAdd' : 'lookOnesStaySubtract',
         planKey: adding ? 'planAddOnes' : 'planSubtractOnes',
+        planParams: { n: a, m: b },
         picture: bothNumbers(a, b, adding),
       },
       numbers,
@@ -146,8 +151,9 @@ export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
         storyKey: adding ? 'add100' : 'subtract100',
         params: { a, b },
         answer: c,
-        look: 'lookOnesColumn',
+        look: adding ? 'lookOnesStayAdd' : 'lookOnesStaySubtract',
         planKey: adding ? 'planAddOnes' : 'planSubtractOnes',
+        planParams: { n: a, m: b },
         picture: bothNumbers(a, b, adding),
       },
       numbers,
@@ -160,8 +166,9 @@ export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
         storyKey: 'add100',
         params: { a: b, b: a },
         answer: c,
-        look: 'lookOnesColumn',
+        look: 'lookOnesStayAdd',
         planKey: 'planAddOnes',
+        planParams: { n: a, m: b },
         picture: bothNumbers(b, a, true),
       },
       numbers,
@@ -174,8 +181,8 @@ export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
           storyKey: 'addMissingSecond',
           params: { a, c },
           answer: b,
-          look: 'lookMissingPart',
-          planKey: 'planCountUpOnes',
+          look: 'lookMissingOnes',
+          planKey: 'planMissingAddOnes',
           planParams: { a, c },
           picture: bundlesOf(a),
         }
@@ -183,8 +190,8 @@ export const twoDigitOneDigit: Grade1Generator = (rng, tier) => {
           storyKey: 'subtractMissing',
           params: { a, c },
           answer: b,
-          look: 'lookMissingPart',
-          planKey: 'planStepsBetweenOnes',
+          look: 'lookMissingOnes',
+          planKey: 'planMissingSubtractOnes',
           planParams: { a, c },
           picture: bundlesOf(a),
         },

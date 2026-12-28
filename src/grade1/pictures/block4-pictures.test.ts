@@ -29,6 +29,10 @@ class FakeSvgElement {
     this.children.push(...nodes);
   }
 
+  get firstElementChild(): FakeSvgElement | undefined {
+    return this.children[0];
+  }
+
   replaceChildren(...nodes: FakeSvgElement[]): void {
     this.children.length = 0;
     this.children.push(...nodes);

@@ -25,6 +25,11 @@ import './grade1-bundles.css';
 
 /** The air between the first group and the second. */
 const GROUP_GAP = 40;
+/** The most columns that still leave a bundle a finger wide. */
+const MOST_COLUMNS = 5;
+
+/** A group that joins another stands in two rows of its own, so it is seen as one group. */
+const groupColumns = (count: number): number => Math.ceil(count / 2);
 
 export const drawBundlesTwoGroups: DrawGrade1Picture<BundlesScene> = (scene) => {
   const second = scene.second as NonNullable<BundlesScene['second']>;
@@ -34,9 +39,40 @@ export const drawBundlesTwoGroups: DrawGrade1Picture<BundlesScene> = (scene) => 
   // part gone faded inside it, so no column ever passes nine.
   const bundles = gone ? scene.tens : scene.tens + second.tens;
   const loose = gone ? scene.ones : scene.ones + second.ones;
-  const bundleRows = Math.max(1, Math.ceil(bundles / perRow));
-  const looseRows = Math.ceil(loose / perRow);
-  const columns = Math.max(Math.min(bundles, perRow), Math.min(loose, perRow), 1);
+  const rowsOf = (first: number, more: number): number =>
+    gone ? Math.ceil(first / perRow) : Math.min(2, Math.max(first, more));
+  const bundleRows = Math.max(1, rowsOf(scene.tens, second.tens));
+  const looseRows = rowsOf(scene.ones, second.ones);
+  // Joining: the second group starts right of the first; both lines at the same place where
+  // that fits, otherwise each line at its own.
+  const wide = {
+    first: Math.max(groupColumns(scene.tens), groupColumns(scene.ones)),
+    second: Math.max(groupColumns(second.tens), groupColumns(second.ones)),
+  };
+  const together = wide.first + wide.second <= MOST_COLUMNS;
+  const startOf = (firstCount: number): number =>
+    together ? wide.first : groupColumns(firstCount);
+  const placeOf = (i: number, firstCount: number, secondCount: number) => {
+    if (gone) return { column: i % perRow, row: Math.floor(i / perRow), gap: 0 };
+    const ofSecond = i >= firstCount;
+    const k = ofSecond ? i - firstCount : i;
+    const across = groupColumns(ofSecond ? secondCount : firstCount);
+    const start = ofSecond ? startOf(firstCount) : 0;
+    return {
+      column: start + (k % across),
+      row: Math.floor(k / across),
+      gap: ofSecond && start > 0 ? GROUP_GAP : 0,
+    };
+  };
+  const joinedColumns = together
+    ? wide.first + wide.second
+    : Math.max(
+        groupColumns(scene.tens) + groupColumns(second.tens),
+        groupColumns(scene.ones) + groupColumns(second.ones),
+      );
+  const columns = gone
+    ? Math.max(Math.min(bundles, perRow), Math.min(loose, perRow), 1)
+    : Math.max(joinedColumns, 1);
   const width = Math.max(columns * PITCH - GAP + (gone ? 0 : GROUP_GAP), 220);
   const bundlesHeight = bundleRows * BUNDLE_H + (bundleRows - 1) * ROW_GAP;
   const looseHeight =
@@ -94,8 +130,9 @@ export const drawBundlesTwoGroups: DrawGrade1Picture<BundlesScene> = (scene) => 
 
   for (let i = 0; i < bundles; i++) {
     const ofSecond = gone ? i >= scene.tens - second.tens : i >= scene.tens;
-    const x = (i % perRow) * PITCH + (ofSecond && !gone ? GROUP_GAP : 0);
-    const y = Math.floor(i / perRow) * (BUNDLE_H + ROW_GAP);
+    const at = placeOf(i, scene.tens, second.tens);
+    const x = at.column * PITCH + at.gap;
+    const y = at.row * (BUNDLE_H + ROW_GAP);
     thing(
       bundleGroup(x, y),
       x + BUNDLE_W / 2,
@@ -108,8 +145,9 @@ export const drawBundlesTwoGroups: DrawGrade1Picture<BundlesScene> = (scene) => 
   const looseY = bundlesHeight + ROW_GAP;
   for (let i = 0; i < loose; i++) {
     const ofSecond = gone ? i >= scene.ones - second.ones : i >= scene.ones;
-    const centreX = (i % perRow) * PITCH + BUNDLE_W / 2 + (ofSecond && !gone ? GROUP_GAP : 0);
-    const top = looseY + Math.floor(i / perRow) * LOOSE_ROW;
+    const at = placeOf(i, scene.ones, second.ones);
+    const centreX = at.column * PITCH + BUNDLE_W / 2 + at.gap;
+    const top = looseY + at.row * LOOSE_ROW;
     thing(
       looseGroup(centreX, top),
       centreX,

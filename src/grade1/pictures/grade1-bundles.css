@@ -107,3 +107,13 @@
 .g1-gone--away {
   opacity: 0.14;
 }
+
+/* The digits of a grade-1 column sum stand a size larger than the old column
+   picture's: beside the bundles on a low phone they would otherwise fall
+   under a readable size, in the level and in the practice box alike. */
+:is(.level-layer, #dialog-content)
+  svg.dialog-scene--g1-column-sum
+  svg.dialog-scene--column-calc
+  .ds-label.ds-digit {
+  font-size: max(32px, min(var(--readable, 0px), 34px));
+}

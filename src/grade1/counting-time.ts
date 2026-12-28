@@ -28,7 +28,10 @@ export function thingsToTouch(scene: Grade1Scene): number {
       return scene.top + scene.bottom;
     case 'g1-bundles': {
       const first = scene.tens + scene.ones;
-      return scene.second?.way === 'join' ? first + scene.second.tens + scene.second.ones : first;
+      if (!scene.second) return first;
+      const second = scene.second.tens + scene.second.ones;
+      // Joining, both groups can be touched; gone, the faded part cannot.
+      return scene.second.way === 'join' ? first + second : first - second;
     }
     case 'g1-hundred-chart':
     case 'g1-number-card':

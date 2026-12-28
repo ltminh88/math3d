@@ -27,6 +27,7 @@ import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
 import './math1-two-step-and-pictures.css';
+import './math1-long-stories.css';
 
 function start(ctx: LevelContext): LevelSession {
   const cs = math1Strings(ctx.defineStrings);

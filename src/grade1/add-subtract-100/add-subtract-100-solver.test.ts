@@ -12,41 +12,87 @@ import { ADD_SUBTRACT_100_GENERATORS } from './add-subtract-100-generators';
 
 afterEach(() => setLanguage('vi'));
 
-/** The two hints of each form, whole sentences; {n} stands for a number in the story. */
+/** The two hints of each form, whole sentences; {x}, {y}, {z} the tens digits of
+ * a, b, c, {n} the known number, {m} the one-digit number. */
 const HINTS: Readonly<
   Record<string, { vi: readonly [string, string]; en: readonly [string, string] }>
 > = {
   roundAdd: {
-    vi: ['Mỗi số đều là mấy chục tròn.', 'Cộng hai số chục với nhau.'],
-    en: ['Each number is round tens.', 'Add the two tens together.'],
+    vi: ['Mỗi bó là một chục. Chạm từng bó để đếm nhé.', '{x} chục cộng {y} chục là mấy chục?'],
+    en: [
+      'Each bundle is one ten. Touch each one to count.',
+      '{x} tens and {y} tens: how many tens?',
+    ],
   },
   roundSubtract: {
-    vi: ['Mỗi số đều là mấy chục tròn.', 'Lấy số chục đầu trừ số chục sau.'],
-    en: ['Each number is round tens.', 'Take the second tens from the first.'],
+    vi: [
+      'Mỗi bó là một chục. Các bó mờ là phần bớt đi.',
+      '{x} chục bớt {y} chục thì còn mấy chục?',
+    ],
+    en: [
+      'Each bundle is one ten. The pale ones are taken away.',
+      '{x} tens take away {y} tens: how many tens are left?',
+    ],
   },
   roundMissingAdd: {
-    vi: ['Một phần còn thiếu nhé.', 'Đếm chục từ {n} tới {n} nhé.'],
-    en: ['One part is missing.', 'Count in tens from {n} to {n}.'],
+    vi: [
+      '{n} là {x} bó chục. Thêm mấy bó nữa thì được {z} bó?',
+      'Lấy {z} chục bớt đi {x} chục là ra phần còn thiếu.',
+    ],
+    en: [
+      '{n} is {x} tens. How many more tens make {z} tens?',
+      'Take {x} tens away from {z} tens to find the missing part.',
+    ],
   },
   roundMissingSubtract: {
-    vi: ['Một phần còn thiếu nhé.', 'Đếm chục từ {n} tới {n} nhé.'],
-    en: ['One part is missing.', 'Count in tens from {n} to {n}.'],
+    vi: [
+      '{a} là {x} bó chục. Bớt mấy bó thì còn {z} bó?',
+      'Lấy {x} chục bớt đi {z} chục là ra số phải tìm.',
+    ],
+    en: [
+      '{a} is {x} tens. How many tens go away to leave {z} tens?',
+      'Take {z} tens away from {x} tens to find the number.',
+    ],
   },
   onesAdd: {
-    vi: ['Nhìn cột đơn vị trước nhé.', 'Cộng hai số đơn vị với nhau.'],
-    en: ['Look at the ones column first.', 'Add the two ones together.'],
+    vi: [
+      'Số chục giữ nguyên, chỉ cộng số đơn vị thôi nhé.',
+      '{n} có mấy đơn vị? Thêm {m} nữa là mấy đơn vị?',
+    ],
+    en: [
+      'The tens stay the same. Just add the ones.',
+      'How many ones are in {n}? Add {m} to them.',
+    ],
   },
   onesSubtract: {
-    vi: ['Nhìn cột đơn vị trước nhé.', 'Lấy đơn vị của số trên trừ đơn vị của số dưới.'],
-    en: ['Look at the ones column first.', 'Take the bottom ones from the top ones.'],
+    vi: [
+      'Số chục giữ nguyên, chỉ trừ số đơn vị thôi nhé.',
+      '{n} có mấy đơn vị? Bớt {m} thì còn mấy đơn vị?',
+    ],
+    en: [
+      'The tens stay the same. Just take away ones.',
+      'How many ones are in {n}? Take {m} away from them.',
+    ],
   },
   onesMissingAdd: {
-    vi: ['Một phần còn thiếu nhé.', 'Đếm từ {n} tới {n} nhé.'],
-    en: ['One part is missing.', 'Count on from {n} to {n}.'],
+    vi: [
+      'Hai số có số chục bằng nhau, chỉ nhìn số đơn vị thôi nhé.',
+      'Số đơn vị của {a} thêm mấy thì được số đơn vị của {c}?',
+    ],
+    en: [
+      'The tens are the same, so look only at the ones.',
+      'How many more ones does {c} have than {a}?',
+    ],
   },
   onesMissingSubtract: {
-    vi: ['Một phần còn thiếu nhé.', 'Đếm từ {n} tới {n} nhé.'],
-    en: ['One part is missing.', 'Count from {n} up to {n}.'],
+    vi: [
+      'Hai số có số chục bằng nhau, chỉ nhìn số đơn vị thôi nhé.',
+      'Số đơn vị của {a} bớt mấy thì còn số đơn vị của {c}?',
+    ],
+    en: [
+      'The tens are the same, so look only at the ones.',
+      'How many fewer ones does {c} have than {a}?',
+    ],
   },
   columnOnes: {
     vi: [
@@ -59,41 +105,76 @@ const HINTS: Readonly<
     ],
   },
   columnTensAdd: {
-    vi: ['Nhìn cột chục nhé.', 'Rồi cộng hai số chục với nhau.'],
-    en: ['Look at the tens column.', 'Then add the two tens together.'],
+    vi: ['Nhìn cột chục nhé.', 'Cộng hai chữ số ở cột chục với nhau.'],
+    en: ['Look at the tens column.', 'Add the two digits in the tens column.'],
   },
   columnTensSubtract: {
-    vi: ['Nhìn cột chục nhé.', 'Rồi lấy chục của số trên trừ chục của số dưới.'],
-    en: ['Look at the tens column.', 'Then take the bottom tens from the top tens.'],
+    vi: ['Nhìn cột chục nhé.', 'Ở cột chục, lấy số trên trừ số dưới.'],
+    en: ['Look at the tens column.', 'In the tens column, take the bottom digit from the top one.'],
   },
   join: {
-    vi: ['Nhìn hai đoạn của sơ đồ nhé.', 'Gộp hai phần thì cộng hai số.'],
-    en: ['Look at the two parts of the bar.', 'Joining two parts means add the numbers.'],
+    vi: ['Nhìn hai đoạn của sơ đồ nhé.', 'Gộp hai phần lại thì cộng hai số.'],
+    en: [
+      'Look at the two parts of the bar.',
+      'Putting two parts together is plus: add the numbers.',
+    ],
   },
-  take: {
-    vi: ['Nhìn cả đoạn dài của sơ đồ nhé.', 'Bớt đi một phần thì lấy cả trừ phần bớt.'],
-    en: ['Look at the whole long bar.', 'Taking a part away means subtract it from the whole.'],
+  classGirls: {
+    vi: [
+      'Cả sơ đồ là số bạn của lớp. Một phần là số bạn nam.',
+      'Lấy số bạn của lớp trừ đi số bạn nam.',
+    ],
+    en: [
+      'The whole bar is the class. One part is the boys.',
+      'Take the number of boys away from the whole class.',
+    ],
+  },
+  oranges: {
+    vi: [
+      'Cả sơ đồ là số quả lúc đầu. Phần mờ là số quả đã hái.',
+      'Lấy số quả lúc đầu trừ đi số quả đã hái.',
+    ],
+    en: [
+      'The whole bar is all the oranges. The pale part is picked.',
+      'Take the picked oranges away from all the oranges.',
+    ],
+  },
+  pages: {
+    vi: [
+      'Cả sơ đồ là số trang của truyện. Phần mờ là số trang đã đọc.',
+      'Lấy số trang của truyện trừ đi số trang đã đọc.',
+    ],
+    en: [
+      'The whole bar is the book. The pale part is what I have read.',
+      'Take the pages I have read away from all the pages.',
+    ],
   },
   younger: {
-    vi: ['Nhìn hai thanh thẳng mép trái nhé.', 'Em kém chị mấy tuổi thì lấy tuổi chị trừ đi.'],
+    vi: [
+      'Thanh dài là tuổi chị, thanh ngắn là tuổi em.',
+      'Em kém chị mấy tuổi thì lấy tuổi chị trừ đi bấy nhiêu.',
+    ],
     en: [
-      'Look at the two bars, left edges together.',
-      'Younger by some years means take them from her age.',
+      'The long bar is my sister. The short bar is me.',
+      'Younger means fewer years: take them away from her age.',
     ],
   },
   older: {
-    vi: ['Nhìn hai thanh thẳng mép trái nhé.', 'Bố hơn mẹ mấy tuổi thì cộng thêm vào tuổi mẹ.'],
+    vi: [
+      'Thanh dài là tuổi bố, thanh ngắn là tuổi mẹ.',
+      'Bố hơn mẹ mấy tuổi thì lấy tuổi mẹ cộng thêm bấy nhiêu.',
+    ],
     en: [
-      'Look at the two bars, left edges together.',
-      'Older by some years means add them to her age.',
+      'The long bar is Dad. The short bar is Mum.',
+      'Older means more years: add them to her age.',
     ],
   },
   howMuchOlder: {
-    vi: ['Nhìn hai thanh thẳng mép trái nhé.', 'Hơn bao nhiêu là phần thanh dài hơn ra.'],
-    en: [
-      'Look at the two bars, left edges together.',
-      'How much older is the part the long bar sticks out.',
+    vi: [
+      'Thanh dài là tuổi mẹ, thanh ngắn là tuổi con.',
+      'Lấy tuổi mẹ trừ đi tuổi con là ra số tuổi hơn.',
     ],
+    en: ['The long bar is Mum. The short bar is me.', "Take my age away from Mum's age."],
   },
 };
 
@@ -103,13 +184,23 @@ function check(condition: boolean, what: string, item: Grade1Item): void {
   if (!condition) throw new Error(`${what}: ${JSON.stringify(item)}`);
 }
 
-function hintsAre(item: Grade1Item, form: string, step = 0): void {
+function hintsAre(
+  item: Grade1Item,
+  form: string,
+  step = 0,
+  numbers: Readonly<Record<string, number>> = {},
+): void {
   seen.add(form);
   for (const language of ['vi', 'en'] as const) {
     setLanguage(language);
-    const got = item.hints[step]?.map((hint) => renderGrade1Prompt(hint).replace(/\d+/g, '{n}'));
+    const got = item.hints[step]?.map((hint) => renderGrade1Prompt(hint));
+    const want = HINTS[form]?.[language].map((sentence) =>
+      sentence
+        .replace(/\{(\w+)\}/g, (whole, name: string) => String(numbers[name] ?? whole))
+        .replace(/\b1 tens\b/g, '1 ten'),
+    );
     check(
-      JSON.stringify(got) === JSON.stringify(HINTS[form]?.[language]),
+      JSON.stringify(got) === JSON.stringify(want),
       `hints of ${form} in ${language}: ${JSON.stringify(got)}`,
       item,
     );
@@ -207,7 +298,7 @@ function solveRoundTens(item: Grade1Item, tier: SkillTier): void {
     check(sum.result === null, 'tier 1 asks the result', item);
     bundlesShow(item, a, b, sum.op === '+' ? 'join' : 'gone');
     check(item.scene !== undefined && item.hintScene === undefined, 'picture from the start', item);
-    hintsAre(item, sum.op === '+' ? 'roundAdd' : 'roundSubtract');
+    hintsAre(item, sum.op === '+' ? 'roundAdd' : 'roundSubtract', 0, { x: a / 10, y: b / 10 });
     answerIs(item, c);
   } else {
     check(sum.result !== null, 'higher tiers hide one number', item);
@@ -215,7 +306,12 @@ function solveRoundTens(item: Grade1Item, tier: SkillTier): void {
     check(known !== null, 'one number is known', item);
     bundlesShow(item, known as number, null, 'join');
     check(item.hintScene !== undefined && item.scene === undefined, 'picture at the hint', item);
-    hintsAre(item, sum.op === '+' ? 'roundMissingAdd' : 'roundMissingSubtract');
+    hintsAre(item, sum.op === '+' ? 'roundMissingAdd' : 'roundMissingSubtract', 0, {
+      a,
+      n: known as number,
+      x: (known as number) / 10,
+      z: c / 10,
+    });
     answerIs(item, sum.left === null ? a : b);
   }
 }
@@ -231,7 +327,7 @@ function solveTwoDigitOneDigit(item: Grade1Item, tier: SkillTier): void {
   if (sum.result === null) {
     check(tier === 1 ? a === twoDigit : true, 'tier 1 stands the two-digit number first', item);
     bundlesShow(item, a, b, sum.op === '+' ? 'join' : 'gone');
-    hintsAre(item, sum.op === '+' ? 'onesAdd' : 'onesSubtract');
+    hintsAre(item, sum.op === '+' ? 'onesAdd' : 'onesSubtract', 0, { n: twoDigit, m: oneDigit });
     answerIs(item, c);
   } else {
     check(
@@ -240,7 +336,7 @@ function solveTwoDigitOneDigit(item: Grade1Item, tier: SkillTier): void {
       item,
     );
     bundlesShow(item, a, null, 'join');
-    hintsAre(item, sum.op === '+' ? 'onesMissingAdd' : 'onesMissingSubtract');
+    hintsAre(item, sum.op === '+' ? 'onesMissingAdd' : 'onesMissingSubtract', 0, { a, c });
     answerIs(item, b);
   }
   if (tier === 1) check(item.scene !== undefined, 'picture from the start', item);
@@ -299,7 +395,7 @@ const WORD_STORIES: readonly WordStory[] = [
     bar: (a, b) => barOf('join', a, b, 'total'),
   },
   {
-    form: 'take',
+    form: 'classGirls',
     vi: /^Lớp em có (\d+) bạn, trong đó có (\d+) bạn nam\. Có bao nhiêu bạn nữ\?$/,
     en: /^Our class has (\d+) children\. (\d+) are boys\. How many are girls\?$/,
     ranges: (a, b, answer) => a >= 24 && a <= 39 && b >= 10 && answer >= 10,
@@ -315,7 +411,7 @@ const WORD_STORIES: readonly WordStory[] = [
     bar: (a, b) => barOf('join', a, b, 'total'),
   },
   {
-    form: 'take',
+    form: 'oranges',
     vi: /^Cây cam có (\d+) quả, mẹ hái (\d+) quả\. Trên cây còn bao nhiêu quả\?$/,
     en: /^An orange tree has (\d+) oranges\. Mum picks (\d+)\. How many are left\?$/,
     ranges: (a, b, answer) => a >= 25 && a <= 98 && b >= 10 && b <= 40 && answer >= 10,
@@ -323,7 +419,7 @@ const WORD_STORIES: readonly WordStory[] = [
     bar: (a, b) => barOf('take', a - b, b, 'first'),
   },
   {
-    form: 'take',
+    form: 'pages',
     vi: /^Truyện có (\d+) trang, em đã đọc (\d+) trang\. Còn bao nhiêu trang\?$/,
     en: /^My book has (\d+) pages\. I have read (\d+)\. How many pages are left\?$/,
     ranges: (a, b, answer) => a >= 24 && a <= 96 && b >= 10 && answer >= 10,
@@ -352,7 +448,7 @@ const WORD_STORIES: readonly WordStory[] = [
     en: /^Mum is (\d+)\. Dad is (\d+) years? older\. How old is Dad\?$/,
     ranges: (a, b) => a >= 28 && a <= 45 && b >= 1 && b <= 6,
     answer: (a, b) => a + b,
-    bar: (a, b) => barOf('compare', a + b, a, 'second'),
+    bar: (a, b) => barOf('compare', a + b, a, 'first'),
   },
   {
     form: 'howMuchOlder',
@@ -363,6 +459,41 @@ const WORD_STORIES: readonly WordStory[] = [
     bar: (a, b) => barOf('compare', a, b, 'difference'),
   },
 ];
+
+/**
+ * The bar read against the story alone: the numbers printed on it are exactly the
+ * two numbers of the story, one '?' stands on the part asked for, and that part's
+ * value is the answer — so the answer is never printed on the picture.
+ */
+function barReadsFromStory(
+  item: Grade1Item,
+  picture: Grade1Item['scene'],
+  a: number,
+  b: number,
+  answer: number,
+): void {
+  check(picture?.kind === 'g1-two-part-bar', 'a bar picture', item);
+  if (picture?.kind !== 'g1-two-part-bar') return;
+  const bracket =
+    picture.mode === 'compare'
+      ? Math.abs(picture.first - picture.second)
+      : picture.first + picture.second;
+  const places = [
+    { which: 'first', value: picture.first },
+    { which: 'second', value: picture.second },
+    { which: picture.mode === 'compare' ? 'difference' : 'total', value: bracket },
+  ] as const;
+  const printed = places.filter((place) => place.which !== picture.unknown).map((p) => p.value);
+  const asked = places.filter((place) => place.which === picture.unknown);
+  check(asked.length === 1, 'one ? on the bar, on the part to find', item);
+  check(asked[0]?.value === answer, `the ? stands on ${answer}, the part asked for`, item);
+  check(
+    JSON.stringify([...printed].sort((x, y) => x - y)) ===
+      JSON.stringify([a, b].sort((x, y) => x - y)),
+    `the bar prints the story numbers ${a} and ${b}, never the answer ${answer}`,
+    item,
+  );
+}
 
 function solveWordProblem(item: Grade1Item, tier: SkillTier): void {
   setLanguage('vi');
@@ -397,6 +528,7 @@ function solveWordProblem(item: Grade1Item, tier: SkillTier): void {
     'the bar labels the story, ? on the part to find',
     item,
   );
+  barReadsFromStory(item, picture, a, b, answer);
   if (tier === 1) check(item.hintScene === undefined, 'bar from the start', item);
   else check(item.scene === undefined, 'bar at the second hint', item);
   hintsAre(item, story.form);

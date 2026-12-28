@@ -38,6 +38,21 @@ describe('the time counting takes', () => {
     }
   });
 
+  it('counts the bundles and sticks left to touch: joined both, gone only what stays', () => {
+    const bundles = (way: 'join' | 'gone') =>
+      ({
+        kind: 'g1-bundles',
+        tens: 4,
+        ones: 5,
+        second: { tens: 3, ones: 2, way },
+      }) as const;
+    // Joining: 45 and 32 are both there to touch, seven bundles and seven sticks.
+    expect(thingsToTouch(bundles('join'))).toBe(7 + 7);
+    // Gone: the faded 32 cannot be touched; only the one bundle and three sticks that stay can.
+    expect(thingsToTouch(bundles('gone'))).toBe(4 - 3 + (5 - 2));
+    expect(thingsToTouch({ kind: 'g1-bundles', tens: 4, ones: 5 })).toBe(9);
+  });
+
   it('is nothing for a question without a picture', () => {
     expect(countingMs(question())).toBe(0);
   });

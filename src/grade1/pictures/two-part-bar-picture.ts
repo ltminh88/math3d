@@ -17,14 +17,17 @@ const BAR_W = WIDTH - LEFT * 2;
 const label = (x: number, y: number, text: string, className = 'g1-bar__label') =>
   svgEl('text', { x, y, class: className }, text);
 
-function bracket(x1: number, x2: number, y: number, text: string): SVGGElement {
+/** A bracket over what lies below it, or under what lies above it, its number on the far side. */
+function bracket(x1: number, x2: number, y: number, side: 'over' | 'under', text: string) {
+  const away = side === 'over' ? -1 : 1;
+  const middle = (x1 + x2) / 2;
   const group = svgEl('g', { class: 'g1-bar__bracket' });
   group.append(
     svgEl('path', {
-      d: `M ${x1} ${y + 14} L ${x1} ${y} L ${(x1 + x2) / 2} ${y} L ${(x1 + x2) / 2} ${y - 10} L ${(x1 + x2) / 2} ${y} L ${x2} ${y} L ${x2} ${y + 14}`,
+      d: `M ${x1} ${y - away * 14} V ${y} H ${x2} V ${y - away * 14} M ${middle} ${y} V ${y + away * 10}`,
       class: 'g1-bar__bracket-line',
     }),
-    label((x1 + x2) / 2, y - 24, text, 'g1-bar__label g1-bar__label--bracket'),
+    label(middle, y + away * 32, text, 'g1-bar__label g1-bar__label--bracket'),
   );
   return group;
 }
@@ -41,8 +44,8 @@ export const drawTwoPartBar: DrawGrade1Picture<TwoPartBarScene> = (scene) => {
     const longest = Math.max(scene.first, scene.second);
     const widthOf = (value: number): number => (value / longest) * BAR_W;
     const bars = [
-      { which: 'first' as const, value: scene.first, y: 56 },
-      { which: 'second' as const, value: scene.second, y: 140 },
+      { which: 'first' as const, value: scene.first, y: 40 },
+      { which: 'second' as const, value: scene.second, y: 124 },
     ];
     for (const bar of bars) {
       const w = widthOf(bar.value);
@@ -63,7 +66,7 @@ export const drawTwoPartBar: DrawGrade1Picture<TwoPartBarScene> = (scene) => {
     const shorter = LEFT + widthOf(Math.min(scene.first, scene.second));
     const difference =
       scene.unknown === 'difference' ? '?' : String(Math.abs(scene.first - scene.second));
-    element.append(bracket(shorter, LEFT + BAR_W, 232, difference));
+    element.append(bracket(shorter, LEFT + BAR_W, 214, 'under', difference));
   } else {
     const total = scene.first + scene.second;
     const firstW = (scene.first / total) * BAR_W;
@@ -87,7 +90,7 @@ export const drawTwoPartBar: DrawGrade1Picture<TwoPartBarScene> = (scene) => {
         label(part.x + part.w / 2, y + 34, shown(part.which, part.value)),
       );
     element.append(
-      bracket(LEFT, LEFT + BAR_W, 72, scene.unknown === 'total' ? '?' : String(total)),
+      bracket(LEFT, LEFT + BAR_W, 72, 'over', scene.unknown === 'total' ? '?' : String(total)),
     );
   }
   return { element, hint: (rung) => hintClasses(element, rung) };
