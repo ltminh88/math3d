@@ -19,6 +19,8 @@ import { createVerdictButtons } from './verdict-buttons';
 export interface StepWidget {
   element: HTMLElement;
   destroy(): void;
+  /** The step is settled and this widget stays on the card showing the answer, buttons gone. */
+  settle?: () => void;
 }
 
 export interface StepWidgetHost {
@@ -80,11 +82,17 @@ export function createStepWidget(
     }, doc);
     return widget;
   }
-  if (step.kind === 'set-clock')
-    return createClockSetter(
+  if (step.kind === 'set-clock') {
+    const clock = createClockSetter(
       { snapMinutes: step.snapMinutes, onDone: (setting) => submit(setting) },
       doc,
     );
+    // Only the full-hours clock stays: its face at the right hour is the answer made visible.
+    // A clock with minutes is taken away as before.
+    return step.snapMinutes === 60
+      ? { ...clock, settle: () => clock.settle(step.h) }
+      : { element: clock.element, destroy: clock.destroy };
+  }
   if (step.kind === 'order') {
     const order = createTapOrderStep(
       step.tiles.map((t) => renderPrompt(t)),

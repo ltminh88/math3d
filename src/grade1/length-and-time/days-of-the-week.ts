@@ -58,13 +58,19 @@ const overTheWeekend = nextDoor.filter(({ day, away }) => inWeek(day + away) !==
 const QUESTIONS: Readonly<Record<SkillTier, readonly Asked[]>> = {
   1: [...nextDoor, ...between, ...yesterdayOrTomorrow],
   2: [...twoAway, ...daysUntil, ...inDays(2, 3), ...overTheWeekend],
-  3: [...twoAway, ...daysUntil, ...inDays(3, 7)],
+  3: [...twoAway, ...daysUntil, ...inDays(3, 6)],
 };
 
 /** The slips a child makes: the wrong way round, one day too few or too many, the day it was told. */
 function otherDays({ key, day, away }: Asked): readonly number[] {
   if (key === 'between') return [day - 1, day + 3];
-  if (key === 'inDays') return [day + away - 1, day + away + 1];
+  if (key === 'inDays') {
+    // Sometimes today itself, sometimes two days too few, stands beside the answer instead of
+    // one of its neighbours: the answer is not always the middle of three days in a row.
+    if ((day + away) % 3 === 1 && away !== 6) return [day, day + away + 1];
+    if ((day + away) % 3 === 2) return [day + away - 2, day + away + 1];
+    return [day + away - 1, day + away + 1];
+  }
   return Math.abs(away) === 1 ? [day, day - away] : [day + away / 2, day - away];
 }
 
@@ -92,6 +98,10 @@ function planFor({ key, day, away }: Asked): string {
   if (key === 'daysUntil') return 'planCountSteps';
   if (key === 'between') return 'planInTheMiddle';
   if (key === 'inDays') return 'planStepEachDay';
+  // Two days over the weekend wraps the row: the one-day sentence would land the child on the
+  // wrong button, so the way on from the other end is said out loud.
+  if (Math.abs(away) === 2 && (day + away > LAST || day + away < 0))
+    return away > 0 ? 'planTwoRightOverWeekend' : 'planTwoLeftOverWeekend';
   if (day + away > LAST) return 'planNewWeek';
   if (day + away < 0) return 'planWeekBefore';
   if (key === 'yesterdayOrTomorrow') return 'planLeftOrRight';

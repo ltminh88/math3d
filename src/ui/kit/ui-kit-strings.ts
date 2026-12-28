@@ -23,6 +23,7 @@ export const tk = defineStrings('uiKit', {
     clockMinuteMinus: 'Phút −',
     clockMinutePlus: 'Phút +',
     clockSet: 'Đồng hồ đang chỉ {time}',
+    clockTapFirst: 'Chạm vào số giờ trước nhé!',
   },
   en: {
     erase: 'Erase',
@@ -46,5 +47,6 @@ export const tk = defineStrings('uiKit', {
     clockMinuteMinus: 'Minute −',
     clockMinutePlus: 'Minute +',
     clockSet: 'The clock shows {time}',
+    clockTapFirst: 'Tap the hour number first!',
   },
 });

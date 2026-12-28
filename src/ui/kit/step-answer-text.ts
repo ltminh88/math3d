@@ -1,0 +1,24 @@
+// The right answer of a step as words, for the tick line a settled step leaves behind.
+import { formatNumber } from '../../numbers/numbers-format';
+import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
+import { digitalText } from '../../time/time-ranges';
+import { tk } from './ui-kit-strings';
+
+export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
+  if (step.kind === 'number') return formatNumber(step.answer);
+  if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');
+  if (step.kind === 'set-clock') return digitalText(step.h, step.m);
+  if (step.kind === 'order')
+    return step.answer.map((i) => renderPrompt(step.tiles[i] as PromptRef)).join(', ');
+  if (step.kind === 'match')
+    return step.pairs
+      .map(
+        (r, i) =>
+          `${renderPrompt(step.left[i] as PromptRef)} = ${renderPrompt(step.right[r]?.label as PromptRef)}`,
+      )
+      .join(', ');
+  return step.options
+    .filter((o) => o.correct)
+    .map((o) => renderPrompt(o.label))
+    .join(', ');
+};
