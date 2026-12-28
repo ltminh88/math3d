@@ -6,7 +6,7 @@
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
 import type { ContentAccess } from './content-access';
 import { FLUENCY_ORDER } from './curriculum-tables';
-import { FOCUS_MIN_POOL, planFocusDay } from './daily-focus-slots';
+import { FOCUS_MIN_POOL, focusDayPool, planFocusDay } from './daily-focus-slots';
 import { dailyIntervalDays, dayNumber } from './daily-intervals';
 import {
   bookGateOpen,
@@ -150,12 +150,8 @@ export function pickDailyItems({
   let picked: FactKey[];
   let spill: FactKey[];
   if (pool.filter(isFocusSkillKey).length >= FOCUS_MIN_POOL) {
-    const dueToday = new Set(due);
-    const wanted = pool.filter((k) => !isFocusSkillKey(k) || dueToday.has(k));
-    // Too few skills to fill the day without them: then every focus skill keeps its places.
-    const enough = pool.length >= DAILY_LENGTH;
     ({ picked, spill } = planFocusDay({
-      pool: enough ? wanted : pool,
+      pool: focusDayPool(pool, due, DAILY_LENGTH),
       due,
       notDue,
       mastered,

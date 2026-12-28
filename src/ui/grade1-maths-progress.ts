@@ -45,7 +45,7 @@ function openGrade1MathsProgress(): void {
 /** Empty for every child without grade-1 maths. */
 export function grade1MathsProgressButtonHtml(): string {
   if (!isShown()) return '';
-  return `<button id="grade1-maths-progress" class="secondary wide">${icon('star')} ${tg('title')}</button>`;
+  return `<button id="grade1-maths-progress" class="secondary wide">${icon('star')} ${tg('button')}</button>`;
 }
 
 export function wireGrade1MathsProgress(): void {

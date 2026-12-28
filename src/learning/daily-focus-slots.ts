@@ -1,6 +1,8 @@
 // Daily focus slots (boost, Phase 4A): the 9/4/2 daily mix when the pool holds at
-// least FOCUS_MIN_POOL focus skills — 9 focus (weakest first, ≤ 2 per skill,
-// add/sub interleaved with length) + 4 due review (any family) + 2 mastered.
+// least FOCUS_MIN_POOL focus skills — 9 focus places kept for focus skills that
+// are due (weakest first, ≤ 2 per skill, add/sub interleaved with length; a pool
+// too small to fill the day without the not-due focus skills keeps every focus
+// skill in its places) + 4 due review (any family) + 2 mastered.
 // The caller (daily-planner.ts) merges the result with its spill/English-cap tail.
 // A focus slot uses the skill's own key, so the item is generated at the skill's
 // ladder tier; a skill's second slot uses a bug-targeting format key (find-error /
@@ -28,6 +30,20 @@ export const MAX_ITEMS_PER_FOCUS_SKILL = 2;
 /** Bug-targeting formats for a labelled add/sub bug (both draw wrong values */
 /** from the bug catalogue). The pick is seeded, so the day stays deterministic. */
 const BUG_FORMAT_IDS: readonly string[] = ['add-sub-find-error', 'add-sub-true-false'];
+
+/**
+ * The skills the focus places are dealt from: one that is not due today keeps no place, unless
+ * the day has too few skills to fill without it.
+ */
+export function focusDayPool(
+  pool: readonly FactKey[],
+  due: readonly FactKey[],
+  dayLength: number,
+): readonly FactKey[] {
+  if (pool.length < dayLength) return pool;
+  const dueToday = new Set(due);
+  return pool.filter((k) => !isFocusSkillKey(k) || dueToday.has(k));
+}
 
 export interface PlanFocusDayInput {
   /** Shuffled, English-filtered pool (the planner's `pool`). */

@@ -28,7 +28,7 @@ test('the settings open the maths progress of the grade-1 child only', async ({
   await openAs(page, GRADE1_NAME);
   await page.evaluate(() => window.__game?.seedStageProgress('math1', [2, 1]));
   await openSettings(page);
-  await expect(page.locator(BUTTON)).toBeVisible();
+  await expect(page.locator(BUTTON)).toContainText('Tiến bộ Toán');
 
   for (const [width, height] of [
     [1194, 834],
@@ -52,7 +52,6 @@ test('the settings open the maths progress of the grade-1 child only', async ({
       expect(seen.sameRow, 'side by side with switch player').toBe(true);
       expect(seen.height).toBeGreaterThanOrEqual(44);
       if (width > 700 && height > 600) expect(seen.scrolls).toBeLessThanOrEqual(1);
-      await page.screenshot({ path: `/tmp/grade1-progress-settings-vi-${width}x${height}.png` });
     });
 
   await page.setViewportSize({ width: 1194, height: 834 });
@@ -62,7 +61,6 @@ test('the settings open the maths progress of the grade-1 child only', async ({
   await expect(page.locator('.g1-progress-row')).toHaveCount(1);
   await expect(page.locator('.g1-progress-row')).toContainText('Số đến 10');
   await expect(page.locator('.g1-progress-row')).toContainText('Đã qua 2/6 chặng');
-  await page.screenshot({ path: '/tmp/grade1-progress-vi-1194x834.png' });
 
   // The other child's settings stay as they were.
   await page.locator('#close-dialog').tap();
@@ -86,22 +84,11 @@ test('the settings open the maths progress of the grade-1 child only', async ({
   await openAs(english, GRADE1_NAME);
   await english.evaluate(() => window.__game?.seedStageProgress('math1', [2, 1]));
   await openSettings(english);
-  await expect(english.locator(BUTTON)).toContainText('Grade 1 maths');
-  for (const [width, height] of [
-    [1194, 834],
-    [834, 1194],
-    [412, 839],
-  ] as const) {
-    await english.setViewportSize({ width, height });
-    await english.screenshot({
-      path: `/tmp/grade1-progress-settings-en-${width}x${height}.png`,
-    });
-  }
+  await expect(english.locator(BUTTON)).toContainText('Maths progress');
   await english.setViewportSize({ width: 1194, height: 834 });
   await english.locator(BUTTON).tap();
   await waitDialogSettled(english);
   await expect(english.locator('.g1-progress-row')).toContainText('Numbers to 10');
   await expect(english.locator('.g1-progress-row')).toContainText('2 of 6 stages passed');
-  await english.screenshot({ path: '/tmp/grade1-progress-en-1194x834.png' });
   await context.close();
 });
