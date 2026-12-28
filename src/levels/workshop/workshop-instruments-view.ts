@@ -4,6 +4,7 @@
 // 100 °C boiling-water answer fits it while 1 °C ticks on a reading tube stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import { getLanguage } from '../../i18n/i18n';
+import { WEEKDAY_EN } from '../../i18n/weekday-names';
 import { formatNumber } from '../../numbers/numbers-format';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
@@ -17,9 +18,7 @@ type Of<K extends GeoScene['kind']> = Extract<GeoScene, { kind: K }>;
 const THERMOMETER_LABEL_EN: Readonly<Record<string, string>> = {
   Sáng: 'Morning',
   Tối: 'Evening',
-  'Thứ hai': 'Monday',
-  'Thứ ba': 'Tuesday',
-  'Thứ tư': 'Wednesday',
+  ...WEEKDAY_EN,
 };
 export function thermometerLabel(label: string): string {
   return getLanguage() === 'en' ? (THERMOMETER_LABEL_EN[label] ?? label) : label;

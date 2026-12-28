@@ -59,10 +59,7 @@
    left, pictures and the check button right) and the feedback beside
    the footer, so the item row keeps the height. */
 @media (max-width: 760px), (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px),
-  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (
-    orientation: landscape
-  ) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -139,10 +136,7 @@
 /* Phone landscape: the panel is only ~340 px tall, so the speakers go
    to the 44 px button floor and the pictures to 68 px. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px),
-  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (
-    orientation: landscape
-  ) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .english-panel--asking .english-np-line .english-np-line-speaker {
     width: 44px;
     min-width: 44px;
@@ -174,10 +168,7 @@
   }
 }
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px),
-  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (
-    orientation: landscape
-  ) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
   .english-panel--asking
     .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
     :is(.english-np-check, .english-np-status) {
@@ -243,36 +234,5 @@
     .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
     .english-np-lines {
     display: none;
-  }
-}
-
-/* A foldable opened out sideways: the iPad panel leaves less height than
-   the small-tablet panel, so the speakers, pictures and check shrink. */
-@media (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (
-    max-height: 675px
-  ) and (orientation: landscape) {
-  .level-layer .english-panel--asking .english-run .english-np-line .english-np-line-speaker {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-    font-size: 20px;
-  }
-  .level-layer .english-panel--asking .english-run .english-np-lines {
-    gap: 0;
-  }
-  .level-layer .english-panel--asking .english-run .english-np-pictures .english-np-picture,
-  .level-layer
-    .english-panel--asking
-    .english-run
-    .english-np-pictures[data-count="4"]
-    .english-np-picture {
-    align-self: start;
-    height: 52px;
-    min-height: 52px;
-    font-size: 36px;
-  }
-  .level-layer .english-panel--asking .english-run .english-widget .english-check.english-np-check {
-    min-height: 44px;
   }
 }

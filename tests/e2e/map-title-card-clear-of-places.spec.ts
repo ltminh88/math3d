@@ -98,11 +98,12 @@ for (const lang of ['vi', 'en'] as const)
         const y = height / 2 + (region.center[1] - view.cz) * view.scale;
         // The 26 px icon sits 10 px over the centre; the name pill under it (map-name-pill).
         const icon: Box = { x: x - 13, y: y - 23, width: 26, height: 26 };
+        // The pill stands at y + 8, but a Vietnamese accent reaches above it.
         const pill: Box = {
           x: x - (widths[i] ?? 0) / 2,
-          y: y + 8,
+          y: y + 4,
           width: widths[i] ?? 0,
-          height: 24,
+          height: 28,
         };
         if (overlaps(card, icon)) faults.push(`${seen}: the card covers ${region.id}`);
         if (overlaps(card, pill)) faults.push(`${seen}: the card covers the name of ${region.id}`);
@@ -121,5 +122,15 @@ for (const lang of ['vi', 'en'] as const)
       };
     });
     expect(phone).toEqual({ titlePx: '19px', guide: 'none' });
+    // A landscape phone 800 px wide is not a narrow iPad window: it keeps
+    // the card the phone sheet gives it, not the one-line card.
+    await page.setViewportSize({ width: 800, height: 360 });
+    await page.waitForTimeout(300);
+    const sideways = await page.evaluate(() => {
+      const head = document.querySelector('.map-head');
+      const title = head?.querySelector('h2');
+      return title ? getComputedStyle(title).fontSize : '';
+    });
+    expect(sideways).not.toBe('18px');
     expect(faults).toEqual([]);
   });
