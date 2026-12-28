@@ -1,0 +1,57 @@
+/* A long story over the number pad. While the bar of a word problem still waits as a hint, the story
+   stands in the picture's room; once the bar shows, it goes back to its own row. That row is as high
+   as the story from the start, so the number keys stay where they are. */
+@media (min-width: 701px) and (min-height: 521px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer .math1-panel:has(.dialog-scene--g1-two-part-bar)::after {
+    height: 86px;
+  }
+}
+@media (min-width: 701px) and (min-height: 841px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer .math1-panel:has(.dialog-scene--g1-two-part-bar)::after {
+    height: 106px;
+  }
+}
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 640px) and (
+    min-aspect-ratio: 43 / 50
+  ) {
+  .level-layer .math1-panel .kit-step-card[data-tale] > .kit-step-card__story {
+    font-size: 18px;
+  }
+}
+/* Phones held sideways. */
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.dialog-scene--g1-two-part-bar)::after {
+    grid-area: ask;
+    width: 0;
+    height: 66px;
+    content: "";
+  }
+}
+@media (max-height: 380px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel .kit-step-card[data-tale] > .kit-step-card__story {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .level-layer .math1-panel.math1-panel.math1-panel:has(.kit-step-card[data-tale]) {
+    --g1-key: 44px;
+    & .kit-pad {
+      gap: 5px;
+    }
+    & .kit-pad__display {
+      min-height: 30px;
+      font-size: 22px;
+    }
+  }
+}
+@media (max-height: 380px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.dialog-scene--g1-two-part-bar)::after {
+    height: 54px;
+  }
+}
+@media (min-height: 346px) and (max-height: 380px) and (max-width: 700px) and (
+    min-aspect-ratio: 21 / 20
+  ) {
+  .level-layer .math1-panel.math1-panel.math1-panel:has(.dialog-scene--g1-two-part-bar)::after {
+    height: 72px;
+  }
+}

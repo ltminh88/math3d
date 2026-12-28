@@ -25,6 +25,8 @@ export function columnSceneAfter(
   );
   // Addition asks "Có nhớ 1 không?" after a column's digit, so the band stays there until
   // that is answered; subtraction asks for the borrow first and moves on after the digit.
-  const column = scene.op === '+' ? carries.length : filled.length;
+  // An addition with no such question (grade 1, no column carries) moves with the digits.
+  const asksCarry = steps.some((step) => step.kind === 'choice');
+  const column = scene.op === '+' && asksCarry ? carries.length : filled.length;
   return { ...scene, filled, carries, focusCol: done < steps.length ? column : null };
 }

@@ -1,0 +1,40 @@
+/* The bar picture of a word problem: two parts, a bracket over the whole,
+   and the part to find standing out. */
+.g1-bar__part {
+  stroke-width: 4;
+}
+
+.g1-bar__part--first {
+  fill: #bfe3ff;
+  stroke: #457b9d;
+}
+
+.g1-bar__part--second {
+  fill: #ffe1a8;
+  stroke: #d96c33;
+}
+
+.g1-bar__part--taken {
+  opacity: 0.45;
+}
+
+.g1-bar__part--unknown {
+  fill: #fff3d6;
+  stroke-dasharray: 12 8;
+}
+
+.g1-bar__label {
+  font: 900 44px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.g1-bar__bracket-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
