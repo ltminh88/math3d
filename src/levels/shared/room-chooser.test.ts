@@ -41,6 +41,34 @@ describe('choosing the room between the cards', () => {
     expect(fresh).toEqual(best);
   });
 
+  it('keeps a side for each window size when the device turns with a hint open', () => {
+    const chooser = createRoomChooser();
+    const wide = edges(0, 0, 1000, 800);
+    const tall = edges(0, 0, 800, 1000);
+    // Wide, panel on the right: beside it. Turned tall, panel along the bottom: below it.
+    const first = chooser.choose(wide, [edges(620, 100, 988, 700)], SUBJECT, NO_RESERVED, true);
+    expect(sideOfRoom(first)).toBe('beside');
+    const turned = chooser.choose(tall, [edges(100, 620, 700, 988)], SUBJECT, NO_RESERVED, false);
+    expect(sideOfRoom(turned)).toBe('below');
+    // Back wide with the hint open, below is now a little bigger (48 against 40),
+    // but this size had chosen beside, so beside it stays.
+    const grownWide = [edges(400, 60, 988, 560)];
+    expect(sideOfRoom(roomBetweenCards(wide, grownWide, SUBJECT))).toBe('below');
+    const backWide = chooser.choose(wide, grownWide, SUBJECT, NO_RESERVED, false);
+    expect(sideOfRoom(backWide)).toBe('beside');
+    // Tall again, beside is now a little bigger (60 against 48), but that size
+    // had chosen below, so below it stays.
+    const grownTall = [edges(600, 80, 788, 760)];
+    expect(sideOfRoom(roomBetweenCards(tall, grownTall, SUBJECT))).toBe('beside');
+    const backTall = chooser.choose(tall, grownTall, SUBJECT, NO_RESERVED, false);
+    expect(sideOfRoom(backTall)).toBe('below');
+    // A new question forgets every size: the biggest room wins again at each.
+    const fresh = chooser.choose(wide, grownWide, SUBJECT, NO_RESERVED, true);
+    expect(sideOfRoom(fresh)).toBe('below');
+    const forgotten = chooser.choose(tall, grownTall, SUBJECT, NO_RESERVED, false);
+    expect(sideOfRoom(forgotten)).toBe('beside');
+  });
+
   it('scores a low wide strip by the forest camera, not by its raw height', () => {
     // 1080x810, panel right: beside it 680x810, under it a strip 1080x300. The strip's
     // raw height over the subject span flatters it; the camera gives far less there.

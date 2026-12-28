@@ -53,7 +53,7 @@ export function frameForest(
     resize(width, height) {
       size = { width, height };
       labels.setSize(width, height);
-      take(room(true));
+      take(room(false));
     },
   };
 }

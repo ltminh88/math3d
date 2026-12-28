@@ -140,8 +140,9 @@ function reservedIn(ui: HTMLElement): Margins {
 /**
  * Chooses the room for one question: a fresh choice takes the biggest picture, but while
  * the child answers, a panel growing with a hint keeps the side already chosen — unless
- * the other side is a third bigger again, or the chosen side has no room left. A turned
- * screen or a new question chooses fresh.
+ * the other side is a third bigger again, or the chosen side has no room left. Each
+ * window size keeps its own side, so turning the device and turning it back returns to
+ * the side that size had; only a new question chooses fresh.
  */
 export interface RoomChooser {
   choose(
@@ -154,16 +155,20 @@ export interface RoomChooser {
 }
 
 export function createRoomChooser(): RoomChooser {
-  let side: RoomSide | undefined;
+  /** The side taken for this question, for every window size it has been seen in. */
+  const sides = new Map<string, RoomSide>();
   return {
     choose(canvas, cards, subject, reserved, fresh) {
+      if (fresh) sides.clear();
+      const size = `${Math.round(canvas.right - canvas.left)}x${Math.round(canvas.bottom - canvas.top)}`;
+      const side = sides.get(size);
       const best = roomBetweenCards(canvas, cards, subject, reserved);
-      if (!fresh && side && sideOfRoom(best) !== side) {
+      if (side && sideOfRoom(best) !== side) {
         const kept = roomBetweenCards(canvas, cards, subject, reserved, side);
         const scoreOf = (room: Room): number => room.score ?? room.scale;
         if (kept.scale > 0 && scoreOf(best) < scoreOf(kept) * (4 / 3)) return kept;
       }
-      side = sideOfRoom(best);
+      sides.set(size, sideOfRoom(best));
       return best;
     },
   };

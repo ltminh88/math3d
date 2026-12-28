@@ -45,7 +45,7 @@ async function cardAndNames(page: Page): Promise<{ card: Box; lines: string[]; n
     if (!head) throw new Error('no map title card');
     const r = head.getBoundingClientRect();
     const lines = [...head.children]
-      .filter((el) => getComputedStyle(el).display !== 'none')
+      .filter((el) => el.getBoundingClientRect().height > 2)
       .map((el) => el.textContent?.trim() ?? '');
     const names = [...document.querySelectorAll('.map-region strong')].map(
       (el) => el.textContent?.trim() ?? '',

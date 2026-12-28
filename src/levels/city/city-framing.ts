@@ -11,8 +11,8 @@ const WHOLE_CANVAS: Room = { coverLeft: 0, coverTop: 0, coverRight: 0, coverBott
 
 export interface CityFraming {
   /**
-   * The subject, a card or the panel changed. A fresh frame (a new round, a turned
-   * screen) chooses its room anew; a panel growing with a hint keeps its side.
+   * The subject, a card or the panel changed. A fresh frame (a new round) chooses its
+   * room anew; a panel growing with a hint, or a turned screen, keeps its side.
    */
   frame(fresh?: boolean): void;
   resize(width: number, height: number): void;
@@ -49,7 +49,7 @@ export function frameCity(
     resize(width, height) {
       size = { width, height };
       labels.setSize(width, height);
-      frame();
+      frame(false);
     },
     setCard(card) {
       main = card;
