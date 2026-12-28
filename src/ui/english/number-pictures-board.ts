@@ -25,6 +25,7 @@ import {
 } from './english-widget-layout';
 import './number-pictures-board.css';
 import './number-pictures-board-compact.css';
+import './number-pictures-board-foldable.css';
 
 /** The cue names every number the board uses: "1, 2, 3" or "1, 2, 3, 4". */
 export function numberPicturesCue(count: number): string {

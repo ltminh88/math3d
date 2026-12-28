@@ -1,6 +1,7 @@
 // Forest level scene (own chunk): builds the clearing, the friends, fruit and HUD, wires the
 // shared input facade (drag + tap-select + keyboard) and the number pad to the round controller.
 import { Scene } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -162,6 +163,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: view.camera,
+    wantsRender: drawOnlyChanges(scene, view.camera),
     update(dt, time) {
       c.update(dt);
       table.update(dt, time);

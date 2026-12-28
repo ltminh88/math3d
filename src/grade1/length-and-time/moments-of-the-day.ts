@@ -1,5 +1,5 @@
-// What a child of six does in a day, each with the full hours at which it really happens. The words
-// stand in days-and-hours-strings.ts under the same name.
+// What a child of six does in a day, each with the full hours at which it really happens, and the
+// words for it in both languages, spread into the block's string table under the same name.
 export interface MomentOfTheDay {
   readonly doing: string;
   readonly hours: readonly number[];
@@ -30,3 +30,55 @@ export const MOMENTS: readonly MomentOfTheDay[] = [
   { doing: 'watchCartoon', hours: [5, 7, 10] },
   { doing: 'callGrandpa', hours: [7, 8] },
 ];
+
+export const MOMENT_WORDS_VI = {
+  wakeUp: 'thức dậy',
+  brushTeeth: 'đánh răng',
+  eatBreakfast: 'ăn sáng',
+  goToSchool: 'đi học',
+  playAtBreak: 'ra chơi',
+  eatLunch: 'ăn trưa',
+  takeNap: 'ngủ trưa',
+  leaveSchool: 'tan học',
+  rideBike: 'đạp xe',
+  goToPark: 'đi công viên',
+  haveBath: 'đi tắm',
+  eatDinner: 'ăn tối',
+  drawPicture: 'ngồi vẽ tranh',
+  hearStory: 'nghe kể chuyện',
+  goToBed: 'đi ngủ',
+  waterPlants: 'tưới cây',
+  helpInKitchen: 'nhặt rau giúp mẹ',
+  goToMarket: 'đi chợ với mẹ',
+  visitGrandma: 'sang nhà bà',
+  goSwimming: 'đi bơi',
+  feedCat: 'cho mèo ăn',
+  watchCartoon: 'xem hoạt hình',
+  callGrandpa: 'gọi điện cho ông',
+};
+
+export const MOMENT_WORDS_EN: Record<keyof typeof MOMENT_WORDS_VI, string> = {
+  wakeUp: 'wake up',
+  brushTeeth: 'brush her teeth',
+  eatBreakfast: 'eat breakfast',
+  goToSchool: 'go to school',
+  playAtBreak: 'play at break',
+  eatLunch: 'eat lunch',
+  takeNap: 'take a nap',
+  leaveSchool: 'go home from school',
+  rideBike: 'ride her bike',
+  goToPark: 'play in the park',
+  haveBath: 'have a bath',
+  eatDinner: 'eat dinner',
+  drawPicture: 'draw a picture',
+  hearStory: 'listen to a story',
+  goToBed: 'go to bed',
+  waterPlants: 'water the plants',
+  helpInKitchen: 'help Mum cook',
+  goToMarket: 'go to the market',
+  visitGrandma: 'visit Grandma',
+  goSwimming: 'go swimming',
+  feedCat: 'feed the cat',
+  watchCartoon: 'watch a cartoon',
+  callGrandpa: 'call Grandpa',
+};

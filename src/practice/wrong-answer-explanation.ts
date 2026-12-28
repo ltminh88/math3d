@@ -17,6 +17,7 @@ import { explainCarry } from './wrong-answer-carry';
 import { explainClock } from './wrong-answer-clock';
 import { explainData } from './wrong-answer-data';
 import { explainFraction } from './wrong-answer-fraction';
+import { explainFullHour } from './wrong-answer-full-hour';
 import { explainKilogram } from './wrong-answer-kilogram';
 import { LENGTH_BUG_EXPLAINERS } from './wrong-answer-length';
 import { explainMidpoint } from './wrong-answer-midpoint';
@@ -130,6 +131,7 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
   if (input.skillId === 'meas-area-count' || input.skillId === 'meas-area-equal')
     return explainArea(ctx);
   if (input.skillId === 'meas-kg-read') return explainKilogram(ctx);
+  if (input.skillId === 'g1-hours-on-the-clock') return explainFullHour(ctx);
   if (
     input.skillId === 'fraction-wp' ||
     input.skillId === 'fraction-of-set-number' ||

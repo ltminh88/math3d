@@ -1,13 +1,14 @@
 ---
 title: "Luyện tập tiếng Anh: gấp đôi số câu khác nhau"
 description: "Bé chơi lại một chặng thì gặp câu mới gấp đôi hôm nay; mỗi lượt vẫn dài như cũ. Đổi luật chọn câu và cho game nhớ lâu hơn trước, rồi chỉ viết thêm ở chỗ còn thiếu."
-status: in-progress
+status: done
 priority: P1
 effort: "2 PR mã + 4-5 PR nội dung"
 branch: main
 tags: [english, content, anti-repeat, cec, look, look-wb, look-ex]
 created: 2026-12-24
-updated: "2026-12-25T23:05:00+07:00"
+updated: "2026-12-28T09:46:19.125Z"
+closedAt: "2026-12-28T09:46:19.125Z"
 ---
 
 # Luyện tập tiếng Anh: gấp đôi số câu khác nhau
@@ -38,7 +39,7 @@ Từng chặng: [bảng đo](reports/measure-per-stage-2026-12-24.md); đo lại
 | 03 | [CEC: thêm từ và câu](phase-03-cec-words-and-sentences.md): muse-min; cần: 1 | done (25/12) |
 | 04 | [LOOK: gấp đôi câu mẫu và bài đọc](phase-04-look-sentences-and-texts.md): muse-88; cần: 1 | done (25/12) |
 | 05 | [Extra 6 chặng, Vở bài tập 4 chặng còn mỏng](phase-05-extra-thin-stages.md): muse-88; cần: 1 | done (25/12) |
-| 06 | [Đo lại, tài liệu, bản thử, bản chính](phase-06-measure-docs-and-release.md): reviewer; cần: 2–5 | in-progress |
+| 06 | [Đo lại, tài liệu, bản thử, bản chính](phase-06-measure-docs-and-release.md): reviewer; cần: 2–5 | done (28/12) |
 
 Phase 3, 4, 5 chạy song song: mỗi phase một nhóm tệp riêng. Cách viết câu theo
 `plans/261206-1000-question-bank-plus-50-percent/english-content-pr-recipe.md`.

@@ -83,12 +83,17 @@ export class GardenPatternRowView {
 
   update(dt: number, time: number): void {
     if (!this.group.visible) return;
+    let grows = false;
     for (let i = 0; i < POT_COUNT; i++) {
       const goal = this.target[i] as number;
       const now = this.size[i] as number;
-      if (now !== goal) this.size[i] = Math.min(goal, now + dt * GROW_RATE);
+      if (now === goal) continue;
+      grows = true;
+      this.size[i] = Math.min(goal, now + dt * GROW_RATE);
     }
-    this.writeBlooms(this.reducedMotion ? 0 : time);
+    // Without the swaying a row that is not growing stays as it is: writing it again would
+    // have the whole scene drawn again.
+    if (grows || !this.reducedMotion) this.writeBlooms(this.reducedMotion ? 0 : time);
   }
 
   private writeBlooms(time = 0): void {

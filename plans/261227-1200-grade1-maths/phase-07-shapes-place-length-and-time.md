@@ -26,7 +26,7 @@
 
 ## Implementation Steps
 1. Test đỏ: không nút nào vừa là hình vuông vừa là đáp án sai của "hình chữ nhật"; câu vị trí luôn có mốc và đúng một đáp án.
-2. Chặng 22–25 (muse-88), chặng 26, 27 (muse-min), chặng 28, 29 (reviewer).
+2. Chặng 22–25 (muse-sun), chặng 26, 27 (muse-88), chặng 28, 29 (reviewer).
 3. Đo, đọc câu, soát độc lập, xin phép lên trang thật như phase 5.
 
 ## Todo list
@@ -37,7 +37,7 @@
 - [x] Chặng 29: các ngày trong tuần
 - [x] Chặng 28: đọc giờ đúng, một và hai giờ trước, sau
 - [x] Chặng 28: câu chỉnh kim (chỉ giờ đúng: kim dài đứng ở số 12, bé chỉ dời kim ngắn)
-- [ ] Soát độc lập chặng 28, 29
+- [x] Soát độc lập chặng 28, 29
 - [ ] Đo, đọc câu, soát
 
 ## Success Criteria

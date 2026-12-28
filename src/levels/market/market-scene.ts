@@ -2,6 +2,7 @@
 // stage's family, weakest skill first) and wires answers, keys, the framing camera and the
 // celebration at the full basket.
 import { Scene } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -94,6 +95,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: view.camera,
+    wantsRender: drawOnlyChanges(scene, view.camera),
     update(dt, _time) {
       c.update(dt);
       view.update();

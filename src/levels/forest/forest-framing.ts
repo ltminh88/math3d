@@ -2,7 +2,7 @@
 // out in the scene, so it has to stay in sight on every screen: the cards are measured instead of
 // guessed, for a new round, a turned screen, and a panel that grows with a hint or a remark.
 import type { LevelContext } from '../shared/level-types';
-import { type Room, roomInLevel } from '../shared/room-between-cards';
+import { createRoomChooser, type Room, roomInLevel } from '../shared/room-between-cards';
 import type { ForestCamera } from './forest-camera';
 import type { ForestCountLabels } from './forest-count-labels';
 import type { ForestPanel } from './forest-panel';
@@ -25,10 +25,17 @@ export function frameForest(
   labels: ForestCountLabels,
 ): ForestFraming {
   let size = { width: 1, height: 1 };
+  const chooser = createRoomChooser();
 
-  const room = (): Room => {
+  const room = (fresh: boolean): Room => {
     if (panel.panel.hidden) return WHOLE_CANVAS;
-    const left = roomInLevel(ctx, [panel.panel, panel.guide, panel.progress], view.subject);
+    const left = roomInLevel(
+      ctx,
+      [panel.panel, panel.guide, panel.progress],
+      view.subject,
+      chooser,
+      fresh,
+    );
     return left.scale < BACKDROP_SCALE ? WHOLE_CANVAS : left;
   };
   const take = ({ coverLeft, coverTop, coverRight, coverBottom }: Room): void => {
@@ -36,17 +43,17 @@ export function frameForest(
     labels.place(view.camera);
   };
 
-  const grown = new ResizeObserver(() => take(room()));
+  const grown = new ResizeObserver(() => take(room(false)));
   grown.observe(panel.panel);
   grown.observe(panel.guide);
   ctx.disposer.onDispose(() => grown.disconnect());
 
   return {
-    frame: () => take(room()),
+    frame: () => take(room(true)),
     resize(width, height) {
       size = { width, height };
       labels.setSize(width, height);
-      take(room());
+      take(room(false));
     },
   };
 }

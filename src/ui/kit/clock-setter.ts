@@ -22,6 +22,7 @@ import {
   minuteHandAngle,
 } from '../../time/clock-setter';
 import { digitalText } from '../../time/time-ranges';
+import { createClockFace } from './clock-setter-face';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
 
@@ -33,9 +34,9 @@ export interface ClockSetterOptions {
 export interface ClockSetter {
   element: HTMLElement;
   destroy(): void;
+  /** The hour is settled: the face stays with both hands at it, the buttons go. */
+  settle(hour: number): void;
 }
-
-const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 
 export function createClockSetter(
   options: ClockSetterOptions,
@@ -43,6 +44,10 @@ export function createClockSetter(
 ): ClockSetter {
   let h = 12;
   let m = 0;
+  // On a full-hours clock the hands start at twelve, which is never the hour asked for: a
+  // "Xong" before a hand has been touched is no try at all, only a child who has not begun.
+  let touched = false;
+  let settled = false;
   const { snapMinutes } = options;
   const fullHours = snapMinutes === 60;
 
@@ -51,41 +56,13 @@ export function createClockSetter(
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('clockSetter'));
 
-  const face = doc.createElement('div');
-  face.className = 'kit-clock-setter__face';
-  face.setAttribute('role', 'img');
-  face.setAttribute('aria-label', tk('clockSetter'));
-  element.appendChild(face);
-
-  for (const hour of HOURS) {
-    const a = (hour * 30 * Math.PI) / 180;
-    const num = doc.createElement('span');
-    num.className = 'kit-clock-setter__num';
-    num.style.left = `${50 + 38 * Math.sin(a)}%`;
-    num.style.top = `${50 - 38 * Math.cos(a)}%`;
-    num.textContent = String(hour);
-    face.appendChild(num);
-  }
-
-  const makeHand = (kind: 'hour' | 'minute'): HTMLElement => {
-    const hand = doc.createElement('div');
-    hand.className = `kit-clock-setter__hand kit-clock-setter__hand--${kind}`;
-    const line = doc.createElement('div');
-    line.className = 'kit-clock-setter__hand-line';
-    hand.appendChild(line);
-    face.appendChild(hand);
-    return hand;
+  const { face, hourHand, minuteHand, readout, note } = createClockFace(fullHours, doc);
+  element.append(face, readout);
+  if (fullHours) element.appendChild(note);
+  const touch = (): void => {
+    touched = true;
+    note.hidden = true;
   };
-  const hourHand = makeHand('hour');
-  const minuteHand = makeHand('minute');
-  const dot = doc.createElement('div');
-  dot.className = 'kit-clock-setter__dot';
-  face.appendChild(dot);
-
-  const readout = doc.createElement('p');
-  readout.className = `kit-clock-setter__readout${fullHours ? ' kit-sr-only' : ''}`;
-  readout.setAttribute('aria-live', 'polite');
-  element.appendChild(readout);
 
   const controls = doc.createElement('div');
   controls.className = 'kit-clock-setter__controls';
@@ -98,10 +75,12 @@ export function createClockSetter(
   };
 
   const stepHour = (delta: number): void => {
+    touch();
     h = ((((h - 1 + delta) % 12) + 12) % 12) + 1;
     render();
   };
   const stepMinute = (delta: number): void => {
+    touch();
     m = (((m + delta * snapMinutes) % 60) + 60) % 60;
     render();
   };
@@ -119,7 +98,17 @@ export function createClockSetter(
   }
 
   const done = createUiButton(
-    { label: tk('ok'), variant: 'primary', onClick: () => options.onDone({ h, m }) },
+    {
+      label: tk('ok'),
+      variant: 'primary',
+      onClick: () => {
+        if (fullHours && !touched) {
+          note.hidden = false;
+          return;
+        }
+        options.onDone({ h, m });
+      },
+    },
     doc,
   );
   done.classList.add('kit-clock-setter__done');
@@ -145,12 +134,14 @@ export function createClockSetter(
   let dragging: 'hour' | 'minute' | null = null;
   let press: { dx: number; dy: number } | null = null;
   const applyAngle = (dx: number, dy: number): void => {
+    touch();
     if (dragging === 'hour') h = angleToHour(angleOf(dx, dy), m);
     else if (dragging === 'minute') m = angleToMinutes(angleOf(dx, dy), snapMinutes);
     else return;
     render();
   };
   face.addEventListener('pointerdown', (e: PointerEvent) => {
+    if (settled) return;
     e.preventDefault();
     const rect = face.getBoundingClientRect();
     press = {
@@ -173,8 +164,10 @@ export function createClockSetter(
     applyAngle(dx, dy);
   });
   face.addEventListener('pointerup', () => {
-    // No movement: a tap sets the minute hand to the tapped angle.
+    // No movement: a tap sets the minute hand to the tapped angle, or the short hand on a
+    // full-hours clock, whose long hand never leaves the twelve.
     if (press && !dragging) {
+      touch();
       const angle = angleOf(press.dx, press.dy);
       if (fullHours) h = angleToHour(angle);
       else m = angleToMinutes(angle, snapMinutes);
@@ -192,5 +185,15 @@ export function createClockSetter(
   return {
     element,
     destroy: () => element.remove(),
+    settle: (hour: number) => {
+      settled = true;
+      h = hour;
+      m = 0;
+      note.hidden = true;
+      controls.remove();
+      done.remove();
+      element.classList.add('kit-clock-setter--settled');
+      render();
+    },
   };
 }

@@ -54,6 +54,6 @@ Mỗi lượt 8 câu. Bậc 1 dành cho lần đầu, bậc 2 và 3 tự mở kh
 | 26. Dài hơn, ngắn hơn | Bút nào dài hơn? | hai, ba vật đặt thẳng mép | chọn |
 | 27. Đo bằng xăng-ti-mét | Bút chì dài mấy xăng-ti-mét? | thước có sẵn, chỉ số tròn, tối đa 15 cm | gõ |
 | 28. Giờ đúng | Đồng hồ chỉ mấy giờ? | mặt đồng hồ có sẵn, chỉ giờ đúng | gõ, chỉnh kim |
-| 29. Các ngày trong tuần | Hôm nay là thứ ba. Ngày mai là thứ mấy? | dải bảy ngày | chọn |
+| 29. Các ngày trong tuần | Hôm nay là thứ ba. Ngày mai là thứ mấy? | dải bảy ngày | chọn; câu "Mấy ngày nữa là …?" thì gõ |
 
 Trái, phải trong chặng 25 luôn tính theo phía bé nhìn vào màn hình, và câu hỏi nào cũng có một mốc để so.
