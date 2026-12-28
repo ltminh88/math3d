@@ -9,10 +9,11 @@ import { drawFlatShape } from './flat-shape-drawing';
 export function shapeInAButton(drawing: string): SVGSVGElement {
   const [formId = '', colour = '0'] = drawing.split(':');
   const face = svgEl('svg', {
-    viewBox: '0 0 120 120',
+    viewBox: '0 0 168 120',
     class: 'g1-shape-face',
     'aria-hidden': 'true',
   });
-  face.append(drawFlatShape(formById(formId), Number(colour)));
+  // Wider than tall, so the drawing stays a readable size on a short screen.
+  face.append(drawFlatShape(formById(formId), Number(colour), 24));
   return face;
 }

@@ -17,7 +17,7 @@
 .g1-shape-face {
   display: block;
   width: auto;
-  height: clamp(44px, 11vh, 96px);
+  height: clamp(45px, 11vh, 96px);
   max-width: 100%;
   pointer-events: none;
 }
