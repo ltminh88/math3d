@@ -46,13 +46,13 @@ ghi tên bài vào game. Chuyến 2 đi ngay sau chuyến 1 vì lớp học tớ
 ## Phases
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Nền: danh mục riêng, mục Toán, màn mới, nút loa, mã lưu](phase-01-foundation-and-math-tab.md): reviewer | in-progress |
-| 02 | [Hình đếm bằng cách chạm](phase-02-pictures-to-count-by-touch.md): muse-88; cần: 1 | pending |
-| 03 | [Khối 1: số đến 10](phase-03-numbers-to-ten.md): muse-88; cần: 1, 2 | pending |
-| 04 | [Khối 2: cộng, trừ trong 10](phase-04-add-and-subtract-within-ten.md): muse-min (từ 29/12); cần: 1, 2 | pending |
-| 05 | [Luyện tập hôm nay, đo, soát câu, lên trang thật](phase-05-daily-practice-measure-and-release.md): reviewer; cần: 3, 4 | pending |
-| 06 | [Khối 3 và 4: số đến 100](phase-06-numbers-and-sums-to-one-hundred.md): muse-88, muse-min; cần: 5 | pending |
-| 07 | [Khối 5 và 6: hình, vị trí, độ dài, thời gian](phase-07-shapes-place-length-and-time.md): muse-88, muse-min, reviewer (28, 29); cần: 5 | in-progress |
+| 01 | [Nền: danh mục riêng, mục Toán, màn mới, nút loa, mã lưu](phase-01-foundation-and-math-tab.md): reviewer; xong, còn chờ anh nghe thử giọng đọc trên iPad | in-progress |
+| 02 | [Hình đếm bằng cách chạm](phase-02-pictures-to-count-by-touch.md): muse-88; cần: 1 | done |
+| 03 | [Khối 1: số đến 10](phase-03-numbers-to-ten.md): muse-88; cần: 1, 2 | done |
+| 04 | [Khối 2: cộng, trừ trong 10](phase-04-add-and-subtract-within-ten.md): reviewer; cần: 1, 2 | done |
+| 05 | [Luyện tập hôm nay, đo, soát câu, lên trang thật](phase-05-daily-practice-measure-and-release.md): reviewer; cần: 3, 4 | in-progress |
+| 06 | [Khối 3 và 4: số đến 100](phase-06-numbers-and-sums-to-one-hundred.md): muse-88 (13–17 xong, đang làm 18–21); cần: 5 | in-progress |
+| 07 | [Khối 5 và 6: hình, vị trí, độ dài, thời gian](phase-07-shapes-place-length-and-time.md): muse-sun (22–25), muse-min (26, 27), reviewer (28, 29 xong); cần: 5 | in-progress |
 
 ## Thế nào là đạt
 - Bé chưa đọc trôi tự làm xong một lượt: câu nào cũng có hình hoặc phép tính ngắn, có loa. Câu hỏi tối đa 45 ký tự,
