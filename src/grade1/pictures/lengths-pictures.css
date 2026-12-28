@@ -1,0 +1,38 @@
+/* The length pictures of grade-1 maths: things lying level to compare, and things on a ruler to
+   measure. Their letters and numbers are drawn large in picture units, because the whole picture
+   is wide and comes out small on a phone held sideways. */
+.g1-length-object__part {
+  stroke: #5a4632;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.g1-lengths__start {
+  stroke: #5a4632;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.g1-lengths__letter {
+  font: 900 30px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Every right end marked alike, from the third hint on: where to look, never which one. */
+.g1-lengths__end {
+  stroke: #d96c33;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.g1-lengths--look .g1-lengths__start {
+  stroke: #d96c33;
+  stroke-width: 7;
+}
+
+.g1-lengths--plan .g1-lengths__end {
+  opacity: 1;
+}

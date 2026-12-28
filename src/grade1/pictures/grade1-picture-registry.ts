@@ -6,6 +6,7 @@ import { drawClockOnTheHour } from './clock-on-the-hour-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawHundredChart } from './hundred-chart';
+import { drawLengthsCompare } from './lengths-compare-picture';
 import { drawNumberCard } from './number-card';
 import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
@@ -26,6 +27,7 @@ const PICTURES: {
   'g1-hundred-chart': drawHundredChart,
   'g1-number-card': drawNumberCard,
   'g1-week-strip': drawWeekStrip,
+  'g1-lengths-compare': drawLengthsCompare,
   'g1-clock': drawClockOnTheHour,
 };
 

@@ -2,8 +2,10 @@
 import type { Grade1Generator } from '../grade1-item';
 import { daysOfTheWeek } from './days-of-the-week';
 import { hoursOnTheClock } from './hours-on-the-clock';
+import { longerShorter } from './longer-shorter';
 
 export const LENGTH_AND_TIME_GENERATORS: Readonly<Record<string, Grade1Generator>> = {
+  'g1-longer-shorter': longerShorter,
   'g1-hours-on-the-clock': hoursOnTheClock,
   'g1-days-of-the-week': daysOfTheWeek,
 };
