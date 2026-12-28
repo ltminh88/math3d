@@ -35,6 +35,7 @@ describe('an hour typed past twelve', () => {
   });
 
   it('leaves other wrong hours and other skills to the plain sentence', () => {
+    expect(explain(12)).toBeNull();
     expect(explain(2)).toBeNull();
     expect(explain(0)).toBeNull();
     expect(explain(13, 'add-sub-1000')).toBeNull();

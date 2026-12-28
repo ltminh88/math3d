@@ -218,6 +218,16 @@ describe('which way a hint sends the child', () => {
     expect(plan('yesterdayOrTomorrow')).toBe('planLeftOrRight');
     expect(plan('inDays')).toBe('planStepEachDay');
     expect(plan('daysUntil')).toBe('planCountSteps');
+    // The step-each-day sentence written out, both languages: each day steps right.
+    const step = find(dayItems, 'inDays').hints[0]?.[1] ?? { key: '' };
+    expect(renderGrade1Prompt(step)).toBe(
+      'Mỗi ngày là một bước sang phải. Hết tuần thì đi tiếp từ ô đầu.',
+    );
+    setLanguage('en');
+    expect(renderGrade1Prompt(step)).toBe(
+      'Each day is one step right. After the last box, go on from the first.',
+    );
+    setLanguage('vi');
   });
 
   it('moves the short hand on or back, once or twice, as the words say', () => {

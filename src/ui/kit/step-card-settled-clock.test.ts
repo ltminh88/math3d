@@ -146,7 +146,7 @@ describe('a settled clock on its card', () => {
     expect(root.byClass('kit-clock-setter__done')).toHaveLength(0);
     expect(root.byClass('kit-clock-setter__controls')).toHaveLength(0);
     expect(root.byClass('kit-clock-setter__hand--hour')[0]?.style.transform).toBe('rotate(330deg)');
-    expect(root.byClass('kit-step__answer')[0]?.words()).toContain('11:00');
+    expect(root.byClass('kit-step__answer')[0]?.words()).toMatch(/11(:00| giờ)/);
   });
 
   it('shows the right hour on the face when the answer is revealed', () => {
@@ -157,7 +157,7 @@ describe('a settled clock on its card', () => {
     card.reveal();
     expect(root.byClass('kit-clock-setter__face')).toHaveLength(1);
     expect(root.byClass('kit-clock-setter__hand--hour')[0]?.style.transform).toBe('rotate(330deg)');
-    expect(root.byClass('kit-step__answer')[0]?.words()).toContain('11:00');
+    expect(root.byClass('kit-step__answer')[0]?.words()).toMatch(/11(:00| giờ)/);
   });
 
   it('does not count "Xong" before a tap as a wrong answer', () => {

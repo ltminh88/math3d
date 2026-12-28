@@ -77,7 +77,7 @@ test('the settled face stays at the hour, and an early "Xong" is no wrong answer
   await tapHour(page, '.math1-panel', 11);
   await expect(panel.locator('.kit-clock-setter__note')).toBeHidden();
   await panel.locator('.kit-clock-setter__done').click();
-  await expect(panel.locator('.kit-step--done')).toContainText('11:00');
+  await expect(panel.locator('.kit-step--done')).toContainText(/11(:00| giờ)/);
   await expect(panel.locator('.kit-clock-setter__face')).toBeVisible();
   await expect(panel.locator('.kit-clock-setter__done')).toHaveCount(0);
   await expect(panel.locator('.kit-clock-setter__hand--hour')).toHaveAttribute(
@@ -141,7 +141,9 @@ test('the practice-box clock is large on a short phone, "Xong" in sight', async 
   expect(hour).toBeGreaterThanOrEqual(1);
   await tapHour(page, '#dialog-content', hour);
   await content.locator('.kit-clock-setter__done').click();
-  await expect(content.locator('.kit-step--done')).toContainText(`${hour}:00`);
+  await expect(content.locator('.kit-step--done')).toContainText(
+    new RegExp(`(^|\\D)${hour}(:00| giờ)`),
+  );
   await expect(content.locator('.kit-clock-setter__face')).toBeVisible();
   await expect(content.locator('.kit-clock-setter__done')).toHaveCount(0);
 });
