@@ -7,8 +7,8 @@
 // scroll either, except at 693x320, where up to 14 px of scroll is allowed rather than a
 // keypad lying over the hint button.
 import { type Page, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { LOW_PHONE_MEASURE_SOURCE, type LowPhoneRecord } from './grade1-low-phones-measure';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { sweepSkillLevelInPage } from './level-states-sweep-drive';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';

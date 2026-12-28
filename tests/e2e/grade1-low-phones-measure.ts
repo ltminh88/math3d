@@ -71,7 +71,11 @@ function lowPhoneExtrasInPage(level: string): LowPhoneExtras {
       // Words can spill out of their own box, and a box can hold empty room beside its
       // words; measure where the words are drawn. The hint line has a ground of its own,
       // so its whole box counts as well.
-      if (el.matches('.kit-step-card__story, .feedback, .hint-area, .kit-step__prompt, .kit-step__statement')) {
+      if (
+        el.matches(
+          '.kit-step-card__story, .feedback, .hint-area, .kit-step__prompt, .kit-step__statement',
+        )
+      ) {
         const range = document.createRange();
         range.selectNodeContents(el);
         const drawn = range.getBoundingClientRect();
