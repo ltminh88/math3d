@@ -7,7 +7,7 @@ effort: "8-9 PR, ba chuyến"
 branch: main
 tags: [math, grade1, two-profiles]
 created: 2026-12-27
-updated: "2026-12-27T21:31:42+07:00"
+updated: "2026-12-28T04:09:31+07:00"
 ---
 
 # Toán lớp 1 cho bé lớp 1
@@ -52,7 +52,7 @@ ghi tên bài vào game. Chuyến 2 đi ngay sau chuyến 1 vì lớp học tớ
 | 04 | [Khối 2: cộng, trừ trong 10](phase-04-add-and-subtract-within-ten.md): muse-min (từ 29/12); cần: 1, 2 | pending |
 | 05 | [Luyện tập hôm nay, đo, soát câu, lên trang thật](phase-05-daily-practice-measure-and-release.md): reviewer; cần: 3, 4 | pending |
 | 06 | [Khối 3 và 4: số đến 100](phase-06-numbers-and-sums-to-one-hundred.md): muse-88, muse-min; cần: 5 | pending |
-| 07 | [Khối 5 và 6: hình, vị trí, độ dài, thời gian](phase-07-shapes-place-length-and-time.md): muse-88, muse-min; cần: 5 | pending |
+| 07 | [Khối 5 và 6: hình, vị trí, độ dài, thời gian](phase-07-shapes-place-length-and-time.md): muse-88, muse-min, reviewer (28, 29); cần: 5 | in-progress |
 
 ## Thế nào là đạt
 - Bé chưa đọc trôi tự làm xong một lượt: câu nào cũng có hình hoặc phép tính ngắn, có loa. Câu hỏi tối đa 45 ký tự,

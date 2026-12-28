@@ -11,10 +11,13 @@
 // even when the two hands point the same way and overlap. A press without a drag is a
 // tap: it sets the MINUTE hand to the tapped angle (the hour hand is set by dragging its
 // tip or by the hour buttons), so the tap always means "put the minute hand here".
+// On a clock for full hours (snap 60) the long hand stays at 12 and every tap or drag moves
+// the short one; the time is not written below it, for reading the face is the task.
 import {
   angleToHour,
   angleToMinutes,
   type ClockSetting,
+  type ClockSnap,
   hourHandAngle,
   minuteHandAngle,
 } from '../../time/clock-setter';
@@ -23,7 +26,7 @@ import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
 
 export interface ClockSetterOptions {
-  readonly snapMinutes: 5 | 1;
+  readonly snapMinutes: ClockSnap;
   readonly onDone: (setting: ClockSetting) => void;
 }
 
@@ -41,9 +44,10 @@ export function createClockSetter(
   let h = 12;
   let m = 0;
   const { snapMinutes } = options;
+  const fullHours = snapMinutes === 60;
 
   const element = doc.createElement('div');
-  element.className = 'kit-clock-setter';
+  element.className = `kit-clock-setter${fullHours ? ' kit-clock-setter--full-hours' : ''}`;
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('clockSetter'));
 
@@ -79,7 +83,7 @@ export function createClockSetter(
   face.appendChild(dot);
 
   const readout = doc.createElement('p');
-  readout.className = 'kit-clock-setter__readout';
+  readout.className = `kit-clock-setter__readout${fullHours ? ' kit-sr-only' : ''}`;
   readout.setAttribute('aria-live', 'polite');
   element.appendChild(readout);
 
@@ -109,8 +113,10 @@ export function createClockSetter(
   };
   addStepButton(tk('clockHourMinus'), 'hour-minus', () => stepHour(-1));
   addStepButton(tk('clockHourPlus'), 'hour-plus', () => stepHour(1));
-  addStepButton(tk('clockMinuteMinus'), 'minute-minus', () => stepMinute(-1));
-  addStepButton(tk('clockMinutePlus'), 'minute-plus', () => stepMinute(1));
+  if (!fullHours) {
+    addStepButton(tk('clockMinuteMinus'), 'minute-minus', () => stepMinute(-1));
+    addStepButton(tk('clockMinutePlus'), 'minute-plus', () => stepMinute(1));
+  }
 
   const done = createUiButton(
     { label: tk('ok'), variant: 'primary', onClick: () => options.onDone({ h, m }) },
@@ -124,6 +130,7 @@ export function createClockSetter(
 
   /** The hand whose tip is nearer the point (dx, dy) from the centre. */
   const nearerHandAt = (dx: number, dy: number): 'hour' | 'minute' => {
+    if (fullHours) return 'hour';
     const tip = (angleDeg: number, len: number) => {
       const a = (angleDeg * Math.PI) / 180;
       return { x: len * Math.sin(a), y: -len * Math.cos(a) };
@@ -167,7 +174,11 @@ export function createClockSetter(
   });
   face.addEventListener('pointerup', () => {
     // No movement: a tap sets the minute hand to the tapped angle.
-    if (press && !dragging) m = angleToMinutes(angleOf(press.dx, press.dy), snapMinutes);
+    if (press && !dragging) {
+      const angle = angleOf(press.dx, press.dy);
+      if (fullHours) h = angleToHour(angle);
+      else m = angleToMinutes(angle, snapMinutes);
+    }
     press = null;
     dragging = null;
     render();

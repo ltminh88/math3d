@@ -18,6 +18,9 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-ten-frame':
     case 'g1-take-away':
       return scene.count;
+    case 'g1-week-strip':
+    case 'g1-clock':
+      return 0;
     case 'g1-two-groups':
       // Under the cloth there is nothing to touch; the visible group is what the child counts.
       return scene.mode === 'hidden' ? scene.first : scene.first + scene.second;

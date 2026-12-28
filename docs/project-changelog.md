@@ -1,5 +1,15 @@
 # Project changelog
 
+## 2026-12-28 — Two more stages of grade-1 maths: full hours and the days of the week (nothing to see yet)
+
+- Stage 28 shows a large clock on the full hour and asks what time it is, by itself or as a moment of
+  a child's day, later one or two hours before and after. Or the child sets the clock: the long hand
+  waits at 12 and a tap on a number brings the short one there. Stage 29 shows the seven days in a row,
+  Monday first as at school, and asks for tomorrow, yesterday, the day between two others, and how
+  many days there are still to wait.
+- The loudspeaker also reads the answers when they are words, so a child who cannot read yet knows
+  which button says "Thứ ba".
+
 ## 2026-12-28 — The ground for grade-1 maths (nothing to see yet)
 
 - Everything the stages of grade-1 maths will stand on is in the game, with one sample stage and the
