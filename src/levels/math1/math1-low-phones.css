@@ -1,0 +1,46 @@
+/* Low phones held sideways (740x360, 667x375, 852x393 and their kin): the whole card, picture,
+   story, loudspeaker, answers, hint and remark, stands in the height there is. The room comes
+   from the hint row, the story letters and the padding, never from a button: answers, keys and
+   the loudspeaker stay at least 44 px, and the answers keep their place when a hint comes. */
+@media (max-height: 400px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel {
+    --g1-letters: 18px;
+    --g1-answer: 54px;
+    --g1-key: 44px;
+    --g1-hint: 14px;
+    grid-template-rows: minmax(0, 1fr) min-content minmax(44px, auto);
+    row-gap: 4px;
+    padding: 8px 12px;
+
+    & > .numberfort-scene {
+      min-height: 0;
+    }
+    & > .numberfort-scene > svg {
+      max-height: 100%;
+    }
+    & .kit-step-card__story {
+      min-height: 0;
+      line-height: 1.25;
+    }
+    & .kit-step-card__steps {
+      min-height: 0;
+      align-self: start;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 6px;
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 26px;
+      font-size: 22px;
+    }
+    & > .numberfort-hint-button {
+      min-height: 44px;
+    }
+    & > .numberfort-next {
+      min-height: 44px;
+    }
+  }
+}

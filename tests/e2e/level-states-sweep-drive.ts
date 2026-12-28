@@ -28,11 +28,17 @@ export interface SweepMeasure {
   brokenAnswers: number;
   /** Buttons or words lying outside the picture frame that holds them. */
   escapedPictureParts: number;
+  /** Smallest side of the question loudspeaker, 0 when there is none. */
+  speaker?: number;
+  /** Top of the answers column, -1 when there is none. */
+  anchorTop?: number;
 }
 
 export interface SweepRecord extends SweepMeasure {
   label: string;
   state: string;
+  /** Answer kinds of the question, comma joined (number, choice, match, set-clock, ...). */
+  forms?: string;
 }
 
 export function measurePanelInPage(level: string): SweepMeasure {
@@ -59,6 +65,8 @@ export function measurePanelInPage(level: string): SweepMeasure {
     overlaps: 0,
     brokenAnswers: 0,
     escapedPictureParts: 0,
+    speaker: 0,
+    anchorTop: -1,
   };
   if (!panel) return empty;
   const visible = (el: Element): DOMRect | null => {
@@ -272,6 +280,16 @@ export function measurePanelInPage(level: string): SweepMeasure {
     overlaps,
     brokenAnswers,
     escapedPictureParts,
+    speaker: (() => {
+      const el = panel.querySelector('.kit-question-speaker');
+      const r = el ? visible(el) : null;
+      return r ? Math.round(Math.min(r.width, r.height)) : 0;
+    })(),
+    anchorTop: (() => {
+      const steps = panel.querySelector('.kit-step-card__steps');
+      const r = steps ? visible(steps) : null;
+      return r ? Math.round(r.top * 10) / 10 : -1;
+    })(),
   };
 }
 
@@ -373,10 +391,13 @@ export function sweepSkillLevelInPage(args: {
             ...measure(args.level),
             label,
             state: `present-error ${String(error).slice(0, 80)}`,
+            forms: '',
           });
           continue;
         }
-        const record = (state: string) => records.push({ ...measure(args.level), label, state });
+        const forms = steps.map((step) => step.kind).join(',');
+        const record = (state: string) =>
+          records.push({ ...measure(args.level), label, state, forms });
         // Valley rounds may open with a board action before the step card.
         const valley = (
           window as unknown as {
