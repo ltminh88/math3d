@@ -63,7 +63,8 @@ export const drawTwoGroups: DrawGrade1Picture<TwoGroupsScene> = (scene) => {
   const groupRows = (count: number): number =>
     scene.seed === undefined ? rowsOf(count) : Math.ceil((count + 1) / columnsOf(count));
   const rows = Math.max(groupRows(scene.first), hidden ? 2 : groupRows(scene.second));
-  const width = firstWidth + APART + secondWidth;
+  // The cloth stands clear of the drawing's right edge, or its border is cut off there.
+  const width = firstWidth + APART + secondWidth + (hidden ? 16 : 0);
   const height = rows * CELL;
   const strip = recountStrip(height);
   const element = pictureRoot(width, height + strip, scene.thing);

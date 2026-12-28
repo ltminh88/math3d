@@ -37,6 +37,8 @@
 
 .g1-bundle__number {
   font-size: 40px;
+  /* The number stands in the middle of its thing; a tap there is for the thing. */
+  pointer-events: none;
 }
 
 .g1-chart__cell {

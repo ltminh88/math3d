@@ -78,9 +78,20 @@
     & .kit-step--number:not(.kit-step--done) .kit-pad__display {
       min-height: 36px;
     }
-    & .kit-step--number:not(.kit-step--done) .kit-pad__key {
-      min-height: 44px;
-    }
+  }
+}
+
+/* The keys shrink to a finger's 44 px in a low frame, and in an upright frame only
+   up to 500 px wide: a wider upright frame (half an iPad) keeps the 52 px of a
+   one-step card. */
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20),
+  (max-width: 500px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .math1-panel
+    .kit-step-card[data-steps="2"]
+    .kit-step--number:not(.kit-step--done)
+    .kit-pad__key {
+    min-height: 44px;
   }
 }
 
@@ -139,7 +150,6 @@
 
 /* Pictures to count on the answer buttons: five in a row, then the rest. */
 .level-layer .math1-panel .kit-step-card[data-pictures] .kit-choices button {
-  white-space: pre-line;
   font-size: min(var(--g1-digits), 32px);
   line-height: 1.2;
 }
