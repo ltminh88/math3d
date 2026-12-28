@@ -161,6 +161,6 @@ test('the clock to set is large, and a tap on a number brings the short hand the
       );
     }
     await done.click();
-    await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('11:00');
+    await expect(page.locator('.math1-panel .kit-step--done'), size).toContainText('11 giờ');
   }
 });
