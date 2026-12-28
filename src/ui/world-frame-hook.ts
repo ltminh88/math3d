@@ -55,7 +55,7 @@ export function onWorldFrame(nearMilo: boolean, crossedBridge: boolean): void {
   byId('milo-label').classList.toggle('near', nearMilo);
   updateCurrentArea();
   if (gameState.frameCount % 6 === 0) {
-    drawMinimap();
+    drawMinimap(world.paused);
   }
   // Pushing keys/joystick into the river with the bridge done: VLM points at
   // the bridge, once per stuck episode. Tap-to-move reroutes instead.
