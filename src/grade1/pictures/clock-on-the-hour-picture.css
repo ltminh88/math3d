@@ -70,6 +70,21 @@
     height: 16px;
   }
 }
+/* The note that asks for a first tap, under the buttons; hidden until "Xong" comes too soon. */
+.kit-clock-setter__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+.kit-clock-setter__note[hidden] {
+  display: none;
+}
+/* Settled: the face stays at the right hour and no longer answers a finger. */
+.kit-clock-setter--settled {
+  pointer-events: none;
+}
+
 /* In the practice box on an upright phone: two buttons instead of four, "Xong" beside them. */
 @media (max-width: 700px) and (min-height: 521px) {
   #dialog-content .kit-clock-setter--full-hours {
@@ -114,10 +129,25 @@
     font-size: calc(var(--g1-letters) * 0.72);
   }
 }
+/* While the tap-first note stands under the face, the face gives it the room: the card
+   keeps its height on a phone instead of scrolling for one sentence. */
+.level-layer
+  .math1-panel
+  .kit-clock-setter:has(.kit-clock-setter__note:not([hidden]))
+  .kit-clock-setter__face {
+  width: calc(min(100%, var(--g1-face)) - 44px);
+}
 @media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
   .level-layer .math1-panel:has(.kit-clock-setter) {
     --g1-face: clamp(170px, calc(100dvh - 455px), 310px);
     --g1-set: 48px;
+  }
+}
+/* A tablet window 501-700 px wide, split screen included, is still a tablet: its buttons keep
+   the 56 px a finger aims at there, as on the whole screen. */
+@media (min-width: 501px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.kit-clock-setter) {
+    --g1-set: 56px;
   }
 }
 /* Wider than high, and in windows about as wide as high: the clock has the right side to itself,

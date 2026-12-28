@@ -1,7 +1,6 @@
 import './step-kit.css';
 import './step-without-words.css';
 import './wrong-picks.css';
-import { formatNumber } from '../../numbers/numbers-format';
 import {
   isStepAnswerCorrect,
   playableSteps,
@@ -9,11 +8,11 @@ import {
 } from '../../reasoning/reasoning-step-answers';
 import { renderPrompt as renderReasoningPrompt } from '../../reasoning/reasoning-strings';
 import type { PromptRef, ReasoningItem, ReasoningStep } from '../../reasoning/reasoning-types';
-import { digitalText } from '../../time/time-ranges';
 import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
 import { pressedPlace, restAfterStepChange } from './next-step-rests';
 import { fillNextBlank } from './pattern-story-blanks';
+import { answerText } from './step-answer-text';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -42,25 +41,6 @@ export interface StepCard {
   reveal(): void;
   destroy(): void;
 }
-
-const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
-  if (step.kind === 'number') return formatNumber(step.answer);
-  if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');
-  if (step.kind === 'set-clock') return digitalText(step.h, step.m);
-  if (step.kind === 'order')
-    return step.answer.map((i) => renderPrompt(step.tiles[i] as PromptRef)).join(', ');
-  if (step.kind === 'match')
-    return step.pairs
-      .map(
-        (r, i) =>
-          `${renderPrompt(step.left[i] as PromptRef)} = ${renderPrompt(step.right[r]?.label as PromptRef)}`,
-      )
-      .join(', ');
-  return step.options
-    .filter((o) => o.correct)
-    .map((o) => renderPrompt(o.label))
-    .join(', ');
-};
 
 /**
  * A reasoning item as a story plus a chain of steps; only the current step takes input. Every
@@ -101,7 +81,9 @@ export function createStepCard(
     if (index >= steps.length) return;
     const step = steps[index] as ReasoningStep;
     const row = list.lastElementChild as HTMLElement;
-    widget?.destroy();
+    // A settling widget stays showing the answer; the rest are taken away.
+    if (widget?.settle) widget.settle();
+    else widget?.destroy();
     widget = null;
     row.classList.add('kit-step--done');
     const done = doc.createElement('span');
