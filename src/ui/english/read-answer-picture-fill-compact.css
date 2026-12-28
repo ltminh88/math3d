@@ -106,7 +106,9 @@
    both columns. */
 @media (max-height: 520px) and (max-width: 1000px),
   (max-height: 601px) and (min-width: 701px) and (max-width: 1100px),
-  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (orientation: landscape) {
+  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (
+    orientation: landscape
+  ) {
   .english-panel--asking
     .english-widget:is([data-kind="read-and-answer"], [data-kind="fill-pattern"]) {
     display: grid;
