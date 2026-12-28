@@ -26,7 +26,7 @@
 
 ## Implementation Steps
 1. Test đỏ: không nút nào vừa là hình vuông vừa là đáp án sai của "hình chữ nhật"; câu vị trí luôn có mốc và đúng một đáp án.
-2. Chặng 22–25 (muse-sun), chặng 26, 27 (muse-min), chặng 28, 29 (reviewer).
+2. Chặng 22–25 (muse-sun), chặng 26, 27 (muse-88), chặng 28, 29 (reviewer).
 3. Đo, đọc câu, soát độc lập, xin phép lên trang thật như phase 5.
 
 ## Todo list
