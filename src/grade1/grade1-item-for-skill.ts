@@ -1,6 +1,7 @@
 // One question of a grade-1 skill.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { ADD_SUBTRACT_100_GENERATORS } from './add-subtract-100/add-subtract-100-generators';
 import type { Grade1Generator, Grade1Item } from './grade1-item';
 import { LENGTH_AND_TIME_GENERATORS } from './length-and-time/length-and-time-generators';
 import { NUMBERS_TO_TEN_GENERATORS } from './numbers-to-ten/numbers-to-ten-generators';
@@ -11,6 +12,7 @@ const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
   ...NUMBERS_TO_TEN_GENERATORS,
   ...WITHIN_TEN_GENERATORS,
   ...TO_ONE_HUNDRED_GENERATORS,
+  ...ADD_SUBTRACT_100_GENERATORS,
   ...LENGTH_AND_TIME_GENERATORS,
 };
 
