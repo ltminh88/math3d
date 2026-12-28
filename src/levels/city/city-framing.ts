@@ -2,7 +2,7 @@
 // cards are measured instead of guessed, for a new round, a turned screen, and a panel that grows
 // with a hint or a remark.
 import type { LevelContext } from '../shared/level-types';
-import { type Room, roomInLevel } from '../shared/room-between-cards';
+import { createRoomChooser, type Room, roomInLevel } from '../shared/room-between-cards';
 import type { CityCamera } from './city-camera';
 import type { CityLabels } from './city-labels';
 import type { CityPanel } from './city-panel';
@@ -25,17 +25,18 @@ export function frameCity(
 ): CityFraming {
   let size = { width: 1, height: 1 };
   let main: HTMLElement = panel.panel;
+  const chooser = createRoomChooser();
 
-  const frame = (): void => {
+  const frame = (fresh = true): void => {
     const room = main.hidden
       ? WHOLE_CANVAS
-      : roomInLevel(ctx, [main, panel.guide, panel.progress], view.subject);
+      : roomInLevel(ctx, [main, panel.guide, panel.progress], view.subject, chooser, fresh);
     const { coverLeft, coverTop, coverRight, coverBottom } = room;
     view.setArea({ ...size, coverLeft, coverTop, coverRight, coverBottom });
     labels.place(view.camera);
   };
 
-  const grown = new ResizeObserver(frame);
+  const grown = new ResizeObserver(() => frame(false));
   grown.observe(panel.panel);
   grown.observe(panel.guide);
   ctx.disposer.onDispose(() => grown.disconnect());
@@ -50,7 +51,7 @@ export function frameCity(
     setCard(card) {
       main = card;
       // It pops in scaled, so it is measured again when it has its size.
-      card.addEventListener('animationend', frame, { once: true });
+      card.addEventListener('animationend', () => frame(), { once: true });
       frame();
     },
   };

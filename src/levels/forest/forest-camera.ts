@@ -87,9 +87,28 @@ export class ForestCamera {
     this.setZoomFactor(1);
   }
 
-  /** What has to fit into the free area. */
+  /** What has to fit into the free area, and what one unit truly gets in a room: the
+   *  same fit `apply` makes, chips, air and pitch included. */
   get subject(): Subject {
-    return { width: 2 * this.halfWidth, height: SPAN };
+    const halfWidth = this.halfWidth;
+    return {
+      width: 2 * halfWidth,
+      height: SPAN,
+      scaleIn: (roomWidth, roomHeight, canvas) => {
+        const w = Math.max(1, canvas.right - canvas.left);
+        const h = Math.max(1, canvas.bottom - canvas.top);
+        const freeW = Math.max(w * 0.35, roomWidth);
+        const freeH = Math.max(LEAST_HEIGHT, (roomHeight - CHIP_PX) * (1 - AIR_BELOW));
+        const pitch = pitchFor(freeH);
+        const fitWidth = (halfWidth * h) / (TAN_HALF * freeW);
+        let distance = Math.max(MIN_DISTANCE, fitWidth);
+        for (let i = 0; i < 4; i++) {
+          const span = above(HEADS, pitch, distance) - above(MAT_FRONT, pitch, distance);
+          distance = Math.max(MIN_DISTANCE, fitWidth, (span * h) / (2 * TAN_HALF * freeH));
+        }
+        return h / (2 * TAN_HALF * distance);
+      },
+    };
   }
 
   /** Half-width (world units) the current round needs on screen. */

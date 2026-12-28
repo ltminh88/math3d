@@ -36,7 +36,16 @@ export interface Subject {
   readonly width: number;
   readonly height: number;
   readonly labels?: Margins;
+  /** CSS px one world unit truly gets in a room of this size on this canvas, when the
+   *  camera's own fit (labels, pitch) makes `min(width, height)` a lie. */
+  readonly scaleIn?: (roomWidth: number, roomHeight: number, canvas: Edges) => number;
 }
+
+/** Which side of the cards the room lies on: beside them, or below/above them. */
+export type RoomSide = 'beside' | 'below';
+
+export const sideOfRoom = (room: Room): RoomSide =>
+  room.coverLeft + room.coverRight >= room.coverTop + room.coverBottom ? 'beside' : 'below';
 
 const reachesInto = (card: Edges, room: Edges): boolean =>
   card.left < room.right &&
@@ -53,6 +62,7 @@ export function roomBetweenCards(
   cards: readonly Edges[],
   subject: Subject,
   reserved: Margins = NO_MARGINS,
+  onlySide?: RoomSide,
 ): Room {
   const { labels = NO_MARGINS } = subject;
   const open: Edges = {
@@ -68,11 +78,24 @@ export function roomBetweenCards(
     const width = room.right - room.left - labels.left - labels.right;
     const height = room.bottom - room.top - labels.top - labels.bottom;
     if (width <= 0 || height <= 0) return;
-    const scale = Math.min(width / subject.width, height / subject.height);
+    const scale = subject.scaleIn
+      ? subject.scaleIn(room.right - room.left, room.bottom - room.top, canvas)
+      : Math.min(width / subject.width, height / subject.height);
     const area = width * height;
     if (scale * SAME_SIZE < bestScale || (scale < bestScale * SAME_SIZE && area <= bestArea))
       return;
     if (cards.some((card) => reachesInto(card, room))) return;
+    if (
+      onlySide &&
+      sideOfRoom({
+        coverLeft: room.left - canvas.left,
+        coverTop: room.top - canvas.top,
+        coverRight: canvas.right - room.right,
+        coverBottom: canvas.bottom - room.bottom,
+        scale,
+      }) !== onlySide
+    )
+      return;
     best = room;
     bestScale = scale;
     bestArea = area;
@@ -104,14 +127,51 @@ function reservedIn(ui: HTMLElement): Margins {
   };
 }
 
+/**
+ * Chooses the room for one question: a fresh choice takes the biggest picture, but while
+ * the child answers, a panel growing with a hint keeps the side already chosen — unless
+ * the other side is a third bigger again, or the chosen side has no room left. A turned
+ * screen or a new question chooses fresh.
+ */
+export interface RoomChooser {
+  choose(
+    canvas: Edges,
+    cards: readonly Edges[],
+    subject: Subject,
+    reserved: Margins,
+    fresh: boolean,
+  ): Room;
+}
+
+export function createRoomChooser(): RoomChooser {
+  let side: RoomSide | undefined;
+  return {
+    choose(canvas, cards, subject, reserved, fresh) {
+      const best = roomBetweenCards(canvas, cards, subject, reserved);
+      if (!fresh && side && sideOfRoom(best) !== side) {
+        const kept = roomBetweenCards(canvas, cards, subject, reserved, side);
+        if (kept.scale > 0 && best.scale < kept.scale * (4 / 3)) return kept;
+      }
+      side = sideOfRoom(best);
+      return best;
+    },
+  };
+}
+
 /** The room beside `cards` and the two every level has: leave button and zoom group. */
 export function roomInLevel(
   { canvas, ui }: Pick<LevelContext, 'canvas' | 'ui'>,
   cards: readonly HTMLElement[],
   subject: Subject,
+  chooser?: RoomChooser,
+  fresh = true,
 ): Room {
   const boxes = [...cards, ...ui.querySelectorAll<HTMLElement>('.level-leave, .level-zoom')]
     .map((card) => card.getBoundingClientRect())
     .filter((box) => box.height > 0);
-  return roomBetweenCards(canvas.getBoundingClientRect(), boxes, subject, reservedIn(ui));
+  const frame = canvas.getBoundingClientRect();
+  const reserved = reservedIn(ui);
+  return chooser
+    ? chooser.choose(frame, boxes, subject, reserved, fresh)
+    : roomBetweenCards(frame, boxes, subject, reserved);
 }
