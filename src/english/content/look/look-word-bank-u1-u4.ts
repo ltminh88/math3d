@@ -2,12 +2,12 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
+import { SVG_FRIEND } from './look-friend-picture';
 import {
   SVG_BAT,
   SVG_BOARD,
   SVG_DESK,
   SVG_ERASER,
-  SVG_FRIEND,
   SVG_MARBLE,
   SVG_NURSE_CAP,
   SVG_PENCIL_CASE,

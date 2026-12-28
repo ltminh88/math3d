@@ -3,7 +3,6 @@
 // Unit 8 adds the action verbs the farm pattern drills (can/can't).
 import type { EnglishWord } from '../../english-types';
 import {
-  SVG_BANK,
   SVG_BED,
   SVG_FACE,
   SVG_SHOWER,
@@ -70,7 +69,7 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'park', gloss: 'công viên', picture: '🌳' },
   { word: 'hospital', gloss: 'bệnh viện', picture: '🏥' },
   { word: 'shop', gloss: 'cửa hàng', picture: '🏪' },
-  { word: 'bank', gloss: 'ngân hàng', picture: SVG_BANK },
+  { word: 'bank', gloss: 'ngân hàng', picture: '🏦' },
   { word: 'store', gloss: 'cửa hiệu', picture: '🏬' },
   { word: 'library', gloss: 'thư viện', picture: '📚' },
   { word: 'cinema', gloss: 'rạp chiếu phim', picture: '🎬' },

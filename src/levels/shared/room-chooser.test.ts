@@ -53,4 +53,35 @@ describe('choosing the room between the cards', () => {
     expect(room.scale).toBeGreaterThanOrEqual(beside.scale * 0.98);
     expect(sideOfRoom(room)).toBe('beside');
   });
+
+  it('keeps the clearing beside the panel across iPad and phone sizes, friends and pack', () => {
+    // The guide stands top-left, the panel on the right. A low strip under the panel
+    // must never win over the room beside it, however many friends stand in a row,
+    // and the room must stay above the backdrop threshold (scale 12).
+    const sizes: [number, number][] = [];
+    for (let width = 1000; width <= 1400; width += 100)
+      for (let height = 740; height <= 1060; height += 80) sizes.push([width, height]);
+    sizes.push([667, 375], [693, 320], [812, 325], [844, 390]);
+    for (const [width, height] of sizes)
+      for (let friends = 2; friends <= 9; friends++)
+        for (const pack of [false, true]) {
+          const view = new ForestCamera();
+          view.setExtent(pack ? 5.8 : Math.max(3.2, ((friends - 1) / 2) * 2.3 + 1.2));
+          const canvas = edges(0, 0, width, height);
+          const panelWidth = Math.min(388, Math.round(width * 0.48));
+          const cards = [
+            edges(12, 12, Math.min(320, width - panelWidth - 24), 90),
+            edges(width - panelWidth - 12, 90, width - 12, Math.min(510, height - 12)),
+          ];
+          const room = roomBetweenCards(canvas, cards, view.subject);
+          const beside = roomBetweenCards(canvas, cards, view.subject, NO_RESERVED, 'beside');
+          const where = `${width}x${height} friends=${friends} pack=${pack}`;
+          // The chosen room truly shows the clearing at least as large as beside
+          // the panel; on a phone held sideways it stays beside it.
+          expect(room.score ?? 0, where).toBeGreaterThanOrEqual((beside.score ?? 0) * 0.98);
+          if (height < 500) expect(sideOfRoom(room), where).toBe('beside');
+          expect(room.scale, where).toBeGreaterThanOrEqual(12);
+          expect(room.score, where).toBeGreaterThan(0);
+        }
+  });
 });

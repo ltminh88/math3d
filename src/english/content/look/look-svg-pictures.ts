@@ -204,30 +204,6 @@ export const SVG_FLIPPERS = svg(
     `%3Crect x='40' y='14' width='10' height='8' fill='%231e3a8a'/%3E`,
 );
 
-/** Two children holding hands (word `friend`): one face alone read as
- * `child`/`boy`/`girl`, never as a friend. DRAFT: reviewer to measure. */
-export const SVG_FRIEND = svg(
-  `%3Ccircle cx='22' cy='18' r='8' fill='%23f2c89b' stroke='%2392400e' stroke-width='2'/%3E` +
-    `%3Ccircle cx='42' cy='18' r='8' fill='%23c68642' stroke='%2378350f' stroke-width='2'/%3E` +
-    `%3Crect x='14' y='26' width='16' height='18' rx='4' fill='%233b82f6'/%3E` +
-    `%3Crect x='34' y='26' width='16' height='18' rx='4' fill='%23ef4444'/%3E` +
-    `%3Cpath d='M30 32 L34 32' stroke='%2392400e' stroke-width='4'/%3E` +
-    `%3Crect x='16' y='44' width='5' height='12' fill='%231e3a8a'/%3E` +
-    `%3Crect x='23' y='44' width='5' height='12' fill='%231e3a8a'/%3E` +
-    `%3Crect x='36' y='44' width='5' height='12' fill='%237f1d1d'/%3E` +
-    `%3Crect x='43' y='44' width='5' height='12' fill='%237f1d1d'/%3E`,
-);
-
-/** A bank: a plain building with a big gold coin (word `bank`), told
- * apart from the museum's columns and dinosaur. DRAFT. */
-export const SVG_BANK = svg(
-  `%3Crect x='12' y='24' width='40' height='30' fill='%23fde68a' stroke='%2392400e' stroke-width='2'/%3E` +
-    `%3Cpolygon points='8,24 56,24 32,12' fill='%2392400e'/%3E` +
-    `%3Ccircle cx='32' cy='38' r='10' fill='%23facc15' stroke='%23a16207' stroke-width='2'/%3E` +
-    `%3Cpath d='M32 31 L32 45 M28 35 Q32 32 36 35 Q36 39 32 39 Q28 39 28 43 Q32 46 36 43' fill='none' stroke='%23a16207' stroke-width='2'/%3E` +
-    `%3Crect x='8' y='54' width='48' height='4' fill='%2378716c'/%3E`,
-);
-
 /** Word → self-drawn SVG picture, for Look words with no good emoji. */
 export const LOOK_SVG_PICTURES: Readonly<Record<string, string>> = {
   eraser: SVG_ERASER,
@@ -253,6 +229,4 @@ export const LOOK_SVG_PICTURES: Readonly<Record<string, string>> = {
   tray: SVG_TRAY,
   snorkel: SVG_SNORKEL,
   flippers: SVG_FLIPPERS,
-  friend: SVG_FRIEND,
-  bank: SVG_BANK,
 };

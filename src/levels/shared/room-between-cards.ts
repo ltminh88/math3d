@@ -18,6 +18,12 @@ export interface Room {
   readonly coverBottom: number;
   /** CSS px that one world unit of the subject gets in it. */
   readonly scale: number;
+  /**
+   * What the camera truly gives a unit in it, when that differs from `scale`:
+   * rooms are compared by this, while `scale` keeps its plain meaning for the
+   * backdrop threshold. Absent when the subject has no `scaleIn`.
+   */
+  readonly score?: number;
 }
 
 /** CSS px on each side of something. */
@@ -73,16 +79,18 @@ export function roomBetweenCards(
   };
   let best = open;
   let bestScale = 0;
+  let bestScore = 0;
   let bestArea = 0;
   const consider = (room: Edges): void => {
     const width = room.right - room.left - labels.left - labels.right;
     const height = room.bottom - room.top - labels.top - labels.bottom;
     if (width <= 0 || height <= 0) return;
-    const scale = subject.scaleIn
+    const scale = Math.min(width / subject.width, height / subject.height);
+    const score = subject.scaleIn
       ? subject.scaleIn(room.right - room.left, room.bottom - room.top, canvas)
-      : Math.min(width / subject.width, height / subject.height);
+      : scale;
     const area = width * height;
-    if (scale * SAME_SIZE < bestScale || (scale < bestScale * SAME_SIZE && area <= bestArea))
+    if (score * SAME_SIZE < bestScore || (score < bestScore * SAME_SIZE && area <= bestArea))
       return;
     if (cards.some((card) => reachesInto(card, room))) return;
     if (
@@ -98,6 +106,7 @@ export function roomBetweenCards(
       return;
     best = room;
     bestScale = scale;
+    bestScore = score;
     bestArea = area;
   };
   for (const left of [open.left, ...cards.map((c) => c.right)])
@@ -111,6 +120,7 @@ export function roomBetweenCards(
     coverRight: canvas.right - best.right,
     coverBottom: canvas.bottom - best.bottom,
     scale: bestScale,
+    ...(subject.scaleIn ? { score: bestScore } : {}),
   };
 }
 
@@ -150,7 +160,8 @@ export function createRoomChooser(): RoomChooser {
       const best = roomBetweenCards(canvas, cards, subject, reserved);
       if (!fresh && side && sideOfRoom(best) !== side) {
         const kept = roomBetweenCards(canvas, cards, subject, reserved, side);
-        if (kept.scale > 0 && best.scale < kept.scale * (4 / 3)) return kept;
+        const scoreOf = (room: Room): number => room.score ?? room.scale;
+        if (kept.scale > 0 && scoreOf(best) < scoreOf(kept) * (4 / 3)) return kept;
       }
       side = sideOfRoom(best);
       return best;

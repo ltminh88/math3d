@@ -10,8 +10,11 @@ import type { CityPanel } from './city-panel';
 const WHOLE_CANVAS: Room = { coverLeft: 0, coverTop: 0, coverRight: 0, coverBottom: 0, scale: 0 };
 
 export interface CityFraming {
-  /** The subject, a card or the panel changed: the view takes whatever room there is. */
-  frame(): void;
+  /**
+   * The subject, a card or the panel changed. A fresh frame (a new round, a turned
+   * screen) chooses its room anew; a panel growing with a hint keeps its side.
+   */
+  frame(fresh?: boolean): void;
   resize(width: number, height: number): void;
   /** `card` (the celebration) stands in the panel's place from now on. */
   setCard(card: HTMLElement): void;

@@ -1,9 +1,12 @@
 /* Number-pictures board on a foldable opened out sideways (829-841 x
    602-675): the compact board's low-frame rules, kept in their own sheet
    so the compact sheet does not grow, and the speakers, pictures and
-   check shrink for the height the iPad panel leaves. */
+   check shrink for the height the iPad panel leaves. One block, holding
+   only the values that stand at the end of the cascade. */
 
-@media (829px <= width <= 841px) and (602px <= height <= 675px) and (orientation: landscape) {
+@media (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (
+    max-height: 675px
+  ) and (orientation: landscape) {
   .english-panel--asking .english-run:has(.english-widget[data-kind="number-pictures"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -35,6 +38,9 @@
     > .english-run__footer {
     grid-column: 2;
   }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] {
+    gap: 4px;
+  }
   .english-panel--asking .english-widget[data-kind="number-pictures"] > .english-widget__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 140px;
@@ -45,117 +51,12 @@
   .english-panel--asking .english-np-lines {
     grid-column: 1;
     grid-row: 1 / span 3;
-    gap: 6px;
+    gap: 0;
     margin-bottom: 0;
-  }
-  .english-panel--asking .english-np-pictures,
-  .english-panel--asking .english-np-pictures[data-count="4"] {
-    grid-column: 2;
-    grid-template-columns: repeat(2, minmax(64px, 1fr));
-    gap: 6px;
-    margin-bottom: 0;
-  }
-  .english-panel--asking .english-np-pictures .english-np-picture,
-  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
-    min-height: 72px;
-    font-size: 44px;
-  }
-  .english-panel--asking .english-np-badge {
-    min-width: 22px;
-    height: 22px;
-    font-size: 16px;
-    line-height: 22px;
-  }
-  .english-panel--asking .english-widget .english-check.english-np-check {
-    grid-column: 2;
-    min-width: 0;
-    width: 100%;
-    font-size: 20px;
-  }
-  .english-panel--asking .english-np-status {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (829px <= width <= 841px) and (602px <= height <= 675px) and (orientation: landscape) {
-  .english-panel--asking .english-np-line .english-np-line-speaker {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-    font-size: 20px;
   }
   .english-panel--asking .english-np-line {
     font-size: 15px;
   }
-  .english-panel--asking .english-np-pictures .english-np-picture,
-  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
-    min-height: 68px;
-    font-size: 40px;
-  }
-  .english-panel--asking .english-widget .english-check.english-np-check {
-    min-height: 56px;
-  }
-}
-
-@media (829px <= width <= 841px) and (602px <= height <= 675px) and (orientation: landscape) {
-  .english-panel--asking
-    .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
-    :is(.english-np-check, .english-np-status) {
-    display: none;
-  }
-  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
-    font-size: 13px;
-    line-height: 1.25;
-  }
-  .english-panel--asking .english-np-lines {
-    gap: 0;
-  }
-  .english-panel--asking .english-np-pictures .english-np-picture,
-  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
-    min-height: 64px;
-    font-size: 36px;
-  }
-  .english-panel--asking .english-np-status {
-    grid-column: 2;
-    font-size: 13px;
-    line-height: 1.25;
-  }
-  /* Once the gloss shows, the hint has nothing left to hint: its width
-     goes to the feedback line, which then stays on fewer lines. */
-  .english-panel--asking
-    .english-run:has(.english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]))
-    .english-hint {
-    display: none;
-  }
-  .english-panel--asking .english-widget[data-kind="number-pictures"] {
-    gap: 4px;
-  }
-  .english-panel--asking .english-np-pictures .english-np-picture,
-  .english-panel--asking .english-np-pictures[data-count="4"] .english-np-picture {
-    padding: 2px;
-    font-size: 32px;
-  }
-  .english-panel--asking .english-np-badge {
-    min-width: 18px;
-    height: 18px;
-    font-size: 14px;
-    line-height: 18px;
-  }
-  .english-panel--asking .english-np-status {
-    grid-column: 1;
-  }
-  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
-    font-size: 13px;
-    line-height: 1.15;
-  }
-}
-
-/* A foldable opened out sideways: the iPad panel leaves less height than
-   the small-tablet panel, so the speakers, pictures and check shrink. */
-@media (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (
-    max-height: 675px
-  ) and (orientation: landscape) {
   .level-layer .english-panel--asking .english-run .english-np-line .english-np-line-speaker {
     width: 44px;
     min-width: 44px;
@@ -163,8 +64,12 @@
     min-height: 44px;
     font-size: 20px;
   }
-  .level-layer .english-panel--asking .english-run .english-np-lines {
-    gap: 0;
+  .english-panel--asking .english-np-pictures,
+  .english-panel--asking .english-np-pictures[data-count="4"] {
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(64px, 1fr));
+    gap: 6px;
+    margin-bottom: 0;
   }
   .level-layer .english-panel--asking .english-run .english-np-pictures .english-np-picture,
   .level-layer
@@ -175,9 +80,43 @@
     align-self: start;
     height: 52px;
     min-height: 52px;
+    padding: 2px;
     font-size: 36px;
+  }
+  .english-panel--asking .english-np-badge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .english-panel--asking .english-widget .english-check.english-np-check {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+    font-size: 20px;
   }
   .level-layer .english-panel--asking .english-run .english-widget .english-check.english-np-check {
     min-height: 44px;
+  }
+  .english-panel--asking .english-np-status {
+    grid-column: 1;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .english-panel--asking
+    .english-widget[data-kind="number-pictures"]:has(> .english-gloss:not([hidden]))
+    :is(.english-np-check, .english-np-status) {
+    display: none;
+  }
+  .english-panel--asking .english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]) {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  /* Once the gloss shows, the hint has nothing left to hint: its width
+     goes to the feedback line, which then stays on fewer lines. */
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="number-pictures"] .english-gloss:not([hidden]))
+    .english-hint {
+    display: none;
   }
 }
