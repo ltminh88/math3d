@@ -14,23 +14,69 @@ import { pressable } from './pressable-in-a-picture';
 import { drawRecountButton } from './recount-button';
 import './grade1-bundles.css';
 
-const BUNDLE_W = 96;
-const BUNDLE_H = 128;
+export const BUNDLE_W = 96;
+export const BUNDLE_H = 128;
 /** Centre to centre, for bundles and loose sticks alike. */
-const PITCH = 124;
-const GAP = PITCH - BUNDLE_W;
+export const PITCH = 124;
+export const GAP = PITCH - BUNDLE_W;
 /** The air between one row of bundles and the next, and above the loose sticks. */
-const ROW_GAP = 12;
+export const ROW_GAP = 12;
 const STICK_W = 14;
 /** The ground a loose stick stands on, and how far the next row of them stands below. */
-const LOOSE_GROUND = { width: 116, height: 112 } as const;
-const LOOSE_ROW = 120;
+export const LOOSE_GROUND = { width: 116, height: 112 } as const;
+export const LOOSE_ROW = 120;
 /** The strip under the sticks that the recount button stands in. */
-const RECOUNT_STRIP = 64;
+export const RECOUNT_STRIP = 64;
 
 /** One stick, standing up, its top at (x, y). */
 const stick = (x: number, y: number, h: number): SVGRectElement =>
   svgEl('rect', { x, y, width: STICK_W, height: h, rx: 6, class: 'g1-stick' });
+
+/** One bundle of ten sticks tied with a band, its top-left corner at (x, y). */
+export function bundleGroup(x: number, y: number): SVGGElement {
+  const group = svgEl('g', { class: 'g1-bundle' });
+  group.append(
+    svgEl('rect', {
+      // A ground 112 wide, so a bundle is a finger wide wherever a loose stick is.
+      x: x + BUNDLE_W / 2 - 56,
+      y,
+      width: 112,
+      height: BUNDLE_H,
+      rx: 18,
+      class: 'g1-bundle__ground',
+    }),
+  );
+  for (let s = 0; s < 10; s++) group.append(stick(x + 4 + s * 9, y + 8, BUNDLE_H - 16));
+  group.append(
+    svgEl('rect', {
+      x: x - 2,
+      y: y + BUNDLE_H / 2 - 14,
+      width: BUNDLE_W + 4,
+      height: 28,
+      rx: 8,
+      class: 'g1-bundle__band',
+    }),
+  );
+  return group;
+}
+
+/** One loose stick on its ground, centred at centreX, the ground's top at `top`. */
+export function looseGroup(centreX: number, top: number): SVGGElement {
+  const group = svgEl('g', { class: 'g1-loose-stick' });
+  group.append(
+    svgEl('rect', {
+      x: centreX - LOOSE_GROUND.width / 2,
+      y: top,
+      width: LOOSE_GROUND.width,
+      height: LOOSE_GROUND.height,
+      rx: 14,
+      class: 'g1-bundle__ground',
+    }),
+    // The stick itself, 96 tall, standing in the middle of its ground.
+    stick(centreX - STICK_W / 2, top + (LOOSE_GROUND.height - 96) / 2, 96),
+  );
+  return group;
+}
 
 export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
   const perRow = 5;
@@ -95,29 +141,7 @@ export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
   for (let i = 0; i < scene.tens; i++) {
     const x = (i % perRow) * PITCH;
     const y = Math.floor(i / perRow) * (BUNDLE_H + ROW_GAP);
-    const group = svgEl('g', { class: 'g1-bundle' });
-    group.append(
-      svgEl('rect', {
-        // A ground 112 wide, so a bundle is a finger wide wherever a loose stick is.
-        x: x + BUNDLE_W / 2 - 56,
-        y,
-        width: 112,
-        height: BUNDLE_H,
-        rx: 18,
-        class: 'g1-bundle__ground',
-      }),
-    );
-    for (let s = 0; s < 10; s++) group.append(stick(x + 4 + s * 9, y + 8, BUNDLE_H - 16));
-    group.append(
-      svgEl('rect', {
-        x: x - 2,
-        y: y + BUNDLE_H / 2 - 14,
-        width: BUNDLE_W + 4,
-        height: 28,
-        rx: 8,
-        class: 'g1-bundle__band',
-      }),
-    );
+    const group = bundleGroup(x, y);
     countedThing(
       group,
       x + BUNDLE_W / 2,
@@ -132,19 +156,7 @@ export const drawBundles: DrawGrade1Picture<BundlesScene> = (scene) => {
   for (let i = 0; i < scene.ones; i++) {
     const centreX = (i % perRow) * PITCH + BUNDLE_W / 2;
     const top = looseY + Math.floor(i / perRow) * LOOSE_ROW;
-    const group = svgEl('g', { class: 'g1-loose-stick' });
-    group.append(
-      svgEl('rect', {
-        x: centreX - LOOSE_GROUND.width / 2,
-        y: top,
-        width: LOOSE_GROUND.width,
-        height: LOOSE_GROUND.height,
-        rx: 14,
-        class: 'g1-bundle__ground',
-      }),
-      // The stick itself, 96 tall, standing in the middle of its ground.
-      stick(centreX - STICK_W / 2, top + (LOOSE_GROUND.height - 96) / 2, 96),
-    );
+    const group = looseGroup(centreX, top);
     countedThing(
       group,
       centreX,

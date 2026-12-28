@@ -62,6 +62,12 @@ export interface BundlesScene {
   readonly tens: number;
   readonly ones: number;
   /**
+   * A second number beside the first: `join` stands apart to be added, `gone`
+   * is the part taken away and stands faded. No column passes nine, so the
+   * two together never draw more than nine bundles and nine loose sticks.
+   */
+  readonly second?: { readonly tens: number; readonly ones: number; readonly way: 'join' | 'gone' };
+  /**
    * The loose sticks are the answer by themselves, so they count from one while the
    * bundles count 10, 20, 30: counting on from a bundle would lead past the answer.
    */
@@ -108,6 +114,29 @@ export interface ClockScene {
   readonly hour: number;
 }
 
+/** A column sum standing in columns, with both numbers' bundles beside it at the first tier. */
+export interface ColumnSumScene {
+  readonly kind: 'g1-column-sum';
+  readonly op: '+' | '−';
+  readonly top: number;
+  readonly bottom: number;
+  readonly bundles: boolean;
+}
+
+/**
+ * A bar picture for a word problem: two parts joining into a whole (`join`, or
+ * `take` with the part taken away), or two bars one over the other with their
+ * left edges together (`compare`). The unknown part is labelled '?'; the
+ * label for a screen reader never says the answer.
+ */
+export interface TwoPartBarScene {
+  readonly kind: 'g1-two-part-bar';
+  readonly mode: 'join' | 'take' | 'compare';
+  readonly first: number;
+  readonly second: number;
+  readonly unknown: 'first' | 'second' | 'total' | 'difference';
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -120,5 +149,7 @@ export type Grade1Scene =
   | WeekStripScene
   | LengthsCompareScene
   | MeasureCmScene
-  | ClockScene;
+  | ClockScene
+  | ColumnSumScene
+  | TwoPartBarScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

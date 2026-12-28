@@ -5,6 +5,7 @@ import { getLanguage } from '../i18n/i18n';
 import { numberToEnglishWords } from '../numbers/number-words-en';
 import { numberToVietnameseWords } from '../numbers/number-words-vi';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { addSubtract100Words } from './add-subtract-100/add-subtract-100-strings';
 import { thingNamedBy } from './countable-things';
 import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
@@ -21,6 +22,7 @@ export const GRADE1_WORD_TABLES = [
   withinTenWords,
   groupsAndStoriesWords,
   toOneHundredWords,
+  addSubtract100Words,
   daysAndHoursWords,
   lengthsWords,
 ] as const;

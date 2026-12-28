@@ -2,7 +2,9 @@
 // child touches them, while the pictures of the other levels stand still.
 import type { PracticeScene } from '../../practice/practice-scene';
 import { drawBundles } from './bundles-of-ten';
+import { drawBundlesTwoGroups } from './bundles-two-groups';
 import { drawClockOnTheHour } from './clock-on-the-hour-picture';
+import { drawColumnSum } from './column-sum-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawHundredChart } from './hundred-chart';
@@ -13,6 +15,7 @@ import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
 import { drawTwoGroups } from './two-groups-picture';
+import { drawTwoPartBar } from './two-part-bar-picture';
 import { drawTwoRows } from './two-rows-picture';
 import { drawWeekStrip } from './week-strip-picture';
 
@@ -24,13 +27,15 @@ const PICTURES: {
   'g1-two-groups': drawTwoGroups,
   'g1-take-away': drawTakeAway,
   'g1-two-rows': drawTwoRows,
-  'g1-bundles': drawBundles,
+  'g1-bundles': (scene) => (scene.second ? drawBundlesTwoGroups(scene) : drawBundles(scene)),
   'g1-hundred-chart': drawHundredChart,
   'g1-number-card': drawNumberCard,
   'g1-week-strip': drawWeekStrip,
   'g1-lengths-compare': drawLengthsCompare,
   'g1-measure-cm': drawRulerMeasure,
   'g1-clock': drawClockOnTheHour,
+  'g1-column-sum': drawColumnSum,
+  'g1-two-part-bar': drawTwoPartBar,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);
