@@ -5,7 +5,8 @@ import { digitalText } from '../../time/time-ranges';
 import { tk } from './ui-kit-strings';
 
 export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
-  if (step.kind === 'number') return formatNumber(step.answer);
+  if (step.kind === 'number')
+    return step.unit ? `${formatNumber(step.answer)} ${step.unit}` : formatNumber(step.answer);
   if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');
   if (step.kind === 'set-clock') return digitalText(step.h, step.m);
   if (step.kind === 'order')

@@ -2,7 +2,7 @@
 // things on a ruler to measure. Nothing scrolls or is cut, the difference between two lengths
 // stays over 12 px, and the numbers on the ruler stay over 11 px without touching.
 import { type Page, test } from '@playwright/test';
-import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
 import {
   measurePanelInPage,
   type SweepRecord,
@@ -18,6 +18,7 @@ test.beforeEach(({ page: _page }, info) => {
 });
 
 const COMPARE = 'g1-longer-shorter';
+const MEASURE = 'g1-measure-cm';
 const SCREENS = [
   [1194, 834],
   [834, 1194],
@@ -72,17 +73,18 @@ for (const lang of ['vi', 'en'])
       await page.waitForTimeout(150);
       const states = await page.evaluate(sweepSkillLevelInPage, {
         level: 'math1',
-        skills: [COMPARE],
+        skills: [COMPARE, MEASURE],
         tiers: [1, 2, 3],
         seeds: [5, 20, 23, 43],
         measureSource: measurePanelInPage.toString(),
       });
-      expect(new Set(states.map(({ label }) => label)).size).toBe(12);
+      expect(new Set(states.map(({ label }) => label)).size).toBe(24);
       for (const state of states)
         for (const fault of faultsOf(state))
           wrong.push(`${width}x${height} ${state.label} ${state.state}: ${fault} ${state.sample}`);
     }
-    expect(wrong.slice(0, 20), `${wrong.length} faults`).toEqual([]);
+    const grouped = [...new Set(wrong.map((w) => w.replace(/s\d+/, 'sN')))];
+    expect(grouped.slice(0, 40), `${wrong.length} faults`).toEqual([]);
   });
 
 test('a centimetre of length is over 12 px on every screen', async ({ page }) => {
@@ -105,5 +107,92 @@ test('a centimetre of length is over 12 px on every screen', async ({ page }) =>
       return (drawn / length) * scale;
     });
     expect(centimetre, `${width}x${height}`).toBeGreaterThanOrEqual(12);
+  }
+});
+
+test('the numbers on the ruler are over 11 px and never touch', async ({ page }) => {
+  await openStage(page, 'vi');
+  for (const [width, height] of SCREENS) {
+    await page.setViewportSize({ width, height });
+    // Two rulers, the taller picture, at every size.
+    await page.evaluate((skill) => window.__levelSweep?.present(skill, 1, 2), MEASURE);
+    await expect(page.locator('.math1-panel .g1-ruler__number')).toHaveCount(32);
+    await page.waitForTimeout(100);
+    const measured = await page.evaluate(() => {
+      const numbers = [...document.querySelectorAll('.math1-panel .g1-ruler__number')];
+      let smallest = Number.POSITIVE_INFINITY;
+      let closest = Number.POSITIVE_INFINITY;
+      numbers.forEach((number, i) => {
+        const matrix = (number as SVGTextElement).getScreenCTM();
+        const size =
+          Number.parseFloat(getComputedStyle(number).fontSize) *
+          Math.hypot(matrix?.a ?? 0, matrix?.b ?? 0);
+        smallest = Math.min(smallest, size);
+        const next = numbers[i + 1];
+        if (next && i % 16 !== 15) {
+          const gap = next.getBoundingClientRect().left - number.getBoundingClientRect().right;
+          closest = Math.min(closest, gap);
+        }
+      });
+      return { smallest, closest };
+    });
+    expect(measured.smallest, `${width}x${height}`).toBeGreaterThanOrEqual(11);
+    expect(measured.closest, `${width}x${height}`).toBeGreaterThan(0);
+  }
+});
+
+test('a measured length settles with its unit', async ({ page }) => {
+  await openStage(page, 'vi');
+  await page.setViewportSize({ width: 375, height: 667 });
+  // The comb is 15 centimetres long.
+  await page.evaluate((skill) => window.__levelSweep?.present(skill, 1, 1), MEASURE);
+  await expect(page.locator('.math1-panel .g1-ruler__number')).toHaveCount(16);
+  for (const digit of ['1', '5'])
+    await page.locator('.math1-panel .kit-pad__key', { hasText: digit }).first().click();
+  await page.locator('.math1-panel .kit-pad__key--ok').click();
+  await expect(page.locator('.math1-panel .kit-step--done')).toContainText('✓\u00a015 cm');
+});
+
+test('the length questions stand whole in the practice box', async ({ page }) => {
+  await page.addInitScript(() => Object.assign(globalThis, { __MATH1_READY__: true }));
+  await giveTheDeviceAVoice(page);
+  await openAs(page, GRADE1_NAME);
+  await expect(page.locator('#english-home')).toBeVisible();
+  // Two rulers in the real practice dialog.
+  await page.evaluate((skill) => window.__game?.openPracticeItem(skill, 1, 2), MEASURE);
+  await waitDialogSettled(page);
+  for (const [width, height] of [
+    [375, 553],
+    [360, 640],
+    [667, 375],
+    [844, 390],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(100);
+    const content = page.locator('#dialog-content');
+    await expect(content.locator('.g1-ruler__number')).toHaveCount(32);
+    const measured = await content.evaluate((el) => {
+      const numbers = [...el.querySelectorAll('.g1-ruler__number')];
+      let smallest = Number.POSITIVE_INFINITY;
+      let closest = Number.POSITIVE_INFINITY;
+      numbers.forEach((number, i) => {
+        const matrix = (number as SVGTextElement).getScreenCTM();
+        smallest = Math.min(
+          smallest,
+          Number.parseFloat(getComputedStyle(number).fontSize) *
+            Math.hypot(matrix?.a ?? 0, matrix?.b ?? 0),
+        );
+        const next = numbers[i + 1];
+        if (next && i % 16 !== 15)
+          closest = Math.min(
+            closest,
+            next.getBoundingClientRect().left - number.getBoundingClientRect().right,
+          );
+      });
+      return { smallest, closest, scroll: el.scrollHeight - el.clientHeight };
+    });
+    expect(measured.smallest, `${width}x${height}`).toBeGreaterThanOrEqual(11);
+    expect(measured.closest, `${width}x${height}`).toBeGreaterThan(0);
+    expect(measured.scroll, `${width}x${height}`).toBeLessThanOrEqual(1);
   }
 });

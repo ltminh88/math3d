@@ -96,6 +96,12 @@ export interface LengthsCompareScene {
   readonly objects: readonly LengthObject[];
 }
 
+/** One or two things lying on rulers of 15 centimetres, left ends at 0, to measure. */
+export interface MeasureCmScene {
+  readonly kind: 'g1-measure-cm';
+  readonly objects: readonly LengthObject[];
+}
+
 /** A clock face on the full hour, 1 to 12. */
 export interface ClockScene {
   readonly kind: 'g1-clock';
@@ -113,5 +119,6 @@ export type Grade1Scene =
   | NumberCardScene
   | WeekStripScene
   | LengthsCompareScene
+  | MeasureCmScene
   | ClockScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

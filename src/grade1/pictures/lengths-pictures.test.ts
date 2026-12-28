@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLanguage } from '../../i18n/i18n';
 import { drawLengthsCompare } from './lengths-compare-picture';
+import { drawRulerMeasure } from './ruler-measure-picture';
 
 class Node {
   textContent = '';
@@ -109,5 +110,55 @@ describe('things lying level to compare', () => {
     expect(root.classList.contains('g1-lengths--plan')).toBe(false);
     drawn.hint?.(3);
     expect(root.classList.contains('g1-lengths--plan')).toBe(true);
+  });
+});
+
+describe('a thing lying on a ruler', () => {
+  it('stands its left end at 0 and its right end on the whole mark of its length', () => {
+    const drawn = drawRulerMeasure({
+      kind: 'g1-measure-cm',
+      objects: [{ thing: 'pencil', length: 7, colour: 1 }],
+    });
+    const root = drawn.element as unknown as Node;
+    const [object] = root.byClass('g1-length-object');
+    const numbers = root.byClass('g1-ruler__number');
+    if (!object) throw new Error('no object');
+    expect(numbers.map((n) => n.textContent)).toEqual(
+      Array.from({ length: 16 }, (_, cm) => String(cm)),
+    );
+    expect(root.byClass('g1-ruler__unit').map((n) => n.textContent)).toEqual(['cm']);
+    const zero = num(numbers[0] as Node, 'x');
+    const seven = num(numbers[7] as Node, 'x');
+    const fifteen = num(numbers[15] as Node, 'x');
+    expect(num(object, 'data-left')).toBe(zero);
+    expect(num(object, 'data-right')).toBe(seven);
+    // Fifteen centimetres of ruler, a centimetre 24 picture units wide.
+    expect(fifteen - zero).toBe(15 * 24);
+    // Centimetre marks only: sixteen ticks, no millimetre ticks between them.
+    const [ticks] = root.byClass('g1-ruler__ticks');
+    expect(ticks?.getAttribute('d')?.match(/M/g)?.length).toBe(16);
+    // A real pencil in parts, never the plain bar of the workshop board.
+    expect(object.children.length).toBeGreaterThan(3);
+    expect(root.byClass('ws-object')).toEqual([]);
+    // No guide line from the end of the thing down to its mark.
+    expect(root.all().filter((n) => n.tag === 'line')).toEqual([]);
+  });
+
+  it('gives two things a ruler each, and no hint marks anything', () => {
+    const drawn = drawRulerMeasure({
+      kind: 'g1-measure-cm',
+      objects: [
+        { thing: 'pencil', length: 12, colour: 0 },
+        { thing: 'eraser', length: 4, colour: 2 },
+      ],
+    });
+    const root = drawn.element as unknown as Node;
+    expect(root.byClass('g1-ruler__board').length).toBe(2);
+    expect(root.byClass('g1-ruler__number').length).toBe(32);
+    const objects = root.byClass('g1-length-object');
+    expect(objects.map((o) => o.getAttribute('data-thing'))).toEqual(['pencil', 'eraser']);
+    for (const object of objects) expect(num(object, 'data-left')).toBe(32);
+    expect(drawn.hint).toBeUndefined();
+    expect(root.all().filter((n) => n.tag === 'line')).toEqual([]);
   });
 });
