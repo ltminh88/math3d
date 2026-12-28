@@ -33,7 +33,7 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       scene: { kind: 'g1-bundles', tens: 1, ones },
       hints: [bundleHints],
       sum: `10+${ones}`,
-      numbers: `sum:${total}`,
+      numbers: `sticks:${total}`,
     };
   }
   if (tier === 3 && form < 0.8)
@@ -46,7 +46,7 @@ export const toTwenty: Grade1Generator = (rng: Rng, tier: SkillTier): Grade1Item
       scene: { kind: 'g1-bundles', tens: 1, ones, looseApart: true },
       hints: [[{ key: 'lookBundleIsTen' }, { key: 'planCountLooseOnly' }]],
       sum: `10+${ones}`,
-      numbers: `missing:${total}`,
+      numbers: `sticks:${total}`,
     };
   const thing = pickThing(rng);
   const count = randInt(rng, 11, 20);
