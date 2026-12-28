@@ -136,3 +136,14 @@
     display: none;
   }
 }
+
+/* A wide, low window (1000x560): the panel stands below the clearing and
+   opening a hint grew it 37 px, refitting the camera so the friends
+   jumped sideways. The hint's room is held from the start there. */
+@media (min-width: 701px) and (max-width: 1100px) and (min-height: 560px) and (max-height: 699px) and (orientation: landscape) {
+  .level-layer .forest-panel:not(.answered) > .hint-area[hidden] {
+    display: block;
+    visibility: hidden;
+    min-height: 37px;
+  }
+}
