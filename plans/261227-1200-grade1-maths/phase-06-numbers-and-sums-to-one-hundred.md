@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · `src/numbers/` · `src/arithmetic/column-calc-scene-types.ts`
 
 ## Overview
-Ưu tiên vừa. Trạng thái: in-progress (chặng 13–17 xong 28/12). Lớp học tới phần này từ đầu học kỳ hai, nên làm ngay sau chuyến 1.
+Ưu tiên vừa. Trạng thái: in-progress (chặng 13–17 xong 28/12, chặng 18–21 xong 29/12, còn chờ mở khối 4). Lớp học tới phần này từ đầu học kỳ hai, nên làm ngay sau chuyến 1.
 
 ## Key Insights
 - Phép tính cột dọc, bó chục và que lẻ, so sánh, xếp thứ tự đã có trong game cho lớp 3: chuyến này chủ yếu là đặt trần 100 và bỏ mọi phép phải nhớ hay vay.
@@ -31,8 +31,9 @@
 - [x] Bó chục, que lẻ
 - [x] Bảng số
 - [x] Chặng 13–17
-- [ ] Chặng 18–21
-- [ ] Đo, đọc câu, soát
+- [x] Chặng 18–21
+- [x] Đo, đọc câu, soát
+- [ ] Mở khối 4 cho bé
 
 ## Success Criteria
 Không câu nào phải nhớ hay vay trong 5 000 câu sinh thử. Mỗi chặng ít nhất 48 câu khác nhau ở bậc 1.

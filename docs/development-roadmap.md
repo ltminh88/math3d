@@ -75,13 +75,12 @@ questions read aloud. Approved by the author on 2026-12-27.
 | Phase | What | Status |
 |---|---|---|
 | 1 | The level, the second tab, the loudspeaker, daily practice, save code; one sample stage | done |
-| 2–3 | Things to count by touch; stages 1–6, numbers to 10 | next |
-| 4 | Stages 7–12, adding and taking away within 10 | 8, 10 and 11 written; 7, 9 and 12 after phase 2 |
-| 5 | Every question read through and measured, then the first two blocks open | after phases 3 and 4 |
-| 6–7 | Numbers to 100, shapes, length and time | later |
+| 2–4 | Things to count by touch; stages 1–6, numbers to 10; stages 7–12, adding and taking away within 10 | done |
+| 5 | Every question read through and measured; stages 1–17 open on main (#477) | done; closes with the release |
+| 6 | Stages 13–17, numbers to 100; stages 18–21, adding and taking away to 100 | written; 18–21 not open yet |
+| 7 | Stages 22–25, shapes and places; 26–29, lengths, full hours, days of the week | 26–29 written, not open yet; 22–25 in review |
 
-No child sees any of it before phase 5: a stage opens only once it is listed in
-`GRADE1_READY_STAGES`.
+A block opens whole or not at all: its stages are listed in `GRADE1_READY_STAGES`.
 
 ## Toán 3 KNTT: đủ dạng bài (math)
 

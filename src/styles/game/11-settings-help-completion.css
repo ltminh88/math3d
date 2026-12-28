@@ -33,13 +33,16 @@
   font-size: 28px;
   color: var(--ink);
 }
-/* The two save-code buttons of the child without a start screen share one row. */
-.settings-save-codes {
+/* Two settings buttons that share one row, so the dialog does not grow: the save codes of
+   the child without a start screen, and that child's maths progress beside switch player. */
+.settings-save-codes,
+.settings-two-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 10px;
 }
-.settings-save-codes > .secondary {
+.settings-save-codes > .secondary,
+.settings-two-buttons > .secondary {
   gap: 8px;
   padding-inline: 8px;
 }

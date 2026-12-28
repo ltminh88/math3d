@@ -23,6 +23,7 @@ export type DialogKind =
   | 'save-code'
   | 'notice'
   | 'shop'
+  | 'grade1-progress'
   | 'sticker-book';
 
 export interface GameState {
