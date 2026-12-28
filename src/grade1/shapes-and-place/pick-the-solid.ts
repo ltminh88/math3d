@@ -1,7 +1,8 @@
 // "Khối nào là khối lập phương?": three big buttons, each one a drawn solid the child taps
 // itself, and real things shaped like the solids. A cube is a cuboid too, so a cube never
-// stands as a wrong cuboid; the wrong answers then are round: a ball, a can, a party hat.
-// Asked for a cube, a cuboid may stand beside it.
+// stands as a wrong cuboid; the wrong answers then are round. Asked for a cube, a cuboid may
+// stand beside it. Naming a cuboid thing offers the cube as a wrong name, so the one familiar
+// name is not always right; naming a cube thing never offers the cuboid.
 import { pick, type Rng, shuffle } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { ChoiceOption } from '../../reasoning/reasoning-types';
@@ -61,7 +62,15 @@ function thingOptions(rng: Rng, asked: Asked): ChoiceOption[] {
   );
 }
 
-const PLAN: Readonly<Record<Asked, string>> = { cube: 'planCubeEdges', box: 'planBoxLonger' };
+/** The three drawings belong to the question: the same words over other solids are another one. */
+const drawnIn = (options: readonly ChoiceOption[]): string =>
+  options
+    .map((one) => one.drawing ?? '')
+    .sort()
+    .join('+');
+
+const PLAN: Readonly<Record<Asked, string>> = { cube: 'planCubeDice', box: 'planBoxBrick' };
+const THING_PLAN: Readonly<Record<Asked, string>> = { cube: 'planCubeThing', box: 'planBoxThing' };
 
 function pickingSolid(rng: Rng, tier: SkillTier) {
   const asked = pick(rng, ['cube', 'box'] as const);
@@ -70,7 +79,7 @@ function pickingSolid(rng: Rng, tier: SkillTier) {
   return {
     skillId: 'g1-box-and-cube',
     tier,
-    story: { key: 'whichSolid', params: { solid: solidParam(asked) } },
+    story: { key: 'whichSolid', params: { solid: solidParam(asked), drawn: drawnIn(options) } },
     steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
@@ -81,11 +90,14 @@ function pickingSolid(rng: Rng, tier: SkillTier) {
 function pickingThing(rng: Rng, tier: SkillTier) {
   const asked = pick(rng, ['cube', 'box'] as const);
   const options = thingOptions(rng, asked);
-  const hints: Grade1StepHints = [{ key: 'lookAtFaces' }, { key: PLAN[asked] }];
+  const hints: Grade1StepHints = [{ key: 'lookAtThingFaces' }, { key: THING_PLAN[asked] }];
   return {
     skillId: 'g1-box-and-cube',
     tier,
-    story: { key: 'whichThingSolid', params: { solid: solidParam(asked) } },
+    story: {
+      key: 'whichThingSolid',
+      params: { solid: solidParam(asked), drawn: drawnIn(options) },
+    },
     steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
@@ -95,8 +107,8 @@ function pickingThing(rng: Rng, tier: SkillTier) {
 
 /**
  * One real thing drawn large, and the child names the solid it is shaped like. The answers are
- * words, so the thing itself keeps the picture's room; a cube is never offered a cuboid to be
- * wrong with, nor a cuboid a cube.
+ * words, so the thing itself keeps the picture's room. A cuboid thing is offered the cube as a
+ * wrong name beside one round solid; a cube thing is never offered the cuboid.
  */
 function thingForm(rng: Rng, tier: SkillTier) {
   const object = pick(
@@ -104,7 +116,7 @@ function thingForm(rng: Rng, tier: SkillTier) {
     SOLID_OBJECTS.filter((one) => one.solid === 'cube' || one.solid === 'box'),
   );
   const asked = object.solid as Asked;
-  const hints: Grade1StepHints = [{ key: 'lookAtThingFaces' }, { key: 'planCompareEdges' }];
+  const hints: Grade1StepHints = [{ key: 'lookAtOneThingFaces' }, { key: 'planCompareEdges' }];
   return {
     skillId: 'g1-box-and-cube',
     tier,
@@ -115,7 +127,11 @@ function thingForm(rng: Rng, tier: SkillTier) {
         prompt: NO_PROMPT,
         options: shuffle(
           rng,
-          [asked, ...shuffle(rng, ROUND).slice(0, 2)].map((kind) => ({
+          [
+            asked,
+            ...(asked === 'box' ? ['cube' as const] : []),
+            ...shuffle(rng, ROUND).slice(0, asked === 'box' ? 1 : 2),
+          ].map((kind) => ({
             id: kind,
             label: { key: pickKey(kind) },
             correct: kind === asked,

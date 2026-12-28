@@ -87,10 +87,15 @@ test('three buttons draw the things and no words, big enough on every screen', a
   await expect(page.locator('.math1-panel .kit-step--done')).toContainText('Viên gạch');
 });
 
-const whereItem = (layout: string, mark: string, direction?: number) => ({
+const whereItem = (
+  layout: string,
+  mark: string,
+  things: readonly string[],
+  direction?: number,
+) => ({
   skillId: 'g1-where-is-it',
   tier: 3,
-  story: { key: 'whereSide', params: { thing: 'k:pickPlaceCat', mark: 'k:placeStool' } },
+  story: { key: 'whereSide', params: { thing: 'k:placeCat', mark: 'k:placeStool' } },
   steps: [
     {
       kind: 'choice',
@@ -98,7 +103,6 @@ const whereItem = (layout: string, mark: string, direction?: number) => ({
       options: [
         { id: 'left', label: { key: 'pickLeft' }, correct: true },
         { id: 'right', label: { key: 'pickRight' }, correct: false },
-        { id: 'middle', label: { key: 'pickMiddle' }, correct: false },
       ],
     },
   ],
@@ -107,24 +111,27 @@ const whereItem = (layout: string, mark: string, direction?: number) => ({
     kind: 'g1-where',
     layout,
     mark,
-    a: 'cat',
-    b: 'dog',
-    c: 'bird',
+    a: things[0],
+    b: things[1],
+    c: things[2] ?? '',
     ...(direction ? { direction } : {}),
     seed: 3,
   },
-  hints: [[{ key: 'lookAtMark' }, { key: 'planYourLeft' }]],
+  hints: [[{ key: 'lookSide', params: { mark: 'k:placeStool' } }, { key: 'planSide' }]],
   numbers: `where:${layout}`,
 });
 
 test('a place picture stands clear and does not scroll, in every layout', async ({ page }) => {
   await openMath1(page);
   const layouts = [
-    whereItem('side', 'stool'),
-    whereItem('above', 'table'),
-    whereItem('front', 'person', 1),
-    whereItem('front', 'car', -1),
-    whereItem('between', ''),
+    whereItem('side', 'stool', ['cat', 'dog', 'bird']),
+    whereItem('side', 'tree', ['cat', 'dog', 'bird']),
+    whereItem('side', 'bed', ['cat', 'dog', 'ball']),
+    whereItem('above', 'table', ['cat', 'dog', 'bird']),
+    whereItem('above', 'bed', ['cat', 'dog', 'apple']),
+    whereItem('front', 'person', ['cat', 'dog'], 1),
+    whereItem('front', 'lorry', ['ball', 'apple'], -1),
+    whereItem('between', '', ['cat', 'dog', 'apple']),
   ];
   const frames = [
     [1194, 834],

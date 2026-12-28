@@ -30,7 +30,11 @@ function colours(rng: Rng): readonly number[] {
   ).slice(0, 3);
 }
 
-function drawnOptions(rng: Rng, asked: FlatShapeKind, form: FlatShapeForm): ChoiceOption[] {
+function drawnOptions(
+  rng: Rng,
+  asked: FlatShapeKind,
+  form: FlatShapeForm,
+): (ChoiceOption & { drawing: string })[] {
   const wrong = shuffle(rng, beside(asked)).slice(0, 2);
   const kinds = [asked, ...wrong];
   const drawn = colours(rng).map((colour, i) => {
@@ -73,13 +77,17 @@ function picking(rng: Rng, tier: SkillTier) {
   const asked = pick(rng, FLAT_SHAPE_KINDS);
   const form = pick(rng, formsOf(asked));
   const hints: Grade1StepHints = [{ key: 'lookAtSides' }, { key: PLAN[asked] }];
+  const options = drawnOptions(rng, asked, form);
+  // The three shapes belong to the question: the same sentence over other shapes is another one.
+  const drawn = options
+    .map((one) => one.drawing.split(':')[0])
+    .sort()
+    .join('+');
   return {
     skillId: 'g1-flat-shapes',
     tier,
-    story: { key: 'whichShape', params: { shape: shapeParam(asked) } },
-    steps: [
-      { kind: 'choice' as const, prompt: NO_PROMPT, options: drawnOptions(rng, asked, form) },
-    ],
+    story: { key: 'whichShape', params: { shape: shapeParam(asked), drawn } },
+    steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
     numbers: `shape:${form.id}`,
@@ -93,7 +101,7 @@ function naming(rng: Rng, tier: SkillTier) {
     rng,
     SHAPE_COLOURS.map((_c, i) => i),
   );
-  const hints: Grade1StepHints = [{ key: 'lookAtSides' }, { key: 'planCountSides' }];
+  const hints: Grade1StepHints = [{ key: 'lookAtThisShape' }, { key: 'planCountSides' }];
   return {
     skillId: 'g1-flat-shapes',
     tier,

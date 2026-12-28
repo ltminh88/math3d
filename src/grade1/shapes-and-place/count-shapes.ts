@@ -1,8 +1,10 @@
 // "Có mấy hình vuông?": a picture built of flat shapes, and the child counts one kind of them by
 // touching every piece. Some pieces come and go, so the same picture asks a new question; the
 // kind asked for is never a lone piece, and never the rectangle where a square stands, because a
-// square counted as a rectangle would make two answers right. First the answer is chosen among
-// three numbers, later it is typed.
+// square counted as a rectangle would make two answers right. The answer is always chosen among
+// three numbers, so the pieces keep their room for a finger at every tier. At the upper tiers
+// the number is chosen first, 3, 4 and 5 evenly and 6 now and then, and only then a picture
+// that holds that many; the last tier's pictures hold nine or ten pieces.
 import { pick, type Rng, shuffle } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { ChoiceOption } from '../../reasoning/reasoning-types';
@@ -37,6 +39,7 @@ interface Asked {
 /** Every way a picture can be asked at a tier: which pieces stand in it, and for which kind. */
 function waysToAsk(picture: ShapePicture, tier: SkillTier): readonly Asked[] {
   const [least, most] = tier === 1 ? [2, 4] : [3, 6];
+  const [fewest, mostPieces] = tier === 3 ? [9, 10] : [7, 10];
   const coming = picture.pieces.flatMap((one, place) => (one.optional ? [place] : []));
   const always = picture.pieces.flatMap((one, place) => (one.optional ? [] : [place]));
   const ways: Asked[] = [];
@@ -44,7 +47,7 @@ function waysToAsk(picture: ShapePicture, tier: SkillTier): readonly Asked[] {
     const places = [...always, ...coming.filter((_place, i) => mask & (1 << i))].sort(
       (a, b) => a - b,
     );
-    if (places.length < 7 || places.length > 10) continue;
+    if (places.length < fewest || places.length > mostPieces) continue;
     for (const asked of FLAT_SHAPE_KINDS) {
       const count = countOfKind(picture, asked, places);
       if (count < least || count > most) continue;
@@ -83,7 +86,17 @@ export const countShapes: Grade1Generator = (rng, tier) => {
   const askable = SHAPE_PICTURES.map((picture) => waysToAsk(picture, tier)).filter(
     (ways) => ways.length > 0,
   );
-  const way = pick(rng, pick(rng, askable));
+  let way: Asked;
+  if (tier === 1) {
+    way = pick(rng, pick(rng, askable));
+  } else {
+    // The number first, so 3 does not crowd out 5 merely because more pictures hold three.
+    const target = pick(rng, [3, 3, 3, 4, 4, 4, 5, 5, 5, 6] as const);
+    const holding = askable
+      .map((ways) => ways.filter((one) => one.count === target))
+      .filter((ways) => ways.length > 0);
+    way = holding.length > 0 ? pick(rng, pick(rng, holding)) : pick(rng, pick(rng, askable));
+  }
   const shape = shapeParam(way.asked);
   const hints: Grade1StepHints = [
     { key: 'lookTouchPieces', params: { shape } },
@@ -93,11 +106,7 @@ export const countShapes: Grade1Generator = (rng, tier) => {
     skillId: 'g1-count-shapes',
     tier,
     story: { key: 'howManyShapes', params: { shape } },
-    steps: [
-      tier === 3
-        ? { kind: 'number' as const, prompt: NO_PROMPT, answer: way.count }
-        : { kind: 'choice' as const, prompt: NO_PROMPT, options: optionsOf(rng, way) },
-    ],
+    steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options: optionsOf(rng, way) }],
     work: [],
     scene: {
       kind: 'g1-shape-picture' as const,

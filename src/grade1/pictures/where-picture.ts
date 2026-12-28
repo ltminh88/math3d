@@ -1,7 +1,8 @@
 // A place picture: things standing round a mark, left and right as the child looking at the
 // screen sees them. The mark stands in the middle and the things stand clear of it and of each
-// other, so no place can be read two ways. A child or a car faces one clear way, and the thing
-// in front of it stands on the side its face points to.
+// other, so no place can be read two ways. A child or a lorry faces one clear way, and the thing
+// in front of it stands on the side its face points to. The frame is 420 by 300, so a thing
+// stands about 118 px on an iPad and 63 px on a low phone.
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import { renderGrade1Prompt } from '../grade1-words';
@@ -10,9 +11,9 @@ import type { WhereScene } from './grade1-scenes';
 import { drawPlaceMark, drawPlaceThing } from './place-things-drawing';
 import './shapes-and-place.css';
 
-const WIDTH = 560;
-const HEIGHT = 260;
-const GROUND = 232;
+const WIDTH = 420;
+const HEIGHT = 300;
+const GROUND = 272;
 
 /** A drawing of 120 set down centred at `x, y`, `size` wide, mirrored when `flip`. */
 function at(drawing: SVGGElement, x: number, y: number, size: number, flip = false): SVGGElement {
@@ -26,47 +27,56 @@ function at(drawing: SVGGElement, x: number, y: number, size: number, flip = fal
   return drawing;
 }
 
+/** A thing standing on the ground: its box's foot on the ground line. */
+const onGround = (drawing: SVGGElement, x: number, size: number): SVGGElement =>
+  at(drawing, x, GROUND - size / 2, size);
+
 export const drawWhere: DrawGrade1Picture<WhereScene> = (scene) => {
   const element = sceneRoot(WIDTH, HEIGHT, renderGrade1Prompt({ key: 'wherePicture' }));
   element.classList.add('g1-where-scene');
   const palette = (scene.seed ?? 0) % 6;
   const thing = (id: string, place: number): SVGGElement => drawPlaceThing(id, palette + place * 2);
   element.append(
-    svgEl('line', { x1: 16, y1: GROUND, x2: WIDTH - 16, y2: GROUND, class: 'g1-where__ground' }),
+    svgEl('line', { x1: 12, y1: GROUND, x2: WIDTH - 12, y2: GROUND, class: 'g1-where__ground' }),
   );
   const [a, b, c] = [scene.a, scene.b, scene.c];
   if (scene.layout === 'between') {
     element.append(
-      at(thing(a, 0), 104, GROUND - 66, 132),
-      at(thing(b, 1), 280, GROUND - 66, 132),
-      at(thing(c, 2), 456, GROUND - 66, 132),
+      onGround(thing(a, 0), 72, 132),
+      onGround(thing(b, 1), 210, 132),
+      onGround(thing(c, 2), 348, 132),
     );
     return { element };
   }
   if (scene.layout === 'front') {
+    // Only the two things asked about: one in front, one behind, nothing over the mark.
     const direction = scene.direction ?? 1;
     element.append(
-      at(thing(b, 1), 280 - direction * 195, GROUND - 64, 128),
-      at(drawPlaceMark(scene.mark), 280, GROUND - 82, 164, direction < 0),
-      at(thing(a, 0), 280 + direction * 195, GROUND - 64, 128),
-      at(thing(c, 2), 280, 44, 84),
+      onGround(thing(b, 1), 210 - direction * 148, 124),
+      at(drawPlaceMark(scene.mark), 210, GROUND - 72, 144, direction < 0),
+      onGround(thing(a, 0), 210 + direction * 148, 124),
     );
     return { element };
   }
-  // Side and above: the mark in the middle, on the ground.
-  element.append(at(drawPlaceMark(scene.mark), 280, GROUND - 78, 156));
+  // Side and above: the mark in the middle, on the ground. A thing on it stands on its top
+  // surface: a stool's seat, a table's top, a tree's leaves, a crate's lid, a bed's mattress.
+  element.append(onGround(drawPlaceMark(scene.mark), 210, 156));
+  const topOf: Readonly<Record<string, number>> = {
+    stool: GROUND - 101,
+    table: GROUND - 112,
+    tree: GROUND - 132,
+    crate: GROUND - 140,
+    bed: GROUND - 81,
+  };
+  const onMark = (id: string, place: number): SVGGElement =>
+    at(thing(id, place), 210, (topOf[scene.mark] ?? GROUND - 101) - 48, 96);
   if (scene.layout === 'side') {
-    element.append(
-      at(thing(a, 0), 100, GROUND - 64, 128),
-      at(thing(b, 1), 460, GROUND - 64, 128),
-      at(thing(c, 2), 280, 70, 104),
-    );
+    element.append(onGround(thing(a, 0), 66, 124), onGround(thing(b, 1), 354, 124));
+    if (c) element.append(onMark(c, 2));
   } else {
-    element.append(
-      at(thing(c, 2), 100, GROUND - 64, 128),
-      at(thing(b, 1), 280, GROUND - 48, 96),
-      at(thing(a, 0), 280, 70, 104),
-    );
+    if (c) element.append(onGround(thing(c, 2), 66, 124));
+    // Under the mark, between its legs and clear of its underside; on it, on its top surface.
+    element.append(at(thing(b, 1), 210, GROUND - 32, 64), onMark(a, 0));
   }
   return { element };
 };

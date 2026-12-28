@@ -41,14 +41,14 @@ const countAsked = (scene: CountScene): number =>
 afterEach(() => setLanguage('vi'));
 
 describe('a picture built of shapes, counted', () => {
-  it('holds seven to ten pieces, three to five of them coming and going', () => {
+  it('holds seven to twelve pieces, three to six of them coming and going', () => {
     expect(SHAPE_PICTURES.length).toBeGreaterThanOrEqual(8);
     for (const picture of SHAPE_PICTURES) {
       expect(picture.pieces.length, picture.id).toBeGreaterThanOrEqual(7);
-      expect(picture.pieces.length, picture.id).toBeLessThanOrEqual(10);
+      expect(picture.pieces.length, picture.id).toBeLessThanOrEqual(12);
       const optional = picture.pieces.filter((piece) => (piece as { optional?: boolean }).optional);
       expect(optional.length, picture.id).toBeGreaterThanOrEqual(3);
-      expect(optional.length, picture.id).toBeLessThanOrEqual(5);
+      expect(optional.length, picture.id).toBeLessThanOrEqual(6);
     }
     // Narrower than the counting pictures, so a piece stays over 56 px on a low iPad window.
     expect(PICTURE_WIDTH).toBeLessThanOrEqual(560);

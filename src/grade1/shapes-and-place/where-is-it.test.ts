@@ -28,16 +28,16 @@ const sceneOf = (item: Grade1Item) => {
 const PLACES: Readonly<Record<string, readonly string[]>> = {
   side: ['left', 'right', 'on'],
   above: ['on', 'under', 'left'],
-  front: ['front', 'behind', 'above'],
+  front: ['front', 'behind'],
   between: ['left', 'middle', 'right'],
 };
 
 afterEach(() => setLanguage('vi'));
 
 describe('the marks and the things', () => {
-  it('marks left and right only by a thing with no front: stool, table, tree or crate', () => {
-    expect([...LANDMARKS].sort()).toEqual(['crate', 'stool', 'table', 'tree']);
-    expect([...FACINGS].sort()).toEqual(['car', 'person']);
+  it('marks left and right only by a thing with no front: stool, table, tree, crate or bed', () => {
+    expect([...LANDMARKS].sort()).toEqual(['bed', 'crate', 'stool', 'table', 'tree']);
+    expect([...FACINGS].sort()).toEqual(['lorry', 'person']);
     expect(WHERE_THINGS.length).toBeGreaterThanOrEqual(6);
     for (const { item, tier, seed } of items) {
       const scene = sceneOf(item);
@@ -69,7 +69,7 @@ describe('the marks and the things', () => {
   });
 
   it('says in the guide that left and right are as the child sees the screen', () => {
-    expect(grade1StageGuide(25)).toContain('theo phía em nhìn');
+    expect(grade1StageGuide(25)).toContain('theo phía nhìn vào màn hình');
     setLanguage('en');
     expect(grade1StageGuide(25).toLowerCase()).toContain('as you look');
   });
@@ -81,7 +81,8 @@ describe('the questions', () => {
       const scene = sceneOf(item);
       const options = optionsOf(item);
       const where = `tier ${tier} seed ${seed} ${item.story.key}`;
-      expect(options, where).toHaveLength(3);
+      expect(options.length, where).toBeGreaterThanOrEqual(2);
+      expect(options.length, where).toBeLessThanOrEqual(3);
       const right = options.filter((option) => option.correct);
       expect(right, where).toHaveLength(1);
       const places = PLACES[scene.layout] as readonly string[];
@@ -89,7 +90,7 @@ describe('the questions', () => {
       const answer = right[0]?.id as string;
       if (places.includes(answer)) {
         // Asked where a named thing stands: the right place is that thing's place.
-        const asked = String(item.story.params?.thing ?? '').replace(/^k:(pick)?[Pp]lace/, '');
+        const asked = String(item.story.params?.thing ?? '').replace(/^k:place/, '');
         const at = things.findIndex(
           (thing) => thing && asked.toLowerCase() === thing.replace('-', ''),
         );
@@ -97,7 +98,9 @@ describe('the questions', () => {
         expect(answer, where).toBe(places[at]);
       } else {
         // Asked which thing stands at a named place: the right thing stands there.
-        const place = String(item.story.params?.place ?? '');
+        const place = String(
+          item.story.params?.place ?? (scene.layout === 'between' ? 'middle' : ''),
+        );
         expect(places, where).toContain(place);
         expect(answer, where).toBe(things[places.indexOf(place)]);
       }

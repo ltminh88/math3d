@@ -134,6 +134,8 @@ test('the pieces stay finger-sized with air between them, on an iPad and on phon
     [1024, 694, 56],
     [834, 1194, 56],
     [412, 839, 44],
+    [375, 667, 44],
+    [360, 640, 44],
     [844, 390, 44],
     [667, 375, 44],
   ] as const;
@@ -143,7 +145,17 @@ test('the pieces stay finger-sized with air between them, on an iPad and on phon
       skillId: 'g1-count-shapes',
       tier: 1,
       story: { key: 'howManyShapes', params: { shape: 'k:shapeTriangle' } },
-      steps: [{ kind: 'number', prompt: { key: '' }, answer: 4 }],
+      steps: [
+        {
+          kind: 'choice',
+          prompt: { key: '' },
+          options: [3, 4, 5].map((n) => ({
+            id: String(n),
+            label: { key: 'n', params: { n } },
+            correct: n === 4,
+          })),
+        },
+      ],
       work: [],
       scene: {
         kind: 'g1-shape-picture',
@@ -212,7 +224,17 @@ test('a tapped piece is marked by its own outline, its number in its middle', as
     skillId: 'g1-count-shapes',
     tier: 1,
     story: { key: 'howManyShapes', params: { shape: 'k:shapeTriangle' } },
-    steps: [{ kind: 'number', prompt: { key: '' }, answer: 4 }],
+    steps: [
+      {
+        kind: 'choice',
+        prompt: { key: '' },
+        options: [3, 4, 5].map((n) => ({
+          id: String(n),
+          label: { key: 'n', params: { n } },
+          correct: n === 4,
+        })),
+      },
+    ],
     work: [],
     scene: {
       kind: 'g1-shape-picture',
@@ -267,6 +289,7 @@ test('drawn buttons take the whole card in a row, big enough, and stay put for a
     [1024, 694, 140],
     [834, 1194, 140],
     [667, 375, 90],
+    [693, 320, 90],
     [844, 390, 90],
     [412, 839, 90],
   ] as const;

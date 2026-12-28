@@ -7,7 +7,8 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { formById } from '../shapes-and-place/flat-shape-forms';
 import { SOLID_FORMS } from '../shapes-and-place/solid-forms';
 import { drawFlatShape } from './flat-shape-drawing';
-import { drawSolid, drawSolidThing } from './solid-drawing';
+import { drawSolid } from './solid-drawing';
+import { drawSolidThing } from './solid-things-drawing';
 
 /** The face of a button that carries `drawing`, the `place`-th button of its row. */
 export function shapeInAButton(drawing: string, place = 0): SVGSVGElement {

@@ -6,7 +6,7 @@ import { renderGrade1Prompt } from '../grade1-words';
 import { solidThingKey } from '../shapes-and-place/shape-names';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { SolidObjectScene } from './grade1-scenes';
-import { drawSolidThing } from './solid-drawing';
+import { drawSolidThing } from './solid-things-drawing';
 import './shapes-and-place.css';
 
 export const drawSolidObject: DrawGrade1Picture<SolidObjectScene> = ({ object }) => {

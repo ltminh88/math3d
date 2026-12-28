@@ -20,13 +20,17 @@ const form = (kind: SolidKind, n: number, w: number, h: number, depth: number): 
   depth,
 });
 
-// Cubes in four sizes, seen from the right and from the left, near and far: the front face is
-// always a square, so the child knows it by its equal edges and not by one posture.
-const CUBES: readonly SolidForm[] = [52, 60, 68, 76].flatMap((side, i) =>
-  [18, 24, 30].flatMap((depth, j) => [
-    form('cube', i * 6 + j * 2 + 1, side, side, depth),
-    form('cube', i * 6 + j * 2 + 2, side, side, -depth),
-  ]),
+// Cubes in six sizes, seen from the right and from the left: the front face is always a square,
+// so the child knows it by its equal edges and not by one posture. The depth goes with the edge:
+// a large front face with little depth behind it would look like a flat box.
+const CUBES: readonly SolidForm[] = [52, 57, 62, 67, 72, 77].flatMap((side, i) =>
+  [0.36, 0.44].flatMap((share, j) => {
+    const depth = Math.round(side * share);
+    return [
+      form('cube', i * 4 + j * 2 + 1, side, side, depth),
+      form('cube', i * 4 + j * 2 + 2, side, side, -depth),
+    ];
+  }),
 );
 
 // Cuboids lying down and standing up, every one at least half as long again as it is wide, so
@@ -80,15 +84,23 @@ export const SOLID_OBJECTS: readonly SolidObject[] = [
   { id: 'crate', solid: 'cube' },
   { id: 'ice', solid: 'cube' },
   { id: 'toy-block', solid: 'cube' },
+  { id: 'sugar-lump', solid: 'cube' },
   { id: 'brick', solid: 'box' },
   { id: 'fridge', solid: 'box' },
   { id: 'suitcase', solid: 'box' },
-  { id: 'schoolbag', solid: 'box' },
   { id: 'wardrobe', solid: 'box' },
-  { id: 'bench', solid: 'box' },
-  // The wrong things: round, so neither a cube nor a cuboid.
+  { id: 'eraser', solid: 'box' },
+  { id: 'pencil-box', solid: 'box' },
+  { id: 'milk-carton', solid: 'box' },
+  { id: 'dictionary', solid: 'box' },
+  // The wrong things: round, so neither a cube nor a cuboid, and enough of them that the same
+  // three do not stand as the wrong answers to every question.
   { id: 'ball', solid: 'ball' },
+  { id: 'marble', solid: 'ball' },
+  { id: 'orange', solid: 'ball' },
   { id: 'can', solid: 'can' },
+  { id: 'paper-roll', solid: 'can' },
+  { id: 'candle', solid: 'can' },
   { id: 'party-hat', solid: 'hat' },
 ];
 

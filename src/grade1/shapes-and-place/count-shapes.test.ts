@@ -22,11 +22,11 @@ function boxOf(piece: ShapePiece): { x: number; y: number; w: number; h: number 
 }
 
 describe('the pictures built of shapes', () => {
-  it('has at least eight of them, each of seven to ten pieces', () => {
+  it('has at least eight of them, each of seven to twelve pieces to choose from', () => {
     expect(SHAPE_PICTURES.length).toBeGreaterThanOrEqual(8);
     for (const picture of SHAPE_PICTURES) {
       expect(picture.pieces.length, picture.id).toBeGreaterThanOrEqual(7);
-      expect(picture.pieces.length, picture.id).toBeLessThanOrEqual(10);
+      expect(picture.pieces.length, picture.id).toBeLessThanOrEqual(12);
     }
   });
 

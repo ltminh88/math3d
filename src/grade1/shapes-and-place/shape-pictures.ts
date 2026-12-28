@@ -70,7 +70,9 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     cell('circle', 3, 0, 3, 0, true),
     cell('triangle', 3, 1, 2, 0, true),
     cell('circle', 0, 2, 2, 0, true),
+    cell('triangle', 1, 2, 3, 0, true),
     cell('circle', 2, 2, 1, 0, true),
+    cell('square', 3, 2, 4, 0, true),
   ]),
   // A train: windows over two carriages, four wheels under them.
   picture('train', [
@@ -81,6 +83,7 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     piece('rectangle', 416, 208, 168, 112, 2),
     cell('circle', 0, 2, 5),
     cell('circle', 1, 2, 3),
+    cell('square', 3, 0, 2, 0, true),
     cell('circle', 2, 2, 4),
     cell('circle', 3, 2, 1, 0, true),
   ]),
@@ -93,6 +96,7 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     cell('triangle', 1, 1, 4),
     cell('triangle', 2, 1, 0),
     piece('rectangle', 280, 344, 224, 112, 4),
+    cell('triangle', 3, 1, 3, 0, true),
     cell('circle', 0, 2, 2, 0, true),
     cell('circle', 3, 2, 1),
   ]),
@@ -144,7 +148,7 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     piece('rectangle', 212, 240, 112, 168, 0),
     piece('rectangle', 348, 240, 112, 168, 2),
     cell('triangle', 3, 1, 4, 0, true),
-    cell('square', 3, 2, 1, 0, true),
+    cell('triangle', 3, 2, 1, 0, true),
   ]),
   // Strings of flags: triangles over squares over long flags, a balloon.
   picture('flags', [
@@ -180,6 +184,7 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     cell('square', 0, 1, 0, 0, true),
     cell('square', 1, 1, 2),
     cell('square', 2, 1, 1, 0, true),
+    cell('circle', 3, 1, 0, 0, true),
     piece('rectangle', 144, 344, 168, 112, 2),
     cell('triangle', 2, 2, 2, -90, true),
     cell('triangle', 3, 2, 4, 90),

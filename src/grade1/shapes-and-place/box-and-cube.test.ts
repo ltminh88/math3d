@@ -74,18 +74,15 @@ describe('the forms of the solids', () => {
 });
 
 describe('the real things', () => {
-  it('has things of both solids and the ball, the can and the party hat to be wrong', () => {
+  it('has things of both solids and round things to be wrong with', () => {
     for (const solid of ['cube', 'box'] as const)
-      expect(SOLID_OBJECTS.filter((one) => one.solid === solid).length).toBeGreaterThanOrEqual(4);
-    expect(SOLID_OBJECTS.filter((one) => one.solid === 'ball').map((one) => one.id)).toEqual([
-      'ball',
-    ]);
-    expect(SOLID_OBJECTS.filter((one) => one.solid === 'can').map((one) => one.id)).toEqual([
-      'can',
-    ]);
-    expect(SOLID_OBJECTS.filter((one) => one.solid === 'hat').map((one) => one.id)).toEqual([
-      'party-hat',
-    ]);
+      expect(SOLID_OBJECTS.filter((one) => one.solid === solid).length).toBeGreaterThanOrEqual(6);
+    for (const solid of ['ball', 'can', 'hat'] as const)
+      expect(SOLID_OBJECTS.filter((one) => one.solid === solid).length).toBeGreaterThanOrEqual(1);
+    // Enough round things that the same three are not the wrong answers every time.
+    expect(
+      SOLID_OBJECTS.filter((one) => one.solid !== 'cube' && one.solid !== 'box').length,
+    ).toBeGreaterThanOrEqual(6);
   });
 
   it.each(['vi', 'en'] as const)('names no thing with the solid it is shaped like (%s)', (lang) => {
@@ -102,12 +99,17 @@ describe('the real things', () => {
 });
 
 describe('picking the solid', () => {
-  it('never stands a cube as a wrong cuboid, and sometimes a cuboid beside a cube', () => {
+  it('never stands a drawn cube as a wrong cuboid, and sometimes a cuboid beside a cube', () => {
     let cuboidBesideCube = 0;
     for (const { item, tier, seed } of items) {
       const asked = askedSolid(item);
       const kinds = optionsOf(item).map((option) => kindOfDrawing(option.drawing, option.id));
-      if (asked === 'box') expect(kinds, `tier ${tier} seed ${seed}`).not.toContain('cube');
+      // Naming a cuboid thing in words offers the cube as a wrong name; a drawn cube never
+      // stands as a wrong cuboid, and a cube thing is never offered the cuboid's name.
+      if (asked === 'box' && item.story.key !== 'thingSolidForm')
+        expect(kinds, `tier ${tier} seed ${seed}`).not.toContain('cube');
+      if (asked === 'cube' && item.story.key === 'thingSolidForm')
+        expect(kinds, `tier ${tier} seed ${seed}`).not.toContain('box');
       if (asked === 'cube' && kinds.includes('box')) cuboidBesideCube++;
       expect(
         kinds.filter((kind) => kind === asked),
