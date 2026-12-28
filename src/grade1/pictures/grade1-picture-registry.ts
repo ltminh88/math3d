@@ -1,6 +1,7 @@
 // The pictures of grade-1 maths, one file for each kind. They have a list of their own because a
 // child touches them, while the pictures of the other levels stand still.
 import type { PracticeScene } from '../../practice/practice-scene';
+import { drawClockOnTheHour } from './clock-on-the-hour-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawTakeAway } from './take-away-picture';
@@ -8,6 +9,7 @@ import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
 import { drawTwoGroups } from './two-groups-picture';
 import { drawTwoRows } from './two-rows-picture';
+import { drawWeekStrip } from './week-strip-picture';
 
 const PICTURES: {
   readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
@@ -17,6 +19,8 @@ const PICTURES: {
   'g1-two-groups': drawTwoGroups,
   'g1-take-away': drawTakeAway,
   'g1-two-rows': drawTwoRows,
+  'g1-week-strip': drawWeekStrip,
+  'g1-clock': drawClockOnTheHour,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);

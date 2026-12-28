@@ -1,0 +1,156 @@
+/* A clock face on the full hour (clock-on-the-hour-picture.ts). */
+.g1-clock__face {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+.g1-clock__number {
+  font: 900 34px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.g1-clock__hand {
+  stroke-linecap: round;
+}
+
+.g1-clock__hand--long {
+  stroke: #457b9d;
+  stroke-width: 8;
+}
+
+.g1-clock__hand--short {
+  stroke: #d1495b;
+  stroke-width: 14;
+}
+
+.g1-clock__pin {
+  fill: var(--ink);
+}
+
+/* From the second hint on the long hand steps back, so the short one is looked at first. */
+.g1-clock--look .g1-clock__hand--long {
+  opacity: 0.3;
+}
+
+.g1-clock--look .g1-clock__hand--short {
+  stroke-width: 20;
+}
+
+/* The clock the child sets (src/ui/kit/clock-setter.ts), wherever a question of grade-1 maths is
+   asked: in the colours of the picture above. Both hands end below the numbers, or the long one
+   would hide the 12 all the time. */
+.kit-clock-setter--full-hours {
+  & .kit-clock-setter__face {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  & .kit-clock-setter__num {
+    font-weight: 900;
+  }
+  & .kit-clock-setter__hand--hour {
+    height: 19.5%;
+  }
+  & .kit-clock-setter__hand--minute {
+    height: 28.5%;
+  }
+  & .kit-clock-setter__hand-line {
+    width: 12px;
+    border-radius: 6px;
+    background: #d1495b;
+  }
+  & .kit-clock-setter__hand--minute .kit-clock-setter__hand-line {
+    width: 7px;
+    background: #457b9d;
+  }
+  & .kit-clock-setter__dot {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* In the practice box on an upright phone: two buttons instead of four, "Xong" beside them. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content .kit-clock-setter--full-hours {
+    & .kit-clock-setter__controls {
+      grid-template-columns: repeat(2, auto);
+      grid-column: 1;
+    }
+    & .kit-clock-setter__done {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
+
+/* On the card of a stage it is as large as the screen lets it be: a finger aims at its numbers. */
+.level-layer .math1-panel:has(.kit-clock-setter) {
+  --g1-face: 340px;
+  --g1-set: 56px;
+}
+.level-layer .math1-panel .kit-clock-setter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  width: min(100%, max(var(--g1-face), 260px));
+  max-width: none;
+  margin-inline: auto;
+
+  & .kit-clock-setter__face {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, var(--g1-face));
+    border-width: 6px;
+    font-size: calc(var(--g1-face) * 0.11);
+  }
+  & .kit-clock-setter__controls {
+    flex-wrap: nowrap;
+  }
+  & button {
+    min-width: 0;
+    min-height: var(--g1-set);
+    padding-inline: 10px;
+    font-size: calc(var(--g1-letters) * 0.72);
+  }
+}
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel:has(.kit-clock-setter) {
+    --g1-face: clamp(170px, calc(100dvh - 455px), 310px);
+    --g1-set: 48px;
+  }
+}
+/* Wider than high, and in windows about as wide as high: the clock has the right side to itself,
+   the words and hints the left one. Their rows keep their room, so the clock stays in its place. */
+@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (max-height: 900px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:has(.kit-clock-setter) {
+    --g1-question: picture;
+    grid-template:
+      "title answers" min-content
+      "picture answers" minmax(min-content, 1fr)
+      "ask answers" min-content
+      "said answers" minmax(54px, auto)
+      "hint answers" minmax(106px, auto) / minmax(0, 1fr) var(--g1-face);
+
+    & > .numberfort-hint-button {
+      justify-self: start;
+    }
+    & > .feedback {
+      grid-column: 1;
+      text-align: start;
+    }
+    & > :is(.numberfort-hint, .numberfort-next) {
+      grid-area: hint;
+    }
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel.math1-panel:has(.kit-clock-setter) {
+    --g1-face: clamp(190px, calc(100dvh - 116px), 34vw);
+    --g1-set: 46px;
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content minmax(20px, auto) minmax(
+        62px,
+        auto
+      );
+  }
+}

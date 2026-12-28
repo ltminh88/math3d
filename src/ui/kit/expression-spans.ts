@@ -3,8 +3,9 @@
 // with its unit, "7 cm") goes into an inline-block span capped at the
 // column width, so it moves to the next line in one piece when it fits
 // there, and still wraps inside itself when it is longer than the column.
-// The punctuation right after it rides inside the span, so a full stop
-// never drops to a line of its own. textContent is unchanged.
+// The marks that touch it ride inside the span: the punctuation right after
+// it, so a full stop never drops to a line of its own, and the quotation
+// marks or brackets around it. textContent is unchanged.
 //
 // A number is digits, "?" (a missing digit: "2??7", "4?0", a lone "?") and
 // the narrow no-break space that groups thousands ("4 345"), so a span
@@ -54,7 +55,8 @@ const HYPHENATED = String.raw`(?:${NUMBER} )?\p{L}+(?:-\p{L}+)+(?: vuông(?![\p{
 const TAIL = String.raw`\p{L}+ (?:\?|□)(?:[.,!;](?=$| )|(?=$))`;
 const EXPRESSION = new RegExp(`${SUM}|${TIME}|${WITH_UNIT}|${HYPHENATED}|${TAIL}`, 'gu');
 const TAIL_ONLY = new RegExp(`^${TAIL}$`, 'u');
-const TRAILING_PUNCT = /^[.,?!;:]/;
+const MARKS_BEFORE = /[“‘"(]+$/;
+const MARKS_AFTER = /^[”’")]*[.,?!;:]?/;
 const MEASURE = new RegExp(String.raw`(\(?${NUMBER} ?${UNIT}\)?[.,?!;:]?)`, 'gu');
 
 /** The text as plain runs and expression runs, in order, nothing lost. */
@@ -62,11 +64,15 @@ export function splitExpressions(text: string): TextPart[] {
   const parts: TextPart[] = [];
   let at = 0;
   for (const match of text.matchAll(EXPRESSION)) {
-    let end = match.index + match[0].length;
-    // Punctuation touching the expression belongs inside its span.
-    if (!TAIL_ONLY.test(match[0]) && TRAILING_PUNCT.test(text[end] ?? '')) end += 1;
-    if (match.index > at) parts.push({ text: text.slice(at, match.index), expr: false });
-    const piece = text.slice(match.index, end);
+    let start = match.index;
+    let end = start + match[0].length;
+    // Marks touching the expression belong inside its span.
+    if (!TAIL_ONLY.test(match[0])) {
+      start -= text.slice(at, start).match(MARKS_BEFORE)?.[0].length ?? 0;
+      end += text.slice(end).match(MARKS_AFTER)?.[0].length ?? 0;
+    }
+    if (start > at) parts.push({ text: text.slice(at, start), expr: false });
+    const piece = text.slice(start, end);
     parts.push({ text: piece, expr: true, nowrap: TAIL_ONLY.test(piece) });
     at = end;
   }
