@@ -3,6 +3,7 @@
 // R turns the plot, H asks for a hint, 1-4 + Enter pick equations. Listens on `document` with the
 // level disposer's signal, in the capture phase so planting keys never reach the 3D tap layer.
 import { Box3, Vector3 } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import type { LevelContext, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
 import '../shared/level-zoom.css';
@@ -130,6 +131,7 @@ export function start(ctx: LevelContext): LevelSession {
   return {
     scene: stage.scene,
     camera: stage.camera,
+    wantsRender: drawOnlyChanges(stage.scene, stage.camera),
     update(dt) {
       const { grid, phase } = fieldGame.status();
       // -1: the celebration frames the whole meadow instead of a plot.

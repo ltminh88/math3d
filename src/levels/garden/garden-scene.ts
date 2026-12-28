@@ -3,6 +3,7 @@
 // skill box) and wires the panel, the step cards, keys and the celebration ("Về cổng" exits as
 // completed after every round was recorded).
 import { Scene } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -128,6 +129,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: view.camera,
+    wantsRender: drawOnlyChanges(scene, view.camera),
     update(dt, time) {
       c.update(dt);
       views.row.update(dt, time);

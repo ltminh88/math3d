@@ -61,6 +61,17 @@
     justify-self: center;
     width: min(220px, calc(100dvh - 484px));
   }
+  /* The full-hours clock has two buttons and no readout to house, so its face keeps the room
+     the grade-3 formula took from it: at least 190 px on the shortest upright phones. */
+  #dialog-content .kit-clock-setter--full-hours .kit-clock-setter__face {
+    width: min(220px, calc(100dvh - 362px));
+  }
+  /* While the tap-first note stands, the face gives it the room instead of scrolling. */
+  #dialog-content
+    .kit-clock-setter--full-hours:has(.kit-clock-setter__note:not([hidden]))
+    .kit-clock-setter__face {
+    width: calc(min(220px, calc(100dvh - 362px)) - 44px);
+  }
   #dialog-content .kit-clock-setter__controls {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

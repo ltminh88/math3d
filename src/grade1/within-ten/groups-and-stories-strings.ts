@@ -63,8 +63,8 @@ const VI: Readonly<Record<StoryWay, WayWords>> = {
 const EN: Readonly<Record<StoryWay, WayWords>> = {
   perch: {
     gone: '{b} flew away',
-    more: 'There were {a} {thing} in the tree. {b} more flew in.',
-    fewer: 'There were {a} {thing} in the tree. {b} flew away.',
+    more: 'There were {a} {thing} in a tree. {b} more flew in.',
+    fewer: 'There were {a} {thing} in a tree. {b} flew away.',
   },
   fly: {
     gone: '{b} flew away',

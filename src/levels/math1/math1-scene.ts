@@ -9,6 +9,7 @@ import { buildNumberfortDiorama } from '../numberfort/numberfort-diorama-builder
 import { listenNumberfortKeys } from '../numberfort/numberfort-input';
 import { NumberfortPanel } from '../numberfort/numberfort-panel';
 import { NumberfortRoundController } from '../numberfort/numberfort-round-controller';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -25,6 +26,7 @@ import './math1-panel.css';
 import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
+import './math1-two-step-and-pictures.css';
 
 function start(ctx: LevelContext): LevelSession {
   const cs = math1Strings(ctx.defineStrings);
@@ -95,6 +97,9 @@ function start(ctx: LevelContext): LevelSession {
         const answers = card.querySelectorAll('.kit-choices button');
         const words = [...answers].some((button) => /\p{L}{2}/u.test(button.textContent ?? ''));
         card.toggleAttribute('data-words', words);
+        // Pictures to count stand in rows of five: the sheet keeps the row break.
+        const pictures = [...answers].some((button) => button.textContent?.includes('\n'));
+        card.toggleAttribute('data-pictures', pictures);
         // "4 + 3 = ?" has room for larger signs than a sentence.
         const story = card.querySelector('.kit-step-card__story')?.textContent?.trim();
         if (story && !/\p{L}/u.test(story)) card.dataset.sum = story.length > 11 ? 'long' : 'short';
@@ -116,6 +121,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: view.camera,
+    wantsRender: drawOnlyChanges(scene, view.camera),
     update(dt) {
       c.update(dt);
       view.update();

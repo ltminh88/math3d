@@ -48,6 +48,9 @@ export function createChoiceButtons(
       },
       doc,
     );
+    // A label with a row break in it (pictures standing five to a row) keeps the break
+    // wherever the buttons stand: the level and the practice box share the kit rule.
+    if (choice.label.includes('\n')) button.classList.add('kit-choice--lines');
     return button;
   });
   if (buttons.length === 4) {

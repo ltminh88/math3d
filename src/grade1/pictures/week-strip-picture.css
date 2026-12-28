@@ -1,8 +1,9 @@
-/* The row of seven days (week-strip-picture.ts). */
+/* The row of seven days (week-strip-picture.ts): one strip the days share, divided by hairlines,
+   not seven separate boxes that look like buttons. */
 .g1-day__box {
   fill: var(--paper);
   stroke: #c9bda6;
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 .g1-day__name {

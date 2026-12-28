@@ -26,6 +26,11 @@ export function thingsToTouch(scene: Grade1Scene): number {
       return scene.mode === 'hidden' ? scene.first : scene.first + scene.second;
     case 'g1-two-rows':
       return scene.top + scene.bottom;
+    case 'g1-bundles':
+      return scene.tens + scene.ones;
+    case 'g1-hundred-chart':
+    case 'g1-number-card':
+      return 0;
   }
 }
 

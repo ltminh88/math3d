@@ -31,6 +31,45 @@ export function stageSkills(skills: readonly string[], stats: Stats, rounds: num
 /** A child who has moved up since the last run still sees the same "3 + 4 = ?". */
 const STEPS: readonly SkillTier[] = [1, 2, 3];
 
+/**
+ * The fingerprints this question would have worn in the run before: at any tier, and
+ * with its number chosen instead of typed, or typed instead of chosen. Choosing 5 and
+ * typing 5 are the same question to the child who met it last run.
+ */
+function printsBefore(item: PracticeItem): number[] {
+  const step = item.steps.length === 1 ? item.steps[0] : undefined;
+  const swapped =
+    step?.kind === 'number'
+      ? [
+          {
+            kind: 'choice' as const,
+            prompt: step.prompt,
+            options: [
+              {
+                id: String(step.answer),
+                label: { key: 'n', params: { n: step.answer } },
+                correct: true,
+              },
+              { id: 'x', label: { key: 'n', params: { n: step.answer + 1 } }, correct: false },
+              { id: 'y', label: { key: 'n', params: { n: step.answer + 2 } }, correct: false },
+            ],
+          },
+        ]
+      : step?.kind === 'choice' && step.options.find((option) => option.correct)?.label.key === 'n'
+        ? [
+            {
+              kind: 'number' as const,
+              prompt: step.prompt,
+              answer: Number(step.options.find((option) => option.correct)?.label.params?.n),
+            },
+          ]
+        : null;
+  return STEPS.flatMap((tier) => [
+    itemFingerprint({ ...item, tier }),
+    ...(swapped ? [itemFingerprint({ ...item, tier, steps: swapped })] : []),
+  ]);
+}
+
 /** Sums of one run that went wrong before, beside the one with a zero; never two of them in a row. */
 const MOST_AGAIN = 3;
 
@@ -76,6 +115,8 @@ export function planGrade1Run(
       );
     const tooMany = (answer: string): boolean =>
       answers.length > 1 && answers.slice(-2).every((given) => given === answer);
+    const askedBefore = (other: PracticeItem): boolean =>
+      printsBefore(other).some((print) => previous.includes(print));
     let item = draw();
     if (sumAsked(item) === undefined) {
       const tooAlike = (other: PracticeItem): boolean => {
@@ -84,7 +125,8 @@ export function planGrade1Run(
           tooMany(answerOf(other)) ||
           numbers.has(seen ?? '') ||
           (rare === true && rareMet) ||
-          STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step })))
+          shown.has(itemFingerprint(other)) ||
+          askedBefore(other)
         );
       };
       for (let i = 1; i < OTHER_TRIES && tooAlike(item); i++) item = draw();
@@ -94,18 +136,21 @@ export function planGrade1Run(
     } else {
       if (rareRound < 0) rareRound = randInt(learning.rng, round, rounds - 1);
       const rare = round === rareRound;
-      const unwanted = (other: PracticeItem): boolean =>
-        Boolean((other as Grade1Item).rare) !== rare ||
+      const unwanted = (other: PracticeItem, rareMatters = true): boolean =>
+        (rareMatters && Boolean((other as Grade1Item).rare) !== rare) ||
         sums.has(sumAsked(other)) ||
         numbers.has((other as Grade1Item).numbers ?? '') ||
         shown.has(itemFingerprint(other)) ||
-        STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step }))) ||
+        askedBefore(other) ||
         tooMany(answerOf(other));
       const deal = () => itemForSkill(skillId, learning.rng, tier);
       const again = round > 0 && missedBefore.size < MOST_AGAIN && !missedBefore.has(round - 1);
       item = nextSum(deal, stats[factKey], { again: rare || again, rare, unwanted });
-      // A stage with no rare sum deals none: fall back to a plain fresh draw.
+      // A stage with no rare sum deals none, however often it is drawn for: then the
+      // rare wish alone is dropped, and every other guard still holds for the draw
+      // that is taken, instead of the last of two hundred unchecked draws.
       for (let i = 1; i < OTHER_TRIES && unwanted(item); i++) item = draw();
+      for (let i = 1; i < OTHER_TRIES && unwanted(item, false); i++) item = draw();
       const sum = sumAsked(item);
       sums.add(sum);
       const shows = (item as Grade1Item).numbers;
