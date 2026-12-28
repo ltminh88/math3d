@@ -1,16 +1,15 @@
-// Grade-1 maths on low phones held sideways (740x360, 667x375, 852x393): every skill the level
-// can ask, every tier, four seeds so the answer forms of a skill all come up, in Vietnamese and
-// English with a loudspeaker beside the question. In every state (asking each step, hints 1-3,
-// wrong under the last hint, done) the card does not scroll, nothing lies over anything else,
-// every button is at least 44 px, the loudspeaker is there and that big too, and the first answer
-// control moves less than 3 px when hints and the wrong-answer remark arrive.
+// Grade-1 maths on low phones held sideways, from a tall 732x412 down to a zoomed 693x320:
+// every skill the level can ask, every tier, four seeds so the answer forms of a skill all come
+// up, in Vietnamese and English with a loudspeaker beside the question. In every state (asking
+// each step, hints 1-3, wrong under the last hint, done) nothing lies over anything else, every
+// button is at least 44 px, the loudspeaker is there and that big too, and the first answer
+// control moves less than 3 px when hints and the wrong-answer remark arrive. The card does not
+// scroll either, except at 693x320, where up to 14 px of scroll is allowed rather than a
+// keypad lying over the hint button.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import {
-  measurePanelInPage,
-  type SweepRecord,
-  sweepSkillLevelInPage,
-} from './level-states-sweep-drive';
+import { LOW_PHONE_MEASURE_SOURCE, type LowPhoneRecord } from './grade1-low-phones-measure';
+import { sweepSkillLevelInPage } from './level-states-sweep-drive';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
@@ -22,8 +21,12 @@ test.beforeEach(({ page: _page }, info) => {
 
 const PHONES = [
   [740, 360],
+  [720, 360],
   [667, 375],
   [852, 393],
+  [852, 343],
+  [732, 412],
+  [693, 320],
 ] as const;
 
 async function openStage(page: Page, lang: string): Promise<void> {
@@ -47,10 +50,10 @@ async function openStage(page: Page, lang: string): Promise<void> {
   });
 }
 
-const faultsOf = (state: SweepRecord): string[] =>
+const faultsOf = (state: LowPhoneRecord, height: number): string[] =>
   [
     state.state.startsWith('present-error') && 'no question',
-    state.scrollY > 1 && `scrolls ${state.scrollY} px`,
+    state.scrollY > (height <= 320 ? 14 : 1) && `scrolls ${state.scrollY} px`,
     state.scrollX > 1 && `scrolls ${state.scrollX} px sideways`,
     state.smallButtons > 0 && 'a button under 44 px',
     (state.speaker ?? 0) < 44 && `loudspeaker ${state.speaker} px`,
@@ -63,7 +66,7 @@ const faultsOf = (state: SweepRecord): string[] =>
   ].filter((fault): fault is string => Boolean(fault));
 
 /** The first answer control of a step stays put while hints and the remark come. */
-function movedFaults(states: SweepRecord[]): string[] {
+function movedFaults(states: LowPhoneRecord[]): string[] {
   const asking = new Map<string, number>();
   const wrong: string[] = [];
   for (const state of states) {
@@ -86,21 +89,21 @@ for (const lang of ['vi', 'en'])
       expect(skills).toBeGreaterThan(20);
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(150); // The camera and the card follow the new size.
-      const states = await page.evaluate(sweepSkillLevelInPage, {
+      const states = (await page.evaluate(sweepSkillLevelInPage, {
         level: 'math1',
         tiers: [1, 2, 3],
         seeds: [1, 2, 3, 4],
-        measureSource: measurePanelInPage.toString(),
-      });
+        measureSource: LOW_PHONE_MEASURE_SOURCE,
+      })) as LowPhoneRecord[];
       expect(new Set(states.map(({ label }) => label)).size).toBe(skills * 12);
       const forms = new Set(
         states.flatMap(({ forms }) => (forms ?? '').split(',').filter(Boolean)),
       );
-      for (const form of ['number', 'choice', 'match', 'set-clock'])
+      for (const form of ['number', 'choice', 'match', 'set-clock', 'order'])
         expect(forms.has(form), `form ${form} never came up`).toBe(true);
       const wrong: string[] = [];
       for (const state of states)
-        for (const fault of faultsOf(state))
+        for (const fault of faultsOf(state, height))
           wrong.push(`${state.label} ${state.state}: ${fault} ${state.sample}`);
       wrong.push(...movedFaults(states));
       const groups = new Map<string, number>();
@@ -119,7 +122,8 @@ const SHOTS = [
   ['choice', 'g1-count-to-10', 1, 1],
   ['number', 'g1-add-within-10', 1, 1],
   ['match', 'g1-match-sums', 1, 1],
-  ['set-clock', 'g1-hours-on-the-clock', 1, 1],
+  ['set-clock', 'g1-hours-on-the-clock', 1, 4],
+  ['order', 'g1-number-sequence', 3, 1],
   ['column', 'g1-column-sums', 1, 1],
   ['story', 'g1-picture-story', 3, 1],
 ] as const;
@@ -136,6 +140,11 @@ for (const lang of ['vi', 'en'])
         tier,
       ] as const);
       await expect(page.locator('.math1-panel .kit-question-speaker')).toBeVisible();
+      if (!['column', 'story'].includes(form))
+        expect(
+          await page.evaluate(() => window.__math1?.state().steps.map((step) => step.kind)),
+          `${form}: the photographed question is not that form`,
+        ).toContain(form);
       const before = await page.evaluate(() =>
         Math.round(
           document.querySelector('.math1-panel .kit-step-card__steps')?.getBoundingClientRect()
