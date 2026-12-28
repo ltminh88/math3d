@@ -10,6 +10,7 @@ import { thingNamedBy } from './countable-things';
 import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
 import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
+import { lengthsWords } from './length-and-time/lengths-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
 import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
@@ -23,6 +24,7 @@ export const GRADE1_WORD_TABLES = [
   toOneHundredWords,
   addSubtract100Words,
   daysAndHoursWords,
+  lengthsWords,
 ] as const;
 
 export const hasGrade1Words = (key: string): boolean =>

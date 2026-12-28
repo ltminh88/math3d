@@ -6,7 +6,8 @@ import { renderTimePrompt } from '../../time/time-strings';
 import { tk } from './ui-kit-strings';
 
 export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
-  if (step.kind === 'number') return formatNumber(step.answer);
+  if (step.kind === 'number')
+    return step.unit ? `${formatNumber(step.answer)} ${step.unit}` : formatNumber(step.answer);
   if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');
   // A full hour is said in words, as the stage that asks for full hours says it; a clock
   // with minutes keeps its digital time.
