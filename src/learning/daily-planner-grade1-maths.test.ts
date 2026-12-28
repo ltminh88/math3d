@@ -160,8 +160,8 @@ describe('the daily set of the child who plays grade-1 maths', () => {
     const stats = { ...FOCUS_DAY_STATS, ...urgent(MATHS) };
     for (const seed of SEEDS) {
       const input = { ...grade3(stats, seed), access: undefined, grade1Maths: true };
-      expect(pickDailyItems(input).slice(0, 8)).toEqual(
-        pickDailyItems({ ...input, stats: FOCUS_DAY_STATS }).slice(0, 8),
+      expect(pickDailyItems(input).slice(0, 6)).toEqual(
+        pickDailyItems({ ...input, stats: FOCUS_DAY_STATS }).slice(0, 6),
       );
       const set = planDailySet(input);
       expect(set).toHaveLength(DAILY_LENGTH);

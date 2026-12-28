@@ -6,6 +6,7 @@ import { appSettings } from '../store/app-settings';
 import { emptyProgressRecords } from '../store/profile-replacement';
 import { openDialog } from './dialog';
 import { defaultProgressView, gameState, getWorld } from './game-state';
+import { grade1MathsProgressButtonHtml, wireGrade1MathsProgress } from './grade1-maths-progress';
 import { refreshHud } from './hud';
 import { byId, icon } from './icons';
 import { forgetLastArea, lastAreaResetDidNotLand } from './last-area-game-hooks';
@@ -32,12 +33,23 @@ function saveCodeButtonsHtml(): string {
   return `<div class="settings-save-codes">${out}${button('settings-enter-save-code', ts('importButton'))}</div>`;
 }
 
+/**
+ * "Đổi người chơi", and beside it the grade-1 maths progress for a parent of that child: the
+ * two share one row, so the settings do not grow. Empty progress, the button stands alone.
+ */
+function switchPlayerHtml(): string {
+  const out = `<button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button>`;
+  const progress = grade1MathsProgressButtonHtml();
+  if (!progress) return out;
+  return `<div class="settings-two-buttons">${progress}${out}</div>`;
+}
+
 function settingsBodyHtml(): string {
   const { sound, music } = appSettings.get();
   const stats = Object.values(factCountsView());
   const attempts = stats.reduce((sum, stat) => sum + stat.attempts, 0);
   const correct = stats.reduce((sum, stat) => sum + stat.correct, 0);
-  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div>${questionVoiceSettingsHtml()}<div class="progress-summary"><span><strong>${formatNumber(gameState.progress.xp)}</strong>XP tích lũy</span><span><strong>${formatNumber(attempts)}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button>${saveCodeButtonsHtml()}<button id="switch-player" class="secondary wide">${icon('reset')} ${tp('switchButton')}</button><button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
+  return `<div class="settings-row"><span>Hiệu ứng âm thanh</span><button id="toggle-sound" class="switch" role="switch" aria-checked="${sound}" aria-label="Hiệu ứng âm thanh"><i></i></button></div><div class="settings-row"><span>Nhạc nền nhẹ nhàng</span><button id="toggle-music" class="switch" role="switch" aria-checked="${music}" aria-label="Nhạc nền"><i></i></button></div>${questionVoiceSettingsHtml()}<div class="progress-summary"><span><strong>${formatNumber(gameState.progress.xp)}</strong>XP tích lũy</span><span><strong>${formatNumber(attempts)}</strong>Lượt trả lời</span><span><strong>${attempts ? Math.round((correct / attempts) * 100) : 0}%</strong>Trả lời đúng</span></div><p class="book-note">Tiến trình tự lưu trên trình duyệt này, không cần tài khoản. Xóa dữ liệu trình duyệt sẽ xóa tiến trình.</p><button id="save-now" class="secondary wide">${icon('save')} Lưu tiến trình</button>${saveCodeButtonsHtml()}${switchPlayerHtml()}<button id="return-menu" class="text-button centered">Về màn hình chính</button><button id="reset-progress" class="text-button danger centered">${icon('reset')} Chơi lại từ đầu</button>`;
 }
 
 /** Wipes progress: fresh profile, bridge reset, player back at the start, back to the menu. */
@@ -91,6 +103,7 @@ export function openSettings(): void {
     openSettings();
   };
   wireQuestionVoiceSettings();
+  wireGrade1MathsProgress();
   byId('save-now').onclick = () => {
     void flushProgress().then((ok) => {
       if (ok && connectedStore()?.persistent) {
