@@ -4,6 +4,10 @@
 import { defineStrings, type Params } from '../i18n/i18n';
 import { formatNumber } from '../numbers/numbers-format';
 import {
+  FULL_HOUR_WRONG_ANSWER_EN,
+  FULL_HOUR_WRONG_ANSWER_VI,
+} from './wrong-answer-full-hour-strings';
+import {
   KILOGRAM_WRONG_ANSWER_EN,
   KILOGRAM_WRONG_ANSWER_VI,
 } from './wrong-answer-kilogram-strings';
@@ -15,6 +19,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     ...UNKNOWN_WRONG_ANSWER_VI,
     ...KILOGRAM_WRONG_ANSWER_VI,
     ...SIGN_WRONG_ANSWER_VI,
+    ...FULL_HOUR_WRONG_ANSWER_VI,
     // Nhóm 2 — bài toán hai bước (wp-times-then-sub / wp-divide-then-sub)
     wp2Step0AddInstead:
       'Bạn cộng {a} với {n} rồi, nhưng gấp {n} lần là phép nhân. Mình thử lấy {a} nhân {n} xem bằng mấy nhé.',
@@ -303,6 +308,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     ...UNKNOWN_WRONG_ANSWER_EN,
     ...KILOGRAM_WRONG_ANSWER_EN,
     ...SIGN_WRONG_ANSWER_EN,
+    ...FULL_HOUR_WRONG_ANSWER_EN,
     wp2Step0AddInstead:
       'You added {a} and {n}, but {n} times as many means multiply. Try {a} times {n} and see what you get.',
     wp2Step0ForgotTimes:
