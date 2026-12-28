@@ -3,11 +3,13 @@
 import { allRegions, anyRegionById, isAreaUnlocked } from '../config/expansion-region-lookup';
 import { expansionRegionText } from '../config/expansion-region-strings';
 import { type AnyRegion, isExpansionRegion } from '../config/expansion-regions';
-import { translateDomTree, translateLongText, translateText } from '../i18n/legacy-translator';
+import { watchPageShownAgain } from '../core/page-shown-again';
+import { getLanguage } from '../i18n/i18n';
+import { translateDomTree, translateLongText } from '../i18n/legacy-translator';
 import { enterLevelFromMap, isLevelRunning } from '../levels/shared/level-gates';
 import { clearRequestedStage } from '../levels/shared/level-stage-override';
 import { areaAtMapPoint } from '../map/map-area-hit-test';
-import { drawMap, type MapDrawState } from '../map/map-render';
+import { drawMap } from '../map/map-render';
 import {
   computeWorldMapView,
   mapShowsLabels,
@@ -20,40 +22,26 @@ import './map-overlay-short-landscape.css';
 import './map-shut-places.css';
 import './map-stages-phone.css';
 import './map-stages-narrow-and-ipad.css';
+import { forgetMinimap, mapDrawState } from './map-draw-state-and-minimap';
+import { createMapRedraw, mapShownAs } from './map-redraw-when-changed';
 import { regionLevelHtml, wireMapLevelSwitches } from './map-region-levels';
 import { STAGE_PANEL, scrollCurrentMapBlockIntoView } from './map-stage-list';
 
-function mapDrawState(labels: boolean, withSelection = labels): MapDrawState {
-  const world = getWorld();
-  const position = world.player.position;
-  return {
-    player: { x: position.x, z: position.z, facing: world.player.rotation.y },
-    milo: { x: world.milo.position.x, z: world.milo.position.z },
-    bridge: gameState.progress.bridge,
-    questComplete: gameState.progress.questComplete,
-    selected: withSelection ? gameState.selectedRegionId : undefined,
-    labels,
-    avoidLabelOverlap: true,
-    translate: translateText,
-    time: performance.now() / 1000,
-    expansion: { name: (region) => expansionRegionText(region, 'name') },
-  };
-}
+export { drawMinimap } from './map-draw-state-and-minimap';
 
-/** Redraws the corner minimap, centred on the player and rotated with the camera. */
-export function drawMinimap(): void {
-  const { ctx, w, h } = prepareMapCanvas(byId<HTMLCanvasElement>('minimap-canvas'));
-  const world = getWorld();
-  const position = world.player.position;
-  const view = { cx: position.x, cz: position.z, scale: w / 70, rotation: world.heading };
-  drawMap(ctx, w, h, view, mapDrawState(false));
-}
+const redraw = createMapRedraw();
 
 function drawOverlayFrame(): void {
   if (!gameState.mapOpen) return;
-  const { ctx, w, h } = prepareMapCanvas(byId<HTMLCanvasElement>('map-canvas'));
-  drawMap(ctx, w, h, computeWorldMapView(w, h), mapDrawState(mapShowsLabels(w, h), true));
   requestAnimationFrame(drawOverlayFrame);
+  const canvas = byId<HTMLCanvasElement>('map-canvas');
+  const state = mapDrawState(mapShowsLabels(canvas.clientWidth, canvas.clientHeight), true);
+  const shownAs = mapShownAs(canvas, state, getLanguage());
+  const now = performance.now();
+  if (!redraw.due(shownAs, now)) return;
+  const { ctx, w, h } = prepareMapCanvas(canvas);
+  drawMap(ctx, w, h, computeWorldMapView(w, h), state);
+  redraw.drawn(shownAs, now);
 }
 
 /** Panel text: original regions stay Vietnamese here (the legacy translator runs on the whole
@@ -150,6 +138,7 @@ export function openMap(): void {
   renderMapPanel();
   translateDomTree(byId('world-map'));
   byId('close-map').focus();
+  redraw.forget();
   requestAnimationFrame(drawOverlayFrame);
 }
 
@@ -166,6 +155,11 @@ export function closeMap(): void {
 }
 
 export function wireMapOverlay(): void {
+  // A browser may drop the picture of a canvas while another app is in front.
+  watchPageShownAgain(() => {
+    redraw.forget();
+    forgetMinimap();
+  });
   byId('minimap').onclick = openMap;
   byId('open-map').onclick = openMap;
   byId('close-map').onclick = closeMap;
