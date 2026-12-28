@@ -1,4 +1,4 @@
-# Phase 1: Chế độ kiểm tra trong hộp luyện tập (PR 1)
+# Phase 1: Chế độ thi thử trong hộp luyện tập (PR 1)
 
 ## Context links
 [plan.md](plan.md) · [bảng ô và đề mẫu](slots-and-sample-tests.md) ·
@@ -38,18 +38,23 @@
 - Làm lại trong câu giữ luật thẻ bước hiện nay: sai 3 lần ở một bước thì hiện đáp án bước đó,
   câu tính là chưa đúng, 0 điểm. Đúng sau khi sai: qua câu, 0 điểm.
 - Màn kết quả dùng chung `term-test-run.ts`: điểm trên 10, 10 vùng với dấu đúng/sai, tối đa
-  3 nút "Ôn lại: {vùng}" cho vùng sai đầu tiên, nút "Làm đề khác", nút "Đóng". Vùng và hành
-  động ôn lại do phase 2/3 truyền vào; phase này không biết bài hay chặng nào.
-- Chữ tiếng Việt và tiếng Anh trong một namespace mới `term-test-strings.ts` (tên đề, dòng luật,
+  3 nút "Ôn lại: {vùng} (Bài/Chặng {n})" cho vùng sai đầu tiên, nút "Làm đề khác", nút "Đóng".
+  `{n}` là số thật sẽ mở: phase 2/3 truyền hàm `resolveReview(skillId)` nhận **kỹ năng thật bé
+  làm sai** và trả số bài/chặng sẽ mở (lớp 1 đã lùi qua chặng khoá trong cùng khối); nhãn nút và
+  hành động bấm dùng cùng một số đó. Phase này không biết bài hay chặng nào, chỉ biết kỹ năng sai.
+- Chữ tiếng Việt và tiếng Anh trong một namespace mới `term-test-strings.ts` (tên đề
+  "Thi thử cuối học kì 1" / "Term 1 practice test", dòng luật,
   "Câu n/10", điểm, ôn lại, làm đề khác, lời khen theo điểm). Tên vùng cũng ở đây, khoá theo
   mã vùng của bảng ô.
 - Đóng hộp giữa đề: câu đã làm ghi thống kê như hộp luyện vẫn làm, không hiện điểm. Đóng sau
   câu 10 mà không bấm xem kết quả: như bài học hiện nay, không hiện màn kết quả.
 
 ## Architecture
-- `src/learning/term-test-plan.ts` (thuần, chạy node): kiểu `TermTestSlot { area, tier, pool,
-  review }`, `planTermTest(slots, rng)` rút 1 kỹ năng mỗi ô, loại kỹ năng đã rút, trả
-  `{ keys, tiers }`; `scoreOf(outcomes)` và `reviewAreas(slots, outcomes, max = 3)` thuần.
+- `src/learning/term-test-plan.ts` (thuần, chạy node): kiểu `TermTestSlot { area, tier, pool }`
+  (không còn bài/chặng đại diện của ô), `planTermTest(slots, rng)` rút 1 kỹ năng mỗi ô, loại kỹ
+  năng đã rút, trả `{ keys, tiers }`; `scoreOf(outcomes)` và
+  `reviewAreas(slots, outcomes, max = 3)` thuần, mỗi mục mang `skillId` thật đã sai để phase 2/3
+  ánh xạ sang bài/chặng.
 - `src/ui/term-test-run.ts`: `startTermTest({ slots, seed, scope, onReview, onClose, kind })`
   gọi `startPracticeRun` với `exam`, gom `onOutcome` từng câu, xong thì vẽ màn kết quả trong
   cùng hộp; "Làm đề khác" gọi lại chính nó với seed mới (`runStartSeeds.seedFor(scope, seed)`).
@@ -58,6 +63,9 @@
   không đổi hành vi, test cũ phải xanh nguyên.
 - CSS màn kết quả và thẻ vào: `src/ui/term-test.css`, nút min-height 56 px, trong khung điện
   thoại 44 px; lưới vùng 2 cột × 5 hàng (điện thoại dọc) / 5 cột × 2 hàng (ngang, iPad).
+  Luật cuộn màn kết quả: khung thấp (ngang ≤ 393 px cao, dọc ≤ 568 px cao) chỉ lưới vùng cuộn
+  trong khung của nó (`overflow-y: auto` trên lưới), điểm + nút hành động đứng yên trong tầm
+  nhìn; cỡ còn lại không cuộn gì cả. Màn câu hỏi không cuộn ở mọi cỡ.
 
 ## Related code files
 - Tạo: `src/learning/term-test-plan.ts` (~110 dòng), `src/learning/term-test-plan.test.ts`
@@ -82,8 +90,9 @@
    liên tiếp không dòng "không xu" và không ghi lượt chơi.
 4. Màn kết quả: test HTML với 0, 3 và 10 vùng sai (điểm, dấu vùng, đúng số nút ôn lại), hai
    thứ tiếng.
-5. Đo màn kết quả ở mọi cỡ máy (danh sách ở phase 2), tiếng Việt/Anh, 0/3/10 vùng sai:
-   không cuộn, nút ≥ 56/44 px.
+5. Đo màn kết quả ở mọi cỡ máy (danh sách cỡ chung ở plan.md), tiếng Việt/Anh, 0/3/10 vùng sai:
+   đúng luật cuộn ở trên (chỉ lưới vùng cuộn ở khung thấp, điểm + nút luôn thấy), nút ≥ 56/44 px;
+   test nhãn nút ôn lại ghi đúng số `resolveReview` trả cho kỹ năng sai, không ghi số của ô.
 6. Chạy test cũ: `src/ui/practice-run-*.test.ts`, `src/ui/daily-practice-*.test.ts`,
    `src/ui/quick-check-*.test.ts`, `src/learning/quick-check-plan.test.ts`,
    `src/ui/lesson-picker.test.ts`; lint, typecheck, unit, build; e2e spec bị chạm trên desktop.
