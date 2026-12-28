@@ -97,7 +97,9 @@
 }
 /* A foldable opened out sideways: the split-window first-sounds board,
    with smaller pictures so the answered board fits without scrolling. */
-@media (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (orientation: landscape) {
+@media (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (
+    max-height: 675px
+  ) and (orientation: landscape) {
   .level-layer .english-panel--asking .english-run .english-widget[data-kind="same-initial-sound"] {
     gap: 4px 24px;
     > .english-widget__body > .english-sound-letter {
