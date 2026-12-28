@@ -50,6 +50,7 @@ Chưa viết dòng code nào; bảng ô, mã kỹ năng thật và hai đề m�
 | 01 | [Chế độ kiểm tra trong hộp luyện tập](phase-01-core-test-mode.md): bậc cố định theo ô, tắt gợi ý, tắt xu/XP và luật chơi lại, màn kết quả dùng chung | pending |
 | 02 | [Lớp 3: bảng ô bài 1–44, nút trên hộp chọn bài, nút ôn lại mở bài](phase-02-grade3-slots-entry-result.md); cần: 1 | pending |
 | 03 | [Lớp 1: bảng ô số/cộng trừ 10/hình/vị trí, nút dưới các khối, nút ôn lại mở chặng](phase-03-grade1-slots-entry-result.md); cần: 1 và khối 5 (chặng 22–25) đã gộp | pending |
+
 Ba PR, file không trùng nhau: PR 1 gộp trước, PR 2 và PR 3 làm song song trên nền PR 1.
 
 ## Thế nào là đạt
@@ -69,8 +70,8 @@ Ba PR, file không trùng nhau: PR 1 gộp trước, PR 2 và PR 3 làm song son
   đáp án.
 
 - Cỡ máy phải đo (cả ba phase, vi + en): điện thoại ngang thấp 740×360, 667×375, 852×393, 667×331, 812×325, 874×352, 693×320, 640×360,
-800×360. Điện thoại dọc: 360×640, 375×553, 320×568. iPad / cửa sổ chia: 748×670, 782×796,
-795×760, 795×810, 981×950, 853×533, 962×601, 1250×800.
+800×360, 844×390. Điện thoại dọc: 360×640, 375×553, 320×568, 412×839. iPad / cửa sổ chia: 748×670, 782×796,
+795×760, 795×810, 981×950, 853×533, 962×601, 1250×800, 1194×834, 834×1194, 1024×694.
 
 ## Test cũ và luật chung
 Dự tính **không sửa dòng test cũ nào**: chế độ thi thử là tuỳ chọn mới, vắng mặt thì hộp luyện
