@@ -75,6 +75,8 @@ export const countToTen: Grade1Generator = (rng, tier) => {
     work: [],
     scene,
     numbers: `${thing}:${count}`,
+    // The empty frame is worth meeting once in a run, not again and again.
+    ...(tier === 1 && count === 0 ? { rare: true } : {}),
     hints: [
       count === 0
         ? [{ key: 'lookEmptyFrame' }, { key: 'planNoneThere' }]

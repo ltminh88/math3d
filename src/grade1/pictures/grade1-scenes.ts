@@ -3,6 +3,7 @@
 // `seed` of a picture only strews its things: two questions that differ by seed alone are one
 // question, and nothing here may tell the answer in words.
 import type { CountableThingId } from '../countable-things';
+import type { LengthObject } from '../length-and-time/length-things';
 
 /** Things to count, tapped one by one: in rows of five, or strewn about by `seed`. Up to twenty. */
 export interface ThingsToCountScene {
@@ -89,6 +90,18 @@ export interface WeekStripScene {
   readonly named: readonly number[];
 }
 
+/** Two or three things lying level, their left ends in one line, to compare their lengths. */
+export interface LengthsCompareScene {
+  readonly kind: 'g1-lengths-compare';
+  readonly objects: readonly LengthObject[];
+}
+
+/** One or two things lying on rulers of 15 centimetres, left ends at 0, to measure. */
+export interface MeasureCmScene {
+  readonly kind: 'g1-measure-cm';
+  readonly objects: readonly LengthObject[];
+}
+
 /** A clock face on the full hour, 1 to 12. */
 export interface ClockScene {
   readonly kind: 'g1-clock';
@@ -105,5 +118,7 @@ export type Grade1Scene =
   | HundredChartScene
   | NumberCardScene
   | WeekStripScene
+  | LengthsCompareScene
+  | MeasureCmScene
   | ClockScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

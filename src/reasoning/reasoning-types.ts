@@ -25,7 +25,13 @@ export interface ChoiceOption {
 }
 
 export type ReasoningStep =
-  | { readonly kind: 'number'; readonly prompt: PromptRef; readonly answer: number }
+  | {
+      readonly kind: 'number';
+      readonly prompt: PromptRef;
+      readonly answer: number;
+      /** The unit the answer is measured in, shown beside it when the step settles: "7 cm". */
+      readonly unit?: 'cm';
+    }
   | {
       readonly kind: 'choice';
       readonly prompt: PromptRef;

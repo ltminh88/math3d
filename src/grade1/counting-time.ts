@@ -19,6 +19,8 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-take-away':
       return scene.count;
     case 'g1-week-strip':
+    case 'g1-lengths-compare':
+    case 'g1-measure-cm':
     case 'g1-clock':
       return 0;
     case 'g1-two-groups':
