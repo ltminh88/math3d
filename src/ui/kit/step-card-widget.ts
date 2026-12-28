@@ -39,10 +39,10 @@ export function createStepWidget(
   const { renderPrompt, submit } = host;
   const choices = (s: ReasoningStep) =>
     s.kind === 'choice' || s.kind === 'multi'
-      ? s.options.map((o) => ({
+      ? s.options.map((o, place) => ({
           id: o.id,
           label: renderPrompt(o.label),
-          ...(o.drawing ? { face: shapeInAButton(o.drawing) } : {}),
+          ...(o.drawing ? { face: shapeInAButton(o.drawing, place) } : {}),
         }))
       : [];
   if (step.kind === 'number') {

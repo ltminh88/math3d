@@ -7,12 +7,14 @@ import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawOneFlatShape } from './one-flat-shape-picture';
 import { drawShapeObject } from './shape-object-picture';
 import { drawShapePicture } from './shape-picture-picture';
+import { drawSolidObject } from './solid-object-picture';
 import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
 import { drawTwoGroups } from './two-groups-picture';
 import { drawTwoRows } from './two-rows-picture';
 import { drawWeekStrip } from './week-strip-picture';
+import { drawWhere } from './where-picture';
 
 const PICTURES: {
   readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
@@ -27,6 +29,8 @@ const PICTURES: {
   'g1-one-flat-shape': drawOneFlatShape,
   'g1-shape-object': drawShapeObject,
   'g1-shape-picture': drawShapePicture,
+  'g1-solid-object': drawSolidObject,
+  'g1-where': drawWhere,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);

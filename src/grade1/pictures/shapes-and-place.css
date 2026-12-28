@@ -171,3 +171,16 @@
     }
   }
 }
+
+/* A place picture: the ground the things stand on, and the shaded faces of a solid. */
+.g1-where__ground {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.g1-solid__shade {
+  stroke: none;
+  pointer-events: none;
+}

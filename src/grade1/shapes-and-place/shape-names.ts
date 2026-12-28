@@ -14,3 +14,13 @@ export const pickKey = (kind: string): string => `pick${capitalised(kind)}`;
 /** A real thing's name, from its id: `wall-clock` is `objectWallClock`. */
 export const objectKey = (id: string): string =>
   `object${id.replace(/(^|-)(.)/g, (_all, _dash, c: string) => c.toUpperCase())}`;
+
+const camel = (id: string): string =>
+  id.replace(/(^|-)(.)/g, (_all, _dash, c: string) => c.toUpperCase());
+
+/** A solid thing's name, from its id: `party-hat` is `solidThingPartyHat`. */
+export const solidThingKey = (id: string): string => `solidThing${camel(id)}`;
+
+/** A thing in a place picture, inside a sentence and on a button: `placeCat`, `pickPlaceCat`. */
+export const placeKey = (id: string): string => `place${camel(id)}`;
+export const pickPlaceKey = (id: string): string => `pickPlace${camel(id)}`;

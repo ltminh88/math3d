@@ -1,18 +1,25 @@
-// A flat shape drawn in an answer button, in place of its words: the child taps the shape
-// itself. The button keeps the shape's name for a child who hears the page, and the done line
-// writes it; the voice that reads the question does not read these buttons.
+// A shape drawn in an answer button, in place of its words: the child taps the shape itself.
+// The button keeps the shape's name for a child who hears the page, and the done line writes
+// it; the voice that reads the question does not read these buttons. A flat shape carries its
+// colour in its drawing (`triangle-3:1`); a solid or a real thing takes the colour of its place
+// among the buttons, so colour alone never tells two questions apart.
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { formById } from '../shapes-and-place/flat-shape-forms';
+import { SOLID_FORMS } from '../shapes-and-place/solid-forms';
 import { drawFlatShape } from './flat-shape-drawing';
+import { drawSolid, drawSolidThing } from './solid-drawing';
 
-/** The face of a button that carries the drawing `form:colour`. */
-export function shapeInAButton(drawing: string): SVGSVGElement {
-  const [formId = '', colour = '0'] = drawing.split(':');
+/** The face of a button that carries `drawing`, the `place`-th button of its row. */
+export function shapeInAButton(drawing: string, place = 0): SVGSVGElement {
+  const [formId = '', colour] = drawing.split(':');
   const face = svgEl('svg', {
     viewBox: '-6 -6 132 132',
     class: 'g1-shape-face',
     'aria-hidden': 'true',
   });
-  face.append(drawFlatShape(formById(formId), Number(colour)));
+  const solid = SOLID_FORMS.find((one) => one.id === formId);
+  if (formId.startsWith('object-')) face.append(drawSolidThing(formId.slice('object-'.length)));
+  else if (solid) face.append(drawSolid(solid, place * 2 + 1));
+  else face.append(drawFlatShape(formById(formId), Number(colour ?? 0)));
   return face;
 }

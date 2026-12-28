@@ -91,6 +91,31 @@ export interface ShapePictureScene {
   readonly seed?: number;
 }
 
+/** A real thing whose solid is plain: a brick, a dice, a fridge. */
+export interface SolidObjectScene {
+  readonly kind: 'g1-solid-object';
+  readonly object: string;
+}
+
+/**
+ * Things standing in their places round a mark. The layout says where `a`, `b` and `c` stand:
+ * `side` left, right and on the mark; `above` on, under and left of it; `front` in front of,
+ * behind and above a child or a car facing `direction` (1 to the right, -1 to the left, as the
+ * child sees the screen); `between` left, middle and right in a row, with no mark.
+ */
+export interface WhereScene {
+  readonly kind: 'g1-where';
+  readonly layout: 'side' | 'above' | 'front' | 'between';
+  /** The landmark, or the child or car faced; empty between three things. */
+  readonly mark: string;
+  readonly a: string;
+  readonly b: string;
+  readonly c: string;
+  readonly direction?: number;
+  /** Colour only, so the same things in other colours are one question. */
+  readonly seed?: number;
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -101,5 +126,7 @@ export type Grade1Scene =
   | ClockScene
   | OneFlatShapeScene
   | ShapeObjectScene
-  | ShapePictureScene;
+  | ShapePictureScene
+  | SolidObjectScene
+  | WhereScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

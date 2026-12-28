@@ -22,6 +22,8 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-clock':
     case 'g1-one-flat-shape':
     case 'g1-shape-object':
+    case 'g1-solid-object':
+    case 'g1-where':
       return 0;
     case 'g1-shape-picture':
       return scene.pieces.length;

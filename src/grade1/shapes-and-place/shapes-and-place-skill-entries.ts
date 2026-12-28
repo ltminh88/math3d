@@ -5,4 +5,6 @@ import { entry, type SkillEntry } from '../../learning/skill-entry';
 export const SHAPES_AND_PLACE_ENTRIES: readonly SkillEntry[] = Object.freeze([
   entry('g1-flat-shapes', 'geometry', []),
   entry('g1-count-shapes', 'geometry', []),
+  entry('g1-box-and-cube', 'geometry', []),
+  entry('g1-where-is-it', 'geometry', []),
 ]);
