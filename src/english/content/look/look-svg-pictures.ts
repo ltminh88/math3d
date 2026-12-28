@@ -204,7 +204,6 @@ export const SVG_FLIPPERS = svg(
     `%3Crect x='40' y='14' width='10' height='8' fill='%231e3a8a'/%3E`,
 );
 
-
 /** Two children holding hands (word `friend`): one face alone read as
  * `child`/`boy`/`girl`, never as a friend. DRAFT: reviewer to measure. */
 export const SVG_FRIEND = svg(
