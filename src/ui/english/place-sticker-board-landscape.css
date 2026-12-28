@@ -7,7 +7,8 @@
    (minmax(0, …), no hard cell width, words wrap) or the board scrolls
    sideways. */
 @media (max-height: 520px) and (max-width: 1000px),
-  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) {
+  (max-height: 601px) and (min-width: 701px) and (max-width: 1100px),
+  (min-width: 829px) and (max-width: 841px) and (min-height: 602px) and (max-height: 675px) and (orientation: landscape) {
   .english-panel--asking .english-run .english-widget[data-kind="place-sticker"] {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
