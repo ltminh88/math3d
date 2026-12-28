@@ -97,8 +97,10 @@ const oldestFirst = (a: FactStat, b: FactStat): number => a.lastSeenAt - b.lastS
 /**
  * The day's picks in priority order (before interleaving). With at least
  * FOCUS_MIN_POOL focus skills in the pool (boost, Phase 4A) the day is 9 focus
- * (weakest first, ≤ 2 per skill, add/sub interleaved with length) + 4 due review
- * + 2 mastered; below that the day is exactly today's set — 9 due/weak first
+ * places kept for focus skills that are due (weakest first, ≤ 2 per skill,
+ * add/sub interleaved with length) + 4 due review + 2 mastered; a pool too
+ * small to fill the day without the not-due focus skills keeps every focus
+ * skill in its places. Below that the day is exactly today's set — 9 due/weak first
  * (lowest box, then oldest), 4 weakest not-due, 2 mastered checks. Spill follows
  * the same priority when a bucket is short, mirroring planSession; the pool is
  * never topped up with untaught facts. The focus branch takes no rng before the
@@ -148,7 +150,18 @@ export function pickDailyItems({
   let picked: FactKey[];
   let spill: FactKey[];
   if (pool.filter(isFocusSkillKey).length >= FOCUS_MIN_POOL) {
-    ({ picked, spill } = planFocusDay({ pool, due, notDue, mastered, stats, rng }));
+    const dueToday = new Set(due);
+    const wanted = pool.filter((k) => !isFocusSkillKey(k) || dueToday.has(k));
+    // Too few skills to fill the day without them: then every focus skill keeps its places.
+    const enough = pool.length >= DAILY_LENGTH;
+    ({ picked, spill } = planFocusDay({
+      pool: enough ? wanted : pool,
+      due,
+      notDue,
+      mastered,
+      stats,
+      rng,
+    }));
   } else {
     picked = [
       ...due.slice(0, DAILY_DUE_COUNT),

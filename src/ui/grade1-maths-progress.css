@@ -1,0 +1,22 @@
+/* The parent's grade-1 maths rows, in their own dialog from the settings. */
+.g1-progress-row {
+  padding: 12px 0;
+  border-top: 1px solid #d6dfc7;
+}
+.g1-progress-row__title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.g1-progress-row__line {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.g1-progress-empty {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
