@@ -7,49 +7,122 @@
   stroke-linejoin: round;
 }
 
-/* Three big buttons, each one a drawn shape. */
-.kit-choices--drawn button {
+/* Three big buttons, each one a drawn shape. The drawing's frame of 120 stands at least 140 px
+   on a tablet and 90 px on a phone, so the button that carries it is tall enough for that. */
+.level-layer .math1-panel.math1-panel .kit-choices--drawn button,
+#dialog-content .kit-choices--drawn button {
   display: grid;
   place-items: center;
-  padding: 6px;
+  min-height: calc(var(--g1-drawn-face, 154px) + 12px);
+  padding: 2px;
 }
 
 .g1-shape-face {
   display: block;
-  width: auto;
-  height: clamp(45px, 11vh, 96px);
+  width: var(--g1-drawn-face, 154px);
+  height: var(--g1-drawn-face, 154px);
   max-width: 100%;
   pointer-events: none;
 }
 
-/* A piece of a picture built of shapes, counted by touching it. */
+/* On the card the question stands over the three buttons, which take the whole width of the
+   card in a row; the rows under them keep their room, so a hint does not move the answers. */
+@media (min-aspect-ratio: 21 / 20), (min-width: 701px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer .math1-panel.math1-panel:has(.kit-choices--drawn) {
+    grid-template:
+      "title title title" min-content
+      "story story story" min-content
+      "answers answers answers" min-content
+      "ask said said" minmax(40px, auto)
+      "hint next next" minmax(52px, auto) / auto auto minmax(0, 1fr);
+
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & .kit-step-card__story {
+      grid-area: story;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      grid-auto-flow: column;
+    }
+  }
+}
+
+/* Phones: the same row of three, lower, and the frame still over 90 px. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .kit-choices--drawn {
+    --g1-drawn-face: 106px;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .kit-choices--drawn {
+    --g1-drawn-face: 100px;
+  }
+}
+
+/* In the practice box the three buttons stand in a row under the question, clear of the close
+   button in the corner; the words give the answers most of the width. The id stands twice to
+   outweigh the sheets that size grade-1 answers in the box. */
+#dialog-content#dialog-content:has(.kit-choices--drawn) .kit-choices--drawn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#dialog-content#dialog-content:has(.kit-choices--drawn) .kit-choices--drawn button {
+  min-height: 168px;
+}
+@media (max-height: 520px), (min-width: 701px) and (orientation: landscape) {
+  #dialog-content#dialog-content .kit-step-card:has(.kit-choices--drawn) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  }
+}
+@media (max-height: 520px) {
+  /* The row starts below the close button in the corner, never under it. */
+  #dialog-content#dialog-content:has(.kit-choices--drawn) .kit-choices--drawn {
+    margin-top: 20px;
+  }
+  #dialog-content#dialog-content:has(.kit-choices--drawn) .kit-choices--drawn button {
+    min-height: 112px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #dialog#dialog:has(.kit-choices--drawn) {
+    width: calc(100vw - 16px);
+  }
+  #dialog-content#dialog-content:has(.kit-choices--drawn) .kit-choices--drawn button {
+    min-height: 118px;
+  }
+}
+
+/* A piece of a picture built of shapes, counted by touching it. A tapped piece is marked by
+   its own outline, never by a ground behind it: a rectangle behind a triangle would be one
+   more shape in the picture the child is counting. */
 .g1-shape-piece {
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.g1-shape-piece__ground {
+.g1-shape-piece__hit {
   fill: transparent;
-  stroke: transparent;
-  stroke-width: 5;
+  stroke: none;
 }
 
-.g1-shape-piece[aria-pressed="true"] .g1-shape-piece__ground {
-  fill: #ffe9a8;
+.g1-shape-piece[aria-pressed="true"] .g1-flat-shape__body {
   stroke: #e0a93a;
+  stroke-width: 12;
 }
 
-.g1-shape-piece:focus-visible .g1-shape-piece__ground {
+.g1-shape-piece:focus-visible .g1-flat-shape__body {
   stroke: var(--ink);
-  stroke-width: 7;
+  stroke-width: 12;
 }
 
-/* The last hint rings one piece of the kind asked for, as an example, never all of them. */
-.g1-shape-piece.g1-shape-piece--example .g1-shape-piece__ground {
+/* The last hint rings one piece of the kind asked for, as an example, never all of them: a
+   dotted line along the piece's own outline. */
+.g1-shape-piece.g1-shape-piece--example .g1-flat-shape__body {
   stroke: #d96c33;
-  stroke-width: 7;
-  stroke-dasharray: 1 12;
+  stroke-width: 12;
+  stroke-dasharray: 1 14;
   stroke-linecap: round;
 }
 
@@ -59,4 +132,42 @@
   stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* On a phone held sideways the counting picture takes more of the card and the number buttons
+   less, so a piece stays over 44 px; the pad stands three keys to a row in the narrower column. */
+@media (max-height: 520px) and (max-width: 760px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel.math1-panel:has(.g1-shape-picture-scene) {
+    --g1-keys: 3;
+    --g1-key: 44px;
+    grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 0.65fr);
+
+    grid-template-rows: minmax(min-content, 1fr) min-content minmax(44px, auto);
+    padding-block: 6px;
+
+    & .kit-pad {
+      gap: 5px;
+    }
+    & .kit-pad__display {
+      min-height: 26px;
+    }
+  }
+}
+
+/* A piece's number never takes the tap meant for the piece under it. */
+.g1-shape-picture-scene .g1-thing__number {
+  pointer-events: none;
+}
+
+/* On a low phone the words after a wrong pick stand in their own row, clear of the buttons. */
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel:has(.kit-choices--drawn) {
+    grid-template-rows: min-content min-content min-content minmax(64px, auto) minmax(56px, auto);
+
+    & .feedback {
+      align-self: start;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+  }
 }

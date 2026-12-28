@@ -4,14 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { itemFingerprint } from '../../practice/item-fingerprint';
-import { countShapes } from './count-shapes';
-import {
-  countOfKind,
-  PICTURE_HEIGHT,
-  PICTURE_WIDTH,
-  SHAPE_PICTURES,
-  type ShapePiece,
-} from './shape-pictures';
+import { countOfKind, countShapes } from './count-shapes';
+import { PICTURE_HEIGHT, PICTURE_WIDTH, SHAPE_PICTURES, type ShapePiece } from './shape-pictures';
 
 const TIERS = [1, 2, 3] as const;
 const SEEDS = Array.from({ length: 600 }, (_, i) => i + 1);
@@ -28,16 +22,18 @@ function boxOf(piece: ShapePiece): { x: number; y: number; w: number; h: number 
 }
 
 describe('the pictures built of shapes', () => {
-  it('has at least eight of them, each of five pieces or more', () => {
+  it('has at least eight of them, each of seven to ten pieces', () => {
     expect(SHAPE_PICTURES.length).toBeGreaterThanOrEqual(8);
-    for (const picture of SHAPE_PICTURES)
-      expect(picture.pieces.length, picture.id).toBeGreaterThanOrEqual(5);
+    for (const picture of SHAPE_PICTURES) {
+      expect(picture.pieces.length, picture.id).toBeGreaterThanOrEqual(7);
+      expect(picture.pieces.length, picture.id).toBeLessThanOrEqual(10);
+    }
   });
 
   it('keeps every piece finger-sized and inside the picture', () => {
-    // The picture is 640 units wide, as the counting pictures are: a piece of 112 units is
-    // 56 px on an iPad and 44 px on a phone, and 24 units of air stay over 8 px on both.
-    expect(PICTURE_WIDTH).toBe(640);
+    // The picture is 560 units wide, narrower than the counting pictures, so a piece of 112
+    // units stays over 56 px on a low iPad window and over 44 px on a phone.
+    expect(PICTURE_WIDTH).toBe(560);
     for (const picture of SHAPE_PICTURES)
       for (const piece of picture.pieces) {
         expect(Math.min(piece.w, piece.h), `${picture.id} ${piece.shape}`).toBeGreaterThanOrEqual(
@@ -81,14 +77,23 @@ describe('counting the shapes of one kind', () => {
   it('asks how many of a kind the picture holds, and that is the answer', () => {
     for (const { item, tier, seed } of items) {
       expect(item.story.key, `${tier} ${seed}`).toBe('howManyShapes');
-      const scene = item.scene as { kind: string; picture: string; asked: string };
+      const scene = item.scene as unknown as {
+        kind: string;
+        picture: string;
+        asked: string;
+        pieces: number[];
+      };
       expect(scene.kind).toBe('g1-shape-picture');
       const picture = SHAPE_PICTURES.find((one) => one.id === scene.picture);
       expect(picture, scene.picture).toBeDefined();
       const asked = String(item.story.params?.shape).replace('k:shape', '').toLowerCase();
       expect(asked).toBe(scene.asked);
-      const count = countOfKind(picture as NonNullable<typeof picture>, scene.asked as never);
-      expect(count, `${tier} ${seed}`).toBeGreaterThanOrEqual(1);
+      const count = countOfKind(
+        picture as NonNullable<typeof picture>,
+        scene.asked as never,
+        scene.pieces,
+      );
+      expect(count, `${tier} ${seed}`).toBeGreaterThanOrEqual(2);
       const [step] = item.steps;
       if (step?.kind === 'number') expect(step.answer, `${tier} ${seed}`).toBe(count);
       else if (step?.kind === 'choice') {
@@ -101,10 +106,10 @@ describe('counting the shapes of one kind', () => {
 
   it('never asks for rectangles in a picture that holds a square', () => {
     for (const { item } of items) {
-      const scene = item.scene as { picture: string; asked: string };
+      const scene = item.scene as unknown as { picture: string; asked: string; pieces: number[] };
       const picture = SHAPE_PICTURES.find((one) => one.id === scene.picture);
       if (scene.asked === 'rectangle')
-        expect(countOfKind(picture as NonNullable<typeof picture>, 'square')).toBe(0);
+        expect(countOfKind(picture as NonNullable<typeof picture>, 'square', scene.pieces)).toBe(0);
     }
     // And rectangles are asked for somewhere, in the pictures without squares.
     expect(items.some(({ item }) => (item.scene as { asked: string }).asked === 'rectangle')).toBe(
@@ -112,12 +117,12 @@ describe('counting the shapes of one kind', () => {
     );
   });
 
-  it('fills numbers with the picture and kind asked, so a run does not ask them twice', () => {
+  it('fills numbers with picture, kind and pieces, so a run does not ask them twice', () => {
     for (const { item } of items) {
-      const scene = item.scene as { picture: string; asked: string };
-      expect(item.numbers).toBe(`${scene.picture}:${scene.asked}`);
+      const scene = item.scene as unknown as { picture: string; asked: string; pieces: number[] };
+      expect(item.numbers).toBe(`${scene.picture}:${scene.asked}:${scene.pieces.join('')}`);
     }
-    expect(new Set(items.map(({ item }) => item.numbers)).size).toBeGreaterThanOrEqual(24);
+    expect(new Set(items.map(({ item }) => item.numbers)).size).toBeGreaterThanOrEqual(48);
   });
 
   it('asks at least 48 different questions at the first tier and 48 more above it', () => {

@@ -4,7 +4,6 @@
 // adds its own time to both marks.
 import type { PracticeItem, PracticeScene } from '../practice/practice-scene';
 import type { Grade1Scene } from './pictures/grade1-scenes';
-import { SHAPE_PICTURES } from './shapes-and-place/shape-pictures';
 
 /** Touching one thing and saying its number. */
 const MS_FOR_EACH_THING = 1500;
@@ -25,7 +24,7 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-shape-object':
       return 0;
     case 'g1-shape-picture':
-      return SHAPE_PICTURES.find((one) => one.id === scene.picture)?.pieces.length ?? 0;
+      return scene.pieces.length;
     case 'g1-two-groups':
       // Under the cloth there is nothing to touch; the visible group is what the child counts.
       return scene.mode === 'hidden' ? scene.first : scene.first + scene.second;

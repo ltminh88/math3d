@@ -14,13 +14,7 @@ import {
   SHAPE_COLOURS,
   SHAPE_OBJECTS,
 } from './flat-shape-forms';
-
-const nameKey = (kind: FlatShapeKind): string =>
-  `pick${kind.replace(/^./, (c) => c.toUpperCase())}`;
-const shapeParam = (kind: FlatShapeKind): string =>
-  wordsParam(`shape${kind.replace(/^./, (c) => c.toUpperCase())}`);
-const objectKey = (id: string): string =>
-  `object${id.replace(/(^|-)(.)/g, (_all, _dash, c: string) => c.toUpperCase())}`;
+import { objectKey, pickKey, shapeParam } from './shape-names';
 
 /** The kinds that may stand beside the one asked for: never a square beside a rectangle. */
 const beside = (asked: FlatShapeKind): readonly FlatShapeKind[] =>
@@ -44,7 +38,7 @@ function drawnOptions(rng: Rng, asked: FlatShapeKind, form: FlatShapeForm): Choi
     const own = kind === asked ? form : pick(rng, formsOf(kind));
     return {
       id: kind,
-      label: { key: nameKey(kind) },
+      label: { key: pickKey(kind) },
       correct: kind === asked,
       drawing: drawingOf(own, colour),
     };
@@ -53,12 +47,16 @@ function drawnOptions(rng: Rng, asked: FlatShapeKind, form: FlatShapeForm): Choi
 }
 
 function namedOptions(rng: Rng, asked: FlatShapeKind): ChoiceOption[] {
-  const wrong = shuffle(rng, beside(asked)).slice(0, 2);
+  // A square is a rectangle too: neither may stand as a wrong name for the other.
+  const wrong = shuffle(
+    rng,
+    beside(asked).filter((kind) => !(asked === 'square' && kind === 'rectangle')),
+  ).slice(0, 2);
   return shuffle(
     rng,
     [asked, ...wrong].map((kind) => ({
       id: kind,
-      label: { key: nameKey(kind) },
+      label: { key: pickKey(kind) },
       correct: kind === asked,
     })),
   );
@@ -110,7 +108,7 @@ function naming(rng: Rng, tier: SkillTier) {
 
 function thingShape(rng: Rng, tier: SkillTier) {
   const thing = pick(rng, SHAPE_OBJECTS);
-  const hints: Grade1StepHints = [{ key: 'lookAtOutline' }, { key: 'planLikeWhich' }];
+  const hints: Grade1StepHints = [{ key: 'lookAtOutline' }, { key: 'planOutlineSides' }];
   return {
     skillId: 'g1-flat-shapes',
     tier,

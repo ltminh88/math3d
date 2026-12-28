@@ -1,10 +1,10 @@
-// Pictures built of flat shapes, for counting one kind of shape in them. A piece stands clear of
-// its neighbours: the picture is 640 units wide, as the counting pictures are, so a piece of 112
-// units is 56 px on an iPad and 44 px on a phone, and 24 units of air between two pieces stay
-// over 8 px on both, so two pieces never join into another shape between them.
+// Pictures built of flat shapes, for counting one kind of shape in them: a row of houses, a
+// train, a sailing boat. Pieces of one thing stand 24 to 30 units apart, things farther, so no
+// two pieces join into another shape. At 560 units wide a piece of 112 stays over 56 px on a low
+// iPad window and over 44 px on a phone; three to five pieces come and go between questions.
 import type { FlatShapeKind } from './flat-shape-forms';
 
-export const PICTURE_WIDTH = 640;
+export const PICTURE_WIDTH = 560;
 export const PICTURE_HEIGHT = 416;
 
 export interface ShapePiece {
@@ -17,6 +17,8 @@ export interface ShapePiece {
   readonly turn?: number;
   /** Its colour in the palette; a picture's palette may turn, the shapes stay. */
   readonly colour: number;
+  /** A piece that is only sometimes in the picture. */
+  readonly optional?: boolean;
 }
 
 export interface ShapePicture {
@@ -32,124 +34,154 @@ const piece = (
   h: number,
   colour: number,
   turn = 0,
-): ShapePiece => ({ shape, x, y, w, h, colour, ...(turn ? { turn } : {}) });
+  optional = false,
+): ShapePiece => ({
+  shape,
+  x,
+  y,
+  w,
+  h,
+  colour,
+  ...(turn ? { turn } : {}),
+  ...(optional ? { optional } : {}),
+});
+
+/** A piece of 112 in one cell of the four-by-three grid the pictures are laid out on. */
+const cell = (
+  shape: FlatShapeKind,
+  column: number,
+  row: number,
+  colour: number,
+  turn = 0,
+  optional = false,
+): ShapePiece => piece(shape, 76 + column * 136, 72 + row * 136, 112, 112, colour, turn, optional);
+
+const picture = (id: string, pieces: readonly ShapePiece[]): ShapePicture => ({ id, pieces });
 
 export const SHAPE_PICTURES: readonly ShapePicture[] = [
-  {
-    id: 'house',
-    pieces: [
-      piece('triangle', 215, 84, 300, 140, 0),
-      piece('circle', 540, 88, 132, 132, 3),
-      piece('square', 165, 300, 176, 176, 1),
-      piece('rectangle', 375, 300, 112, 176, 4),
-      piece('square', 540, 300, 112, 112, 2),
-    ],
-  },
-  {
-    id: 'rocket',
-    pieces: [
-      piece('triangle', 320, 92, 170, 150, 0),
-      piece('rectangle', 320, 300, 124, 190, 1),
-      piece('triangle', 140, 320, 140, 140, 4, 180),
-      piece('triangle', 500, 320, 140, 140, 2, 180),
-      piece('circle', 100, 88, 112, 112, 3),
-      piece('circle', 540, 88, 112, 112, 5),
-    ],
-  },
-  {
-    id: 'truck',
-    pieces: [
-      piece('rectangle', 180, 185, 260, 150, 1),
-      piece('rectangle', 470, 186, 112, 168, 0),
-      piece('circle', 140, 352, 112, 112, 5),
-      piece('circle', 470, 352, 112, 112, 3),
-      piece('triangle', 305, 352, 130, 112, 4),
-    ],
-  },
-  {
-    id: 'fish',
-    pieces: [
-      piece('rectangle', 72, 315, 112, 170, 2),
-      piece('triangle', 275, 230, 170, 240, 0, 90),
-      piece('triangle', 510, 240, 130, 170, 4, -90),
-      piece('circle', 70, 70, 112, 112, 1),
-      piece('circle', 560, 70, 112, 112, 3),
-    ],
-  },
-  {
-    id: 'boat',
-    pieces: [
-      piece('triangle', 245, 125, 180, 190, 5),
-      piece('triangle', 455, 145, 150, 150, 1),
-      piece('rectangle', 310, 305, 320, 120, 4),
-      piece('circle', 72, 76, 112, 112, 3),
-      piece('triangle', 560, 320, 112, 130, 0, 90),
-    ],
-  },
-  {
-    id: 'robot',
-    pieces: [
-      piece('rectangle', 320, 105, 250, 150, 1),
-      piece('circle', 100, 105, 112, 112, 3),
-      piece('circle', 540, 105, 112, 112, 5),
-      piece('square', 320, 305, 180, 180, 2),
-      piece('rectangle', 105, 305, 112, 180, 0),
-      piece('rectangle', 535, 305, 112, 180, 4),
-    ],
-  },
-  {
-    id: 'castle',
-    pieces: [
-      piece('triangle', 130, 64, 170, 112, 0),
-      piece('triangle', 510, 64, 170, 112, 4),
-      piece('circle', 320, 64, 112, 112, 3),
-      piece('rectangle', 130, 260, 144, 220, 1),
-      piece('rectangle', 510, 260, 144, 220, 5),
-      piece('rectangle', 320, 330, 186, 124, 2),
-    ],
-  },
-  {
-    id: 'kite',
-    pieces: [
-      piece('square', 270, 200, 130, 130, 0, 45),
-      piece('triangle', 505, 100, 130, 150, 2, 90),
-      piece('triangle', 505, 305, 130, 150, 4, 90),
-      piece('circle', 96, 336, 112, 112, 3),
-      piece('circle', 96, 80, 112, 112, 5),
-    ],
-  },
-  {
-    id: 'flower',
-    pieces: [
-      piece('square', 130, 105, 130, 130, 5),
-      piece('square', 510, 105, 130, 130, 0),
-      piece('circle', 320, 140, 140, 140, 3),
-      piece('rectangle', 320, 320, 112, 170, 2),
-      piece('triangle', 135, 325, 120, 150, 1, -90),
-      piece('triangle', 505, 325, 120, 150, 4, 90),
-    ],
-  },
-  {
-    id: 'train',
-    pieces: [
-      piece('circle', 95, 64, 112, 112, 4),
-      piece('square', 575, 60, 112, 112, 3),
-      piece('rectangle', 215, 209, 300, 130, 0),
-      piece('square', 465, 209, 130, 130, 1),
-      piece('circle', 150, 356, 112, 112, 5),
-      piece('circle', 465, 356, 112, 112, 2),
-    ],
-  },
+  // A row of houses, a tree, the sun and bushes.
+  picture('houses', [
+    cell('triangle', 0, 0, 0),
+    cell('triangle', 1, 0, 4),
+    cell('triangle', 2, 0, 2),
+    cell('square', 0, 1, 1),
+    cell('square', 1, 1, 3),
+    cell('square', 2, 1, 5),
+    cell('circle', 3, 0, 3, 0, true),
+    cell('triangle', 3, 1, 2, 0, true),
+    cell('circle', 0, 2, 2, 0, true),
+    cell('circle', 2, 2, 1, 0, true),
+  ]),
+  // A train: windows over two carriages, four wheels under them.
+  picture('train', [
+    cell('square', 0, 0, 3),
+    cell('square', 1, 0, 5, 0, true),
+    cell('square', 2, 0, 1, 0, true),
+    piece('rectangle', 144, 208, 168, 112, 0),
+    piece('rectangle', 416, 208, 168, 112, 2),
+    cell('circle', 0, 2, 5),
+    cell('circle', 1, 2, 3),
+    cell('circle', 2, 2, 4),
+    cell('circle', 3, 2, 1, 0, true),
+  ]),
+  // A sailing boat: sails over a hull, waves and the sun.
+  picture('boat', [
+    cell('triangle', 1, 0, 5),
+    cell('triangle', 2, 0, 1, 0, true),
+    cell('circle', 3, 0, 3, 0, true),
+    cell('triangle', 0, 1, 2, 0, true),
+    cell('triangle', 1, 1, 4),
+    cell('triangle', 2, 1, 0),
+    piece('rectangle', 280, 344, 224, 112, 4),
+    cell('circle', 0, 2, 2, 0, true),
+    cell('circle', 3, 2, 1),
+  ]),
+  // A rocket between stars, a window each side of its body.
+  picture('rocket', [
+    cell('circle', 0, 0, 3, 0, true),
+    cell('triangle', 1, 0, 0),
+    cell('triangle', 2, 0, 4, 0, true),
+    cell('circle', 3, 0, 5, 0, true),
+    cell('circle', 0, 1, 1),
+    piece('rectangle', 280, 240, 112, 168, 1),
+    cell('circle', 3, 1, 2),
+    cell('triangle', 0, 2, 4, 180),
+    cell('triangle', 3, 2, 2, 180, true),
+  ]),
+  // A robot: ears, a head, arms, a body and legs.
+  picture('robot', [
+    cell('circle', 0, 0, 3),
+    cell('square', 1, 0, 1),
+    cell('square', 2, 0, 5, 0, true),
+    cell('circle', 3, 0, 4, 0, true),
+    piece('rectangle', 76, 240, 112, 168, 0),
+    cell('square', 1, 1, 2),
+    cell('square', 2, 1, 3),
+    piece('rectangle', 484, 240, 112, 168, 4, 0, true),
+    cell('square', 1, 2, 1),
+    cell('square', 2, 2, 5, 0, true),
+  ]),
+  // A castle: roofs on two towers, a gate between them, the sun.
+  picture('castle', [
+    cell('triangle', 0, 0, 0),
+    cell('triangle', 1, 0, 4, 0, true),
+    cell('circle', 2, 0, 3, 0, true),
+    cell('triangle', 3, 0, 2),
+    piece('rectangle', 76, 240, 112, 168, 1),
+    cell('square', 1, 1, 5),
+    cell('square', 2, 1, 3, 0, true),
+    piece('rectangle', 484, 240, 112, 168, 5),
+    cell('square', 1, 2, 2),
+    cell('square', 2, 2, 0, 0, true),
+  ]),
+  // A row of trees under the sun.
+  picture('trees', [
+    cell('triangle', 0, 0, 2),
+    cell('triangle', 1, 0, 1),
+    cell('triangle', 2, 0, 5),
+    cell('circle', 3, 0, 3, 0, true),
+    piece('rectangle', 76, 240, 112, 168, 4),
+    piece('rectangle', 212, 240, 112, 168, 0),
+    piece('rectangle', 348, 240, 112, 168, 2),
+    cell('triangle', 3, 1, 4, 0, true),
+    cell('square', 3, 2, 1, 0, true),
+  ]),
+  // Strings of flags: triangles over squares over long flags, a balloon.
+  picture('flags', [
+    cell('triangle', 0, 0, 0, 180),
+    cell('triangle', 1, 0, 2, 180),
+    cell('triangle', 2, 0, 4, 180),
+    cell('triangle', 3, 0, 1, 180, true),
+    cell('square', 0, 1, 3),
+    cell('square', 1, 1, 5),
+    cell('square', 2, 1, 1, 0, true),
+    cell('circle', 3, 1, 2, 0, true),
+    piece('rectangle', 144, 344, 168, 112, 2),
+    piece('rectangle', 416, 344, 168, 112, 0, 0, true),
+  ]),
+  // A bus: windows over its body and a door, wheels under it, the sun.
+  picture('bus', [
+    cell('square', 0, 0, 3),
+    cell('square', 1, 0, 5),
+    cell('square', 2, 0, 1, 0, true),
+    cell('circle', 3, 0, 3, 0, true),
+    piece('rectangle', 212, 208, 280, 112, 2),
+    piece('rectangle', 484, 240, 112, 168, 0, 0, true),
+    cell('circle', 0, 2, 5),
+    cell('circle', 1, 2, 4, 0, true),
+    cell('circle', 2, 2, 1),
+  ]),
+  // A garden: flower heads over square beds, a path and leaves.
+  picture('garden', [
+    cell('circle', 0, 0, 3),
+    cell('circle', 1, 0, 4),
+    cell('circle', 2, 0, 5),
+    cell('circle', 3, 0, 2, 0, true),
+    cell('square', 0, 1, 0, 0, true),
+    cell('square', 1, 1, 2),
+    cell('square', 2, 1, 1, 0, true),
+    piece('rectangle', 144, 344, 168, 112, 2),
+    cell('triangle', 2, 2, 2, -90, true),
+    cell('triangle', 3, 2, 4, 90),
+  ]),
 ];
-
-export const countOfKind = (picture: ShapePicture, kind: FlatShapeKind): number =>
-  picture.pieces.filter((one) => one.shape === kind).length;
-
-/**
- * The kinds a picture may be asked about: the kinds it holds, and never the rectangle where a
- * square stands, because a square counted as a rectangle would make two answers right.
- */
-export function askedKinds(picture: ShapePicture): readonly FlatShapeKind[] {
-  const kinds = [...new Set(picture.pieces.map((one) => one.shape))];
-  return kinds.filter((kind) => kind !== 'rectangle' || countOfKind(picture, 'square') === 0);
-}

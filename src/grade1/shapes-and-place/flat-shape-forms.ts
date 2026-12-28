@@ -191,7 +191,7 @@ export const SHAPE_OBJECTS: readonly ShapeObject[] = [
   { id: 'handkerchief', shape: 'square' },
   { id: 'sticky-note', shape: 'square' },
   { id: 'floor-tile', shape: 'square' },
-  { id: 'square-cake', shape: 'square' },
+  { id: 'rice-cake', shape: 'square' },
   { id: 'flag', shape: 'triangle' },
   { id: 'roof', shape: 'triangle' },
   { id: 'road-sign', shape: 'triangle' },

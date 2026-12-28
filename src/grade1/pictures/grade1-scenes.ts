@@ -85,10 +85,10 @@ export interface ShapePictureScene {
   readonly picture: string;
   /** The kind of shape asked for; the last hint rings one piece of it as an example. */
   readonly asked: string;
-  /** How far the colours of the pieces turn round the palette. */
-  readonly palette: number;
-  /** The picture mirrored, so the same house is not always the same way round. */
-  readonly flipped: boolean;
+  /** The places of the pieces that stand in the picture this time. */
+  readonly pieces: readonly number[];
+  /** Colour and mirroring only, so the same pieces in other colours are one question. */
+  readonly seed?: number;
 }
 
 export type Grade1Scene =

@@ -4,6 +4,7 @@ import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import { wordsParam } from '../grade1-block-words';
 import { renderGrade1Prompt } from '../grade1-words';
+import { objectKey } from '../shapes-and-place/shape-names';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { ShapeObjectScene } from './grade1-scenes';
 import './shapes-and-place.css';
@@ -80,10 +81,11 @@ const DRAWINGS: Readonly<Record<string, () => SVGGElement>> = {
       body('rect', { x: 72, y: 42, width: 216, height: 216, fill: '#2e86de' }),
       detail('M180 78 L252 150 L180 222 L108 150 Z'),
     ),
-  'square-cake': () =>
+  // Two straps each way, as a rice cake is tied, so it does not read as a window.
+  'rice-cake': () =>
     group(
       body('rect', { x: 72, y: 42, width: 216, height: 216, fill: '#1faa59' }),
-      detail('M180 42 L180 258 M72 150 L288 150'),
+      detail('M132 42 L132 258 M228 42 L228 258 M72 108 L288 108 M72 192 L288 192'),
     ),
   flag: () =>
     group(
@@ -113,9 +115,6 @@ function group(...children: SVGElement[]): SVGGElement {
   element.append(...children);
   return element;
 }
-
-const objectKey = (id: string): string =>
-  `object${id.replace(/(^|-)(.)/g, (_all, _dash, c: string) => c.toUpperCase())}`;
 
 export const drawShapeObject: DrawGrade1Picture<ShapeObjectScene> = ({ object }) => {
   const draw = DRAWINGS[object];

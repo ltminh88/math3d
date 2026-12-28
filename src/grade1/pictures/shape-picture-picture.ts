@@ -1,11 +1,18 @@
-// A picture built of flat shapes, counted by touching: every piece a child taps gets its number,
-// the right kind and the wrong kind alike, so tapping everything never spells the answer. The
+// A picture built of flat shapes, counted by touching: every piece a child taps gets its number
+// in its middle and its own outline thickens, the right kind and the wrong kind alike, so
+// tapping everything never spells the answer and no new shape appears in the picture. The
 // recount button clears the numbers, and the last hint rings one piece of the kind asked for as
 // an example, never all of them.
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import { renderGrade1Prompt } from '../grade1-words';
-import { PICTURE_HEIGHT, PICTURE_WIDTH, SHAPE_PICTURES } from '../shapes-and-place/shape-pictures';
+import { pickKey } from '../shapes-and-place/shape-names';
+import {
+  PICTURE_HEIGHT,
+  PICTURE_WIDTH,
+  SHAPE_PICTURES,
+  type ShapePiece,
+} from '../shapes-and-place/shape-pictures';
 import { drawShapePiece } from './flat-shape-drawing';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { ShapePictureScene } from './grade1-scenes';
@@ -13,12 +20,29 @@ import { pressable } from './pressable-in-a-picture';
 import { drawRecountButton } from './recount-button';
 import './grade1-pictures.css';
 
-const nameOf = (kind: string): string =>
-  renderGrade1Prompt({ key: `pick${kind.replace(/^./, (c) => c.toUpperCase())}` });
+const nameOf = (kind: string): string => renderGrade1Prompt({ key: pickKey(kind) });
+
+/** Where a piece's number stands: its middle, a triangle's a little toward its base. */
+function numberAt(piece: ShapePiece, flipped: boolean, strip: number): { x: number; y: number } {
+  const turn = ((piece.turn ?? 0) * Math.PI) / 180;
+  const towardBase = piece.shape === 'triangle' ? piece.h / 6 : 0;
+  const dx = -Math.sin(turn) * towardBase;
+  const dy = Math.cos(turn) * towardBase;
+  return {
+    x: flipped ? PICTURE_WIDTH - piece.x - dx : piece.x + dx,
+    y: strip + piece.y + dy,
+  };
+}
 
 export const drawShapePicture: DrawGrade1Picture<ShapePictureScene> = (scene) => {
   const picture = SHAPE_PICTURES.find((one) => one.id === scene.picture);
   if (!picture) throw new Error(`grade 1: no shape picture "${scene.picture}"`);
+  const seed = scene.seed ?? 0;
+  const palette = seed % 6;
+  const flipped = Math.floor(seed / 6) % 2 === 1;
+  const present = scene.pieces
+    .map((place) => picture.pieces[place])
+    .filter((one) => one !== undefined);
   // The recount button stands in a strip of its own above the picture, over no piece.
   const strip = 96;
   const element = sceneRoot(
@@ -27,8 +51,9 @@ export const drawShapePicture: DrawGrade1Picture<ShapePictureScene> = (scene) =>
     renderGrade1Prompt({ key: 'shapePicture' }),
   );
   element.setAttribute('role', 'group');
+  element.classList.add('g1-shape-picture-scene');
   const board = svgEl('g', {
-    transform: scene.flipped
+    transform: flipped
       ? `translate(${PICTURE_WIDTH} ${strip}) scale(-1 1)`
       : `translate(0 ${strip})`,
   });
@@ -41,29 +66,23 @@ export const drawShapePicture: DrawGrade1Picture<ShapePictureScene> = (scene) =>
     recount?.setAttribute('tabindex', order.length === 0 ? '-1' : '0');
   };
   const numbers = svgEl('g', { class: 'g1-numbers' });
-  const pieces = picture.pieces.map((piece) => {
+  const pieces = present.map((piece) => {
     const group = svgEl('g', {
       class: 'g1-shape-piece',
       transform: `translate(${piece.x} ${piece.y}) rotate(${piece.turn ?? 0})`,
     });
-    const ground = svgEl('rect', {
+    // A finger may land on a corner of the piece's box; the box itself is never drawn.
+    const hit = svgEl('rect', {
       x: -piece.w / 2 - 6,
       y: -piece.h / 2 - 6,
       width: piece.w + 12,
       height: piece.h + 12,
-      rx: 18,
-      class: 'g1-shape-piece__ground',
+      class: 'g1-shape-piece__hit',
     });
-    group.append(
-      ground,
-      drawShapePiece(piece.shape, piece.colour + scene.palette, piece.w, piece.h),
-    );
+    group.append(hit, drawShapePiece(piece.shape, piece.colour + palette, piece.w, piece.h));
     // The number stands outside the mirrored board, or its digits would read backwards.
-    const number = svgEl('text', {
-      x: scene.flipped ? PICTURE_WIDTH - piece.x - piece.w / 2 + 18 : piece.x + piece.w / 2 - 18,
-      y: strip + piece.y - piece.h / 2 + 24,
-      class: 'g1-thing__number',
-    });
+    const at = numberAt(piece, flipped, strip);
+    const number = svgEl('text', { x: at.x, y: at.y, class: 'g1-thing__number' });
     numbers.append(number);
     const self = {
       setNumber: (n: number | null): void => {
@@ -90,7 +109,7 @@ export const drawShapePicture: DrawGrade1Picture<ShapePictureScene> = (scene) =>
       height: PICTURE_HEIGHT + strip,
       strip: strip > 0,
       ground: 112,
-      spots: picture.pieces,
+      spots: present,
     },
     () => {
       for (const one of order) one.setNumber(null);
@@ -100,7 +119,7 @@ export const drawShapePicture: DrawGrade1Picture<ShapePictureScene> = (scene) =>
   );
   element.append(recount);
   showRecount();
-  const example = picture.pieces.findIndex((piece) => piece.shape === scene.asked);
+  const example = present.findIndex((piece) => piece.shape === scene.asked);
   return {
     element,
     hint: (rung) => {
