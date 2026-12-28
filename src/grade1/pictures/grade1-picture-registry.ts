@@ -1,9 +1,12 @@
 // The pictures of grade-1 maths, one file for each kind. They have a list of their own because a
 // child touches them, while the pictures of the other levels stand still.
 import type { PracticeScene } from '../../practice/practice-scene';
+import { drawBundles } from './bundles-of-ten';
 import { drawClockOnTheHour } from './clock-on-the-hour-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
+import { drawHundredChart } from './hundred-chart';
+import { drawNumberCard } from './number-card';
 import { drawOneFlatShape } from './one-flat-shape-picture';
 import { drawShapeObject } from './shape-object-picture';
 import { drawShapePicture } from './shape-picture-picture';
@@ -24,6 +27,9 @@ const PICTURES: {
   'g1-two-groups': drawTwoGroups,
   'g1-take-away': drawTakeAway,
   'g1-two-rows': drawTwoRows,
+  'g1-bundles': drawBundles,
+  'g1-hundred-chart': drawHundredChart,
+  'g1-number-card': drawNumberCard,
   'g1-week-strip': drawWeekStrip,
   'g1-clock': drawClockOnTheHour,
   'g1-one-flat-shape': drawOneFlatShape,

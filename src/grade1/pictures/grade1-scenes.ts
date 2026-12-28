@@ -21,16 +21,17 @@ export interface TenFrameScene {
 }
 
 /**
- * Two groups of one thing. `join`: the groups stand apart and come together. `hidden`: the second
- * group lies under a cloth marked "?", and the cloth is always the same size, so its size tells
- * nothing about how many lie under it.
+ * Two groups of one thing. `join`: the groups stand apart and come together. `apart`: they stand
+ * apart and stay there, to be compared. `hidden`: the second group lies under a cloth marked
+ * "?", and the cloth is always the same size, so its size tells nothing about how many lie
+ * under it.
  */
 export interface TwoGroupsScene {
   readonly kind: 'g1-two-groups';
   readonly thing: CountableThingId;
   readonly first: number;
   readonly second: number;
-  readonly mode: 'join' | 'hidden';
+  readonly mode: 'join' | 'apart' | 'hidden';
   readonly seed?: number;
 }
 
@@ -50,6 +51,35 @@ export interface TwoRowsScene {
   readonly bottomThing?: CountableThingId;
   readonly top: number;
   readonly bottom: number;
+  /** One row spread wider, so the longer row is not always the one with more. */
+  readonly sparse?: 'top' | 'bottom';
+}
+
+/** Bundles of ten sticks and loose sticks: `tens` bundles, `ones` loose. Tapped bundle first. */
+export interface BundlesScene {
+  readonly kind: 'g1-bundles';
+  readonly tens: number;
+  readonly ones: number;
+  /**
+   * The loose sticks are the answer by themselves, so they count from one while the
+   * bundles count 10, 20, 30: counting on from a bundle would lead past the answer.
+   */
+  readonly looseApart?: boolean;
+}
+
+/** A piece of the hundred chart: `rows` by `columns` cells from `start`, one cell `blank`. */
+export interface HundredChartScene {
+  readonly kind: 'g1-hundred-chart';
+  readonly start: number;
+  readonly rows: number;
+  readonly columns: number;
+  readonly blank: number;
+}
+
+/** One big number on a card, to be read aloud by the child; the label never says it. */
+export interface NumberCardScene {
+  readonly kind: 'g1-number-card';
+  readonly n: number;
 }
 
 /** The seven days of a week in a row, Monday first. */
@@ -122,6 +152,9 @@ export type Grade1Scene =
   | TwoGroupsScene
   | TakeAwayScene
   | TwoRowsScene
+  | BundlesScene
+  | HundredChartScene
+  | NumberCardScene
   | WeekStripScene
   | ClockScene
   | OneFlatShapeScene
