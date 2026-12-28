@@ -3,14 +3,12 @@
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
 import {
-  SVG_BALL,
   SVG_BAT,
   SVG_BOARD,
   SVG_DESK,
   SVG_ERASER,
   SVG_FRIEND,
   SVG_MARBLE,
-  SVG_MUSEUM,
   SVG_NURSE_CAP,
   SVG_PENCIL_CASE,
   SVG_POSTER,
@@ -45,7 +43,7 @@ export const LOOK_U1_WORDS: readonly EnglishWord[] = [
 
 /** Unit 2 — toys (8 core + 3 reading, + 5 in 2B). */
 export const LOOK_U2_WORDS: readonly EnglishWord[] = [
-  { word: 'ball', gloss: 'quả bóng', picture: SVG_BALL },
+  { word: 'ball', gloss: 'quả bóng', picture: '⚽' },
   { word: 'doll', gloss: 'búp bê', picture: '🪆' },
   { word: 'kite', gloss: 'con diều', picture: '🪁' },
   { word: 'robot', gloss: 'rô-bốt', picture: '🤖' },
@@ -99,7 +97,7 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   // entry — same word, same picture).
   { word: 'classmate', gloss: 'bạn cùng lớp', picture: '🧑‍🤝‍🧑' },
   { word: 'friend', gloss: 'bạn', picture: SVG_FRIEND },
-  { word: 'museum', gloss: 'bảo tàng', picture: SVG_MUSEUM },
+  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
   { word: 'dinosaur', gloss: 'khủng long', picture: '🦕' },
 ];
 

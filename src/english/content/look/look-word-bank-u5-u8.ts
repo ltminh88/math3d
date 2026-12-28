@@ -6,7 +6,6 @@ import {
   SVG_BANK,
   SVG_BED,
   SVG_FACE,
-  SVG_MUSEUM,
   SVG_SHOWER,
   SVG_SKELETON,
   SVG_TABLE,
@@ -81,7 +80,7 @@ export const LOOK_U7_WORDS: readonly EnglishWord[] = [
   { word: 'bridge', gloss: 'cây cầu', picture: '🌉' },
   // 2B: more town places.
   { word: 'zoo', gloss: 'sở thú', picture: '🦒' },
-  { word: 'museum', gloss: 'bảo tàng', picture: SVG_MUSEUM },
+  { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
   { word: 'market', gloss: 'chợ', picture: '🛒' },
   { word: 'police station', gloss: 'đồn cảnh sát', picture: '🚔' },
   { word: 'fire station', gloss: 'trạm cứu hỏa', picture: '🚒' },
