@@ -18,8 +18,8 @@ import { nextSum } from './next-sum';
 
 type Stats = Readonly<Record<FactKey, FactStat | undefined>>;
 
-/** Draws for a question whose answer is not the one of the last two. */
-const OTHER_ANSWER_TRIES = 12;
+/** Draws for a question that is not too much like the ones before it in the run. */
+const OTHER_TRIES = 200;
 
 /** The skill of every round: never played first, then by Leitner box, ties in the stage's order. */
 export function stageSkills(skills: readonly string[], stats: Stats, rounds: number): string[] {
@@ -57,6 +57,8 @@ export function planGrade1Run(
   const shown = new Set<number>();
   const answers: string[] = [];
   const sums = new Set<string | undefined>();
+  const numbers = new Set<string>();
+  let rareMet = false;
   const previous = learning.lastRun?.previous ?? [];
   const missedBefore = new Set<number>();
   let rareRound = -1;
@@ -76,20 +78,38 @@ export function planGrade1Run(
       answers.length > 1 && answers.slice(-2).every((given) => given === answer);
     let item = draw();
     if (sumAsked(item) === undefined) {
-      for (let i = 1; i < OTHER_ANSWER_TRIES && tooMany(answerOf(item)); i++) item = draw();
+      const tooAlike = (other: PracticeItem): boolean => {
+        const { numbers: seen, rare } = other as Grade1Item;
+        return (
+          tooMany(answerOf(other)) ||
+          numbers.has(seen ?? '') ||
+          (rare === true && rareMet) ||
+          STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step })))
+        );
+      };
+      for (let i = 1; i < OTHER_TRIES && tooAlike(item); i++) item = draw();
+      const { numbers: shows, rare } = item as Grade1Item;
+      if (shows) numbers.add(shows);
+      rareMet ||= rare === true;
     } else {
       if (rareRound < 0) rareRound = randInt(learning.rng, round, rounds - 1);
       const rare = round === rareRound;
       const unwanted = (other: PracticeItem): boolean =>
         Boolean((other as Grade1Item).rare) !== rare ||
         sums.has(sumAsked(other)) ||
+        numbers.has((other as Grade1Item).numbers ?? '') ||
+        shown.has(itemFingerprint(other)) ||
         STEPS.some((step) => previous.includes(itemFingerprint({ ...other, tier: step }))) ||
         tooMany(answerOf(other));
       const deal = () => itemForSkill(skillId, learning.rng, tier);
       const again = round > 0 && missedBefore.size < MOST_AGAIN && !missedBefore.has(round - 1);
       item = nextSum(deal, stats[factKey], { again: rare || again, rare, unwanted });
+      // A stage with no rare sum deals none: fall back to a plain fresh draw.
+      for (let i = 1; i < OTHER_TRIES && unwanted(item); i++) item = draw();
       const sum = sumAsked(item);
       sums.add(sum);
+      const shows = (item as Grade1Item).numbers;
+      if (shows) numbers.add(shows);
       if (!rare && missedSums(stats[factKey]).some((missed) => missed === sum))
         missedBefore.add(round);
     }

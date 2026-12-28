@@ -1,16 +1,61 @@
 // What the pictures of grade-1 maths draw: plain data, one shape for each kind of picture. A new
-// kind is a new member here and a renderer of the same name in grade1-picture-registry.ts.
+// kind is a new member here and a renderer of the same name in grade1-picture-registry.ts. The
+// `seed` of a picture only strews its things: two questions that differ by seed alone are one
+// question, and nothing here may tell the answer in words.
 import type { CountableThingId } from '../countable-things';
 
-/** Things to count, tapped one by one. */
+/** Things to count, tapped one by one: in rows of five, or strewn about by `seed`. Up to twenty. */
 export interface ThingsToCountScene {
   readonly kind: 'g1-things-to-count';
   readonly thing: CountableThingId;
   readonly count: number;
-  /** In rows of five, or strewn about; `seed` places the strewn ones. */
   readonly layout: 'rows' | 'strewn';
   readonly seed?: number;
 }
 
-export type Grade1Scene = ThingsToCountScene;
+/** A ten-frame: two rows of five cells, filled from the left, the top row first. `count` is 0–10. */
+export interface TenFrameScene {
+  readonly kind: 'g1-ten-frame';
+  readonly thing: CountableThingId;
+  readonly count: number;
+}
+
+/**
+ * Two groups of one thing. `join`: the groups stand apart and come together. `hidden`: the second
+ * group lies under a cloth marked "?", and the cloth is always the same size, so its size tells
+ * nothing about how many lie under it.
+ */
+export interface TwoGroupsScene {
+  readonly kind: 'g1-two-groups';
+  readonly thing: CountableThingId;
+  readonly first: number;
+  readonly second: number;
+  readonly mode: 'join' | 'hidden';
+  readonly seed?: number;
+}
+
+/** Things taken away: `taken` of the `count` leave, and their places stay as a faint trace. */
+export interface TakeAwayScene {
+  readonly kind: 'g1-take-away';
+  readonly thing: CountableThingId;
+  readonly count: number;
+  readonly taken: number;
+  readonly seed?: number;
+}
+
+/** Two rows to compare, thing under thing in columns. The lower row may be another thing. */
+export interface TwoRowsScene {
+  readonly kind: 'g1-two-rows';
+  readonly thing: CountableThingId;
+  readonly bottomThing?: CountableThingId;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+export type Grade1Scene =
+  | ThingsToCountScene
+  | TenFrameScene
+  | TwoGroupsScene
+  | TakeAwayScene
+  | TwoRowsScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

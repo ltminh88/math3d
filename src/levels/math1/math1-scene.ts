@@ -22,6 +22,7 @@ import { installMath1TestHook } from './math1-test-hook';
 import '../numberfort/numberfort-level.css';
 import '../numberfort/numberfort-small-upright.css';
 import './math1-panel.css';
+import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
 
@@ -97,6 +98,8 @@ function start(ctx: LevelContext): LevelSession {
         // "4 + 3 = ?" has room for larger signs than a sentence.
         const story = card.querySelector('.kit-step-card__story')?.textContent?.trim();
         if (story && !/\p{L}/u.test(story)) card.dataset.sum = story.length > 11 ? 'long' : 'short';
+        // A little story is longer than every other question: phones give it smaller letters.
+        card.toggleAttribute('data-tale', (story?.length ?? 0) > 45);
       },
     },
     words,

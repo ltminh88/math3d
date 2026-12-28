@@ -3,8 +3,11 @@
 import { entry, type SkillEntry } from '../../learning/skill-entry';
 
 export const WITHIN_TEN_ENTRIES: readonly SkillEntry[] = Object.freeze([
+  entry('g1-join-groups', 'arithmetic', []),
   entry('g1-add-within-10', 'arithmetic', []),
+  entry('g1-take-some-away', 'word-problem', []),
   entry('g1-take-within-10', 'arithmetic', []),
   entry('g1-compare-sums', 'arithmetic', []),
   entry('g1-match-sums', 'arithmetic', []),
+  entry('g1-picture-story', 'word-problem', []),
 ]);

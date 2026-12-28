@@ -4,6 +4,7 @@
 import { pick, type Rng, randInt, shuffle } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { PromptRef } from '../../reasoning/reasoning-types';
+import { COUNTABLE_THING_IDS } from '../countable-things';
 import { type Grade1Generator, NO_PROMPT } from '../grade1-item';
 import { signOptions } from '../sign-options';
 import { type Side, sideWorth, written } from './pairs-within-ten';
@@ -41,6 +42,15 @@ export const compareSums: Grade1Generator = (rng, tier) => {
       },
     ],
     work: [],
+    // The ten-frame of the second hint holds the first number of the left-hand side as
+    // written, never its result: "9 − 4 … 6" shows nine things to take four from.
+    hintScene: {
+      kind: 'g1-ten-frame',
+      thing: COUNTABLE_THING_IDS[
+        (left * 3 + right) % COUNTABLE_THING_IDS.length
+      ] as (typeof COUNTABLE_THING_IDS)[number],
+      count: Number.parseInt(turned ? second : first, 10),
+    },
     hints: [[{ key: 'lookWorkOutSides' }, { key: 'planSignPoints' }]],
   };
 };
