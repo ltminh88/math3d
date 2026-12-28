@@ -86,3 +86,24 @@
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* The second group of bundles stands in its own colour; what is taken away
+   stands faded, and fainter still once the third hint or the answer comes. */
+.g1-bundle[data-group="second"] .g1-bundle__band {
+  fill: #3f9e63;
+  stroke: #2c7a4b;
+}
+
+.g1-loose-stick[data-group="second"] .g1-stick {
+  fill: #7cc79a;
+  stroke: #2c7a4b;
+}
+
+.g1-gone {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.g1-gone--away {
+  opacity: 0.14;
+}

@@ -5,7 +5,12 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import { grade1ItemForSkill } from '../grade1-item-for-skill';
 import { renderGrade1Prompt } from '../grade1-words';
 
-const SKILLS = ['g1-add-100', 'g1-subtract-100', 'g1-column-sums', 'g1-word-problems-100'];
+const SKILLS = [
+  'g1-round-tens',
+  'g1-two-digit-one-digit',
+  'g1-column-sums',
+  'g1-word-problems-100',
+];
 
 describe('block 4, add and subtract to one hundred', () => {
   it('never carries or borrows a column', () => {
@@ -13,7 +18,7 @@ describe('block 4, add and subtract to one hundred', () => {
       for (const tier of [1, 2, 3] as const)
         for (let seed = 1; seed <= 300; seed++) {
           const item = grade1ItemForSkill(id, mulberry32(seed), tier);
-          const [a, b] = [Number(item.story.params?.a), Number(item.story.params?.b)];
+          const [a = 0, b = 0] = (item.numbers ?? '').split(/[+−]/).map(Number);
           const adding = item.numbers?.includes('+') ?? false;
           if (adding) {
             expect(Math.floor(a / 10) + Math.floor(b / 10), `${id} ${a}+${b}`).toBeLessThanOrEqual(
@@ -35,7 +40,7 @@ describe('block 4, add and subtract to one hundred', () => {
     for (let seed = 1; seed <= 100; seed++) {
       const item = grade1ItemForSkill('g1-column-sums', mulberry32(seed), 1);
       expect(item.steps).toHaveLength(2);
-      expect(item.scene?.kind).toBe('g1-bundles');
+      expect(item.scene?.kind).toBe('g1-column-sum');
     }
   });
 
@@ -44,12 +49,9 @@ describe('block 4, add and subtract to one hundred', () => {
       for (let seed = 1; seed <= 300; seed++) {
         const item = grade1ItemForSkill('g1-word-problems-100', mulberry32(seed), tier);
         expect(renderGrade1Prompt(item.story).length).toBeLessThanOrEqual(70);
-        const [a, b] = [Number(item.story.params?.a), Number(item.story.params?.b)];
-        if (item.story.key.startsWith('age')) {
-          expect(a).toBeLessThanOrEqual(19);
-          expect(b).toBeLessThanOrEqual(19);
-        }
-        if (item.story.key.startsWith('class')) expect(a).toBeLessThanOrEqual(49);
+        const a = Number(item.story.params?.a);
+        if (item.story.key === 'sisterYounger') expect(a).toBeLessThanOrEqual(19);
+        if (item.story.key.startsWith('class')) expect(a).toBeLessThanOrEqual(39);
       }
   });
 });

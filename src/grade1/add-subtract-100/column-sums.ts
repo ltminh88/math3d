@@ -1,14 +1,22 @@
-// Stage 20, đặt tính: the sum stands in columns and the child types the answer a column
-// at a time on the two-step card — ones first, as the columns are worked. The first tier
-// only types the result, with the first number's ten-bundles beside it.
-import type { Rng } from '../../learning/seeded-rng';
+// Stage 20, đặt tính: two two-digit numbers stand in columns and the child
+// types the answer a column at a time on the two-step card — ones first, as
+// the columns are worked. The result is at least ten, so the tens step never
+// asks for a leading nought. At the first tier both numbers' bundles stand
+// beside the column, only to look at.
+import { type Rng, randInt } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import type { Grade1Generator } from '../grade1-item';
-import { addPair, onesOf, subtractPair, tensOf } from './shared';
+import { noBorrow, noCarry, onesOf, tensOf } from './shared';
 
 export const columnSums: Grade1Generator = (rng: Rng, tier: SkillTier) => {
   const adding = rng() < 0.5;
-  const [a, b] = adding ? addPair(rng, tier === 1 ? 5 : 8) : subtractPair(rng, tier === 1 ? 6 : 9);
+  let a = 0;
+  let b = 0;
+  for (;;) {
+    a = randInt(rng, 10, 99);
+    b = randInt(rng, 10, 99);
+    if (adding ? noCarry(a, b) : noBorrow(a, b) && a - b >= 10) break;
+  }
   const result = adding ? a + b : a - b;
   return {
     skillId: 'g1-column-sums',
@@ -19,12 +27,16 @@ export const columnSums: Grade1Generator = (rng: Rng, tier: SkillTier) => {
       { kind: 'number', prompt: { key: 'resultTens' }, answer: tensOf(result) },
     ],
     work: [],
-    ...(tier === 1
-      ? { scene: { kind: 'g1-bundles', tens: tensOf(a), ones: onesOf(a) } as const }
-      : {}),
+    scene: {
+      kind: 'g1-column-sum',
+      op: adding ? '+' : '−',
+      top: a,
+      bottom: b,
+      bundles: tier === 1,
+    } as const,
     hints: [
       [{ key: 'lookStraightColumns' }, { key: 'planRightToLeft' }],
-      [{ key: 'lookOnesColumn' }, { key: adding ? 'planAddTens' : 'planSubtractTens' }],
+      [{ key: 'lookTensColumn' }, { key: adding ? 'planAddTens' : 'planSubtractTens' }],
     ],
     numbers: `${a}${adding ? '+' : '−'}${b}`,
   };

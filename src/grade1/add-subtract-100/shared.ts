@@ -26,3 +26,11 @@ export function subtractPair(rng: Rng, tensMax = 9, bTensMax = 9): readonly [num
     if (bTens * 10 + bOnes >= 2) return [aTens * 10 + aOnes, bTens * 10 + bOnes];
   }
 }
+
+/** No column carries when a and b are added. */
+export const noCarry = (a: number, b: number): boolean =>
+  tensOf(a) + tensOf(b) <= 9 && onesOf(a) + onesOf(b) <= 9;
+
+/** No column borrows when b is taken from a. */
+export const noBorrow = (a: number, b: number): boolean =>
+  tensOf(a) >= tensOf(b) && onesOf(a) >= onesOf(b);
