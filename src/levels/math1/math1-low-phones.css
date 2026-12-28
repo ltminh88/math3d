@@ -1,0 +1,137 @@
+/* Low phones held sideways (740x360, 667x375, 852x393 and their kin, up to 732x412): the whole
+   card, picture, story, loudspeaker, answers, hint and remark, stands in the height there is.
+   The room comes from the hint row, the story letters and the padding, never from a button:
+   answers, keys and the loudspeaker stay at least 44 px, and the answers keep their place when
+   a hint comes. Below 346 px the first row may not shrink under what stands in it, or the
+   keypad lies over the hint button while the card still reports no scroll; that height has
+   its own block at the foot of this sheet. */
+@media (min-height: 346px) and (max-height: 430px) and (max-width: 1000px) and (
+    min-aspect-ratio: 21 / 20
+  ) {
+  .level-layer .math1-panel.math1-panel.math1-panel {
+    --g1-letters: 18px;
+    --g1-answer: 54px;
+    --g1-key: 44px;
+    --g1-hint: 14px;
+    grid-template-rows: minmax(0, 1fr) min-content minmax(44px, auto);
+    row-gap: 4px;
+    padding: 8px 12px;
+
+    & > .numberfort-scene {
+      min-height: 0;
+    }
+    & > .numberfort-scene > svg {
+      max-height: 100%;
+    }
+    & .kit-step-card__story {
+      min-height: 0;
+      line-height: 1.25;
+    }
+    & .kit-step-card__steps {
+      min-height: 0;
+      align-self: start;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 6px;
+    }
+    & .kit-pad {
+      gap: 4px;
+    }
+    & .kit-pad__display {
+      min-height: 26px;
+      font-size: 22px;
+    }
+    & > .numberfort-hint-button {
+      min-height: 44px;
+    }
+    & > .numberfort-next {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The hint line runs the whole width of the card, so a long hint takes fewer lines and the
+   answers above it keep their place. Two cards keep their own frame and stand outside: the
+   clock to set and the strip of seven days, which scrolls if the hint row is laid out again. */
+@media (max-height: 430px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .math1-panel.math1-panel.math1-panel.math1-panel:not(
+      :has(:is(.kit-clock-setter, .dialog-scene--g1-week-strip))
+    ) {
+    grid-template-areas: "picture answers answers" "story ask said" "hint hint hint";
+
+    & > .numberfort-next {
+      grid-area: hint;
+      justify-self: end;
+      width: 60%;
+      min-height: 44px;
+    }
+  }
+}
+
+/* The lowest sideways windows (693x320 zoomed, 667x331 and 812x325 under Safari's bars): the
+   first row is at least as tall as what stands in it, so nothing lies over anything else, and
+   the room is found in smaller letters, tighter gaps and thinner tiles. A little scroll is
+   allowed here rather than an overlap. The story of a word problem keeps its size, or the
+   answers move when the hint comes. */
+@media (max-height: 345px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.math1-panel.math1-panel.math1-panel {
+    --g1-tile: 20%;
+    row-gap: 4px;
+    padding-block: 6px;
+
+    &:not(:has(:is(.kit-clock-setter, .dialog-scene--g1-week-strip))) {
+      grid-template-rows: minmax(min-content, 1fr) min-content minmax(44px, auto);
+    }
+    & .kit-step-card__steps {
+      min-height: 0;
+      align-self: start;
+    }
+    & .kit-step__prompt {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    & .kit-step-card__story {
+      min-height: 40px;
+      line-height: 1.25;
+    }
+    & > .feedback {
+      font-size: 14px;
+      line-height: 1.15;
+    }
+    & .kit-step-card[data-tale] > .kit-step-card__story {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    & .kit-step-card[data-pictures] .kit-choices button {
+      min-height: 44px;
+      font-size: 21px;
+    }
+    & :is(.kit-order__done, .kit-match__done) {
+      min-height: 44px;
+    }
+    & :is(.kit-order, .kit-match, .kit-match__columns, .kit-match__column, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+  .level-layer
+    .math1-panel.math1-panel.math1-panel:has(> .numberfort-scene > svg:not([data-waits]))
+    .kit-step-card:not([data-tale])
+    > .kit-step-card__story {
+    font-size: min(var(--g1-letters), 17px);
+  }
+  .level-layer .math1-panel.math1-panel .kit-step-card[data-steps="2"] {
+    & .kit-step-card__steps {
+      padding-top: 0;
+    }
+    & .kit-step--done {
+      top: 7px;
+    }
+    & .kit-step--done .kit-step__answer {
+      padding: 1px 5px;
+    }
+    & .kit-step--done + .kit-step--number:not(.kit-step--done) > .kit-step__prompt {
+      padding-left: 44px;
+    }
+  }
+}
