@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · `src/numbers/` · `src/arithmetic/column-calc-scene-types.ts`
 
 ## Overview
-Ưu tiên vừa. Trạng thái: pending. Lớp học tới phần này từ đầu học kỳ hai, nên làm ngay sau chuyến 1.
+Ưu tiên vừa. Trạng thái: in-progress (chặng 13–17 xong 28/12). Lớp học tới phần này từ đầu học kỳ hai, nên làm ngay sau chuyến 1.
 
 ## Key Insights
 - Phép tính cột dọc, bó chục và que lẻ, so sánh, xếp thứ tự đã có trong game cho lớp 3: chuyến này chủ yếu là đặt trần 100 và bỏ mọi phép phải nhớ hay vay.
@@ -24,13 +24,13 @@
 
 ## Implementation Steps
 1. Test đỏ duyệt 500 hạt giống: không phép nào nhớ hay vay, số trong 0–100.
-2. Chặng 13–17 (muse-88), chặng 18–21 (muse-min), mỗi người một thư mục con.
+2. Chặng 13–17, rồi chặng 18–21 (muse-88), mỗi khối một thư mục con.
 3. Đo, đọc câu, soát độc lập, xin phép lên trang thật như phase 5.
 
 ## Todo list
-- [ ] Bó chục, que lẻ
-- [ ] Bảng số
-- [ ] Chặng 13–17
+- [x] Bó chục, que lẻ
+- [x] Bảng số
+- [x] Chặng 13–17
 - [ ] Chặng 18–21
 - [ ] Đo, đọc câu, soát
 

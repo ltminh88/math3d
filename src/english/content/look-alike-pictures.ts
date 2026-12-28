@@ -12,7 +12,19 @@ export const ALSO_SHOWN_BY: Readonly<Record<string, readonly string[]>> = {
   brother: ['go to school'],
   child: ['boy', 'girl', 'brother', 'sister'],
   cousin: ['boy', 'girl', 'brother', 'sister'],
-  friend: ['classmate', 'child', 'cousin', 'boy', 'girl', 'brother', 'sister', 'man', 'woman'],
+  friend: [
+    'classmate',
+    'child',
+    'cousin',
+    'boy',
+    'girl',
+    'brother',
+    'sister',
+    'man',
+    'woman',
+    'twins',
+    'parents',
+  ],
   man: ['uncle', 'pilot'],
   woman: ['aunt', 'teacher', 'artist'],
   father: ['uncle'],
@@ -92,6 +104,7 @@ export const ALSO_SHOWN_BY: Readonly<Record<string, readonly string[]>> = {
   'draw a picture': ['paint a picture'],
   heart: ['pink'],
   circle: ['red', 'blue', 'green', 'yellow', 'black', 'white'],
+  apple: ['tomato'],
 };
 
 /** True when a picture of one word could be taken for the other word. */

@@ -27,6 +27,8 @@ export function openBook(table = gameState.progress.table || 2): void {
     `<div class="dialog-eyebrow">HỌC TỪNG CHÚT, NHỚ THẬT LÂU</div><div class="table-tabs" role="group" aria-label="Chọn bảng cửu chương">${TABLES.map((t) => `<button data-table="${t}" aria-pressed="${t === table}">×${t}</button>`).join('')}</div><div class="multiplication-grid">${bookGridHtml(table)}</div><p class="book-note">Dấu ✓ là phép nhân bạn đã trả lời đúng. Mình luyện thêm nhé?</p><button id="practice-table" class="primary wide">Luyện bảng ×${table} ${icon('arrow')}</button><button id="practice-all" class="text-button centered">Trộn các bảng ×2 – ×10</button>`,
     'book',
   );
+  // openDialog refuses while a level runs: nothing to wire then.
+  if (gameState.dialogKind !== 'book') return;
   for (const tab of document.querySelectorAll<HTMLElement>('[data-table]')) {
     tab.onclick = () => openBook(Number(tab.dataset.table));
   }
@@ -50,6 +52,7 @@ export function openHelp(): void {
     `${isCoarsePointer() ? touchHelpHtml() : DESKTOP_HELP_HTML}<button id="understood" class="primary wide">Mình hiểu rồi! ${icon('check')}</button>`,
     'help',
   );
+  if (gameState.dialogKind !== 'help') return;
   byId('understood').onclick = closeDialog;
 }
 

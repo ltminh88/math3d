@@ -4,7 +4,8 @@
 [plan.md](plan.md) · cần phase 2–5
 
 ## Overview
-Trạng thái: in-progress. Đo lại xong ngày 25/12: [kết quả](reports/phase-06-measure-with-packs.md).
+Trạng thái: done. Đo lại xong ngày 25/12: [kết quả](reports/phase-06-measure-with-packs.md): gấp 1,92 lần, chín chặng
+còn dưới đích, lý do ghi trong báo cáo. Lên trang thật ngày 28/12, 16:41 (bản `84cf6c69`), anh cho phép trong khung chat.
 
 ## Requirements
 - Chạy lại máy đo có gói cho cả 179 chặng; ghi bảng "hôm nay / đích / đạt" vào `reports/`.
@@ -20,8 +21,8 @@ Trạng thái: in-progress. Đo lại xong ngày 25/12: [kết quả](reports/ph
 ## Todo list
 - [x] Bảng đo cuối
 - [x] Tài liệu
-- [ ] Bản thử
-- [ ] Bản chính (chờ anh)
+- [x] Bản thử: bỏ qua, anh cho lên bản chính luôn
+- [x] Bản chính (28/12)
 
 ## Success Criteria
 Cả bốn cuốn cộng lại ≥ 2 lần câu khác nhau hôm nay, và mọi chặng đạt theo mục "Thế nào là đạt" của plan.md.

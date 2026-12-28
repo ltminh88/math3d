@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · [phase 2](phase-02-pictures-to-count-by-touch.md)
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Sáu chặng đầu: đếm, so sánh, dấu, mấy và mấy, dãy số.
+Ưu tiên cao. Trạng thái: done (28/12). Sáu chặng đầu: đếm, so sánh, dấu, mấy và mấy, dãy số.
 
 ## Key Insights
 - Bộ sinh số của lớp 3 (`src/numbers/`) làm tới 1 000 và nói bằng chữ. Phần dùng lại được là cách rút số và chọn đáp án nhiễu, không phải câu chữ.
@@ -30,11 +30,11 @@ nên luật "không gặp lại câu của lượt trước" có sẵn.
 3. Đếm số câu khác nhau bằng máy đo có sẵn.
 
 ## Todo list
-- [ ] Chặng 1, 2
-- [ ] Chặng 3, 4
-- [ ] Chặng 5
-- [ ] Chặng 6
-- [ ] Đọc từng câu mẫu, hai thứ tiếng
+- [x] Chặng 1, 2
+- [x] Chặng 3, 4
+- [x] Chặng 5
+- [x] Chặng 6
+- [x] Đọc từng câu mẫu, hai thứ tiếng
 
 ## Success Criteria
 Bảng đếm câu đạt mức ở trên. Người soát độc lập đọc 20 câu mỗi chặng không thấy câu gượng.

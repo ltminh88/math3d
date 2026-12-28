@@ -65,6 +65,31 @@ const above = (point: { y: number; z: number }, pitch: number, distance: number)
   return ((point.y * Math.cos(pitch) - z * Math.sin(pitch)) * distance) / (distance - nearer);
 };
 
+/**
+ * The one fit both `apply` and the room score make: pitch from the room's height,
+ * distance from whichever of width and height asks for more. Nearer things look
+ * larger, so the height that has to fit depends on the distance itself.
+ */
+function fitInto(
+  canvasHeight: number,
+  halfWidth: number,
+  roomWidth: number,
+  roomHeight: number,
+): { pitch: number; distance: number; pxPerUnit: number } {
+  const pitch = pitchFor(roomHeight);
+  const fitWidth = (halfWidth * canvasHeight) / (TAN_HALF * roomWidth);
+  let distance = Math.max(MIN_DISTANCE, fitWidth);
+  for (let i = 0; i < 4; i++) {
+    const span = above(HEADS, pitch, distance) - above(MAT_FRONT, pitch, distance);
+    distance = Math.max(
+      MIN_DISTANCE,
+      fitWidth,
+      (span * canvasHeight) / (2 * TAN_HALF * roomHeight),
+    );
+  }
+  return { pitch, distance, pxPerUnit: canvasHeight / (2 * TAN_HALF * distance) };
+}
+
 export class ForestCamera {
   readonly camera = new PerspectiveCamera(FOV, 1, 0.5, 120);
   private halfWidth = 5;
@@ -87,9 +112,21 @@ export class ForestCamera {
     this.setZoomFactor(1);
   }
 
-  /** What has to fit into the free area. */
+  /** What has to fit into the free area, and what one unit truly gets in a room: the
+   *  same fit `apply` makes, chips, air and pitch included. */
   get subject(): Subject {
-    return { width: 2 * this.halfWidth, height: SPAN };
+    const halfWidth = this.halfWidth;
+    return {
+      width: 2 * halfWidth,
+      height: SPAN,
+      scaleIn: (roomWidth, roomHeight, canvas) =>
+        fitInto(
+          canvas.bottom - canvas.top,
+          halfWidth,
+          roomWidth,
+          Math.max(LEAST_HEIGHT, (roomHeight - CHIP_PX) * (1 - AIR_BELOW)),
+        ).pxPerUnit,
+    };
   }
 
   /** Half-width (world units) the current round needs on screen. */
@@ -107,18 +144,10 @@ export class ForestCamera {
     const { width, height, coverRight, coverBottom, coverLeft = 0, coverTop = 0 } = this.area;
     const w = Math.max(1, width);
     const h = Math.max(1, height);
-    const freeW = Math.max(w * 0.35, w - coverRight - coverLeft);
+    const freeW = Math.max(1, w - coverRight - coverLeft);
     const room = h - coverBottom - coverTop - CHIP_PX;
     const freeH = Math.max(LEAST_HEIGHT, room * (1 - AIR_BELOW));
-    const pitch = pitchFor(freeH);
-    const fitWidth = (this.halfWidth * h) / (TAN_HALF * freeW);
-    let distance = Math.max(MIN_DISTANCE, fitWidth);
-    // Nearer things look larger, so the height that has to fit depends on the distance itself.
-    for (let i = 0; i < 4; i++) {
-      const span = above(HEADS, pitch, distance) - above(MAT_FRONT, pitch, distance);
-      distance = Math.max(MIN_DISTANCE, fitWidth, (span * h) / (2 * TAN_HALF * freeH));
-    }
-    const pxPerUnit = h / (2 * TAN_HALF * distance);
+    const { pitch, distance, pxPerUnit } = fitInto(h, this.halfWidth, freeW, freeH);
     const middle = (above(HEADS, pitch, distance) + above(MAT_FRONT, pitch, distance)) / 2;
 
     const camera = this.camera;

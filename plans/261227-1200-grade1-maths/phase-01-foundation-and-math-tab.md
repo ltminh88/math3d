@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [bảng 29 chặng](stages-and-questions.md) · [khảo sát của muse-88](https://github.com/ltminh88/math3d/blob/muse-88/grade1-maths-survey/reports/grade1-maths-survey.md) · `docs/system-architecture.md`
 
 ## Overview
-Ưu tiên cao nhất, làm trước mọi phase khác. Trạng thái: đang làm (từ 27/12). Xong phase này bé **chưa thấy gì khác**: mục Toán còn ẩn cho tới khi có chặng
+Ưu tiên cao nhất, làm trước mọi phase khác. Trạng thái: xong phần mã (28/12), còn chờ anh nghe thử giọng đọc trên iPad. Xong phase này bé **chưa thấy gì khác**: mục Toán còn ẩn cho tới khi có chặng
 chơi được, nên có thể gộp và đưa lên trang thật mà không phải chờ nội dung.
 
 ## Key Insights
@@ -48,13 +48,14 @@ chơi được, nên có thể gộp và đưa lên trang thật mà không ph�
 5. Đo trang của bé ở mọi cỡ màn hình (thêm một hàng mục, cao khoảng 56 px), chạy các test cũ của trang này.
 
 ## Todo list
-- [ ] Test đỏ
-- [ ] Danh mục và chỗ nối
-- [ ] Màn `math1` và lối vào
-- [ ] Hai mục trên trang của bé
-- [ ] Nút loa, anh nghe thử trên iPad
-- [ ] Mã lưu M3D11
-- [ ] Soát độc lập, CI, gộp
+- [x] Test đỏ
+- [x] Danh mục và chỗ nối
+- [x] Màn `math1` và lối vào
+- [x] Hai mục trên trang của bé
+- [x] Nút loa
+- [ ] Anh nghe thử giọng đọc trên iPad
+- [x] Mã lưu M3D11
+- [x] Soát độc lập, CI, gộp
 
 ## Success Criteria
 Chỉ sửa đúng một dòng test cũ đã nêu trong plan. Bé lớp 1 và bé lớp 3 mở game thấy y như trước. Bản thử chơi được một chặng mẫu từ đầu tới cuối, có sao, có xu, lưu và nhập mã được.

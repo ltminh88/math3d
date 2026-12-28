@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [phase 3](phase-03-numbers-to-ten.md) · [phase 4](phase-04-add-and-subtract-within-ten.md) · `src/learning/daily-planner.ts` · `src/learning/leitner-box.ts`
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Đưa câu toán vào "Luyện tập hôm nay" của bé, đo mọi màn hình, đọc từng câu, rồi xin phép lên trang thật.
+Ưu tiên cao. Trạng thái: in-progress. Đưa câu toán vào "Luyện tập hôm nay" của bé, đo mọi màn hình, đọc từng câu, rồi xin phép lên trang thật.
 
 ## Key Insights
 - Bé lớp 1 đang được luyện cả lượt bằng tiếng Anh (15 câu); trần 3 câu tiếng Anh chỉ dành cho bé có học toán lớp 3. Toán lớp 1 cần một trần riêng.
@@ -34,11 +34,11 @@
 5. Sau khi lên trang thật: kiểm tra với hồ sơ thử, không đụng dữ liệu của bé.
 
 ## Todo list
-- [ ] Trần câu toán trong buổi luyện
-- [ ] Thời gian cho câu đếm
-- [ ] Đo mọi màn hình
-- [ ] Đọc từng câu
-- [ ] Soát độc lập
+- [x] Trần câu toán trong buổi luyện
+- [x] Thời gian cho câu đếm
+- [x] Đo mọi màn hình
+- [x] Đọc từng câu
+- [x] Soát độc lập
 - [ ] Anh cho phép lên trang thật
 
 ## Success Criteria

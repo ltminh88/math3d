@@ -2,6 +2,7 @@
 // wires the shared input facade and the panel to the round controller, and ends with the
 // celebration ("Về cổng" exits as completed after every round was recorded).
 import { Scene } from 'three';
+import { drawOnlyChanges } from '../shared/draw-only-changes';
 import { LEVEL_COMPLETE_BONUS } from '../shared/level-run-result';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { attachLevelZoom } from '../shared/level-zoom';
@@ -83,7 +84,7 @@ function start(ctx: LevelContext): LevelSession {
       const chips = { totals: c.floorSteps.length > 0, bands: c.bandTexts !== null };
       const windows = c.round?.kind === 'windows';
       view.setFrame(windows ? buildingFrame(building.width, building.height, chips) : STREET_FRAME);
-      framing.frame();
+      framing.frame(newRound);
     },
     onLevelDone(earned, stars) {
       interaction.setPickables([]);
@@ -138,6 +139,7 @@ function start(ctx: LevelContext): LevelSession {
   return {
     scene,
     camera: view.camera,
+    wantsRender: drawOnlyChanges(scene, view.camera),
     update(dt) {
       c.update(dt);
       const moving = street.animating;
