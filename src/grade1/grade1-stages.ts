@@ -32,8 +32,8 @@ export const GRADE1_BLOCKS: readonly Grade1Block[] = [
 export const GRADE1_STAGES: readonly Grade1Stage[] = [
   ...NUMBERS_TO_TEN_STAGES,
   ...WITHIN_TEN_STAGES,
-  ...SHAPES_AND_PLACE_STAGES,
   ...TO_ONE_HUNDRED_STAGES,
+  ...SHAPES_AND_PLACE_STAGES,
   ...LENGTH_AND_TIME_STAGES,
 ];
 
