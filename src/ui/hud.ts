@@ -16,6 +16,7 @@ import { appSettings } from '../store/app-settings';
 import { activeProfile } from './active-learner';
 import { LABELED_REGIONS } from './dom-template';
 import { gameState } from './game-state';
+import { thud } from './hud-strings';
 import { byId, icon } from './icons';
 import { renderQuestCard } from './quest-chain';
 import { setMarkup } from './set-markup-if-changed';
@@ -28,11 +29,9 @@ function refreshXp(): void {
   byId('level').textContent = String(level);
   byId('coins').textContent = formatNumber(progress.coins);
   byId('ecoins').textContent = formatNumber(progress.eCoins);
-  byId('xp-text').textContent = translateLongText(
-    next
-      ? `${formatNumber(progress.xp - floor)} / ${formatNumber(next - floor)} XP`
-      : `${formatNumber(progress.xp)} XP · Cấp cao nhất`,
-  );
+  byId('xp-text').textContent = next
+    ? `${formatNumber(progress.xp - floor)} / ${formatNumber(next - floor)} XP`
+    : thud('xpHighest', { xp: formatNumber(progress.xp) });
   const percent = next ? Math.min(100, ((progress.xp - floor) / (next - floor)) * 100) : 100;
   byId('xp-fill').style.width = `${percent}%`;
   byId('xp-fill').parentElement?.setAttribute('aria-valuenow', String(Math.round(percent)));

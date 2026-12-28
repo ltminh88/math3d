@@ -98,3 +98,27 @@
     max-height: none;
   }
 }
+
+/* In the same 744-834 px windows the title card stood over Look Island and the market,
+   and over their names in a split window: there it is one line, the kingdom's name
+   alone, with no eyebrow and no guidance. Wider screens and phones keep their card. */
+@media (min-width: 744px) and (max-width: 834px) and (max-aspect-ratio: 21 / 20) {
+  #world-map .map-head {
+    top: 8px;
+    padding: 6px 14px;
+  }
+  #world-map .map-head p {
+    display: none;
+  }
+  /* Read by a screen reader, not drawn. */
+  #world-map .map-head .dialog-eyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #world-map .map-head h2 {
+    font-size: 18px;
+  }
+}

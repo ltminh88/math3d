@@ -9,18 +9,13 @@ import {
   type Translator,
 } from '../geometry/geometry-strings';
 import { getLanguage } from '../i18n/i18n';
+import { WEEKDAY_EN } from '../i18n/weekday-names';
 import { numberToEnglishWords } from '../numbers/number-words-en';
 import { numberToVietnameseWords } from '../numbers/number-words-vi';
 import { formatDigitRuns } from '../numbers/numbers-format';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { withBlankUnit } from './length-strings';
 import { MEASUREMENT_KEYS, measurementStrings } from './measurement-string-table';
-
-const DAY_EN: Readonly<Record<string, string>> = {
-  'Thứ hai': 'Monday',
-  'Thứ ba': 'Tuesday',
-  'Thứ tư': 'Wednesday',
-};
 
 /** Vietnamese read-aloud words (0–99) back to their number, for English. */
 const NUMBER_BY_VI_WORDS = new Map(
@@ -29,7 +24,7 @@ const NUMBER_BY_VI_WORDS = new Map(
 
 export const renderMeasurementPrompt = (prompt: PromptRef): string => {
   if (getLanguage() === 'en' && prompt.key === 'letter') {
-    const day = DAY_EN[String(prompt.params?.l)];
+    const day = WEEKDAY_EN[String(prompt.params?.l)];
     if (day) return day;
   }
   if (!(prompt.key in MEASUREMENT_KEYS)) return formatDigitRuns(renderGeometryPrompt(prompt));
