@@ -6,6 +6,7 @@
 // only redraws the ruler segment; it never marks the tick the answer needs.
 import type { GeoScene } from '../../geometry/geo-scene-types';
 import type { SkillTier } from '../../learning/skill-tiers';
+import { drawRulerBoard } from './ruler-drawing';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
 
@@ -68,21 +69,26 @@ export function createRulerView(
   else
     svg.append(label([x((scene.fromMm + scene.toMm) / 2), 20], itemName, 'ws-label ws-ruler-item'));
   svg.append(
-    svgEl('rect', { x: 4, y: TOP, width: width - 8, height: 46, rx: 6, class: 'ws-ruler' }),
+    ...drawRulerBoard({
+      maxCm: scene.maxCm,
+      zeroX: LEFT,
+      top: TOP,
+      mmPx: MM,
+      boardX: 4,
+      boardWidth: width - 8,
+      boardHeight: 46,
+      cmOnly: tier === 1,
+      cmTick: 20,
+      numberY: TOP + 30,
+      unitX: width - 18,
+      classes: {
+        board: 'ws-ruler',
+        ticks: 'ws-ticks',
+        number: 'ws-label ws-label--ruler ws-ruler-cm',
+        unit: 'ws-label ws-label--small ws-ruler-unit',
+      },
+    }),
   );
-  // All ticks in one path: cm long, 5 mm middle, mm short (tier 2+). The
-  // ruler itself carries no mm numbers; the close-up below does the reading.
-  let d = '';
-  for (let mm = 0; mm <= total; mm++) {
-    const cm = mm % 10 === 0;
-    if (!cm && tier === 1) continue;
-    const len = cm ? 20 : mm % 5 === 0 ? 14 : 9;
-    d += `M${x(mm)},${TOP}v${len}`;
-  }
-  svg.append(svgEl('path', { d, class: 'ws-ticks' }));
-  for (let cm = 0; cm <= scene.maxCm; cm++)
-    svg.append(label([x(cm * 10), TOP + 30], String(cm), 'ws-label ws-label--ruler ws-ruler-cm'));
-  svg.append(label([width - 18, TOP + 30], 'cm', 'ws-label ws-label--small ws-ruler-unit'));
   ends.forEach((end, index) => {
     const cm = Math.floor(end / 10);
     const top = ZOOM_TOP + index * ZOOM_STEP;
