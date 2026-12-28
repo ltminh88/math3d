@@ -4,7 +4,7 @@
 [plan.md](plan.md) · [phase 1](phase-01-foundation-and-math-tab.md) · `src/ui/daily-item-picture.ts` · `docs/code-standards.md`
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Năm loại hình dùng cho khối 1 và 2, vẽ bằng dữ liệu, chạm được, dùng chung cho màn chơi và hộp luyện tập.
+Ưu tiên cao. Trạng thái: done (28/12). Năm loại hình dùng cho khối 1 và 2, vẽ bằng dữ liệu, chạm được, dùng chung cho màn chơi và hộp luyện tập.
 
 ## Key Insights
 - Hình trong game hiện nay là hình tĩnh, `mountItemPicture` chỉ vẽ lại phép tính cột dọc. Hình chạm được là phần mới thật sự của cả kế hoạch.
@@ -34,12 +34,12 @@
 3. Thử chạm thật bằng `tests/e2e/fingers-on-the-glass.ts`, có một ngón tì sẵn trên màn hình.
 
 ## Todo list
-- [ ] Vật để đếm
-- [ ] Khung mười ô
-- [ ] Hai nhóm, khăn che
-- [ ] Bớt đi
-- [ ] Hai hàng để so
-- [ ] Ảnh mọi cỡ, hai thứ tiếng
+- [x] Vật để đếm
+- [x] Khung mười ô
+- [x] Hai nhóm, khăn che
+- [x] Bớt đi
+- [x] Hai hàng để so
+- [x] Ảnh mọi cỡ, hai thứ tiếng
 
 ## Success Criteria
 20 vật nằm gọn không cuộn ở mọi cỡ trong bộ đo. Chạm nhanh 20 vật trong 10 giây không sót vật nào.

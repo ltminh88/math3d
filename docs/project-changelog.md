@@ -1,5 +1,46 @@
 # Project changelog
 
+## 2026-12-28 — Numbers to ten and to a hundred for grade-1 maths (nothing to see yet)
+
+- Stages 1 to 6 count to five and to ten, compare two rows of things, choose between >, < and =, look
+  for the part of a number that lies under a cloth, and find the missing number of a sequence.
+- Stages 13 to 17 go up to twenty with a bundle of ten and single sticks, ask for tens and ones, read
+  and write numbers up to a hundred ("mười lăm", "hai mươi mốt", "hai mươi tư"), compare and order
+  them, and leave one cell of the hundred chart empty.
+- Bundles and sticks count by touch: a bundle adds ten, a stick adds one.
+
+## 2026-12-28 — A maths level at rest is not drawn again and again
+
+- While a child was thinking, seven maths levels and the grade-1 card drew their scene sixty times a
+  second although nothing moved. It is drawn now when something in it changes, so a device stays
+  cooler. On a Mac with its graphics chip a level at rest takes 0.06–0.08 s of processor time a second
+  instead of 0.27–0.43.
+- The tower, the workshop, the cave and the garden's swaying flowers move as before.
+
+## 2026-12-28 — Full hours and days of the week, second look (nothing to see yet)
+
+- A clock the child has set stays on its card with the right hour. It used to go away with "Xong".
+- "Xong" before a number was touched asks for a touch and does not count as a wrong answer. Typing 13
+  or 14 says that after 12 the clock counts from 1 again.
+- Around the weekend a hint says how the row of seven days goes on. Before, it could send a child past
+  the end of the row.
+- In daily practice the clock is large on small phones too.
+
+## 2026-12-28 — The big map is drawn only when something on it changes
+
+- The open map was drawn anew in every frame although only the ring round the child's arrow moves. It
+  is drawn now when a place is chosen, when the child's progress or the window's size changes, or when
+  a font arrives late. The ring pulses up to ten times a second, more slowly on a slow device, and
+  stands still under reduced motion. The small map in the corner rests while the big map or a dialog
+  lies over the village.
+- On a Mac with its graphics chip the open map takes 0.16 s of processor time a second instead of 0.39.
+  A computer that draws without such a chip shows 50–58 frames a second instead of 4–16.
+
+## 2026-12-28 — Quotation marks stay with their sum
+
+- A sum, a measure or a number between quotation marks or brackets could leave a lone mark at the end
+  or the start of a line, in questions, hints and remarks. The marks move with it now.
+
 ## 2026-12-28 — Two more stages of grade-1 maths: full hours and the days of the week (nothing to see yet)
 
 - Stage 28 shows a large clock on the full hour and asks what time it is, by itself or as a moment of
@@ -9,6 +50,16 @@
   many days there are still to wait.
 - The loudspeaker also reads the answers when they are words, so a child who cannot read yet knows
   which button says "Thứ ba".
+
+## 2026-12-28 — Pictures to touch and count, and three stages with small stories (nothing to see yet)
+
+- A thing in a picture lights up when a child touches it and shows the number of the touch; a button
+  starts the count again. The pictures: things in rows or strewn about, a ten-frame, two groups that
+  drift together, a group under a cloth, things that leave, and two rows to compare.
+- Stage 7 puts two groups together, stage 9 takes some away, stage 12 tells a small story of birds,
+  fish, fruit or balloons that come or go. A run never asks for the same two numbers twice.
+- The longest story, its picture, the hint and the answers fit every iPad window in both languages:
+  nothing scrolls and nothing lies over anything else.
 
 ## 2026-12-28 — The ground for grade-1 maths (nothing to see yet)
 
