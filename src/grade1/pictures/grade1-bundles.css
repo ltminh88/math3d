@@ -1,0 +1,88 @@
+/* Bundles of ten sticks, loose sticks and a piece of the hundred chart. Sizes are in units of
+   the drawing, so they grow and shrink with the picture. */
+.g1-bundle,
+.g1-loose-stick {
+  cursor: pointer;
+  outline: none;
+}
+
+.g1-bundle__ground {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 4;
+}
+
+.g1-bundle[aria-pressed="true"] .g1-bundle__ground,
+.g1-loose-stick[aria-pressed="true"] .g1-bundle__ground {
+  fill: #ffe9a8;
+  stroke: #e0a93a;
+}
+
+.g1-bundle:focus-visible .g1-bundle__ground,
+.g1-loose-stick:focus-visible .g1-bundle__ground {
+  stroke: var(--ink);
+}
+
+.g1-stick {
+  fill: #e8b04b;
+  stroke: #b57e1e;
+  stroke-width: 2;
+}
+
+.g1-bundle__band {
+  fill: #d96c33;
+  stroke: #a84e20;
+  stroke-width: 2;
+}
+
+.g1-bundle__number {
+  font-size: 40px;
+  /* The number stands in the middle of its thing; a tap there is for the thing. */
+  pointer-events: none;
+}
+
+.g1-chart__cell {
+  fill: var(--paper);
+  stroke: #d8cfc0;
+  stroke-width: 3;
+}
+
+.g1-chart__cell--blank {
+  fill: #fff3d6;
+  stroke: #d96c33;
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+}
+
+.g1-chart__number {
+  font: 900 44px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.g1-chart__number--blank {
+  fill: #d96c33;
+}
+
+.g1-chart__walk-band {
+  fill: #ffe9a8;
+  opacity: 0.55;
+}
+
+.g1-number-card {
+  fill: var(--paper);
+  stroke: #e0a93a;
+  stroke-width: 5;
+}
+
+.g1-number-card__number {
+  font: 900 120px var(--font);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+  -webkit-user-select: none;
+}

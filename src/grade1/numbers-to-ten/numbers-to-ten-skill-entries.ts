@@ -5,4 +5,9 @@ import { entry, type SkillEntry } from '../../learning/skill-entry';
 
 export const NUMBERS_TO_TEN_ENTRIES: readonly SkillEntry[] = Object.freeze([
   entry('g1-count-to-5', 'number', []),
+  entry('g1-count-to-10', 'number', []),
+  entry('g1-more-less', 'number', []),
+  entry('g1-signs', 'number', []),
+  entry('g1-how-many-and', 'number', []),
+  entry('g1-number-sequence', 'number', []),
 ]);

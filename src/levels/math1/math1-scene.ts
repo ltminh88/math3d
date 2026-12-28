@@ -25,6 +25,7 @@ import './math1-panel.css';
 import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
+import './math1-two-step-and-pictures.css';
 
 function start(ctx: LevelContext): LevelSession {
   const cs = math1Strings(ctx.defineStrings);
@@ -95,6 +96,9 @@ function start(ctx: LevelContext): LevelSession {
         const answers = card.querySelectorAll('.kit-choices button');
         const words = [...answers].some((button) => /\p{L}{2}/u.test(button.textContent ?? ''));
         card.toggleAttribute('data-words', words);
+        // Pictures to count stand in rows of five: the sheet keeps the row break.
+        const pictures = [...answers].some((button) => button.textContent?.includes('\n'));
+        card.toggleAttribute('data-pictures', pictures);
         // "4 + 3 = ?" has room for larger signs than a sentence.
         const story = card.querySelector('.kit-step-card__story')?.textContent?.trim();
         if (story && !/\p{L}/u.test(story)) card.dataset.sum = story.length > 11 ? 'long' : 'short';

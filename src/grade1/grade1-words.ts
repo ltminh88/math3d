@@ -1,11 +1,16 @@
 // The words of grade-1 maths in the child's language: a question, an answer, a hint, the name of a
 // stage. A key lives in one table only: the shared one or the one of its block.
+
+import { getLanguage } from '../i18n/i18n';
+import { numberToEnglishWords } from '../numbers/number-words-en';
+import { numberToVietnameseWords } from '../numbers/number-words-vi';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { thingNamedBy } from './countable-things';
 import { keyNamedBy } from './grade1-block-words';
 import { sharedGrade1Words } from './grade1-strings';
 import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
+import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
 import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
@@ -14,18 +19,26 @@ export const GRADE1_WORD_TABLES = [
   numbersToTenWords,
   withinTenWords,
   groupsAndStoriesWords,
+  toOneHundredWords,
   daysAndHoursWords,
 ] as const;
 
 export const hasGrade1Words = (key: string): boolean =>
   GRADE1_WORD_TABLES.some((table) => table.has(key));
 
+/** `w:45` becomes the words of the number in the child's language: "bốn mươi lăm". */
+const wordsNamedBy = (value: string | number): string | null => {
+  if (typeof value !== 'string' || !value.startsWith('w:')) return null;
+  const n = Number(value.slice(2));
+  return getLanguage() === 'en' ? numberToEnglishWords(n) : numberToVietnameseWords(n);
+};
+
 function shownAs(value: string | number): string | number {
   const key = keyNamedBy(value);
-  return key ? renderGrade1Prompt({ key }) : (thingNamedBy(value) ?? value);
+  return key ? renderGrade1Prompt({ key }) : (thingNamedBy(value) ?? wordsNamedBy(value) ?? value);
 }
 
-/** The text of a prompt, with the things and days its parameters name. No key means no words. */
+/** The text of a prompt, with the things, days and numbers its parameters name. No key means no words. */
 export function renderGrade1Prompt({ key, params = {} }: PromptRef): string {
   const shown = Object.fromEntries(
     Object.entries(params).map(([name, value]) => [name, shownAs(value)]),

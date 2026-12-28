@@ -119,9 +119,11 @@ export function countingThings(
         element.setAttribute('aria-hidden', 'true');
         element.setAttribute('tabindex', '-1');
         if (clearCounts) {
-          // A hint must not renumber what is left into the answer: counting starts again.
+          // A hint must not renumber what is left into the answer: counting starts again,
+          // and with no number left standing the recount button goes away with them.
           for (const one of order) one.setNumber(null);
           order.length = 0;
+          counter.showRecount();
         } else {
           const at = order.indexOf(self);
           if (at >= 0) order.splice(at, 1);

@@ -35,7 +35,7 @@
       flex-basis: 100%;
       flex-wrap: wrap;
     }
-    &.kit-choices--long:not(.kit-choices--sentences) button {
+    &.kit-choices--long:not(.kit-choices--sentences) button:not(.kit-choice--lines) {
       padding-inline: 8px;
       white-space: nowrap;
     }
@@ -54,4 +54,10 @@
   .level-layer .garden-panel .kit-choices--long > button {
     flex-basis: 100%;
   }
+}
+
+/* A label with a row break in it keeps the break: pictures on a button stand five to a
+   row in the level and in the practice box alike. */
+.kit-choices button.kit-choice--lines {
+  white-space: pre-line;
 }
