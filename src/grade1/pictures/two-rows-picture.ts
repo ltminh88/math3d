@@ -16,17 +16,28 @@ const ROW_AIR = 40;
 /** Five things across must fit the narrow picture room: the air gives way before the thing. */
 const PITCH = 120;
 
+/**
+ * How wide the drawing stands: one line of a row, never the whole row. From seven
+ * things a row stands in two lines of five, and counting all of them made the
+ * drawing half as wide again, shrinking every ground under a finger.
+ */
+export function twoRowsWidth(top: number, bottom: number, sparse?: 'top' | 'bottom'): number {
+  const columns = Math.max(top, bottom) >= 7 ? 5 : Math.max(3, top, bottom);
+  const pitchOf = (row: 'top' | 'bottom'): number => (sparse === row ? PITCH * 1.25 : PITCH);
+  return Math.max(
+    columns * PITCH,
+    Math.min(top, columns) * pitchOf('top'),
+    Math.min(bottom, columns) * pitchOf('bottom'),
+  );
+}
+
 export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
   const twoLines = Math.max(scene.top, scene.bottom) >= 7;
   const columns = twoLines ? 5 : Math.max(3, scene.top, scene.bottom);
   const lines = (count: number): number => (twoLines ? Math.ceil(count / 5) : 1);
   // A sparse row stands wider, thing to thing, so length alone does not answer the question.
   const pitchOf = (row: 'top' | 'bottom'): number => (scene.sparse === row ? PITCH * 1.25 : PITCH);
-  const width = Math.max(
-    columns * PITCH,
-    scene.top * pitchOf('top'),
-    scene.bottom * pitchOf('bottom'),
-  );
+  const width = twoRowsWidth(scene.top, scene.bottom, scene.sparse);
   const strip = recountStrip(2 * PITCH);
   const topHeight = lines(scene.top) * PITCH;
   const height = strip + topHeight + ROW_AIR + lines(scene.bottom) * PITCH;
@@ -42,7 +53,7 @@ export const drawTwoRows: DrawGrade1Picture<TwoRowsScene> = (scene) => {
   const row = (count: number, y: number, which: 'top' | 'bottom') =>
     gridSpots(count, {
       perRow: columns,
-      columns: Math.max(columns, Math.ceil((count * pitchOf(which)) / pitchOf(which))),
+      columns: Math.max(columns, Math.min(count, columns)),
       left: true,
       y,
       pitch: pitchOf(which),
