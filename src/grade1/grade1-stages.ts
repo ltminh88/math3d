@@ -35,8 +35,11 @@ export const GRADE1_STAGES: readonly Grade1Stage[] = [
   ...LENGTH_AND_TIME_STAGES,
 ];
 
-/** Stages finished and read through. Only these reach a child. */
-export const GRADE1_READY_STAGES: readonly number[] = [];
+/** Stages finished and read through. Only these reach a child. A block opens whole or not at
+ * all, so the page never names a block whose later stages are still being written. */
+export const GRADE1_READY_STAGES: readonly number[] = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+];
 
 export const blockOfStage = (stage: number): Grade1Block | undefined =>
   GRADE1_BLOCKS.find(({ from, to }) => stage >= from && stage <= to);
