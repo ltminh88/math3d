@@ -1,5 +1,42 @@
 # Project changelog
 
+## 2026-12-29 — Daily practice of the grade-3 child, and maths progress for parents
+
+- The nine places kept for adding, subtracting and lengths go only to skills that are due that day.
+  The rest of the run is dealt from every other skill, so tables, shapes and time come round sooner.
+  A child who has tried fewer than fifteen facts and skills keeps the earlier rule.
+- Settings of the grade-1 child has a button "Maths progress": one row for each block with the stages
+  passed and the share of the last ten questions right at the first try.
+
+## 2026-12-29 — Lengths, and adding and subtracting to 100, for grade-1 maths (nothing to see yet)
+
+- Stages 26 and 27: longer and shorter with two or three things lined up at one end, and measuring in
+  whole centimetres on a ruler of 15 cm.
+- Stages 18 to 21: whole tens, a two-digit number and ones, column sums typed one column at a time,
+  and one-step word problems with a two-part bar as a hint. Nothing carries and nothing borrows.
+
+## 2026-12-29 — Seventeen maths stages open for the grade-1 child
+
+- The grade-1 child's page has two sides, English and Maths. Three blocks are open: numbers to 10,
+  adding and subtracting to 10, numbers to 100 (stages 1 to 17). The first stage of every block is
+  open from the start; one star opens the next.
+- The daily practice of that child deals maths questions too, at most seven of fifteen.
+- A clock that has been set to a full hour is confirmed as "11 o'clock", as children say it, not as
+  "11:00".
+
+## 2026-12-28 — The forest and the city keep their side, and small cures
+
+- In the forest and the city the scene stays on its side of the card while a child opens hints. Each
+  window size keeps its own side, also when the device is turned and turned back. Before, the trees or
+  the street could jump to the other side of the card. On phones held sideways the animals and the
+  pile of fruit no longer stand behind the card.
+- On tablets held upright, 744 to 834 px wide, the big map's title is one line and covers no place.
+- "Friend" has a picture of its own, two children side by side, instead of one person. It is not
+  offered beside "twins" or "parents" any more, nor "apple" beside "tomato".
+- On a folding phone opened out and held sideways the English boards fit without scrolling.
+- In English the workshop's thermometers say "Morning", "Evening" and the days' English names, the top
+  level says "Highest level", and the quest card's reward is in English too.
+
 ## 2026-12-28 — Numbers to ten and to a hundred for grade-1 maths (nothing to see yet)
 
 - Stages 1 to 6 count to five and to ten, compare two rows of things, choose between >, < and =, look
