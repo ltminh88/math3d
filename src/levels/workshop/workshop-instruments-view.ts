@@ -3,6 +3,8 @@
 // 10. The scale runs 0–50 °C by default; only an estimate tube runs 0–100 °C (R258, R262), so a
 // 100 °C boiling-water answer fits it while 1 °C ticks on a reading tube stay ~4 px and readable.
 import type { GeoScene } from '../../geometry/geo-scene-types';
+import { getLanguage } from '../../i18n/i18n';
+import { WEEKDAY_EN } from '../../i18n/weekday-names';
 import { formatNumber } from '../../numbers/numbers-format';
 import { label, svgEl, svgRoot } from './workshop-shape-svg';
 import type { WorkshopStrings } from './workshop-strings';
@@ -10,6 +12,17 @@ import type { WorkshopStrings } from './workshop-strings';
 export { createBalanceView } from './workshop-balance-view';
 
 type Of<K extends GeoScene['kind']> = Extract<GeoScene, { kind: K }>;
+
+/** A thermometer label as drawn: the data keeps its Vietnamese words, the picture
+ * speaks the chosen language. Place names and tube letters stay as they are. */
+const THERMOMETER_LABEL_EN: Readonly<Record<string, string>> = {
+  Sáng: 'Morning',
+  Tối: 'Evening',
+  ...WEEKDAY_EN,
+};
+export function thermometerLabel(label: string): string {
+  return getLanguage() === 'en' ? (THERMOMETER_LABEL_EN[label] ?? label) : label;
+}
 
 const wrap = (className: string, svg: SVGSVGElement): HTMLElement => {
   const element = document.createElement('div');
@@ -100,8 +113,11 @@ export function createThermometersView(
         label([cx - 14, y(t)], String(t), 'ws-label ws-label--small ws-temp-number', 'end'),
       );
     // Names of places part from their neighbours as they grow; "A" and "B" stay under their tubes.
-    const apart = r.label.length > 1 ? `--from-middle:${i - (n - 1) / 2}` : undefined;
-    svg.append(label([cx, 255], r.label, 'ws-label ws-place-label', 'middle', apart));
+    const apart =
+      thermometerLabel(r.label).length > 1 ? `--from-middle:${i - (n - 1) / 2}` : undefined;
+    svg.append(
+      label([cx, 255], thermometerLabel(r.label), 'ws-label ws-place-label', 'middle', apart),
+    );
   });
   svg.append(label([width - 16, top], '°C', 'ws-label ws-label--small ws-unit-label'));
   return wrap('workshop-thermometers', svg);

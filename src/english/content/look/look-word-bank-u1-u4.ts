@@ -2,6 +2,7 @@
 // reading-extra words per unit, with Vietnamese glosses and pictures.
 // American spelling (eraser, mom). Every word has a picture.
 import type { EnglishWord } from '../../english-types';
+import { SVG_FRIEND } from './look-friend-picture';
 import {
   SVG_BAT,
   SVG_BOARD,
@@ -95,7 +96,7 @@ export const LOOK_U3_WORDS: readonly EnglishWord[] = [
   // Museum and dinosaur are reading-extra words (museum reuses the U7
   // entry — same word, same picture).
   { word: 'classmate', gloss: 'bạn cùng lớp', picture: '🧑‍🤝‍🧑' },
-  { word: 'friend', gloss: 'bạn', picture: '🧑' },
+  { word: 'friend', gloss: 'bạn', picture: SVG_FRIEND },
   { word: 'museum', gloss: 'bảo tàng', picture: '🏛️' },
   { word: 'dinosaur', gloss: 'khủng long', picture: '🦕' },
 ];
@@ -113,7 +114,7 @@ export const LOOK_U4_WORDS: readonly EnglishWord[] = [
   { word: 'cousin', gloss: 'anh/chị/em họ', picture: '🧒' },
   { word: 'aunt', gloss: 'dì, cô', picture: '👱‍♀️' },
   { word: 'uncle', gloss: 'chú, bác', picture: '👱' },
-  { word: 'friend', gloss: 'bạn', picture: '🧑' },
+  { word: 'friend', gloss: 'bạn', picture: SVG_FRIEND },
   // 2B: son/daughter would reuse brother/sister's pictures, so the unit
   // adds parents + twins instead (each picture distinct in this pool).
   { word: 'parents', gloss: 'bố mẹ', picture: '👨‍👩' },

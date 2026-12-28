@@ -183,7 +183,7 @@ export function renderQuestCard(): void {
   const stage = currentQuestStage();
   if (stage === 'bridge') {
     setTextAfterIcon('#quest-toggle .eyebrow', undefined);
-    setTextAfterIcon('#quest-card .reward', undefined);
+    setTextAfterIcon('#quest-card .reward', tq('rewardPractice'));
     byId('quest-copy').textContent = bridgeCopy();
     byId('quest-title').textContent = 'Một cây cầu, ngàn niềm vui';
     byId('quest-progress').textContent = bridgeProgress();

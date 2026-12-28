@@ -63,14 +63,16 @@ const HUMAN_WORDS: ReadonlySet<string> = new Set([
   ...LOOK_PHONICS_SHORT_VOWELS.filter((w) => w.picture !== null && isPersonPicture(w.picture)).map(
     (w) => w.word.toLowerCase(),
   ),
-  // Person words whose picture is an object, so the picture cannot tell:
-  // king (a crown 👑), pirate (a flag 🏴‍☠️), nurse + princess (SVG drawings),
-  // vet (a stethoscope 🩺), driver (a car 🚗). Listed here with their bank
-  // pictures noted — everything else comes from the data above.
+  // Person words whose picture is an object or a drawing, so the picture
+  // cannot tell: king (a crown 👑), pirate (a flag 🏴‍☠️), nurse, princess
+  // and friend (SVG drawings), vet (a stethoscope 🩺), driver (a car 🚗).
+  // Listed here with their bank pictures noted — everything else comes
+  // from the data above.
   'king',
   'pirate',
   'nurse',
   'princess',
+  'friend',
   'vet',
   'driver',
   // yoga's picture is a person in a pose (🧘), a base the list above misses.

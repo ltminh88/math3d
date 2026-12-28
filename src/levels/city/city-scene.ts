@@ -84,7 +84,7 @@ function start(ctx: LevelContext): LevelSession {
       const chips = { totals: c.floorSteps.length > 0, bands: c.bandTexts !== null };
       const windows = c.round?.kind === 'windows';
       view.setFrame(windows ? buildingFrame(building.width, building.height, chips) : STREET_FRAME);
-      framing.frame();
+      framing.frame(newRound);
     },
     onLevelDone(earned, stars) {
       interaction.setPickables([]);
