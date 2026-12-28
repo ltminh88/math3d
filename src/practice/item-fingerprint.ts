@@ -32,7 +32,8 @@ const stepSig = (step: ReasoningStep): string => {
       .join('+')}=${step.pairs.join(',')}`;
   const correct = step.options
     .filter((o) => o.correct)
-    .map((o) => refSig(o.label))
+    // A button that carries a drawing is a different question in another form of the shape.
+    .map((o) => (o.drawing ? `${refSig(o.label)}|${o.drawing}` : refSig(o.label)))
     .sort();
   return `${step.kind}:${refSig(step.prompt)}|${step.options.length}|${correct.join('+')}`;
 };

@@ -2,6 +2,7 @@
 // pad, choices, Đúng/Sai, clock, tap-order, tap-match or toggles + Xong. The card
 // keeps the step chain and checks every answer the widget submits.
 
+import { shapeInAButton } from '../../grade1/pictures/shape-in-a-button';
 import {
   firstMisplacedTile,
   type StepAnswer,
@@ -38,7 +39,11 @@ export function createStepWidget(
   const { renderPrompt, submit } = host;
   const choices = (s: ReasoningStep) =>
     s.kind === 'choice' || s.kind === 'multi'
-      ? s.options.map((o) => ({ id: o.id, label: renderPrompt(o.label) }))
+      ? s.options.map((o) => ({
+          id: o.id,
+          label: renderPrompt(o.label),
+          ...(o.drawing ? { face: shapeInAButton(o.drawing) } : {}),
+        }))
       : [];
   if (step.kind === 'number') {
     const pad = createNumberPad(

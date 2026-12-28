@@ -7,6 +7,8 @@ import { tk } from './ui-kit-strings';
 export interface Choice {
   id: string;
   label: string;
+  /** A drawing the button carries in place of its words; the label still names it. */
+  face?: SVGSVGElement;
 }
 
 export interface ChoiceButtons {
@@ -33,7 +35,12 @@ export function createChoiceButtons(
   }
   const element = doc.createElement('div');
   const long = choices.every((choice) => choice.label.length > SHORT_LABEL);
-  element.className = long ? 'kit-choices kit-choices--long' : 'kit-choices';
+  const drawn = choices.some((choice) => choice.face);
+  element.className = drawn
+    ? 'kit-choices kit-choices--drawn'
+    : long
+      ? 'kit-choices kit-choices--long'
+      : 'kit-choices';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tk('choices'));
   const buttons = choices.map((choice) => {
@@ -48,6 +55,11 @@ export function createChoiceButtons(
       },
       doc,
     );
+    if (choice.face) {
+      button.textContent = '';
+      button.setAttribute('aria-label', choice.label);
+      button.appendChild(choice.face);
+    }
     return button;
   });
   if (buttons.length === 4) {

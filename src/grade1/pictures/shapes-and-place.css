@@ -1,0 +1,62 @@
+/* The flat shapes of grade 1: in answer buttons, alone in a picture, and as the pieces of a
+   picture a child counts by touching. Every shape is edged in ink, so its sides and corners are
+   plain whatever its colour. */
+.g1-flat-shape__body {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+/* Three big buttons, each one a drawn shape. */
+.kit-choices--drawn button {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+
+.g1-shape-face {
+  display: block;
+  width: auto;
+  height: clamp(44px, 11vh, 96px);
+  max-width: 100%;
+  pointer-events: none;
+}
+
+/* A piece of a picture built of shapes, counted by touching it. */
+.g1-shape-piece {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.g1-shape-piece__ground {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 5;
+}
+
+.g1-shape-piece[aria-pressed="true"] .g1-shape-piece__ground {
+  fill: #ffe9a8;
+  stroke: #e0a93a;
+}
+
+.g1-shape-piece:focus-visible .g1-shape-piece__ground {
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+/* The last hint rings one piece of the kind asked for, as an example, never all of them. */
+.g1-shape-piece.g1-shape-piece--example .g1-shape-piece__ground {
+  stroke: #d96c33;
+  stroke-width: 7;
+  stroke-dasharray: 1 12;
+  stroke-linecap: round;
+}
+
+.g1-shape-object__detail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

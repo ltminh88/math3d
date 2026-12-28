@@ -4,11 +4,13 @@ import type { SkillTier } from '../learning/skill-tiers';
 import type { Grade1Generator, Grade1Item } from './grade1-item';
 import { LENGTH_AND_TIME_GENERATORS } from './length-and-time/length-and-time-generators';
 import { NUMBERS_TO_TEN_GENERATORS } from './numbers-to-ten/numbers-to-ten-generators';
+import { SHAPES_AND_PLACE_GENERATORS } from './shapes-and-place/shapes-and-place-generators';
 import { WITHIN_TEN_GENERATORS } from './within-ten/within-ten-generators';
 
 const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
   ...NUMBERS_TO_TEN_GENERATORS,
   ...WITHIN_TEN_GENERATORS,
+  ...SHAPES_AND_PLACE_GENERATORS,
   ...LENGTH_AND_TIME_GENERATORS,
 };
 

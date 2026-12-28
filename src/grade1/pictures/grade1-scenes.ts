@@ -65,6 +65,32 @@ export interface ClockScene {
   readonly hour: number;
 }
 
+/** One flat shape, drawn large: the child names it. */
+export interface OneFlatShapeScene {
+  readonly kind: 'g1-one-flat-shape';
+  /** The form of the shape, as flat-shape-forms.ts names it. */
+  readonly form: string;
+  readonly colour: number;
+}
+
+/** A real thing whose shape is plain: a plate, a book, a flag. */
+export interface ShapeObjectScene {
+  readonly kind: 'g1-shape-object';
+  readonly object: string;
+}
+
+/** A picture built of flat shapes, one kind of them to count by touching every piece. */
+export interface ShapePictureScene {
+  readonly kind: 'g1-shape-picture';
+  readonly picture: string;
+  /** The kind of shape asked for; the last hint rings one piece of it as an example. */
+  readonly asked: string;
+  /** How far the colours of the pieces turn round the palette. */
+  readonly palette: number;
+  /** The picture mirrored, so the same house is not always the same way round. */
+  readonly flipped: boolean;
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -72,5 +98,8 @@ export type Grade1Scene =
   | TakeAwayScene
   | TwoRowsScene
   | WeekStripScene
-  | ClockScene;
+  | ClockScene
+  | OneFlatShapeScene
+  | ShapeObjectScene
+  | ShapePictureScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

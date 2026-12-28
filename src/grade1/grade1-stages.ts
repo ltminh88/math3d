@@ -3,6 +3,7 @@
 // changes its meaning, and new stages only come after the last one.
 import { LENGTH_AND_TIME_STAGES } from './length-and-time/length-and-time-stages';
 import { NUMBERS_TO_TEN_STAGES } from './numbers-to-ten/numbers-to-ten-stages';
+import { SHAPES_AND_PLACE_STAGES } from './shapes-and-place/shapes-and-place-stages';
 import { WITHIN_TEN_STAGES } from './within-ten/within-ten-stages';
 
 export interface Grade1Stage {
@@ -30,6 +31,7 @@ export const GRADE1_BLOCKS: readonly Grade1Block[] = [
 export const GRADE1_STAGES: readonly Grade1Stage[] = [
   ...NUMBERS_TO_TEN_STAGES,
   ...WITHIN_TEN_STAGES,
+  ...SHAPES_AND_PLACE_STAGES,
   ...LENGTH_AND_TIME_STAGES,
 ];
 

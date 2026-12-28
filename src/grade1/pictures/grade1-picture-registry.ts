@@ -4,6 +4,9 @@ import type { PracticeScene } from '../../practice/practice-scene';
 import { drawClockOnTheHour } from './clock-on-the-hour-picture';
 import type { DrawGrade1Picture, Grade1Picture } from './grade1-picture';
 import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
+import { drawOneFlatShape } from './one-flat-shape-picture';
+import { drawShapeObject } from './shape-object-picture';
+import { drawShapePicture } from './shape-picture-picture';
 import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
@@ -21,6 +24,9 @@ const PICTURES: {
   'g1-two-rows': drawTwoRows,
   'g1-week-strip': drawWeekStrip,
   'g1-clock': drawClockOnTheHour,
+  'g1-one-flat-shape': drawOneFlatShape,
+  'g1-shape-object': drawShapeObject,
+  'g1-shape-picture': drawShapePicture,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);
