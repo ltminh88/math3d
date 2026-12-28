@@ -36,14 +36,17 @@ function lowPhoneExtrasInPage(level: string): LowPhoneExtras {
   const speakerBox = box(panel.querySelector('.kit-question-speaker'));
   const stepsBox = box(panel.querySelector('.kit-step-card__steps'));
   // The question, the picture, the answers, the hint button, the remark and the hint line:
-  // no two of them may lie over each other, by their whole boxes.
+  // no two of them may lie over each other. The parts are the things a child reads or taps,
+  // not the boxes that hold them: a finished step's answer chip stands beside the next
+  // prompt on purpose, inside that step's box but over none of its words or keys.
   const parts = [
     '.kit-step-card__story',
     '.numberfort-scene > svg',
     '.dialog-scene',
-    '.kit-step',
+    '.kit-step--done .kit-step__answer',
     // The answer controls themselves: they can spill out of the step's own box.
     '.kit-step__prompt',
+    '.kit-step__statement',
     '.kit-pad',
     '.kit-choices',
     '.kit-order',
@@ -55,7 +58,6 @@ function lowPhoneExtrasInPage(level: string): LowPhoneExtras {
     '.feedback',
     '.hint-area',
     '.numberfort-next',
-    '.kit-step-card__steps',
     'button',
   ].flatMap((selector) =>
     [...panel.querySelectorAll(selector)].flatMap((el) => {
@@ -65,7 +67,30 @@ function lowPhoneExtrasInPage(level: string): LowPhoneExtras {
       )
         return [];
       const r = box(el);
-      return r ? [{ el, r }] : [];
+      if (!r) return [];
+      // Words can spill out of their own box, and a box can hold empty room beside its
+      // words; measure where the words are drawn. The hint line has a ground of its own,
+      // so its whole box counts as well.
+      if (el.matches('.kit-step-card__story, .feedback, .hint-area, .kit-step__prompt, .kit-step__statement')) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const drawn = range.getBoundingClientRect();
+        if (drawn.width > 0 && drawn.height > 0) {
+          if (!el.matches('.hint-area')) return [{ el, r: drawn }];
+          return [
+            {
+              el,
+              r: new DOMRect(
+                Math.min(r.left, drawn.left),
+                Math.min(r.top, drawn.top),
+                Math.max(r.right, drawn.right) - Math.min(r.left, drawn.left),
+                Math.max(r.bottom, drawn.bottom) - Math.min(r.top, drawn.top),
+              ),
+            },
+          ];
+        }
+      }
+      return [{ el, r }];
     }),
   );
   let overlaps = 0;
@@ -73,6 +98,27 @@ function lowPhoneExtrasInPage(level: string): LowPhoneExtras {
   parts.forEach((a, i) => {
     for (const b of parts.slice(i + 1)) {
       if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (w > 2 && h > 1) {
+        overlaps += 1;
+        if (samples.length < 3)
+          samples.push(
+            `over ${Math.round(w)}x${Math.round(h)} ${a.el.className.toString().slice(0, 24)}|${b.el.className.toString().slice(0, 24)}`,
+          );
+      }
+    }
+  });
+  // The cards around the panel may not lie over it or each other either.
+  const cards = ['.level-leave', '.level-zoom', '.numberfort-guide', '.numberfort-progress']
+    .flatMap((selector) => {
+      const el = document.querySelector(`.level-layer ${selector}`);
+      const r = el && box(el);
+      return el && r ? [{ el, r }] : [];
+    })
+    .concat([{ el: panel, r: panel.getBoundingClientRect() }]);
+  cards.forEach((a, i) => {
+    for (const b of cards.slice(i + 1)) {
       const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
       const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
       if (w > 2 && h > 1) {
@@ -100,7 +146,9 @@ export const LOW_PHONE_MEASURE_SOURCE = `(level) => {
   return {
     ...base,
     ...extra,
-    overlaps: base.overlaps + extra.overlaps,
-    sample: [base.sample, extra.sample].filter(Boolean).join(' '),
+    // The wrapper's own overlap count stands in for the sweep's: it measures the parts a
+    // child reads or taps, where the sweep's step boxes count a finished step's answer
+    // chip beside the next prompt as lying over that step.
+    sample: extra.sample || base.sample,
   };
 }`;

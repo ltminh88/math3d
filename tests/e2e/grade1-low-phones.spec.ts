@@ -123,7 +123,7 @@ const SHOTS = [
   ['number', 'g1-add-within-10', 1, 1],
   ['match', 'g1-match-sums', 1, 1],
   ['set-clock', 'g1-hours-on-the-clock', 1, 4],
-  ['order', 'g1-number-sequence', 3, 1],
+  ['order', 'g1-compare-order-100', 2, 2],
   ['column', 'g1-column-sums', 1, 1],
   ['story', 'g1-picture-story', 3, 1],
 ] as const;
