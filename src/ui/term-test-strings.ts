@@ -2,11 +2,27 @@ import { defineStrings } from '../i18n/i18n';
 
 /** Term practice-test strings: vi is the source, written for kids aged 7-9.
  * Area names are keyed by the slot tables' area codes through
- * termTestAreaName below; the result-screen words join this file later. */
+ * termTestAreaName below. */
 export const tt = defineStrings('term-test', {
   vi: {
     title: 'Thi thử cuối học kì 1',
     rulesLine: '10 câu · đúng ngay lần đầu được 1 điểm · không gợi ý',
+    questionOf: 'Câu {n}/{total}',
+    scoreLine: 'Điểm của bạn: {score}/{total}',
+    praiseAll: 'Giỏi quá! Bạn làm đúng ngay cả mười câu.',
+    praiseHigh: 'Giỏi lắm! Bạn gần như đúng hết rồi.',
+    praiseMid: 'Tốt lắm! Bạn đã làm được nhiều câu khó.',
+    praiseLow: 'Bạn đã cố gắng làm hết đề, giỏi lắm!',
+    praiseZero:
+      'Bạn đã làm hết đề rồi, đó là điều quan trọng nhất. Mình ôn lại rồi thử đề khác nhé!',
+    areaRight: 'Đúng',
+    areaReview: 'Ôn lại',
+    areaState: '{area}: {state}',
+    reviewButton: 'Ôn lại: {area} ({kind} {n})',
+    lessonWord: 'Bài',
+    stageWord: 'Chặng',
+    again: 'Làm đề khác',
+    close: 'Đóng',
     areaNumbers1000: 'Số đến 1 000',
     areaAddSub1000: 'Cộng, trừ trong 1 000',
     areaTables: 'Bảng nhân, bảng chia',
@@ -31,6 +47,22 @@ export const tt = defineStrings('term-test', {
   en: {
     title: 'Term 1 practice test',
     rulesLine: '10 questions · 1 point for right first time · no hints',
+    questionOf: 'Question {n}/{total}',
+    scoreLine: 'Your score: {score}/{total}',
+    praiseAll: 'Brilliant! You got all ten right first time.',
+    praiseHigh: 'Great work! You nearly got them all.',
+    praiseMid: 'Well done! You solved lots of hard questions.',
+    praiseLow: 'You finished the whole test, well done!',
+    praiseZero:
+      'You finished the whole test, and that matters most. Let us review, then try another one!',
+    areaRight: 'Right',
+    areaReview: 'Review again',
+    areaState: '{area}: {state}',
+    reviewButton: 'Review: {area} ({kind} {n})',
+    lessonWord: 'Lesson',
+    stageWord: 'Stage',
+    again: 'Another test',
+    close: 'Close',
     areaNumbers1000: 'Numbers to 1 000',
     areaAddSub1000: 'Add and subtract within 1 000',
     areaTables: 'Multiplication and division tables',
