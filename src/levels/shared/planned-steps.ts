@@ -9,6 +9,7 @@ export type PlannedStep =
   | { kind: 'multi'; ids: string[] }
   | { kind: 'verdict'; answer: boolean }
   | { kind: 'set-clock'; h: number; m: number }
+  | { kind: 'build-syllable'; initial: string; rhyme: string; tone: string }
   | { kind: 'order'; tiles: string[]; answer: number[] }
   | { kind: 'match'; left: string[]; right: string[]; pairs: number[] };
 
@@ -20,6 +21,8 @@ export function plannedSteps(
     if (step.kind === 'number') return { kind: 'number', answer: step.answer };
     if (step.kind === 'verdict') return { kind: 'verdict', answer: step.answer };
     if (step.kind === 'set-clock') return { kind: 'set-clock', h: step.h, m: step.m };
+    if (step.kind === 'build-syllable')
+      return { kind: 'build-syllable', initial: step.initial, rhyme: step.rhyme, tone: step.tone };
     if (step.kind === 'order')
       return {
         kind: 'order',

@@ -130,6 +130,10 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
       await press(page, row.locator('.kit-order__done'), touch);
     } else if (step.kind === 'match') {
       throw new Error('match steps are not played by this solver');
+    } else if (step.kind === 'build-syllable') {
+      for (const value of [step.initial, step.rhyme, step.tone])
+        await press(page, row.locator(`.viet1-build-card[data-value="${value}"]`), touch);
+      await press(page, row.locator('.viet1-build-check'), touch);
     } else {
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);

@@ -46,7 +46,28 @@
   font-weight: 800;
 }
 .viet1-build-check:disabled {
-  opacity: 0.45;
+  background: #f3f1e6;
+  color: #8a8f7a;
+}
+.viet1-tone-mark {
+  display: block;
+  border: 2px dashed #b9c4a3;
+  border-radius: 10px;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.viet1-build-card[aria-pressed="true"] .viet1-tone-mark {
+  border-color: #fffbeb;
+}
+.viet1-tone-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+.viet1-build-card.viet1-build-wrong {
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #7f1d1d;
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .viet1-build {

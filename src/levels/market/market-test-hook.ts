@@ -22,6 +22,7 @@ export type MarketExpected =
   | { kind: 'multi'; ids: string[]; all: string[] }
   | { kind: 'verdict'; answer: boolean }
   | { kind: 'set-clock'; h: number; m: number }
+  | { kind: 'build-syllable'; initial: string; rhyme: string; tone: string }
   | { kind: 'order'; answer: number[] }
   | { kind: 'match'; pairs: number[] };
 
@@ -51,6 +52,8 @@ function expectedOf(step: ReasoningStep | undefined): MarketExpected | null {
   if (step.kind === 'choice')
     return { kind: 'choice', index: step.options.findIndex((o) => o.correct) };
   if (step.kind === 'set-clock') return { kind: 'set-clock', h: step.h, m: step.m };
+  if (step.kind === 'build-syllable')
+    return { kind: 'build-syllable', initial: step.initial, rhyme: step.rhyme, tone: step.tone };
   if (step.kind === 'order') return { kind: 'order', answer: [...step.answer] };
   if (step.kind === 'match') return { kind: 'match', pairs: [...step.pairs] };
   return {

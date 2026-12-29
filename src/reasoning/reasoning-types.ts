@@ -4,6 +4,7 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ClockSnap } from '../time/clock-setter';
+import type { Tone } from '../viet1/syllable';
 import type { Misconception } from './reasoning-misconceptions';
 
 export type { Misconception } from './reasoning-misconceptions';
@@ -79,6 +80,18 @@ export type ReasoningStep =
    * right option's `misconception` when it is tagged. `left` and `right`
    * have equal lengths (2–4 pairs); the kit widget throws otherwise, so a
    * generator (3A's add-sub-match) must emit equal sides. */
+  /** Build one Vietnamese syllable from three rows of cards: first sound, rhyme, tone.
+   * `initial`/`rhyme`/`tone` are the answer; the rows are the cards shown, shuffled. */
+  | {
+      readonly kind: 'build-syllable';
+      readonly prompt: PromptRef;
+      readonly initial: string;
+      readonly rhyme: string;
+      readonly tone: Tone;
+      readonly initials: readonly string[];
+      readonly rhymes: readonly string[];
+      readonly tones: readonly Tone[];
+    }
   | {
       readonly kind: 'match';
       readonly prompt: PromptRef;

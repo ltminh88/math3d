@@ -30,6 +30,8 @@ const stepSig = (step: ReasoningStep): string => {
     return `m:${refSig(step.prompt)}|${step.left.map(refSig).join('+')}|${step.right
       .map((o) => refSig(o.label))
       .join('+')}=${step.pairs.join(',')}`;
+  if (step.kind === 'build-syllable')
+    return `b:${refSig(step.prompt)}|${step.initial}+${step.rhyme}+${step.tone}`;
   const correct = step.options
     .filter((o) => o.correct)
     .map((o) => refSig(o.label))

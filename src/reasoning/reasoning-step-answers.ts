@@ -1,10 +1,18 @@
 // Answer checking for reasoning steps, shared by the step kit and level code (pure).
 import { type ClockSetting, isSetClockCorrect } from '../time/clock-setter';
+import type { Tone } from '../viet1/syllable';
 import type { Misconception, ReasoningItem, ReasoningStep } from './reasoning-types';
 
 /** number step: a number; choice: an option id; multi: the chosen option ids; verdict: true/false; set-clock: the set hands; order: the tapped tile indices in order; match: the right index paired with each left, in left order. */
+export interface BuildSyllableAnswer {
+  readonly initial: string;
+  readonly rhyme: string;
+  readonly tone: Tone;
+}
+
 export type StepAnswer =
   | number
+  | BuildSyllableAnswer
   | string
   | readonly string[]
   | readonly number[]
@@ -120,6 +128,11 @@ export function isStepAnswerCorrect(step: ReasoningStep, answer: StepAnswer): bo
       return firstMisplacedTile(step, answer) === null;
     case 'match':
       return firstWrongPair(step, answer) === null;
+    case 'build-syllable': {
+      if (typeof answer !== 'object' || answer === null || Array.isArray(answer)) return false;
+      const built = answer as BuildSyllableAnswer;
+      return built.initial === step.initial && built.rhyme === step.rhyme && built.tone === step.tone;
+    }
     case 'set-clock': {
       if (typeof answer !== 'object' || answer === null || Array.isArray(answer)) return false;
       const setting = answer as ClockSetting;

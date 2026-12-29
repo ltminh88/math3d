@@ -3,6 +3,7 @@ import { formatNumber } from '../../numbers/numbers-format';
 import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
 import { digitalText } from '../../time/time-ranges';
 import { renderTimePrompt } from '../../time/time-strings';
+import { joinSyllable } from '../../viet1/syllable';
 import { tk } from './ui-kit-strings';
 
 export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
@@ -15,6 +16,7 @@ export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => 
     return step.snapMinutes === 60
       ? renderTimePrompt({ key: 'hour', params: { h: step.h } })
       : digitalText(step.h, step.m);
+  if (step.kind === 'build-syllable') return joinSyllable(step.initial, step.rhyme, step.tone);
   if (step.kind === 'order')
     return step.answer.map((i) => renderPrompt(step.tiles[i] as PromptRef)).join(', ');
   if (step.kind === 'match')

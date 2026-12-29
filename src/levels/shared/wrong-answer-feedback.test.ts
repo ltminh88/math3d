@@ -54,6 +54,10 @@ function wrongAnswerFor(step: ReasoningStep): StepAnswer {
     }
     case 'set-clock':
       return { h: (step.h + 1) % 12, m: step.m };
+    case 'build-syllable': {
+      const wrong = step.initials.find((initial) => initial !== step.initial) ?? step.initial;
+      return { initial: wrong, rhyme: step.rhyme, tone: step.tone };
+    }
   }
 }
 

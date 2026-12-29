@@ -28,6 +28,7 @@ const answersOf = (step: ReasoningStep): string[] => {
       .map((t) => renderGeometryPrompt(t))
       .filter((label) => /^\d+( \S+)?$|^[A-Z]{1,2}$/.test(label));
   if (step.kind === 'match') return [];
+  if (step.kind === 'build-syllable') return [];
   // Numbers ("6", "14 cm") and figure names ("B", "OA"); named terms ("Khối lập phương") are
   // what a definition is about, so they are not answers a hint could leak.
   return step.options

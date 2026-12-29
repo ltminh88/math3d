@@ -1,5 +1,5 @@
 // The input widget for one step of a step card, picked by the step's kind: number
-// pad, choices, Đúng/Sai, clock, tap-order, tap-match or toggles + Xong. The card
+// pad, choices, Đúng/Sai, clock, tap-order, tap-match, toggles + Xong or build-a-syllable. The card
 // keeps the step chain and checks every answer the widget submits.
 
 import { shapeInAButton } from '../../grade1/pictures/shape-in-a-button';
@@ -9,6 +9,7 @@ import {
   wrongPairs,
 } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
+import { createBuildSyllableStep } from './build-syllable-step';
 import { createChoiceButtons } from './choice-buttons';
 import { createClockSetter } from './clock-setter';
 import { createMultiSelectButtons } from './multi-select-buttons';
@@ -137,6 +138,18 @@ export function createStepWidget(
       doc,
     );
     return multi;
+  }
+  if (step.kind === 'build-syllable') {
+    const build = createBuildSyllableStep(
+      step,
+      (answer) => {
+        const before = host.currentStep();
+        submit(answer);
+        if (host.currentStep() === before) build.markWrong();
+      },
+      doc,
+    );
+    return build;
   }
   const _exhaustive: never = step;
   throw new Error(`step-card: unknown step kind ${(_exhaustive as { kind: string }).kind}`);

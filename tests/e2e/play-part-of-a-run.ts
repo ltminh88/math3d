@@ -90,7 +90,12 @@ async function answerDailyStep(page: Page, step: DailyPlannedStep, index: number
   else if (step.kind === 'verdict') await row.locator(`[data-verdict="${step.answer}"]`).tap();
   else if (step.kind === 'set-clock') await solveSetClock(page, row, step, true);
   else if (step.kind === 'match') await solveMatchStep(page, row, step, true);
-  else if (step.kind === 'multi') {
+  else if (step.kind === 'build-syllable') {
+    for (const value of [step.initial, step.rhyme])
+      await row.locator(`.viet1-build-card[data-value="${value}"]`).tap();
+    await row.locator(`.viet1-build-card[data-value="${step.tone}"]`).tap();
+    await row.locator('.viet1-build-check').tap();
+  } else if (step.kind === 'multi') {
     for (const id of step.ids) await row.locator(`[data-choice="${id}"]`).tap();
     await row.locator('.kit-multi__done').tap();
   } else {

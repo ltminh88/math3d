@@ -8,7 +8,11 @@ import { itemFingerprint } from '../practice/item-fingerprint';
 import { dialogRenderable, type itemForSkill } from '../practice/item-for-skill';
 import { buildDailyQuestion } from '../quiz/daily-question';
 import { expectedTableAnswer } from '../quiz/table-question-forms';
-import { isStepAnswerCorrect, playableSteps } from '../reasoning/reasoning-step-answers';
+import {
+  type BuildSyllableAnswer,
+  isStepAnswerCorrect,
+  playableSteps,
+} from '../reasoning/reasoning-step-answers';
 import type { ClockSetting } from '../time/clock-setter';
 import { type FactKey, isSkillKey, parseKey } from './fact-key';
 import { newFactStat } from './leitner-box';
@@ -19,7 +23,14 @@ import { skillTierOf } from './skill-tiers';
 
 /** The correct answer for one playable step, as the step kit would submit it. */
 function correctAnswerOf(step: ReturnType<typeof playableSteps>[number]): {
-  answer: number | string | readonly string[] | readonly number[] | boolean | ClockSetting;
+  answer:
+    | number
+    | string
+    | readonly string[]
+    | readonly number[]
+    | boolean
+    | ClockSetting
+    | BuildSyllableAnswer;
   problem?: string;
 } {
   switch (step.kind) {
@@ -47,6 +58,8 @@ function correctAnswerOf(step: ReturnType<typeof playableSteps>[number]): {
       return { answer: [...step.pairs] };
     case 'set-clock':
       return { answer: { h: step.h, m: step.m } };
+    case 'build-syllable':
+      return { answer: { initial: step.initial, rhyme: step.rhyme, tone: step.tone } };
   }
 }
 

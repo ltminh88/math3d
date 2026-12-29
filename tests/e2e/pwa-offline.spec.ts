@@ -26,6 +26,7 @@ type PlannedStep =
   | { kind: 'multi'; ids: string[] }
   | { kind: 'verdict'; answer: boolean }
   | { kind: 'set-clock'; h: number; m: number }
+  | { kind: 'build-syllable'; initial: string; rhyme: string; tone: string }
   | { kind: 'order'; tiles: string[]; answer: number[] }
   | { kind: 'match'; left: string[]; right: string[]; pairs: number[] };
 

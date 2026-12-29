@@ -1,5 +1,6 @@
 // The build card: three rows of cards, one tap in each row, and the syllable they join to
-// standing big above them. The ngang card says không dấu.
+// standing big above them as it is spelled out. Tone cards draw the mark big on a dashed box
+// with its name small underneath; the ngang card says không dấu.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { element, type FakeElement, stubPage } from '../english/home-page-fake-dom';
 
@@ -22,20 +23,29 @@ describe('the build card', () => {
     const answered = vi.fn();
     renderBuildCard(host as unknown as HTMLElement, build, answered);
     const cards = host.querySelectorAll('.viet1-build-card');
-    expect(cards.map((card) => card.textContent)).toEqual([
+    expect(cards.slice(0, 6).map((card) => card.textContent)).toEqual([
       'c',
       'b',
       'đ',
       'a',
       'o',
       'ư',
+    ]);
+    expect(host.querySelectorAll('.viet1-tone-mark').map((mark) => mark.textContent)).toEqual([
+      '◌',
+      '◌́',
+      '◌̀',
+    ]);
+    expect(host.querySelectorAll('.viet1-tone-name').map((name) => name.textContent)).toEqual([
       'không dấu',
       'sắc',
       'huyền',
     ]);
     const shown = () => host.querySelector('.viet1-build-shown')?.textContent;
     cards[0]?.click();
+    expect(shown()).toBe('c');
     cards[3]?.click();
+    expect(shown()).toBe('ca');
     expect(answered).not.toHaveBeenCalled();
     cards[7]?.click();
     expect(shown()).toBe('cá');
