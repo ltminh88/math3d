@@ -4,8 +4,7 @@ Mỗi dòng: chặng, tiếng, cụm từ trẻ hay nói có tiếng ấy (chỉ
 riêng cho tranh gọi được hai cách — các từ ấy không bao giờ cùng đứng trong một câu. Chỉ lấy
 tiếng trẻ sáu tuổi nói hoặc nghe hằng ngày và đứng một mình vẫn có nghĩa. Chặng 2 dùng cả
 tranh chặng 1 đã học; ít nhất nửa số câu tranh chặng 2 có đáp án đúng mang âm mới. Chặng 4 là
-ôn tập: 40 từ hai tiếng, 36 có tranh (một hình, hai hình ghép, hoặc hình vẽ sẵn trong kho
-tiếng Anh ghi bằng mã svg:). Chặng 1–3 ít nhất nửa số tiếng có âm mới của chặng.
+ôn tập: 40 từ hai tiếng, 35 có tranh (một hình, hoặc hai hình ghép). Chặng 1–3 ít nhất nửa số tiếng có âm mới của chặng.
 
 | Chặng | Tiếng | Cụm từ | Tranh | Tranh gọi hai cách |
 |---|---|---|---|---|
@@ -33,7 +32,7 @@ tiếng Anh ghi bằng mã svg:). Chặng 1–3 ít nhất nửa số tiếng c�
 | 1 | hề | chú hề cười | 🤡 | chú hề |
 | 1 | cú | chim cú đêm | 🦉 |  |
 | 1 | đỗ | đỗ xanh nấu chè |  |  |
-| 1 | ba | ba đi làm | 3️⃣ | bố chú |
+| 1 | ba | số ba đẹp | 3️⃣ | bố chú |
 | 1 | chú | chú của bé |  |  |
 | 1 | dù | dù che mưa |  |  |
 | 1 | cổ | cổ áo |  |  |
@@ -220,8 +219,8 @@ tiếng Anh ghi bằng mã svg:). Chặng 1–3 ít nhất nửa số tiếng c�
 | 4 | chú hề | chú hề cười | 🤡 | hề chú |
 | 4 | nhà ga | nhà ga đông | 🚉 | nhà ga |
 | 4 | trà sữa | trà sữa ngọt | 🧋 | trà sữa |
-| 4 | y tá | y tá khám bệnh | svg:nurse |  |
-| 4 | sữa chua | sữa chua mát | svg:yogurt | sữa |
+| 4 | y tá | y tá khám bệnh | 👩‍⚕️ |  |
+| 4 | sữa chua | sữa chua mát |  | sữa |
 | 4 | hồ cá | hồ cá trong | 🏞️🐟 | hồ cá |
 | 4 | cửa nhà | cửa nhà mở | 🚪🏠 | cửa nhà |
 | 4 | bố mẹ | bố mẹ đi làm | 👨👩 | bố mẹ |
@@ -245,3 +244,61 @@ tiếng Anh ghi bằng mã svg:). Chặng 1–3 ít nhất nửa số tiếng c�
 | 4 | bờ đê | bờ đê dài |  |  |
 | 4 | đu đủ | đu đủ chín vàng |  |  |
 | 4 | khế chua | khế chua lắm |  |  |
+
+## Câu xếp thẻ chặng 4
+
+Bảng riêng cho dạng xếp thẻ: mỗi câu 3–4 thẻ, mỗi thẻ một từ (từ hai tiếng nằm trên một
+thẻ), mọi tiếng đã học tới chặng 4, hai tranh đã duyệt (ai + cái gì). Chỉ một thứ tự có
+nghĩa: đổi chỗ hai thẻ thành câu vô lí. Không tính từ đứng cuối, không dùng "chỉ" với con
+vật. Thẻ không bao giờ ra sẵn đúng thứ tự. Chữ thường,
+không dấu chấm. Câu hỏi: "Nhìn tranh, xếp các thẻ thành câu đúng."
+
+| Câu | Tranh ai | Tranh cái gì |
+|---|---|---|
+| mẹ mua cá | 👩 | 🐟 |
+| bố sửa xe | 👨 | 🚗 |
+| bé vẽ nhà | 👶 | 🏠 |
+| bà mua cà chua | 👵 | 🍅 |
+| cô chỉ chữ | 👩‍🏫 | 🔤 |
+| chú hề giữ mũ | 🤡 | 🧢 |
+| y tá đưa sữa | 👩‍⚕️ | 🥛 |
+| thợ cưa gỗ | 👷 | 🪵 |
+| mẹ pha trà | 👩 | 🍵 |
+| bà mở thư | 👵 | ✉️ |
+| bé giữ ba lô | 👶 | 🎒 |
+| bố mua ô tô | 👨 | 🚙 |
+| mẹ rửa đĩa | 👩 | 🍽️ |
+| bé mở vở | 👶 | 📓 |
+| cô đưa vé | 👩‍🏫 | 🎫 |
+| bà giữ giỏ nho | 👵 | 🧺🍇 |
+| mẹ mua sữa bò | 👩 | 🥛🐄 |
+| bố giữ búa | 👨 | 🔨 |
+| bé chỉ cờ | 👶 | 🚩 |
+| chị bé vẽ nhà | 👧👶 | 🏠 |
+| mẹ mua quả lê | 👩 | 🍐 |
+| bố mua quả dừa | 👨 | 🥥 |
+| bà mua quả bơ | 👵 | 🥑 |
+| mẹ mua quả bí | 👩 | 🎃 |
+| cô mở cửa sổ | 👩‍🏫 | 🪟 |
+| bé mở cửa | 👶 | 🚪 |
+| bố sửa ghế gỗ | 👨 | 🪑🪵 |
+| bà pha cà phê | 👵 | ☕ |
+| cô giữ chìa | 👩‍🏫 | 🔑 |
+| mẹ đưa quà | 👩 | 🎁 |
+| thợ sửa cửa nhà | 👷 | 🚪🏠 |
+| y tá chỉ ghế | 👩‍⚕️ | 🪑 |
+| mẹ vá mũ | 👩 | 🧢 |
+| bố gõ cửa | 👨 | 🚪 |
+| mẹ mở tủ | 👩 | 🗄️ |
+| bà giữ ví | 👵 | 👛 |
+| cô vẽ cờ | 👩‍🏫 | 🚩 |
+| bố mua trà đá | 👨 | 🍵🧊 |
+| mẹ mua phở bò | 👩 | 🍲🐄 |
+| bé giữ thìa | 👶 | 🥄 |
+| bà mua ngô | 👵 | 🌽 |
+| bố mua gà | 👨 | 🐔 |
+| mẹ mua nho | 👩 | 🍇 |
+| bé vẽ khỉ | 👶 | 🐵 |
+| cô vẽ hổ | 👩‍🏫 | 🐯 |
+| bà giữ ô | 👵 | ☂️ |
+| bố rửa xe | 👨 | 🚗 |

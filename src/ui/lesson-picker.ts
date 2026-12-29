@@ -16,6 +16,7 @@ import { byId } from './icons';
 import { tl } from './lesson-practice-strings';
 import { isKeyRenderable } from './practice-run';
 import { connectedStore } from './progress-sync';
+import { tt } from './term-test-strings';
 import { showToast } from './toast-and-persist';
 
 type Stats = Readonly<Record<FactKey, FactStat | undefined>>;
@@ -28,8 +29,16 @@ const lessonTitle = (n: number): string => {
   return getLanguage() === 'en' ? lesson.titleEn : lesson.titleVi;
 };
 
-/** Picker body HTML from the live stats (pure except for the language setting). */
-export function lessonPickerHtml(stats: Stats, renderable?: (key: FactKey) => boolean): string {
+/**
+ * Picker body HTML from the live stats (pure except for the language
+ * setting). `termTest` puts the term practice-test card above the continue
+ * button; absent, the picker is exactly as before.
+ */
+export function lessonPickerHtml(
+  stats: Stats,
+  renderable?: (key: FactKey) => boolean,
+  termTest?: boolean,
+): string {
   const isRenderable = renderable ?? ((key: FactKey) => isKeyRenderable(key, stats[key]?.box ?? 1));
   const next = nextLesson(stats, { renderable: isRenderable });
   const currentTopic = next === undefined ? 1 : (lessonByNumber(next)?.topic ?? 1);
@@ -63,13 +72,24 @@ export function lessonPickerHtml(stats: Stats, renderable?: (key: FactKey) => bo
     return `<details class="lesson-topic" data-topic="${topicId}"${open}><summary><span class="lesson-topic__name">${tl('topic', { n: topicId })} · ${name}</span><span class="lesson-topic__progress">${completed}/${total}</span></summary><div class="lesson-rows">${rows}</div></details>`;
   };
 
-  return `${continueHtml}${topicsInOrder()
+  const termTestHtml = termTest
+    ? `<button type="button" id="lesson-term-test" class="secondary wide lesson-term-test"><span class="lesson-term-test__title">${tt('title')}</span><span class="lesson-term-test__rules">${tt('rulesLine')}</span></button>`
+    : '';
+
+  const topHtml = termTest
+    ? `<div class="lesson-picker-top">${termTestHtml}${continueHtml}</div>`
+    : continueHtml;
+  return `${topHtml}${topicsInOrder()
     .map((t) => topicHtml(t.id))
     .join('')}`;
 }
 
-/** Opens the picker in the shared dialog; a picked lesson runs through `onPick`. */
-export function openLessonPicker(onPick: (lessonN: number) => void): void {
+/**
+ * Opens the picker in the shared dialog; a picked lesson runs through
+ * `onPick`. With `onTermTest` the term practice-test card stands on top and
+ * runs through it; without, the picker is exactly as before.
+ */
+export function openLessonPicker(onPick: (lessonN: number) => void, onTermTest?: () => void): void {
   const world = getWorld();
   // A level owns the screen (the picker is a world dialog, never a level).
   if (!world.active || isLevelRunning()) return;
@@ -81,12 +101,15 @@ export function openLessonPicker(onPick: (lessonN: number) => void): void {
   }
   // A grouped number in a lesson or topic name ("phạm vi 1 000") must not
   // break at its space across two lines in a narrow row.
-  const html = lessonPickerHtml(store.getSnapshot().factStats).replace(
-    /(\d) (?=\d{3}(?!\d))/g,
-    '$1&nbsp;',
-  );
+  const html = lessonPickerHtml(
+    store.getSnapshot().factStats,
+    undefined,
+    onTermTest !== undefined,
+  ).replace(/(\d) (?=\d{3}(?!\d))/g, '$1&nbsp;');
   openDialog(tl('pickerTitle'), html, 'lesson');
   const content = byId('dialog-content');
+  const termTest = content.querySelector<HTMLElement>('#lesson-term-test');
+  if (termTest && onTermTest) termTest.onclick = () => onTermTest();
   const cont = content.querySelector<HTMLElement>('#lesson-continue');
   if (cont) cont.onclick = () => onPick(Number(cont.dataset.lesson));
   for (const row of content.querySelectorAll<HTMLButtonElement>(

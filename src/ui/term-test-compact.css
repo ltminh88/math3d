@@ -1,0 +1,149 @@
+/* The term-test result screen on an upright phone and on a short frame
+   held sideways. Split from term-test.css to keep each sheet under 200
+   lines; imported after it. */
+/* An upright phone: two areas a row, the state word left to the mark and the
+   aria label, review buttons stacked full width. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog:has(.term-test-result) {
+    width: calc(100vw - 24px);
+    padding: 16px 16px 14px;
+  }
+  .term-test-result {
+    gap: 7px;
+  }
+  .term-test-score {
+    font-size: 25px;
+  }
+  .term-test-praise {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .term-test-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 6px;
+  }
+  .term-test-area {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-height: 40px;
+    padding: 3px 6px;
+    gap: 4px;
+    text-align: left;
+  }
+  .term-test-area__name {
+    flex: 1 1 auto;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .term-test-area__state {
+    display: none;
+  }
+  .term-test-area__mark {
+    font-size: 16px;
+  }
+  .term-test-reviews {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .term-test-review {
+    flex: none;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .term-test-actions {
+    gap: 8px;
+  }
+  .term-test-actions .primary,
+  .term-test-actions .secondary {
+    min-height: 46px;
+    padding: 6px 10px;
+  }
+}
+/* The narrowest window: the score line steps back from the close button. */
+@media (max-width: 340px) and (min-height: 521px) {
+  .term-test-score {
+    font-size: 21px;
+  }
+}
+
+/* A short frame held sideways: score and praise share a row, the grid takes
+   what height is left, and nothing scrolls while the frame is at least
+   360 px. */
+@media (max-height: 520px) {
+  #dialog:has(.term-test-result) {
+    width: min(800px, calc(100vw - 24px));
+    padding: 12px 16px;
+  }
+  .term-test-result {
+    display: grid;
+    grid-template: "score praise" auto "areas areas" minmax(0, 1fr) "reviews reviews" auto "actions actions" auto / auto minmax(
+        0,
+        1fr
+      );
+    gap: 6px 14px;
+    align-items: center;
+  }
+  .term-test-score {
+    grid-area: score;
+    font-size: 21px;
+  }
+  .term-test-praise {
+    grid-area: praise;
+    padding-right: 56px;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: left;
+  }
+  .term-test-areas {
+    grid-area: areas;
+    align-self: stretch;
+    gap: 5px;
+  }
+  .term-test-reviews {
+    grid-area: reviews;
+    gap: 6px;
+  }
+  .term-test-actions {
+    grid-area: actions;
+    gap: 6px;
+    margin: 0;
+  }
+  .term-test-area {
+    min-height: 42px;
+    padding: 2px 5px;
+    gap: 0 4px;
+  }
+  .term-test-area__name {
+    font-size: 12px;
+    line-height: 1.12;
+  }
+  .term-test-area__state {
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  .term-test-area__mark {
+    font-size: 13px;
+  }
+  .term-test-review {
+    min-height: 44px;
+    padding: 3px 8px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .term-test-actions .primary,
+  .term-test-actions .secondary {
+    min-height: 44px;
+    padding: 4px 12px;
+  }
+}
+/* The lowest frames: only the area grid scrolls, in its own frame. */
+@media (max-height: 359px), (max-width: 700px) and (max-height: 568px) and (min-height: 521px) {
+  .term-test-areas {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

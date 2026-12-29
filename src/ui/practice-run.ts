@@ -5,22 +5,17 @@
 // either way. Daily and lesson both call it; only their title, note and finish differ —
 // the caller passes those in, and the run calls back when it finishes.
 
-import type { EnglishSkillId } from '../english/english-types';
-import { type FactKey, isSkillKey, parseKey } from '../learning/fact-key';
 import { NO_LAST_RUN } from '../learning/last-run-items';
 import { COINS_PER_CORRECT, questionReward } from '../learning/scoring';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
-import { familyOfSkill } from '../practice/item-for-skill';
 import { createQuizAnswerBatch } from '../quiz/quiz-answer-batch';
 import { newId } from '../store/new-id';
 import { closeDialog } from './dialog';
 import { gameState } from './game-state';
 import { refreshHud } from './hud';
 import { onDialogClosed } from './on-dialog-closed';
-import { renderEnglishItemStep } from './practice-run-english-step';
-import { renderQuizItemStep } from './practice-run-quiz-step';
-import { renderSkillItemStep } from './practice-run-skill-step';
+import { renderPracticeItem } from './practice-run-render';
 import {
   dailyFinishOf,
   lastQuestionAnswered,
@@ -74,6 +69,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     startNote: replay.tier === 'none' ? trp('noCoinsStart') : null,
     replay,
     lastRun: opts.lastRun ?? NO_LAST_RUN,
+    exam: opts.exam,
   };
   // An English item comes to the screen only once its code has been fetched.
   onDialogClosed(run.signal.signal, closeRun, () => !!run?.current);
@@ -97,6 +93,7 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // the coins (5 / 2 / 0).
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
+  run.exam?.onOutcome(outcome, run.index);
   run.answeredCurrent = true;
   keepRunInHand(run.batch.soFar(), dailyFinishOf(run));
   void run.replay.played();
@@ -124,30 +121,7 @@ const onNext = (): void => {
 
 const callbacks = { onAnswered, onNext, onLeave: () => void leaveRun() };
 
-function renderItem(): void {
-  if (!run) return;
-  run.answeredCurrent = false;
-  const { keys, index } = run;
-  const key = keys[index] as FactKey;
-  const title = run.titleFor(index, keys.length);
-  const isLast = index === keys.length - 1;
-  run.current?.destroy();
-  run.plan = null;
-  if (isSkillKey(key)) {
-    const parsed = parseKey(key);
-    const id = parsed?.op === 'skill' ? parsed.id : '';
-    // English Island (Phase 6): one English item in the shared dialog. The
-    // widgets load lazily (dynamic import) so the daily dialog's chunk does
-    // not carry them until the first English item is shown.
-    if (familyOfSkill(id) === 'english') {
-      void renderEnglishItemStep(key, id as EnglishSkillId, title, isLast, () => run, callbacks);
-      return;
-    }
-    renderSkillItemStep(key, id, title, isLast, () => run, callbacks);
-    return;
-  }
-  renderQuizItemStep(key, title, isLast, () => run, callbacks);
-}
+const renderItem = (): void => renderPracticeItem(() => run, callbacks);
 
 async function finishRun(closed = false): Promise<void> {
   if (!run || run.committed) return;

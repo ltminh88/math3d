@@ -4,13 +4,13 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { isBlockedSyllable } from './blocked-syllables';
+import { CONFUSABLE_TONES } from './same-sound';
 import { isSoundSyllable, joinSyllable, TONES } from './syllable';
 import { find, order, trueFalse } from './viet-find-forms';
 import {
   build,
   choiceStep,
   fillInitial,
-  fixSpelling,
   PICTURE_HINTS,
   pictured,
   pictureOption,
@@ -21,6 +21,7 @@ import {
 } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
+import { fixSpelling } from './viet-spelling-form';
 import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 export type { VietItem, VietKind } from './viet-item';
@@ -58,13 +59,27 @@ function pictureWordTone(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = single(wordsUpTo(Math.min(stage, 3)));
   const target = pictureTarget(rng, stage, pictured(pool), pool);
   const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
-  const tones = shuffled(
+  const cleanTones = TONES.filter((tone) => {
+    const joined = joinSyllable(head.initial, head.rhyme, tone);
+    return (
+      tone !== head.tone &&
+      isSoundSyllable(joined) &&
+      !isBlockedSyllable(joined) &&
+      !(target.alsoCalled?.includes(joined) ?? false)
+    );
+  });
+  const confusable = cleanTones.filter(
+    (tone) => CONFUSABLE_TONES.includes(head.tone) && CONFUSABLE_TONES.includes(tone),
+  );
+  const tones: typeof cleanTones = [];
+  if (confusable.length) tones.push(pick(rng, confusable));
+  for (const tone of shuffled(
     rng,
-    TONES.filter((tone) => {
-      const joined = joinSyllable(head.initial, head.rhyme, tone);
-      return tone !== head.tone && isSoundSyllable(joined) && !isBlockedSyllable(joined);
-    }),
-  ).slice(0, 2);
+    cleanTones.filter((one) => !tones.includes(one)),
+  )) {
+    if (tones.length >= 2) break;
+    tones.push(tone);
+  }
   const wrong = tones.map((tone) => joinSyllable(head.initial, head.rhyme, tone));
   return makeVietItem(
     stage,
@@ -77,7 +92,7 @@ function pictureWordTone(rng: Rng, stage: number, tier: SkillTier): VietItem {
       wordOption(target.word, true),
       wrong.map((w) => wordOption(w, false)),
     ),
-    PICTURE_HINTS,
+    [{ key: 'hintPicture' }, { key: 'hintToneOnly' }],
     { pictures: target.picture ? [target.picture] : [] },
   );
 }
@@ -117,7 +132,7 @@ function listenPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
       pictureOption(target, true),
       wrong.map((w) => pictureOption(w, false)),
     ),
-    [{ key: 'hintListen' }, { key: 'hintSound' }],
+    [{ key: 'hintListen' }, { key: 'hintListenName' }],
     { spoken: target.word, needsVoice: true },
   );
 }
@@ -157,30 +172,4 @@ export function vietItemForStage(
   options: { voice: boolean },
 ): VietItem {
   return pick(rng, kindsFor(stage, tier, options.voice))(rng, stage, tier);
-}
-
-/** One run of eight: kinds take turns, no word asked twice. */
-export function drawVietRun(
-  stage: number,
-  rng: Rng,
-  tier: SkillTier,
-  options: { voice: boolean },
-): VietItem[] {
-  const kinds = shuffled(rng, kindsFor(stage, tier, options.voice));
-  const run: VietItem[] = [];
-  const asked = new Set<string>();
-  let at = 0;
-  while (run.length < 8) {
-    const generator = kinds[at % kinds.length] as Generator;
-    at += 1;
-    for (let tries = 0; tries < 40; tries++) {
-      const item = generator(rng, stage, tier);
-      if (asked.has(item.word)) continue;
-      if (run.length && run[run.length - 1]?.kind === item.kind && kinds.length > 1) continue;
-      asked.add(item.word);
-      run.push(item);
-      break;
-    }
-  }
-  return run;
 }

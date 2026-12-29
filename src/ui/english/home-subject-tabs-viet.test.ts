@@ -19,11 +19,7 @@ describe('the third subject button', () => {
     renderHomeSubjectTabs(page as unknown as HTMLElement, 'vietnamese', chosen);
     const tabs = page.querySelectorAll('.home-subject-tab');
     expect(tabs.map((tab) => tab.textContent)).toEqual(['Tiếng Anh', 'Toán', 'Tiếng Việt']);
-    expect(tabs.map((tab) => tab.getAttribute('aria-pressed'))).toEqual([
-      'false',
-      'false',
-      'true',
-    ]);
+    expect(tabs.map((tab) => tab.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
     tabs[2]?.click();
     expect(chosen).toHaveBeenCalledExactlyOnceWith('vietnamese');
   });
