@@ -346,9 +346,9 @@ test('in the practice box the close button clears the third drawn button', async
   await page.setViewportSize({ width: 844, height: 390 });
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
-  await page.evaluate(() => {
-    window.__game?.seedFactStats({ 'sk:g1-flat-shapes': { box: 1 } });
-    window.__game?.seedStageProgress('math1', [1]);
+  await page.evaluate(async () => {
+    await window.__game?.seedFactStats({ 'sk:g1-flat-shapes': { box: 1 } });
+    await window.__game?.seedStageProgress('math1', [1]);
   });
   await page.locator('#english-home-daily').tap();
   await waitDialogSettled(page);

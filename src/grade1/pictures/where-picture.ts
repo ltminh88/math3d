@@ -18,18 +18,21 @@ const GROUND = 272;
 /** A drawing of 120 set down centred at `x, y`, `size` wide, mirrored when `flip`. */
 function at(drawing: SVGGElement, x: number, y: number, size: number, flip = false): SVGGElement {
   const scale = size / 120;
-  drawing.setAttribute(
+  // A wrapper, so a drawing that sets itself down in its box keeps its own transform.
+  const placed = svgEl('g', {});
+  placed.append(drawing);
+  placed.setAttribute(
     'transform',
     flip
       ? `translate(${x + size / 2} ${y - size / 2}) scale(${-scale} ${scale})`
       : `translate(${x - size / 2} ${y - size / 2}) scale(${scale})`,
   );
-  return drawing;
+  return placed;
 }
 
 /** A thing standing on the ground: its box's foot on the ground line. */
 const onGround = (drawing: SVGGElement, x: number, size: number): SVGGElement =>
-  at(drawing, x, GROUND - size / 2, size);
+  at(drawing, x, GROUND - 2 - size / 2, size);
 
 export const drawWhere: DrawGrade1Picture<WhereScene> = (scene) => {
   const element = sceneRoot(WIDTH, HEIGHT, renderGrade1Prompt({ key: 'wherePicture' }));
@@ -53,7 +56,7 @@ export const drawWhere: DrawGrade1Picture<WhereScene> = (scene) => {
     const direction = scene.direction ?? 1;
     element.append(
       onGround(thing(b, 1), 210 - direction * 148, 124),
-      at(drawPlaceMark(scene.mark), 210, GROUND - 72, 144, direction < 0),
+      at(drawPlaceMark(scene.mark), 210, GROUND - 74, 144, direction < 0),
       onGround(thing(a, 0), 210 + direction * 148, 124),
     );
     return { element };
@@ -62,11 +65,11 @@ export const drawWhere: DrawGrade1Picture<WhereScene> = (scene) => {
   // surface: a stool's seat, a table's top, a tree's leaves, a crate's lid, a bed's mattress.
   element.append(onGround(drawPlaceMark(scene.mark), 210, 156));
   const topOf: Readonly<Record<string, number>> = {
-    stool: GROUND - 101,
-    table: GROUND - 112,
-    tree: GROUND - 132,
-    crate: GROUND - 140,
-    bed: GROUND - 81,
+    stool: GROUND - 106.6,
+    table: GROUND - 117,
+    tree: GROUND - 142,
+    crate: GROUND - 130.3,
+    bed: GROUND - 85.8,
   };
   const onMark = (id: string, place: number): SVGGElement =>
     at(thing(id, place), 210, (topOf[scene.mark] ?? GROUND - 101) - 48, 96);
@@ -76,7 +79,7 @@ export const drawWhere: DrawGrade1Picture<WhereScene> = (scene) => {
   } else {
     if (c) element.append(onGround(thing(c, 2), 66, 124));
     // Under the mark, between its legs and clear of its underside; on it, on its top surface.
-    element.append(at(thing(b, 1), 210, GROUND - 32, 64), onMark(a, 0));
+    element.append(at(thing(b, 1), 210, GROUND - 34, 64), onMark(a, 0));
   }
   return { element };
 };

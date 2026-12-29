@@ -54,7 +54,7 @@ const solidItem = {
     },
   ],
   work: [],
-  hints: [[{ key: 'lookAtFaces' }, { key: 'planBoxLonger' }]],
+  hints: [[{ key: 'lookAtFaces' }, { key: 'planBoxThing' }]],
   numbers: 'solid:object-brick',
 };
 
@@ -165,9 +165,9 @@ test('in the practice box the close button clears the third drawn solid button',
   await page.setViewportSize({ width: 844, height: 390 });
   await openAs(page, GRADE1_NAME);
   await expect(page.locator('#english-home')).toBeVisible();
-  await page.evaluate(() => {
-    window.__game?.seedFactStats({ 'sk:g1-box-and-cube': { box: 1 } });
-    window.__game?.seedStageProgress('math1', [1]);
+  await page.evaluate(async () => {
+    await window.__game?.seedFactStats({ 'sk:g1-box-and-cube': { box: 1 } });
+    await window.__game?.seedStageProgress('math1', [1]);
   });
   await page.locator('#english-home-daily').tap();
   await waitDialogSettled(page);

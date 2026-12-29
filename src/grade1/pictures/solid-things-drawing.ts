@@ -50,14 +50,14 @@ const THINGS: Readonly<Record<string, () => SVGGElement>> = {
   brick: () =>
     group(
       drawBox(92, 44, 16, '#c1553b'),
-      detail('M22 62 L90 62 M22 78 L90 78 M40 46 L40 62 M68 62 L68 78 M40 78 L40 94'),
+      detail('M22 62 L90 62 M22 78 L90 78 M40 46 L40 62 M68 62 L68 78 M40 78 L40 86'),
     ),
   fridge: () =>
     group(drawBox(54, 96, 16, '#9fc7e8'), detail('M30 48 L76 48 M68 56 L68 72 M68 34 L68 42')),
   suitcase: () =>
     group(
       drawBox(88, 56, 14, '#8854d0'),
-      detail('M46 34 L46 24 L74 24 L74 34 M30 34 L30 96 M90 34 L90 96'),
+      detail('M40 38 L40 28 L66 28 L66 38 M28 38 L28 92 M78 38 L78 92'),
     ),
   wardrobe: () =>
     group(drawBox(74, 96, 14, '#a9713f'), detail('M56 18 L56 110 M48 58 L48 74 M64 58 L64 74')),
