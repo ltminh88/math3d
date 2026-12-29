@@ -93,9 +93,19 @@ export function planGrade1Run(
   rounds: number,
   stage: number,
 ): ReasoningRoundPlan[] {
-  const stats = learning.stats();
   const skills = GRADE1_STAGES.find((row) => row.stage === stage)?.skills;
   if (!skills?.length) throw new Error(`grade-1 maths: stage ${stage} has no questions`);
+  return planStageRun(learning, rounds, skills);
+}
+
+/** One run of a stage of a grade-1 subject, from the skills the stage asks. */
+export function planStageRun(
+  learning: LevelLearning,
+  rounds: number,
+  skills: readonly string[],
+  drawOwn?: (skillId: string, tier: SkillTier) => PracticeItem,
+): ReasoningRoundPlan[] {
+  const stats = learning.stats();
   const shown = new Set<number>();
   const answers: string[] = [];
   const sums = new Set<string | undefined>();
@@ -118,6 +128,7 @@ export function planGrade1Run(
     const factKey = skillKey(skillId);
     const tier = skillTierOf(stats[factKey]);
     const draw = () =>
+      drawOwn?.(skillId, tier) ??
       levelSkillItem(
         skillId,
         learning.rng,

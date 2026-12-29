@@ -1,0 +1,33 @@
+/* The card of grade-1 Vietnamese: the word to read is the largest letters
+   on the card, word buttons stay large, and tone marks are never cut. */
+.level-layer .viet1-panel {
+  & .kit-step-card__story {
+    line-height: 1.35;
+  }
+  & .kit-choices button {
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 701px) {
+  .level-layer .viet1-panel {
+    & .kit-step-card__story {
+      font-size: 40px;
+    }
+    & .kit-choices button {
+      font-size: 28px;
+      min-height: 56px;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .level-layer .viet1-panel {
+    & .kit-step-card__story {
+      font-size: 30px;
+    }
+    & .kit-choices button {
+      font-size: 22px;
+      min-height: 44px;
+    }
+  }
+}
