@@ -61,6 +61,9 @@ export interface PracticeRunState {
 export interface PracticeExamOptions {
   readonly tiers: readonly SkillTier[];
   readonly badges?: readonly string[];
+  /** Whether a drawn question fits its slot; a question that does not is
+   * drawn again (at most twenty times) and recorded nowhere. */
+  fits?(item: ReasoningRoundPlan['item'] & { readonly rare?: boolean }, index: number): boolean;
   onOutcome(outcome: QuestionOutcome, index: number): void;
 }
 

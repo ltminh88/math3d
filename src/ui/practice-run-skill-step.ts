@@ -35,15 +35,22 @@ export function renderSkillItemStep(
   const stat = run.store.getSnapshot().factStats[key];
   const { previous } = run.lastRun;
   const exam = run.exam;
-  const plan = skillPlan(
-    skillId,
-    stat?.box ?? 1,
-    run.rng,
-    stat?.seen ?? [],
-    run.shown,
-    previous,
-    exam?.tiers[run.index],
-  );
+  const draw = () =>
+    skillPlan(
+      skillId,
+      stat?.box ?? 1,
+      run.rng,
+      stat?.seen ?? [],
+      run.shown,
+      previous,
+      exam?.tiers[run.index],
+    );
+  let plan = draw();
+  // A question that does not fit its exam slot is drawn again, at most
+  // twenty times; skipped questions enter neither shown nor lastRun, which
+  // only the accepted question below is recorded into.
+  for (let tries = 0; exam?.fits && !exam.fits(plan.item, run.index) && tries < 20; tries++)
+    plan = draw();
   const fp = itemFingerprint(plan.item);
   run.shown.push(fp);
   run.lastRun.record(fp);

@@ -19,6 +19,7 @@ import { byId } from './icons';
 import { installLessonTestHook } from './lesson-test-hook';
 import { onDialogClosed } from './on-dialog-closed';
 import { currentPracticeRun, destroyPracticeRun, startPracticeRun } from './practice-run';
+import type { PracticeExamOptions } from './practice-run-types';
 import { connectedStore } from './progress-sync';
 import { termTestAreaName, tt } from './term-test-strings';
 import './term-test.css';
@@ -32,6 +33,8 @@ export interface StartTermTestOptions {
   readonly kind: 'lesson' | 'stage';
   /** The lesson/stage number that will really open for a missed skill. */
   resolveReview(skillId: string): number;
+  /** Whether a drawn question fits its slot (see PracticeExamOptions). */
+  fits?: PracticeExamOptions['fits'];
   onReview(n: number): void;
   onClose(): void;
 }
@@ -97,6 +100,7 @@ export function startTermTest(opts: StartTermTestOptions): void {
     lastRun: lastRunItems.begin(opts.scope),
     exam: {
       tiers,
+      fits: opts.fits,
       badges: opts.slots.map((slot) => termTestAreaName(slot.area)),
       onOutcome: (outcome, index) => {
         outcomes[index] = {

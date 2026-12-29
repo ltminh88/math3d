@@ -53,6 +53,9 @@ export function startGrade1TermTest(
     scope: `${snapshot.profile.id}:term-test-grade1`,
     kind: 'stage',
     resolveReview: (skillId) => reviewStageOf(skillId, stageStars()),
+    // The first question is never a rare one (an empty ten-frame, answer 0):
+    // a child may think the picture has not loaded. Later questions may be.
+    fits: (item, index) => index !== 0 || !item.rare,
     // Close the result box first, or it stays over the stage; the run is
     // already destroyed by then, so this closing never reaches onClose and
     // the home page is not shown over the stage.
