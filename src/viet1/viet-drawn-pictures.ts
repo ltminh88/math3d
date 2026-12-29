@@ -19,8 +19,8 @@ const CUP = svg(
 const BOWL = svg(
   `%3Cpath d='M8 26 L56 26 C54 44 44 54 32 54 C20 54 10 44 8 26 Z' fill='%233b82f6' stroke='%23334155' stroke-width='3' stroke-linejoin='round'/%3E` +
     `%3Cpath d='M12 34 C20 38 44 38 52 34 C50 42 42 50 32 50 C22 50 14 42 12 34 Z' fill='%23ffffff'/%3E` +
-    `%3Cellipse cx='32' cy='25' rx='20' ry='7' fill='%23ffffff' stroke='%23334155' stroke-width='2'/%3E` +
-    `%3Ccircle cx='25' cy='22' r='3' fill='%23fde68a'/%3E%3Ccircle cx='36' cy='21' r='3' fill='%23fde68a'/%3E` +
+    `%3Cpath d='M13 26 C16 13 26 8 32 8 C38 8 48 13 51 26 Z' fill='%23ffffff' stroke='%23334155' stroke-width='2'/%3E` +
+    `%3Ccircle cx='25' cy='17' r='3' fill='%23fde68a'/%3E%3Ccircle cx='37' cy='15' r='3' fill='%23fde68a'/%3E%3Ccircle cx='32' cy='20' r='3' fill='%23fde68a'/%3E` +
     `%3Crect x='24' y='54' width='16' height='5' rx='2' fill='%23334155'/%3E`,
 );
 
