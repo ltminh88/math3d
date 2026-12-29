@@ -29,13 +29,14 @@
 /* The longest English reading is 54 letters ("seventy-three thousand three hundred
    and seventy-three"), a line more per button than the Vietnamese one: on a low
    sideways frame the four readings scrolled the item area (25 px at 740x360) where
-   the Vietnamese ones fit. Sentence answers step down a size there, buttons still
-   well over 44 px, so the whole question stands in the frame again. */
+   the Vietnamese ones fit. Sentence answers keep their 16 px text there; only
+   the lines stand closer and the button padding narrows, buttons still well
+   over 44 px, so the whole question stands in the frame again. */
 @media (max-height: 520px) {
   #dialog-content .kit-step-card .kit-choices--sentences .kit-choices__pair button {
-    font-size: 15px;
-    line-height: 1.25;
-    padding: 6px 8px;
+    font-size: 16px;
+    line-height: 1.2;
+    padding: 5px 7px;
   }
 }
 
