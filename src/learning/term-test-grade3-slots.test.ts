@@ -169,7 +169,27 @@ describe('reviewLessonOf', () => {
     }
   });
 
-  it('keeps the three review exceptions', () => {
+  it('pins the review-lesson set of every slot, in slot order', () => {
+    // Hand-copied sets: two skills swapped between slots change a set here
+    // even when every skill still reviews somewhere sensible.
+    const sets = GRADE3_TERM_TEST_SLOTS.map((slot) =>
+      [...new Set(slot.pool.map((id) => reviewLessonOf(id)))].sort((a, b) => a - b),
+    );
+    expect(sets).toEqual([
+      [1],
+      [2, 3],
+      [8, 13, 15],
+      [14],
+      [16, 17, 18, 19, 21, 43],
+      [23, 25, 26],
+      [30, 31, 32, 33],
+      [36, 37],
+      [38, 39],
+      [24, 27, 28],
+    ]);
+  });
+
+  it('keeps the four review exceptions', () => {
     expect(reviewLessonOf('table-facts-compare')).toBe(15);
     expect(reviewLessonOf('pattern-skip-count')).toBe(15);
     expect(reviewLessonOf('mul-div-zero-one')).toBe(8);
