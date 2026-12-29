@@ -82,13 +82,32 @@ Mục nào ghi **[chưa kiểm]** là chưa đối chiếu văn bản gốc/nghe
 ### C1. Phạm vi & nguồn giọng
 - Hiện tại Toán 1 đọc bằng giọng hệ thống (`src/core/audio/speech-narrator.ts`): máy không có giọng tiếng Việt thì mất loa.
 - Thay bằng clip thu/tổng hợp sẵn đóng gói cùng game, như tiếng Anh đã làm: 3 476 clip ở `public/english-audio/` (đếm trên main 29/12).
-- Nguồn giọng mở ứng viên: Piper `vi_VN-vais1000-medium` (VAIS-1000, CC BY 4.0 theo trang tổng hợp)
-  https://www.moovly.com/credits và https://forgebench.blog/en/tools/piper-local-tts/ — **[chưa kiểm: chưa nghe thử, chưa đọc model card gốc, chưa kiểm pháp lý ghi nguồn]**.
+- Nguồn giọng mở ứng viên: Piper `vi_VN-vais1000-medium`. `MODEL_CARD` gốc nằm cạnh file giọng trong cây
+  `vi/vi_VN` của https://huggingface.co/rhasspy/piper-voices : thẻ ghi bộ dữ liệu VAIS-1000, giấy phép
+  CC BY 4.0, 1 người đọc, 22 050 Hz — nhưng dòng huấn luyện ghi giọng này được tinh chỉnh từ giọng tiếng Anh
+  lessac (medium), và dòng giấy phép trên thẻ chỉ nói về bộ dữ liệu của chính giọng này, không nói về bộ
+  dữ liệu của giọng gốc. Ghi nguồn bộ dữ liệu: VAIS-1000, Quoc Truong Do & Chi Mai Luong (2017),
+  DOI `10.21227/H2B887`, giấy phép https://creativecommons.org/licenses/by/4.0/ (ghi công, kèm link giấy
+  phép, nêu thay đổi nếu có). Nguồn gốc lessac là điểm pháp lý phải gỡ trước khi phát hành: bản ghi
+  lessac có điều khoản hạn chế dùng thương mại theo ghi chú giấy phép của Piper
+  (https://forgebench.blog/en/tools/piper-local-tts/ tóm tắt ghi chú đó) — **[chưa kiểm: chưa nghe thử,
+  chưa có kết luận pháp lý về dòng dõi lessac]**.
 - Phương án người thật thu: chưa có người/chi phí **[chưa kiểm]**; giọng tổng hợp thu sẵn vẫn tính là "thu sẵn" với trẻ.
 
-### C2. Số lượng clip (ước tính)
-- Câu hỏi Toán 1 sinh tổ hợp nên không thu trọn từng câu; thu theo mảnh: số 0–100, dấu phép tính, mẫu câu cố định, gợi ý cố định.
-- Ước tính 300–600 mảnh **[chưa kiểm — chưa đếm mẫu câu thật trong `src/grade1/question-aloud.ts` và chuỗi gợi ý]**.
+### C2. Số lượng clip (đếm lại trên `muse-sun/six-blocks-last-points` `2ff5379f`)
+- Câu hỏi Toán 1 sinh tổ hợp nên không thu trọn từng câu; thu theo mảnh. Cách đếm: quét 30 kĩ năng ×
+  3 bậc × 2 000 hạt giống (tăng lên 10 000 hạt giống số không đổi), lấy mọi khóa câu hỏi/gợi ý thật sự
+  xuất hiện; một mảnh là đoạn chữ cố định giữa hai chỗ trống của mẫu câu, trùng nhau chỉ tính một lần;
+  mỗi đáp án chữ được đọc thành tiếng tính riêng một mảnh; chỉ tính tiếng Việt.
+- Đoạn cố định của mẫu câu hỏi: 145 (từ 136 khóa). Đáp án chữ đọc riêng: 167. Từ điền vào chỗ trống
+  (vật, ngày, hình, khối, việc làm…): 125. Số 0–100: 101. Từ dấu/ô trống do `spoken-question.ts` sinh
+  (cộng, trừ, bằng, lớn hơn, bé hơn, mấy, bao nhiêu, xăng-ti-mét, giờ, phút, chấm hỏi, so sánh…với,
+  dấu nào đúng, hay): 15. Gợi ý bậc 2–3: 213 đoạn cố định (từ 178 khóa). Phản hồi + gợi ý bậc 1:
+  5 đoạn (chưa đúng thử lại, đồng hồ qua 12, cùng xem đáp án, nghe lại câu hỏi). Tên chặng được đọc lúc
+  mở câu: 29.
+- Cộng các nhóm là 800, trừ 22 mảnh trùng giữa các nhóm còn **778 mảnh** (749 nếu không đọc tên chặng).
+  Đây là sàn, chưa phải số clip cuối: cùng một đoạn đứng đầu/giữa/cuối câu có thể cần bản đọc riêng vì
+  ngữ điệu; 29 câu dẫn của chặng hiện chỉ hiện chữ, muốn đọc thêm thì cộng 29.
 - Ghép mảnh rủi ro ngữ điệu đứt quãng; cần nghe thử 20 câu ghép trước khi chốt cách này.
 
 ### C3. Mười câu mẫu sẽ có giọng (đáp án đúng in đậm; còn lại là nhiễu)
@@ -112,7 +131,8 @@ Mục nào ghi **[chưa kiểm]** là chưa đối chiếu văn bản gốc/nghe
 - PR2: phủ toàn bộ mẫu câu + test kiểm phủ clip. PR3: gợi ý + phản hồi sai. PR4: bỏ phụ thuộc giọng hệ thống, giữ dự phòng.
 
 ### C6. Rủi ro & tín hiệu sớm
-- Rủi ro: ngữ điệu ghép mảnh khó nghe; giấy phép giọng chưa rõ; dung lượng clip làm nặng bản tải **[chưa kiểm dung lượng]**.
+- Rủi ro: ngữ điệu ghép mảnh khó nghe; dòng dõi lessac của giọng ứng viên chưa có kết luận pháp lý (C1);
+  dung lượng của ~778 clip làm nặng bản tải **[chưa kiểm dung lượng]**.
 - Tín hiệu sớm: trẻ bấm nghe lại nhiều lần ở câu ghép dài, hoặc người lớn nghe thử không hiểu số đọc (mười lăm/mười năm, hai mươi mốt).
 
 ## So sánh & khuyến nghị
@@ -126,5 +146,5 @@ Mục nào ghi **[chưa kiểm]** là chưa đối chiếu văn bản gốc/nghe
 
 **Khuyến nghị: làm C trước.** C nhỏ nhất, thấy kết quả ngay ở PR1, và là điều kiện tiên quyết để A dùng được
 cho trẻ chưa biết đọc; đường ống clip + kiểm phủ của C dùng lại nguyên vẹn cho A sau này. Sau C, chọn A nếu
-mục tiêu là trẻ lớp 1, B nếu mục tiêu là giữ chân người chơi lớp 3 hiện tại — quyết định đó cần le chốt.
-Việc đầu tiên của C không phải code: nghe thử giọng ứng viên và đọc model card gốc để gỡ các mục **[chưa kiểm]** ở C1–C2.
+mục tiêu là trẻ lớp 1, B nếu mục tiêu là giữ chân người chơi lớp 3 hiện tại — quyết định đó cần chủ dự án chốt.
+Việc đầu tiên của C không phải code: nghe thử giọng ứng viên và gỡ điểm pháp lý dòng dõi lessac ở C1.
