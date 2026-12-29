@@ -30,33 +30,33 @@ const TABLE: readonly [string, string, string, string][] = [
   [
     'picture-word',
     'pictureWord',
-    'Nhìn tranh, chọn tiếng đúng.',
+    'Nhìn tranh, chọn từ đúng.',
     'Look at the picture and choose the right word.',
   ],
   [
     'picture-word-tone',
     'pictureWordTone',
-    'Nhìn tranh, chọn tiếng đúng dấu.',
+    'Nhìn tranh, chọn từ đúng dấu.',
     'Look at the picture and choose the word with the right tone.',
   ],
   [
     'word-picture',
     'wordPicture',
-    'Đọc tiếng này, chọn tranh đúng.',
+    'Đọc từ này, chọn tranh đúng.',
     'Read this word and choose the right picture.',
   ],
   [
     'build',
     'build',
     'Nhìn tranh, ghép tiếng đúng.',
-    'Look at the picture and build the right word.',
+    'Look at the picture and build the right syllable.',
   ],
-  ['split', 'split', 'Tách tiếng này.', 'Split this word.'],
+  ['split', 'split', 'Tách tiếng này.', 'Split this syllable.'],
   [
     'fill-initial',
     'fillInitial',
-    'Nhìn tranh, chọn âm đầu còn thiếu: …a',
-    'Look at the picture and choose the missing first sound: …a',
+    'Nhìn tranh, chọn âm đầu còn thiếu.',
+    'Look at the picture and choose the missing first sound.',
   ],
   [
     'fix-spelling',
@@ -68,21 +68,21 @@ const TABLE: readonly [string, string, string, string][] = [
     'find-initial',
     'findInitial',
     'Tiếng nào bắt đầu bằng âm bờ?',
-    'Which word begins with the sound bờ?',
+    'Which syllable begins with this sound?',
   ],
-  ['find-rhyme', 'findRhyme', 'Tiếng nào có vần a?', 'Which word has the rhyme a?'],
-  ['find-tone', 'findTone', 'Tiếng nào có dấu sắc?', 'Which word has the sắc tone?'],
+  ['find-rhyme', 'findRhyme', 'Tiếng nào có vần a?', 'Which syllable has this rhyme?'],
+  ['find-tone', 'findTone', 'Tiếng nào có dấu sắc?', 'Which syllable has this tone?'],
   [
     'true-false',
     'trueFalse',
-    'Nhìn tranh: tiếng này đúng hay sai?',
-    'Look at the picture: is this word right or wrong?',
+    'Từ này có đúng với tranh không?',
+    'Does this word match the picture?',
   ],
   [
     'order',
     'order',
-    'Nhìn tranh, xếp các thẻ thành cụm từ đúng.',
-    'Look at the picture and put the cards in the right order.',
+    'Nhìn tranh, xếp các thẻ thành câu đúng.',
+    'Look at the picture and put the cards into the right sentence.',
   ],
 ];
 
@@ -100,7 +100,7 @@ describe('what the speaker reads', () => {
   it('a listening question reads its word after the command, in Vietnamese only', () => {
     const listening = item('listen-picture', 'listenPicture', { spoken: 'lá' });
     setLanguage('vi');
-    expect(vietQuestionAloud(listening)).toBe('Nghe tiếng được đọc, chọn tranh đúng. lá.');
+    expect(vietQuestionAloud(listening)).toBe('Nghe từ được đọc, chọn tranh đúng. lá.');
     setLanguage('en');
     expect(vietQuestionAloud(listening)).toBe('Listen to the word and choose the right picture.');
     setLanguage('vi');

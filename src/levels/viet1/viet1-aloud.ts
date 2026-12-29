@@ -52,20 +52,31 @@ const TONE_ALOUD: Readonly<Record<string, string>> = {
   nặng: 'nặng',
 };
 
-/** The command with the word to read taken out of it. */
+const ENGLISH_FIND: Readonly<Record<string, string>> = {
+  findInitial: 'Which syllable begins with this sound?',
+  findRhyme: 'Which syllable has this rhyme?',
+  findTone: 'Which syllable has this tone?',
+};
+
+/** The command with the word to read taken out of it: the story is built
+ * again with the word left blank, never cut out of the built sentence. */
 function commandAloud(item: VietAloudItem): string {
-  const params = { ...(item.story.params ?? {}) };
+  if (getLanguage() === 'en' && ENGLISH_FIND[item.story.key])
+    return ENGLISH_FIND[item.story.key] as string;
+  const params: Record<string, string | number> = {
+    ...(item.story.params ?? {}),
+    word: '',
+    blank: '',
+  };
   if (typeof params.initial === 'string')
     params.initial = INITIAL_ALOUD[params.initial] ?? params.initial;
   if (typeof params.tone === 'string') params.tone = TONE_ALOUD[params.tone] ?? params.tone;
-  let text = renderVietPrompt({ key: item.story.key, params });
-  // "Đọc tiếng này, chọn tranh đúng: lá" — the word after the colon is the
-  // child's to read, so the speaker stops before it.
-  const colon = text.lastIndexOf(':');
-  if (colon >= 0 && item.word && text.slice(colon + 1).trim() === item.word)
-    text = `${text.slice(0, colon)}.`;
-  else if (item.word && text.includes(item.word)) text = text.replace(item.word, '').trim();
-  return text.replace(/\s+/g, ' ').trim();
+  const text = renderVietPrompt({ key: item.story.key, params });
+  return text
+    .replace(/\s*:\s*$/, '.')
+    .replace(/\s+([.?!])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function vietQuestionAloud(item: ReasoningItem): string {

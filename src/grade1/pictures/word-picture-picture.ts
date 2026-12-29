@@ -8,6 +8,13 @@ import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { WordPictureScene } from './grade1-scenes';
 
+/** The single things of a picture string: "👨👩" is two. */
+export function graphemes(picture: string): string[] {
+  if (picture.startsWith('svg:')) return [picture];
+  const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  return [...segmenter.segment(picture)].map((part) => part.segment);
+}
+
 /** One picture standing in a box of `size` at `x, y` (its middle). */
 export function wordPictureAt(picture: string, x: number, y: number, size: number): SVGElement {
   if (picture.startsWith('svg:')) {
@@ -15,16 +22,22 @@ export function wordPictureAt(picture: string, x: number, y: number, size: numbe
     const href = LOOK_SVG_PICTURES[name] ?? SVG_PICTURES[name] ?? '';
     return svgEl('image', { x: x - size / 2, y: y - size / 2, width: size, height: size, href });
   }
-  const text = svgEl('text', {
-    x,
-    y,
-    class: 'g1-word-picture__thing',
-    'font-size': size,
-    'text-anchor': 'middle',
-    'dominant-baseline': 'central',
+  const group = svgEl('g', { class: 'g1-word-picture__group' });
+  const things = graphemes(picture);
+  const cell = size / Math.max(1, things.length);
+  things.forEach((thing, at) => {
+    const text = svgEl('text', {
+      x: x - size / 2 + (at + 0.5) * cell,
+      y,
+      class: 'g1-word-picture__thing',
+      'font-size': cell * 0.78,
+      'text-anchor': 'middle',
+      'dominant-baseline': 'central',
+    });
+    text.textContent = thing;
+    group.append(text);
   });
-  text.textContent = picture;
-  return text;
+  return group;
 }
 
 export const drawWordPicture: DrawGrade1Picture<WordPictureScene> = (scene) => {
@@ -32,9 +45,14 @@ export const drawWordPicture: DrawGrade1Picture<WordPictureScene> = (scene) => {
   const height = 240;
   const element = sceneRoot(width, height, 'Tranh');
   element.setAttribute('role', 'img');
-  const count = Math.max(1, scene.pictures.length);
+  const cells = scene.pictures.map((picture) => graphemes(picture).length);
+  const total = cells.reduce((sum, one) => sum + one, 0) + Math.max(0, cells.length - 1) * 0.6;
+  const cell = Math.min(160, (width - 16) / Math.max(1, total));
+  let left = (width - cell * total) / 2;
   scene.pictures.forEach((picture, at) => {
-    element.append(wordPictureAt(picture, ((at + 0.5) * width) / count, height / 2, 160));
+    const box = cell * (cells[at] as number);
+    element.append(wordPictureAt(picture, left + box / 2, height / 2, box));
+    left += box + cell * 0.6;
   });
   return { element };
 };

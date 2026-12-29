@@ -85,3 +85,19 @@
     }
   }
 }
+
+.level-layer .math1-panel.viet1-panel .viet1-word-line {
+  display: block;
+  white-space: nowrap;
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.viet1-panel {
+    & .kit-step-card__story {
+      font-size: 19px;
+    }
+    & .viet1-word-line {
+      font-size: 30px;
+      line-height: 1.35;
+    }
+  }
+}

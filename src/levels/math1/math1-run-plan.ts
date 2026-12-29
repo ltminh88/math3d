@@ -103,7 +103,6 @@ export function planStageRun(
   learning: LevelLearning,
   rounds: number,
   skills: readonly string[],
-  drawOwn?: (skillId: string, tier: SkillTier) => PracticeItem,
 ): ReasoningRoundPlan[] {
   const stats = learning.stats();
   const shown = new Set<number>();
@@ -129,7 +128,6 @@ export function planStageRun(
     const factKey = skillKey(skillId);
     const tier = skillTierOf(stats[factKey]);
     const draw = () =>
-      drawOwn?.(skillId, tier) ??
       levelSkillItem(
         skillId,
         learning.rng,

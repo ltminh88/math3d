@@ -17,7 +17,7 @@ const syllables = (text: string): number =>
   text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
 
 /** Kinds whose word stands in letters for the child to read. */
-const WORD_IN_LETTERS = new Set(['word-picture', 'split', 'true-false']);
+const WORD_IN_LETTERS = new Set(['word-picture', 'split']);
 
 export function vietReadingMs(item: ReasoningItem): number {
   const viet = item as VietReadingItem;
@@ -32,8 +32,9 @@ export function vietReadingMs(item: ReasoningItem): number {
       }
     else if (step.kind === 'order') {
       const rows = (step as { rows?: unknown }).rows;
-      count += Array.isArray(rows) ? 3 : step.tiles.length;
-    }
+      if (rows) count += 3;
+      else for (const tile of step.tiles) count += syllables(renderVietPrompt(tile));
+    } else if (step.kind === 'verdict') count += syllables(renderVietPrompt(step.statement));
   }
   return count * MS_FOR_EACH_SYLLABLE;
 }

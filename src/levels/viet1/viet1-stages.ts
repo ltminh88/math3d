@@ -22,7 +22,7 @@ const words = defineBlockWords('viet1Stages', {
     stage1: 'A, B, C',
     guide1: 'Đọc chậm từng tiếng nhé.',
     stage2: 'M, N, G',
-    guide2: 'Nghe âm đầu của mỗi tiếng nhé.',
+    guide2: 'Đọc to âm đầu của mỗi tiếng nhé.',
     stage3: 'R, S, T',
     guide3: 'Nhìn kĩ chữ đầu mỗi tiếng nhé.',
     stage4: 'Lá khô',
@@ -33,7 +33,7 @@ const words = defineBlockWords('viet1Stages', {
     stage1: 'A, B, C',
     guide1: 'Read each word slowly.',
     stage2: 'M, N, G',
-    guide2: 'Listen to the first sound of each word.',
+    guide2: 'Say the first sound of each word.',
     stage3: 'R, S, T',
     guide3: 'Look at the first letter of each word.',
     stage4: 'Lá khô',
@@ -43,4 +43,4 @@ const words = defineBlockWords('viet1Stages', {
 
 export const vietStageName = (stage: number): string => words.text(`stage${stage}`);
 export const vietStageGuide = (stage: number): string => words.text(`guide${stage}`);
-export const vietBlockName = (): string => words.text('block1');
+export const vietBlockName = (block: number): string => words.text(`block${block}`);

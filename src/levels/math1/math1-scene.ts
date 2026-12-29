@@ -16,7 +16,7 @@ function start(ctx: LevelContext): LevelSession {
     rounds: planGrade1Run(ctx.learning, ctx.definition.rounds, ctx.stage),
     aloud: questionAloud,
     stepAloud,
-    installHook: installMath1TestHook,
+    installHook: import.meta.env.MODE === 'test' ? installMath1TestHook : undefined,
     onRoundShown(card) {
       // "bên trái" needs smaller letters on its button than "8" (math1-panel-parts.css).
       const answers = card.querySelectorAll('.kit-choices button');

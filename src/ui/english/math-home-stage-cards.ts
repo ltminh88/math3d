@@ -48,4 +48,7 @@ export function vietHomeBlocks(
   );
 }
 
-export const vietBlockTitle = (): string => vietBlockName();
+export function vietBlockTitle({ from }: EnglishHomeBlock): string {
+  const row = VIET1_BLOCKS.find((block) => block.from === from);
+  return row ? vietBlockName(row.block) : '';
+}
