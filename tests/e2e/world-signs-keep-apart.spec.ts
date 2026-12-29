@@ -1,7 +1,5 @@
-// No sign over the world covers another sign's words, wherever the child stands in the
-// village: the two LOOK gates' signs overlapped by some 200x34 px, and the meadow sign
-// touched the field gate's. Measured on the signs as drawn, both languages, tablet and
-// phone sizes; a sign that steps aside to part from another must not jump about either.
+// No sign over the world covers another sign's words, wherever the child stands: the two
+// LOOK gates' signs overlapped by some 200x34 px. Measured as drawn, both languages.
 import { type Page, test } from '@playwright/test';
 import { allRegions } from '../../src/config/expansion-region-lookup';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -29,7 +27,7 @@ const OWN_LIFT: Record<string, number> = { 'gate-garden-label': -56, 'bridge-lab
 const signsInSight = async (page: Page): Promise<Sign[]> => {
   const signs = await page.evaluate(() =>
     [...document.querySelectorAll('.world-label')]
-      // A sign faded past reading is nobody's words to cover, and pushes nobody.
+      // A sign faded past reading or wholly outside the window covers and pushes nobody.
       .filter(
         (el) => !(el as HTMLElement).hidden && Number((el as HTMLElement).style.opacity) >= 1 / 3,
       )
@@ -47,7 +45,15 @@ const signsInSight = async (page: Page): Promise<Sign[]> => {
           dy: lifts.reduce((sum, m) => sum + Number(m[1]), 0),
         };
       })
-      .filter((one) => one.width > 0 && one.height > 0),
+      .filter(
+        (one) =>
+          one.width > 0 &&
+          one.height > 0 &&
+          one.x + one.width > 0 &&
+          one.y + one.height > 0 &&
+          one.x < innerWidth &&
+          one.y < innerHeight,
+      ),
   );
   return signs.map((one) => ({ ...one, dy: one.dy - (OWN_LIFT[one.id] ?? 0) }));
 };
@@ -165,12 +171,7 @@ for (const lang of ['vi', 'en'] as const)
     ] as const;
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      // Every standing place on the village bank at the tablet size; a spread of them at
-      // the other sizes, where the same signs are squeezed into less room.
-      // The middle of every region at the tablet size, with a few places off to the side
-      // of some of them; a spread of places at the other sizes, where the same signs are
-      // squeezed into less room. The market and the middle of the Look islet, where the
-      // covering was seen, are among them at every size.
+      // Every region's middle at the tablet size; a spread of places at the other sizes.
       const centres = allRegions().map(({ center: [x, z] }): [number, number] => [x, z]);
       const spots: [number, number][] =
         width === 1194

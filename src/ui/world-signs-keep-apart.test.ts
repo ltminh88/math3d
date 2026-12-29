@@ -152,4 +152,35 @@ describe('signs keep apart', () => {
     expect(over.box.y + dy).toBeGreaterThanOrEqual(60);
     expect(parted(under.box, over.box, dy)).toBe(true);
   });
+
+  it('keeps its way while the other way is only a little nearer, and changes when it is much nearer', () => {
+    const keep = createSignKeeper();
+    const first = sign('first', 100, 100);
+    const walk = (y: number, frames: number): number => {
+      let dy = 0;
+      for (let i = 0; i < frames; i++)
+        dy = dyOf(keep([first, sign('second', 120, y)], [], VIEW), 'second');
+      return dy;
+    };
+    expect(walk(118, 1)).toBe(38);
+    // Up is 4 px nearer than down now: it stays below. 24 px nearer: it goes up.
+    expect(walk(98, 30)).toBe(58);
+    expect(walk(88, 40)).toBe(-44);
+  });
+
+  it('a sign never steps out of the window, at the top or at the bottom', () => {
+    const top = createSignKeeper()([sign('first', 100, 30), sign('second', 110, 20)], [], VIEW);
+    expect(dyOf(top, 'second')).toBe(66);
+    const low = createSignKeeper()([sign('first', 100, 760), sign('second', 110, 770)], [], VIEW);
+    expect(dyOf(low, 'second')).toBe(-66);
+  });
+
+  it('a sign that shows again after hiding stands in its place at once', () => {
+    const keep = createSignKeeper();
+    const heap = [0, 5, 10, 15, 20].map((by, i) => sign('abcde'[i] as string, 100 + by, 100 + by));
+    const packed = keep(heap, [], VIEW);
+    expect([packed.get('d')?.hidden, packed.get('e')?.hidden]).toEqual([true, true]);
+    const thinned = keep([heap[0], heap[3], heap[4]] as SignBox[], [], VIEW);
+    expect([dyOf(thinned, 'd'), dyOf(thinned, 'e')]).toEqual([41, -76]);
+  });
 });
