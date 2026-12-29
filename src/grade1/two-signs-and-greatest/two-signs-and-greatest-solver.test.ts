@@ -52,6 +52,11 @@ describe('two signs, solved from the question', () => {
         expect(middle).toBeGreaterThanOrEqual(0);
         expect(middle).toBeLessThanOrEqual(10);
         if (tier === 1) expect(p.second).toBe(p.first);
+        if (item.story.key === 'twoSignsCompare') expect(Number(p.d)).not.toBe(0);
+        const hintText = (item.hints?.[0] ?? []).map((h) => renderGrade1Prompt(h)).join(' ');
+        expect(hintText).toContain(`${a} ${String(p.first)} ${b}`);
+        expect(hintText.length).toBeLessThanOrEqual(79 * 2);
+        if (item.story.key === 'twoSignsMissing') expect(hintText).not.toContain('số cuối');
         if (tier === 2) expect(p.second).not.toBe(p.first);
         const step = item.steps[0];
         if (item.story.key === 'twoSignsCompare') {
@@ -78,11 +83,11 @@ describe('two signs, solved from the question', () => {
         const share = count / DRAWS;
         if (['more', 'less', 'same'].includes(answer)) {
           // Of the comparison questions (about half of tier 3).
-          expect(share * 2, `tier ${tier} sign ${answer}`).toBeGreaterThanOrEqual(0.2);
-          expect(share * 2, `tier ${tier} sign ${answer}`).toBeLessThanOrEqual(0.5);
+          expect(share * 2, `tier ${tier} sign ${answer}`).toBeGreaterThanOrEqual(0.25);
+          expect(share * 2, `tier ${tier} sign ${answer}`).toBeLessThanOrEqual(0.45);
         } else expect(share, `tier ${tier} answer ${answer}`).toBeLessThanOrEqual(0.25);
       }
-      expect(rare / DRAWS, `tier ${tier} rare`).toBeLessThanOrEqual(0.2);
+      expect(rare / DRAWS, `tier ${tier} rare`).toBeLessThanOrEqual(1 / 8);
     }
   });
 });

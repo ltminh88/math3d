@@ -56,18 +56,27 @@ export const twoSigns: Grade1Generator = (rng, tier) => {
     const wanted = randInt(rng, 0, 2);
     const d =
       wanted === 0
-        ? randInt(rng, 0, Math.max(0, answer - 1))
+        ? randInt(rng, 1, Math.max(1, answer - 1))
         : wanted === 2
           ? answer
           : randInt(rng, Math.min(10, answer + 1), 10);
-    if ((wanted === 0 && answer === 0) || (wanted === 1 && answer === 10)) {
+    if (
+      (wanted === 0 && answer < 2) ||
+      (wanted === 2 && answer === 0) ||
+      (wanted === 1 && answer === 10)
+    ) {
       // No room on that side: fall back to the missing-number form below.
     } else
       return {
         ...base,
         story: { key: 'twoSignsCompare', params: { a, first, b, second, c, d } } as PromptRef,
         steps: [{ kind: 'choice', prompt: NO_PROMPT, options: signOptions(answer, d) }],
-        hints: [[{ key: 'lookCompareLeft' }, { key: 'planCompareLeft' }]],
+        hints: [
+          [
+            { key: 'lookCompareLeft', params: { a, first, b } },
+            { key: 'planCompareLeft', params: { c, d } },
+          ],
+        ],
       };
   }
   if (tier === 3)
@@ -75,12 +84,22 @@ export const twoSigns: Grade1Generator = (rng, tier) => {
       ...base,
       story: { key: 'twoSignsMissing', params: { a, first, b, second, d: answer } } as PromptRef,
       steps: [{ kind: 'number', prompt: NO_PROMPT, answer: c }],
-      hints: [[{ key: 'lookFirstTwo' }, { key: 'planLeftToRight' }]],
+      hints: [
+        [
+          { key: 'lookFirstTwo', params: { a, first, b } },
+          { key: second === '+' ? 'planMissingAdd' : 'planMissingTake', params: { d: answer } },
+        ],
+      ],
     };
   return {
     ...base,
     story: { key: 'twoSigns', params: { a, first, b, second, c } } as PromptRef,
     steps: [{ kind: 'number', prompt: NO_PROMPT, answer }],
-    hints: [[{ key: 'lookFirstTwo' }, { key: 'planLeftToRight' }]],
+    hints: [
+      [
+        { key: 'lookFirstTwo', params: { a, first, b } },
+        { key: 'planLeftToRight', params: { c } },
+      ],
+    ],
   };
 };

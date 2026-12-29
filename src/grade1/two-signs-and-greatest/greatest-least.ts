@@ -88,12 +88,23 @@ export const greatestLeast: Grade1Generator = (rng, tier) => {
     return {
       skillId: 'g1-greatest-least',
       tier,
-      story: { key: greatest ? 'whichSumGreatest' : 'whichSumLeast' },
+      story: {
+        key: greatest ? 'whichSumGreatest' : 'whichSumLeast',
+        params: {
+          choices: [...choices]
+            .map((s) => `${s.a}${s.sign}${s.b}`)
+            .sort()
+            .join(','),
+        },
+      },
       steps: [{ kind: 'choice', prompt: NO_PROMPT, options }],
       work: [],
       hints: [[{ key: 'lookEachSum' }, { key: 'planCompareResults' }]],
-      rare: winner.value === 0,
-      numbers: choices.map((s) => `${s.a}${s.sign}${s.b}`).join(','),
+      rare: choices.some((s) => s.value === 0),
+      numbers: [...choices]
+        .map((s) => `${s.a}${s.sign}${s.b}`)
+        .sort()
+        .join(','),
     };
   }
   const values = numbers(rng, tier);
@@ -101,7 +112,10 @@ export const greatestLeast: Grade1Generator = (rng, tier) => {
   return {
     skillId: 'g1-greatest-least',
     tier,
-    story: { key: greatest ? 'whichGreatest' : 'whichLeast' },
+    story: {
+      key: greatest ? 'whichGreatest' : 'whichLeast',
+      params: { choices: [...values].sort((x, y) => x - y).join(',') },
+    },
     steps: [
       {
         kind: 'choice',
@@ -117,7 +131,7 @@ export const greatestLeast: Grade1Generator = (rng, tier) => {
     hints: [
       [{ key: 'lookEachNumber' }, { key: greatest ? 'planCountToTen' : 'planCountFromZero' }],
     ],
-    rare: answer === 0,
-    numbers: values.join(','),
+    rare: values.includes(0),
+    numbers: [...values].sort((x, y) => x - y).join(','),
   };
 };
