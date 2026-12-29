@@ -20,6 +20,7 @@ import {
   wordOption,
 } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
+import { matchWordPicture } from './viet-match-form';
 import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { fixSpelling } from './viet-spelling-form';
 import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
@@ -143,6 +144,7 @@ function kindsFor(stage: number, tier: SkillTier, voice: boolean): Generator[] {
   if (tier === 1) {
     if (stage === 4) return [wordPicture, trueFalse];
     const kinds = [pictureWord, wordPicture];
+    if (stage === 2) kinds.push(matchWordPicture);
     if (stage === 2 && voice) kinds.push(listenPicture);
     return kinds;
   }

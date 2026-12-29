@@ -38,7 +38,7 @@ export function nearWords(a: string, b: string): boolean {
 
 /** Two different words read aloud the same somewhere in the country: first sounds from one
  * same-sound group, rhymes y and i read the same, and hỏi and ngã one tone in the south. */
-function soundAlike(a: string, b: string): boolean {
+export function soundAlike(a: string, b: string): boolean {
   if (a === b) return false;
   const left = a.split(' ');
   const right = b.split(' ');
@@ -73,7 +73,7 @@ export function isNameOfPicture(joined: string, target: VietWord): boolean {
 
 /** One name lies whole inside another, syllable by syllable: ô in ô tô, bay in máy bay.
  * Sharing letters is not enough — ba is no syllable of bàn. */
-function liesInside(one: string, other: string): boolean {
+export function liesInside(one: string, other: string): boolean {
   if (!other.includes(' ')) return false;
   const inside = one.split(' ');
   const whole = other.split(' ');

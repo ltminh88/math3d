@@ -49,6 +49,8 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_PICTURE, 'Đọc từ trên thẻ, rồi nhìn lại tranh nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'match':
+      return ['Đọc từng tiếng, tìm tranh của nó nhé!', LOOK_PICTURE];
   }
 }
 
@@ -65,8 +67,8 @@ describe('stages 1 to 4 generators', () => {
         expect(item.hints).toHaveLength(1);
         expect(item.hints[0]).toHaveLength(2);
         expect(item.hints[0]?.map((hint) => renderVietPrompt(hint))).toEqual(expectedHints(item));
-        // Listening shows its pictures as buttons, so its hints may name them.
-        if (!item.scene && item.kind !== 'listen-picture')
+        // Listening and matching show their pictures as buttons, so hints may name them.
+        if (!item.scene && item.kind !== 'listen-picture' && item.kind !== 'match')
           for (const hint of item.hints.flat())
             expect(renderVietPrompt(hint).toLowerCase()).not.toContain('tranh');
         // Nothing empty is asked: every word put into the story stands there, and the

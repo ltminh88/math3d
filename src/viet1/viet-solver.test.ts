@@ -186,7 +186,8 @@ type Form =
   | 'find-rhyme'
   | 'find-tone'
   | 'true-false'
-  | 'order';
+  | 'order'
+  | 'match';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -207,6 +208,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Does this word match the picture?', 'true-false'],
     ['Nhìn tranh, xếp các thẻ thành câu đúng.', 'order'],
     ['Look at the picture and put the cards into the right sentence.', 'order'],
+    ['Nối tiếng với tranh đúng.', 'match'],
+    ['Match each word to its picture.', 'match'],
   ];
   for (const [text, form] of exact)
     if (story === text) return { form, asked: form === 'find-tone' ? 'không dấu' : '' };
@@ -470,6 +473,59 @@ function solve(item: VietItem): Form {
     return form;
   }
 
+  if (step.kind === 'match') {
+    check(form === 'match', `${where}: match step outside the matching form`);
+    const left = step.left.map((card) => renderVietPrompt(card));
+    const right = step.right.map((option) => renderVietPrompt(option.label));
+    check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
+    check(new Set(left).size === 3, `${where}: a word stands twice on the left`);
+    check(new Set(right).size === 3, `${where}: a picture stands twice on the right`);
+    for (const word of left) checkShownClean(word, where);
+    // A card lies whole inside a name, syllable by syllable, or holds one.
+    const inside = (one: string, other: string): boolean => {
+      const part = one.split(' ');
+      const whole = other.split(' ');
+      return (
+        part.length < whole.length &&
+        whole.some(
+          (_, at) =>
+            at + part.length <= whole.length &&
+            part.every((syllable, i) => whole[at + i] === syllable),
+        )
+      );
+    };
+    const fits = (word: string, names: ReadonlySet<string>): boolean =>
+      [...names].some(
+        (name) =>
+          name === word || soundAlike(name, word) || inside(word, name) || inside(name, word),
+      );
+    const nearPair = left.some((word, at) =>
+      left.some((other, i) => {
+        if (i <= at) return false;
+        const one = splitByHand(word);
+        const two = splitByHand(other);
+        return Boolean(one && two && (one.initial === two.initial || one.rhyme === two.rhyme));
+      }),
+    );
+    check(nearPair, `${where}: no two words on the left are near (${left.join(' / ')})`);
+    left.forEach((word, at) => {
+      const picture = right[step.pairs[at] as number] as string;
+      const names = namesOf(picture);
+      check(names.size > 0, `${where}: picture ${picture} names nothing in the table`);
+      check(
+        names.has(word),
+        `${where}: ${word} does not name ${picture} (${[...names].join('/')})`,
+      );
+      for (const other of left)
+        if (other !== word) check(!fits(other, names), `${where}: ${other} also fits ${picture}`);
+    });
+    check(
+      JSON.stringify([...step.pairs].sort((a, b) => a - b)) === '[0,1,2]',
+      `${where}: pairs are not one picture each`,
+    );
+    return form;
+  }
+
   check(false, `${where}: step kind ${step.kind} the solver cannot play`);
   return form;
 }
@@ -487,7 +543,7 @@ describe('solving every Vietnamese question from what the child sees', () => {
       for (const item of drawn) forms.add(solve(item));
     }
     setLanguage('vi');
-    expect(forms.size).toBe(13);
+    expect(forms.size).toBe(14);
   });
 
   it('blocked by sound, by the hand table of syllables already named', () => {
