@@ -54,7 +54,7 @@ export const EXPRESSION_HINT_STRINGS = {
     planPickJoinShare: 'Put the two amounts together first, then share them equally.',
     lookJoinShare: 'They are put together before sharing, so add first and divide after.',
     planJoinShare: 'Add the two amounts first, then share that total equally.',
-    lookSignBySize: 'A result bigger than the first number: try + or ×. Smaller: try − or :.',
+    lookSignBySize: 'A result bigger than the first number: try + or ×. Smaller: try − or ÷.',
     planTrySigns: 'Put each sign in place of the ? and see which one gives the right result.',
     lookSignStory: 'Read the story again: is it adding, taking away, times as many or sharing?',
     lookTwoSigns: 'Remember: × and ÷ come first, + and − come after, wherever they stand.',
