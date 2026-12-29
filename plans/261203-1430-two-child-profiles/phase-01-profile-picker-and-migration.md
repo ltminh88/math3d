@@ -10,15 +10,15 @@
 ## Overview
 - Priority: P1 · Status: done (#152, #154) · Owner: reviewer · Effort: 1.5d
 - Thêm trường `learner: 'grade3' | 'grade1'` vào `Profile`; tạo đúng 2 hồ sơ cố định
-  (Minh Vũ / Linh My); màn chọn hồ sơ trước menu; đổi hồ sơ = đổi `META_ACTIVE_PROFILE` rồi nạp lại.
+  (người chơi lớp 3 / người chơi lớp 1); màn chọn hồ sơ trước menu; đổi hồ sơ = đổi `META_ACTIVE_PROFILE` rồi nạp lại.
 
 ## Key insights
 - CSDL đã khoá theo `profileId` (wallet, fact stats, level progress) → không cần đổi cấu trúc store.
 - `active-profile-guard` đã chặn tab cũ ghi vào hồ sơ vừa bị đổi.
-- Hồ sơ đầu tiên hiện là `kind: 'guest'` → nâng lên `child`, `nickname: 'Minh Vũ'`, `learner: 'grade3'`.
+- Hồ sơ đầu tiên hiện là `kind: 'guest'` → nâng lên `child`, `nickname: 'Anh Thử'`, `learner: 'grade3'`.
 
 ## Requirements
-- Mở game: nếu chưa có 2 hồ sơ → chuyển dữ liệu (hồ sơ đang có = Minh Vũ) và tạo Linh My trống
+- Mở game: nếu chưa có 2 hồ sơ → chuyển dữ liệu (hồ sơ đang có = người chơi lớp 3) và tạo người chơi lớp 1 trống
   (`learner: 'grade1'`, `avatarId: 'girl'`, ví 0).
 - Màn "Ai đang chơi?": 2 thẻ to (tên + mặt nhân vật), chạm được trên iPad; nhớ lần chọn cuối
   nhưng luôn hiện màn chọn khi mở game; nút "Đổi người chơi" trong cài đặt.
@@ -37,11 +37,11 @@
 - Create: `src/store/profile-roster.ts`, `src/ui/profile-picker.ts`, `profile-picker-strings.ts` (+ tests)
 
 ## Implementation steps
-1. Test đỏ: dữ liệu cũ (fixture) → 2 hồ sơ, ví/fact/level của hồ sơ cũ thuộc Minh Vũ, Linh My trống.
+1. Test đỏ: dữ liệu cũ (fixture) → 2 hồ sơ, ví/fact/level của hồ sơ cũ thuộc người chơi lớp 3, người chơi lớp 1 trống.
 2. `ensureTwoProfiles` + `switchActiveProfile` (idempotent, an toàn khi 2 tab cùng mở).
 3. Mã lưu có `learner`; test nhập mã m3d2–m3d6 cũ và mã mới.
-4. Màn chọn + nút đổi người chơi; e2e desktop + tablet-portrait: chọn Linh My → ví 0; quay lại
-   Minh Vũ → ví cũ còn nguyên.
+4. Màn chọn + nút đổi người chơi; e2e desktop + tablet-portrait: chọn người chơi lớp 1 → ví 0; quay lại
+   người chơi lớp 3 → ví cũ còn nguyên.
 5. Chụp lại parity (màn đầu đổi).
 
 ## Todo
@@ -52,8 +52,8 @@
 - [ ] e2e 2 hồ sơ tách bạch, parity
 
 ## Success criteria
-- Mở bản mới trên iPad đang có tiến độ: chọn Minh Vũ thấy đúng xu/XP/sticker cũ.
-- Linh My chơi không làm thay đổi bất kỳ số liệu nào của Minh Vũ (test + e2e).
+- Mở bản mới trên iPad đang có tiến độ: chọn người chơi lớp 3 thấy đúng xu/XP/sticker cũ.
+- người chơi lớp 1 chơi không làm thay đổi bất kỳ số liệu nào của người chơi lớp 3 (test + e2e).
 
 ## Risk assessment
 - Mất dữ liệu khi chuyển → chuyển trong 1 transaction, không xoá gì, có test fixture thật.

@@ -83,5 +83,5 @@ english-kind-traits.reward → questionReward / level-run-tally
 - Khung câu không đọc nickname, câu bé ghép không gửi đi đâu.
 
 ## Next steps
-- Đã hoãn có chủ đích: `color-by-text` và `place-sticker`. Xem lại sau buổi thử 20 phút với Minh Vũ.
+- Đã hoãn có chủ đích: `color-by-text` và `place-sticker`. Xem lại sau buổi thử 20 phút với người chơi lớp 3.
   Mỗi kind ước khoảng 2–3 ngày.

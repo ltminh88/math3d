@@ -17,12 +17,12 @@ Ngày 2026-12-06. Chỉ khảo sát, không sửa mã. Số liệu đo trên nh�
 
 | Khu vực | Ai chơi | Số chặng / bài | Số dạng | Kho gốc (thứ phải viết tay) | Kiểu |
 |---|---|---|---|---|---|
-| Toán lớp 3 | Minh Vũ | 81 bài SGK, 10 khu trong thế giới 3D | 161 dạng + 116 phép tính bảng nhân chia | 333 khung lời, 20 tên bạn nhỏ, 16 đồ vật dùng chung | Máy sinh từ khuôn |
-| LOOK | Minh Vũ | 52 chặng, 404 vòng cho một lượt đi hết | 46 kỹ năng, 9 dạng | 264 từ, 150 câu mẫu, 12 bài đọc (24 câu hỏi), 56 mục ngữ âm | Kho viết tay, máy xáo |
-| Vở bài tập LOOK (`look-wb`) | Minh Vũ | 21 chặng đã viết, **mới mở 3** (Starter, U1, U2) | 6 kỹ năng riêng + mượn của LOOK, 10 dạng | 62 câu nối, 41 câu ghép, 10 truyện tranh (33 bước), 49 từ đánh vần, 44 đồ vật đúng/sai, 94 từ tìm chữ | Kho viết tay, máy xáo |
-| CEC (đảo chữ cái) | **Linh My**; Minh Vũ chơi được nhưng thưởng một nửa | 49 chặng, 474 vòng | 52 kỹ năng, 8 dạng | 235 từ theo chữ cái, 194 từ theo chủ đề, 42 câu mẫu, 102 câu theo chữ, 12 câu ôn | Kho viết tay, máy xáo |
+| Toán lớp 3 | người chơi lớp 3 | 81 bài SGK, 10 khu trong thế giới 3D | 161 dạng + 116 phép tính bảng nhân chia | 333 khung lời, 20 tên bạn nhỏ, 16 đồ vật dùng chung | Máy sinh từ khuôn |
+| LOOK | người chơi lớp 3 | 52 chặng, 404 vòng cho một lượt đi hết | 46 kỹ năng, 9 dạng | 264 từ, 150 câu mẫu, 12 bài đọc (24 câu hỏi), 56 mục ngữ âm | Kho viết tay, máy xáo |
+| Vở bài tập LOOK (`look-wb`) | người chơi lớp 3 | 21 chặng đã viết, **mới mở 3** (Starter, U1, U2) | 6 kỹ năng riêng + mượn của LOOK, 10 dạng | 62 câu nối, 41 câu ghép, 10 truyện tranh (33 bước), 49 từ đánh vần, 44 đồ vật đúng/sai, 94 từ tìm chữ | Kho viết tay, máy xáo |
+| CEC (đảo chữ cái) | **người chơi lớp 1**; người chơi lớp 3 chơi được nhưng thưởng một nửa | 49 chặng, 474 vòng | 52 kỹ năng, 8 dạng | 235 từ theo chữ cái, 194 từ theo chủ đề, 42 câu mẫu, 102 câu theo chữ, 12 câu ôn | Kho viết tay, máy xáo |
 
-Linh My chỉ thấy CEC (`src/learning/content-access.ts`: lớp 1 không có toán, không có LOOK). Ba khu vực anh nêu đều là của Minh Vũ. CEC không nằm trong yêu cầu, tôi liệt kê riêng và hỏi lại ở cuối.
+người chơi lớp 1 chỉ thấy CEC (`src/learning/content-access.ts`: lớp 1 không có toán, không có LOOK). Ba khu vực anh nêu đều là của người chơi lớp 3. CEC không nằm trong yêu cầu, tôi liệt kê riêng và hỏi lại ở cuối.
 
 ### 2.2 Toán: 161 dạng theo nhóm
 
@@ -156,7 +156,7 @@ Kịch bản mỗi chặng cố định (8 hoặc 10 vòng, theo nhịp tiết h
 
 ### Cách 3. Sửa cách rút câu tiếng Anh trước, chưa thêm câu
 - **Ý chính.** Cho tiếng Anh cùng luật như toán: không trùng trong một lượt, nhớ các câu gần đây để lượt sau tránh.
-- **Được.** Rẻ nhất, hiệu quả thấy ngay ở 13 chặng "Câu hỏi" và các chặng chữ cái của CEC; không clip, không đụng sách; Linh My cũng được lợi.
+- **Được.** Rẻ nhất, hiệu quả thấy ngay ở 13 chặng "Câu hỏi" và các chặng chữ cái của CEC; không clip, không đụng sách; người chơi lớp 1 cũng được lợi.
 - **Mất.** Không tăng kho. Kho 12 câu cho 8 vòng thì lượt sau vẫn gặp lại, chỉ là không trùng trong cùng một lượt.
 - **Ca khó.** Kho nhỏ hơn số vòng (chặng một chữ cái có 16 câu cho 10 vòng thì ổn; chặng "Câu hỏi" 12 câu cho 8 vòng thì ổn; nếu kho nhỏ hơn số vòng thì phải cho phép lặp câu cũ nhất). Trí nhớ chỉ lưu trên máy, không vào mã lưu, giống toán.
 - **Hợp với mã hiện tại.** Hợp: dùng lại ô `seen` đã có trên từng kỹ năng. Phải giữ kết quả ổn định theo hạt giống cho các bài kiểm thử.
@@ -218,7 +218,7 @@ Tổng khoảng 13–14 ngày. Dừng sau PR 7 (khoảng 8 ngày) là xong phầ
 
 1. Anh có đồng ý đổi thước đo từ "+50% mọi dạng" sang "không trùng trong một lượt, chơi lại 5 lần gặp lại không quá 10%" không? (đồng ý / vẫn muốn +50% đều)
 2. Bé đang kêu lặp ở đâu: chặng hay bài nào cụ thể? Một hai ví dụ thật giúp xếp thứ tự PR chính xác hơn số đo.
-3. CEC của Linh My có tính vào đợt này không? Luật không lặp (PR 2) có lợi cho CEC mà không tốn thêm công; thêm câu cho CEC thì là việc riêng. (chỉ luật không lặp / thêm cả câu / không đụng)
+3. CEC của người chơi lớp 1 có tính vào đợt này không? Luật không lặp (PR 2) có lợi cho CEC mà không tốn thêm công; thêm câu cho CEC thì là việc riêng. (chỉ luật không lặp / thêm cả câu / không đụng)
 4. LOOK: chỉ thêm câu từ những từ sách đã dạy, không thêm từ mới. Anh đồng ý chứ? (đồng ý / muốn thêm từ)
 5. Vở bài tập: thêm câu cho 3 chặng đang mở trước, hay cho cả 21 chặng? Anh định mở các chặng còn lại khi nào?
 6. Gói mật khẩu: trên máy khảo sát không có thư mục `.english-pack/`. Gói hiện có khoảng bao nhiêu câu, và anh có muốn thêm câu vào gói không? (có thì làm PR 3 / không)
@@ -396,7 +396,7 @@ Cột "số câu khác nhau" đo bằng 3 000 lần rút cho mỗi bậc khó 1 
 | `times-more-vs-times` | `src/reasoning/` | T1 B24, B27 | 1240 / 1078 / 1516 | 4 |
 | `expr-choose-sign` | `src/reasoning/` | T1 B42, T2 B78 | 166 / 1277 / rất nhiều | 1 |
 
-### A2. CEC (đảo chữ cái) — sách của Linh My, Minh Vũ cũng chơi được
+### A2. CEC (đảo chữ cái) — sách của người chơi lớp 1, người chơi lớp 3 cũng chơi được
 
 Số câu khác nhau tính theo "đích" của câu (từ, câu, bài đọc). Riêng nối cặp, đúng/sai, tìm chữ là số bảng khác nhau do máy xáo, nên con số lớn không có nghĩa là nhiều nội dung.
 
