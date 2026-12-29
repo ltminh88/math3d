@@ -1,0 +1,58 @@
+// The build card: three rows of cards, one tap in each row, and the syllable they join to
+// standing big above them. The ngang card says không dấu.
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { element, type FakeElement, stubPage } from '../english/home-page-fake-dom';
+
+stubPage();
+afterAll(() => vi.unstubAllGlobals());
+const { renderBuildCard } = await import('./build-syllable-card');
+
+const build = {
+  initial: 'c',
+  rhyme: 'a',
+  tone: 'sac' as const,
+  initials: ['c', 'b', 'đ'],
+  rhymes: ['a', 'o', 'ư'],
+  tones: ['ngang', 'sac', 'huyen'] as const,
+};
+
+describe('the build card', () => {
+  it('joins the three tapped cards and answers once complete', () => {
+    const host = element('host');
+    const answered = vi.fn();
+    renderBuildCard(host as unknown as HTMLElement, build, answered);
+    const cards = host.querySelectorAll('.viet1-build-card');
+    expect(cards.map((card) => card.textContent)).toEqual([
+      'c',
+      'b',
+      'đ',
+      'a',
+      'o',
+      'ư',
+      'không dấu',
+      'sắc',
+      'huyền',
+    ]);
+    const shown = () => host.querySelector('.viet1-build-shown')?.textContent;
+    cards[0]?.click();
+    cards[3]?.click();
+    expect(answered).not.toHaveBeenCalled();
+    cards[7]?.click();
+    expect(shown()).toBe('cá');
+    const check = host.querySelector('.viet1-build-check') as FakeElement;
+    check.click();
+    expect(answered).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it('a wrong joining answers false', () => {
+    const host = element('host');
+    const answered = vi.fn();
+    renderBuildCard(host as unknown as HTMLElement, build, answered);
+    const cards = host.querySelectorAll('.viet1-build-card');
+    cards[1]?.click();
+    cards[3]?.click();
+    cards[7]?.click();
+    (host.querySelector('.viet1-build-check') as FakeElement).click();
+    expect(answered).toHaveBeenCalledExactlyOnceWith(false);
+  });
+});

@@ -1,0 +1,64 @@
+/* The build card: the joined syllable big on top, three rows of cards under it, each card a
+   finger tall. Rows wrap instead of shrinking, so a narrow phone keeps readable letters. */
+.viet1-build {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 16px;
+}
+.viet1-build-shown {
+  min-height: 72px;
+  font-family: var(--font-display, inherit);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.viet1-build-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.viet1-build-card {
+  min-width: 64px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 1px solid #d6dfc7;
+  border-radius: 16px;
+  background: #edf0e0;
+  font-family: var(--font-display, inherit);
+  font-size: 24px;
+  font-weight: 800;
+}
+.viet1-build-card[aria-pressed="true"] {
+  border-color: var(--ink, #223);
+  background: var(--ink, #223);
+  color: #fffbeb;
+}
+.viet1-build-check {
+  min-width: 140px;
+  min-height: 56px;
+  border: 1px solid #d6dfc7;
+  border-radius: 16px;
+  background: #fffbeb;
+  font-family: var(--font-display, inherit);
+  font-size: 20px;
+  font-weight: 800;
+}
+.viet1-build-check:disabled {
+  opacity: 0.45;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .viet1-build {
+    gap: 8px;
+    padding: 10px;
+  }
+  .viet1-build-shown {
+    min-height: 48px;
+    font-size: 40px;
+  }
+  .viet1-build-card,
+  .viet1-build-check {
+    min-height: 48px;
+  }
+}

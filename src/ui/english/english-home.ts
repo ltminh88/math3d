@@ -29,9 +29,10 @@ let unsubscribe: (() => void) | undefined;
 /** The tab last pressed. The page opens on English; a run comes back to the tab it left from. */
 let subject: HomeSubject = 'english';
 /** Expanded blocks by first stage; unset means the current block (open on load). */
-const expandedBlocksOf = {
-  english: new Map<number, boolean>(),
-  maths: new Map<number, boolean>(),
+const expandedBlocksOf: Record<HomeSubject, Map<number, boolean>> = {
+  english: new Map(),
+  maths: new Map(),
+  vietnamese: new Map(),
 };
 
 function renderHome(section: HTMLElement): void {

@@ -128,3 +128,18 @@
     --tab: 48px;
   }
 }
+
+/* Three subjects: the greeting keeps its line and the tabs share a row of their own, so no
+   title is squeezed into a column and every tab stays a finger tall. */
+.english-home[data-subjects="3"] .home-subject-bar {
+  grid-template-columns: 1fr;
+}
+.english-home[data-subjects="3"] .home-subject-tabs {
+  grid-area: auto;
+  order: 3;
+}
+.english-home[data-subjects="3"] .home-subject-tab {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
