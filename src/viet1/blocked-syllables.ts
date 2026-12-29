@@ -65,6 +65,13 @@ export const BLOCKED_SYLLABLES: ReadonlySet<string> = new Set([
   'cụt',
   'mù',
   'đui',
+  // Frightening words.
+  'chết',
+  'giết',
+  'mộ',
+  'ma',
+  'quỷ',
+  'tù',
   // Slurs.
   'mọi',
   'mán',

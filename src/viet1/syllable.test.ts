@@ -1,9 +1,11 @@
 // Splitting one Vietnamese syllable into its first sound, its rhyme and its tone, with every
 // exception of the plan named on its own: gi and qu keep part of the rhyme, k/gh/ngh stand only
 // before e, ê, i, and a syllable ending in c, ch, p or t carries only sắc or nặng.
+
 import { describe, expect, it } from 'vitest';
-import { learnedBy } from './learning-order';
-import { isSoundSyllable, splitSyllable } from './syllable';
+import { isBlockedSyllable } from './blocked-syllables';
+import { learnedBy, STAGE_SOUNDS } from './learning-order';
+import { isSoundSyllable, joinSyllable, soundTriple, splitSyllable, TONE_NAMES } from './syllable';
 
 const parts = (word: string) => {
   const split = splitSyllable(word);
@@ -83,9 +85,6 @@ describe('the order sounds are learned in', () => {
   });
 });
 
-import { STAGE_SOUNDS } from './learning-order';
-import { joinSyllable, soundTriple, TONE_NAMES } from './syllable';
-
 describe('the eight fixes', () => {
   it('quý, quỳ, quỹ are qu + y', () => {
     expect(parts('quý')).toEqual(['qu', 'y', 'sac']);
@@ -129,8 +128,6 @@ describe('the eight fixes', () => {
   });
   it('the ngang card says không dấu', () => expect(TONE_NAMES.ngang).toBe('không dấu'));
 });
-
-import { isBlockedSyllable } from './blocked-syllables';
 
 // Hand-written answer table: word, first sound, rhyme, tone. Joining the three parts must
 // write the word exactly, and splitting must give the same three parts back.
