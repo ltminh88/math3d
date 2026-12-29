@@ -1,0 +1,33 @@
+# Tiếng Việt lớp 1 — từng chặng
+
+Thứ tự âm, vần, chủ đề theo Tiếng Việt 1, Kết nối tri thức với cuộc sống (chỉ lấy thứ tự và tên
+bài; mọi từ, câu, đoạn tự viết). Mọi chặng: ít nhất 48 câu bậc 1 + 48 câu bậc 2–3, một lượt
+10 câu không trùng, lượt sau không gặp lại câu lượt trước. Dạng "nghe" chỉ ra khi máy có giọng
+tiếng Việt; thiếu giọng thì thay bằng dạng tranh/chữ cùng bậc, vẫn đủ 96 câu.
+
+| Chặng | Dạng câu | Hình | Cách trả lời | Đáp án nhiễu | Kho cần |
+|---|---|---|---|---|---|
+| 1. Nguyên âm và dấu thanh (Bài 1–14: a b c e ê o ô d đ ơ i k h l u ư ch kh; huyền sắc hỏi nặng ngã) | Tìm chữ theo tranh; ghép tiếng một nguyên âm; chọn dấu thanh | Tranh tên một tiếng (cá, gà, ghế, khỉ) | Chọn thẻ; ghép âm đầu + vần + dấu | b/d, p/q; thiếu dấu, sai dấu hỏi/ngã chỉ hỏi bằng chữ | 60 tiếng, 24 tranh |
+| 2. Âm ghép đầu (Bài 16–19: m n g gi gh nh ng ngh) | Nối tiếng–tranh; điền âm đầu thiếu; nghe chọn tranh | Tranh nhà, ghế, ngô, gà | Nối; chọn thẻ; nghe chọn | g/gh, ng/ngh sai luật viết; gi/d chỉ hỏi bằng chữ có tranh | 64 tiếng, 28 tranh |
+| 3. Âm cuối của bảng chữ (Bài 21–29: r s t tr th ia ua ưa ph qu v x y; chính tả c/k g/gh ng/ngh) | Sửa tiếng sai chính tả; ghép tiếng ia/ua/ưa; tìm tiếng chứa âm cho sẵn | Tranh mùa, mưa, thìa, quạt | Chọn thẻ; ghép ba thẻ | c/k, g/gh, ng/ngh sai luật; tr/ch, s/x, r/d/gi chỉ hỏi bằng chữ | 72 tiếng, 28 tranh |
+| 4. Ôn âm và tiếng (Bài 30) | Đọc tiếng chọn tranh; xếp thẻ thành từ hai tiếng; đúng/sai theo tranh | Tranh hai tiếng đã học đủ âm | Chọn thẻ; xếp thẻ; đúng/sai | Đổi một âm đầu hoặc một dấu; từ có thật nhưng sai tranh | 80 tiếng, 40 từ, 32 tranh |
+| 5. Vần -n/-m (Bài 31–37: an ăn ân on ôn ơn en ên in un am ăm âm om ôm ơm em êm im um) | Tìm tiếng chứa vần; điền vần thiếu; nghe chọn tiếng | Tranh bàn, cơm, chim, đèn | Chọn thẻ; ghép ba thẻ | an/ang/anh, am/ăm/âm, en/ên; n/ng cuối chỉ hỏi bằng chữ | 80 tiếng, 32 tranh |
+| 6. Vần -i/-y/-o/-u (Bài 38–44: ai ay ây oi ôi ơi ui ưi ao eo au âu êu iu ưu) | Nối vần–tranh; chọn tiếng đúng tranh; xếp từ hai tiếng | Tranh tai, mèo, chuối, diều | Nối; chọn thẻ; xếp thẻ | ai/ay/ây, ao/au/âu, oi/ôi/ơi; thiếu dấu | 80 tiếng, 36 tranh |
+| 7. Vần -c/-t/-p (Bài 46–56: ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up) | Điền tiếng cuối thiếu; sửa tiếng sai; nghe chọn tranh (không hỏi c/t cuối bằng tai) | Tranh sách, hộp, vịt, tháp | Chọn thẻ; ghép ba thẻ | c/t/p cuối viết sai; at/ăt/ât, oc/ôc/uc | 88 tiếng, 32 tranh |
+| 8. Vần -nh/-ch/-ng (Bài 57–61: anh ênh inh ach êch ich ang ăng âng ong ông ung ưng) | Tìm tiếng chứa vần; đọc từ chọn tranh; đúng/sai | Tranh bánh, sách, bóng, trứng | Chọn thẻ; đúng/sai | an/ang/anh, ach/ich/êch, ong/ông/ung; n/ng, c/t cuối chỉ hỏi bằng chữ | 72 tiếng, 32 tranh |
+| 9. Vần iê/yê (Bài 62–64: iêc iên iêp iêng iêm yên iêt iêu yêu) | Ghép tiếng iê/yê; điền tiếng thiếu trong câu ngắn; nối câu–tranh | Tranh biển, tiền, diều, yêu thương tự vẽ | Ghép ba thẻ; chọn thẻ; nối | iê/yê/ia lẫn nhau; yên/iên viết sai; thiếu dấu | 64 tiếng, 24 câu ngắn, 24 tranh |
+| 10. Vần uô/ươ (Bài 66–73: uôi uôm uôc uôt uôn uông ươi ươu ươc ươt ươm ươp ươn ương) | Đọc từ chọn tranh; xếp thẻ thành câu 3–4 tiếng; nghe chọn câu đúng tranh | Tranh chuối, trường, vườn, bướm | Chọn thẻ; xếp thẻ; nghe chọn | uô/ươ/ua/ưa lẫn nhau; uôn/uông, ươn/ương | 64 tiếng, 32 câu ngắn, 28 tranh |
+| 11. Vần có âm đệm (Bài 74–79: oa oe oan oăn oat oăt oai uê uy uân uât uyên uyêt) | Tìm tiếng chứa vần; điền vần thiếu; sửa câu sai một tiếng | Tranh hoa, xoài, thuyền, tuyết (vẽ thêm) | Chọn thẻ; ghép ba thẻ | oa/oe, uê/uy, uân/uât, uyên/uyêt; bỏ âm đệm | 64 tiếng, 24 câu ngắn, 24 tranh |
+| 12. Ôn vần và vần khó (Bài 80–83; vần khó tập hai: oac oăc oam oăm uơ oach oăng — chưa kiểm đủ) | Trộn mọi vần: tìm tiếng, ghép tiếng, đọc câu ngắn chọn tranh | Tranh áo khoác, hoàng hôn tự vẽ | Chọn thẻ; ghép ba thẻ; nối | Cặp vần gần nhất của từng câu; vần khó viết thiếu âm đệm | 96 tiếng, 40 câu ngắn, 24 tranh |
+| 13. Tôi và các bạn (tập hai, chủ đề 1) | Đọc câu 3–5 tiếng chọn tranh; sắp xếp từ thành câu; điền tiếng thiếu | Cảnh bạn bè, lớp học tự vẽ | Chọn thẻ; xếp thẻ | Câu đúng chữ nhưng sai tranh; đổi chủ ngữ/vị ngữ | 48 câu, 24 tranh cảnh |
+| 14. Mái ấm gia đình (chủ đề 2) | Đọc câu chọn tranh; đúng/sai theo câu; nghe câu chọn tranh | Cảnh gia đình, bữa cơm tự vẽ | Chọn thẻ; đúng/sai; nghe chọn | Sai người trong câu; sai việc; thiếu dấu làm đổi nghĩa | 48 câu, 24 tranh cảnh |
+| 15. Mái trường mến yêu (chủ đề 3) | Sắp xếp từ thành câu; điền tiếng thiếu; nối hai nửa câu | Cảnh trường, sân chơi tự vẽ | Xếp thẻ; chọn thẻ; nối | Nửa câu ghép sai; từ cùng chủ đề trường nhưng sai câu | 48 câu, 24 tranh cảnh |
+| 16. Điều em cần biết (chủ đề 4) | Đọc câu chọn việc đúng; đúng/sai; chọn câu hợp tranh | Cảnh rửa tay, đèn giao thông tự vẽ | Chọn thẻ; đúng/sai | Việc nguy hiểm hoặc sai thứ tự; câu phủ định đọc sót "không" | 48 câu, 24 tranh cảnh |
+| 17. Bài học từ cuộc sống (chủ đề 5) | Đọc truyện 2 câu, chọn ý đúng; sắp xếp 3 thẻ việc theo thứ tự | Cảnh con vật tự vẽ, không chép truyện sách | Chọn thẻ; xếp thẻ | Ý đúng một nửa; thứ tự việc đảo | 40 truyện ngắn, 24 tranh cảnh |
+| 18. Thiên nhiên kì thú (chủ đề 6) | Đọc câu dài chọn tranh; điền tiếng thiếu; tìm tiếng chứa vần khó trong câu | Cảnh biển, rừng, cầu vồng tự vẽ | Chọn thẻ; ghép ba thẻ | Sai màu/số lượng trong tranh; vần gần nhau | 48 câu, 24 tranh cảnh |
+| 19. Thế giới trong mắt em (chủ đề 7) | Đọc đoạn 2 câu trả lời câu hỏi; đúng/sai theo đoạn | Cảnh nắng, mưa, hoa tự vẽ | Chọn thẻ; đúng/sai | Chi tiết có trong đoạn nhưng không phải đáp án; suy diễn quá xa | 40 đoạn, 24 tranh cảnh |
+| 20. Đất nước và con người (chủ đề 8) | Đọc câu/đoạn chọn tranh; nối nghề–nơi làm việc; sắp xếp câu | Cảnh ruộng, biển, nghề tự vẽ | Chọn thẻ; nối; xếp thẻ | Nghề/nơi ghép sai; tên riêng viết thiếu dấu hoa | 48 câu, 24 tranh cảnh |
+| 21. Đọc đoạn: nhà và trường | Đoạn 3 câu, 2 câu hỏi nối tiếp; tìm tiếng theo yêu cầu trong đoạn | Một tranh cảnh cho cả đoạn | Chọn thẻ | Đáp án của câu hỏi kia; chi tiết ngoài đoạn | 32 đoạn, 16 tranh cảnh |
+| 22. Đọc đoạn: thiên nhiên và đất nước | Đoạn 3–4 câu, chọn ý chính; đúng/sai; điền tiếng thiếu trong đoạn | Một tranh cảnh cho cả đoạn | Chọn thẻ; đúng/sai | Ý phụ làm ý chính; sai số lượng/thời gian trong đoạn | 32 đoạn, 16 tranh cảnh |
+| 23. Đọc hiểu và kể lại bằng thẻ | Xếp 4 thẻ việc của đoạn theo thứ tự; chọn câu kết hợp lí | Tranh cảnh theo đoạn | Xếp thẻ; chọn thẻ | Thứ tự đảo hai việc giữa; câu kết trái đoạn | 32 đoạn, 16 tranh cảnh |
+| 24. Ôn tập và đánh giá (chủ đề 9) | Trộn mọi dạng: tiếng, từ, câu, đoạn ngắn; không dạng mới | Tranh đã dùng, không tranh mới | Mọi cách trả lời đã học | Nhiễu của từng dạng gốc | 96 câu trộn từ kho chặng 1–23, không kho mới |
