@@ -4,7 +4,6 @@
 // never repeats within one day; on a focus day (Phase 4A) a focus skill may
 // appear twice (a re-rolled skill is a new question). Due uses calendar days
 // (daily-intervals.ts), not sessions: a box-1 fact seen yesterday is due today.
-import type { ContentAccess } from './content-access';
 import { FLUENCY_ORDER } from './curriculum-tables';
 import { FOCUS_MIN_POOL, focusDayPool, planFocusDay } from './daily-focus-slots';
 import { dailyIntervalDays, dayNumber } from './daily-intervals';
@@ -14,9 +13,21 @@ import {
   isGrade1MathsKey,
   isPlayableEnglishKey,
   isTraceKey,
+  isVietKey,
   keyAllowed,
 } from './daily-key-access';
 import { capLists, capPicked } from './daily-picked-cap';
+import {
+  DAILY_DUE_COUNT,
+  DAILY_ENGLISH_MAX,
+  DAILY_GRADE1_MATHS_MAX,
+  DAILY_LENGTH,
+  DAILY_MASTERED_COUNT,
+  DAILY_TRACE_MAX,
+  DAILY_VIET1_MAX,
+  DAILY_WEAK_COUNT,
+  type PlanDailyInput,
+} from './daily-planner-types';
 import type { FactKey } from './fact-key';
 import { isFocusSkillKey } from './focus-skills';
 import type { FactStat } from './learning-types';
@@ -24,58 +35,21 @@ import { mulberry32, shuffle } from './seeded-rng';
 import { interleaveFacts, spreadEvenly } from './session-planner';
 import { isWorkbookOnlyKey } from './workbook-only-keys';
 
-export const DAILY_UNLOCK_LEVEL = 'field';
-export const DAILY_LENGTH = 15;
-export const DAILY_DUE_COUNT = 9;
-export const DAILY_WEAK_COUNT = 4;
-export const DAILY_MASTERED_COUNT = 2;
-/** English Island (Phase 6): at most 3 English items in one daily run. */
-export const DAILY_ENGLISH_MAX = 3;
-/** Letter tracing (3A): at most 1 trace item in one daily run. */
-export const DAILY_TRACE_MAX = 1;
-/** Grade-1 maths: at most 7 items in one daily run, the rest stays English. */
-export const DAILY_GRADE1_MATHS_MAX = 7;
-
-/** Deterministic seed for (today, profile): the same day replays the same set. */
-export function dailySeed(today: number, profileId: string): number {
-  let hash = 5381;
-  for (let i = 0; i < profileId.length; i++) hash = ((hash * 33) ^ profileId.charCodeAt(i)) >>> 0;
-  return (Math.imul(today, 2654435761) ^ hash) >>> 0;
-}
-
-export interface PlanDailyInput {
-  stats: Readonly<Record<FactKey, FactStat | undefined>>;
-  /** Local day number (daily-intervals.ts dayNumber) the set is planned for. */
-  today: number;
-  /** Seed: same (seed, today, stats) plans the same set, so a replay after an interruption */
-  /** resumes the same items. The caller derives it from (today, profileId). */
-  seed: number;
-  /** English Island (Phase 6): the island gate is open (bridge done). Defaults to */
-  /** locked — no English items unless the caller says the island is open. */
-  islandUnlocked?: boolean;
-  /** Look 1 (two-modes Phase 4): the Look gate is open (bridge done, same as */
-  /** the island gate — Phase 3's Look gate also requires the bridge). Defaults */
-  /** to locked: Look items stay out of daily practice until the Look gate opens, */
-  /** even when the island is already open. */
-  lookUnlocked?: boolean;
-  /** What the child may open (content-access.ts); absent = everything. */
-  access?: ContentAccess;
-  /** The child plays grade-1 maths (grade1-maths-access.ts). Without it no such key is drawn,
-   * whatever `access` says: the other child's stats may have come with a save code. */
-  grade1Maths?: boolean;
-}
-
-export interface LevelStarsView {
-  readonly stars: number;
-}
-
-/** Daily practice opens once the child has cleared stage 1 of the unlock level (field). */
-export function dailyUnlocked(
-  levels: Readonly<Record<string, LevelStarsView | undefined>>,
-  unlockLevel: string = DAILY_UNLOCK_LEVEL,
-): boolean {
-  return (levels[unlockLevel]?.stars ?? 0) >= 1;
-}
+export {
+  DAILY_DUE_COUNT,
+  DAILY_ENGLISH_MAX,
+  DAILY_GRADE1_MATHS_MAX,
+  DAILY_LENGTH,
+  DAILY_MASTERED_COUNT,
+  DAILY_TRACE_MAX,
+  DAILY_UNLOCK_LEVEL,
+  DAILY_VIET1_MAX,
+  DAILY_WEAK_COUNT,
+  dailySeed,
+  dailyUnlocked,
+  type LevelStarsView,
+  type PlanDailyInput,
+} from './daily-planner-types';
 
 const statOf = (
   stats: Readonly<Record<FactKey, FactStat | undefined>>,
@@ -114,6 +88,7 @@ export function pickDailyItems({
   lookUnlocked = false,
   access,
   grade1Maths = false,
+  viet1 = false,
 }: PlanDailyInput): FactKey[] {
   const rng = mulberry32(seed);
   // English books (Phase 6 + two-modes Phase 4): a locked book contributes no
@@ -128,7 +103,7 @@ export function pickDailyItems({
     learnedPool(stats).filter(
       (k) =>
         !isWorkbookOnlyKey(k) &&
-        keyAllowed(k, access, grade1Maths) &&
+        keyAllowed(k, access, grade1Maths, viet1) &&
         bookGateOpen(k, islandUnlocked, lookUnlocked) &&
         isPlayableEnglishKey(k),
     ),
@@ -145,8 +120,10 @@ export function pickDailyItems({
   const notDue = pool
     .filter((k) => !due.includes(k) && !mastered.includes(k))
     .sort((a, b) => weakFirst(statOf(stats, a) as FactStat, statOf(stats, b) as FactStat));
-  // Grade-1 maths past its share of the day: the keys that need it most stay, due ones first.
+  // Grade-1 maths and Vietnamese past their share of the day: the keys that need it most
+  // stay, due ones first. With both caps the rest of the fifteen is English, at least three.
   capLists([due, notDue, mastered], isGrade1MathsKey, DAILY_GRADE1_MATHS_MAX);
+  capLists([due, notDue, mastered], isVietKey, DAILY_VIET1_MAX);
   let picked: FactKey[];
   let spill: FactKey[];
   if (pool.filter(isFocusSkillKey).length >= FOCUS_MIN_POOL) {
@@ -178,7 +155,10 @@ export function pickDailyItems({
   // English-only day, which the cap would cut to 3 items. Trace cap (3A): at most 1 trace
   // item — the pad is a slow, hands-on round. The excess give their slots to the next spill
   // items outside the capped group, in priority order; with no spill left the day is shorter.
-  capPicked(picked, spill, isEnglishKey, access?.math === false ? DAILY_LENGTH : DAILY_ENGLISH_MAX);
+  // The English cap is the grade-3 child's: a grade-1 child (no big-map math, or playing
+  // Vietnamese) lets English fill whatever maths and Vietnamese leave of the day.
+  const englishMax = access?.math === false || viet1 ? DAILY_LENGTH : DAILY_ENGLISH_MAX;
+  capPicked(picked, spill, isEnglishKey, englishMax);
   capPicked(picked, spill, isTraceKey, DAILY_TRACE_MAX);
   return picked.slice(0, DAILY_LENGTH);
 }
