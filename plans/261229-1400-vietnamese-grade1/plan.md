@@ -20,13 +20,15 @@ nhiên kì thú").
 - Người chơi lớp 1 mở môn ở nút môn thứ ba **"Tiếng Việt"** cạnh "Tiếng Anh" và "Toán" trên trang của mình; người
   chơi lớp 3 không thấy nút này. Mở chặng theo luật Toán lớp 1: chặng đầu mỗi khối mở sẵn, một sao ở chặng trước mở
   chặng sau trong khối, chặng đã có sao luôn mở.
-- Một lượt **8 câu** như Toán lớp 1. Sao theo số câu đúng, xu và chơi lại dùng đúng luật sao/xu/ chơi lại của Toán
-  lớp 1, không thêm kinh tế mới. Mốc "nhanh" cho một câu: **4 giây + 1,5 giây cho mỗi tiếng phải đọc** (40
-  tiếng/phút là đầu dưới của tốc độ đọc cuối lớp 1 trong chương trình Ngữ văn 2018;
-  [nguồn](https://ilo.edu.vn/tap-doc-lop-1.htm)).
-- Mã lưu M3D11 không còn chỗ trống: thêm chỗ `viet1` theo mẫu `math1` thành M3D12, chỉ ghi khi có sao Tiếng Việt,
-  mã cũ vẫn đọc được. Phụ huynh xem tiến bộ ở Cài đặt cạnh mục Toán lớp 1. Luyện tập hôm nay tối đa **5/15 câu**
-  Tiếng Việt (Toán lớp 1: 7, tiếng Anh: 3). Bài kiểm cũ phải đổi: liệt kê ở cuối `phase-01`.
+- Một lượt **8 câu** như Toán lớp 1; sao, xu, chơi lại theo luật Toán lớp 1, không thêm kinh tế
+  mới. Thời gian theo hai mốc sẵn có: dưới 8 giây thì lên hộp, dưới 3 giây là "nhanh", cả hai mốc
+  cộng **1,5 giây cho mỗi tiếng phải đọc** (40 tiếng/phút là đầu dưới tốc độ đọc cuối lớp 1;
+  [nguồn](https://ilo.edu.vn/tap-doc-lop-1.htm)); sao không tính theo thời gian.
+- Mã lưu, trần luyện tập hôm nay và tiến bộ phụ huynh làm ở PR nhỏ ngay sau PR 1, trước khi khối
+  đầu mở cho bé (chặng 1–4 ở PR 1 đóng). Mã M3D12 thêm chỗ `viet1` theo mẫu `math1`, chỉ ghi khi có
+  sao Tiếng Việt. Luyện tập hôm nay: Toán tối đa 7, Tiếng Việt tối đa **5/15**, tiếng Anh lấp phần
+  còn lại nên còn ít nhất 3 (lớp 1 không có trần tiếng Anh; trần 3 chỉ cho lớp 3). Bài kiểm cũ chỉ
+  ba dòng cần xin phép khi khối đầu mở thật: `home-subject-tabs.test.ts` dòng 53, 54, 67.
 
 ## Luật chung (áp cho mọi chặng)
 1. **Chỉ dùng tiếng đã học tới chặng đó** — mọi tiếng bé nhìn thấy hay nghe thấy: đề, tên tranh, đáp án đúng và
@@ -56,23 +58,21 @@ nhiên kì thú").
 7. **Màn hình** dùng lại thẻ câu hỏi, nút chọn, xếp thẻ, nối của Toán lớp 1. Dạng trả lời mới duy nhất thật sự cần
   là **ghép âm đầu + vần + dấu** (chạm ba thẻ), vì đó là kĩ năng đánh vần cốt lõi mà nút chọn sẵn không luyện được;
   nêu riêng ở phase-01.
-
-## Chia PR (nhiều nhất 6)
+## Chia PR (7 PR; khối đầu chỉ mở sau PR nhỏ)
 
 | PR | Nội dung | Song song được với |
 |---|---|---|
-| 1 | Nền tách tiếng + kiểm luật + thẻ ghép + nút môn thứ ba + chặng 1–4 chơi trọn | vẽ hình mới |
+| 1 | Nền tách tiếng + kiểm luật + thẻ ghép + nút môn thứ ba + chặng 1–4 ở trạng thái đóng | vẽ hình mới |
+| 1b | PR nhỏ: mã lưu M3D12 + trần 5 câu luyện tập hôm nay + tiến bộ phụ huynh; xong mới mở khối đầu | PR 2 (kho câu) |
 | 2 | Chặng 5–8 (vần -n/-m, -i/-y/-o/-u, -c/-t/-p, -nh/-ch/-ng) | PR 3 (kho câu), tranh |
 | 3 | Chặng 9–12 (iê/yê/uô/ươ, oa/oe/uê/uy, ôn vần khó) + hình mới phần vần | PR 2 (kho câu) |
 | 4 | Chặng 13–16 (câu theo chủ đề 1–4, cảnh ghép hình có sẵn) | PR 5 (kho câu) |
 | 5 | Chặng 17–20 (câu, truyện ngắn theo chủ đề 5–8) | PR 4 (kho câu) |
-| 6 | Chặng 21–24 (đoạn, đọc hiểu, ôn cuối năm) + mã lưu M3D12 + luyện tập hôm nay | — |
+| 6 | Chặng 21–24 (đoạn, đọc hiểu, ôn cuối năm) | — |
+## Hai câu cần chủ dự án chọn
 
-## Ba câu cần chủ dự án chọn
-
-1. Mốc "nhanh" 4 giây + 1,5 giây/tiếng có đúng ý không? **Khuyên: dùng mốc này** — có căn cứ 40 tiếng/phút cuối lớp
-  1, và câu dài không bị phạt oan.
-2. Luyện tập hôm nay tối đa 5/15 câu Tiếng Việt? **Khuyên: 5** — cộng trần Toán lớp 1 (7) và tiếng Anh (3) vừa đúng
-  15, không môn nào bị đẩy ra.
-3. 40 hình vẽ mới chia 16/12/12 như trên? **Khuyên: chia vậy** — phần vần khó thiếu nhất, cảnh câu ghép được từ
-  hình có sẵn nên cần ít hình mới nhất.
+1. Chia 15 câu luyện tập hôm nay: a) Toán tối đa 7, Tiếng Việt tối đa 5, tiếng Anh phần còn
+  lại (ít nhất 3); b) mỗi môn tối đa 5. **Khuyên: a** — giữ nguyên trần Toán đang chạy, tiếng
+  Anh không bị cắt xuống dưới 3.
+2. Mở cho bé: a) mở dần từng khối khi soát xong; b) chờ đủ cả môn. **Khuyên: a** — bé cuối
+  tháng 12 đang ở phần âm, vần, mở khối đầu đúng nhịp ở trường.
