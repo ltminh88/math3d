@@ -73,7 +73,7 @@ export function lessonPickerHtml(
   };
 
   const termTestHtml = termTest
-    ? `<button type="button" id="lesson-term-test" class="primary wide lesson-term-test"><span class="lesson-term-test__title">${tt('title')}</span><span class="lesson-term-test__rules">${tt('rulesLine')}</span></button>`
+    ? `<button type="button" id="lesson-term-test" class="secondary wide lesson-term-test"><span class="lesson-term-test__title">${tt('title')}</span><span class="lesson-term-test__rules">${tt('rulesLine')}</span></button>`
     : '';
 
   return `${termTestHtml}${continueHtml}${topicsInOrder()
