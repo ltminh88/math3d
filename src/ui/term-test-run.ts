@@ -23,6 +23,7 @@ import type { PracticeExamOptions } from './practice-run-types';
 import { connectedStore } from './progress-sync';
 import { termTestAreaName, tt } from './term-test-strings';
 import './term-test.css';
+import './term-test-compact.css';
 
 export interface StartTermTestOptions {
   readonly slots: readonly TermTestSlot[];
@@ -77,6 +78,15 @@ export function termTestResultHtml(opts: {
     })
     .join('');
   return `<div class="term-test-result"><p class="term-test-score">${tt('scoreLine', { score, total: slots.length })}</p><p class="term-test-praise">${tt(praiseKey(score, slots.length))}</p><ul class="term-test-areas">${areas}</ul>${reviews ? `<div class="term-test-reviews">${reviews}</div>` : ''}<div class="term-test-actions"><button type="button" class="secondary" id="term-test-again">${tt('again')}</button><button type="button" class="primary" id="term-test-close">${tt('close')}</button></div></div>`;
+}
+
+/** The seed of the next test after one seeded `seed`: drawn from the old
+ * seed first, so the very first press already deals a different test
+ * (seedFor alone returns its base on a scope's first start), then passed
+ * through the start counter so later presses keep moving. */
+export function nextTermTestSeed(seed: number, scope: string): number {
+  const drawn = Math.floor(mulberry32(seed)() * 2 ** 32);
+  return runStartSeeds.seedFor(scope, drawn);
 }
 
 /** Starts one test; "Làm đề khác" starts another with a fresh seed. */
@@ -155,7 +165,7 @@ function showResult(
   }
   byId('term-test-again').onclick = () => {
     destroyPracticeRun();
-    startTermTest({ ...opts, seed: runStartSeeds.seedFor(opts.scope, opts.seed) });
+    startTermTest({ ...opts, seed: nextTermTestSeed(opts.seed, opts.scope) });
   };
   byId('term-test-close').onclick = () => {
     destroyPracticeRun();

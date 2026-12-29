@@ -64,6 +64,7 @@ export function mountSkillItem(
   const hintButton = root.querySelector('.daily-hint') as HTMLButtonElement;
   const nextButton = root.querySelector('.daily-next') as HTMLButtonElement;
   const leaveButton = root.querySelector('.daily-leave') as HTMLButtonElement;
+  if (exam) hintButton.disabled = true;
   /** A grade-1 child hears the remark too, praise aside, and then what the next step asks. */
   const say = (text: string, tone: 'success' | 'gentle' | '', nextStep?: number) => {
     setExpressionText(feedbackEl, text);

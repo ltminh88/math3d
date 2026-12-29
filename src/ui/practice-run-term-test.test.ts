@@ -4,7 +4,7 @@
 // praise-only answer earns no coins.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { newFactStat } from '../learning/leitner-box';
-import { runReplayTier } from '../learning/replay-pay';
+import { runReplayTier, setRunReplayTier } from '../learning/replay-pay';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
@@ -51,7 +51,11 @@ const storeWithBox = (box: number) =>
   ({
     getSnapshot: () => ({
       profile: { id: 'p1' },
-      factStats: { 'sk:money-recognize': { ...newFactStat(), box } },
+      factStats: Object.fromEntries(
+        ['money-recognize', 'num-read-write-1000', 'table-facts-compare', 'fraction-wp'].map(
+          (id) => [`sk:${id}`, { ...newFactStat(), box }],
+        ),
+      ),
       playedToday: {},
     }),
     nextSessionNo: () => 1,
@@ -140,6 +144,48 @@ describe('replay pay gate without a play key', () => {
     await gate.played();
     expect(markPlayedToday).not.toHaveBeenCalled();
     gate.end();
+    expect(runReplayTier()).toBe('full');
+  });
+});
+
+describe('exam run of three questions', () => {
+  it('each question keeps its own tier, badge and outcome index', async () => {
+    const onFinish = vi.fn();
+    const onOutcome = vi.fn();
+    const keys = ['sk:num-read-write-1000', 'sk:table-facts-compare', 'sk:fraction-wp'];
+    startPracticeRun({
+      store: storeWithBox(1),
+      keys,
+      seed: 11,
+      kind: 'lesson',
+      titleFor: (index, total) => `Câu ${index + 1}/${total}`,
+      exam: {
+        tiers: [1, 3, 2],
+        badges: ['Số đến 1\u202f000', 'Bảng nhân, bảng chia', 'Một phần mấy'],
+        onOutcome,
+      },
+      onFinish,
+    });
+    const badges = ['Số đến 1\u202f000', 'Bảng nhân, bảng chia', 'Một phần mấy'];
+    for (let i = 0; i < 3; i++) {
+      expect(mounted[i]?.plan.tier, `question ${i + 1} tier`).toBe([1, 3, 2][i]);
+      expect(htmlArgs[i]?.[3], `question ${i + 1} badge`).toBe(badges[i]);
+      mounted[i]?.cb.onAnswered({ ...praiseOnlyAnswer, factKey: keys[i] as never });
+      expect(onOutcome).toHaveBeenLastCalledWith(expect.objectContaining({ factKey: keys[i] }), i);
+      mounted[i]?.cb.onNext();
+    }
+    await vi.waitFor(() => expect(onFinish).toHaveBeenCalledOnce());
+  });
+
+  it('the shared pay tier is full inside the exam and full again after it', async () => {
+    setRunReplayTier('none');
+    const onFinish = vi.fn();
+    startExam(1, onFinish);
+    expect(runReplayTier()).toBe('full');
+    mounted[0]?.cb.onAnswered(praiseOnlyAnswer);
+    setRunReplayTier('half');
+    mounted[0]?.cb.onNext();
+    await vi.waitFor(() => expect(onFinish).toHaveBeenCalledOnce());
     expect(runReplayTier()).toBe('full');
   });
 });

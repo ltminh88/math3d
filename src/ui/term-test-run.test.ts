@@ -4,9 +4,11 @@
 // opens, and praise at every score including zero. Both languages.
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
+import { mulberry32 } from '../learning/seeded-rng';
 import { GRADE3_TERM_TEST_SLOTS } from '../learning/term-test-grade3-slots';
 import type { TermTestOutcome } from '../learning/term-test-plan';
-import { termTestResultHtml } from './term-test-run';
+import { planTermTest } from '../learning/term-test-plan';
+import { nextTermTestSeed, termTestResultHtml } from './term-test-run';
 
 afterEach(() => setLanguage('vi'));
 
@@ -77,7 +79,7 @@ describe('term-test result screen', () => {
     const result = html([2]);
     expect(result).toContain('9/10');
     expect(result).toContain('Review: Multiplication and division tables (Lesson 13)');
-    expect(result).toContain('aria-label="Multiplication and division tables: Review again"');
+    expect(result).toContain('aria-label="Multiplication and division tables: Review"');
     expect(result).toContain('Another test');
     expect(result).toContain('>Close</button>');
   });
@@ -95,5 +97,28 @@ describe('term-test result screen', () => {
       expect(result).not.toContain('chưa giỏi');
       expect(result).not.toContain('kém');
     }
+  });
+});
+
+describe('the next test seed', () => {
+  it('two presses give three different seeds, from the first press on', () => {
+    const scope = `seed-probe-${Math.random()}`;
+    const first = 20261229;
+    const second = nextTermTestSeed(first, scope);
+    const third = nextTermTestSeed(second, scope);
+    expect(new Set([first, second, third]).size).toBe(3);
+  });
+
+  it('over 200 seeds the next test repeats all ten skills at most twice', () => {
+    let identical = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const before = planTermTest(GRADE3_TERM_TEST_SLOTS, mulberry32(seed)).keys;
+      const after = planTermTest(
+        GRADE3_TERM_TEST_SLOTS,
+        mulberry32(nextTermTestSeed(seed, `seed-probe-200-${seed}`)),
+      ).keys;
+      if (before.join() === after.join()) identical += 1;
+    }
+    expect(identical).toBeLessThanOrEqual(2);
   });
 });
