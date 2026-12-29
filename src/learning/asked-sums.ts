@@ -4,7 +4,7 @@
 import type { FactStat } from './learning-types';
 
 const TO_GET_RIGHT = '!';
-/** More than any skill has: only a guard against a list that grows for ever. */
+/** A guard against a list that grows for ever; a skill with more sums than this forgets its oldest. */
 const SUMS_KEPT = 200;
 
 export interface SumTry {
