@@ -61,8 +61,10 @@
 }
 @media (max-height: 460px) {
   /* The round close button hangs over the upper right corner: without a picture on the
-     left the answers end beside it, the clock's hour buttons included. */
-  #dialog-content#dialog-content:not(:has(.dialog-scene)) > .daily-steps--grade1 {
+     left the answers end beside it, the clock's hour buttons included. Drawn answers need
+     the whole width and start below the button instead. */
+  #dialog-content#dialog-content:not(:has(.dialog-scene, .kit-choices--drawn))
+  > .daily-steps--grade1 {
     padding-right: 44px;
   }
 }
