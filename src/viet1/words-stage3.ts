@@ -68,7 +68,7 @@ export const STAGE3_WORDS: readonly VietWord[] = [
   w('dừa', 'quả dừa', '🥥', 'quả dừa'),
   w('dứa', 'quả dứa', '🍍', 'quả dứa'),
   w('dưa', 'dưa hấu', '🍉'),
-  w('đũa', 'đũa ăn cơm', '🥢'),
+  w('đũa', 'đũa ăn cơm', '🥢', 'đỏ'),
   w('búa', 'búa đóng đinh', '🔨'),
   w('chìa', 'chìa khóa', '🔑'),
   w('cưa', 'cưa gỗ', '🪚'),

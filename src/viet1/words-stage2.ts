@@ -16,7 +16,7 @@ export const STAGE2_WORDS: readonly VietWord[] = [
   w('ghế', 'ghế gỗ', '🪑'),
   w('nhà', 'nhà của bé', '🏠'),
   w('ngô', 'bắp ngô vàng', '🌽'),
-  w('mẹ', 'mẹ nấu cơm', '👩', 'má cô chị bà'),
+  w('mẹ', 'mẹ nấu cơm', '👩', 'má cô chị bà mợ'),
   w('mì', 'mì nóng hổi', '🍜', 'phở'),
   w('nơ', 'nơ buộc tóc', '🎀'),
   w('già', 'ông già tóc bạc', '👴', 'ông'),

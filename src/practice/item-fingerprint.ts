@@ -17,7 +17,7 @@ const refSig = (ref: PromptRef): string => {
   return `${ref.key}(${params})`;
 };
 
-const stepSig = (step: ReasoningStep): string => {
+const stepSig = (step: ReasoningStep, viet: boolean): string => {
   if (step.kind === 'number') return `n:${refSig(step.prompt)}=${step.answer}`;
   if (step.kind === 'verdict')
     return `v:${refSig(step.prompt)}|${refSig(step.statement)}=${step.answer}${
@@ -29,8 +29,24 @@ const stepSig = (step: ReasoningStep): string => {
     return `o:${refSig(step.prompt)}|${step.answer
       .map((i) => refSig(step.tiles[i] as PromptRef))
       .join('+')}`;
+  if (step.kind === 'order' && viet)
+    // A Vietnamese sentence dealt again with its cards lying elsewhere is the same
+    // question: only the right cards in their right order count, never where the
+    // cards or any decoys lie. A maths card question keeps its shuffle, as pinned.
+    return `o:${refSig(step.prompt)}|${step.answer
+      .map((i) => refSig(step.tiles[i] as PromptRef))
+      .join('+')}`;
   if (step.kind === 'order')
     return `o:${refSig(step.prompt)}|${step.tiles.map(refSig).join('+')}=${step.answer.join(',')}`;
+  if (step.kind === 'match' && viet)
+    // Only the pairs count, not where either side lies.
+    return `m:${refSig(step.prompt)}|${step.left
+      .map(
+        (left, i) =>
+          `${refSig(left)}=${refSig((step.right[step.pairs[i] as number] as (typeof step.right)[number]).label)}`,
+      )
+      .sort()
+      .join('+')}`;
   if (step.kind === 'match')
     return `m:${refSig(step.prompt)}|${step.left.map(refSig).join('+')}|${step.right
       .map((o) => refSig(o.label))
@@ -44,8 +60,9 @@ const stepSig = (step: ReasoningStep): string => {
 
 /** The visible prompt of one generated item, as a string. */
 export function itemSignature(item: ReasoningItem): string {
+  const viet = item.skillId.startsWith('viet1-');
   const base = `${item.skillId}|t${item.tier}|${refSig(item.story)}|${item.steps
-    .map(stepSig)
+    .map((step) => stepSig(step, viet))
     .join(';')}`;
   const scene = (item as GeoItem).scene;
   if (!scene) return base;

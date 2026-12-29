@@ -11,7 +11,7 @@ import { CONFUSABLE_INITIALS, confusablesOf, soundsAlike } from './same-sound';
 import { joinSyllable, soundTriple } from './syllable';
 import { buildStep } from './viet-build-step';
 import { makeVietItem, type VietHints, type VietItem } from './viet-item';
-import { headOf, pick, pickTarget, shuffled } from './viet-pick';
+import { headOf, isNameOfPicture, pick, pickTarget, shuffled } from './viet-pick';
 import { type VietWord, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -81,7 +81,8 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
   const pool = single(wordsUpTo(stage));
   const targets = pictured(pool).filter((word) => headOf(word.word)?.initial !== '');
   // A wrong first sound joins soundly with this rhyme, sounds different from the right one
-  // in every region, and joins to no blocked syllable and no other name of the picture.
+  // in every region, and joins to no blocked syllable and no name of the picture, nor one
+  // read aloud the same as a name.
   const wrongInitialsOf = (target: VietWord): string[] => {
     const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
     return [...learnedBy(stage).initials].filter((initial) => {
@@ -90,7 +91,7 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
       return (
         soundTriple(initial, head.rhyme, head.tone) &&
         !isBlockedSyllable(joined) &&
-        !(target.alsoCalled?.includes(joined) ?? false)
+        !isNameOfPicture(joined, target)
       );
     });
   };
