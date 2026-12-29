@@ -96,5 +96,7 @@ describe('every grade-3 maths skill in English', () => {
             expect(BETWEEN_OPERANDS.test(text), `${where}: ${text}`).toBe(false);
         }
     }
-  });
+    // Every skill × 3 tiers × 200 seeds rendered four ways: ~13 s alone, more
+    // under a full-suite load, past the 20 s default.
+  }, 60_000);
 });
