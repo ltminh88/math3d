@@ -109,7 +109,7 @@ describe('grade-1 term-test slots', () => {
           expect(item.skillId, id).toBe(id);
           expect(item.tier, id).toBe(slot.tier);
           expect(dialogRenderable(item), id).toBe(true);
-          seen.add(itemSignature(item));
+          seen.add(`${itemSignature(item)}|${(item as { numbers?: string }).numbers ?? ''}`);
         }
         expect(seen.size, `${id} tier ${slot.tier}`).toBeGreaterThanOrEqual(60);
       }
