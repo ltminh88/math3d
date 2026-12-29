@@ -32,6 +32,7 @@ import { setExpressionText } from './kit/expression-spans';
 import { mountQuestionSpeaker } from './kit/question-speaker';
 import { createStepCard } from './kit/step-card';
 
+export { skillItemHtml } from './daily-skill-item-html';
 export { skillPlan } from './skill-item-plan';
 
 export interface DailySkillCallbacks {
@@ -43,24 +44,15 @@ export interface DailySkillCallbacks {
   onLeave(): void;
 }
 
-/** Body HTML for the item: an already-counted note, the badge, the scene picture host, and the step-card host. */
-export function skillItemHtml(
-  index: number,
-  total: number,
-  noteText: string | null,
-  badge = `🧠 ${trr('badge')}`,
-): string {
-  const note = noteText ? `<p class="daily-note">${noteText}</p>` : '';
-  return `${note}<div class="dialog-eyebrow">${td('itemOf', { n: index + 1, total }).toUpperCase()}</div><p class="daily-badge">${badge}</p><div class="daily-scene"></div><div class="daily-steps"></div><div class="daily-hint-area" hidden></div><p class="feedback" role="status"></p><div class="daily-footer"><button type="button" class="secondary daily-hint">💡 ${trr('hint')}</button><button type="button" class="text-button daily-leave">${td('leave')}</button></div><button type="button" class="primary wide daily-next" hidden></button>`;
-}
-
 /** Mounts the step card and wires hint / next / leave inside the open dialog. */
 export function mountSkillItem(
   plan: ReasoningRoundPlan,
   isLast: boolean,
   signal: AbortSignal,
   cb: DailySkillCallbacks,
+  options?: { exam?: boolean },
 ): { destroy(): void } {
+  const exam = options?.exam === true;
   const flow = new ReasoningRoundFlow(plan, () => performance.now());
   const root = byId('dialog-content');
   const sceneHost = root.querySelector('.daily-scene') as HTMLElement;
@@ -86,10 +78,13 @@ export function mountSkillItem(
   const clearHint = (): void => {
     hintArea.hidden = true;
     hintButton.classList.remove('offer');
-    hintButton.disabled = !flow.canHint;
+    hintButton.disabled = exam || !flow.canHint;
   };
 
-  const finish = (outcome: QuestionOutcome, solved: boolean): void => {
+  const finish = (rawOutcome: QuestionOutcome, solved: boolean): void => {
+    // An exam answer pays nothing: stamp it here, before the wallet
+    // (onAnswered) and the "+coins" pop below read it, so they agree.
+    const outcome = exam ? { ...rawOutcome, rewardPolicy: 'praise-only' as const } : rawOutcome;
     const steps = playableSteps(plan.item).length;
     while (card.currentStep() < steps) card.reveal();
     picture.after(steps);
@@ -135,16 +130,18 @@ export function mountSkillItem(
         // generic sentence. flow.answer already counted this miss, so wrongAttempts
         // is 1 on the first miss and 2 on the second. The explanation never states
         // the answer (the second miss leads to it only once the reviewer answers Q1).
-        const explanation = wrongAnswerFeedback({
-          skillId: plan.skillId,
-          tier: plan.tier,
-          item: plan.item,
-          stepIndex: event.stepIndex,
-          answer: event.answer,
-          missNumber: flow.hint.wrongAttempts,
-        });
-        say(explanation ?? plainWrongSentence(hintArea), 'gentle');
-        hintButton.classList.toggle('offer', flow.canHint);
+        const explanation = exam
+          ? null
+          : wrongAnswerFeedback({
+              skillId: plan.skillId,
+              tier: plan.tier,
+              item: plan.item,
+              stepIndex: event.stepIndex,
+              answer: event.answer,
+              missNumber: flow.hint.wrongAttempts,
+            });
+        say(explanation ?? (exam ? trr('wrongUnderHint') : plainWrongSentence(hintArea)), 'gentle');
+        hintButton.classList.toggle('offer', !exam && flow.canHint);
         gameState.audio.hint();
       } else if (result.outcome) finish(result.outcome, result.outcome.correct);
       else if (result.verdict === 'revealed') {
@@ -171,7 +168,7 @@ export function mountSkillItem(
   if (story) picture.caption(story);
 
   const hint = () => {
-    if (!flow.canHint) return;
+    if (exam || !flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
     picture.hint?.(flow.hint.rung);
