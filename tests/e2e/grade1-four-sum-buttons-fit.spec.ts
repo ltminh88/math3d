@@ -73,9 +73,7 @@ function look(page: Page) {
     for (const button of buttons) {
       const range = document.createRange();
       range.selectNodeContents(button);
-      const lines = new Set(
-        [...range.getClientRects()].map((r) => Math.round(r.top)),
-      );
+      const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
       if (lines.size > 1) faults.push(`"${button.textContent}" on ${lines.size} lines`);
       const { width, height } = button.getBoundingClientRect();
       if (height < 43.5 || width < 43.5)
