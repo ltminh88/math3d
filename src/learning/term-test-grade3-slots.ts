@@ -4,14 +4,7 @@
 // data plus the review-lesson lookup — display words live with the test strings.
 import { lessonByNumber } from './kntt-lesson-index';
 import { skillEntry } from './skill-catalog';
-import type { SkillTier } from './skill-tiers';
-
-/** One term-test slot: an area, its fixed tier and the skills it may draw. */
-export interface TermTestSlot {
-  readonly area: string;
-  readonly tier: SkillTier;
-  readonly pool: readonly string[];
-}
+import type { TermTestSlot } from './term-test-plan';
 
 export const GRADE3_TERM_TEST_SLOTS: readonly TermTestSlot[] = Object.freeze([
   {
