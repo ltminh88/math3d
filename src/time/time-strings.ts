@@ -85,7 +85,7 @@ const en = {
   sangChieuStoryMorning: 'In the morning, the clock shows the time in the picture.',
   sangChieuStoryAfternoon: 'In the afternoon, the clock shows the time in the picture.',
   sangChieuStoryEvening: 'In the evening, the clock shows the time in the picture.',
-  elapsedStory: 'The two clocks show the start time and the end time. How many minutes passed?',
+  elapsedStory: 'The two clocks show the start time and the end time.',
   askElapsed: 'How many minutes passed?',
   orderStory: 'Here are three times: {a}, {b}, {c}. Put them in order from earliest to latest.',
   askOrder: 'The correct order is:',

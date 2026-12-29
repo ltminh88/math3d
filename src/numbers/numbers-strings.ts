@@ -8,6 +8,8 @@ import {
 import { defineStrings, getLanguage } from '../i18n/i18n';
 import { renderPrompt as renderReasoningPrompt } from '../reasoning/reasoning-strings';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { numberToEnglishWords } from './number-words-en';
+import { vietnameseWordsToNumber } from './number-words-vi';
 import { formatDigitRuns, formatNumber, groupWithBlank } from './numbers-format';
 import { numbersLargeFormatStrings } from './numbers-large-format-strings';
 import { numbersStringsExtra } from './numbers-strings-extra';
@@ -151,6 +153,21 @@ const ns = defineStrings('numbers', { vi, en });
 
 type Key = Parameters<typeof ns>[0];
 
+/**
+ * The reading a prompt carries, in the child's language. Item data always stores the
+ * Vietnamese reading (seed pins and fingerprints compare it); in English mode the two
+ * reading keys are re-read in English here, at display time only. Words that do not
+ * read back as a number are shown exactly as stored.
+ */
+function displayReading(prompt: PromptRef, name: string, value: string): string {
+  const reading =
+    (prompt.key === 'readWords' && name === 'words') ||
+    (prompt.key === 'wordsText' && name === 'w');
+  if (!reading || getLanguage() !== 'en') return value;
+  const n = vietnameseWordsToNumber(value);
+  return n === null ? value : numberToEnglishWords(n);
+}
+
 /** Display copy of a prompt: numbers ≥ 1000 render SGK-grouped, data stays plain digits. */
 function displayPrompt(prompt: PromptRef): PromptRef {
   const params: Record<string, string | number> = {};
@@ -161,7 +178,7 @@ function displayPrompt(prompt: PromptRef): PromptRef {
         : typeof value === 'string'
           ? value.includes('?')
             ? groupWithBlank(getLanguage() === 'en' ? value.replaceAll('(ô ', '(box ') : value)
-            : formatDigitRuns(value)
+            : formatDigitRuns(displayReading(prompt, name, value))
           : value;
   return { ...prompt, params };
 }
