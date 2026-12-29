@@ -24,14 +24,17 @@ const stepSig = (step: ReasoningStep): string => {
       step.fix ? `|fix=${step.fix.answer}` : ''
     }`;
   if (step.kind === 'set-clock') return `c:${refSig(step.prompt)}=${step.h}:${step.m}`;
+  if (step.kind === 'order' && step.rows)
+    // The three right cards only: where the decoys lie is no part of the question.
+    return `o:${refSig(step.prompt)}|${step.answer
+      .map((i) => refSig(step.tiles[i] as PromptRef))
+      .join('+')}`;
   if (step.kind === 'order')
     return `o:${refSig(step.prompt)}|${step.tiles.map(refSig).join('+')}=${step.answer.join(',')}`;
   if (step.kind === 'match')
     return `m:${refSig(step.prompt)}|${step.left.map(refSig).join('+')}|${step.right
       .map((o) => refSig(o.label))
       .join('+')}=${step.pairs.join(',')}`;
-  if (step.kind === 'build-syllable')
-    return `b:${refSig(step.prompt)}|${step.initial}+${step.rhyme}+${step.tone}`;
   const correct = step.options
     .filter((o) => o.correct)
     .map((o) => refSig(o.label))

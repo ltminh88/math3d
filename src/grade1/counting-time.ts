@@ -45,6 +45,7 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-number-card':
     case 'g1-column-sum':
     case 'g1-two-part-bar':
+    case 'g1-word-picture':
       return 0;
   }
 }

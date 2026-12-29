@@ -9,9 +9,19 @@ import { SOLID_FORMS } from '../shapes-and-place/solid-forms';
 import { drawFlatShape } from './flat-shape-drawing';
 import { drawSolid } from './solid-drawing';
 import { drawSolidThing } from './solid-things-drawing';
+import { wordPictureAt } from './word-picture-picture';
 
 /** The face of a button that carries `drawing`, the `place`-th button of its row. */
 export function shapeInAButton(drawing: string, place = 0): SVGSVGElement {
+  if (drawing.startsWith('picture:')) {
+    const face = svgEl('svg', {
+      viewBox: '-6 -6 132 132',
+      class: 'g1-shape-face',
+      'aria-hidden': 'true',
+    });
+    face.append(wordPictureAt(drawing.slice('picture:'.length), 60, 60, 110));
+    return face;
+  }
   const [formId = '', colour] = drawing.split(':');
   const face = svgEl('svg', {
     viewBox: '-6 -6 132 132',

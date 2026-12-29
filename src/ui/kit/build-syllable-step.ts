@@ -1,14 +1,16 @@
 // The build-a-syllable widget: three rows of cards (first sound, rhyme, tone), one tap in
 // each row, and the syllable standing big above them as it is spelled out — c, then ca, then
-// cá. Tone cards draw the mark itself big on a dashed box, its name small underneath; the
-// ngang card says không dấu. There is no ∅ card: syllables without a first sound never come
-// to this widget.
-import type { BuildSyllableAnswer } from '../../reasoning/reasoning-step-answers';
+// cá. It plays an `order` step with `rows`: the cards are the step's tiles in its bank, each
+// named by its tile, and "Xong" submits the three tile numbers. Tone cards draw the mark
+// itself big on a dashed box, its name small underneath; the ngang card says không dấu.
+// There is no ∅ card: syllables without a first sound never come to this widget.
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
 import { joinSyllable, TONE_NAMES, type Tone } from '../../viet1/syllable';
 import '../viet1/build-syllable-card.css';
 
-type BuildStep = Extract<ReasoningStep, { kind: 'build-syllable' }>;
+type BuildStep = Extract<ReasoningStep, { kind: 'order' }> & {
+  readonly rows: NonNullable<Extract<ReasoningStep, { kind: 'order' }>['rows']>;
+};
 
 /** The tone mark alone, on a dotted circle so it has something to sit on. */
 export const TONE_MARKS: Readonly<Record<Tone, string>> = {
@@ -20,6 +22,9 @@ export const TONE_MARKS: Readonly<Record<Tone, string>> = {
   nang: '◌̣',
 };
 
+const toneOfName = (name: string): Tone =>
+  (Object.keys(TONE_NAMES) as Tone[]).find((tone) => TONE_NAMES[tone] === name) ?? 'ngang';
+
 export interface BuildSyllableWidget {
   element: HTMLElement;
   destroy(): void;
@@ -28,54 +33,63 @@ export interface BuildSyllableWidget {
 
 export function createBuildSyllableStep(
   step: BuildStep,
-  onDone: (answer: BuildSyllableAnswer) => void,
+  onDone: (sequence: number[]) => void,
   doc: Document,
 ): BuildSyllableWidget {
-  const picked: { initial?: string; rhyme?: string; tone?: Tone } = {};
+  const picked: (number | undefined)[] = [undefined, undefined, undefined];
   const root = doc.createElement('div');
   root.className = 'viet1-build';
   const shown = doc.createElement('div');
   shown.className = 'viet1-build-shown';
   shown.textContent = '…';
   root.append(shown);
+  const bank = doc.createElement('div');
+  bank.className = 'kit-order__bank';
 
   const check = doc.createElement('button');
   check.type = 'button';
-  check.className = 'viet1-build-check';
+  check.className = 'viet1-build-check kit-order__done';
   check.textContent = 'Xong';
   check.disabled = true;
   check.addEventListener('click', () => {
-    if (picked.initial && picked.rhyme && picked.tone)
-      onDone({ initial: picked.initial, rhyme: picked.rhyme, tone: picked.tone });
+    if (picked.every((tile) => tile !== undefined)) onDone(picked as number[]);
   });
 
+  const tileText = (tile: number): string =>
+    [...step.rows.initials, ...step.rows.rhymes, ...step.rows.tones][tile] as string;
+
   const refresh = (): void => {
+    const [initial, rhyme, tone] = picked.map((tile) =>
+      tile === undefined ? undefined : tileText(tile),
+    );
     shown.textContent =
-      picked.initial && picked.rhyme
-        ? joinSyllable(picked.initial, picked.rhyme, picked.tone ?? 'ngang')
-        : (picked.initial ?? picked.rhyme ?? (picked.tone ? TONE_MARKS[picked.tone] : '…'));
-    check.disabled = !(picked.initial && picked.rhyme && picked.tone);
+      initial && rhyme
+        ? joinSyllable(initial, rhyme, tone ? toneOfName(tone) : 'ngang')
+        : (initial ?? rhyme ?? (tone ? TONE_MARKS[toneOfName(tone)] : '…'));
+    check.disabled = !picked.every((tile) => tile !== undefined);
   };
 
-  const row = <T extends string>(
+  const row = (
     label: string,
-    values: readonly T[],
-    face: (value: T, card: HTMLElement) => void,
-    choose: (value: T) => void,
+    at: number,
+    values: readonly string[],
+    face: (value: string, card: HTMLElement) => void,
   ): HTMLElement => {
     const group = doc.createElement('div');
     group.className = 'viet1-build-row';
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', label);
-    for (const value of values) {
+    values.forEach((value, place) => {
+      const tile = at * 3 + place;
       const card = doc.createElement('button');
       card.type = 'button';
-      card.className = 'viet1-build-card';
-      card.dataset.value = value;
+      card.className = 'viet1-build-card kit-order__tile';
+      card.dataset.tile = String(tile);
+      card.setAttribute('aria-label', value);
       face(value, card);
       card.setAttribute('aria-pressed', 'false');
       card.addEventListener('click', () => {
-        choose(value);
+        picked[at] = tile;
         for (const other of group.querySelectorAll('.viet1-build-card')) {
           other.setAttribute('aria-pressed', String(other === card));
           other.className = other.className.replace(' viet1-build-wrong', '');
@@ -83,7 +97,7 @@ export function createBuildSyllableStep(
         refresh();
       });
       group.append(card);
-    }
+    });
     return group;
   };
 
@@ -91,36 +105,27 @@ export function createBuildSyllableStep(
     card.textContent = value;
   };
   const rows = [
-    row('Âm đầu', step.initials, text, (value) => (picked.initial = value)),
-    row('Vần', step.rhymes, text, (value) => (picked.rhyme = value)),
-    row(
-      'Dấu',
-      step.tones,
-      (tone, card) => {
-        const mark = doc.createElement('span');
-        mark.className = 'viet1-tone-mark';
-        mark.textContent = TONE_MARKS[tone];
-        const name = doc.createElement('span');
-        name.className = 'viet1-tone-name';
-        name.textContent = TONE_NAMES[tone];
-        card.append(mark, name);
-      },
-      (value) => (picked.tone = value),
-    ),
+    row('Âm đầu', 0, step.rows.initials, text),
+    row('Vần', 1, step.rows.rhymes, text),
+    row('Dấu', 2, step.rows.tones, (name, card) => {
+      const mark = doc.createElement('span');
+      mark.className = 'viet1-tone-mark';
+      mark.textContent = TONE_MARKS[toneOfName(name)];
+      const label = doc.createElement('span');
+      label.className = 'viet1-tone-name';
+      label.textContent = name;
+      card.append(mark, label);
+    }),
   ];
-  root.append(...rows, check);
+  bank.append(...rows);
+  root.append(bank, check);
 
   return {
     element: root,
     destroy: () => root.remove(),
     markWrong: () => {
-      const wrong = [
-        picked.initial !== step.initial,
-        picked.rhyme !== step.rhyme,
-        picked.tone !== step.tone,
-      ];
       rows.forEach((group, at) => {
-        if (!wrong[at]) return;
+        if (picked[at] === step.answer[at]) return;
         for (const card of group.querySelectorAll('.viet1-build-card'))
           if (card.getAttribute('aria-pressed') === 'true') card.className += ' viet1-build-wrong';
       });

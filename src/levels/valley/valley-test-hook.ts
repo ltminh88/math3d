@@ -18,7 +18,6 @@ export type ValleyStepState =
   | { kind: 'multi'; options: string[] }
   | { kind: 'verdict'; answer: boolean }
   | { kind: 'set-clock'; h: number; m: number }
-  | { kind: 'build-syllable'; initial: string; rhyme: string; tone: string }
   | { kind: 'order'; tiles: string[]; answer: number[] }
   | { kind: 'match'; left: string[]; right: string[]; pairs: number[] };
 
@@ -70,8 +69,6 @@ export function installValleyTestHook(
     if (step.kind === 'number' || step.kind === 'verdict')
       return { kind: step.kind, answer: step.answer } as ValleyStepState;
     if (step.kind === 'set-clock') return { kind: 'set-clock', h: step.h, m: step.m };
-    if (step.kind === 'build-syllable')
-      return { kind: 'build-syllable', initial: step.initial, rhyme: step.rhyme, tone: step.tone };
     if (step.kind === 'order')
       return {
         kind: 'order',

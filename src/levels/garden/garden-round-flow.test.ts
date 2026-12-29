@@ -38,8 +38,6 @@ const rightAnswer = (step: ReasoningStep) => {
   if (step.kind === 'set-clock') return { h: step.h, m: step.m };
   if (step.kind === 'order') return [...step.answer];
   if (step.kind === 'match') return [...step.pairs];
-  if (step.kind === 'build-syllable')
-    return { initial: step.initial, rhyme: step.rhyme, tone: step.tone };
   const right = step.options.filter((o) => o.correct).map((o) => o.id);
   return step.kind === 'multi' ? right : (right[0] as string);
 };

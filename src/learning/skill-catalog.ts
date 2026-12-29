@@ -22,6 +22,7 @@ import { LENGTH_SKILL_ENTRIES } from '../measurement/length-skill-entries';
 import { MONEY_ENTRIES } from '../money/money-skill-entries';
 import { NUMBER_ENTRIES } from '../numbers/number-skill-entries';
 import { TIME_ENTRIES } from '../time/time-skill-entries';
+import { VIET1_ENTRIES } from '../viet1/viet-skill-entries';
 import { entry, type SkillEntry, type SkillFamily, t1, t2 } from './skill-entry';
 
 export type { SkillEntry, SkillFamily, SkillLessonRef } from './skill-entry';
@@ -112,7 +113,7 @@ export const SKILL_CATALOG: readonly SkillEntry[] = Object.freeze([
 
 /** Grade-1 maths has a list of its own: what is made from the catalog above is for grade 3. */
 const BY_ID: ReadonlyMap<string, SkillEntry> = new Map(
-  [...SKILL_CATALOG, ...GRADE1_ENTRIES].map((s) => [s.id, s]),
+  [...SKILL_CATALOG, ...GRADE1_ENTRIES, ...VIET1_ENTRIES].map((s) => [s.id, s]),
 );
 
 /** Skills of both lists: no save code holds more skill stats than this without a repeat. */

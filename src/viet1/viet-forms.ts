@@ -5,14 +5,15 @@ import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
-import { joinSyllable, soundTriple, TONES, type Tone } from './syllable';
-import { makeVietItem, type VietItem } from './viet-item';
+import { joinSyllable, soundTriple, TONES } from './syllable';
+import { buildStep } from './viet-build-step';
+import { makeVietItem, type VietHints, type VietItem } from './viet-item';
 import { headOf, pick, pickTarget, shuffled } from './viet-pick';
 import { type VietWord, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
-export const PICTURE_HINTS: VietItem['hints'] = [hint('hintPicture'), hint('hintSpell')];
-export const READ_HINTS: VietItem['hints'] = [hint('hintRead'), hint('hintSpell')];
+export const PICTURE_HINTS: VietHints = [hint('hintPicture'), hint('hintSpell')];
+export const READ_HINTS: VietHints = [hint('hintRead'), hint('hintSpell')];
 export const single = (words: readonly VietWord[]): VietWord[] =>
   words.filter((word) => !word.word.includes(' '));
 export const pictured = (words: readonly VietWord[]): VietWord[] =>
@@ -31,56 +32,13 @@ export const wordOption = (word: string, correct: boolean): ChoiceOption => ({
   label: { key: 'word', params: { word } },
   correct,
 });
+/** A picture button: the drawing is the picture, the label is the word it names. */
 export const pictureOption = (word: VietWord, correct: boolean): ChoiceOption => ({
   id: word.word,
-  label: { key: 'picture', params: { picture: word.picture ?? '', word: word.word } },
+  label: { key: 'word', params: { word: word.word } },
+  drawing: `picture:${word.picture ?? ''}`,
   correct,
 });
-
-/** Cards for building or splitting: the right parts among near ones, no card joining to a
- * blocked syllable with any other card. */
-function buildStep(rng: Rng, stage: number, word: string): VietItem['steps'] {
-  const head = headOf(word) as NonNullable<ReturnType<typeof headOf>>;
-  const known = learnedBy(stage);
-  const initials = [...known.initials].filter((initial) => initial !== '');
-  const rhymes = [...known.rhymes];
-  const clean = (initialsTry: string[], rhymesTry: string[], tonesTry: Tone[]): boolean =>
-    initialsTry.every((initial) =>
-      rhymesTry.every((rhyme) =>
-        tonesTry.every((tone) => !isBlockedSyllable(joinSyllable(initial, rhyme, tone))),
-      ),
-    );
-  const drawCards = (right: string, all: string[], others: (v: string) => boolean): string[] => {
-    const cards = [right];
-    for (const value of shuffled(
-      rng,
-      all.filter((v) => v !== right),
-    ))
-      if (cards.length < 3 && others(value)) cards.push(value);
-    return shuffled(rng, cards);
-  };
-  let tones = drawCards(head.tone, [...TONES], () => true) as Tone[];
-  let rhymeCards = drawCards(head.rhyme, rhymes, (rhyme) => clean([head.initial], [rhyme], tones));
-  const initialCards = drawCards(head.initial, initials, (initial) =>
-    clean([initial], rhymeCards, tones),
-  );
-  if (!clean(initialCards, rhymeCards, tones)) {
-    tones = [head.tone];
-    rhymeCards = [head.rhyme];
-  }
-  return [
-    {
-      kind: 'build-syllable',
-      prompt: { key: '' },
-      initial: head.initial,
-      rhyme: head.rhyme,
-      tone: head.tone,
-      initials: initialCards,
-      rhymes: rhymeCards,
-      tones,
-    },
-  ];
-}
 
 export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = pictured(single(wordsUpTo(Math.min(stage, 3)))).filter(
@@ -95,7 +53,7 @@ export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
     { key: 'build' },
     buildStep(rng, stage, target.word),
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
 
@@ -151,7 +109,7 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
       wrong.map((i) => option(i, false)),
     ),
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
 
@@ -193,6 +151,6 @@ export function fixSpelling(rng: Rng, stage: number, tier: SkillTier): VietItem 
       wordOption(toneWrong, false),
     ]),
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
