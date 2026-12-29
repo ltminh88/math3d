@@ -62,7 +62,7 @@ const HINTS: Readonly<Record<VietQuestion['kind'], readonly [string, string]>> =
   'rhyme-name': ['Đọc phần sau âm đầu.', 'Chọn tiếng có vần được hỏi.'],
   match: ['Đọc một tiếng trước.', 'Nối tiếng đó với tranh của nó, rồi sang tiếng sau.'],
   'fill-initial': ['Đọc phần đã có của tiếng.', 'Thử từng âm đầu vào chỗ trống.'],
-  'listen-picture': ['Bấm loa một lần nữa.', 'Chọn tranh của tiếng vừa nghe.'],
+  'listen-picture': ['Bấm loa một lần nữa.', 'Chọn tranh đúng với tiếng đó.'],
   'fix-spelling': ['Nhìn âm đầu của tiếng viết sai.', 'Nhớ luật viết c/k, g/gh, ng/ngh.'],
   'find-sound': ['Đọc từng tiếng thật chậm.', 'Tìm tiếng có âm được hỏi.'],
   order: ['Đọc từng thẻ.', 'Xếp thẻ đầu tiên trước, rồi thẻ sau.'],
