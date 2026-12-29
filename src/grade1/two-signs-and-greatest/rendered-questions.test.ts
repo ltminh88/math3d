@@ -249,14 +249,29 @@ describe('the hand-written hint table', () => {
   it('both lines of every form, both languages', () => {
     for (const row of HINTS) {
       const rng = mulberry32(99);
-      let item = row.generate(rng, row.tier);
-      for (let i = 0; i < 500 && !row.find(item); i++) item = row.generate(rng, row.tier);
-      expect(row.find(item), row.form).toBe(true);
-      for (const language of ['vi', 'en'] as const) {
-        setLanguage(language);
-        const hints = (item.hints?.[0] ?? []).map((hint) => renderGrade1Prompt(hint));
-        expect(hints, `${row.form} ${language}`).toEqual(row[language](item));
+      let seen = 0;
+      let unequal = 0;
+      for (let draws = 0; seen < 500 && draws < 20000; draws++) {
+        const item = row.generate(rng, row.tier);
+        if (!row.find(item)) continue;
+        seen++;
+        const p = item.story.params ?? {};
+        if (p.d !== undefined && p.c !== undefined) {
+          const left = apply(
+            apply(Number(p.a), String(p.first), Number(p.b)),
+            String(p.second),
+            Number(p.c),
+          );
+          if (left !== Number(p.d)) unequal++;
+        }
+        for (const language of ['vi', 'en'] as const) {
+          setLanguage(language);
+          const hints = (item.hints?.[0] ?? []).map((hint) => renderGrade1Prompt(hint));
+          expect(hints, `${row.form} ${language}`).toEqual(row[language](item));
+        }
       }
+      expect(seen, row.form).toBe(500);
+      if (row.form === 'comparison') expect(unequal, row.form).toBeGreaterThan(0);
     }
     setLanguage('vi');
   });

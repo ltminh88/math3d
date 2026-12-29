@@ -49,7 +49,7 @@ async function show(page: Page, language: keyof typeof STORIES, sums = true): Pr
           (key, i) => ({
             id: String(i),
             label: { key },
-            correct: i === (sums ? 2 : 2),
+            correct: i === 2,
             ...(i === 2 ? {} : { misconception: 'careless' }),
           }),
         ),
