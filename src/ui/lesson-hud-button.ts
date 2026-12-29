@@ -8,6 +8,7 @@ import { byId } from './icons';
 import { openLessonPicker } from './lesson-practice';
 import { tl } from './lesson-practice-strings';
 import '../styles/lesson-practice.css';
+import '../styles/lesson-term-test.css';
 
 export function initLessonButton(): void {
   if (document.getElementById('open-lesson')) return;
