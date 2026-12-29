@@ -8,7 +8,7 @@
 ## Overview
 - Priority: P2 · Status: done (#246; parity #257) · Owner: muse-min (sau Toán P6) · Effort: 1.25d
 - Mô hình bé gái riêng (low-poly như bé trai): tóc dài/buộc, váy, dáng nhỏ hơn một chút, khuôn mặt
-  riêng; hồ sơ Linh My mặc định bé gái, Minh Vũ bé trai.
+  riêng; hồ sơ người chơi lớp 1 mặc định bé gái, người chơi lớp 3 bé trai.
 
 ## Requirements
 - Cùng bộ `CharacterAnchor` (đầu, lưng, tay…) để đồ shop gắn được lên cả hai mô hình.
@@ -22,7 +22,7 @@
 ## Implementation steps
 1. Test: mô hình bé gái có đủ anchor như bé trai; đổi avatar không rò mesh cũ.
 2. Dựng mô hình + vật liệu; gắn thử từng món đồ shop.
-3. e2e: chọn Linh My → nhân vật bé gái; parity chụp lại.
+3. e2e: chọn người chơi lớp 1 → nhân vật bé gái; parity chụp lại.
 
 ## Todo
 - [x] Mô hình + anchor

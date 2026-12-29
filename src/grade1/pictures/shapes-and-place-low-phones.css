@@ -1,0 +1,18 @@
+/* A low phone held sideways: the drawn buttons take a row of their own across the card, the
+   hint and the wrong-answer words share the row under them, and the drawing stays big. The
+   panel class stands five times to outweigh the low-phone card frame. */
+@media (max-height: 430px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .math1-panel.math1-panel.math1-panel.math1-panel.math1-panel:has(.kit-choices--drawn) {
+    grid-template:
+      "story story ask" min-content
+      "answers answers answers" minmax(min-content, 1fr)
+      "hint said said" minmax(44px, auto) / minmax(0, 1fr) auto auto;
+    column-gap: 8px;
+    padding-inline: 12px;
+  }
+  .level-layer .math1-panel .kit-choices--drawn {
+    --g1-drawn-face: 118px;
+    gap: 4px;
+  }
+}

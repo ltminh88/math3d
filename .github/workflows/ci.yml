@@ -109,10 +109,10 @@ jobs:
           VITE_PIXEL_RATIO_CAP: '0.5'
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "286:276:525:309",
-            "tablet-portrait": "216:151:166:75:459:123:206",
-            "mobile-pixel": "234:372:214:173:225",
-            "tablet-landscape": "276:332:349:261"
+            "desktop-chromium": "268:402:499:416",
+            "tablet-portrait": "219:195:253:33:200:454:231",
+            "mobile-pixel": "198:408:314:205:282",
+            "tablet-landscape": "273:218:540:376"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in

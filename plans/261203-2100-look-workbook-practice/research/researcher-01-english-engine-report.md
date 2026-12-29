@@ -32,8 +32,8 @@ Skills: the `EnglishSkillId` union (`english-types.ts:55-78`), `look-skill-ids.t
 
 ## Rewards and profiles
 - Every path goes through `questionReward` (#146 tiers).
-- The P2+P3 branch adds `contentAccessFor`: grade1 → books `['cec']` only. LOOK, and therefore any LOOK workbook practice, is grade3 (Minh Vũ) only.
-- Minh Vũ's praise-only rule covers only `letter-pick` and `trace-letter`. A workbook "write the first letter" built on `letter-pick` would therefore pay him 0. Decide whether that is intended.
+- The P2+P3 branch adds `contentAccessFor`: grade1 → books `['cec']` only. LOOK, and therefore any LOOK workbook practice, is grade3 (the grade-3 player) only.
+- The grade-3 player's praise-only rule covers only `letter-pick` and `trace-letter`. A workbook "write the first letter" built on `letter-pick` would therefore pay him 0. Decide whether that is intended.
 
 ## Host mapping (workbook activity → existing kind)
 | Activity | Host | New UI |

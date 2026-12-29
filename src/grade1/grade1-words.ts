@@ -12,6 +12,8 @@ import { sharedGrade1Words } from './grade1-strings';
 import { daysAndHoursWords } from './length-and-time/days-and-hours-strings';
 import { lengthsWords } from './length-and-time/lengths-strings';
 import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
+import { shapesAndPlaceWords } from './shapes-and-place/shapes-and-place-strings';
+import { solidsAndPlaceWords } from './shapes-and-place/solids-and-place-strings';
 import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
 import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
@@ -21,6 +23,8 @@ export const GRADE1_WORD_TABLES = [
   numbersToTenWords,
   withinTenWords,
   groupsAndStoriesWords,
+  shapesAndPlaceWords,
+  solidsAndPlaceWords,
   toOneHundredWords,
   addSubtract100Words,
   daysAndHoursWords,

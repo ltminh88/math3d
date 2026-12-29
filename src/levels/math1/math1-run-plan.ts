@@ -21,6 +21,9 @@ type Stats = Readonly<Record<FactKey, FactStat | undefined>>;
 /** Draws for a question that is not too much like the ones before it in the run. */
 const OTHER_TRIES = 200;
 
+/** Draws for a question about something whose turn has come: forty measured as even as two hundred. */
+const TURN_TRIES = 40;
+
 /** The skill of every round: never played first, then by Leitner box, ties in the stage's order. */
 export function stageSkills(skills: readonly string[], stats: Stats, rounds: number): string[] {
   const box = (id: string): number => stats[skillKey(id)]?.box ?? 0;
@@ -98,6 +101,16 @@ export function planGrade1Run(
   const sums = new Set<string | undefined>();
   const numbers = new Set<string>();
   let rareMet = false;
+  const turns: (readonly string[])[] = [];
+  /** Nought for what this run has not asked about yet; more with every turn it had, most right after one. */
+  const hadTurns = (other: PracticeItem): number =>
+    ((other as Grade1Item).asks ?? []).reduce(
+      (sum, one) =>
+        sum +
+        2 * turns.filter((had) => had.includes(one)).length +
+        (turns.at(-1)?.includes(one) ? 3 : 0),
+      0,
+    );
   const previous = learning.lastRun?.previous ?? [];
   const missedBefore = new Set<number>();
   let rareRound = -1;
@@ -130,7 +143,12 @@ export function planGrade1Run(
         );
       };
       for (let i = 1; i < OTHER_TRIES && tooAlike(item); i++) item = draw();
-      const { numbers: shows, rare } = item as Grade1Item;
+      for (let i = 1; i < TURN_TRIES && hadTurns(item) > 0; i++) {
+        const other = draw();
+        if (hadTurns(other) < hadTurns(item) && !tooAlike(other)) item = other;
+      }
+      const { numbers: shows, rare, asks } = item as Grade1Item;
+      if (asks) turns.push(asks);
       if (shows) numbers.add(shows);
       rareMet ||= rare === true;
     } else {

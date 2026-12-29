@@ -94,7 +94,7 @@ describe('M3D10 save code', () => {
     const decoded = decodeSaveCode(encoded);
     expect(decoded).toMatchObject({
       version: 10,
-      owner: { learner: 'grade3', nickname: 'Minh Vũ' },
+      owner: { learner: 'grade3', nickname: 'Anh Thử' },
     });
     const { records } = importOfDecodedSaveCode(decoded, AT);
     expect(records.levels['look-ex']).toMatchObject({

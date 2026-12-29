@@ -55,4 +55,4 @@
 - Tài liệu không chép câu của vở, không ghi mật khẩu.
 
 ## Next steps
-- Buổi thử 20 phút với Minh Vũ, rồi quyết định có làm tô màu và dán hình hay không.
+- Buổi thử 20 phút với người chơi lớp 3, rồi quyết định có làm tô màu và dán hình hay không.

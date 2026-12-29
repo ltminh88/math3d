@@ -12,7 +12,7 @@ Quyết định đã chốt (không bàn lại): PIN 4 số · Chờ trao → Đ
 - **Nhập mã luôn tạo profile id mới** (`profile-replacement.ts:127-131`). Nhật ký khoá theo `profileId` sẽ bị bỏ rơi y như bản ghi tuần, trừ khi chép sang giống cách R221.1 đang làm với tuần.
 - `crypto.subtle` **chỉ có trong secure context** — đúng lý do `new-id.ts:1-3` phải tự dựng UUID khi chạy qua `http://192.168.x.x`. Kế hoạch nháp băm SHA-256 bằng `crypto.subtle` sẽ **gãy khi thử trên iPad qua LAN** (Vercel https thì chạy).
 - PIN dùng chung máy hợp với `settings-store.ts` (localStorage + fallback bộ nhớ, "Device settings").
-- Không thấy chặn theo khối lớp trong `src/shop/*` (`SHOP_TABS` giống nhau cho cả hai bé, `shop-panel-markup.ts:18`). Linh My (lớp 1) hiện vẫn thấy tab Quà thật.
+- Không thấy chặn theo khối lớp trong `src/shop/*` (`SHOP_TABS` giống nhau cho cả hai bé, `shop-panel-markup.ts:18`). người chơi lớp 1 hiện vẫn thấy tab Quà thật.
 - Supabase: outbox chở `SessionDelta` cho RPC `sync_batch` (`learning-types.ts`, `save-schema.ts:158`). Muốn chở nhật ký phải đổi RPC + bảng phía server.
 
 ## 2. Mô hình đe doạ thực tế
@@ -56,7 +56,7 @@ Người "tấn công" là bé 6–8 tuổi, không phải hacker. Điểm quan 
 - **Đa tab**: đổi trạng thái đi qua hàng đợi ghi của `game-store.ts:76` + `refresh()`; kiểm tra tiến 1 bậc nằm **trong** tx. PIN/khoá ở localStorage: tab khác đọc lại khi mở hộp nhập PIN (không cache).
 - **Giao diện chạm**: không dùng `<input inputmode="numeric">` — iPad bật bàn phím to che hộp thoại, điện thoại ngang chỉ còn ~375px chiều cao. Tự vẽ bàn phím 3×4 nút ≥48px, 4 chấm hiển thị; ở màn ngang chia 2 cột (chấm + tiêu đề bên trái, bàn phím bên phải). Thêm project test máy tính bảng như quy ước sẵn có.
 - **Supabase**: không chở. Phải đổi RPC + bảng server mà chỉ để phụ huynh xem trên chính máy đó — không đáng. Đồng ý với kế hoạch nháp.
-- **Bé lớp 1**: shop không phân biệt khối lớp. Có định đổi luật quà cho Linh My không thì nằm ngoài việc này, nhưng nếu sắp đổi thì nên biết trước (xem câu hỏi 3).
+- **Bé lớp 1**: shop không phân biệt khối lớp. Có định đổi luật quà cho người chơi lớp 1 không thì nằm ngoài việc này, nhưng nếu sắp đổi thì nên biết trước (xem câu hỏi 3).
 
 ## 5. Góp ý cho kế hoạch nháp
 
@@ -77,4 +77,4 @@ Lý do: không đổi version DB, không đổi định dạng mã lưu (không 
 
 1. Mã lưu có cần mang nhật ký quà không? Đề xuất: **không** ở bản đầu (đổi máy/cài lại thì mất lịch sử, giới hạn tuần vẫn giữ). Nếu cần → làm M3D9, chỉ mang quà chưa dùng xong.
 2. Quên PIN: chấp nhận nút "Quên mã PIN" trong app (giữ 3 giây, đặt lại, để dấu vết trong lịch sử) thay cho hướng dẫn devtools?
-3. Linh My (lớp 1) có dùng tab Quà thật như anh Minh Vũ không, hay sắp có luật riêng? (Chỉ ảnh hưởng nếu luật riêng làm trước.)
+3. người chơi lớp 1 có dùng tab Quà thật như người chơi lớp 3 không, hay sắp có luật riêng? (Chỉ ảnh hưởng nếu luật riêng làm trước.)
