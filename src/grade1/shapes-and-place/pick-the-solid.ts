@@ -83,6 +83,7 @@ function pickingSolid(rng: Rng, tier: SkillTier) {
     steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
+    asks: [`solid:${asked}`],
     numbers: `solid:${options.find((one) => one.correct)?.id}`,
   };
 }
@@ -101,6 +102,7 @@ function pickingThing(rng: Rng, tier: SkillTier) {
     steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
+    asks: [`thing:${asked}`],
     numbers: `solid:object-${options.find((one) => one.correct)?.id}`,
   };
 }
@@ -142,6 +144,7 @@ function thingForm(rng: Rng, tier: SkillTier) {
     work: [],
     scene: { kind: 'g1-solid-object' as const, object: object.id },
     hints: [hints],
+    asks: [`name:${asked}`],
     numbers: `solid:object-${object.id}`,
   };
 }

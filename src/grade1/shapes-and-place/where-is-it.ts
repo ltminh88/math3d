@@ -155,6 +155,7 @@ export const whereIsIt: Grade1Generator = (rng, tier) => {
           options: thingOptions(rng, where.things, askedThing),
         },
       ],
+      asks: ['between'],
       numbers: `where:between:${where.things.join(':')}`,
     };
   }
@@ -172,6 +173,7 @@ export const whereIsIt: Grade1Generator = (rng, tier) => {
           options: placeOptions(ASKED_PLACES[where.layout], askedPlace),
         },
       ],
+      asks: [`where:${where.layout}`],
       numbers: `where:${where.layout}:${askedThing}:${askedPlace}:${where.mark}`,
     };
   }
@@ -192,6 +194,7 @@ export const whereIsIt: Grade1Generator = (rng, tier) => {
         options: thingOptions(rng, where.things, askedThing),
       },
     ],
+    asks: [`which:${where.layout}`],
     numbers: `where:${where.layout}:${askedPlace}:${where.mark}:${where.things.join(':')}`,
   };
 };

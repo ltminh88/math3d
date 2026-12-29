@@ -82,10 +82,20 @@ function optionsOf(rng: Rng, { asked, count, picture, places }: Asked): ChoiceOp
   );
 }
 
-export const countShapes: Grade1Generator = (rng, tier) => {
+const ASKABLE = new Map<SkillTier, readonly (readonly Asked[])[]>();
+/** The table of a tier never changes, and a run draws from it hundreds of times. */
+function askableAt(tier: SkillTier): readonly (readonly Asked[])[] {
+  const known = ASKABLE.get(tier);
+  if (known) return known;
   const askable = SHAPE_PICTURES.map((picture) => waysToAsk(picture, tier)).filter(
     (ways) => ways.length > 0,
   );
+  ASKABLE.set(tier, askable);
+  return askable;
+}
+
+export const countShapes: Grade1Generator = (rng, tier) => {
+  const askable = askableAt(tier);
   let way: Asked;
   if (tier === 1) {
     way = pick(rng, pick(rng, askable));
@@ -117,6 +127,7 @@ export const countShapes: Grade1Generator = (rng, tier) => {
       seed: Math.floor(rng() * 1_000_000),
     },
     hints: [hints],
+    asks: [way.asked, String(way.count)],
     numbers: `${way.picture.id}:${way.asked}:${way.places.join('')}`,
   };
 };

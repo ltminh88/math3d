@@ -90,6 +90,7 @@ function picking(rng: Rng, tier: SkillTier) {
     steps: [{ kind: 'choice' as const, prompt: NO_PROMPT, options }],
     work: [],
     hints: [hints],
+    asks: [asked, 'pick'],
     numbers: `shape:${form.id}`,
   };
 }
@@ -110,6 +111,7 @@ function naming(rng: Rng, tier: SkillTier) {
     work: [],
     scene: { kind: 'g1-one-flat-shape' as const, form: form.id, colour },
     hints: [hints],
+    asks: [asked, 'name'],
     numbers: `shape:${form.id}`,
   };
 }
@@ -127,6 +129,7 @@ function thingShape(rng: Rng, tier: SkillTier) {
     work: [],
     scene: { kind: 'g1-shape-object' as const, object: thing.id },
     hints: [hints],
+    asks: [thing.shape, 'thing'],
     numbers: `shape:object-${thing.id}`,
   };
 }

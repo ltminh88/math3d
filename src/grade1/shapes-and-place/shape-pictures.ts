@@ -3,6 +3,7 @@
 // two pieces join into another shape. At 560 units wide a piece of 112 stays over 56 px on a low
 // iPad window and over 44 px on a phone; three to five pieces come and go between questions.
 import type { FlatShapeKind } from './flat-shape-forms';
+import { MORE_SHAPE_PICTURES } from './shape-pictures-more';
 
 export const PICTURE_WIDTH = 560;
 export const PICTURE_HEIGHT = 416;
@@ -189,4 +190,5 @@ export const SHAPE_PICTURES: readonly ShapePicture[] = [
     cell('triangle', 2, 2, 2, -90, true),
     cell('triangle', 3, 2, 4, 90),
   ]),
+  ...MORE_SHAPE_PICTURES,
 ];
