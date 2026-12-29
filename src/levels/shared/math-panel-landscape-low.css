@@ -61,6 +61,16 @@
     }
   }
 
+  /* A long remark and an open hint together leave the garden panel 26 px short
+     at 693x320 with a notch (English column sums, wrong with the hints open):
+     the remark takes the whole width under both columns, so it stands in two
+     lines instead of five in the narrow left column. */
+  .level-layer
+  .garden-panel.garden-panel.garden-panel:has(.feedback:not(:empty)):has(
+    > .hint-area:not([hidden])
+  ):has(.kit-step--done):has(> .garden-scene[data-keeps-answers]) {
+    grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback feedback" "hint hint";
+  }
   /* The market's words and keys as close together as those of the garden, cave and number fort. */
   .level-layer .market-panel {
     & .kit-step-card__story {
