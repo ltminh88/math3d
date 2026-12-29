@@ -104,7 +104,11 @@ for (const lang of ['vi', 'en'] as const) {
         );
       await settle();
       const before = await buttonsFromFace(page);
-      await page.locator('#dialog-content .kit-clock-setter__done').tap();
+      const done = page.locator('#dialog-content .kit-clock-setter__done');
+      await done.tap();
+      // A pressed button sits 2 px lower (`button:active`); Chromium keeps
+      // that state for about half a second after a tap, so wait it out.
+      await expect.poll(() => done.evaluate((button) => button.matches(':active'))).toBe(false);
       await settle();
       const note = page.locator('#dialog-content .kit-clock-setter__note');
       await expect(note, `${width}x${height}`).toBeVisible();
@@ -296,11 +300,13 @@ for (const lang of ['vi', 'en'] as const) {
     await waitDialogSettled(page);
     await page.locator('#grade1-maths-progress').tap();
     await waitDialogSettled(page);
-    const rows = page.locator('.g1-progress-row');
-    await expect(rows).toHaveCount(5);
-    for (const row of await rows.all())
-      await expect(row.locator('.g1-progress-row__line')).toHaveCount(2);
-    await expect(rows.first()).toContainText('8');
+    // The five written blocks, each with its two lines. Block 5 is not
+    // seeded here, so this holds whether or not it is open yet.
+    for (const block of [1, 2, 3, 4, 6])
+      await expect(
+        page.locator(`.g1-progress-row[data-block="${block}"] .g1-progress-row__line`),
+      ).toHaveCount(2);
+    await expect(page.locator('.g1-progress-row').first()).toContainText('8');
     for (const [width, height] of [
       [1194, 760],
       [1080, 702],
