@@ -81,12 +81,25 @@ describe('an exam question', () => {
   it('shows no hint button, after two misses and on the next step too', async () => {
     const { type } = await openExam(TWO_STEPS);
     expect(hintButton()?.hidden).toBe(true);
+    expect(hintButton()?.disabled).toBe(true);
     type(5);
     expect(hintButton()?.hidden).toBe(true);
+    expect(hintButton()?.disabled).toBe(true);
+    expect(hintButton()?.className).not.toContain('offer');
     type(6);
     expect(hintButton()?.hidden).toBe(true);
+    expect(hintButton()?.className).not.toContain('offer');
     type(3);
     expect(hintButton()?.hidden).toBe(true);
+    expect(hintButton()?.disabled).toBe(true);
+  });
+
+  it('clicking the hidden hint button by code shows no hint', async () => {
+    const { type } = await openExam(TWO_STEPS);
+    type(5);
+    hintButton()?.click();
+    expect(content.querySelector('.daily-hint-area')?.hidden).toBe(true);
+    expect(feedback()).toBe('Chưa đúng rồi, bạn thử lại nhé.');
   });
 
   it('says only "try again" after the first and second miss, in Vietnamese', async () => {
