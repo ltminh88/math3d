@@ -418,3 +418,45 @@ test('result scroll law with none and three missed, and another test deals new s
   await expect(page.locator('[data-review-n]')).toHaveCount(3);
   await assertResultFits(page, SCROLL_LAW_SIZES);
 });
+
+for (const lang of ['vi', 'en'] as const) {
+  test(`the term-test card stands beside continue on low frames (${lang})`, async ({
+    page,
+  }, info) => {
+    const touch = isTouch(info);
+    await page.addInitScript(
+      (chosen) => localStorage.setItem('math3d.settings', JSON.stringify({ lang: chosen })),
+      lang,
+    );
+    await boot(page);
+    await press(page, page.locator('#open-lesson'), touch);
+    await expect(page.locator('#lesson-term-test')).toBeVisible();
+    for (const [width, height] of [
+      [375, 667],
+      [360, 640],
+      [740, 360],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      const seen = await page.evaluate(() => {
+        const card = document.querySelector('#lesson-term-test') as HTMLElement;
+        const cont = document.querySelector('#lesson-continue') as HTMLElement;
+        const a = card.getBoundingClientRect();
+        const b = cont.getBoundingClientRect();
+        const clipped = (el: HTMLElement) =>
+          el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+        return {
+          overlap: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top,
+          cardHeight: a.height,
+          continueHeight: b.height,
+          cardClipped: clipped(card),
+          continueClipped: clipped(cont),
+        };
+      });
+      expect(seen.overlap, `${lang} ${width}x${height}`).toBe(false);
+      expect(seen.cardHeight, `${lang} ${width}x${height}`).toBeGreaterThanOrEqual(44);
+      expect(seen.continueHeight, `${lang} ${width}x${height}`).toBeGreaterThanOrEqual(44);
+      expect(seen.cardClipped, `${lang} ${width}x${height}`).toBe(false);
+      expect(seen.continueClipped, `${lang} ${width}x${height}`).toBe(false);
+    }
+  });
+}

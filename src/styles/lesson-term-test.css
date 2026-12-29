@@ -29,3 +29,36 @@
     margin-bottom: 8px;
   }
 }
+
+/* On low frames the card stands beside "Học tiếp" instead of above the
+   lesson list, so the rows a child sees first do not shrink. */
+@media (max-width: 700px) and (max-height: 699px), (max-height: 520px) and (orientation: landscape) {
+  .lesson-picker-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .lesson-picker-top > * {
+    margin: 0;
+  }
+  .lesson-picker-top > .lesson-continue,
+  .lesson-picker-top > .lesson-all-done {
+    grid-area: 1 / 1;
+    padding-inline: 12px;
+  }
+  .lesson-picker-top > .lesson-term-test {
+    grid-area: 1 / 2;
+    width: 132px;
+    min-height: 44px;
+    margin: 0;
+    padding: 4px 10px;
+  }
+  .lesson-picker-top .lesson-term-test__title {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .lesson-picker-top .lesson-term-test__rules {
+    display: none;
+  }
+}

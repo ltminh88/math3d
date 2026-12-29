@@ -76,7 +76,10 @@ export function lessonPickerHtml(
     ? `<button type="button" id="lesson-term-test" class="secondary wide lesson-term-test"><span class="lesson-term-test__title">${tt('title')}</span><span class="lesson-term-test__rules">${tt('rulesLine')}</span></button>`
     : '';
 
-  return `${termTestHtml}${continueHtml}${topicsInOrder()
+  const topHtml = termTest
+    ? `<div class="lesson-picker-top">${termTestHtml}${continueHtml}</div>`
+    : continueHtml;
+  return `${topHtml}${topicsInOrder()
     .map((t) => topicHtml(t.id))
     .join('')}`;
 }
