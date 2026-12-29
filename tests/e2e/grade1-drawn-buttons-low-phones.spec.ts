@@ -34,6 +34,8 @@ async function openMath1(page: Page, lang: 'vi' | 'en'): Promise<void> {
 
 interface Measure {
   buttons: { x: number; y: number; width: number; height: number; frame: number }[];
+  /** Room from the card's edges to the first and last button: equal when the row is centred. */
+  margins: [number, number];
   scroll: number;
   overlaps: string[];
   feedbackCut: boolean;
@@ -74,8 +76,14 @@ const measure = (page: Page): Promise<Measure> =>
     const feedback = panel.querySelector('.feedback') as HTMLElement | null;
     const panelBox = panel.getBoundingClientRect();
     const feedbackBox = rect(feedback);
+    const firstButton = buttons[0];
+    const lastButton = buttons.at(-1);
     return {
       buttons,
+      margins: [
+        (firstButton?.x ?? 0) - panelBox.x,
+        panelBox.x + panelBox.width - ((lastButton?.x ?? 0) + (lastButton?.width ?? 0)),
+      ],
       scroll: panel.scrollHeight - panel.clientHeight,
       overlaps,
       feedbackCut: Boolean(
@@ -123,6 +131,10 @@ for (const lang of ['vi', 'en'] as const)
       await expect(page.locator('.math1-panel .kit-question-speaker')).toBeVisible();
       const first = await measure(page);
       expect(first.speaker, `${where} speaker`).toBe(true);
+      expect(
+        Math.abs(first.margins[0] - first.margins[1]),
+        `${where} margins ${first.margins}`,
+      ).toBeLessThanOrEqual(2);
       for (const button of first.buttons)
         expect(button.frame, `${where} frame width`).toBeGreaterThanOrEqual(89.5);
       // The one size allowed a few px of scroll, in English only.
@@ -142,12 +154,34 @@ for (const lang of ['vi', 'en'] as const)
         const step = window.__math1?.state().steps[0] as { index: number; count: number };
         return (step.index + 1) % step.count;
       });
-      await page.locator('.math1-panel .kit-choices--drawn button').nth(wrong).tap();
+      const picked = page.locator('.math1-panel .kit-choices--drawn button').nth(wrong);
+      await picked.tap();
       await expect(page.locator('.math1-panel .feedback')).not.toBeEmpty();
+      // A tapped button stays pressed for a while, sunk 2 px by the base sheet; measuring
+      // then reads that sink as the button having moved.
+      await expect.poll(() => picked.evaluate((button) => button.matches(':active'))).toBe(false);
       const answered = await measure(page);
       stayedPut(`${where} wrong pick`, first, answered);
       expect(answered.scroll, `${where} wrong scroll`).toBeLessThanOrEqual(scrollRoom);
       expect(answered.overlaps, `${where} wrong overlaps`).toEqual([]);
       expect(answered.feedbackCut, `${where} feedback cut`).toBe(false);
+    }
+    // The same row on a tablet: centred there too, the drawing no smaller.
+    for (const [width, height] of [
+      [1194, 834],
+      [1024, 694],
+      [795, 834],
+    ] as const) {
+      const where = `${lang} ${width}x${height}`;
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.__levelSweep?.present('g1-flat-shapes', 1, 1));
+      await expect(page.locator('.math1-panel .kit-choices--drawn button')).toHaveCount(3);
+      const tablet = await measure(page);
+      expect(
+        Math.abs(tablet.margins[0] - tablet.margins[1]),
+        `${where} margins ${tablet.margins}`,
+      ).toBeLessThanOrEqual(2);
+      for (const button of tablet.buttons)
+        expect(button.frame, `${where} frame width`).toBeGreaterThanOrEqual(139.5);
     }
   });

@@ -48,6 +48,13 @@
       grid-auto-flow: column;
     }
   }
+  /* The empty scene still claims the picture area this frame has no room for, and the browser
+     adds a blank column for it, pushing the three buttons off centre. */
+  .level-layer
+    .math1-panel.math1-panel:has(.kit-choices--drawn)
+    > .numberfort-scene:not(:has(> svg)) {
+    display: none;
+  }
 }
 
 /* Phones: the same row of three, lower, and the frame still over 90 px. */

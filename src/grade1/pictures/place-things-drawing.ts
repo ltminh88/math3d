@@ -159,7 +159,8 @@ const MARKS: Readonly<Record<string, () => SVGGElement>> = {
     ),
 };
 
-/** One thing of a place picture in its box of 120, in the colour its place gives it. */
+/** How far each thing is lowered so its lowest drawn point stands on the ground it stands on:
+ * these drawings end above the foot of their box, and a thing must not float. */
 const DROP: Readonly<Record<string, number>> = {
   cat: 5.5,
   dog: 5.5,
@@ -170,6 +171,7 @@ const DROP: Readonly<Record<string, number>> = {
   'flower-pot': 5.5,
 };
 
+/** One thing of a place picture in its box of 120, in the colour its place gives it. */
 export function drawPlaceThing(id: string, colour: number): SVGGElement {
   const draw = THINGS[id];
   if (!draw) throw new Error(`grade 1: no place thing "${id}"`);
