@@ -56,7 +56,7 @@ export const tt = defineStrings('term-test', {
     praiseZero:
       'You finished the whole test, and that matters most. Let us review, then try another one!',
     areaRight: 'Right',
-    areaReview: 'Review again',
+    areaReview: 'Review',
     areaState: '{area}: {state}',
     reviewButton: 'Review: {area} ({kind} {n})',
     lessonWord: 'Lesson',
