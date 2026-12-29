@@ -66,7 +66,7 @@
      the remark takes the whole width under both columns, so it stands in two
      lines instead of five in the narrow left column. */
   .level-layer
-  .garden-panel.garden-panel.garden-panel:has(> .feedback:not(:empty)):has(
+  .garden-panel.garden-panel.garden-panel:has(.feedback:not(:empty)):has(
     > .hint-area:not([hidden])
   ):has(.kit-step--done):has(> .garden-scene[data-keeps-answers]) {
     grid-template-areas: "title steps" "scene steps" "scene steps" "story steps" "feedback feedback" "hint hint";
