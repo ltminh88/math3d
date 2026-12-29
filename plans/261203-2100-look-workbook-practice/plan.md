@@ -11,7 +11,7 @@ created: 2026-12-03
 
 # Vở bài tập LOOK 1
 
-Minh Vũ đã có 52 chặng LOOK. Kế hoạch này thêm một sách luyện tập riêng, đi theo đúng nhịp 6 tiết
+người chơi lớp 3 đã có 52 chặng LOOK. Kế hoạch này thêm một sách luyện tập riêng, đi theo đúng nhịp 6 tiết
 mỗi bài của vở: Words, Grammar, Reading, Grammar, Phonics, Value.
 - Phần nào trong vở phải viết thì trong game đổi thành chạm.
 - Câu và hình trong repo đều do mình tự viết. Bài nguyên văn của vở chỉ nằm trong gói có mật khẩu.
@@ -108,7 +108,7 @@ Thứ tự từng làn:
 ## Unresolved questions (cần duyệt; đáp án đề xuất in đậm)
 1. Chọn (A) hay (B)? → **(B)**
 2. Chặng vở mở khi bài LOOK có bao nhiêu sao? → **≥ 2 sao**
-3. Vòng `letter-pick` trong vở trả 0 xu cho Minh Vũ? → **Giữ** (7/8 vòng còn lại vẫn có thưởng)
+3. Vòng `letter-pick` trong vở trả 0 xu cho người chơi lớp 3? → **Giữ** (7/8 vòng còn lại vẫn có thưởng)
 4. Hoãn tô màu và dán hình? → **Có**, làm sau buổi thử với bé
 5. Thưởng cho ghép câu? → **Cố định bằng một câu đúng bậc 1, có tính sao, không ghi Leitner**
 6. Hai chặng Starters mở khi nào? → **Khi chặng LOOK 52 có ≥ 2 sao**

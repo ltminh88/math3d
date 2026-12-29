@@ -93,7 +93,7 @@ Order / digest pins (break if draw consumption or pool order changes):
 - :54 clip counts "232 / 206 / 300 Look texts" - repo has 1253 mp3 (9.1 MB) after the 508-clip play-time batch (docs/project-changelog.md:49).
 - :55 "There is no build-pack.mjs, check-overlap.mjs or emit-pack-function.mjs in the repo yet" and "server function ... pending" - all three exist in `tools/english-pack/` with npm scripts `pack:build|check-overlap|emit`; `look-wb` is a third book id; contract stage bound is per book (`english-pack-contract.ts:174`), not "stages 1-8".
 - :50 "Look gate reads `englishBookHasWords`" / :52 daily lists look in both maps: not re-verified; only the points above were checked against code.
-- :33-34 reward rules reference "grade-3 child"; the current profiles are the grade-3 (Minh Vu) and grade-1 (Linh My); no change needed beyond that.
+- :33-34 reward rules reference "grade-3 child"; the current profiles are the grade-3 player and the grade-1 player; no change needed beyond that.
 - Also absent from the doc: `LOOK_WB_READY_STAGES` gate, look-wb book/skills, scripted planner (no no-repeat), English `seen` (after this work).
 
 ## Unresolved questions

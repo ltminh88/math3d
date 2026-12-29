@@ -13,7 +13,7 @@ export const PRE_REWARD_LOG_AUDIO = { sound: true, music: false };
 export const PRE_REWARD_LOG_SNAPSHOT: GameSnapshot = {
   profile: {
     ...newProfile('p1', 'child'),
-    nickname: 'Minh Vũ',
+    nickname: 'Anh Thử',
     learner: 'grade3',
     avatarId: 'boy',
   },
@@ -45,11 +45,11 @@ export const PRE_REWARD_LOG_BOUGHT_SNAPSHOT: GameSnapshot = {
 export const PRE_REWARD_LOG_M3D8_CODE = [
   'M3D8-eyJ4IjoxMjAsImMiOjQ1LCJhIjoiYm95IiwiZyI6WzQsMywxXSwicyI6WzEsMF0sIm4iOjEyLCJmIjpbWyIz',
   'eDciLDksNyw0MTAwMCwzLDAsMTc5NjAyOTIwMF1dLCJkIjpbMjA3ODcsNV0sImVjIjo1MDAwLCJwIjpbImdyYWRl',
-  'MyIsIk1pbmggVlx1MDE2OSJdfQ-0bc04286',
+  'MyIsIkFuaCBUaFx1MWVlZCJdfQ-f7d88e29',
 ].join('');
 
 export const PRE_REWARD_LOG_BOUGHT_M3D8_CODE = [
   'M3D8-eyJ4IjoxMjAsImMiOjQ1LCJhIjoiYm95IiwiZyI6WzQsMywxXSwicyI6WzEsMF0sIm4iOjEyLCJmIjpbWyIz',
   'eDciLDksNyw0MTAwMCwzLDAsMTc5NjAyOTIwMF1dLCJkIjpbMjA3ODcsNV0sImVjIjoyMDAwLCJydyI6MjA3ODcs',
-  'InAiOlsiZ3JhZGUzIiwiTWluaCBWXHUwMTY5Il19-46cbfe79',
+  'InAiOlsiZ3JhZGUzIiwiQW5oIFRoXHUxZWVkIl19-a6282a41',
 ].join('');
