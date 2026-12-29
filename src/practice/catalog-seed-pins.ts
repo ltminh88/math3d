@@ -61,12 +61,15 @@
 // (wp-times-compare, wp-difference-compare).
 // Re-pinned for real trips and evenings: cars seat four or more and twelve are enough
 // (div-rem-ceil); no evening is above 34 °C (meas-temperature-compare).
+// Re-pinned for dividing by the tables: a compare story that asks "gấp mấy lần"
+// keeps the smaller quantity at most 10 (wp-times-compare, wp-difference-compare
+// tier 3), and fraction-wp tier 1 asks for a share of at most 10.
 export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-times-then-add': 'e7e3cc41',
   'wp-divide-then-add': 'b0205115', // owner-range table: named child holds at most 40
   'wp-more-less-then-total': '6751f339', // owner-range table: named child holds at most 40
   'wp-unit-then-times': 'ec584cc1',
-  'wp-times-compare': 'dbf66d35',
+  'wp-times-compare': '41b5a6e9',
   'div-rem-floor': '2b983491',
   'div-rem-ceil': '2c7dea3b',
   'unknown-add-sub': '5a415336',
@@ -79,7 +82,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'expr-from-story': '12e276cf',
   'choose-all-correct': '50433e2f',
   'tf-explain': 'aedc1089',
-  'wp-difference-compare': 'bb3b7230',
+  'wp-difference-compare': 'df9e345e',
   'geo-midpoint': '1bfa994b',
   'geo-circle-parts': 'dc5be7b8',
   'geo-radius-diameter': 'a1a7ebf2',
@@ -138,7 +141,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'fraction-pick-picture': 'a0593e58',
   'fraction-of-set-circle': '762f2f01',
   'fraction-of-set-number': '4b00a4e0',
-  'fraction-wp': 'bae752b1', // owner-range table: share/give name nothing alive
+  'fraction-wp': '440bcfa2', // owner-range table: share/give name nothing alive
   'clock-read-hour-half': 'ddaf8034',
   'clock-read-5min': 'db36d9a0',
   'clock-read-minute': 'ab62a170',

@@ -25,16 +25,25 @@ function comparePair(
   rng: Rng,
   tier: SkillTier,
   ctx: CompareContext,
+  byTables: boolean,
 ): { big: number; small: number; n: number } {
   const top = topOf(ctx, tier);
   const low = (n: number): number =>
     ctx.fullMin !== undefined && ctx.fullMin * n <= top ? ctx.fullMin : (ctx.min ?? 2);
+  // "Gấp mấy lần" divides the bigger quantity by the smaller one, and dividing
+  // by a two-digit number is next year's work: a story that asks it keeps the
+  // smaller quantity within the tables. A place whose floor is 10 (a class, a
+  // garden, a stall) then holds exactly 10 on the smaller side, and a shop
+  // keeps only the factors where its fuller floor of 21 never applied, since
+  // that floor is above the cap and those factors drop out below.
+  const cap = byTables ? 10 : Number.POSITIVE_INFINITY;
+  const room = (n: number): number => Math.min(cap, Math.floor(top / n));
   const factors = [...TIER_RANGES[tier].factors, ...(tier > 1 ? [10] : [])];
   const n = pick(
     rng,
-    factors.filter((f) => low(f) * f <= top),
+    factors.filter((f) => low(f) <= room(f)),
   );
-  const small = randInt(rng, low(n), Math.floor(top / n));
+  const small = randInt(rng, low(n), room(n));
   return { big: small * n, small, n };
 }
 
@@ -49,7 +58,9 @@ function compare(
     rng,
     contexts.filter((c) => fitsTier(c, tier)),
   );
-  const { big, small, n } = comparePair(rng, tier, ctx);
+  // Tier 3 asks the other question first, so a difference story there asks
+  // "gấp mấy lần" too; only difference tiers 1 and 2 never divide.
+  const { big, small, n } = comparePair(rng, tier, ctx, finalAsk === 'times' || tier === 3);
   const item = pick(rng, ctx.nouns);
   const story = ref(ctx.key, { big, small, item });
   const askTimes = ref(ctx.askTimes, { item });

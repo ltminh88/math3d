@@ -148,20 +148,25 @@ export const fractionWp: FractionGenerator = (rng, tier) => {
   // Tier 3 only tells stories about one child's things, so it stops at what a
   // child holds.
   const max = tier === 1 ? 24 : tier === 2 ? 36 : CHILD_MAX;
-  const drawnPart = setSize(rng, n, max) / n;
+  // Tier 1 follows the division tables lesson, so the share it asks for (the quotient)
+  // stays within the tables: the whole set is at most 10 shares.
+  const drawnPart = setSize(rng, n, tier === 1 ? Math.min(max, 10 * n) : max) / n;
   // Tier 3 asks a second step ("how many are left?"), which only the stories
-  // with a noun can phrase (share/eat/give/pack).
-  const ctx =
+  // with a noun can phrase (share/eat/give/pack). A tier-1 class story needs
+  // 24–40 children in shares of at most 10, which halves cannot make, so the
+  // class story is left out when n is 2 there.
+  const contexts: readonly WpContext[] =
     tier === 3
-      ? pick(rng, ['share', 'eat', 'give', 'pack'] as const)
-      : pick(rng, ['share', 'eat', 'class', 'read', 'give', 'pack'] as const);
+      ? ['share', 'eat', 'give', 'pack']
+      : ['share', 'eat', 'class', 'read', 'give', 'pack'];
+  const ctx = pick(rng, tier === 1 && n === 2 ? contexts.filter((c) => c !== 'class') : contexts);
   // One child eats two or three of something, not ten: a larger drawn share folds into 2–3
   // (no extra draw, so the other stories keep the amounts they had).
   let part = ctx === 'eat' ? 2 + ((drawnPart - 2) % 2) : drawnPart;
   if (ctx === 'class') {
     // A class has 24–40 children, whatever the tier's own cap drew.
     const parts: number[] = [];
-    for (let k = Math.ceil(24 / n); k * n <= 40; k++) parts.push(k);
+    for (let k = Math.ceil(24 / n); k * n <= 40 && (tier > 1 || k <= 10); k++) parts.push(k);
     part = pick(rng, parts);
   }
   const { story, ask } = WP_STORIES[ctx];
