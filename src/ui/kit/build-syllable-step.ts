@@ -1,7 +1,7 @@
 // The build-a-syllable widget: three rows of cards (first sound, rhyme, tone), one tap in
 // each row, and the syllable standing big above them as it is spelled out — c, then ca, then
 // cá. It plays an `order` step with `rows`: the cards are the step's tiles in its bank, each
-// named by its tile, and "Xong" submits the three tile numbers. Tone cards draw the mark
+// named by its tile, and the done button submits the three tile numbers. Tone cards draw the mark
 // itself as svg strokes in a dashed box, its name small underneath; the không dấu card is
 // an empty box. The mark is drawn, never typed: a dotted circle renders differently on
 // every machine.
@@ -9,6 +9,7 @@
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
 import { joinSyllable, TONE_NAMES, type Tone } from '../../viet1/syllable';
 import '../viet1/build-syllable-card.css';
+import { tk } from './ui-kit-strings';
 
 type BuildStep = Extract<ReasoningStep, { kind: 'order' }> & {
   readonly rows: NonNullable<Extract<ReasoningStep, { kind: 'order' }>['rows']>;
@@ -82,7 +83,7 @@ export function createBuildSyllableStep(
   const check = doc.createElement('button');
   check.type = 'button';
   check.className = 'viet1-build-check kit-order__done';
-  check.textContent = 'Xong';
+  check.textContent = tk('ok');
   check.disabled = true;
   check.addEventListener('click', () => {
     if (picked.every((tile) => tile !== undefined)) onDone(picked as number[]);
@@ -138,9 +139,9 @@ export function createBuildSyllableStep(
     card.textContent = value;
   };
   const rows = [
-    row('Âm đầu', 0, step.rows.initials, text),
-    row('Vần', 1, step.rows.rhymes, text),
-    row('Dấu', 2, step.rows.tones, (name, card) => {
+    row(tk('buildInitial'), 0, step.rows.initials, text),
+    row(tk('buildRhyme'), 1, step.rows.rhymes, text),
+    row(tk('buildTone'), 2, step.rows.tones, (name, card) => {
       const mark = doc.createElement('span');
       mark.className = 'viet1-tone-mark';
       const drawn = toneMarkSvg(toneOfName(name), doc);

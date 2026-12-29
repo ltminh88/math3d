@@ -2,6 +2,7 @@
 // standing big above them as it is spelled out. Tone cards draw the mark itself as svg
 // strokes in a dashed box, its name small underneath; không dấu is an empty box.
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import { setLanguage } from '../../i18n/i18n';
 import { element, type FakeElement, stubPage } from '../english/home-page-fake-dom';
 
 stubPage();
@@ -96,6 +97,21 @@ describe('the build card', () => {
     expect(shown()).toBe('cá');
     (host.querySelector('.viet1-build-check') as FakeElement).click();
     expect(answered).toHaveBeenCalledExactlyOnceWith([0, 3, 7]);
+  });
+
+  it('the done button and row labels follow the page language', () => {
+    setLanguage('en');
+    try {
+      const widget = createBuildSyllableStep(step, vi.fn(), document);
+      const host = element('host');
+      host.append(widget.element as unknown as FakeElement);
+      expect(host.querySelector('.viet1-build-check')?.textContent).toBe('Done');
+      expect(
+        host.querySelectorAll('.viet1-build-row').map((row) => row.getAttribute('aria-label')),
+      ).toEqual(['First sound', 'Rhyme', 'Tone']);
+    } finally {
+      setLanguage('vi');
+    }
   });
 
   it('a wrong joining is marked on the rows that differ', () => {

@@ -157,6 +157,48 @@ describe('each kind of Vietnamese question', () => {
       }
   });
 
+  it('finding a sound never gives the answer away in print or aloud', () => {
+    // What the speaker reads for each first sound, written by hand; a rhyme is read as
+    // written and a tone by its name.
+    const spokenInitial: Record<string, string> = {
+      b: 'bờ',
+      c: 'cờ',
+      d: 'dờ',
+      đ: 'đờ',
+      g: 'gờ',
+      h: 'hờ',
+      k: 'cờ',
+      l: 'lờ',
+      m: 'mờ',
+      n: 'nờ',
+      r: 'rờ',
+      s: 'sờ',
+      t: 'tờ',
+      v: 'vờ',
+      x: 'xờ',
+      ch: 'chờ',
+      gh: 'gờ',
+      gi: 'dờ',
+      kh: 'khờ',
+      ng: 'ngờ',
+      ngh: 'ngờ',
+      nh: 'nhờ',
+      ph: 'phờ',
+      qu: 'quờ',
+      th: 'thờ',
+      tr: 'trờ',
+    };
+    for (const stage of [1, 2, 3, 4])
+      for (const item of items(stage, 3, true)) {
+        if (!item.kind.startsWith('find-')) continue;
+        const params = item.story.params ?? {};
+        const asked = String(params.initial ?? params.rhyme ?? params.tone ?? 'không dấu');
+        const spoken = item.kind === 'find-initial' ? (spokenInitial[asked] as string) : asked;
+        expect(item.word, `${item.kind} asks ${asked}`).not.toBe(asked);
+        expect(item.word, `${item.kind} asks ${asked}`).not.toBe(spoken);
+      }
+  });
+
   it('stage 3 spelling has at least 24 different questions', () => {
     const seen = new Set(
       [...items(3, 2, true), ...items(3, 3, true)]

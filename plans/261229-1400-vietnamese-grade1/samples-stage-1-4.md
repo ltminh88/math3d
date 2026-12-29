@@ -326,8 +326,8 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào bắt đầu bằng âm ch?
   Nút: đò / chó / bò — đúng: chó
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
-- Đề: Tiếng nào bắt đầu bằng âm b?
-  Nút: bờ / lỡ / cờ — đúng: bờ
+- Đề: Tiếng nào bắt đầu bằng âm ch?
+  Nút: cho / đỏ / bò — đúng: cho
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm ch?
   Nút: lá / ba / chả — đúng: chả
@@ -654,17 +654,17 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào có dấu ngã?
   Nút: hũ / dù / đủ — đúng: hũ
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu hỏi?
-  Nút: gò / đỏ / đi — đúng: đỏ
+- Đề: Tiếng nào có dấu sắc?
+  Nút: ghi / chị / bí — đúng: bí
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
 - Đề: Tiếng nào có dấu huyền?
   Nút: na / gà / lá — đúng: gà
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào không có dấu thanh?
-  Nút: mẹ / ghẹ / ghe — đúng: ghe
+- Đề: Tiếng nào có dấu huyền?
+  Nút: giỏ / mỏ / giò — đúng: giò
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào không có dấu thanh?
-  Nút: lò / no / gò — đúng: no
+- Đề: Tiếng nào có dấu sắc?
+  Nút: mẹ / né / ghẹ — đúng: né
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
 - Đề: Tiếng nào có dấu sắc?
   Nút: chè / ghẹ / bé — đúng: bé
@@ -681,14 +681,14 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào bắt đầu bằng âm gh?
   Nút: giẻ / ghẹ / mẹ — đúng: ghẹ
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
-- Đề: Tiếng nào bắt đầu bằng âm nh?
-  Nút: ghé / mẹ / nhẹ — đúng: nhẹ
+- Đề: Tiếng nào bắt đầu bằng âm gh?
+  Nút: đế / ghê / bế — đúng: ghê
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm k?
   Nút: ghê / bế / kể — đúng: kể
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm b?
-  Nút: bò / nho / lò — đúng: bò
+  Nút: gỗ / bố / cô — đúng: bố
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 
 ## Chặng 3, bậc 1
@@ -990,20 +990,20 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào có dấu huyền?
   Nút: chua / cho / chìa — đúng: chìa
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu huyền?
-  Nút: nho / nhì / nghỉ — đúng: nhì
+- Đề: Tiếng nào có dấu nặng?
+  Nút: nhà / nhẹ / chè — đúng: nhẹ
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu sắc?
-  Nút: ngã / giá / nhà — đúng: giá
+- Đề: Tiếng nào không có dấu thanh?
+  Nút: ghẹ / mì / ghi — đúng: ghi
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
 - Đề: Tiếng nào có dấu sắc?
   Nút: má / gà / thả — đúng: má
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu sắc?
-  Nút: nhẹ / vẽ / né — đúng: né
+- Đề: Tiếng nào không có dấu thanh?
+  Nút: na / nụ / sả — đúng: na
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu sắc?
-  Nút: mỏ / thìa / mía — đúng: mía
+- Đề: Tiếng nào có dấu huyền?
+  Nút: bí / bìa / mía — đúng: bìa
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
 - Đề: Tiếng nào có dấu hỏi?
   Nút: trú / chú / rủ — đúng: rủ
@@ -1020,14 +1020,14 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào bắt đầu bằng âm h?
   Nút: sổ / tổ / hồ — đúng: hồ
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
-- Đề: Tiếng nào bắt đầu bằng âm m?
-  Nút: mổ / xô / cô — đúng: mổ
+- Đề: Tiếng nào bắt đầu bằng âm th?
+  Nút: rìa / thìa / đĩa — đúng: thìa
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm x?
   Nút: bé / xé / hè — đúng: xé
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm m?
-  Nút: nghé / vé / mẹ — đúng: mẹ
+  Nút: mì / khỉ / chị — đúng: mì
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm l?
   Nút: đề / ghế / lê — đúng: lê
@@ -1367,11 +1367,11 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào bắt đầu bằng âm h?
   Nút: sổ / tổ / hồ — đúng: hồ
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
-- Đề: Tiếng nào bắt đầu bằng âm m?
-  Nút: mổ / xô / cô — đúng: mổ
+- Đề: Tiếng nào bắt đầu bằng âm th?
+  Nút: rìa / thìa / đĩa — đúng: thìa
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm m?
-  Nút: nghé / vé / mẹ — đúng: mẹ
+  Nút: mì / khỉ / chị — đúng: mì
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn chữ đứng đầu mỗi tiếng nhé!
 - Đề: Tiếng nào bắt đầu bằng âm l?
   Nút: đề / ghế / lê — đúng: lê
@@ -1385,8 +1385,8 @@ Câu nghe chỉ ở chặng 2 khi máy có giọng.
 - Đề: Tiếng nào có dấu sắc?
   Nút: ghé / tre / ghẹ — đúng: ghé
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
-- Đề: Tiếng nào có dấu sắc?
-  Nút: nhẹ / vẽ / né — đúng: né
+- Đề: Tiếng nào không có dấu thanh?
+  Nút: na / nụ / sả — đúng: na
   Gợi ý 1: Đọc chậm từng từ một nhé! Gợi ý 2: Nhìn dấu trên mỗi tiếng nhé!
 - Đề: Tiếng nào có dấu hỏi?
   Nút: khỉ / bí / mì — đúng: khỉ

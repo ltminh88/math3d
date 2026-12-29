@@ -49,3 +49,35 @@ export function confusablesOf(
   const group = groups.find((one) => one.includes(right));
   return group ? group.filter((one) => one !== right && taught.has(one)) : [];
 }
+
+/** What the speaker reads for each first sound, so a question never asks for a sound whose
+ * spoken name is itself the right word. */
+export const INITIAL_SPOKEN: Readonly<Record<string, string>> = {
+  b: 'bờ',
+  c: 'cờ',
+  d: 'dờ',
+  đ: 'đờ',
+  g: 'gờ',
+  h: 'hờ',
+  k: 'cờ',
+  l: 'lờ',
+  m: 'mờ',
+  n: 'nờ',
+  p: 'pờ',
+  r: 'rờ',
+  s: 'sờ',
+  t: 'tờ',
+  v: 'vờ',
+  x: 'xờ',
+  ch: 'chờ',
+  gh: 'gờ',
+  gi: 'dờ',
+  kh: 'khờ',
+  ng: 'ngờ',
+  ngh: 'ngờ',
+  nh: 'nhờ',
+  ph: 'phờ',
+  qu: 'quờ',
+  th: 'thờ',
+  tr: 'trờ',
+};

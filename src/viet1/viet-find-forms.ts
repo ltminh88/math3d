@@ -4,7 +4,7 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { ORDER_SENTENCES } from './order-sentences';
-import { sameSoundGroup } from './same-sound';
+import { INITIAL_SPOKEN, sameSoundGroup } from './same-sound';
 import { TONE_NAMES, type Tone } from './syllable';
 import { choiceStep, pictured, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
@@ -35,6 +35,16 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
   if (!ready) {
     ready = eligible.filter((target) => {
       const asked = featureOf(target);
+      // The right word never is the thing asked about, printed or read aloud: asking for
+      // the sound b must not be answered by the word the speaker just read for b, asking
+      // for a rhyme not by that rhyme standing alone, asking for a tone not by its name.
+      const askedForms =
+        kind === 'find-initial'
+          ? [asked, INITIAL_SPOKEN[asked] ?? '']
+          : kind === 'find-rhyme'
+            ? [asked]
+            : [TONE_NAMES[asked as Tone]];
+      if (askedForms.includes(target.word)) return false;
       const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
       return (
         eligible.filter(
