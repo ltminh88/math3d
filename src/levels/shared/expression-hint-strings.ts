@@ -57,7 +57,7 @@ export const EXPRESSION_HINT_STRINGS = {
     lookSignBySize: 'A result bigger than the first number: try + or ×. Smaller: try − or :.',
     planTrySigns: 'Put each sign in place of the ? and see which one gives the right result.',
     lookSignStory: 'Read the story again: is it adding, taking away, times as many or sharing?',
-    lookTwoSigns: 'Remember: × and : come first, + and − come after, wherever they stand.',
+    lookTwoSigns: 'Remember: × and ÷ come first, + and − come after, wherever they stand.',
     planTwoSigns: 'Try a pair of signs and work it all out. If it is wrong, change one sign.',
     lookTwoSignsStory: 'Find the two numbers next to this ? in the story. What happens to them?',
     planTwoSignsStory:

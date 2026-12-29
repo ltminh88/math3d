@@ -162,15 +162,28 @@ export async function switchPlayer(profileId: string): Promise<boolean> {
   return ok;
 }
 
-/** Committed + pending attempts/correct per fact (book check marks, settings summary). */
-export function factCountsView(): Record<FactKey, { attempts: number; correct: number }> {
-  const counts: Record<FactKey, { attempts: number; correct: number }> = {};
+/** Committed + pending attempts/correct per fact (book check marks, settings summary);
+    the first-try mask rides along from the committed record for the settings percent. */
+export function factCountsView(): Record<
+  FactKey,
+  { attempts: number; correct: number; recent?: number; recentCount?: number }
+> {
+  const counts: Record<
+    FactKey,
+    { attempts: number; correct: number; recent?: number; recentCount?: number }
+  > = {};
   const add = (key: FactKey, attempts: number, correct: number): void => {
     const c = counts[key] ?? { attempts: 0, correct: 0 };
-    counts[key] = { attempts: c.attempts + attempts, correct: c.correct + correct };
+    counts[key] = { ...c, attempts: c.attempts + attempts, correct: c.correct + correct };
   };
-  for (const [key, f] of Object.entries(store?.getSnapshot().factStats ?? {}))
+  for (const [key, f] of Object.entries(store?.getSnapshot().factStats ?? {})) {
     add(key, f.attempts, f.correct);
+    const c = counts[key];
+    if (c) {
+      c.recent = f.recent;
+      c.recentCount = f.recentCount;
+    }
+  }
   for (const delta of unsent.deltas())
     for (const [key, f] of Object.entries(delta.facts)) add(key, f.a, f.c);
   for (const [key, f] of Object.entries(batch?.pendingCounts() ?? {}))

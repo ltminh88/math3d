@@ -110,7 +110,7 @@ const define = (defineFn: typeof defineStrings) =>
         'Read one sentence at a time and work it out first. More than one can be true.',
       hint2Tf: 'Work it out yourself and compare with Nam’s number.',
       hint2TfFix: 'Work it out again slowly and write the right number.',
-      hint2Expression: '× and : before + and −; brackets first.',
+      hint2Expression: '× and ÷ before + and −; brackets first.',
       hint2ExpressionStory: 'Work out the first part first, then finish the rest.',
       hint2Perimeter: 'The perimeter is all the sides added up.',
       hint2Fence: 'The edging goes round the shape: that is its perimeter.',

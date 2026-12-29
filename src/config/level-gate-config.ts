@@ -41,6 +41,8 @@ export interface LevelGate {
   readonly requires: GateRequirement;
   /** Text on the gate's sign board. */
   readonly sign: string;
+  /** The board in English, where it differs: division is ÷ there, : in Vietnamese. */
+  readonly signEn?: string;
 }
 
 /**
@@ -70,6 +72,7 @@ export const LEVEL_GATES: readonly LevelGate[] = [
     facing: 0,
     requires: 'field',
     sign: '12 : 3',
+    signEn: '12 ÷ 3',
   },
   {
     levelId: 'city',
@@ -86,6 +89,7 @@ export const LEVEL_GATES: readonly LevelGate[] = [
     facing: 0,
     requires: 'city',
     sign: '56 : 7',
+    signEn: '56 ÷ 7',
   },
   {
     levelId: 'garden',
