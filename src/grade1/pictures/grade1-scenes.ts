@@ -4,6 +4,21 @@
 // question, and nothing here may tell the answer in words.
 import type { CountableThingId } from '../countable-things';
 import type { LengthObject } from '../length-and-time/length-things';
+import type {
+  OneFlatShapeScene,
+  ShapeObjectScene,
+  ShapePictureScene,
+  SolidObjectScene,
+  WhereScene,
+} from './shapes-place-scenes';
+
+export type {
+  OneFlatShapeScene,
+  ShapeObjectScene,
+  ShapePictureScene,
+  SolidObjectScene,
+  WhereScene,
+} from './shapes-place-scenes';
 
 /** Things to count, tapped one by one: in rows of five, or strewn about by `seed`. Up to twenty. */
 export interface ThingsToCountScene {
@@ -150,6 +165,11 @@ export type Grade1Scene =
   | LengthsCompareScene
   | MeasureCmScene
   | ClockScene
+  | OneFlatShapeScene
+  | ShapeObjectScene
+  | ShapePictureScene
+  | SolidObjectScene
+  | WhereScene
   | ColumnSumScene
   | TwoPartBarScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

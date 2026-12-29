@@ -26,6 +26,8 @@ function promptsOfStep(item: ReasoningItem, stepIndex: number): readonly PromptR
 function answersAloud(item: ReasoningItem, stepIndex: number): string {
   const step = playableSteps(item)[stepIndex];
   if (step?.kind !== 'choice') return '';
+  // Buttons that carry a drawing are not read out: naming them would answer the question.
+  if (step.options.some((option) => option.drawing)) return '';
   const labels = step.options.map(({ label }) =>
     renderGrade1Prompt(label).replace(/^[^\p{L}\d]+/u, ''),
   );

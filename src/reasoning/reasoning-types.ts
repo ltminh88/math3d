@@ -20,6 +20,11 @@ export interface ChoiceOption {
   readonly id: string;
   readonly label: PromptRef;
   readonly correct: boolean;
+  /**
+   * A drawing the button itself carries, in place of its words: the code of a flat shape of
+   * grade 1. The label still names it, for the done line and for a child who hears the page.
+   */
+  readonly drawing?: string;
   /** Set on every wrong option. */
   readonly misconception?: Misconception;
 }

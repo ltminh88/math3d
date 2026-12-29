@@ -6,7 +6,7 @@
 
 ## Overview
 - Ưu tiên: P2 · Trạng thái: completed · Công: 1 ngày · Phụ thuộc: E2
-- Sách của Linh My (lớp 1). Luật không lặp đã có từ E2; phase này thêm câu: câu mẫu 7 mẫu × 6 → 9 (+21), câu ôn 3 khuôn × 4 → 6 (+6). Khoảng 30 clip (mẫu "what-is" đọc cả câu hỏi lẫn câu trả lời).
+- Sách của người chơi lớp 1. Luật không lặp đã có từ E2; phase này thêm câu: câu mẫu 7 mẫu × 6 → 9 (+21), câu ôn 3 khuôn × 4 → 6 (+6). Khoảng 30 clip (mẫu "what-is" đọc cả câu hỏi lẫn câu trả lời).
 
 ## Key Insights
 - Câu mẫu CEC chỉ có ngưỡng `≥ 6` (`content-schema.test.ts:66`) → thêm câu không phải sửa test đó.
@@ -20,7 +20,7 @@
 1. Mỗi mẫu trong `ENGLISH_PATTERN_SENTENCES` có ≥ 9 câu, 3–6 từ khác nhau, từ cuối là từ trong kho từ (luật cũ).
 2. Mỗi khuôn câu ôn có ≥ 6 câu; mỗi câu một từ điền riêng; câu giờ đúng kết thúc bằng `o'clock` và dùng số bé đã học.
 3. Mẫu "what-is": cặp hỏi-đáp mới có clip cho cả cặp.
-4. Phần thưởng không đổi (luật một nửa của Minh Vũ ở CEC giữ nguyên).
+4. Phần thưởng không đổi (luật một nửa của người chơi lớp 3 ở CEC giữ nguyên).
 
 ## Architecture
 - Chỉ thêm dòng vào hai kho. Không đổi bộ sinh; digest T5 đổi vì kho điền chỗ trống của CEC lớn lên.

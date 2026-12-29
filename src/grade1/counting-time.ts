@@ -22,7 +22,13 @@ export function thingsToTouch(scene: Grade1Scene): number {
     case 'g1-lengths-compare':
     case 'g1-measure-cm':
     case 'g1-clock':
+    case 'g1-one-flat-shape':
+    case 'g1-shape-object':
+    case 'g1-solid-object':
+    case 'g1-where':
       return 0;
+    case 'g1-shape-picture':
+      return scene.pieces.length;
     case 'g1-two-groups':
       // Under the cloth there is nothing to touch; the visible group is what the child counts.
       return scene.mode === 'hidden' ? scene.first : scene.first + scene.second;

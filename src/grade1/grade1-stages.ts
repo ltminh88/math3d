@@ -4,6 +4,7 @@
 import { ADD_SUBTRACT_100_STAGES } from './add-subtract-100/add-subtract-100-stages';
 import { LENGTH_AND_TIME_STAGES } from './length-and-time/length-and-time-stages';
 import { NUMBERS_TO_TEN_STAGES } from './numbers-to-ten/numbers-to-ten-stages';
+import { SHAPES_AND_PLACE_STAGES } from './shapes-and-place/shapes-and-place-stages';
 import { TO_ONE_HUNDRED_STAGES } from './to-one-hundred/to-one-hundred-stages';
 import { WITHIN_TEN_STAGES } from './within-ten/within-ten-stages';
 
@@ -34,14 +35,13 @@ export const GRADE1_STAGES: readonly Grade1Stage[] = [
   ...WITHIN_TEN_STAGES,
   ...TO_ONE_HUNDRED_STAGES,
   ...ADD_SUBTRACT_100_STAGES,
+  ...SHAPES_AND_PLACE_STAGES,
   ...LENGTH_AND_TIME_STAGES,
 ];
 
-/** Stages finished and read through. Only these reach a child. A block opens whole or not at
- * all, so the page never names a block whose later stages are still being written. */
-export const GRADE1_READY_STAGES: readonly number[] = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
-];
+/** Stages finished and read through. Only these reach a child. Every written stage is ready:
+ * all six blocks open whole, so the page names every block. */
+export const GRADE1_READY_STAGES: readonly number[] = GRADE1_STAGES.map(({ stage }) => stage);
 
 export const blockOfStage = (stage: number): Grade1Block | undefined =>
   GRADE1_BLOCKS.find(({ from, to }) => stage >= from && stage <= to);

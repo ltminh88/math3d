@@ -1,4 +1,4 @@
-// The first three blocks of grade-1 maths are open for real: no test flag is set here, so the
+// All six blocks of grade-1 maths are open for real: no test flag is set here, so the
 // page of the younger child shows what a child at home sees. The older child sees no maths tab.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
@@ -22,7 +22,7 @@ const tab = (page: Page, name: string): Locator => page.getByRole('button', { na
 const card = (page: Page, stage: number): Locator =>
   page.locator(`.english-home-card[data-stage="${stage}"]`);
 
-test('the younger child finds three maths blocks open beside English', async ({ page }, info) => {
+test('the younger child finds all six maths blocks open beside English', async ({ page }, info) => {
   const press: Press = presser(info);
   await openAs(page, GRADE1_NAME);
   await expectEnglishHomeOnly(page);
@@ -35,7 +35,14 @@ test('the younger child finds three maths blocks open beside English', async ({ 
   await expect(card(page, 2)).toBeDisabled();
   // Blocks still being written are not named on the page at all.
   const titles = page.locator('.english-home-block-title');
-  await expect(titles).toHaveText(['Số đến 10', 'Cộng, trừ trong 10', 'Số đến 100']);
+  await expect(titles).toHaveText([
+    'Số đến 10',
+    'Cộng, trừ trong 10',
+    'Số đến 100',
+    'Cộng, trừ trong 100',
+    'Hình và vị trí',
+    'Độ dài và thời gian',
+  ]);
 
   // Stage 1 asks a question and takes an answer.
   await press(card(page, 1));

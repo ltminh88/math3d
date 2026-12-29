@@ -10,7 +10,11 @@ import type { Grade1Scene, Grade1SceneKind } from './grade1-scenes';
 import { drawHundredChart } from './hundred-chart';
 import { drawLengthsCompare } from './lengths-compare-picture';
 import { drawNumberCard } from './number-card';
+import { drawOneFlatShape } from './one-flat-shape-picture';
 import { drawRulerMeasure } from './ruler-measure-picture';
+import { drawShapeObject } from './shape-object-picture';
+import { drawShapePicture } from './shape-picture-picture';
+import { drawSolidObject } from './solid-object-picture';
 import { drawTakeAway } from './take-away-picture';
 import { drawTenFrame } from './ten-frame-picture';
 import { drawThingsToCount } from './things-to-count-picture';
@@ -18,6 +22,7 @@ import { drawTwoGroups } from './two-groups-picture';
 import { drawTwoPartBar } from './two-part-bar-picture';
 import { drawTwoRows } from './two-rows-picture';
 import { drawWeekStrip } from './week-strip-picture';
+import { drawWhere } from './where-picture';
 
 const PICTURES: {
   readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
@@ -34,6 +39,11 @@ const PICTURES: {
   'g1-lengths-compare': drawLengthsCompare,
   'g1-measure-cm': drawRulerMeasure,
   'g1-clock': drawClockOnTheHour,
+  'g1-one-flat-shape': drawOneFlatShape,
+  'g1-shape-object': drawShapeObject,
+  'g1-shape-picture': drawShapePicture,
+  'g1-solid-object': drawSolidObject,
+  'g1-where': drawWhere,
   'g1-column-sum': drawColumnSum,
   'g1-two-part-bar': drawTwoPartBar,
 };

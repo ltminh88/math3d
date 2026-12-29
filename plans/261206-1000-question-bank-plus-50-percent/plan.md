@@ -24,7 +24,7 @@ Nguồn: `reports/brainstorm-01-question-bank-plus-50-percent.md`, `research/res
 - **Vạch cắt**: M1–M5 là 41 dạng có câu chuyện hoặc bối cảnh đời thường (lợi nhiều nhất). M6–M8 là 29 dạng tính trần (số, cộng trừ nhân chia). Anh có thể dừng sau M5; M9 (đo lại) chạy ở bất kỳ điểm dừng nào.
 
 ## Quyết định đã chốt (không bàn lại)
-- CEC của Linh My: có cả luật không lặp và câu mới. look-wb: chỉ thêm câu cho 3 chặng đang mở.
+- CEC của người chơi lớp 1: có cả luật không lặp và câu mới. look-wb: chỉ thêm câu cho 3 chặng đang mở.
 - Câu tiếng Anh mới chỉ dùng từ sách đã dạy; mỗi câu đọc thành tiếng cần một clip.
 - Toán: số liệu hợp lý ngoài đời và tiếng Việt tự nhiên là điều kiện chặn PR. Mỗi PR toán kèm bảng mẫu 10 câu sinh ra cho mỗi dạng đã sửa. Không sửa `GENERIC_NOUNS` / `NAMES`. Chuỗi phải có cả vi và en.
 - Mã lưu, id màn, id chặng không đổi. Tệp dưới 200 dòng. Không đụng Supabase. Deploy chỉ khi anh nói "deploy đi".

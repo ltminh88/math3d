@@ -20,6 +20,8 @@ export type Grade1Item = Omit<PracticeItem, 'scene'> & {
   readonly sum?: string;
   /** The numbers its picture shows, whatever the things are: "7−2". A run asks them once. */
   readonly numbers?: string;
+  /** What it asks about, where a stage has a few such things to go round: a run lets them take turns. */
+  readonly asks?: readonly string[];
   /** Worth meeting now and then, not more: a run asks one of these. */
   readonly rare?: boolean;
 };
