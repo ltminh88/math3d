@@ -12,7 +12,7 @@ import { choiceOf, items, questionKey, TIERS } from './viet-test-sweep';
 import { wordsUpTo } from './words';
 
 const LOOK_PICTURE = 'Nhìn tranh thật kĩ nhé!';
-const LOOK_READ = 'Đọc chậm từng từ một nhé!';
+const LOOK_READ = 'Đọc chậm từng tiếng một nhé!';
 const PLAN_SPELL = 'Đánh vần: âm đầu, rồi vần, rồi dấu nhé!';
 
 /** The two hints of each kind, written by hand: where to look, then how to go about it. */

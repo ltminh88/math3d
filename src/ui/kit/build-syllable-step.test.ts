@@ -127,4 +127,33 @@ describe('the build card', () => {
     expect(cards[3]?.className).not.toContain('viet1-build-wrong');
     expect(cards[7]?.className).not.toContain('viet1-build-wrong');
   });
+
+  it('tone marks are drawn in their true shape, big in the 28 px box', () => {
+    const strokes: Record<string, string> = {
+      huyền: 'M5 5 L18 18',
+      sắc: 'M5 18 L18 5',
+      hỏi: 'M7.5 8 C8 3.5 16.5 3.5 16.5 8.5 C16.5 13 12 12.5 12 19',
+      ngã: 'M4 15 C6 7.5 9.5 8 12 12 C14.5 16 18 16.5 20 9',
+    };
+    for (const [name, d] of Object.entries(strokes)) {
+      const widget = createBuildSyllableStep(
+        { ...step, rows: { ...step.rows, tones: [name, 'không dấu', 'nặng'] } },
+        vi.fn(),
+        document,
+      );
+      const host = element('host');
+      host.append(widget.element as unknown as FakeElement);
+      const marks = host.querySelectorAll('.viet1-tone-mark');
+      const svg = marks[0]?.children[0] as FakeElement;
+      expect(svg.getAttribute('viewBox'), name).toBe('2 2 20 20');
+      expect(svg.getAttribute('width'), name).toBe('28');
+      expect(svg.getAttribute('height'), name).toBe('28');
+      const path = svg.children[0] as FakeElement;
+      expect(path.getAttribute('d'), name).toBe(d);
+      expect(path.getAttribute('stroke-width'), name).toBe('3');
+      expect(path.getAttribute('stroke-linejoin'), name).toBe('round');
+      const dot = ((marks[2] as FakeElement).children[0] as FakeElement).children[0] as FakeElement;
+      expect(dot.getAttribute('r'), 'nặng').toBe('4.5');
+    }
+  });
 });

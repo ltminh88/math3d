@@ -249,7 +249,8 @@ tranh chặng 1 đã học; ít nhất nửa số câu tranh chặng 2 có đáp
 
 Bảng riêng cho dạng xếp thẻ: mỗi câu 3–4 thẻ, mỗi thẻ một từ (từ hai tiếng nằm trên một
 thẻ), mọi tiếng đã học tới chặng 4, hai tranh đã duyệt (ai + cái gì). Chỉ một thứ tự có
-nghĩa: đổi chỗ hai thẻ thành câu vô lí. Thẻ không bao giờ ra sẵn đúng thứ tự. Chữ thường,
+nghĩa: đổi chỗ hai thẻ thành câu vô lí. Không tính từ đứng cuối, không dùng "chỉ" với con
+vật. Thẻ không bao giờ ra sẵn đúng thứ tự. Chữ thường,
 không dấu chấm. Câu hỏi: "Nhìn tranh, xếp các thẻ thành câu đúng."
 
 | Câu | Tranh ai | Tranh cái gì |
@@ -280,8 +281,6 @@ không dấu chấm. Câu hỏi: "Nhìn tranh, xếp các thẻ thành câu đú
 | mẹ mua quả bí | 👩 | 🎃 |
 | cô mở cửa sổ | 👩‍🏫 | 🪟 |
 | bé mở cửa | 👶 | 🚪 |
-| mẹ mua cá to | 👩 | 🐟 |
-| bé vẽ nhà nhỏ | 👶 | 🏠 |
 | bố sửa ghế gỗ | 👨 | 🪑🪵 |
 | bà pha cà phê | 👵 | ☕ |
 | cô giữ chìa | 👩‍🏫 | 🔑 |
@@ -299,7 +298,7 @@ không dấu chấm. Câu hỏi: "Nhìn tranh, xếp các thẻ thành câu đú
 | bà mua ngô | 👵 | 🌽 |
 | bố mua gà | 👨 | 🐔 |
 | mẹ mua nho | 👩 | 🍇 |
-| bé chỉ khỉ | 👶 | 🐵 |
-| cô chỉ hổ | 👩‍🏫 | 🐯 |
+| bé vẽ khỉ | 👶 | 🐵 |
+| cô vẽ hổ | 👩‍🏫 | 🐯 |
 | bà giữ ô | 👵 | ☂️ |
 | bố rửa xe | 👨 | 🚗 |

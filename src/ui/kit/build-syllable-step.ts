@@ -15,13 +15,14 @@ type BuildStep = Extract<ReasoningStep, { kind: 'order' }> & {
   readonly rows: NonNullable<Extract<ReasoningStep, { kind: 'order' }>['rows']>;
 };
 
-/** The stroke of each tone mark, drawn in a 24 by 24 box. Không dấu has no stroke. */
+/** The stroke of each tone mark in its true shape, drawn in a 20 by 20 box set at 2,2 so
+ * the mark stands big in its 28 px card. Không dấu has no stroke. */
 const TONE_STROKES: Readonly<Record<Tone, string>> = {
   ngang: '',
-  huyen: 'M6 6 L18 18',
-  sac: 'M6 18 L18 6',
-  hoi: 'M16 4 C10 4 8 8 10 11 C11.5 13.5 14.5 13.5 15.5 11',
-  nga: 'M3 12 C6 7 9 17 12 12 C15 7 18 17 21 12',
+  huyen: 'M5 5 L18 18',
+  sac: 'M5 18 L18 5',
+  hoi: 'M7.5 8 C8 3.5 16.5 3.5 16.5 8.5 C16.5 13 12 12.5 12 19',
+  nga: 'M4 15 C6 7.5 9.5 8 12 12 C14.5 16 18 16.5 20 9',
   nang: '',
 };
 
@@ -33,7 +34,7 @@ function toneMarkSvg(tone: Tone, doc: Document): Element | undefined {
   const make = (tag: string): Element =>
     doc.createElementNS ? doc.createElementNS(SVG_NS, tag) : doc.createElement(tag);
   const svg = make('svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('viewBox', '2 2 20 20');
   svg.setAttribute('width', '28');
   svg.setAttribute('height', '28');
   svg.setAttribute('aria-hidden', 'true');
@@ -41,7 +42,7 @@ function toneMarkSvg(tone: Tone, doc: Document): Element | undefined {
     const dot = make('circle');
     dot.setAttribute('cx', '12');
     dot.setAttribute('cy', '12');
-    dot.setAttribute('r', '3.5');
+    dot.setAttribute('r', '4.5');
     dot.setAttribute('fill', 'currentColor');
     svg.append(dot);
   } else {
@@ -49,8 +50,9 @@ function toneMarkSvg(tone: Tone, doc: Document): Element | undefined {
     stroke.setAttribute('d', TONE_STROKES[tone]);
     stroke.setAttribute('fill', 'none');
     stroke.setAttribute('stroke', 'currentColor');
-    stroke.setAttribute('stroke-width', '2.5');
+    stroke.setAttribute('stroke-width', '3');
     stroke.setAttribute('stroke-linecap', 'round');
+    stroke.setAttribute('stroke-linejoin', 'round');
     svg.append(stroke);
   }
   return svg;
