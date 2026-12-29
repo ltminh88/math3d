@@ -28,6 +28,7 @@ import {
 } from './practice-run';
 import { connectedStore } from './progress-sync';
 import { trp } from './replay-pay-strings';
+import { startGrade3TermTest } from './term-test-grade3';
 import { showToast } from './toast-and-persist';
 
 /** Deterministic run seed per (lesson, profile, total attempts on the lesson's
@@ -57,9 +58,14 @@ export function lessonStartSeed(
   );
 }
 
+/** The picker with the term-test card on top; a picked lesson starts its
+ * run, the card starts a test, and a review button opens its lesson. */
+const showPicker = (): void =>
+  showLessonPicker(startLessonRun, () => startGrade3TermTest(startLessonRun));
+
 /** Opens the picker; a picked lesson starts its run. */
 export function openLessonPicker(): void {
-  showLessonPicker(startLessonRun);
+  showPicker();
 }
 
 export function startLessonRun(lessonN: number): void {
@@ -85,7 +91,7 @@ export function startLessonRun(lessonN: number): void {
   const keys = planLessonRun(lessonN, stats, mulberry32(seed), { renderable });
   if (keys.length === 0) {
     // Nothing playable (yet): back to the picker, where the lesson shows "Sắp có".
-    showLessonPicker(startLessonRun);
+    showPicker();
     return;
   }
   const starsBefore = lessonStars(lessonN, stats);
@@ -136,7 +142,7 @@ function finishLessonRun(
   );
   byId('lesson-back').onclick = () => {
     destroyPracticeRun();
-    showLessonPicker(startLessonRun);
+    showPicker();
   };
   byId('lesson-replay').onclick = () => {
     destroyPracticeRun();
