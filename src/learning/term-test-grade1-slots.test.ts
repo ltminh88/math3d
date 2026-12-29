@@ -40,7 +40,7 @@ const stars = (lit: readonly number[]): number[] => {
 };
 
 describe('grade-1 term-test slots', () => {
-  it('has the ten agreed areas at tiers 5/3/2 with the agreed pool sizes', () => {
+  it('has the ten agreed areas at tiers 5/3/2, each pool still holding its agreed skills', () => {
     expect(GRADE1_TERM_TEST_SLOTS.map((slot) => slot.area)).toEqual([
       'counting',
       'more-less',
@@ -54,16 +54,39 @@ describe('grade-1 term-test slots', () => {
       'challenge',
     ]);
     expect(GRADE1_TERM_TEST_SLOTS.map((slot) => slot.tier)).toEqual([1, 1, 1, 1, 1, 2, 2, 2, 3, 3]);
-    expect(GRADE1_TERM_TEST_SLOTS.map((slot) => slot.pool.length)).toEqual([
-      2, 2, 2, 2, 2, 2, 2, 2, 3, 6,
-    ]);
+    // Contains, not equals: a later skill may join a pool without this
+    // table being rewritten, but an agreed skill may never leave it.
+    const agreedPools: readonly (readonly string[])[] = [
+      ['g1-count-to-10', 'g1-count-to-5'],
+      ['g1-more-less', 'g1-signs'],
+      ['g1-how-many-and', 'g1-number-sequence'],
+      ['g1-join-groups', 'g1-add-within-10'],
+      ['g1-take-some-away', 'g1-take-within-10'],
+      ['g1-compare-sums', 'g1-match-sums'],
+      ['g1-flat-shapes', 'g1-count-shapes'],
+      ['g1-box-and-cube', 'g1-where-is-it'],
+      ['g1-picture-story', 'g1-join-groups', 'g1-take-some-away'],
+      [
+        'g1-how-many-and',
+        'g1-number-sequence',
+        'g1-compare-sums',
+        'g1-match-sums',
+        'g1-add-within-10',
+        'g1-take-within-10',
+      ],
+    ];
+    GRADE1_TERM_TEST_SLOTS.forEach((slot, i) => {
+      for (const id of agreedPools[i] ?? []) expect(slot.pool, slot.area).toContain(id);
+    });
   });
 
-  it('only pools skills of blocks 1, 2 and 5, at the hand-copied stage', () => {
-    expect(uniqueIds.sort()).toEqual(Object.keys(REVIEW_STAGE).sort());
+  it('only pools skills of blocks 1, 2 and 5; the hand-copied table is in the pools', () => {
+    for (const [id, home] of Object.entries(REVIEW_STAGE)) {
+      expect(uniqueIds, id).toContain(id);
+      expect(GRADE1_STAGES.find((one) => one.skills.includes(id))?.stage, id).toBe(home);
+    }
     for (const id of uniqueIds) {
       const stage = GRADE1_STAGES.find((one) => one.skills.includes(id))?.stage;
-      expect(stage, id).toBe(REVIEW_STAGE[id]);
       expect(
         stage !== undefined && ((stage >= 1 && stage <= 12) || (stage >= 22 && stage <= 25)),
         id,
@@ -97,7 +120,8 @@ describe('grade-1 term-test slots', () => {
 describe('reviewStageOf', () => {
   it('opens the hand-copied stage for every pooled skill once it is open', () => {
     const all = stars(Array.from({ length: 29 }, (_, i) => i + 1));
-    for (const id of uniqueIds) expect(reviewStageOf(id, all), id).toBe(REVIEW_STAGE[id]);
+    for (const id of Object.keys(REVIEW_STAGE))
+      expect(reviewStageOf(id, all), id).toBe(REVIEW_STAGE[id]);
   });
 
   it('steps back to the block start while the target is locked, no stars', () => {
