@@ -16,7 +16,6 @@ import {
   ABOVE,
   BELOW,
   type Box,
-  intersects,
   type LabelOffset,
   type LabelOverlapState,
   labelBox,
@@ -136,18 +135,23 @@ export function projectWorldLabels(): void {
   const apart = keepSignsApart(
     decisions.flatMap((d) =>
       !d.hidden && d.box
-        ? [{ id: d.label.id, box: d.box, movable: d.label.id !== 'milo-label' }]
+        ? [
+            {
+              id: d.label.id,
+              box: d.box,
+              movable: d.label.id !== 'milo-label',
+              opacity: d.opacity,
+            },
+          ]
         : [],
     ),
     blockers,
     viewportSize(),
   );
   for (const d of decisions) {
-    const dy = apart.get(d.label.id) ?? 0;
-    if (dy !== 0) d.transform += ` translateY(${dy}px)`;
-    // A sign stepped aside under the HUD hides, as it would standing there itself.
-    const stepped = d.box && { ...d.box, y: d.box.y + dy };
-    if (dy !== 0 && stepped && blockers.some((b) => intersects(stepped, b))) d.hidden = true;
+    const place = apart.get(d.label.id);
+    if (place?.hidden) d.hidden = true;
+    if (place && place.dy !== 0) d.transform += ` translateY(${place.dy}px)`;
     d.label.hidden = d.hidden;
     if (!d.hidden) {
       d.label.style.transform = d.transform;

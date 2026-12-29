@@ -3,6 +3,7 @@
 // touched the field gate's. Measured on the signs as drawn, both languages, tablet and
 // phone sizes; a sign that steps aside to part from another must not jump about either.
 import { type Page, test } from '@playwright/test';
+import { allRegions } from '../../src/config/expansion-region-lookup';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
 
@@ -18,24 +19,38 @@ interface Sign {
   y: number;
   width: number;
   height: number;
+  /** How far it stands from its own place: its own lift does not count as moving. */
+  dy: number;
 }
 
-const signsInSight = (page: Page): Promise<Sign[]> =>
-  page.evaluate(() =>
+/** Lifts that are part of a sign's own place, not a step aside. */
+const OWN_LIFT: Record<string, number> = { 'gate-garden-label': -56, 'bridge-label': 15 };
+
+const signsInSight = async (page: Page): Promise<Sign[]> => {
+  const signs = await page.evaluate(() =>
     [...document.querySelectorAll('.world-label')]
-      .filter((el) => !(el as HTMLElement).hidden)
+      // A sign faded past reading is nobody's words to cover, and pushes nobody.
+      .filter(
+        (el) => !(el as HTMLElement).hidden && Number((el as HTMLElement).style.opacity) >= 1 / 3,
+      )
       .map((el) => {
         const r = el.getBoundingClientRect();
+        const lifts = [
+          ...(el as HTMLElement).style.transform.matchAll(/translateY\((-?[\d.]+)px\)/g),
+        ];
         return {
           id: el.id,
           x: Math.round(r.x),
           y: Math.round(r.y),
           width: r.width,
           height: r.height,
+          dy: lifts.reduce((sum, m) => sum + Number(m[1]), 0),
         };
       })
       .filter((one) => one.width > 0 && one.height > 0),
   );
+  return signs.map((one) => ({ ...one, dy: one.dy - (OWN_LIFT[one.id] ?? 0) }));
+};
 
 /** Pairs covering each other's words: more than a hair of overlap both ways. */
 const covering = (signs: readonly Sign[]): string[] => {
@@ -50,6 +65,32 @@ const covering = (signs: readonly Sign[]): string[] => {
         pairs.push(`${a.id} over ${b.id} by ${Math.round(across)}x${Math.round(down)}`);
     }
   return pairs;
+};
+
+/** Signs standing too far from home, or moved with nothing in their own place. */
+const straying = (signs: readonly Sign[]): string[] => {
+  const faults: string[] = [];
+  for (const sign of signs) {
+    if (Math.abs(sign.dy) > 80)
+      faults.push(`${sign.id} stands ${Math.round(sign.dy)} px from home`);
+    if (Math.abs(sign.dy) <= 1) continue;
+    // Its own place, with the sideways air a sign needs before it walks back home.
+    const home = {
+      x: sign.x - 12,
+      y: sign.y - sign.dy,
+      width: sign.width + 24,
+      height: sign.height,
+    };
+    const blocked = signs.some(
+      (other) =>
+        other.id !== sign.id &&
+        Math.min(home.x + home.width, other.x + other.width) - Math.max(home.x, other.x) > 1 &&
+        Math.min(home.y + home.height, other.y + other.height) - Math.max(home.y, other.y) > 1,
+    );
+    if (!blocked)
+      faults.push(`${sign.id} moved ${Math.round(sign.dy)} px with nothing in its place`);
+  }
+  return faults;
 };
 
 async function standAt(page: Page, x: number, z: number): Promise<Sign[]> {
@@ -67,9 +108,9 @@ async function standAt(page: Page, x: number, z: number): Promise<Sign[]> {
           const now = JSON.stringify(signs);
           stills = now === before ? stills + 1 : 0;
           before = now;
-          return stills >= 1 && covering(signs).length === 0;
+          return stills >= 2 && covering(signs).length === 0 && straying(signs).length === 0;
         },
-        { timeout: 20_000, intervals: [200] },
+        { timeout: 20_000, intervals: [100] },
       )
       .toBe(true);
   } catch {
@@ -80,15 +121,34 @@ async function standAt(page: Page, x: number, z: number): Promise<Sign[]> {
 
 for (const lang of ['vi', 'en'] as const)
   test(`no village sign covers another (${lang})`, async ({ page }) => {
-    if (lang === 'en')
-      await page.addInitScript(() =>
-        localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
-      );
+    await page.addInitScript((language) => {
+      Object.assign(globalThis, { __LOOK_WB_READY__: true, __LOOK_EX_READY__: true });
+      if (language === 'en')
+        localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' }));
+    }, lang);
     await page.setViewportSize({ width: 1194, height: 834 });
     await openAs(page, GRADE3_NAME);
     await page.locator('#play').click();
     await expect(page.locator('body')).toHaveClass(/playing/);
-    await page.evaluate(() => window.__game?.seedProgress({ bridgeComplete: true }));
+    await page.evaluate(() =>
+      window.__game?.seedProgress({
+        bridgeComplete: true,
+        completedLevels: [
+          'field',
+          'forest',
+          'city',
+          'tower',
+          'garden',
+          'valley',
+          'workshop',
+          'cave',
+          'market',
+          'numberfort',
+          'island',
+          'look',
+        ],
+      }),
+    );
     // Wait until the signs are actually projected, not still at the corner first drawn.
     await page.waitForFunction(() => {
       const el = document.getElementById('milo-label');
@@ -107,25 +167,32 @@ for (const lang of ['vi', 'en'] as const)
       await page.setViewportSize({ width, height });
       // Every standing place on the village bank at the tablet size; a spread of them at
       // the other sizes, where the same signs are squeezed into less room.
-      const spots: [number, number][] = [
-        // The market and the middle of the Look islet, where the covering was seen.
-        [-32, -30],
-        [-12, -32],
-        ...(width === 1194
-          ? [-28, -21, -14, -7, 0].flatMap((x) =>
-              [-16, -8, 0, 8, 16].map((z): [number, number] => [x, z]),
-            )
-          : ([
+      // The middle of every region at the tablet size, with a few places off to the side
+      // of some of them; a spread of places at the other sizes, where the same signs are
+      // squeezed into less room. The market and the middle of the Look islet, where the
+      // covering was seen, are among them at every size.
+      const centres = allRegions().map(({ center: [x, z] }): [number, number] => [x, z]);
+      const spots: [number, number][] =
+        width === 1194
+          ? [
+              ...centres,
+              ...centres
+                .filter((_, i) => i % 5 === 0)
+                .map(([x, z]): [number, number] => [x + 4, z + 3]),
+            ]
+          : [
+              [-32, -30],
+              [-12, -32],
               [-28, -16],
               [-14, 0],
               [0, -16],
-              [0, 16],
-              [-7, 8],
-            ] as [number, number][])),
-      ];
+            ];
       for (const [x, z] of spots) {
         const signs = await standAt(page, x, z);
-        expect(covering(signs), `${lang} ${width}x${height} at ${x},${z}`).toEqual([]);
+        expect(
+          [...covering(signs), ...straying(signs)],
+          `${lang} ${width}x${height} at ${x},${z}`,
+        ).toEqual([]);
       }
     }
   });
