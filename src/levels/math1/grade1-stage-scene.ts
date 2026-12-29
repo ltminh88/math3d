@@ -24,6 +24,7 @@ import './math1-panel.css';
 import './math1-around-the-card.css';
 import './math1-panel-parts.css';
 import './math1-panel-phones.css';
+import './math1-four-answers.css';
 import './math1-two-step-and-pictures.css';
 import './math1-long-stories.css';
 import './math1-low-phones.css';
