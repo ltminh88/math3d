@@ -33,7 +33,7 @@ export function vietReadingMs(item: ReasoningItem): number {
     else if (step.kind === 'order') {
       const rows = (step as { rows?: unknown }).rows;
       count += Array.isArray(rows) ? 3 : step.tiles.length;
-    } else if (step.kind === 'build-syllable') count += 3;
+    }
   }
   return count * MS_FOR_EACH_SYLLABLE;
 }

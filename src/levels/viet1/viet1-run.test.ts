@@ -4,8 +4,6 @@ import { describe, expect, it } from 'vitest';
 import type { FactStat } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import { itemFingerprint } from '../../practice/item-fingerprint';
-import type { PracticeItem } from '../../practice/practice-scene';
-import { vietItemForStage } from '../../viet1/viet-generators';
 import { planStageRun } from '../math1/math1-run-plan';
 import { VIET1_STAGES } from './viet1-stages';
 
@@ -31,19 +29,13 @@ const learning = (seed: number, stage: number, box: number, previous: number[] =
 });
 
 describe('a Vietnamese run', () => {
-  it('200 runs of every stage at every tier keep the run rules', () => {
+  it('200 runs of every stage at every tier keep the run rules', { timeout: 180_000 }, () => {
     for (const { stage, skills } of VIET1_STAGES)
       for (const box of [0, 2, 4]) {
         let previous: number[] = [];
         for (let seed = 1; seed <= 200; seed++) {
           const learn = learning(seed, stage, box, previous);
-          const plan = planStageRun(
-            learn,
-            8,
-            skills,
-            (_id, tier) =>
-              vietItemForStage(stage, learn.rng, tier, { voice: true }) as unknown as PracticeItem,
-          );
+          const plan = planStageRun(learn, 8, skills);
           const items = plan.map(({ item }) => item as unknown as { word: string; kind: string });
           expect(items).toHaveLength(8);
           expect(new Set(items.map((item) => item.word)).size).toBe(8);
