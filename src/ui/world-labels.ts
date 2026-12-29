@@ -2,8 +2,6 @@
 // and the current-area badge/toast.
 import { Vector3 } from 'three';
 import { areaAt, isAreaUnlocked } from '../config/expansion-region-lookup';
-import { tx } from '../config/expansion-region-strings';
-import { EXPANSION_SIGNPOSTS, LABELED_SIGNPOST_ID } from '../config/expansion-signposts';
 import { getLegacyLanguage } from '../i18n/legacy-translator';
 import { visibleLevelGates } from '../levels/shared/visible-level-gates';
 import { areaText } from '../map/area-display-text';
@@ -12,60 +10,38 @@ import { gameState, getWorld } from './game-state';
 import { IN_PLACE, type Shift, stepAside, withMark } from './guide-sign-steps-aside';
 import { byId } from './icons';
 import { rememberCurrentArea } from './last-area-game-hooks';
+import { SIGNPOST_LABEL_AT, signpostLabelElement } from './signpost-label';
 import { showToast } from './toast-and-persist';
 import {
   ABOVE,
   BELOW,
   type Box,
+  intersects,
   type LabelOffset,
   type LabelOverlapState,
   labelBox,
   nextOverlapState,
 } from './world-label-box';
 import { ensureHudWatchers, getBlockerBoxes, labelSize, viewportSize } from './world-label-layout';
+import { createSignKeeper } from './world-signs-keep-apart';
 
 const VLM_LABEL_AT = new Vector3(-3, 3.5, 1.5);
 const BRIDGE_LABEL_AT = new Vector3(7, 0.8, 0);
 /** Gate labels float just above the gate sign. */
 const GATE_LABEL_HEIGHT = 4.6;
-const SIGNPOST_POSITION = EXPANSION_SIGNPOSTS.find((p) => p.id === LABELED_SIGNPOST_ID)?.position;
-/** The signpost label floats over the pole cap (4.9). */
-const SIGNPOST_LABEL_AT = new Vector3(SIGNPOST_POSITION?.[0], 5.6, SIGNPOST_POSITION?.[1]);
-
-let signpostLabel: HTMLElement | undefined;
-
-/**
- * The floating "Hang Đố Vui" label over the west-bank signpost (created on first use, after the
- * bridge label: the recovered shell template stays verbatim). Locked look until the bridge quest.
- */
-function signpostLabelElement(): HTMLElement {
-  if (!signpostLabel) {
-    signpostLabel = document.createElement('div');
-    signpostLabel.id = 'signpost-label';
-    signpostLabel.className = 'world-label landmark region-label';
-    signpostLabel.innerHTML = '<span class="region-icon"></span><strong></strong><small></small>';
-    (signpostLabel.querySelector('strong') as HTMLElement).textContent = tx('caveName');
-    (signpostLabel.querySelector('small') as HTMLElement).textContent = tx('signpostHint');
-    byId('bridge-label').after(signpostLabel);
-  }
-  const locked = !gameState.progress.questComplete;
-  if (signpostLabel.classList.contains('locked') !== locked || !signpostLabel.dataset.icon) {
-    signpostLabel.classList.toggle('locked', locked);
-    signpostLabel.dataset.icon = locked ? '🔒' : '🧩';
-    (signpostLabel.querySelector('.region-icon') as HTMLElement).textContent =
-      signpostLabel.dataset.icon;
-  }
-  return signpostLabel;
-}
-
 /** While the quest card is open the child reads there, and VLM's sign waits under it. */
 const questCardFolded = () => byId('quest-card').classList.contains('collapsed');
+
+/** Where each sign stands to keep clear of the others, remembered across frames. */
+const keepSignsApart = createSignKeeper();
 
 /** Per-label overlap state from the previous frame, kept in the pure tracker. */
 const overlapState = new WeakMap<HTMLElement, LabelOverlapState>();
 
 interface LabelDecision {
   label: HTMLElement;
+  /** Its screen box this frame, stepped aside or not; absent off screen. */
+  box?: Box;
   hidden: boolean;
   transform: string;
   opacity: number;
@@ -94,8 +70,9 @@ function labelDecision(
   // the hysteresis state is left alone instead of being overwritten with a guess.
   let covered = false;
   let aside: Shift = IN_PLACE;
+  let box: Box | undefined;
   if (projected.visible) {
-    const box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
+    box = labelBox({ x: projected.x, y: projected.y }, labelSize(label), offset);
     const next = nextOverlapState(prev, box, blockers, !!others);
     covered = next.hidden;
     overlapState.set(label, next);
@@ -107,6 +84,7 @@ function labelDecision(
   const nudge = movedAside ? ` translate(${aside.dx}px,${aside.dy}px)` : '';
   return {
     label,
+    box: box && { ...box, x: box.x + aside.dx, y: box.y + aside.dy },
     hidden: hide || !projected.visible || opacity <= 0 || covered,
     transform: `translate(${projected.x}px,${projected.y}px) translate(${offset.dx * 100}%,${offset.dy * 100}%)${lift}${nudge}`,
     opacity,
@@ -154,7 +132,22 @@ export function projectWorldLabels(): void {
   // VLM's sign comes last: when it steps aside it looks for a place where no other sign stands.
   const others = decisions.flatMap((d) => (!d.hidden && overlapState.get(d.label)?.lastBox) || []);
   decisions.push(labelDecision(byId('milo-label'), VLM_LABEL_AT, ABOVE, paused, blockers, others));
+  // No sign covers another's words: the later of a pair steps up or down to part them.
+  const apart = keepSignsApart(
+    decisions.flatMap((d) =>
+      !d.hidden && d.box
+        ? [{ id: d.label.id, box: d.box, movable: d.label.id !== 'milo-label' }]
+        : [],
+    ),
+    blockers,
+    viewportSize(),
+  );
   for (const d of decisions) {
+    const dy = apart.get(d.label.id) ?? 0;
+    if (dy !== 0) d.transform += ` translateY(${dy}px)`;
+    // A sign stepped aside under the HUD hides, as it would standing there itself.
+    const stepped = d.box && { ...d.box, y: d.box.y + dy };
+    if (dy !== 0 && stepped && blockers.some((b) => intersects(stepped, b))) d.hidden = true;
     d.label.hidden = d.hidden;
     if (!d.hidden) {
       d.label.style.transform = d.transform;
