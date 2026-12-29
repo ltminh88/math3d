@@ -33,7 +33,7 @@ function numbers(rng: Rng, tier: SkillTier): number[] {
       if (!sorted.some((v, i) => i > 0 && v === (sorted[i - 1] as number) + 1)) continue;
     }
     // Zero at most one time in eight.
-    if (values.includes(0) && rng() < 0.7) continue;
+    if (values.includes(0) && rng() < 0.85) continue;
     return values;
   }
 }
@@ -72,6 +72,8 @@ function sums(rng: Rng, greatest: boolean): { choices: Sum[]; winner: Sum } {
       ? Math.max(...choices.map((s) => s.value))
       : Math.min(...choices.map((s) => s.value));
     if (choices.filter((s) => s.value === extreme).length !== 1) continue;
+    // A sum that comes to zero at most one time in eight.
+    if (choices.some((s) => s.value === 0) && rng() < 0.8) continue;
     return { choices, winner };
   }
 }

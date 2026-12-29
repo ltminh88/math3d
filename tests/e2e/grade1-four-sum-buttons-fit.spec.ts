@@ -21,28 +21,38 @@ const FRAMES = [
   [853, 601],
   [900, 560],
   [962, 601],
+  [704, 702],
+  [748, 720],
+  [782, 713],
+  [795, 727],
 ] as const;
 
 const STORIES = {
   vi: 'Phép tính nào có kết quả lớn nhất?',
   en: 'Which sum has the biggest answer?',
 } as const;
+const NUMBER_STORIES = {
+  vi: 'Số nào bé nhất?',
+  en: 'Which number is smallest?',
+} as const;
 
-async function show(page: Page, language: keyof typeof STORIES): Promise<void> {
+async function show(page: Page, language: keyof typeof STORIES, sums = true): Promise<void> {
   const item = {
     skillId: 'g1-greatest-least',
     tier: 3,
-    story: { key: STORIES[language] },
+    story: { key: sums ? STORIES[language] : NUMBER_STORIES[language] },
     steps: [
       {
         kind: 'choice',
         prompt: { key: '' },
-        options: ['10 − 1', '10 − 10', '9 + 1', '8 − 2'].map((key, i) => ({
-          id: String(i),
-          label: { key },
-          correct: i === 2,
-          ...(i === 2 ? {} : { misconception: 'careless' }),
-        })),
+        options: (sums ? ['10 − 1', '10 − 10', '9 + 1', '8 − 2'] : ['9', '8', '7', '10']).map(
+          (key, i) => ({
+            id: String(i),
+            label: { key },
+            correct: i === (sums ? 2 : 2),
+            ...(i === 2 ? {} : { misconception: 'careless' }),
+          }),
+        ),
       },
     ],
     work: [],
@@ -92,13 +102,16 @@ for (const [width, height] of FRAMES)
     await expect(page.locator('#english-home')).toBeVisible();
     expect(await page.evaluate(() => window.__game?.enterHomeLevel('math1', 1))).toBe('entered');
     await expect(page.locator('.math1-panel .kit-question-speaker')).toBeVisible();
-    for (const language of ['vi', 'en'] as const) {
-      await show(page, language);
-      expect.soft(await look(page), `${language} asked`).toEqual([]);
-      const hint = page.locator('.numberfort-hint-button');
-      for (let i = 0; i < 3; i++) await hint.click();
-      await page.locator('.math1-panel .kit-choices button').last().click();
-      await expect(page.locator('.math1-panel > .feedback')).not.toBeEmpty();
-      expect.soft(await look(page), `${language} hint and miss`).toEqual([]);
-    }
+    for (const language of ['vi', 'en'] as const)
+      for (const sums of [true, false]) {
+        await show(page, language, sums);
+        expect.soft(await look(page), `${language} ${sums ? 'sums' : 'numbers'} asked`).toEqual([]);
+        const hint = page.locator('.numberfort-hint-button');
+        for (let i = 0; i < 3; i++) await hint.click();
+        await page.locator('.math1-panel .kit-choices button').last().click();
+        await expect(page.locator('.math1-panel > .feedback')).not.toBeEmpty();
+        expect
+          .soft(await look(page), `${language} ${sums ? 'sums' : 'numbers'} hint and miss`)
+          .toEqual([]);
+      }
   });

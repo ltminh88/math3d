@@ -44,6 +44,7 @@ describe('two signs, solved from the question', () => {
       const rng = mulberry32(20261229 + tier);
       const answers = new Map<string, number>();
       let rare = 0;
+      let comparisons = 0;
       for (let i = 0; i < DRAWS; i++) {
         const item = twoSigns(rng, tier);
         const p = item.story.params ?? {};
@@ -66,6 +67,7 @@ describe('two signs, solved from the question', () => {
           if (step?.kind !== 'choice') throw new Error('choice expected');
           expect(step.options.filter((o) => o.correct)).toHaveLength(1);
           expect(step.options.find((o) => o.correct)?.id).toBe(sign);
+          comparisons++;
           answers.set(sign, (answers.get(sign) ?? 0) + 1);
         } else if (item.story.key === 'twoSignsMissing') {
           if (step?.kind !== 'number') throw new Error('number expected');
@@ -82,9 +84,9 @@ describe('two signs, solved from the question', () => {
       for (const [answer, count] of answers) {
         const share = count / DRAWS;
         if (['more', 'less', 'same'].includes(answer)) {
-          // Of the comparison questions (about half of tier 3).
-          expect(share * 2, `tier ${tier} sign ${answer}`).toBeGreaterThanOrEqual(0.25);
-          expect(share * 2, `tier ${tier} sign ${answer}`).toBeLessThanOrEqual(0.45);
+          const ofComparisons = count / comparisons;
+          expect(ofComparisons, `tier ${tier} sign ${answer}`).toBeGreaterThanOrEqual(0.25);
+          expect(ofComparisons, `tier ${tier} sign ${answer}`).toBeLessThanOrEqual(0.45);
         } else expect(share, `tier ${tier} answer ${answer}`).toBeLessThanOrEqual(0.25);
       }
       expect(rare / DRAWS, `tier ${tier} rare`).toBeLessThanOrEqual(1 / 8);
@@ -99,6 +101,7 @@ describe('greatest and least, solved from the choices', () => {
       const positions = [0, 0, 0, 0];
       const answers = new Map<string, number>();
       let winnerPlus = 0;
+      let rare = 0;
       let sumQuestions = 0;
       for (let i = 0; i < DRAWS; i++) {
         const item = greatestLeast(rng, tier);
@@ -109,6 +112,7 @@ describe('greatest and least, solved from the choices', () => {
         const at = step.options.findIndex((o) => o.correct);
         positions[at] = (positions[at] ?? 0) + 1;
         const greatest = item.story.key.includes('Greatest');
+        if (item.rare) rare++;
         if (tier === 3) {
           sumQuestions++;
           const values = step.options.map((o) => {
@@ -142,6 +146,7 @@ describe('greatest and least, solved from the choices', () => {
       }
       for (const [answer, count] of answers)
         expect(count / DRAWS, `tier ${tier} answer ${answer}`).toBeLessThanOrEqual(0.25);
+      expect(rare / DRAWS, `tier ${tier} rare`).toBeLessThanOrEqual(1 / 8);
       if (tier === 3) {
         const share = winnerPlus / sumQuestions;
         expect(share).toBeGreaterThanOrEqual(0.4);

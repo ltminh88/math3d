@@ -73,7 +73,7 @@ export const twoSigns: Grade1Generator = (rng, tier) => {
         steps: [{ kind: 'choice', prompt: NO_PROMPT, options: signOptions(answer, d) }],
         hints: [
           [
-            { key: 'lookCompareLeft', params: { a, first, b } },
+            { key: 'lookFirstTwo', params: { a, first, b } },
             { key: 'planCompareLeft', params: { c, d } },
           ],
         ],
