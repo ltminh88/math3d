@@ -33,14 +33,15 @@ function start(ctx: LevelContext): LevelSession {
       card.toggleAttribute('data-words', true);
       // The word to read stands on its own line, never broken across lines.
       const story = card.querySelector('.kit-step-card__story');
-      const text = story?.textContent ?? '';
+      const words = story?.querySelector('.kit-question-line > span') ?? story;
+      const text = words?.textContent ?? '';
       const colon = text.lastIndexOf(':');
-      if (story && colon >= 0 && text.slice(colon + 1).trim()) {
+      if (words && colon >= 0 && text.slice(colon + 1).trim()) {
         const word = document.createElement('span');
         word.className = 'viet1-word-line';
         word.textContent = text.slice(colon + 1).trim();
-        story.textContent = `${text.slice(0, colon + 1)} `;
-        story.append(word);
+        words.textContent = `${text.slice(0, colon + 1)} `;
+        words.append(word);
       }
     },
   });

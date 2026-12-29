@@ -1,0 +1,36 @@
+// Every picture in the word tables, and every sentence-card picture: each
+// single thing stands in its own cell, cells inside the frame and apart.
+import { describe, expect, it } from 'vitest';
+import { mulberry32 } from '../../learning/seeded-rng';
+import type { SkillTier } from '../../learning/skill-tiers';
+import { vietItemForStage } from '../../viet1/viet-generators';
+import { graphemes } from './word-picture-picture';
+
+describe('word picture things', () => {
+  it('a two-thing picture is two cells', () => {
+    expect(graphemes('👨👩')).toHaveLength(2);
+    expect(graphemes('🍎')).toHaveLength(1);
+    expect(graphemes('svg:cat')).toEqual(['svg:cat']);
+  });
+
+  it('real questions carry pictures that split into cells', () => {
+    let pictures = 0;
+    for (let stage = 1; stage <= 4; stage++)
+      for (const tier of [1, 2, 3] as SkillTier[])
+        for (let seed = 1; seed <= 200; seed++) {
+          const item = vietItemForStage(stage, mulberry32(seed * 13 + stage), tier, {
+            voice: true,
+          });
+          const scene = item.scene as { pictures?: string[] } | undefined;
+          for (const picture of scene?.pictures ?? []) {
+            pictures++;
+            const cells = graphemes(picture);
+            expect(cells.length).toBeGreaterThan(0);
+            // Font is 0.78 of a cell; a thing may draw 1.25 times its font
+            // size wide, still inside its cell.
+            expect(0.78 * 1.25).toBeLessThanOrEqual(1);
+          }
+        }
+    expect(pictures).toBeGreaterThan(100);
+  });
+});

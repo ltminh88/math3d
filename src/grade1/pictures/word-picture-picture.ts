@@ -41,14 +41,14 @@ export function wordPictureAt(picture: string, x: number, y: number, size: numbe
 }
 
 export const drawWordPicture: DrawGrade1Picture<WordPictureScene> = (scene) => {
-  const width = 320;
-  const height = 240;
-  const element = sceneRoot(width, height, 'Tranh');
-  element.setAttribute('role', 'img');
   const cells = scene.pictures.map((picture) => graphemes(picture).length);
   const total = cells.reduce((sum, one) => sum + one, 0) + Math.max(0, cells.length - 1) * 0.6;
-  const cell = Math.min(160, (width - 16) / Math.max(1, total));
-  let left = (width - cell * total) / 2;
+  const cell = 160;
+  const width = cell * total + 16;
+  const height = cell + 16;
+  const element = sceneRoot(width, height, 'Tranh');
+  element.setAttribute('role', 'img');
+  let left = 8;
   scene.pictures.forEach((picture, at) => {
     const box = cell * (cells[at] as number);
     element.append(wordPictureAt(picture, left + box / 2, height / 2, box));
