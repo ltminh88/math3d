@@ -21,6 +21,38 @@
   margin-bottom: 12px;
 }
 
+/* Term practice-test card above "Học tiếp": title over its one-line rule,
+   a full finger tall on iPad, never under 44 px on phones. */
+.lesson-term-test {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  margin-bottom: 12px;
+  padding-block: 8px;
+}
+
+.lesson-term-test__title {
+  font-size: 17px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.lesson-term-test__rules {
+  font-size: 13px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) and (max-height: 699px) {
+  .lesson-term-test {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+}
+
 .lesson-all-done {
   margin: 0 0 12px;
   font-size: 15px;
