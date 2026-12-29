@@ -1,8 +1,10 @@
 // The closed pool of stages 1–4 and how a run of eight is drawn from it: no question twice in
 // a run, and none of the last run again in the next.
+
+import { isBlockedSyllable } from './blocked-syllables';
 import { buildQuestion, choice, firstSyllable, slips, type VietQuestion, WORDS } from './questions';
 import { soundName, toneName } from './questions-sound';
-import { splitSyllable } from './syllable';
+import { joinSyllable, splitSyllable } from './syllable';
 import type { VietWord } from './words';
 
 export type { VietQuestion } from './questions';
@@ -49,6 +51,46 @@ function fixSpelling(stage: number): VietQuestion[] {
     });
   }
   return questions;
+}
+
+const HINTS: Readonly<Record<VietQuestion['kind'], readonly [string, string]>> = {
+  'picture-word': ['Nhìn kĩ tranh.', 'Đọc từng tiếng rồi chọn tiếng của tranh.'],
+  'word-picture': ['Đọc tiếng thật chậm.', 'Tìm tranh của tiếng đó.'],
+  build: ['Nhìn tranh. Đọc tiếng thật chậm.', 'Ghép âm đầu, rồi vần, rồi dấu.'],
+  'tone-name': ['Đọc từng tiếng, nghe dấu của nó.', 'Chọn tiếng có dấu được hỏi.'],
+  'initial-name': ['Đọc tiếng đầu của mỗi tiếng.', 'Chọn tiếng bắt đầu bằng âm được hỏi.'],
+  'rhyme-name': ['Đọc phần sau âm đầu.', 'Chọn tiếng có vần được hỏi.'],
+  match: ['Đọc một tiếng trước.', 'Nối tiếng đó với tranh của nó, rồi sang tiếng sau.'],
+  'fill-initial': ['Đọc phần đã có của tiếng.', 'Thử từng âm đầu vào chỗ trống.'],
+  'listen-picture': ['Nghe lại tiếng được đọc.', 'Chọn tranh của tiếng vừa nghe.'],
+  'fix-spelling': ['Nhìn âm đầu của tiếng viết sai.', 'Nhớ luật viết c/k, g/gh, ng/ngh.'],
+  'find-sound': ['Đọc từng tiếng thật chậm.', 'Tìm tiếng có âm được hỏi.'],
+  order: ['Đọc từng thẻ.', 'Xếp thẻ đầu tiên trước, rồi thẻ sau.'],
+  'true-false': ['Đọc tiếng rồi nhìn tranh.', 'Tiếng và tranh có khớp nhau không?'],
+};
+
+/** Drops a question showing a blocked syllable, and prunes build cards that could join to one. */
+function keepClean(question: VietQuestion): VietQuestion | undefined {
+  const shown = [
+    ...(question.word ? question.word.split(' ') : []),
+    ...(question.spoken ? question.spoken.split(' ') : []),
+    ...question.options.flatMap((option) => option.split(' ')),
+    ...(question.tiles ?? []),
+    ...(question.pairs ?? []).map(([left]) => left),
+  ];
+  if (shown.some(isBlockedSyllable)) return undefined;
+  if (!question.build) return question;
+  const build = question.build;
+  const joinsBlocked = (initial: string, rhyme: string) =>
+    build.tones.some((tone) => isBlockedSyllable(joinSyllable(initial, rhyme, tone)));
+  const initials = build.initials.filter(
+    (initial) =>
+      initial === build.initial || !build.rhymes.some((rhyme) => joinsBlocked(initial, rhyme)),
+  );
+  const rhymes = build.rhymes.filter(
+    (rhyme) => rhyme === build.rhyme || !initials.some((initial) => joinsBlocked(initial, rhyme)),
+  );
+  return { ...question, build: { ...build, initials, rhymes } };
 }
 
 function stageQuestions(stage: number): VietQuestion[] {
@@ -126,7 +168,9 @@ function stageQuestions(stage: number): VietQuestion[] {
       })),
     );
   }
-  return questions;
+  return questions
+    .map((question) => ({ ...question, hints: HINTS[question.kind] }))
+    .flatMap((question) => keepClean(question) ?? []);
 }
 
 export const VIET_QUESTIONS: readonly VietQuestion[] = [1, 2, 3, 4].flatMap(stageQuestions);

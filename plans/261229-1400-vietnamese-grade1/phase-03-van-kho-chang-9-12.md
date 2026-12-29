@@ -11,6 +11,8 @@ Song song được với PR 2 ở phần kho câu.
 - Hình mới giai đoạn này: 16 (8 chặng 11, 8 chặng 12) trong tổng tối đa 40 cả kế hoạch. Kho
   hiện có theo vần tiếng cuối: Bài 74–79 chỉ 11 tên, vần khó 2 tên, 40/115 vần chưa có tên
   tranh chứa vần ở tiếng cuối; vần không có từ cụ thể thì hỏi bằng thẻ chữ, không vẽ ép.
+- Luật viết: c đứng trước vần có âm đệm thì viết qu (qua, quê) — việc của chặng 11–12,
+  chưa làm ở PR 1.
 - Nhiễu: iê/yê/ia, uô/ươ/ua/ưa, oa/oe, uê/uy, uân/uât, uyên/uyêt, bỏ âm đệm. Nghe: tránh
   iê/i, uô/u, ươ/ư trước m, p, i, u và mọi cặp chỉ khác âm cuối.
 

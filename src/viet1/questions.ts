@@ -2,7 +2,7 @@
 // three cards, a tone to find, a spelling to fix. Every distractor is a slip a child makes —
 // a near first sound, a near rhyme, a missing or wrong tone — and every syllable in a question,
 // distractors included, is learned by that stage.
-import { composeSyllable, splitSyllable, TONES, type Tone, withoutTone } from './syllable';
+import { joinSyllable, splitSyllable, TONES, type Tone, withoutTone } from './syllable';
 import { STAGE1_WORDS, STAGE2_WORDS, STAGE3_WORDS, STAGE4_WORDS, type VietWord } from './words';
 
 export type VietKind =
@@ -47,6 +47,8 @@ export interface VietQuestion {
   };
   readonly pairs?: readonly (readonly [string, string])[];
   readonly tiles?: readonly string[];
+  /** Where to look, then how to go about it. Never the answer. */
+  readonly hints?: readonly [string, string];
 }
 
 const WORDS: Readonly<Record<number, readonly VietWord[]>> = {
@@ -153,4 +155,4 @@ function buildQuestion(stage: number, tier: 1 | 2 | 3, target: VietWord): VietQu
   };
 }
 
-export { buildQuestion, choice, composeSyllable, firstSyllable, slips, WORDS, withoutTone };
+export { buildQuestion, choice, firstSyllable, joinSyllable, slips, WORDS, withoutTone };

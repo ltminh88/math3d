@@ -65,3 +65,33 @@ describe('stages 1 to 4, closed', () => {
     }
   });
 });
+
+import { isBlockedSyllable } from './blocked-syllables';
+import { joinSyllable } from './syllable';
+
+describe('nothing rude reaches a child', () => {
+  it('no shown syllable and no joining of build cards is blocked', () => {
+    for (const question of VIET_QUESTIONS) {
+      for (const syllable of syllablesOf(question))
+        expect(isBlockedSyllable(syllable), question.id).toBe(false);
+      if (!question.build) continue;
+      for (const initial of question.build.initials)
+        for (const rhyme of question.build.rhymes)
+          for (const tone of question.build.tones)
+            expect(isBlockedSyllable(joinSyllable(initial, rhyme, tone)), question.id).toBe(false);
+    }
+  });
+});
+
+describe('hints', () => {
+  it('every question carries two hints, neither containing its answer word', () => {
+    for (const question of VIET_QUESTIONS) {
+      expect(question.hints, question.id).toHaveLength(2);
+      if (question.word)
+        for (const hint of question.hints ?? [])
+          expect(hint.toLowerCase().split(/[^a-zà-ỹđ]+/u), question.id).not.toContain(
+            question.word.toLowerCase(),
+          );
+    }
+  });
+});

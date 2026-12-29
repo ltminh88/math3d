@@ -2,6 +2,7 @@
 // sắc. The rhyme keeps its own letters (ă, â, ê, ô, ơ, ư) and loses only the tone mark, so a
 // rhyme can be looked up in the order the child learns them. gi and qu are first sounds of their
 // own, and in quyển the u stays with the rhyme (qu + uyên), while in quả it does not (qu + a).
+import { STAGE_SOUNDS } from './stage-sounds';
 
 export type Tone = 'ngang' | 'huyen' | 'sac' | 'hoi' | 'nga' | 'nang';
 
@@ -9,7 +10,7 @@ export const TONES: readonly Tone[] = ['ngang', 'huyen', 'sac', 'hoi', 'nga', 'n
 
 /** The name of each tone, as a child meets it. */
 export const TONE_NAMES: Readonly<Record<Tone, string>> = {
-  ngang: 'ngang',
+  ngang: 'không dấu',
   huyen: 'huyền',
   sac: 'sắc',
   hoi: 'hỏi',
@@ -94,7 +95,6 @@ const INITIALS = [
   't',
   'v',
   'x',
-  'y',
 ] as const;
 
 const hasVowel = (text: string): boolean => [...text].some((letter) => VOWELS.has(letter));
@@ -109,36 +109,52 @@ export function splitSyllable(word: string): Syllable | undefined {
   if (!written || /[^a-zà-ỹđ]/u.test(written)) return undefined;
   const plain = withoutTone(written);
   const tone = toneOf(written);
-  // yên and yêu begin with their rhyme; y alone is a rhyme too. A y before another vowel that is
-  // not ê is a first sound (ya), which the general match below reaches.
+  // yên and yêu begin with their rhyme; y alone is a rhyme too. y is never a first sound.
   if (plain === 'y' || plain.startsWith('yê')) return { initial: '', rhyme: plain, tone };
   for (const initial of INITIALS) {
     if (!plain.startsWith(initial)) continue;
     let rhyme = plain.slice(initial.length);
-    // quyển, quyết: the u belongs to the rhyme uyên/uyêt, so it comes back.
-    if (initial === 'qu' && rhyme.startsWith('y')) rhyme = `u${rhyme}`;
-    // giếng shares its i between gi and iêng; gì is gi standing over the rhyme i alone.
-    if (initial === 'gi' && (rhyme === '' || rhyme.startsWith('ê'))) rhyme = `i${rhyme}`;
+    // quyển, quyết: the u belongs to the rhyme uyên/uyêt, so it comes back. But quý standing
+    // alone is qu + y: the u returns only when a letter follows quy.
+    if (initial === 'qu' && rhyme.startsWith('y') && rhyme.length > 1) rhyme = `u${rhyme}`;
+    // giếng shares its i between gi and iêng; gì and gìn are gi over a rhyme beginning with i
+    // whose rest carries no vowel of its own.
+    if (initial === 'gi' && (!hasVowel(rhyme) || rhyme.startsWith('ê'))) rhyme = `i${rhyme}`;
     if (hasVowel(rhyme)) return { initial, rhyme, tone };
   }
   return hasVowel(plain) ? { initial: '', rhyme: plain, tone } : undefined;
 }
 
 const FRONT = ['e', 'ê', 'i'];
+const ALL_RHYMES = new Set(STAGE_SOUNDS.flatMap((sounds) => sounds.rhymes));
 
 /**
- * Whether the syllable is written the way the book writes it: k, gh and ngh stand only before
- * e, ê, i while c, g and ng stand before the other vowels, and a syllable ending in c, ch, p or
- * t carries only sắc or nặng (sách, hộp; never sảch, hồp).
+ * Whether three parts make a syllable written the way the book writes it: the rhyme is one the
+ * child learns, k/gh/ngh stand only before e, ê, i while c/g/ng stand before the other vowels,
+ * rhyme y follows only qu or no first sound (quý, y tá; never lý), iê… needs a first sound and
+ * yê… forbids one (tiên, yên), and a rhyme ending in c, ch, p or t carries only sắc or nặng.
+ * Parts that spelling would merge into other parts (gi + ia written gia, which reads gi + a)
+ * are refused too, so joining and splitting always give the same three parts back.
  */
+export function soundTriple(initial: string, rhyme: string, tone: Tone): boolean {
+  if (!ALL_RHYMES.has(rhyme)) return false;
+  const first = rhyme[0] ?? '';
+  if (['k', 'gh', 'ngh'].includes(initial) && !FRONT.includes(first)) return false;
+  if (['c', 'g', 'ng'].includes(initial) && FRONT.includes(first)) return false;
+  if (rhyme === 'y' && initial !== '' && initial !== 'qu') return false;
+  if (rhyme.startsWith('iê') && initial === '') return false;
+  if (rhyme.startsWith('yê') && initial !== '') return false;
+  if (initial === 'g' && first === 'i') return false;
+  if (initial === 'gi' && (rhyme.startsWith('ê') || /^i[aeiouy]/.test(rhyme))) return false;
+  if (initial === 'qu' && rhyme === 'uy') return false;
+  if (/(?:c|ch|p|t)$/.test(rhyme) && !['sac', 'nang'].includes(tone)) return false;
+  return true;
+}
+
+/** Whether a written syllable is sound: it splits, and its three parts are sound together. */
 export function isSoundSyllable(word: string): boolean {
   const split = splitSyllable(word);
-  if (!split) return false;
-  const first = split.rhyme[0] ?? '';
-  if (['k', 'gh', 'ngh'].includes(split.initial) && !FRONT.includes(first)) return false;
-  if (['c', 'g', 'ng'].includes(split.initial) && FRONT.includes(first)) return false;
-  if (/(?:c|ch|p|t)$/.test(split.rhyme) && !['sac', 'nang'].includes(split.tone)) return false;
-  return true;
+  return Boolean(split && soundTriple(split.initial, split.rhyme, split.tone));
 }
 
 const TONED = new Map<string, string>();
@@ -148,19 +164,33 @@ for (const family of VOWEL_FAMILIES)
     if (tone) TONED.set(`${family[0]}:${tone}`, letter);
   });
 
-/** The same syllable carrying another tone: cá with huyền is cà. */
+/**
+ * The same syllable carrying another tone: cá with huyền is cà. The mark sits the new way: on
+ * the last vowel wearing a hat or horn (ă â ê ô ơ ư), else on the last vowel when the rhyme
+ * ends in a consonant, else on the second vowel of oa, oe, uy (khoẻ, hoà, thuý), else on the
+ * first vowel.
+ */
 export function withTone(word: string, tone: Tone): string {
   const plain = withoutTone(word);
   const letters = [...plain];
-  const marked = letters.findIndex((letter) => 'ăâêôơư'.includes(letter));
-  const at = marked >= 0 ? marked : letters.findIndex((letter) => VOWELS.has(letter));
-  if (at < 0) return plain;
+  const vowels = letters.flatMap((letter, index) => (VOWELS.has(letter) ? [index] : []));
+  if (vowels.length === 0) return plain;
+  const marked = vowels.filter((index) => 'ăâêôơư'.includes(letters[index] as string));
+  const pair = letters.slice(vowels[0], (vowels[1] ?? 0) + 1).join('');
+  const at =
+    marked.at(-1) ??
+    (/[^aeiouyăâêôơư]$/.test(plain)
+      ? vowels.at(-1)
+      : ['oa', 'oe', 'uy'].includes(pair)
+        ? vowels[1]
+        : vowels[0]);
+  if (at === undefined) return plain;
   letters[at] = TONED.get(`${letters[at]}:${tone}`) ?? (letters[at] as string);
   return letters.join('');
 }
 
 /** Writes a syllable from its three parts, the way the book writes giếng and quyển. */
-export function composeSyllable(initial: string, rhyme: string, tone: Tone): string {
+export function joinSyllable(initial: string, rhyme: string, tone: Tone): string {
   let written = `${initial}${rhyme}`;
   if (initial === 'gi' && rhyme.startsWith('i')) written = `g${rhyme}`;
   if (initial === 'qu' && rhyme.startsWith('uy')) written = `q${rhyme}`;

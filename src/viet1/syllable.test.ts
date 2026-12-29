@@ -82,3 +82,50 @@ describe('the order sounds are learned in', () => {
     expect(learnedBy(4)).toEqual(learnedBy(3));
   });
 });
+
+import { STAGE_SOUNDS } from './learning-order';
+import { joinSyllable, soundTriple, TONE_NAMES } from './syllable';
+
+describe('the eight fixes', () => {
+  it('quý, quỳ, quỹ are qu + y', () => {
+    expect(parts('quý')).toEqual(['qu', 'y', 'sac']);
+    expect(parts('quỳ')).toEqual(['qu', 'y', 'huyen']);
+    expect(parts('quỹ')).toEqual(['qu', 'y', 'nga']);
+  });
+  it('gìn is gi + in', () => expect(parts('gìn')).toEqual(['gi', 'in', 'huyen']));
+  it('y is never a first sound', () => {
+    expect(parts('ya')).not.toEqual(['y', 'a', 'ngang']);
+    expect(STAGE_SOUNDS[2]?.initials).not.toContain('y');
+  });
+  it('a rhyme outside the table is refused', () => {
+    expect(isSoundSyllable('cake')).toBe(false);
+    expect(isSoundSyllable('banana')).toBe(false);
+  });
+  it('rhyme y after another first sound is refused', () => {
+    expect(isSoundSyllable('lý')).toBe(false);
+    expect(isSoundSyllable('mỹ')).toBe(false);
+    expect(isSoundSyllable('quý')).toBe(true);
+  });
+  it('iê without a first sound and yê with one are refused', () => {
+    expect(isSoundSyllable('iên')).toBe(false);
+    expect(isSoundSyllable('tyên')).toBe(false);
+    expect(isSoundSyllable('yên')).toBe(true);
+    expect(isSoundSyllable('tiên')).toBe(true);
+  });
+  it('joining then splitting gives the same three parts back', () => {
+    const initials = ['', ...new Set(STAGE_SOUNDS.flatMap((s) => s.initials))];
+    const rhymes = [...new Set(STAGE_SOUNDS.flatMap((s) => s.rhymes))];
+    for (const initial of initials)
+      for (const rhyme of rhymes)
+        for (const tone of ['ngang', 'huyen', 'sac', 'hoi', 'nga', 'nang'] as const) {
+          if (!soundTriple(initial, rhyme, tone)) continue;
+          const joined = joinSyllable(initial, rhyme, tone);
+          expect(parts(joined), `${initial}+${rhyme}+${tone}=${joined}`).toEqual([
+            initial,
+            rhyme,
+            tone,
+          ]);
+        }
+  });
+  it('the ngang card says không dấu', () => expect(TONE_NAMES.ngang).toBe('không dấu'));
+});

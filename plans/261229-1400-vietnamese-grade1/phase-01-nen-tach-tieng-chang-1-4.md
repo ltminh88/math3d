@@ -17,7 +17,7 @@ vẽ hình mới (36 phân bổ + 4 dự phòng).
   giường = gi + ường, gia = gi + a, gì = gi + i; quyển/quyết = qu + uyên/uyêt (Bài 79, không
   phải "qu + yên"), quả = qu + a, quê = qu + ê, quốc = qu + ôc; k/gh/ngh chỉ trước e, ê, i,
   c/g/ng trước nguyên âm còn lại; iê/yê/ia (tiên, yên, tía); ua/ưa, uô/ươ, oa/oe/uê/uy;
-  y là vần (kì) khác y âm đầu (y tá); tiếng vay mượn có gạch nối không vào kho.
+  y là vần, không bao giờ là âm đầu (kì, y tá, quý = qu + y); tiếng vay mượn có gạch nối không vào kho.
 - Tiếng có âm cuối c, ch, p, t chỉ mang dấu sắc hoặc nặng — kho và đáp án nhiễu đều theo luật
   này, bài thử chặn tiếng như "sảch" hay "hồp".
 - Bài thử đơn vị: mọi tiếng bé thấy/nghe (đề, tên tranh, đáp án đúng, đáp án nhiễu) tách được và

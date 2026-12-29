@@ -72,7 +72,7 @@ nhiên kì thú").
 | 4 | Chặng 13–16 (câu theo chủ đề 1–4, cảnh ghép hình có sẵn) | PR 5 (kho câu) |
 | 5 | Chặng 17–20 (câu, truyện ngắn theo chủ đề 5–8) | PR 4 (kho câu) |
 | 6 | Chặng 21–24 (đoạn, đọc hiểu, ôn cuối năm) | — |
-## Hai câu cần chủ dự án chọn
+## Hai câu đã chốt
 
 1. Chia 15 câu luyện tập hôm nay: **đã chốt** Toán tối đa 7, Tiếng Việt tối đa 5, tiếng Anh
   phần còn lại (ít nhất 3) — giữ nguyên trần Toán đang chạy, tiếng Anh không bị cắt xuống
