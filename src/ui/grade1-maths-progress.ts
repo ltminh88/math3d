@@ -10,9 +10,9 @@ import {
   type Grade1MathsProgressRow,
   grade1MathsProgress,
 } from '../learning/grade1-maths-progress';
-import { VIET1_LEVEL } from '../learning/viet1-access';
+import { VIET1_LEVEL, viet1Allowed } from '../learning/viet1-access';
 import { type Viet1ProgressRow, viet1Progress } from '../learning/viet1-progress';
-import { vietStageReady } from '../viet1/viet1-readiness';
+import { anyVietStageReady, vietStageReady } from '../viet1/viet1-readiness';
 import { activeLearner } from './active-learner';
 import { openDialog } from './dialog';
 import { tg } from './grade1-maths-progress-strings';
@@ -31,11 +31,12 @@ const VIET_BLOCK_KEYS = [
 ] as const;
 
 /** One block: its name, the stages passed, and the last questions when they were recorded. */
-function rowHtml(row: Grade1MathsProgressRow, name: string, subject: string): string {
+function rowHtml(row: Grade1MathsProgressRow, name: string, subject?: string): string {
   const recent = row.recent
     ? `<p class="g1-progress-row__line">${tg('recent', { tried: row.recent.tried, correct: row.recent.correct })}</p>`
     : '';
-  return `<article class="g1-progress-row" data-subject="${subject}" data-block="${row.block}"><h3 class="g1-progress-row__title">${name}</h3><p class="g1-progress-row__line">${tg('passed', { passed: row.passed, stages: row.stages })}</p>${recent}</article>`;
+  const ofSubject = subject ? ` data-subject="${subject}"` : '';
+  return `<article class="g1-progress-row"${ofSubject} data-block="${row.block}"><h3 class="g1-progress-row__title">${name}</h3><p class="g1-progress-row__line">${tg('passed', { passed: row.passed, stages: row.stages })}</p>${recent}</article>`;
 }
 
 /** One subject of the dialog: its heading, a row per block met, or its empty line. */
@@ -47,13 +48,19 @@ function sectionHtml(heading: string, rowsHtml: string, empty: string, hasRows: 
 }
 
 /**
- * The dialog content: the maths part as it was, then the Vietnamese part under it, each
- * a row per block met or the line for a child who has played none of that subject.
+ * The dialog content. With Vietnamese rows handed over, both subjects stand in it, each
+ * under its heading, a row per block met or the line for a child who has played none of
+ * that subject. Without them — Vietnamese still closed — it is the maths dialog as it
+ * always was, character for character: no Vietnamese part, no subject headings.
  */
 export function grade1MathsProgressHtml(
   rows: readonly Grade1MathsProgressRow[],
-  vietRows: readonly Viet1ProgressRow[] = [],
+  vietRows: readonly Viet1ProgressRow[] | null = null,
 ): string {
+  if (vietRows === null) {
+    if (rows.length === 0) return `<p class="g1-progress-empty">${tg('empty')}</p>`;
+    return `<div class="g1-progress-rows">${rows.map((row) => rowHtml(row, grade1BlockName(row.block))).join('')}</div>`;
+  }
   const maths = sectionHtml(
     tg('mathsSection'),
     rows.map((row) => rowHtml(row, grade1BlockName(row.block), 'maths')).join(''),
@@ -78,14 +85,23 @@ function openGrade1MathsProgress(): void {
     factStats: snapshot?.factStats ?? {},
     readyStages: GRADE1_STAGES.map(({ stage }) => stage).filter((stage) => grade1StageReady(stage)),
   });
-  const vietRows = viet1Progress({
-    stageStars: snapshot?.levelProgress[VIET1_LEVEL]?.stageStars ?? [],
-    factStats: snapshot?.factStats ?? {},
-    readyStages: Array.from({ length: 24 }, (_, i) => i + 1).filter((stage) =>
-      vietStageReady(stage),
-    ),
-  });
-  openDialog(tg('title'), grade1MathsProgressHtml(rows, vietRows), 'grade1-progress');
+  // The Vietnamese part and the two subject headings stand only once a Vietnamese stage
+  // is open for this child; until then the dialog and its name are the maths ones.
+  const vietOpen = viet1Allowed(activeLearner()) && anyVietStageReady();
+  const vietRows = vietOpen
+    ? viet1Progress({
+        stageStars: snapshot?.levelProgress[VIET1_LEVEL]?.stageStars ?? [],
+        factStats: snapshot?.factStats ?? {},
+        readyStages: Array.from({ length: 24 }, (_, i) => i + 1).filter((stage) =>
+          vietStageReady(stage),
+        ),
+      })
+    : null;
+  openDialog(
+    tg(vietOpen ? 'titleBoth' : 'title'),
+    grade1MathsProgressHtml(rows, vietRows),
+    'grade1-progress',
+  );
 }
 
 /** Empty for every child without grade-1 maths. */

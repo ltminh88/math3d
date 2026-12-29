@@ -1,5 +1,7 @@
-// The parent's progress dialog holds both subjects: the maths rows as they were and a
-// Vietnamese part under them, block by block, in both languages.
+// The parent's progress dialog holds both subjects once Vietnamese is open: the maths rows
+// and a Vietnamese part under them, block by block, in both languages. While Vietnamese is
+// still closed (no rows handed over) the dialog is main's, character for character: no
+// Vietnamese part and no subject headings over the maths.
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { grade1MathsProgressHtml } from './grade1-maths-progress';
@@ -36,5 +38,33 @@ describe('grade1MathsProgressHtml with Vietnamese rows', () => {
     expect(en).toContain('Sounds and tones');
     expect(en).toContain('2 of 4 stages passed');
     expect(en).toContain('Last 10 questions: 7 right first time');
+  });
+});
+
+describe('grade1MathsProgressHtml while Vietnamese is still closed', () => {
+  it('is the maths dialog of main, character for character, in both languages', () => {
+    expect(grade1MathsProgressHtml([], null)).toBe(
+      '<p class="g1-progress-empty">Bé chưa chơi chặng Toán nào.</p>',
+    );
+    const rows = [
+      { block: 1, passed: 3, stages: 6, recent: { tried: 10, correct: 8 } },
+      { block: 2, passed: 1, stages: 6 },
+    ];
+    expect(grade1MathsProgressHtml(rows, null)).toBe(
+      '<div class="g1-progress-rows">' +
+        '<article class="g1-progress-row" data-block="1">' +
+        '<h3 class="g1-progress-row__title">Số đến 10</h3>' +
+        '<p class="g1-progress-row__line">Đã qua 3/6 chặng</p>' +
+        '<p class="g1-progress-row__line">10 câu gần nhất: đúng ngay lần đầu 8 câu</p></article>' +
+        '<article class="g1-progress-row" data-block="2">' +
+        '<h3 class="g1-progress-row__title">Cộng, trừ trong 10</h3>' +
+        '<p class="g1-progress-row__line">Đã qua 1/6 chặng</p></article></div>',
+    );
+    setLanguage('en');
+    expect(grade1MathsProgressHtml([], null)).toBe(
+      '<p class="g1-progress-empty">No maths stages played yet.</p>',
+    );
+    expect(grade1MathsProgressHtml(rows, null)).not.toContain('Vietnamese');
+    expect(grade1MathsProgressHtml(rows, null)).not.toContain('g1-progress-section');
   });
 });
