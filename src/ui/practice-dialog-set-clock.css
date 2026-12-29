@@ -23,6 +23,23 @@
   }
 }
 
+/* Face on the left, buttons on the right: the note that asks for a first tap stands in
+   the room left under them, so pressing "Xong" first moves nothing. */
+@media (min-width: 701px), (max-height: 520px) {
+  #dialog-content .kit-clock-setter--full-hours {
+    grid-template-rows: min-content min-content minmax(0, 1fr);
+  }
+  /* The face keeps the top edge the buttons measure from, note or no note. */
+  #dialog-content .kit-clock-setter--full-hours .kit-clock-setter__face {
+    align-self: start;
+  }
+  #dialog-content .kit-clock-setter--full-hours .kit-clock-setter__note {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+  }
+}
+
 /* Phone landscape has no height for two rows of buttons: they share one. The story keeps a
    narrow column, clear of the step number that hangs left of the steps, and the hint button
    drops its tall padding, as on short upright phones, to leave the face more room. */
@@ -81,5 +98,25 @@
   }
   #dialog-content .kit-clock-setter__controls button {
     padding-inline: 4px;
+  }
+}
+
+/* Phones held sideways: two buttons set a clock of full hours, so the sentence gets the
+   room of the other two, and the settled tick stands beside the clock, below it there
+   is no room. */
+@media (max-height: 460px) {
+  #dialog-content#dialog-content .kit-step-card:has(.kit-clock-setter--full-hours) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    column-gap: 20px;
+  }
+  #dialog-content#dialog-content .kit-step--done:has(> .kit-clock-setter--settled) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+}
+@media (max-height: 520px) {
+  #dialog-content .kit-clock-setter--full-hours .kit-clock-setter__controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

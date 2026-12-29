@@ -4,7 +4,7 @@
 import { Vector3 } from 'three';
 import { LEVEL_GATES } from '../../config/level-gate-config';
 import type { FactKey } from '../../learning/fact-key';
-import type { DeltaFact } from '../../learning/learning-types';
+import type { DeltaFact, FactLocalState } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { itemForSkill } from '../../practice/item-for-skill';
@@ -35,8 +35,11 @@ import { mountScenePicture } from './test-scene-picture-hook';
 import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
 
-/** Per key: the Leitner box to reach (and optionally the counters). */
-export type SeedFactStats = Record<FactKey, { box: number; attempts?: number; correct?: number }>;
+/** Per key: the Leitner box to reach, and optionally the counters and the last first tries. */
+export type SeedFactStats = Record<
+  FactKey,
+  { box: number; attempts?: number; correct?: number; recent?: number; recentCount?: number }
+>;
 
 export type { PlannedStep };
 
@@ -63,12 +66,7 @@ export interface TestGameHook {
   teleportToGate(levelId: string): void;
   gateStatus(levelId: string): GateStatus | undefined;
   levelRunning(): boolean;
-  /**
-   * Enters a level through the map path, which does not check the gate (the
-   * map panel and the English home enter levels this way). Test builds only:
-   * specs use it for levels whose gate is coming-soon, e.g. Look while its
-   * book is empty — the gate and the map both refuse entry there.
-   */
+  /** Enters a level through the map path, which does not check the gate. Test builds only. */
   enterLevel(levelId: string): Promise<EnterOutcome>;
   /** Enters a stage of a level without a gate, as the page of the child it is for does. */
   enterHomeLevel(levelId: string, stage: number): Promise<EnterOutcome>;
@@ -113,20 +111,32 @@ async function seedFactStats(stats: SeedFactStats): Promise<void> {
   if (!store) throw new Error('store not connected');
   await flushProgress();
   const facts: Record<FactKey, DeltaFact> = {};
+  const local: Record<FactKey, FactLocalState> = {};
   for (const [key, s] of Object.entries(stats)) {
     const a = s.attempts ?? 1;
     facts[key] = { a, c: s.correct ?? a, ms: 1000 * a, box: s.box, seenAt: Date.now() };
+    if (s.recent !== undefined || s.recentCount !== undefined)
+      local[key] = {
+        streak: 0,
+        fluent: false,
+        errs: [],
+        recent: s.recent,
+        recentCount: s.recentCount,
+      };
   }
-  await store.commitSession({
-    batchId: newId(),
-    profileId: store.getSnapshot().profile.id,
-    clientTs: Date.now(),
-    v: 1,
-    facts,
-    levels: {},
-    xp: 0,
-    coins: 0,
-  });
+  await store.commitSession(
+    {
+      batchId: newId(),
+      profileId: store.getSnapshot().profile.id,
+      clientTs: Date.now(),
+      v: 1,
+      facts,
+      levels: {},
+      xp: 0,
+      coins: 0,
+    },
+    local,
+  );
 }
 
 function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedStep[] {
@@ -136,12 +146,8 @@ function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedS
   host.id = 'test-step-card';
   host.style.cssText =
     'position:fixed;inset:0;z-index:10000;overflow:auto;padding:16px;background:#fff;color:#222';
-  // Labels render through the item's own family (measurement renders lenQty
-  // with its unit; the reasoning table would return the raw key instead) —
-  // the same rule as the lesson/daily hooks. The fixture id has no family,
-  // so it falls back to reasoning, which its verbatim keys need. The card
-  // itself gets the same renderer, so the buttons carry the labels the hook
-  // returns.
+  // Labels render through the item's own family, as in the lesson/daily hooks; the fixture
+  // id has no family, so it falls back to reasoning, which its verbatim keys need.
   const render = wordsForSkill(skillId);
   const card = createStepCard(item, {
     render,
