@@ -69,6 +69,7 @@ export function startPracticeRun(opts: StartPracticeRunOptions): PracticeRunStat
     startNote: replay.tier === 'none' ? trp('noCoinsStart') : null,
     replay,
     lastRun: opts.lastRun ?? NO_LAST_RUN,
+    exam: opts.exam,
   };
   // An English item comes to the screen only once its code has been fetched.
   onDialogClosed(run.signal.signal, closeRun, () => !!run?.current);
@@ -92,6 +93,7 @@ const onAnswered = (outcome: QuestionOutcome): void => {
   // the coins (5 / 2 / 0).
   const reward = questionReward(outcome, { xp: 0, coins: COINS_PER_CORRECT });
   run.batch.recordQuestion(outcome, reward);
+  run.exam?.onOutcome(outcome, run.index);
   run.answeredCurrent = true;
   keepRunInHand(run.batch.soFar(), dailyFinishOf(run));
   void run.replay.played();

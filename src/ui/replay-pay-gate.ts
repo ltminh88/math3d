@@ -24,9 +24,20 @@ export interface ReplayPayGate {
 
 export function openReplayPayGate(
   store: Pick<GameStore, 'getSnapshot' | 'markPlayedToday'>,
-  key: string,
+  key: string | undefined,
   now: () => number = Date.now,
 ): ReplayPayGate {
+  // No key, no replay law (an exam run): full pay tier while it runs, nothing
+  // marked played, and the shared tier put back to full when it ends.
+  if (key === undefined) {
+    setRunReplayTier('full');
+    return {
+      tier: 'full',
+      half: false,
+      played: () => Promise.resolve(),
+      end: () => setRunReplayTier('full'),
+    };
+  }
   const day = dayNumber(now());
   let tier = replayTierForPlays(playsOn(store.getSnapshot().playedToday, day, key));
   setRunReplayTier(tier);

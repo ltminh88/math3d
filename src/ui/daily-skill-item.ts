@@ -50,7 +50,9 @@ export function mountSkillItem(
   isLast: boolean,
   signal: AbortSignal,
   cb: DailySkillCallbacks,
+  options?: { exam?: boolean },
 ): { destroy(): void } {
+  const exam = options?.exam === true;
   const flow = new ReasoningRoundFlow(plan, () => performance.now());
   const root = byId('dialog-content');
   const sceneHost = root.querySelector('.daily-scene') as HTMLElement;
@@ -76,10 +78,13 @@ export function mountSkillItem(
   const clearHint = (): void => {
     hintArea.hidden = true;
     hintButton.classList.remove('offer');
-    hintButton.disabled = !flow.canHint;
+    hintButton.disabled = exam || !flow.canHint;
   };
 
-  const finish = (outcome: QuestionOutcome, solved: boolean): void => {
+  const finish = (rawOutcome: QuestionOutcome, solved: boolean): void => {
+    // An exam answer pays nothing: stamp it here, before the wallet
+    // (onAnswered) and the "+coins" pop below read it, so they agree.
+    const outcome = exam ? { ...rawOutcome, rewardPolicy: 'praise-only' as const } : rawOutcome;
     const steps = playableSteps(plan.item).length;
     while (card.currentStep() < steps) card.reveal();
     picture.after(steps);
@@ -125,16 +130,18 @@ export function mountSkillItem(
         // generic sentence. flow.answer already counted this miss, so wrongAttempts
         // is 1 on the first miss and 2 on the second. The explanation never states
         // the answer (the second miss leads to it only once the reviewer answers Q1).
-        const explanation = wrongAnswerFeedback({
-          skillId: plan.skillId,
-          tier: plan.tier,
-          item: plan.item,
-          stepIndex: event.stepIndex,
-          answer: event.answer,
-          missNumber: flow.hint.wrongAttempts,
-        });
-        say(explanation ?? plainWrongSentence(hintArea), 'gentle');
-        hintButton.classList.toggle('offer', flow.canHint);
+        const explanation = exam
+          ? null
+          : wrongAnswerFeedback({
+              skillId: plan.skillId,
+              tier: plan.tier,
+              item: plan.item,
+              stepIndex: event.stepIndex,
+              answer: event.answer,
+              missNumber: flow.hint.wrongAttempts,
+            });
+        say(explanation ?? (exam ? trr('wrongUnderHint') : plainWrongSentence(hintArea)), 'gentle');
+        hintButton.classList.toggle('offer', !exam && flow.canHint);
         gameState.audio.hint();
       } else if (result.outcome) finish(result.outcome, result.outcome.correct);
       else if (result.verdict === 'revealed') {
@@ -161,7 +168,7 @@ export function mountSkillItem(
   if (story) picture.caption(story);
 
   const hint = () => {
-    if (!flow.canHint) return;
+    if (exam || !flow.canHint) return;
     hintArea.hidden = false;
     setExpressionText(hintArea, flow.takeHint());
     picture.hint?.(flow.hint.rung);

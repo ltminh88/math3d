@@ -34,12 +34,38 @@ export function renderSkillItemStep(
   if (!run || run.keys[run.index] !== key) return;
   const stat = run.store.getSnapshot().factStats[key];
   const { previous } = run.lastRun;
-  const plan = skillPlan(skillId, stat?.box ?? 1, run.rng, stat?.seen ?? [], run.shown, previous);
+  const exam = run.exam;
+  const plan = skillPlan(
+    skillId,
+    stat?.box ?? 1,
+    run.rng,
+    stat?.seen ?? [],
+    run.shown,
+    previous,
+    exam?.tiers[run.index],
+  );
   const fp = itemFingerprint(plan.item);
   run.shown.push(fp);
   run.lastRun.record(fp);
   run.plan = plan;
-  openDialog(title, skillItemHtml(run.index, run.keys.length, runItemNote(run)), run.kind);
-  const skill = mountSkillItem(plan, isLast, run.signal.signal, cb);
+  const badge = exam?.badges?.[run.index];
+  openDialog(
+    title,
+    skillItemHtml(
+      run.index,
+      run.keys.length,
+      runItemNote(run),
+      badge,
+      exam ? { exam: true } : undefined,
+    ),
+    run.kind,
+  );
+  const skill = mountSkillItem(
+    plan,
+    isLast,
+    run.signal.signal,
+    cb,
+    exam ? { exam: true } : undefined,
+  );
   run.current = { destroy: () => skill.destroy(), missed: () => null };
 }

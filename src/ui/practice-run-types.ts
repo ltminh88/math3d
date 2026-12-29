@@ -6,6 +6,7 @@ import type { LastRun } from '../learning/last-run-items';
 import type { ReplayPayTier } from '../learning/replay-pay';
 import type { Rng } from '../learning/seeded-rng';
 import type { QuestionOutcome } from '../learning/session-recorder';
+import type { SkillTier } from '../learning/skill-tiers';
 import type { ReasoningRoundPlan } from '../levels/shared/reasoning-round-slot';
 import type { QuizAnswerBatch } from '../quiz/quiz-answer-batch';
 import type { GameStore } from '../store/game-store-api';
@@ -50,6 +51,17 @@ export interface PracticeRunState {
   readonly replay: ReplayPayGate;
   /** The scope's previous run, drawn around, and this run's record of what it shows. */
   readonly lastRun: LastRun;
+  /** Exam mode (the term practice test), absent on an ordinary run. */
+  readonly exam?: PracticeExamOptions;
+}
+
+/** Exam mode: each question at its slot's fixed tier under its area badge,
+ * no hints and no coins (the item stamps its outcome praise-only), and every
+ * outcome handed back with its slot index for the result screen. */
+export interface PracticeExamOptions {
+  readonly tiers: readonly SkillTier[];
+  readonly badges?: readonly string[];
+  onOutcome(outcome: QuestionOutcome, index: number): void;
 }
 
 /** Test builds only: installs the run's `window.__*` hook, removed with the run. */
@@ -84,8 +96,11 @@ export interface StartPracticeRunOptions {
   kind: DialogKind;
   /** Dialog title for item `index` of `total` (0-based). */
   titleFor(index: number, total: number): string;
-  /** Replay half-pay key (learning/replay-pay.ts): the lesson's, or the daily set's. */
-  playKey: string;
+  /** Replay half-pay key (learning/replay-pay.ts): the lesson's, or the daily
+   * set's. Absent: no replay law at all (an exam run, played any times). */
+  playKey?: string;
+  /** Exam mode (see PracticeExamOptions); absent: the run is as before. */
+  exam?: PracticeExamOptions;
   /** True when the run replays already-counted work (daily only): shows the note. */
   alreadyCounted?: boolean;
   /** The daily set's own day number (daily only). */
