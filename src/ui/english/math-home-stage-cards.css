@@ -43,9 +43,6 @@
   margin-top: 18px;
   padding-block: 8px;
 }
-.english-home-term-test[hidden] {
-  display: none;
-}
 .term-test-entry__title {
   font-size: 17px;
   font-weight: 800;

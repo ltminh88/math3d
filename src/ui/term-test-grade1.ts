@@ -6,6 +6,7 @@ import { grade1StageReady } from '../grade1/grade1-readiness';
 import { GRADE1_MATHS_LEVEL } from '../learning/grade1-maths-access';
 import { runStartSeeds } from '../learning/run-start-seed';
 import { GRADE1_TERM_TEST_SLOTS, reviewStageOf } from '../learning/term-test-grade1-slots';
+import { closeDialog } from './dialog';
 import { unlockQuestionVoice } from './kit/question-voice';
 import { connectedStore } from './progress-sync';
 import { startTermTest } from './term-test-run';
@@ -52,7 +53,13 @@ export function startGrade1TermTest(
     scope: `${snapshot.profile.id}:term-test-grade1`,
     kind: 'stage',
     resolveReview: (skillId) => reviewStageOf(skillId, stageStars()),
-    onReview: enterStage,
+    // Close the result box first, or it stays over the stage; the run is
+    // already destroyed by then, so this closing never reaches onClose and
+    // the home page is not shown over the stage.
+    onReview: (stage) => {
+      closeDialog();
+      enterStage(stage);
+    },
     onClose,
   });
 }

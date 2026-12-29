@@ -10,6 +10,10 @@ const h = vi.hoisted(() => ({
   started: [] as StartTermTestOptions[],
   ready25: true,
   stars: [] as number[],
+  closedDialog: 0,
+}));
+vi.mock('./dialog', () => ({
+  closeDialog: () => h.closedDialog++,
 }));
 vi.mock('../grade1/grade1-readiness', () => ({
   grade1StageReady: (stage: number) => stage !== 25 || h.ready25,
@@ -35,6 +39,7 @@ beforeEach(() => {
   h.started = [];
   h.ready25 = true;
   h.stars = [];
+  h.closedDialog = 0;
 });
 
 describe('startGrade1TermTest', () => {
@@ -74,8 +79,10 @@ describe('startGrade1TermTest', () => {
     );
     const opts = h.started[0] as StartTermTestOptions;
     opts.onReview(11);
-    opts.onClose();
+    expect(h.closedDialog).toBe(1);
     expect(entered).toEqual([11]);
+    expect(closed).toBe(0);
+    opts.onClose();
     expect(closed).toBe(1);
   });
 

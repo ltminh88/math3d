@@ -25,7 +25,13 @@ test.beforeEach(({ page: _page }, info) => {
   );
 });
 
-async function answerStep(page: Page, press: Press, step: LessonPlannedStep, index: number) {
+async function answerStep(
+  page: Page,
+  press: Press,
+  touch: boolean,
+  step: LessonPlannedStep,
+  index: number,
+) {
   const row = page.locator('#dialog-content .daily-steps .kit-step').nth(index);
   if (step.kind === 'number') {
     for (const digit of String(step.answer))
@@ -33,8 +39,12 @@ async function answerStep(page: Page, press: Press, step: LessonPlannedStep, ind
     await press(row.locator('.kit-pad').getByRole('button', { name: 'Xong' }));
   } else if (step.kind === 'choice')
     await press(row.locator('.kit-choices').getByRole('button', { name: step.label, exact: true }));
-  else if (step.kind === 'match') await solveMatchStep(page, row, step, true);
-  else throw new Error(`grade-1 term test asks a ${step.kind} step`);
+  else if (step.kind === 'match') await solveMatchStep(page, row, step, touch);
+  else if (step.kind === 'order') {
+    for (const tile of step.answer)
+      await press(row.locator(`.kit-order__tile[data-tile="${tile}"]`));
+    await press(row.locator('.kit-order__done'));
+  } else throw new Error(`grade-1 term test asks a ${step.kind} step`);
   await expect(row).toHaveClass(/kit-step--done/);
 }
 
@@ -84,7 +94,8 @@ test('the younger child takes the term test under the maths blocks', async ({ pa
       await press(choices.nth(wrong));
       await expect(content.locator('.feedback')).not.toHaveClass(/success/);
     }
-    for (const [index, step] of steps.entries()) await answerStep(page, press, step, index);
+    for (const [index, step] of steps.entries())
+      await answerStep(page, press, info.project.use.hasTouch === true, step, index);
     await expect(content.locator('.feedback')).toHaveClass(/success/);
     await press(content.locator('.daily-next'));
   }
@@ -101,7 +112,16 @@ test('the younger child takes the term test under the maths blocks', async ({ pa
   expect(missedSkills[0]).toMatch(/^g1-count-to-(5|10)$/);
   expect(await wallet(page)).toEqual(walletBefore);
 
-  // Review opens that stage for real.
+  // Review closes the result box, then opens that stage for real: a tap on
+  // the first question's answer in the stage must land.
   await press(review);
   await expect(page.locator('.level-layer .numberfort-card')).toBeVisible();
+  await expect(page.locator('#dialog')).not.toHaveJSProperty('open', true);
+  const stageState = await page.evaluate(() => window.__math1?.state());
+  const stageStep = stageState?.steps[stageState.stepIndex];
+  if (stageStep?.kind !== 'choice') throw new Error(`stage 1 asks a ${stageStep?.kind} question`);
+  await press(page.locator('.numberfort-card .kit-choices button').nth(stageStep.index));
+  await expect
+    .poll(async () => (await page.evaluate(() => window.__math1?.state()))?.answered)
+    .toBe(true);
 });
