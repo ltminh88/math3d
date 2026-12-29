@@ -17,7 +17,6 @@ export type PlannedStep =
   | { kind: 'multi'; ids: string[] }
   | { kind: 'verdict'; answer: boolean }
   | { kind: 'set-clock'; h: number; m: number }
-  | { kind: 'build-syllable'; initial: string; rhyme: string; tone: string }
   | { kind: 'order'; tiles: string[]; answer: number[] }
   | { kind: 'match'; left: string[]; right: string[]; pairs: number[] };
 
@@ -185,11 +184,7 @@ async function solveSkillItem(page: Page, touch: boolean): Promise<void> {
         );
       await press(page, row.locator('.kit-order__done'), touch);
     } else if (step.kind === 'match') await solveMatchStep(page, row, step, touch);
-    else if (step.kind === 'build-syllable') {
-      for (const value of [step.initial, step.rhyme, step.tone])
-        await press(page, row.locator(`.viet1-build-card[data-value="${value}"]`), touch);
-      await press(page, row.locator('.viet1-build-check'), touch);
-    } else {
+    else {
       for (const id of step.ids) await press(page, row.locator(`[data-choice="${id}"]`), touch);
       await press(page, row.locator('.kit-multi__done'), touch);
     }

@@ -1,5 +1,6 @@
 // The input widget for one step of a step card, picked by the step's kind: number
-// pad, choices, Đúng/Sai, clock, tap-order, tap-match, toggles + Xong or build-a-syllable. The card
+// pad, choices, Đúng/Sai, clock, tap-order, tap-match or toggles + Xong. An order step
+// with rows is build-a-syllable. The card
 // keeps the step chain and checks every answer the widget submits.
 
 import { shapeInAButton } from '../../grade1/pictures/shape-in-a-button';
@@ -99,6 +100,18 @@ export function createStepWidget(
       ? { ...clock, settle: () => clock.settle(step.h) }
       : { element: clock.element, destroy: clock.destroy };
   }
+  if (step.kind === 'order' && step.rows) {
+    const build = createBuildSyllableStep(
+      { ...step, rows: step.rows },
+      (sequence) => {
+        const before = host.currentStep();
+        submit(sequence);
+        if (host.currentStep() === before) build.markWrong();
+      },
+      doc,
+    );
+    return build;
+  }
   if (step.kind === 'order') {
     const order = createTapOrderStep(
       step.tiles.map((t) => renderPrompt(t)),
@@ -138,18 +151,6 @@ export function createStepWidget(
       doc,
     );
     return multi;
-  }
-  if (step.kind === 'build-syllable') {
-    const build = createBuildSyllableStep(
-      step,
-      (answer) => {
-        const before = host.currentStep();
-        submit(answer);
-        if (host.currentStep() === before) build.markWrong();
-      },
-      doc,
-    );
-    return build;
   }
   const _exhaustive: never = step;
   throw new Error(`step-card: unknown step kind ${(_exhaustive as { kind: string }).kind}`);

@@ -6,7 +6,7 @@ import { mulberry32 } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
-import { isSoundSyllable, joinSyllable, splitSyllable } from './syllable';
+import { isSoundSyllable, joinSyllable, splitSyllable, TONE_NAMES, type Tone } from './syllable';
 import { drawVietRun, type VietItem, vietItemForStage } from './viet-generators';
 import { renderVietPrompt } from './viet-strings';
 import { wordsUpTo } from './words';
@@ -27,8 +27,8 @@ const fingerprint = (item: VietItem): string =>
     item.steps.map((step) =>
       step.kind === 'choice'
         ? step.options.map((option) => option.id)
-        : step.kind === 'build-syllable'
-          ? [step.initials, step.rhymes, step.tones]
+        : step.kind === 'order' && step.rows
+          ? [step.rows.initials, step.rows.rhymes, step.rows.tones]
           : step.kind === 'order'
             ? step.tiles
             : step.kind === 'verdict'
@@ -52,12 +52,13 @@ describe('stages 1 to 4 generators', () => {
         expect(item.tier).toBe(tier);
         // Answerable: a picture, a written word on the card, or a voice.
         expect(
-          Boolean(item.picture || item.word || item.needsVoice),
+          Boolean(item.scene || item.word || item.needsVoice),
           `${item.kind} ${item.word}`,
         ).toBe(true);
-        expect(item.hints).toHaveLength(2);
-        if (!item.picture)
-          for (const hint of item.hints)
+        expect(item.hints).toHaveLength(1);
+        expect(item.hints[0]).toHaveLength(2);
+        if (!item.scene)
+          for (const hint of item.hints.flat())
             expect(renderVietPrompt(hint).toLowerCase()).not.toContain('tranh');
         const shown = [
           ...(item.word ? item.word.split(' ') : []),
@@ -104,13 +105,16 @@ describe('stages 1 to 4 generators', () => {
           }
         }
         for (const step of item.steps)
-          if (step.kind === 'build-syllable') {
-            expect(step.initial).not.toBe('');
-            expect(step.initials).not.toContain('');
-            for (const initial of step.initials)
-              for (const rhyme of step.rhymes)
-                for (const tone of step.tones)
-                  expect(isBlockedSyllable(joinSyllable(initial, rhyme, tone))).toBe(false);
+          if (step.kind === 'order' && step.rows) {
+            const { initials, rhymes, tones } = step.rows;
+            expect(initials).not.toContain('');
+            expect([initials.length, rhymes.length, tones.length]).toEqual([3, 3, 3]);
+            const toneOf = (name: string) =>
+              (Object.keys(TONE_NAMES) as Tone[]).find((tone) => TONE_NAMES[tone] === name) as Tone;
+            for (const initial of initials)
+              for (const rhyme of rhymes)
+                for (const tone of tones)
+                  expect(isBlockedSyllable(joinSyllable(initial, rhyme, toneOf(tone)))).toBe(false);
           }
       }
   });
@@ -217,7 +221,7 @@ describe('stages 1 to 4 generators', () => {
             expect(item.spoken).toBeTruthy();
             expect(renderVietPrompt(item.story)).not.toContain(item.spoken as string);
             for (const option of choiceOf(item)?.options ?? [])
-              expect(option.label.params?.picture).toBeTruthy();
+              expect(option.drawing?.startsWith('picture:')).toBe(true);
           }
       }
   });

@@ -41,6 +41,34 @@ describe('the build card', () => {
       'sắc',
       'huyền',
     ]);
+    // The shared order helpers play it: tiles in the bank, named by their tile, then done.
+    const bank = host.querySelector('.kit-order__bank') as FakeElement;
+    expect(bank).toBeTruthy();
+    const tiles = bank.querySelectorAll('.kit-order__tile');
+    expect(tiles).toHaveLength(9);
+    expect(tiles.map((tile) => tile.dataset.tile)).toEqual([
+      '0',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+    ]);
+    expect(tiles.map((tile) => tile.getAttribute('aria-label'))).toEqual([
+      'c',
+      'b',
+      'đ',
+      'a',
+      'o',
+      'ư',
+      'không dấu',
+      'sắc',
+      'huyền',
+    ]);
+    expect(host.querySelector('.kit-order__done')).toBeTruthy();
     const shown = () => host.querySelector('.viet1-build-shown')?.textContent;
     cards[0]?.click();
     expect(shown()).toBe('c');

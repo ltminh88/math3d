@@ -111,7 +111,7 @@ export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
       },
     ],
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
 
@@ -138,6 +138,6 @@ export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
       },
     ],
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }

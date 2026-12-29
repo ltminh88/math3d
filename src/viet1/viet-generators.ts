@@ -3,7 +3,6 @@
 // table; the speaker never reads the word the child must read.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import type { ChoiceOption } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
 import { isSoundSyllable, joinSyllable, TONES } from './syllable';
 import { find, order, trueFalse } from './viet-find-forms';
@@ -14,6 +13,7 @@ import {
   fixSpelling,
   PICTURE_HINTS,
   pictured,
+  pictureOption,
   READ_HINTS,
   single,
   split,
@@ -34,12 +34,6 @@ function pictureTarget(rng: Rng, stage: number, targets: VietWord[], pool: VietW
   return pickTarget(rng, targets, pool, 2);
 }
 
-const pictureOption = (word: VietWord, correct: boolean): ChoiceOption => ({
-  id: word.word,
-  label: { key: 'picture', params: { picture: word.picture ?? '', word: word.word } },
-  correct,
-});
-
 function pictureWord(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = single(wordsUpTo(stage));
   const target = pictureTarget(rng, stage, pictured(pool), pool);
@@ -56,7 +50,7 @@ function pictureWord(rng: Rng, stage: number, tier: SkillTier): VietItem {
       wrong.map((w) => wordOption(w.word, false)),
     ),
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
 
@@ -84,7 +78,7 @@ function pictureWordTone(rng: Rng, stage: number, tier: SkillTier): VietItem {
       wrong.map((w) => wordOption(w, false)),
     ),
     PICTURE_HINTS,
-    { picture: target.picture },
+    { pictures: target.picture ? [target.picture] : [] },
   );
 }
 

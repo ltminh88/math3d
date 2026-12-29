@@ -4,7 +4,6 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ClockSnap } from '../time/clock-setter';
-import type { Tone } from '../viet1/syllable';
 import type { Misconception } from './reasoning-misconceptions';
 
 export type { Misconception } from './reasoning-misconceptions';
@@ -74,24 +73,19 @@ export type ReasoningStep =
       readonly prompt: PromptRef;
       readonly tiles: readonly PromptRef[];
       readonly answer: readonly number[];
+      /** The cards lie in rows, one to be taken from each: first sound, rhyme, tone. `tiles` holds
+       * them one row after the other, `answer` the right card of each row. */
+      readonly rows?: {
+        readonly initials: readonly string[];
+        readonly rhymes: readonly string[];
+        readonly tones: readonly string[];
+      };
     }
   /** Tap left, then right, to pair them; "Xong" checks all pairs. `pairs[i]` is
    * the index into `right` matched with `left[i]`. A wrong pair records the
    * right option's `misconception` when it is tagged. `left` and `right`
    * have equal lengths (2–4 pairs); the kit widget throws otherwise, so a
    * generator (3A's add-sub-match) must emit equal sides. */
-  /** Build one Vietnamese syllable from three rows of cards: first sound, rhyme, tone.
-   * `initial`/`rhyme`/`tone` are the answer; the rows are the cards shown, shuffled. */
-  | {
-      readonly kind: 'build-syllable';
-      readonly prompt: PromptRef;
-      readonly initial: string;
-      readonly rhyme: string;
-      readonly tone: Tone;
-      readonly initials: readonly string[];
-      readonly rhymes: readonly string[];
-      readonly tones: readonly Tone[];
-    }
   | {
       readonly kind: 'match';
       readonly prompt: PromptRef;

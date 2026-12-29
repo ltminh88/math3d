@@ -28,6 +28,7 @@ import type { Misconception } from '../reasoning/reasoning-types';
 import { STEP_KIT_FIXTURE_ID, stepKitFixtureItem } from '../reasoning/step-kit-fixture';
 import { isTimeSkill, timeItemForSkill } from '../time/time-item-for-skill';
 import { hasSceneRenderer } from '../ui/dialog-scenes/dialog-scene-registry';
+import { isVietSkill, vietItemForSkill } from '../viet1/viet-item-for-skill';
 import type { PracticeItem } from './practice-scene';
 
 /** Options for one item draw (Phase 5B quick check). */
@@ -54,6 +55,7 @@ export function itemForSkill(
   // order + match kinds. Never in production builds, never in the catalog.
   if (id === STEP_KIT_FIXTURE_ID && import.meta.env.MODE === 'test') return stepKitFixtureItem();
   if (isGrade1Skill(id)) return grade1ItemForSkill(id, rng, tier);
+  if (isVietSkill(id)) return vietItemForSkill(id, rng, tier);
   if (isReasoningSkill(id)) return reasoningItemForSkill(id, rng, tier);
   if (isGeometrySkill(id)) return geometryItemForSkill(id, rng, tier);
   if (isLengthSkill(id)) return lengthItemForSkill(id, rng, tier, undefined, options);
