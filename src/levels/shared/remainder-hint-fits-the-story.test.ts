@@ -35,7 +35,9 @@ describe('hints of the remainder stories', () => {
             const last = reasoningHint(item, 3, 0);
             if (story !== 'divRemFloor') expect(last, story).not.toMatch(box);
             const { total, per } = item.story.params as { total: number; per: number };
-            expect(last, story).toContain(`${total} : ${per} = ? (${remainder} ?)`);
+            expect(last, story).toContain(
+              `${total} ${lang === 'en' ? '÷' : ':'} ${per} = ? (${remainder} ?)`,
+            );
           }
       } finally {
         setLanguage(before);

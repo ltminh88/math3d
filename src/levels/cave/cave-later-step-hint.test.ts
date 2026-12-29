@@ -125,7 +125,9 @@ describe('cave rung 3 on a later step', () => {
             if (want === null) {
               expect(text, where).toBe(caveHintText(cs, 2, c, stepIndex));
             } else {
-              expect(text, where).toContain(`${lead} ${want} = ?`);
+              expect(text, where).toContain(
+                `${lead} ${lang === 'en' ? want.replaceAll(' : ', ' ÷ ') : want} = ?`,
+              );
               // The shown calculation must work out this step's answer,
               // on choice steps too, not only match a copy of the formula.
               const step = c.steps[stepIndex];

@@ -396,7 +396,7 @@ describe('cave hints', () => {
         if (!c || !firstStepExpression(c, 0)) continue;
         const { total, per } = c.item.story.params as { total: number; per: number };
         expect(caveHintText(cs, 3, c, 0), `${skill} s${seed}`).toContain(
-          `This step’s calculation: ${total} : ${per} = ? (remainder ?)`,
+          `This step’s calculation: ${total} ÷ ${per} = ? (remainder ?)`,
         );
         checked++;
       }

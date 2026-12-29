@@ -129,7 +129,7 @@ describe('reasoningHint', () => {
       const { big, small } = item.story.params as { big: number; small: number };
       const hint = reasoningHint(item, 3, 0);
       expect(hint).toContain('“How many times” means divide the big number by the small one.');
-      expect(hint).toContain(`This step: ${big} : ${small} = ?`);
+      expect(hint).toContain(`This step: ${big} ÷ ${small} = ?`);
       checked++;
     }
     expect(checked).toBe(200);
