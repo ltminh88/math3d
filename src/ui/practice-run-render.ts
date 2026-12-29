@@ -34,7 +34,7 @@ export function renderPracticeItem(
   if (isSkillKey(key)) {
     const parsed = parseKey(key);
     const id = parsed?.op === 'skill' ? parsed.id : '';
-    // English Island (Phase 6): one English item in the shared dialog. The
+    // English Island: one English item in the shared dialog. The
     // widgets load lazily (dynamic import) so the daily dialog's chunk does
     // not carry them until the first English item is shown.
     if (familyOfSkill(id) === 'english') {

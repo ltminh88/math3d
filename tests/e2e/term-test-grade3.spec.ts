@@ -16,7 +16,13 @@ import {
 } from './lesson-walkthrough-helpers';
 
 test.use({ locale: 'vi-VN' });
-test.describe.configure({ timeout: SLOW_TEST_MS * 3 });
+test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(
+    info.project.name !== 'desktop-chromium' && info.project.name !== 'tablet-portrait',
+    'desktop and tablet portrait carry this walk; sizes are set in the test',
+  );
+});
 
 const SIZES: [number, number][] = [
   [740, 360],
@@ -55,7 +61,7 @@ async function typeNumber(page: Page, pad: Locator, value: number, touch: boolea
   if (touch) {
     for (const digit of String(value))
       await pad.getByRole('button', { name: digit, exact: true }).tap();
-    await pad.getByRole('button', { name: 'Xong' }).tap();
+    await pad.locator('.kit-pad__key--ok').tap();
   } else {
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.keyboard.type(String(value));
@@ -138,8 +144,8 @@ async function solveQuestion(page: Page, touch: boolean): Promise<void> {
     else if (step.kind === 'set-clock') await solveSetClock(page, row, step, touch);
     else if (step.kind === 'order') {
       // A missed order leaves its tiles placed; tap each back to the bank.
-      for (const tile of await row.locator('.kit-order__slot .kit-order__tile').all())
-        await press(page, tile, touch);
+      const placed = row.locator('.kit-order__slot .kit-order__tile');
+      while (await placed.count()) await press(page, placed.first(), touch);
       for (const ti of step.answer)
         await press(
           page,
@@ -151,8 +157,8 @@ async function solveQuestion(page: Page, touch: boolean): Promise<void> {
       await press(page, row.locator('.kit-order__done'), touch);
     } else if (step.kind === 'match') {
       // A missed match leaves its pairs tied; tap each paired left tile loose.
-      for (const tile of await row.locator('.kit-match__left[aria-pressed="true"]').all())
-        await press(page, tile, touch);
+      const tied = row.locator('.kit-match__left[aria-pressed="true"]');
+      while (await tied.count()) await press(page, tied.first(), touch);
       await solveMatchStep(page, row, step, touch);
     } else {
       // A missed multi leaves its wrong choice pressed; unpress it first.
