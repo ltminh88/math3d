@@ -1,5 +1,30 @@
 # Project changelog
 
+## 2026-12-29 — Signs over the world keep apart
+
+- Where two signs over the village would cover each other, one steps up or down to the nearest clear
+  place, at most 80 px from its own, and walks there a little at a time. With no clear place near by
+  it hides until there is one. Before, the signs of the two LOOK gates lay over each other in the
+  middle of the village, and the meadow's sign touched the sign of the field gate.
+
+## 2026-12-29 — All six blocks of grade-1 maths are open
+
+- Stages 22 to 25: flat shapes in every size and turn, counting the shapes a picture is built of,
+  cubes and cuboids among everyday things, and places (left, right, above, below, in front, behind,
+  between).
+- All 29 stages can be played. The first stage of every block is open from the start, one star opens
+  the next, and the daily practice deals from the new stages once they have been tried.
+- In stages 22 to 25 a run takes its shapes, solids and places by turns, so none is left out and no
+  sentence comes twice running.
+
+## 2026-12-29 — Grade-1 maths on phones held sideways, and in the practice box
+
+- On phones held sideways a whole question fits the card without scrolling from 340 px of height up,
+  and hints no longer push the answers.
+- Practice box: pressing "Done" before touching the clock no longer moves its buttons, the clock's
+  question does not scroll on phones held sideways, and no answer lies under the close button.
+- "Maths progress" for parents stands in two columns on low tablets instead of scrolling.
+
 ## 2026-12-29 — Daily practice of the grade-3 child, and maths progress for parents
 
 - The nine places kept for adding, subtracting and lengths go only to skills that are due that day.
