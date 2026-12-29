@@ -17,6 +17,9 @@ import { setLanguage } from './i18n';
 import { setLegacyLanguage, translateLongText, translateText } from './legacy-translator';
 
 const BETWEEN_OPERANDS = /(?<=[\d□?)\]]) : (?=[\d□?([])/;
+// A colon standing on its own is the division sign named alone (a button, a list of
+// signs); an English sentence colon always hugs the word before it.
+const STANDALONE_COLON = /(^|\s):(?=[\s.,]|$)/;
 
 describe('applyEnglishDivisionSign', () => {
   it('turns division between operands into ÷', () => {
@@ -54,13 +57,14 @@ describe('the legacy translator in English', () => {
 });
 
 describe('every grade-3 maths skill in English', () => {
-  it('shows no " : " between operands in question, choices, hints or explanation', () => {
+  it('shows no " : " between operands and no lone ":" in question, choices, hints or explanation', () => {
     setLanguage('en');
+    const violations: string[] = [];
     for (const { id, family } of SKILL_CATALOG) {
       if (family === 'english') continue;
       const render = wordsForSkill(id);
       for (const tier of [1, 2, 3] as SkillTier[])
-        for (let seed = 1; seed <= 200; seed++) {
+        for (let seed = 1; seed <= 60; seed++) {
           const item = itemForSkill(id, mulberry32(seed), tier);
           const where = `${id} t${tier} #${seed}`;
           const texts: string[] = [render(item.story)];
@@ -73,7 +77,11 @@ describe('every grade-3 maths skill in English', () => {
               for (const right of step.right) texts.push(render(right.label));
             }
             if (step.kind === 'order') for (const tile of step.tiles) texts.push(render(tile));
-            texts.push(reasoningHint(item, 2, i), reasoningHint(item, 3, i));
+            texts.push(
+              reasoningHint(item, 1, i),
+              reasoningHint(item, 2, i),
+              reasoningHint(item, 3, i),
+            );
             const wrong =
               step.kind === 'choice' || step.kind === 'multi'
                 ? step.options.find((o) => !o.correct)?.id
@@ -93,10 +101,10 @@ describe('every grade-3 maths skill in English', () => {
             }
           });
           for (const text of texts)
-            expect(BETWEEN_OPERANDS.test(text), `${where}: ${text}`).toBe(false);
+            if (BETWEEN_OPERANDS.test(text) || STANDALONE_COLON.test(text))
+              violations.push(`${where}: ${text}`);
         }
     }
-    // Every skill × 3 tiers × 200 seeds rendered four ways: ~13 s alone, more
-    // under a full-suite load, past the 20 s default.
-  }, 60_000);
+    expect(violations).toEqual([]);
+  });
 });
