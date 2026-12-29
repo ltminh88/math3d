@@ -1,0 +1,87 @@
+/* Grade-1 Vietnamese on phones: the word to read stays the largest letters
+   on the card, and the build rows keep their three rows in sight. */
+@media (max-width: 700px) {
+  .level-layer .math1-panel.viet1-panel {
+    & .kit-step-card__story {
+      font-size: 30px;
+      line-height: 1.35;
+    }
+    & .viet1-build {
+      grid-template:
+        "shown check" auto
+        "bank bank" auto / minmax(0, 1fr) auto;
+    }
+    & .numberfort-scene > svg {
+      max-height: 40px;
+    }
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .math1-panel.viet1-panel {
+    & .kit-step-card__story {
+      font-size: 30px;
+      line-height: 1.35;
+    }
+    & .numberfort-scene > svg {
+      max-height: 48px;
+    }
+    & .viet1-build-card,
+    & .viet1-build-check {
+      min-height: 44px;
+    }
+    & .viet1-build-shown {
+      min-height: 44px;
+      font-size: 36px;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .level-layer .math1-panel.viet1-panel {
+    gap: 4px;
+    & .viet1-build-row {
+      gap: 4px;
+    }
+    & .viet1-build > .kit-order__bank {
+      gap: 4px;
+    }
+  }
+}
+
+@media (max-width: 700px) and (min-aspect-ratio: 1 / 2) {
+  .level-layer .math1-panel.viet1-panel {
+    top: 64px;
+    height: calc(100% - 76px);
+  }
+}
+
+@media (max-width: 700px) {
+  .level-layer .math1-panel.viet1-panel {
+    & > .numberfort-scene:has(> svg) {
+      height: 56px;
+      min-height: 56px;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .level-layer .math1-panel.viet1-panel {
+    & > .numberfort-scene:has(> svg) {
+      height: 24px;
+      min-height: 24px;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .level-layer .math1-panel.viet1-panel {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    & > .numberfort-scene:has(> svg) {
+      height: 32px;
+      min-height: 32px;
+    }
+  }
+}

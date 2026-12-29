@@ -31,3 +31,168 @@
     }
   }
 }
+
+/* The build cards: three rows, the syllable being built and Done, all in
+   sight at once. Rows lie side by side when the window is wide and low. */
+.level-layer .viet1-panel {
+  & .kit-order {
+    gap: 8px;
+  }
+  & .kit-order__bank {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  & .kit-order__tile {
+    min-height: 56px;
+    font-size: 28px;
+    line-height: 1.35;
+  }
+  & .kit-order__done {
+    min-height: 56px;
+  }
+  & .numberfort-scene > svg {
+    max-height: 110px;
+  }
+}
+@media (max-width: 700px) {
+  .level-layer .viet1-panel {
+    & .kit-order__tile {
+      min-height: 44px;
+      font-size: 22px;
+    }
+    & .kit-order__done {
+      min-height: 44px;
+    }
+    & .numberfort-scene > svg {
+      max-height: 120px;
+    }
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel {
+    & .kit-order__bank {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .numberfort-scene > svg {
+      max-height: 90px;
+    }
+  }
+}
+
+.level-layer .viet1-panel {
+  & .viet1-build {
+    gap: 4px;
+    padding: 4px;
+  }
+  & .viet1-build-shown {
+    min-height: 56px;
+    font-size: 44px;
+    line-height: 1.35;
+  }
+  & .viet1-build-card {
+    min-height: 56px;
+    padding: 4px 12px;
+  }
+  & .viet1-build-row {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .level-layer .viet1-panel {
+    & .viet1-build-shown {
+      min-height: 44px;
+      font-size: 36px;
+    }
+    & .viet1-build-card,
+    & .viet1-build-check {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The syllable being built and Done stand beside the three rows, so the
+   whole build card is as high as its rows. */
+.level-layer .viet1-panel {
+  & .viet1-build {
+    grid-template:
+      "shown bank" auto
+      "check bank" auto / auto minmax(0, 1fr);
+    align-items: center;
+  }
+  & .viet1-build-shown {
+    grid-area: shown;
+  }
+  & .viet1-build > .kit-order__bank {
+    grid-area: bank;
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+  & .viet1-build-check {
+    grid-area: check;
+  }
+}
+
+.level-layer .viet1-panel:has(.viet1-build) {
+  & .numberfort-scene > svg {
+    max-height: 72px;
+  }
+  & .viet1-tone-mark {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+  & .viet1-build-card {
+    padding: 2px 10px;
+  }
+}
+
+.level-layer .viet1-panel:has(.viet1-build) {
+  gap: 6px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.level-layer .viet1-panel {
+  gap: 8px;
+  & .numberfort-scene > svg {
+    max-height: 96px;
+  }
+}
+@media (max-height: 760px) and (min-width: 701px) {
+  .level-layer .viet1-panel {
+    & .numberfort-scene > svg {
+      max-height: 64px;
+    }
+  }
+}
+
+@media (max-width: 999px) {
+  .level-layer .viet1-panel {
+    & .viet1-build-card {
+      min-width: 48px;
+      padding: 2px 6px;
+      font-size: 20px;
+    }
+    & .viet1-build-shown {
+      font-size: 36px;
+    }
+    & .viet1-build-check {
+      min-width: 84px;
+    }
+  }
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .level-layer .viet1-panel {
+    & .numberfort-scene > svg {
+      max-height: 32px;
+    }
+  }
+}
+
+@media (min-width: 701px) and (max-height: 800px) {
+  .level-layer .viet1-panel {
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content;
+  }
+}

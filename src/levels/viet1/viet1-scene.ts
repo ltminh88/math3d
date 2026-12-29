@@ -8,6 +8,7 @@ import type { LevelContext, LevelModule, LevelSession } from '../shared/level-ty
 import { vietQuestionAloud, vietStepAloud } from './viet1-aloud';
 import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
 import './viet1-panel.css';
+import './viet1-panel-phones.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
