@@ -3,8 +3,6 @@
 // `import.meta.env.MODE === 'test'`, so production bundles never contain it.
 import { Vector3 } from 'three';
 import { LEVEL_GATES } from '../../config/level-gate-config';
-import type { FactKey } from '../../learning/fact-key';
-import type { DeltaFact } from '../../learning/learning-types';
 import { mulberry32 } from '../../learning/seeded-rng';
 import type { SkillTier } from '../../learning/skill-tiers';
 import { itemForSkill } from '../../practice/item-for-skill';
@@ -32,11 +30,9 @@ import type { GateStatus } from './level-progression';
 import { type PlannedStep, plannedSteps } from './planned-steps';
 import { type OpenedPracticeItem, openPracticeItem } from './practice-item-test-hook';
 import { mountScenePicture } from './test-scene-picture-hook';
+import { type SeedFactStats, seedFactStats } from './test-seed-fact-stats';
 import { type SeedProgress, seedProgress } from './test-seed-progress';
 import { visibleLevelGates } from './visible-level-gates';
-
-/** Per key: the Leitner box to reach (and optionally the counters). */
-export type SeedFactStats = Record<FactKey, { box: number; attempts?: number; correct?: number }>;
 
 export type { PlannedStep };
 
@@ -106,27 +102,6 @@ async function seedStageProgress(levelId: string, stageStars: readonly number[])
   gameState.progress = progressViewFromSnapshot(store.getSnapshot());
   renderProgress();
   refreshLevelGates();
-}
-
-async function seedFactStats(stats: SeedFactStats): Promise<void> {
-  const store = connectedStore();
-  if (!store) throw new Error('store not connected');
-  await flushProgress();
-  const facts: Record<FactKey, DeltaFact> = {};
-  for (const [key, s] of Object.entries(stats)) {
-    const a = s.attempts ?? 1;
-    facts[key] = { a, c: s.correct ?? a, ms: 1000 * a, box: s.box, seenAt: Date.now() };
-  }
-  await store.commitSession({
-    batchId: newId(),
-    profileId: store.getSnapshot().profile.id,
-    clientTs: Date.now(),
-    v: 1,
-    facts,
-    levels: {},
-    xp: 0,
-    coins: 0,
-  });
 }
 
 function mountStepCard(skillId: string, seed: number, tier: SkillTier): PlannedStep[] {
