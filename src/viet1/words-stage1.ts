@@ -36,7 +36,7 @@ export const STAGE1_WORDS: readonly VietWord[] = [
   w('hề', 'chú hề cười', '🤡', 'chú hề'),
   w('cú', 'chim cú đêm', '🦉'),
   w('đỗ', 'đỗ xanh nấu chè'),
-  w('ba', 'ba đi làm', '3️⃣', 'bố chú'),
+  w('ba', 'số ba đẹp', '3️⃣', 'bố chú'),
   w('chú', 'chú của bé'),
   w('dù', 'dù che mưa'),
   w('cổ', 'cổ áo'),

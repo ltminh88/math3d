@@ -56,8 +56,8 @@ const PAGES: Readonly<Record<HomeSubject, () => HomeSubjectPage>> = {
     nameOf: ({ name }) => name.replace(/-/g, '\u2011'),
     enter: enterMathsStage,
   }),
-  // No Vietnamese stage is open yet, so this page is never asked for; it stands ready for the
-  // small PR that opens the first block.
+  // No Vietnamese stage is open yet, so this page is never asked for; it stands ready for
+  // the day the first block opens.
   vietnamese: () => ({
     title: th('vietTitle'),
     subtitle: th('vietSubtitle'),

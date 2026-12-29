@@ -1,11 +1,14 @@
 // The harder kinds of question: building and splitting a syllable with cards, filling the
-// first sound, choosing the right spelling, finding a sound, true-or-false and ordering cards.
+// first sound, and choosing the right spelling. Wrong buttons are the slips a child really
+// makes — a sound easily mixed up, a spelling rule half remembered — never a sound read
+// the same as the right one, and never a blocked syllable.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
-import { joinSyllable, soundTriple, TONES } from './syllable';
+import { CONFUSABLE_INITIALS, confusablesOf, soundsAlike } from './same-sound';
+import { joinSyllable, soundTriple } from './syllable';
 import { buildStep } from './viet-build-step';
 import { makeVietItem, type VietHints, type VietItem } from './viet-item';
 import { headOf, pick, pickTarget, shuffled } from './viet-pick';
@@ -51,7 +54,7 @@ export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
     'build',
     target.word,
     { key: 'build' },
-    buildStep(rng, stage, target.word),
+    buildStep(rng, stage, target.word, target.alsoCalled),
     PICTURE_HINTS,
     { pictures: target.picture ? [target.picture] : [] },
   );
@@ -77,18 +80,50 @@ export function split(rng: Rng, stage: number, tier: SkillTier): VietItem {
 export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = single(wordsUpTo(stage));
   const targets = pictured(pool).filter((word) => headOf(word.word)?.initial !== '');
-  const target = pickTarget(rng, targets, pool, 2);
+  // A wrong first sound joins soundly with this rhyme, sounds different from the right one
+  // in every region, and joins to no blocked syllable and no other name of the picture.
+  const wrongInitialsOf = (target: VietWord): string[] => {
+    const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
+    return [...learnedBy(stage).initials].filter((initial) => {
+      if (!initial || initial === head.initial || soundsAlike(head.initial, initial)) return false;
+      const joined = joinSyllable(initial, head.rhyme, head.tone);
+      return (
+        soundTriple(initial, head.rhyme, head.tone) &&
+        !isBlockedSyllable(joined) &&
+        !(target.alsoCalled?.includes(joined) ?? false)
+      );
+    });
+  };
+  const confusablesOfTarget = (target: VietWord): string[] => {
+    const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
+    const eligible = new Set(wrongInitialsOf(target));
+    return confusablesOf(CONFUSABLE_INITIALS, head.initial, learnedBy(stage).initials).filter(
+      (initial) => eligible.has(initial),
+    );
+  };
+  let target = pickTarget(rng, targets, pool, 2);
+  for (let tries = 0; tries < 100; tries++) {
+    const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
+    const needsConfusable =
+      confusablesOf(CONFUSABLE_INITIALS, head.initial, learnedBy(stage).initials).length > 0;
+    if (
+      wrongInitialsOf(target).length >= 2 &&
+      (!needsConfusable || confusablesOfTarget(target).length)
+    )
+      break;
+    target = pickTarget(rng, targets, pool, 2);
+  }
   const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
-  // A wrong first sound begins a table word and joins soundly with this rhyme, so the
-  // syllable it would make stands near the answer, sharing its rhyme.
-  const wrongInitials = [...learnedBy(stage).initials].filter(
-    (initial) =>
-      initial &&
-      initial !== head.initial &&
-      soundTriple(initial, head.rhyme, head.tone) &&
-      !isBlockedSyllable(joinSyllable(initial, head.rhyme, head.tone)),
-  );
-  const wrong = shuffled(rng, wrongInitials).slice(0, 2);
+  const wrong: string[] = [];
+  const confusables = confusablesOfTarget(target);
+  if (confusables.length) wrong.push(pick(rng, confusables));
+  for (const initial of shuffled(
+    rng,
+    wrongInitialsOf(target).filter((one) => !wrong.includes(one)),
+  )) {
+    if (wrong.length >= 2) break;
+    wrong.push(initial);
+  }
   const option = (initial: string, correct: boolean): ChoiceOption => ({
     id: initial,
     label: { key: 'initial', params: { initial } },
@@ -108,49 +143,7 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
       option(head.initial, true),
       wrong.map((i) => option(i, false)),
     ),
-    PICTURE_HINTS,
-    { pictures: target.picture ? [target.picture] : [] },
-  );
-}
-
-const SPELLING_SWAPS: readonly (readonly [string, string])[] = [
-  ['gh', 'g'],
-  ['ngh', 'ng'],
-  ['k', 'c'],
-  ['c', 'k'],
-  ['g', 'gh'],
-  ['ng', 'ngh'],
-  ['gi', 'd'],
-];
-
-export function fixSpelling(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(stage))).filter((word) => {
-    const head = headOf(word.word);
-    return head && SPELLING_SWAPS.some(([from]) => head.initial === from);
-  });
-  const target = pick(rng, pool);
-  const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
-  const swap = SPELLING_SWAPS.find(([from]) => from === head.initial) as readonly [string, string];
-  const ruleWrong = joinSyllable(swap[1], head.rhyme, head.tone);
-  const toneWrong = joinSyllable(
-    head.initial,
-    head.rhyme,
-    pick(
-      rng,
-      TONES.filter((tone) => tone !== head.tone),
-    ),
-  );
-  return makeVietItem(
-    stage,
-    tier,
-    'fix-spelling',
-    target.word,
-    { key: 'fixSpelling' },
-    choiceStep(rng, wordOption(target.word, true), [
-      wordOption(ruleWrong, false),
-      wordOption(toneWrong, false),
-    ]),
-    PICTURE_HINTS,
+    [hint('hintPicture'), hint('hintFillInitial')],
     { pictures: target.picture ? [target.picture] : [] },
   );
 }

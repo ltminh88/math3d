@@ -42,7 +42,8 @@ export function canStandBeside(target: VietWord, other: VietWord): boolean {
   return nearWords(target.word, other.word);
 }
 
-/** Wrong answers for a target from a pool, drawn evenly so no word is wrong too often. */
+/** Wrong answers for a target from a pool: near it, and no two sharing one picture, so a
+ * question never shows the same picture twice. */
 export function wrongWords(
   rng: Rng,
   target: VietWord,
@@ -50,7 +51,15 @@ export function wrongWords(
   count: number,
 ): VietWord[] {
   const candidates = pool.filter((other) => canStandBeside(target, other));
-  return shuffled(rng, candidates).slice(0, count);
+  const chosen: VietWord[] = [];
+  const pictures = new Set<string>();
+  for (const other of shuffled(rng, candidates)) {
+    if (chosen.length >= count) break;
+    if (other.picture && pictures.has(other.picture)) continue;
+    if (other.picture) pictures.add(other.picture);
+    chosen.push(other);
+  }
+  return chosen;
 }
 
 /** A target that has at least `count` wrong answers beside it in the pool. */
@@ -65,9 +74,12 @@ export function pickTarget(
   const key = `${count}|${targets.map((w) => w.word).join(',')}|${pool.map((w) => w.word).join(',')}`;
   let ready = READY_CACHE.get(key);
   if (!ready) {
-    ready = targets.filter(
-      (target) => pool.filter((other) => canStandBeside(target, other)).length >= count,
-    );
+    ready = targets.filter((target) => {
+      const beside = pool.filter((other) => canStandBeside(target, other));
+      const pictures = new Set(beside.map((other) => other.picture).filter(Boolean));
+      const unpictured = beside.filter((other) => !other.picture).length;
+      return pictures.size + unpictured >= count;
+    });
     READY_CACHE.set(key, ready);
   }
   return pick(rng, ready.length ? ready : targets);

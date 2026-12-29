@@ -2,7 +2,9 @@
 // each row, and the syllable standing big above them as it is spelled out — c, then ca, then
 // cá. It plays an `order` step with `rows`: the cards are the step's tiles in its bank, each
 // named by its tile, and "Xong" submits the three tile numbers. Tone cards draw the mark
-// itself big on a dashed box, its name small underneath; the ngang card says không dấu.
+// itself as svg strokes in a dashed box, its name small underneath; the không dấu card is
+// an empty box. The mark is drawn, never typed: a dotted circle renders differently on
+// every machine.
 // There is no ∅ card: syllables without a first sound never come to this widget.
 import type { ReasoningStep } from '../../reasoning/reasoning-types';
 import { joinSyllable, TONE_NAMES, type Tone } from '../../viet1/syllable';
@@ -12,15 +14,46 @@ type BuildStep = Extract<ReasoningStep, { kind: 'order' }> & {
   readonly rows: NonNullable<Extract<ReasoningStep, { kind: 'order' }>['rows']>;
 };
 
-/** The tone mark alone, on a dotted circle so it has something to sit on. */
-export const TONE_MARKS: Readonly<Record<Tone, string>> = {
-  ngang: '◌',
-  huyen: '◌̀',
-  sac: '◌́',
-  hoi: '◌̉',
-  nga: '◌̃',
-  nang: '◌̣',
+/** The stroke of each tone mark, drawn in a 24 by 24 box. Không dấu has no stroke. */
+const TONE_STROKES: Readonly<Record<Tone, string>> = {
+  ngang: '',
+  huyen: 'M6 6 L18 18',
+  sac: 'M6 18 L18 6',
+  hoi: 'M16 4 C10 4 8 8 10 11 C11.5 13.5 14.5 13.5 15.5 11',
+  nga: 'M3 12 C6 7 9 17 12 12 C15 7 18 17 21 12',
+  nang: '',
 };
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** One tone mark as svg strokes, 28 px tall; an empty box for không dấu. */
+function toneMarkSvg(tone: Tone, doc: Document): Element | undefined {
+  if (tone === 'ngang') return undefined;
+  const make = (tag: string): Element =>
+    doc.createElementNS ? doc.createElementNS(SVG_NS, tag) : doc.createElement(tag);
+  const svg = make('svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '28');
+  svg.setAttribute('height', '28');
+  svg.setAttribute('aria-hidden', 'true');
+  if (tone === 'nang') {
+    const dot = make('circle');
+    dot.setAttribute('cx', '12');
+    dot.setAttribute('cy', '12');
+    dot.setAttribute('r', '3.5');
+    dot.setAttribute('fill', 'currentColor');
+    svg.append(dot);
+  } else {
+    const stroke = make('path');
+    stroke.setAttribute('d', TONE_STROKES[tone]);
+    stroke.setAttribute('fill', 'none');
+    stroke.setAttribute('stroke', 'currentColor');
+    stroke.setAttribute('stroke-width', '2.5');
+    stroke.setAttribute('stroke-linecap', 'round');
+    svg.append(stroke);
+  }
+  return svg;
+}
 
 const toneOfName = (name: string): Tone =>
   (Object.keys(TONE_NAMES) as Tone[]).find((tone) => TONE_NAMES[tone] === name) ?? 'ngang';
@@ -65,7 +98,7 @@ export function createBuildSyllableStep(
     shown.textContent =
       initial && rhyme
         ? joinSyllable(initial, rhyme, tone ? toneOfName(tone) : 'ngang')
-        : (initial ?? rhyme ?? (tone ? TONE_MARKS[toneOfName(tone)] : '…'));
+        : (initial ?? rhyme ?? tone ?? '…');
     check.disabled = !picked.every((tile) => tile !== undefined);
   };
 
@@ -110,7 +143,8 @@ export function createBuildSyllableStep(
     row('Dấu', 2, step.rows.tones, (name, card) => {
       const mark = doc.createElement('span');
       mark.className = 'viet1-tone-mark';
-      mark.textContent = TONE_MARKS[toneOfName(name)];
+      const drawn = toneMarkSvg(toneOfName(name), doc);
+      if (drawn) mark.append(drawn);
       const label = doc.createElement('span');
       label.className = 'viet1-tone-name';
       label.textContent = name;

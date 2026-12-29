@@ -1,9 +1,12 @@
-// Finding a sound among three words, true-or-false about a picture, and ordering phrase cards.
+// Finding a sound among three words, true-or-false about a picture, and ordering the cards
+// of a short sentence.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { ORDER_SENTENCES } from './order-sentences';
+import { sameSoundGroup } from './same-sound';
 import { TONE_NAMES, type Tone } from './syllable';
-import { choiceStep, PICTURE_HINTS, pictured, single, wordOption } from './viet-forms';
+import { choiceStep, pictured, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
 import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { type VietWord, wordsUpTo } from './words';
@@ -12,17 +15,13 @@ const hint = (key: string): PromptRef => ({ key });
 const READY = new Map<string, VietWord[]>();
 
 const PLAIN_RHYME = /^[aeiouy]+$/;
-const SAME_SOUND: readonly (readonly string[])[] = [
-  ['c', 'k'],
-  ['g', 'gh'],
-  ['ng', 'ngh'],
-  ['gi', 'd', 'r', 'v'],
-  ['tr', 'ch'],
-  ['s', 'x'],
-];
 
 export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): VietItem {
-  const pool = single(wordsUpTo(Math.min(stage, 3)));
+  const all = single(wordsUpTo(Math.min(stage, 3)));
+  // A word with no first sound is never asked about its first sound, and never stands as a
+  // wrong answer there either: the question would name no sound at all.
+  const pool =
+    kind === 'find-initial' ? all.filter((word) => headOf(word.word)?.initial !== '') : all;
   const featureOf = (word: VietWord): string => {
     const head = headOf(word.word) as NonNullable<ReturnType<typeof headOf>>;
     return kind === 'find-initial' ? head.initial : kind === 'find-rhyme' ? head.rhyme : head.tone;
@@ -36,13 +35,13 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
   if (!ready) {
     ready = eligible.filter((target) => {
       const asked = featureOf(target);
-      const group = SAME_SOUND.find((sounds) => sounds.includes(asked));
+      const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
       return (
         eligible.filter(
           (other) =>
             other.word !== target.word &&
             featureOf(other) !== asked &&
-            !(kind === 'find-initial' && group?.includes(headOf(other.word)?.initial ?? '')) &&
+            !(group?.includes(headOf(other.word)?.initial ?? '') ?? false) &&
             // near the target, checked by hand here because the asked feature differs
             (headOf(other.word)?.initial === headOf(target.word)?.initial ||
               headOf(other.word)?.rhyme === headOf(target.word)?.rhyme),
@@ -53,14 +52,14 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
   }
   const target = pick(rng, ready);
   const asked = featureOf(target);
-  const group = SAME_SOUND.find((sounds) => sounds.includes(asked));
+  const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
   const wrong = shuffled(
     rng,
     eligible.filter(
       (other) =>
         other.word !== target.word &&
         featureOf(other) !== asked &&
-        !(kind === 'find-initial' && group?.includes(headOf(other.word)?.initial ?? '')) &&
+        !(group?.includes(headOf(other.word)?.initial ?? '') ?? false) &&
         (headOf(other.word)?.initial === headOf(target.word)?.initial ||
           headOf(other.word)?.rhyme === headOf(target.word)?.rhyme) &&
         !target.alsoCalled?.includes(other.word) &&
@@ -75,6 +74,12 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
         : asked === 'ngang'
           ? { key: 'findNoTone' }
           : { key: 'findTone', params: { tone: TONE_NAMES[asked as Tone] } };
+  const plan =
+    kind === 'find-initial'
+      ? 'hintFindInitial'
+      : kind === 'find-rhyme'
+        ? 'hintFindRhyme'
+        : 'hintTone';
   return makeVietItem(
     stage,
     tier,
@@ -86,7 +91,7 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
       wordOption(target.word, true),
       wrong.map((w) => wordOption(w.word, false)),
     ),
-    [hint('hintRead'), hint(kind === 'find-tone' ? 'hintTone' : 'hintSound')],
+    [hint('hintRead'), hint(plan)],
     {},
   );
 }
@@ -101,7 +106,7 @@ export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
     tier,
     'true-false',
     target.word,
-    { key: 'trueFalse', params: { word: shown.word } },
+    { key: 'trueFalse' },
     [
       {
         kind: 'verdict',
@@ -110,34 +115,39 @@ export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
         answer: right,
       },
     ],
-    PICTURE_HINTS,
+    [hint('hintPicture'), hint('hintTrueFalse')],
     { pictures: target.picture ? [target.picture] : [] },
   );
 }
 
 export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(wordsUpTo(stage)).filter((word) => word.phrase.split(' ').length >= 3);
-  const target = pick(rng, pool);
-  const words = target.phrase.split(' ').slice(0, 4);
-  const tiles = shuffled(
+  const sentence = pick(rng, ORDER_SENTENCES);
+  const cards = sentence.cards;
+  // The cards never stand already in their right order.
+  let tiles = shuffled(
     rng,
-    words.map((word, at) => ({ word, at })),
+    cards.map((card, at) => ({ card, at })),
   );
+  for (let tries = 0; tries < 100 && tiles.every((tile, at) => tile.at === at); tries++)
+    tiles = shuffled(
+      rng,
+      cards.map((card, at) => ({ card, at })),
+    );
   return makeVietItem(
     stage,
     tier,
     'order',
-    target.word,
+    cards.join(' '),
     { key: 'order' },
     [
       {
         kind: 'order',
         prompt: { key: '' },
-        tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.word } })),
-        answer: words.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
+        tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.card } })),
+        answer: cards.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
       },
     ],
-    PICTURE_HINTS,
-    { pictures: target.picture ? [target.picture] : [] },
+    [hint('hintPicture'), hint('hintOrder')],
+    { pictures: sentence.pictures },
   );
 }

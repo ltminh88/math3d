@@ -50,11 +50,18 @@
   color: #59614c;
 }
 .viet1-tone-mark {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
   border: 2px dashed #b9c4a3;
   border-radius: 10px;
-  font-size: 34px;
-  line-height: 1.1;
+}
+.viet1-tone-mark svg {
+  display: block;
+  height: 28px;
+  width: 28px;
 }
 .viet1-build-card[aria-pressed="true"] .viet1-tone-mark {
   border-color: #fffbeb;
