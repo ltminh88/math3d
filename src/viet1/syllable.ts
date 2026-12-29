@@ -140,3 +140,29 @@ export function isSoundSyllable(word: string): boolean {
   if (/(?:c|ch|p|t)$/.test(split.rhyme) && !['sac', 'nang'].includes(split.tone)) return false;
   return true;
 }
+
+const TONED = new Map<string, string>();
+for (const family of VOWEL_FAMILIES)
+  [...family].forEach((letter, index) => {
+    const tone = TONES[index];
+    if (tone) TONED.set(`${family[0]}:${tone}`, letter);
+  });
+
+/** The same syllable carrying another tone: cá with huyền is cà. */
+export function withTone(word: string, tone: Tone): string {
+  const plain = withoutTone(word);
+  const letters = [...plain];
+  const marked = letters.findIndex((letter) => 'ăâêôơư'.includes(letter));
+  const at = marked >= 0 ? marked : letters.findIndex((letter) => VOWELS.has(letter));
+  if (at < 0) return plain;
+  letters[at] = TONED.get(`${letters[at]}:${tone}`) ?? (letters[at] as string);
+  return letters.join('');
+}
+
+/** Writes a syllable from its three parts, the way the book writes giếng and quyển. */
+export function composeSyllable(initial: string, rhyme: string, tone: Tone): string {
+  let written = `${initial}${rhyme}`;
+  if (initial === 'gi' && rhyme.startsWith('i')) written = `g${rhyme}`;
+  if (initial === 'qu' && rhyme.startsWith('uy')) written = `q${rhyme}`;
+  return withTone(written, tone);
+}

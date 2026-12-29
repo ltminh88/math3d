@@ -1,0 +1,398 @@
+# Câu mẫu chặng 1–4 (30 câu mỗi chặng mỗi bậc)
+
+## Chặng 1, bậc 1 (kho 68 câu)
+
+- [build] 👵 Ghép tiếng của tranh. — ghép: b + a + huyen
+- [build]  Ghép tiếng. — ghép: b + i + huyen
+- [build] 👨 Ghép tiếng của tranh. — ghép: b + ô + sac
+- [build]  Ghép tiếng. — ghép: b + ô + nang
+- [build] 🐟 Ghép tiếng của tranh. — ghép: c + a + sac
+- [build]  Ghép tiếng. — ghép: c + a + hoi
+- [build]  Ghép tiếng. — ghép: ch + i + nang
+- [build] 🐶 Ghép tiếng của tranh. — ghép: ch + o + sac
+- [build]  Ghép tiếng. — ghép: ch + u + sac
+- [build] 👩‍🏫 Ghép tiếng của tranh. — ghép: c + ô + ngang
+- [build] 🚩 Ghép tiếng của tranh. — ghép: c + ơ + huyen
+- [build]  Ghép tiếng. — ghép: c + ư + hoi
+- [build] 🐐 Ghép tiếng của tranh. — ghép: d + ê + ngang
+- [build]  Ghép tiếng. — ghép: đ + ê + sac
+- [build]  Ghép tiếng. — ghép: d + o + huyen
+- [build]  Ghép tiếng. — ghép: đ + ô + nga
+- [build]  Ghép tiếng. — ghép: h + ê + ngang
+- [build] 🏞️ Ghép tiếng của tranh. — ghép: h + ô + huyen
+- [build]  Ghép tiếng. — ghép: k + e + huyen
+- [build]  Ghép tiếng. — ghép: k + ê + nang
+- [build] 🐵 Ghép tiếng của tranh. — ghép: kh + i + hoi
+- [build] 🍃 Ghép tiếng của tranh. — ghép: l + a + sac
+- [build] 🍐 Ghép tiếng của tranh. — ghép: l + ê + ngang
+- [build]  Ghép tiếng. — ghép: l + i + huyen
+- [build]  Ghép tiếng. — ghép: l + ô + nga
+- [build] ☂️ Ghép tiếng của tranh. — ghép: ∅ + ô + ngang
+- [picture-word] 👶 Tranh này là tiếng nào? — chọn: cứ / khí / bé (đúng: bé)
+- [picture-word] 👨 Tranh này là tiếng nào? — chọn: đế / hê / bố (đúng: bố)
+- [picture-word] 🍆 Tranh này là tiếng nào? — chọn: kẻ / cà / lò (đúng: cà)
+- [picture-word] 👩‍🏫 Tranh này là tiếng nào? — chọn: dò / cá / cô (đúng: cô)
+
+## Chặng 1, bậc 2 (kho 51 câu)
+
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bà / ba / bá (đúng: bà)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: bé / be / bè (đúng: bé)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bì / bi / bí (đúng: bì)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bò / bo / bó (đúng: bò)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: bố / bô / bồ (đúng: bố)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bờ / bơ / bớ (đúng: bờ)
+- [tone-name]  Tiếng nào có dấu nặng? — chọn: bộ / bô / bồ (đúng: bộ)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: bú / bu / bù (đúng: bú)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: cá / ca / cà (đúng: cá)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: cà / ca / cá (đúng: cà)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: cả / ca / cà (đúng: cả)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: chỉ / chi / chì (đúng: chỉ)
+- [tone-name]  Tiếng nào có dấu nặng? — chọn: chị / chi / chì (đúng: chị)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: cho / chò / chó (đúng: cho)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: chó / cho / chò (đúng: chó)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: chờ / chơ / chớ (đúng: chờ)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: chú / chu / chù (đúng: chú)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: chủ / chu / chù (đúng: chủ)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: cô / cồ / cố (đúng: cô)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: cổ / cô / cồ (đúng: cổ)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: cờ / cơ / cớ (đúng: cờ)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: cứ / cư / cừ (đúng: cứ)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: cử / cư / cừ (đúng: cử)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: đá / đa / đà (đúng: đá)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: dê / dề / dế (đúng: dê)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: đê / đề / đế (đúng: đê)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: đế / đê / đề (đúng: đế)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: để / đê / đề (đúng: để)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: dò / do / dó (đúng: dò)
+- [tone-name]  Tiếng nào có dấu ngã? — chọn: dỗ / dô / dồ (đúng: dỗ)
+
+## Chặng 1, bậc 3 (kho 101 câu)
+
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bà / cá / cổ (đúng: bà)
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bò / cá / cổ (đúng: bò)
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bộ / cá / cổ (đúng: bộ)
+- [initial-name]  Tiếng nào bắt đầu bằng c? — chọn: cà / bé / bò (đúng: cà)
+- [initial-name]  Tiếng nào bắt đầu bằng ch? — chọn: chị / cá / bò (đúng: chị)
+- [initial-name]  Tiếng nào bắt đầu bằng ch? — chọn: chờ / cá / bò (đúng: chờ)
+- [initial-name]  Tiếng nào bắt đầu bằng c? — chọn: cô / bé / bò (đúng: cô)
+- [initial-name]  Tiếng nào bắt đầu bằng c? — chọn: cứ / bé / bò (đúng: cứ)
+- [initial-name]  Tiếng nào bắt đầu bằng d? — chọn: dê / cá / bò (đúng: dê)
+- [initial-name]  Tiếng nào bắt đầu bằng đ? — chọn: để / cá / bố (đúng: để)
+- [initial-name]  Tiếng nào bắt đầu bằng đ? — chọn: đỗ / cá / bố (đúng: đỗ)
+- [initial-name]  Tiếng nào bắt đầu bằng h? — chọn: hò / cá / bố (đúng: hò)
+- [initial-name]  Tiếng nào bắt đầu bằng k? — chọn: kè / cá / bố (đúng: kè)
+- [initial-name]  Tiếng nào bắt đầu bằng kh? — chọn: khí / cá / bò (đúng: khí)
+- [initial-name]  Tiếng nào bắt đầu bằng l? — chọn: lá / cá / bò (đúng: lá)
+- [initial-name]  Tiếng nào bắt đầu bằng l? — chọn: lễ / cá / bò (đúng: lễ)
+- [initial-name]  Tiếng nào bắt đầu bằng l? — chọn: lỗ / cá / bò (đúng: lỗ)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: bé / cá / bò (đúng: bé)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: bố / cá / bò (đúng: bố)
+- [rhyme-name]  Tiếng nào có vần u? — chọn: bú / cá / bố (đúng: bú)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: cả / bé / cổ (đúng: cả)
+- [rhyme-name]  Tiếng nào có vần o? — chọn: cho / cá / cà (đúng: cho)
+- [rhyme-name]  Tiếng nào có vần u? — chọn: chú / cá / bố (đúng: chú)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: cổ / cá / bò (đúng: cổ)
+- [rhyme-name]  Tiếng nào có vần ư? — chọn: cử / cá / bố (đúng: cử)
+- [rhyme-name]  Tiếng nào có vần ê? — chọn: đê / cá / bò (đúng: đê)
+- [rhyme-name]  Tiếng nào có vần o? — chọn: dò / cá / cà (đúng: dò)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: hè / cá / bò (đúng: hè)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: hồ / cá / bò (đúng: hồ)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: kẻ / cá / bò (đúng: kẻ)
+
+## Chặng 2, bậc 1 (kho 58 câu)
+
+- [build]  Ghép tiếng. — ghép: g + a + sac
+- [build] 🐔 Ghép tiếng của tranh. — ghép: g + a + huyen
+- [build]  Ghép tiếng. — ghép: g + a + hoi
+- [build]  Ghép tiếng. — ghép: gh + e + sac
+- [build] 🪑 Ghép tiếng của tranh. — ghép: gh + ê + sac
+- [build]  Ghép tiếng. — ghép: gh + i + ngang
+- [build]  Ghép tiếng. — ghép: gh + i + huyen
+- [build]  Ghép tiếng. — ghép: gi + i + huyen
+- [build]  Ghép tiếng. — ghép: gi + a + ngang
+- [build]  Ghép tiếng. — ghép: gi + a + sac
+- [build] 👴 Ghép tiếng của tranh. — ghép: gi + a + huyen
+- [build]  Ghép tiếng. — ghép: gi + a + hoi
+- [build]  Ghép tiếng. — ghép: m + a + sac
+- [build]  Ghép tiếng. — ghép: m + a + nang
+- [build]  Ghép tiếng. — ghép: m + e + hoi
+- [build] 👩 Ghép tiếng của tranh. — ghép: m + e + nang
+- [build] 🍜 Ghép tiếng của tranh. — ghép: m + i + huyen
+- [build]  Ghép tiếng. — ghép: m + i + hoi
+- [build]  Ghép tiếng. — ghép: m + ô + ngang
+- [build]  Ghép tiếng. — ghép: m + ơ + ngang
+- [build]  Ghép tiếng. — ghép: m + ơ + hoi
+- [build]  Ghép tiếng. — ghép: m + ô + nang
+- [build]  Ghép tiếng. — ghép: m + u + huyen
+- [build]  Ghép tiếng. — ghép: n + a + sac
+- [build]  Ghép tiếng. — ghép: n + a + huyen
+- [build]  Ghép tiếng. — ghép: n + ê + huyen
+- [build]  Ghép tiếng. — ghép: n + e + hoi
+- [build]  Ghép tiếng. — ghép: ng + a + huyen
+- [build]  Ghép tiếng. — ghép: ng + a + nga
+- [build]  Ghép tiếng. — ghép: ngh + ê + huyen
+
+## Chặng 2, bậc 2 (kho 101 câu)
+
+- [fill-initial]  Điền âm đầu: _á — chọn: nà / mở / gá (đúng: gá)
+- [fill-initial]  Điền âm đầu: _é — chọn: nỉ / ghé / nghệ (đúng: ghé)
+- [fill-initial]  Điền âm đầu: _ì — chọn: ghế / ghì / mạ (đúng: ghì)
+- [fill-initial]  Điền âm đầu: _á — chọn: ghi / nghệ / giá (đúng: giá)
+- [fill-initial]  Điền âm đầu: _á — chọn: mẻ / nơ / má (đúng: má)
+- [fill-initial] 👩 Điền âm đầu: _ẹ — chọn: mẹ / mỉ / ná (đúng: mẹ)
+- [fill-initial]  Điền âm đầu: _ô — chọn: ngô / mô / nghệ (đúng: mô)
+- [fill-initial]  Điền âm đầu: _ộ — chọn: mì / mộ / nà (đúng: mộ)
+- [fill-initial]  Điền âm đầu: _à — chọn: nỉ / mô / nà (đúng: nà)
+- [fill-initial]  Điền âm đầu: _à — chọn: mỉ / ngà / nhỏ (đúng: ngà)
+- [fill-initial]  Điền âm đầu: _ệ — chọn: nghệ / nhà / mở (đúng: nghệ)
+- [fill-initial] 🌽 Điền âm đầu: _ô — chọn: ghế / mù / ngô (đúng: ngô)
+- [fill-initial] 🏠 Điền âm đầu: _à — chọn: nhà / ngộ / mộ (đúng: nhà)
+- [fill-initial]  Điền âm đầu: _ư — chọn: nề / ghì / như (đúng: như)
+- [fill-initial] 🎀 Điền âm đầu: _ơ — chọn: nghi / nơ / nhỏ (đúng: nơ)
+- [fill-initial]  Điền âm đầu: _ụ — chọn: nụ / nở / mì (đúng: nụ)
+- [listen-picture] 👴 Nghe rồi chọn tranh. (nghe: già) — chọn: già / ghé / nghề (đúng: già)
+- [listen-picture] 🌽 Nghe rồi chọn tranh. (nghe: ngô) — chọn: ghế / mù / ngô (đúng: ngô)
+- [listen-picture] 🎀 Nghe rồi chọn tranh. (nghe: nơ) — chọn: nghi / nơ / nhỏ (đúng: nơ)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: gả / ga / gà (đúng: gả)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: ghi / ghì / ghí (đúng: ghi)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: gia / gìa / gía (đúng: gia)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: giả / gia / gìa (đúng: giả)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: mẻ / me / mè (đúng: mẻ)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: mỉ / mi / mì (đúng: mỉ)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: mở / mơ / mờ (đúng: mở)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: ná / na / nà (đúng: ná)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: nẻ / ne / nè (đúng: nẻ)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: nghề / nghê / nghế (đúng: nghề)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: nghỉ / nghi / nghì (đúng: nghỉ)
+
+## Chặng 2, bậc 3 (kho 92 câu)
+
+- [initial-name]  Tiếng nào bắt đầu bằng g? — chọn: gá / ghế / mơ (đúng: gá)
+- [initial-name]  Tiếng nào bắt đầu bằng gh? — chọn: ghé / gà / mơ (đúng: ghé)
+- [initial-name]  Tiếng nào bắt đầu bằng gh? — chọn: ghì / gà / mơ (đúng: ghì)
+- [initial-name]  Tiếng nào bắt đầu bằng gi? — chọn: giá / gà / mô (đúng: giá)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: má / gà / nụ (đúng: má)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: mẹ / gà / nụ (đúng: mẹ)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: mô / gà / nụ (đúng: mô)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: mộ / gà / nụ (đúng: mộ)
+- [initial-name]  Tiếng nào bắt đầu bằng n? — chọn: nà / gà / mô (đúng: nà)
+- [initial-name]  Tiếng nào bắt đầu bằng ng? — chọn: ngà / gà / mơ (đúng: ngà)
+- [initial-name]  Tiếng nào bắt đầu bằng ngh? — chọn: nghệ / gà / mô (đúng: nghệ)
+- [initial-name]  Tiếng nào bắt đầu bằng ng? — chọn: ngô / gà / mơ (đúng: ngô)
+- [initial-name]  Tiếng nào bắt đầu bằng nh? — chọn: nhà / gà / mơ (đúng: nhà)
+- [initial-name]  Tiếng nào bắt đầu bằng nh? — chọn: như / gà / mơ (đúng: như)
+- [initial-name]  Tiếng nào bắt đầu bằng n? — chọn: nơ / gà / mô (đúng: nơ)
+- [initial-name]  Tiếng nào bắt đầu bằng n? — chọn: nụ / gà / mô (đúng: nụ)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: gả / ghế / mù (đúng: gả)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: ghi / gà / mơ (đúng: ghi)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: gia / ghế / mù (đúng: gia)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: giả / ghế / mù (đúng: giả)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: mẻ / gà / mơ (đúng: mẻ)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: mỉ / gà / mơ (đúng: mỉ)
+- [rhyme-name]  Tiếng nào có vần ơ? — chọn: mở / gà / mô (đúng: mở)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: ná / ghế / mù (đúng: ná)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: nẻ / gà / mơ (đúng: nẻ)
+- [rhyme-name]  Tiếng nào có vần ê? — chọn: nghề / gà / mơ (đúng: nghề)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: nghỉ / gà / mơ (đúng: nghỉ)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: nhá / ghế / mù (đúng: nhá)
+- [rhyme-name]  Tiếng nào có vần o? — chọn: nhỏ / gà / mô (đúng: nhỏ)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: nổ / gà / mở (đúng: nổ)
+
+## Chặng 3, bậc 1 (kho 88 câu)
+
+- [build]  Ghép tiếng. — ghép: ph + a + sac
+- [build]  Ghép tiếng. — ghép: ph + i + huyen
+- [build] 🍲 Ghép tiếng của tranh. — ghép: ph + ơ + hoi
+- [build] 🍎 Ghép tiếng của tranh. — ghép: qu + a + hoi
+- [build]  Ghép tiếng. — ghép: qu + ê + ngang
+- [build]  Ghép tiếng. — ghép: r + a + huyen
+- [build]  Ghép tiếng. — ghép: r + i + huyen
+- [build]  Ghép tiếng. — ghép: r + ơ + ngang
+- [build]  Ghép tiếng. — ghép: s + a + ngang
+- [build]  Ghép tiếng. — ghép: s + a + hoi
+- [build]  Ghép tiếng. — ghép: s + i + huyen
+- [build]  Ghép tiếng. — ghép: s + ơ + ngang
+- [build]  Ghép tiếng. — ghép: t + a + ngang
+- [build]  Ghép tiếng. — ghép: t + a + huyen
+- [build]  Ghép tiếng. — ghép: th + a + hoi
+- [build]  Ghép tiếng. — ghép: th + i + huyen
+- [build]  Ghép tiếng. — ghép: th + ơ + ngang
+- [build]  Ghép tiếng. — ghép: th + u + hoi
+- [build]  Ghép tiếng. — ghép: t + i + huyen
+- [build]  Ghép tiếng. — ghép: t + ơ + ngang
+- [build]  Ghép tiếng. — ghép: tr + a + hoi
+- [build]  Ghép tiếng. — ghép: tr + e + hoi
+- [build]  Ghép tiếng. — ghép: tr + ô + hoi
+- [build]  Ghép tiếng. — ghép: tr + u + sac
+- [build]  Ghép tiếng. — ghép: t + ư + ngang
+- [build]  Ghép tiếng. — ghép: v + a + sac
+- [build]  Ghép tiếng. — ghép: v + e + hoi
+- [build]  Ghép tiếng. — ghép: v + ô + huyen
+- [build]  Ghép tiếng. — ghép: v + u + nga
+- [build]  Ghép tiếng. — ghép: x + a + hoi
+
+## Chặng 3, bậc 2 (kho 120 câu)
+
+- [build]  Ghép tiếng. — ghép: b + ia + huyen
+- [build] 🍽️ Ghép tiếng của tranh. — ghép: đ + ia + nga
+- [build] 🌾 Ghép tiếng của tranh. — ghép: l + ua + sac
+- [build]  Ghép tiếng. — ghép: m + ua + huyen
+- [build] 🐢 Ghép tiếng của tranh. — ghép: r + ua + huyen
+- [build]  Ghép tiếng. — ghép: th + ưa + huyen
+- [build]  Ghép tiếng. — ghép: x + ua + ngang
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bìa / bia / bía (đúng: bìa)
+- [tone-name]  Tiếng nào có dấu ngã? — chọn: đĩa / đia / đìa (đúng: đĩa)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: lúa / lua / lùa (đúng: lúa)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: mùa / mua / múa (đúng: mùa)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: phế / phê / phề (đúng: phế)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: phú / phu / phù (đúng: phú)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: ra / rà / rá (đúng: ra)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: rìa / ria / ría (đúng: rìa)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: rùa / rua / rúa (đúng: rùa)
+- [tone-name]  Tiếng nào có dấu ngã? — chọn: sẽ / se / sè (đúng: sẽ)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: sứ / sư / sừ (đúng: sứ)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: tà / ta / tá (đúng: tà)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: thì / thi / thí (đúng: thì)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: thở / thơ / thờ (đúng: thở)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: thừa / thưa / thứa (đúng: thừa)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: tơ / tờ / tớ (đúng: tơ)
+- [tone-name]  Tiếng nào có dấu hỏi? — chọn: trẻ / tre / trè (đúng: trẻ)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: trú / tru / trù (đúng: trú)
+- [tone-name]  Tiếng nào có dấu ngang? — chọn: va / và / vá (đúng: va)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: vì / vi / ví (đúng: vì)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: vừa / vưa / vứa (đúng: vừa)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: xé / xe / xè (đúng: xé)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: xù / xu / xú (đúng: xù)
+
+## Chặng 3, bậc 3 (kho 183 câu)
+
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bìa / thìa / sữa (đúng: bìa)
+- [initial-name]  Tiếng nào bắt đầu bằng đ? — chọn: đưa / thìa / sữa (đúng: đưa)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: mùa / thìa / cửa (đúng: mùa)
+- [initial-name]  Tiếng nào bắt đầu bằng ph? — chọn: phổ / thìa / cửa (đúng: phổ)
+- [initial-name]  Tiếng nào bắt đầu bằng r? — chọn: ra / thìa / cửa (đúng: ra)
+- [initial-name]  Tiếng nào bắt đầu bằng r? — chọn: rơ / thìa / cửa (đúng: rơ)
+- [initial-name]  Tiếng nào bắt đầu bằng s? — chọn: sẽ / thìa / cửa (đúng: sẽ)
+- [initial-name]  Tiếng nào bắt đầu bằng t? — chọn: ta / thìa / sữa (đúng: ta)
+- [initial-name]  Tiếng nào bắt đầu bằng th? — chọn: thì / rùa / cửa (đúng: thì)
+- [initial-name]  Tiếng nào bắt đầu bằng th? — chọn: thử / rùa / cửa (đúng: thử)
+- [initial-name]  Tiếng nào bắt đầu bằng t? — chọn: tơ / thìa / sữa (đúng: tơ)
+- [initial-name]  Tiếng nào bắt đầu bằng tr? — chọn: trổ / thìa / cửa (đúng: trổ)
+- [initial-name]  Tiếng nào bắt đầu bằng v? — chọn: va / thìa / cửa (đúng: va)
+- [initial-name]  Tiếng nào bắt đầu bằng v? — chọn: vở / thìa / cửa (đúng: vở)
+- [initial-name]  Tiếng nào bắt đầu bằng x? — chọn: xé / thìa / cửa (đúng: xé)
+- [initial-name]  Tiếng nào bắt đầu bằng x? — chọn: xua / thìa / cửa (đúng: xua)
+- [rhyme-name]  Tiếng nào có vần ua? — chọn: đua / thìa / cửa (đúng: đua)
+- [rhyme-name]  Tiếng nào có vần ua? — chọn: mua / thìa / cửa (đúng: mua)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: phì / thìa / sữa (đúng: phì)
+- [rhyme-name]  Tiếng nào có vần ê? — chọn: quê / thìa / sữa (đúng: quê)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: rổ / thìa / sữa (đúng: rổ)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: sả / thìa / cửa (đúng: sả)
+- [rhyme-name]  Tiếng nào có vần ưa? — chọn: sữa / thìa / quả (đúng: sữa)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: thẻ / thìa / cửa (đúng: thẻ)
+- [rhyme-name]  Tiếng nào có vần u? — chọn: thủ / thìa / sữa (đúng: thủ)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: tổ / thìa / sữa (đúng: tổ)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: trì / thìa / sữa (đúng: trì)
+- [rhyme-name]  Tiếng nào có vần ưa? — chọn: tựa / thìa / quả (đúng: tựa)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: vồ / thìa / sữa (đúng: vồ)
+- [rhyme-name]  Tiếng nào có vần e? — chọn: xe / thìa / cửa (đúng: xe)
+
+## Chặng 4, bậc 1 (kho 53 câu)
+
+- [picture-word] ☕ Tranh này là tiếng nào? — chọn: trà sữa / phở bò / cà phê (đúng: cà phê)
+- [picture-word] 🐶 Tranh này là tiếng nào? — chọn: cửa nhà / chó nhỏ / nhà lá (đúng: chó nhỏ)
+- [picture-word] 🚪 Tranh này là tiếng nào? — chọn: cửa nhà / bà già / bé nhỏ (đúng: cửa nhà)
+- [picture-word] 🐔 Tranh này là tiếng nào? — chọn: lửa đỏ / gà mẹ / bố mẹ (đúng: gà mẹ)
+- [picture-word] 🐟 Tranh này là tiếng nào? — chọn: cá bé / hồ cá / cà phê (đúng: hồ cá)
+- [picture-word] 🐵 Tranh này là tiếng nào? — chọn: dê nhỏ / lá khô / khỉ bé (đúng: khỉ bé)
+- [picture-word] 🍂 Tranh này là tiếng nào? — chọn: chị cả / bố già / lá khô (đúng: lá khô)
+- [picture-word] 🔥 Tranh này là tiếng nào? — chọn: lửa đỏ / lá nhỏ / mẹ bé (đúng: lửa đỏ)
+- [picture-word] 🌧️ Tranh này là tiếng nào? — chọn: mưa to / bố già / sữa chua (đúng: mưa to)
+- [picture-word] 🐴 Tranh này là tiếng nào? — chọn: rùa bé / ngựa ô / mẹ bé (đúng: ngựa ô)
+- [picture-word] 🏠 Tranh này là tiếng nào? — chọn: xe bò / nhà lá / trà sữa (đúng: nhà lá)
+- [picture-word] 🍲 Tranh này là tiếng nào? — chọn: khỉ nhỏ / khỉ bé / phở bò (đúng: phở bò)
+- [picture-word] 🐢 Tranh này là tiếng nào? — chọn: khỉ nhỏ / khỉ bé / rùa bé (đúng: rùa bé)
+- [picture-word] 🥄 Tranh này là tiếng nào? — chọn: nhà lá / lửa đỏ / thìa nhỏ (đúng: thìa nhỏ)
+- [picture-word] 🍵 Tranh này là tiếng nào? — chọn: trà đá / cà phê / phở bò (đúng: trà đá)
+- [picture-word] 🧋 Tranh này là tiếng nào? — chọn: khỉ bé / mưa to / trà sữa (đúng: trà sữa)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false] ☕ Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+- [true-false] 🐶 Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false] 🚪 Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false]  Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✗)
+- [true-false] 🐔 Đúng hay sai? — chọn: ✓ / ✗ (đúng: ✓)
+
+## Chặng 4, bậc 2 (kho 111 câu)
+
+- [build]  Ghép tiếng. — ghép: b + a + huyen
+- [build]  Ghép tiếng. — ghép: b + ô + sac
+- [build]  Ghép tiếng. — ghép: c + a + sac
+- [build]  Ghép tiếng. — ghép: ch + i + nang
+- [build]  Ghép tiếng. — ghép: d + ê + ngang
+- [build] 🐟 Ghép tiếng của tranh. — ghép: h + ô + huyen
+- [build]  Ghép tiếng. — ghép: kh + i + hoi
+- [build]  Ghép tiếng. — ghép: l + a + sac
+- [build]  Ghép tiếng. — ghép: m + e + nang
+- [build] 🏠 Ghép tiếng của tranh. — ghép: nh + a + huyen
+- [build] 🐢 Ghép tiếng của tranh. — ghép: r + ua + huyen
+- [build] 🍵 Ghép tiếng của tranh. — ghép: tr + a + huyen
+- [build]  Ghép tiếng. — ghép: x + e + ngang
+- [order]  Xếp thẻ thành từ. — thẻ: nhỏ + bé
+- [order]  Xếp thẻ thành từ. — thẻ: nhỏ + bò
+- [order]  Xếp thẻ thành từ. — thẻ: to + cá
+- [order] 🚪 Xếp thẻ thành từ. — thẻ: nhà + cửa
+- [order]  Xếp thẻ thành từ. — thẻ: nhỏ + gà
+- [order] 🐵 Xếp thẻ thành từ. — thẻ: bé + khỉ
+- [order] 🍂 Xếp thẻ thành từ. — thẻ: khô + lá
+- [order]  Xếp thẻ thành từ. — thẻ: bé + mẹ
+- [order] 🐴 Xếp thẻ thành từ. — thẻ: ô + ngựa
+- [order] 🍲 Xếp thẻ thành từ. — thẻ: bò + phở
+- [order] 🥄 Xếp thẻ thành từ. — thẻ: nhỏ + thìa
+- [order]  Xếp thẻ thành từ. — thẻ: bò + xe
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: bà / ba / bá (đúng: bà)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: bố / bô / bồ (đúng: bố)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: cà / ca / cá (đúng: cà)
+- [tone-name]  Tiếng nào có dấu sắc? — chọn: chó / cho / chò (đúng: chó)
+- [tone-name]  Tiếng nào có dấu huyền? — chọn: gà / ga / gá (đúng: gà)
+
+## Chặng 4, bậc 3 (kho 74 câu)
+
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bà già / lá khô / nhà lá (đúng: bà già)
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bé nhỏ / lá khô / nhà lá (đúng: bé nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng b? — chọn: bố mẹ / lá khô / nhà lá (đúng: bố mẹ)
+- [initial-name]  Tiếng nào bắt đầu bằng c? — chọn: cá bé / lá khô / bố mẹ (đúng: cá bé)
+- [initial-name]  Tiếng nào bắt đầu bằng c? — chọn: cá to / lá khô / bố mẹ (đúng: cá to)
+- [initial-name]  Tiếng nào bắt đầu bằng ch? — chọn: chó nhỏ / lá khô / bố mẹ (đúng: chó nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng d? — chọn: dê nhỏ / lá khô / mẹ bé (đúng: dê nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng g? — chọn: gà nhỏ / lá khô / bố mẹ (đúng: gà nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng h? — chọn: hồ nhỏ / lá khô / bố mẹ (đúng: hồ nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng kh? — chọn: khỉ nhỏ / lá khô / bố mẹ (đúng: khỉ nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng l? — chọn: lá khô / bà mẹ / bố mẹ (đúng: lá khô)
+- [initial-name]  Tiếng nào bắt đầu bằng l? — chọn: lửa đỏ / bà mẹ / bố mẹ (đúng: lửa đỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng m? — chọn: mẹ già / lá khô / bố mẹ (đúng: mẹ già)
+- [initial-name]  Tiếng nào bắt đầu bằng ng? — chọn: ngựa ô / lá khô / mẹ bé (đúng: ngựa ô)
+- [initial-name]  Tiếng nào bắt đầu bằng nh? — chọn: nhà to / lá khô / mẹ bé (đúng: nhà to)
+- [initial-name]  Tiếng nào bắt đầu bằng r? — chọn: rùa bé / lá khô / mẹ bé (đúng: rùa bé)
+- [initial-name]  Tiếng nào bắt đầu bằng th? — chọn: thìa nhỏ / lá khô / mẹ bé (đúng: thìa nhỏ)
+- [initial-name]  Tiếng nào bắt đầu bằng tr? — chọn: trà sữa / lá khô / mẹ bé (đúng: trà sữa)
+- [initial-name]  Tiếng nào bắt đầu bằng x? — chọn: xe to / lá khô / mẹ bé (đúng: xe to)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: bà mẹ / khỉ bé / mưa to (đúng: bà mẹ)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: bố già / lá khô / bà già (đúng: bố già)
+- [rhyme-name]  Tiếng nào có vần o? — chọn: bò nhỏ / lá khô / bố mẹ (đúng: bò nhỏ)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: cà phê / khỉ bé / mưa to (đúng: cà phê)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: chị cả / lá khô / bố mẹ (đúng: chị cả)
+- [rhyme-name]  Tiếng nào có vần ưa? — chọn: cửa nhà / lá khô / mẹ bé (đúng: cửa nhà)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: gà mẹ / khỉ bé / mưa to (đúng: gà mẹ)
+- [rhyme-name]  Tiếng nào có vần ô? — chọn: hồ cá / lá khô / bà già (đúng: hồ cá)
+- [rhyme-name]  Tiếng nào có vần i? — chọn: khỉ bé / lá khô / bố mẹ (đúng: khỉ bé)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: lá đỏ / khỉ bé / mưa to (đúng: lá đỏ)
+- [rhyme-name]  Tiếng nào có vần a? — chọn: lá nhỏ / khỉ bé / mưa to (đúng: lá nhỏ)
+
