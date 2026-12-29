@@ -31,6 +31,23 @@ describe('firstTryPercent', () => {
     expect(firstTryPercent([{ attempts: 3, correct: 3 }])).toBe(100);
   });
 
+  it('floors exact percents without losing one to float error', () => {
+    // 29 of 50 first tries is exactly 58 %; (29/50)*100 in float is
+    // 57.999... and used to floor to 57.
+    const skill = (right: number) => ({
+      attempts: 10,
+      correct: right,
+      recent: (1 << right) - 1,
+      recentCount: 10,
+    });
+    expect(firstTryPercent([skill(6), skill(6), skill(6), skill(6), skill(5)])).toBe(58);
+    // An old record: 14 of 25 is exactly 56 %, not 55.
+    expect(firstTryPercent([{ attempts: 25, correct: 14 }])).toBe(56);
+    // 999 of 1000 floors to 99, never rounds up to 100.
+    const many = Array.from({ length: 100 }, (_, i) => skill(i === 0 ? 9 : 10));
+    expect(firstTryPercent(many)).toBe(99);
+  });
+
   it('adds every skill together before dividing', () => {
     expect(
       firstTryPercent([

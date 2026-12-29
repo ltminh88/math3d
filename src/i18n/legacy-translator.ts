@@ -79,6 +79,8 @@ const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
     'Skip count by $1: $2… How many $3s did you count?',
   ],
   [/(\d+) : (\d+) = (\d+)\. Mình cùng thử lại nhé!/g, "$1 : $2 = $3. Let's try again!"],
+  // The division review eyebrow (the multiplication one is in the table).
+  [/ÔN LẠI PHÉP CHIA/g, 'REVIEW DIVISION'],
 ];
 
 export function getLegacyLanguage(): LegacyLanguage {

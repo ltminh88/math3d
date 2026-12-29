@@ -32,5 +32,7 @@ export function firstTryPercent(stats: readonly FirstTryStat[]): number {
       right += (n * stat.correct) / stat.attempts;
     }
   }
-  return tried === 0 ? 0 : Math.floor((right / tried) * 100);
+  // Multiply before dividing (plus a hair for float error) so an exact percent
+  // like 29/50 floors to 58, not 57; a true 99.9 still floors to 99.
+  return tried === 0 ? 0 : Math.floor((right * 100) / tried + 1e-9);
 }
