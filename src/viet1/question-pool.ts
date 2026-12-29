@@ -57,7 +57,7 @@ const HINTS: Readonly<Record<VietQuestion['kind'], readonly [string, string]>> =
   'picture-word': ['Nhìn kĩ tranh.', 'Đọc từng tiếng rồi chọn tiếng của tranh.'],
   'word-picture': ['Đọc tiếng thật chậm.', 'Tìm tranh của tiếng đó.'],
   build: ['Nhìn tranh. Đọc tiếng thật chậm.', 'Ghép âm đầu, rồi vần, rồi dấu.'],
-  'tone-name': ['Đọc từng tiếng, nghe dấu của nó.', 'Chọn tiếng có dấu được hỏi.'],
+  'tone-name': ['Đọc từng tiếng thật chậm.', 'Chọn tiếng có dấu được hỏi.'],
   'initial-name': ['Đọc tiếng đầu của mỗi tiếng.', 'Chọn tiếng bắt đầu bằng âm được hỏi.'],
   'rhyme-name': ['Đọc phần sau âm đầu.', 'Chọn tiếng có vần được hỏi.'],
   match: ['Đọc một tiếng trước.', 'Nối tiếng đó với tranh của nó, rồi sang tiếng sau.'],
@@ -90,7 +90,14 @@ function keepClean(question: VietQuestion): VietQuestion | undefined {
   const rhymes = build.rhymes.filter(
     (rhyme) => rhyme === build.rhyme || !initials.some((initial) => joinsBlocked(initial, rhyme)),
   );
-  return { ...question, build: { ...build, initials, rhymes } };
+  const tones = build.tones.filter(
+    (tone) =>
+      tone === build.tone ||
+      !initials.some((initial) =>
+        rhymes.some((rhyme) => isBlockedSyllable(joinSyllable(initial, rhyme, tone))),
+      ),
+  );
+  return { ...question, build: { ...build, initials, rhymes, tones } };
 }
 
 function stageQuestions(stage: number): VietQuestion[] {

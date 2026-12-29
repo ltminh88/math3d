@@ -27,20 +27,8 @@ export interface Syllable {
 }
 
 // Each vowel family written in tone order: ngang, huyền, sắc, hỏi, ngã, nặng.
-const VOWEL_FAMILIES = [
-  'aàáảãạ',
-  'ăằắẳẵặ',
-  'âầấẩẫậ',
-  'eèéẻẽẹ',
-  'êềếểễệ',
-  'iìíỉĩị',
-  'oòóỏõọ',
-  'ôồốổỗộ',
-  'ơờớởỡợ',
-  'uùúủũụ',
-  'ưừứửữự',
-  'yỳýỷỹỵ',
-] as const;
+const VOWEL_FAMILIES =
+  'aàáảãạ ăằắẳẵặ âầấẩẫậ eèéẻẽẹ êềếểễệ iìíỉĩị oòóỏõọ ôồốổỗộ ơờớởỡợ uùúủũụ ưừứửữự yỳýỷỹỵ'.split(' ');
 
 const PLAIN = new Map<string, { base: string; tone: Tone }>();
 for (const family of VOWEL_FAMILIES)
@@ -67,35 +55,7 @@ export function toneOf(word: string): Tone {
   return 'ngang';
 }
 
-const INITIALS = [
-  'ngh',
-  'ng',
-  'nh',
-  'ch',
-  'kh',
-  'gh',
-  'gi',
-  'ph',
-  'qu',
-  'th',
-  'tr',
-  'b',
-  'c',
-  'd',
-  'đ',
-  'g',
-  'h',
-  'k',
-  'l',
-  'm',
-  'n',
-  'p',
-  'r',
-  's',
-  't',
-  'v',
-  'x',
-] as const;
+const INITIALS = 'ngh ng nh ch kh gh gi ph qu th tr b c d đ g h k l m n p r s t v x'.split(' ');
 
 const hasVowel = (text: string): boolean => [...text].some((letter) => VOWELS.has(letter));
 
@@ -154,7 +114,13 @@ export function soundTriple(initial: string, rhyme: string, tone: Tone): boolean
 /** Whether a written syllable is sound: it splits, and its three parts are sound together. */
 export function isSoundSyllable(word: string): boolean {
   const split = splitSyllable(word);
-  return Boolean(split && soundTriple(split.initial, split.rhyme, split.tone));
+  if (!split || !soundTriple(split.initial, split.rhyme, split.tone)) return false;
+  // Written soundly means splitting and joining give the written word back: a tone on the u
+  // of qu or the i of gi (qủa, gìa) splits to sound parts but is not how it is written.
+  return (
+    joinSyllable(split.initial, split.rhyme, split.tone) ===
+    word.normalize('NFC').toLowerCase().trim()
+  );
 }
 
 const TONED = new Map<string, string>();
@@ -164,35 +130,40 @@ for (const family of VOWEL_FAMILIES)
     if (tone) TONED.set(`${family[0]}:${tone}`, letter);
   });
 
-/**
- * The same syllable carrying another tone: cá with huyền is cà. The mark sits the new way: on
- * the last vowel wearing a hat or horn (ă â ê ô ơ ư), else on the last vowel when the rhyme
- * ends in a consonant, else on the second vowel of oa, oe, uy (khoẻ, hoà, thuý), else on the
- * first vowel.
- */
-export function withTone(word: string, tone: Tone): string {
-  const plain = withoutTone(word);
-  const letters = [...plain];
+/** The rhyme alone carrying a tone: the mark sits on the last vowel wearing a hat or horn
+ * (ă â ê ô ơ ư), else on the last vowel when the rhyme ends in a consonant, else on the
+ * second vowel of oa, oe, uy (khoẻ, hoà, thuý), else on the first vowel. */
+function tonedRhyme(rhyme: string, tone: Tone): string {
+  const letters = [...rhyme];
   const vowels = letters.flatMap((letter, index) => (VOWELS.has(letter) ? [index] : []));
-  if (vowels.length === 0) return plain;
+  if (vowels.length === 0) return rhyme;
   const marked = vowels.filter((index) => 'ăâêôơư'.includes(letters[index] as string));
   const pair = letters.slice(vowels[0], (vowels[1] ?? 0) + 1).join('');
   const at =
     marked.at(-1) ??
-    (/[^aeiouyăâêôơư]$/.test(plain)
+    (/[^aeiouyăâêôơư]$/.test(rhyme)
       ? vowels.at(-1)
       : ['oa', 'oe', 'uy'].includes(pair)
         ? vowels[1]
         : vowels[0]);
-  if (at === undefined) return plain;
+  if (at === undefined) return rhyme;
   letters[at] = TONED.get(`${letters[at]}:${tone}`) ?? (letters[at] as string);
   return letters.join('');
 }
 
+/**
+ * The same syllable carrying another tone: cá with huyền is cà. The mark sits in the rhyme,
+ * never on the u of qu or the i of gi (quả, già), except a rhyme beginning with i (gì, gìn).
+ */
+export function withTone(word: string, tone: Tone): string {
+  const split = splitSyllable(word);
+  return split ? joinSyllable(split.initial, split.rhyme, tone) : withoutTone(word);
+}
+
 /** Writes a syllable from its three parts, the way the book writes giếng and quyển. */
 export function joinSyllable(initial: string, rhyme: string, tone: Tone): string {
-  let written = `${initial}${rhyme}`;
-  if (initial === 'gi' && rhyme.startsWith('i')) written = `g${rhyme}`;
-  if (initial === 'qu' && rhyme.startsWith('uy')) written = `q${rhyme}`;
-  return withTone(written, tone);
+  const toned = tonedRhyme(rhyme, tone);
+  if (initial === 'gi' && rhyme.startsWith('i')) return `g${toned}`;
+  if (initial === 'qu' && rhyme.startsWith('uy')) return `q${toned}`;
+  return `${initial}${toned}`;
 }
