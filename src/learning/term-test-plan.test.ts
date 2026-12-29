@@ -68,12 +68,18 @@ describe('planTermTest', () => {
   });
 
   it('can draw every pooled skill over many tests and never runs a slot dry', () => {
+    // Counted per slot: a skill shared with an earlier slot must still be
+    // drawable from this slot itself, not only from the earlier one.
     for (const slots of TABLES) {
-      const drawn = new Set<string>();
+      const drawn = slots.map(() => new Set<string>());
       for (let seed = 1; seed <= 2000; seed++) {
-        for (const key of planTermTest(slots, mulberry32(seed)).keys) drawn.add(key.slice(3));
+        planTermTest(slots, mulberry32(seed)).keys.forEach((key, i) => {
+          drawn[i]?.add(key.slice(3));
+        });
       }
-      for (const slot of slots) for (const id of slot.pool) expect(drawn.has(id), id).toBe(true);
+      slots.forEach((slot, i) => {
+        for (const id of slot.pool) expect(drawn[i]?.has(id), `${slot.area} ${id}`).toBe(true);
+      });
     }
   });
 

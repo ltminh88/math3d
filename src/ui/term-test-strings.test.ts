@@ -47,17 +47,25 @@ describe('term-test strings', () => {
   it('keeps the agreed Vietnamese area names', () => {
     setLanguage('vi');
     expect(GRADE3_TERM_TEST_SLOTS.map((slot) => termTestAreaName(slot.area))).toEqual([
-      'Số đến 1 000',
-      'Cộng, trừ trong 1 000',
+      'Số đến 1\u202F000',
+      'Cộng, trừ trong 1\u202F000',
       'Bảng nhân, bảng chia',
       'Một phần mấy',
       'Hình học',
       'Nhân, chia trong 100',
       'Đo lường',
-      'Nhân, chia trong 1 000',
+      'Nhân, chia trong 1\u202F000',
       'Biểu thức, gấp mấy lần',
       'Bài toán hai bước',
     ]);
+    // The thousands space is the narrow no-break space, so a narrow result
+    // cell never breaks "1 000" across lines; English writes it the same way.
+    for (const area of ['numbers-1000', 'add-sub-1000', 'mul-div-1000']) {
+      expect(termTestAreaName(area)).toContain('1\u202F000');
+      setLanguage('en');
+      expect(termTestAreaName(area)).toContain('1\u202F000');
+      setLanguage('vi');
+    }
     expect(GRADE1_AREAS.map((area) => termTestAreaName(area))).toEqual([
       'Đếm',
       'Nhiều hơn, ít hơn, dấu',
@@ -69,6 +77,34 @@ describe('term-test strings', () => {
       'Khối và vị trí',
       'Bài toán bằng tranh',
       'Thử thách',
+    ]);
+  });
+
+  it('keeps the English area names the game already uses', () => {
+    setLanguage('en');
+    expect(GRADE3_TERM_TEST_SLOTS.map((slot) => termTestAreaName(slot.area))).toEqual([
+      'Numbers to 1\u202F000',
+      'Add and subtract within 1\u202F000',
+      'Multiplication and division tables',
+      'Unit fractions',
+      'Geometry',
+      'Multiply and divide within 100',
+      'Measuring',
+      'Multiply and divide within 1\u202F000',
+      'Expressions, times as many',
+      'Two-step word problems',
+    ]);
+    expect(GRADE1_AREAS.map((area) => termTestAreaName(area))).toEqual([
+      'Counting',
+      'More, fewer and signs',
+      'Parts of a number, sequences',
+      'Put together, add within 10',
+      'Take away, subtract within 10',
+      'Comparing and matching sums',
+      'Flat shapes',
+      'Solids and places',
+      'Picture problems',
+      'Challenge',
     ]);
   });
 });
