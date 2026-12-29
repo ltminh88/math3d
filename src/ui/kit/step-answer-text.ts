@@ -7,6 +7,9 @@ import { joinSyllable, TONE_NAMES, type Tone } from '../../viet1/syllable';
 import { tk } from './ui-kit-strings';
 
 export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
+  // A step that carries the whole word or sentence it taught settles on that.
+  if ((step.kind === 'choice' || step.kind === 'order') && step.solved)
+    return renderPrompt(step.solved);
   if (step.kind === 'number')
     return step.unit ? `${formatNumber(step.answer)} ${step.unit}` : formatNumber(step.answer);
   if (step.kind === 'verdict') return tk(step.answer ? 'yes' : 'no');

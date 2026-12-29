@@ -26,8 +26,16 @@ export function choiceStep(
   rng: Rng,
   right: ChoiceOption,
   wrong: ChoiceOption[],
+  solved?: string,
 ): VietItem['steps'] {
-  return [{ kind: 'choice', prompt: { key: '' }, options: shuffled(rng, [right, ...wrong]) }];
+  return [
+    {
+      kind: 'choice',
+      prompt: { key: '' },
+      options: shuffled(rng, [right, ...wrong]),
+      ...(solved ? { solved: { key: 'word', params: { word: solved } } } : {}),
+    },
+  ];
 }
 
 export const wordOption = (word: string, correct: boolean): ChoiceOption => ({
@@ -143,6 +151,7 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
       rng,
       option(head.initial, true),
       wrong.map((i) => option(i, false)),
+      target.word,
     ),
     [hint('hintPicture'), hint('hintFillInitial')],
     { pictures: target.picture ? [target.picture] : [] },

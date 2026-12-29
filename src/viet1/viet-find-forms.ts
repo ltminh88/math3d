@@ -155,6 +155,7 @@ export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
         prompt: { key: '' },
         tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.card } })),
         answer: cards.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
+        solved: { key: 'word', params: { word: cards.join(' ') } },
       },
     ],
     [hint('hintPicture'), hint('hintOrder')],
