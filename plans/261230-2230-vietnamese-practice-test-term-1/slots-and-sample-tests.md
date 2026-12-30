@@ -1,10 +1,13 @@
 # Bảng ô câu, so với đề thật và hai đề mẫu
 
 Đo trên `main` ngày 30/12/2026 (`c0660126`). Tỉ lệ dạng câu và số câu khác nhau lấy từ bảng
-reviewer đếm trên main (3 000 hạt mỗi bậc, có giọng và không giọng), không đếm lại.
-Mỗi ô rút một chặng trong bể của ô; mười ô phủ đủ chặng 1–12, không ô nào chồng chặng với ô
-khác, nên một đề không lặp kỹ năng và không ô nào hết chặng để rút. Bậc là bậc của ô
-(5 câu bậc 1, 3 câu bậc 2, 2 câu bậc 3), không theo hộp Leitner.
+reviewer đếm trên main (3 000 hạt mỗi bậc, có giọng và không giọng), không đếm lại. Bảng ô
+mới có câu đọc hiểu chặng 17: số của reviewer (3 000 đề có giọng, 3 000 đề không giọng,
+quy ước hạt như đề mẫu ở dưới) là 0 câu sai dạng; chặng 17 chưa chạy được trên main khi
+viết bản này nên ghi rõ là số của reviewer. Mỗi ô rút một chặng trong bể của ô; mười ô phủ
+đủ chặng 1–12 và chặng 17, không ô nào chồng chặng với ô khác, nên một đề không lặp kỹ
+năng và không ô nào hết chặng để rút. Bậc là bậc của ô (5 câu bậc 1, 3 câu bậc 2, 2 câu
+bậc 3), không theo hộp Leitner. Một từ chỉ hỏi một lần trong một đề.
 
 ## So với đề thật cuối học kì 1
 
@@ -14,14 +17,14 @@ của đề vào đây. Cấu trúc các đề giống nhau: Đọc 10 điểm +
 
 | Dạng bài trong đề thật | Điểm thường gặp | Game làm được bằng dạng câu nào |
 |---|---|---|
-| Đọc thành tiếng âm, vần | 1–2 (phần Đọc) | Không kiểm được: game không nghe bé đọc. Gần nhất là ô 1, 4 (nhận ra tiếng, vần đúng) |
-| Đọc thành tiếng từ, câu, đoạn ngắn | 4–5 (phần Đọc) | Không kiểm được. Gần nhất là ô 1, 2, 5 (đọc thầm rồi chọn/nối) |
-| Đọc hiểu đoạn văn, trả lời câu hỏi | 3–4 (phần Đọc) | Một phần: ô 5 nối câu với tranh, ô 8 xếp câu, ô 10 câu và vần khó. Không có đoạn văn dài chặng 1–12 |
+| Đọc thành tiếng âm, vần | 1–2 (phần Đọc) | Không kiểm được: game không nghe bé đọc. Gần nhất là ô 1 (nhận ra tiếng, vần đúng) |
+| Đọc thành tiếng từ, câu, đoạn ngắn | 4–5 (phần Đọc) | Không kiểm được. Gần nhất là ô 1, 2, 4 (đọc thầm rồi chọn/nối) |
+| Đọc hiểu đoạn văn, trả lời câu hỏi | 3–4 (phần Đọc) | Một phần: ô 5 đọc truyện hai câu rồi trả lời (`passage-question`, `passage-picture`), thêm ô 4 nối câu, ô 8 xếp câu. Chưa có đoạn văn dài như đề thật |
 | Tìm tiếng chứa vần trong bài đọc | 0,5–2 (trong đọc hiểu) | Được: ô 10 `find-rhyme`, ô 7 `fill-rhyme` |
 | Chính tả nhìn–viết hoặc nghe–viết | 6–7 (phần Viết) | Không kiểm được viết tay. Gần nhất là ô 6 (chọn cách viết đúng, dấu thanh) và ô 7, 9 (điền vần, tiếng cuối) |
 | Điền âm đầu dễ nhầm (c/k, g/gh, ng/ngh…) | 1–1,5 (bài tập) | Một phần: ô 6 `fix-spelling` bắt đúng quy tắc c/k, g/gh, ng/ngh qua chọn cách viết |
 | Điền vần vào chỗ trống | 1–1,5 (bài tập) | Được: ô 7 `fill-rhyme`, ô 9 `fill-last`/`fill-rhyme` |
-| Nối hai cột thành câu, xếp từ thành câu | 1–3 (bài tập/đọc hiểu) | Được: ô 5 `match-sentence`, ô 8 `order` |
+| Nối hai cột thành câu, xếp từ thành câu | 1–3 (bài tập/đọc hiểu) | Được: ô 4 `match-sentence`, ô 8 `order` |
 | Viết một câu tự do | 1 (đọc hiểu hoặc bài tập) | Không kiểm được: game không chấm câu bé tự viết |
 
 Nói thẳng: hai phần nặng điểm nhất của đề thật — đọc thành tiếng và viết chính tả tay — game
@@ -36,28 +39,31 @@ Nguồn đã đọc:
 
 ## Mười ô
 
-| Ô | Phần (khối, chặng) | Bậc | Chặng rút | Dạng câu được nhận |
+| Ô | Phần | Bậc | Chặng rút | Dạng câu được nhận |
 |---|---|---|---|---|
-| 1 | Đọc tiếng và từ (khối 1, chặng 1–2) | 1 | 1, 2 | `picture-word`, `word-picture`, `listen-picture` |
-| 2 | Từ và cụm từ (khối 1, chặng 4) | 1 | 4 | `word-picture`, `true-false` |
-| 3 | Nghe và đọc từ (khối 2, chặng 5) | 1 | 5 | `listen-word`, `picture-word`, `word-picture` |
-| 4 | Vần và tranh (khối 2, chặng 6) | 1 | 6 | `match`, `picture-word`, `word-picture` |
-| 5 | Nối câu (khối 3, chặng 9) | 1 | 9 | `match-sentence` |
-| 6 | Chính tả và dấu thanh (khối 1, chặng 3) | 2 | 3 | `fix-spelling`, `picture-word-tone` |
-| 7 | Điền vần, sửa câu (khối 3, chặng 11) | 2 | 11 | `fill-rhyme`, `fix-sentence` |
-| 8 | Xếp câu (khối 3, chặng 10) | 2 | 10 | `order` |
-| 9 | Vần cuối tiếng (khối 2, chặng 7–8) | 3 | 7, 8 | `fill-last`, `fix-final`, `split`, `true-false`, `fill-rhyme`, `find-rhyme` |
-| 10 | Vần khó và câu (khối 3, chặng 12) | 3 | 12 | `sentence-picture`, `split`, `find-rhyme`, `order` |
+| 1 | Đọc tiếng và từ / Reading words | 1 | 1, 2, 4 | `picture-word`, `word-picture`, `listen-picture`, `true-false` |
+| 2 | Nghe và đọc từ | 1 | 5 | `listen-word`, `picture-word`, `word-picture` |
+| 3 | Vần và tranh | 1 | 6 | `match`, `picture-word`, `word-picture` |
+| 4 | Nối câu | 1 | 9 | `match-sentence` |
+| 5 | Đọc hiểu / Reading a story | 1 | 17 | `passage-question`, `passage-picture` |
+| 6 | Chính tả và dấu thanh | 2 | 3 | `fix-spelling`, `picture-word-tone` |
+| 7 | Điền vần, sửa câu | 2 | 11 | `fill-rhyme`, `fix-sentence` |
+| 8 | Xếp câu | 2 | 10 | `order` |
+| 9 | Vần có âm cuối / Rhymes with ending sounds | 3 | 7, 8 | `fill-last`, `fix-final`, `split`, `true-false`, `fill-rhyme`, `find-rhyme` |
+| 10 | Vần khó và câu | 3 | 12 | `sentence-picture`, `split`, `find-rhyme`, `order` |
 
-Phủ đủ ba khối: khối 1 ô 1, 2, 6; khối 2 ô 3, 4, 9; khối 3 ô 5, 7, 8, 10. Có từ (ô 1–4), vần
-(ô 4, 7, 9, 10), chính tả (ô 6, thêm điền vần/tiếng cuối ở ô 7, 9), câu (ô 5, 7, 8, 10).
+Phủ đủ ba khối đầu và câu đọc hiểu: khối 1 ô 1, 6; khối 2 ô 2, 3, 9; khối 3 ô 4, 7, 8, 10;
+ô 5 chặng 17. Có từ (ô 1–3), vần (ô 3, 7, 9, 10), chính tả (ô 6, thêm điền vần/tiếng cuối ở
+ô 7, 9), câu (ô 4, 7, 8, 10), đọc hiểu (ô 5). Nút chỉ hiện khi `vietStageReady(12)` và
+`vietStageReady(17)`.
 Thứ tự ô là thứ tự câu trong đề: năm câu bậc 1 trước, không đi theo thứ tự chặng, như Toán.
 
 Tên mười phần hai thứ tiếng (ngắn như tên bên Toán, thêm vào `term-test-strings.ts`):
-Đọc tiếng và từ / Reading words · Từ và cụm từ / Words and phrases · Nghe và đọc từ / Listen
-and read · Vần và tranh / Rhymes and pictures · Nối câu / Matching sentences · Chính tả và dấu
+Đọc tiếng và từ / Reading words · Nghe và đọc từ / Listen and read · Vần và tranh / Rhymes
+and pictures · Nối câu / Matching sentences · Đọc hiểu / Reading a story · Chính tả và dấu
 thanh / Spelling and tones · Điền vần, sửa câu / Rhymes and sentences · Xếp câu / Sentence
-order · Vần cuối tiếng / Rhyme endings · Vần khó và câu / Hard rhymes and sentences.
+order · Vần có âm cuối / Rhymes with ending sounds · Vần khó và câu / Hard rhymes and
+sentences.
 Test cũ `term-test-strings.test.ts` chỉ kiểm 20 tên Toán ghi cứng, thêm mười tên này không
 đụng dòng nào; không cần đổi cách làm.
 
@@ -69,15 +75,19 @@ hợp là (1 − p)^20, phải dưới 1/10 000, tức p trên khoảng 37%.
 
 | Ô | p có giọng | p không giọng | (1 − p)^20 tệ nhất |
 |---|---|---|---|
-| 1 | chặng 1: 100%, chặng 2: 75% | chặng 1: 100%, chặng 2: 67% | (1/3)^20 ≈ 3×10⁻¹⁰ |
-| 2, 3, 4, 7, 9, 10 | 100% (nhận mọi dạng của chặng/bậc) | 100% | 0 |
-| 5 | 50% (`match-sentence`) | 50% | (1/2)^20 ≈ 1/1 000 000 |
+| 1 | số của reviewer: 3 000 đề có giọng, 0 câu sai dạng | số của reviewer: 3 000 đề không giọng, 0 câu sai dạng | dưới ngưỡng theo giả lập của reviewer |
+| 2, 3, 7, 9, 10 | 100% (nhận mọi dạng của chặng/bậc) | 100% | 0 |
+| 4 | 50% (`match-sentence`) | 50% | (1/2)^20 ≈ 1/1 000 000 |
+| 5 | số của reviewer: 0 câu sai dạng trong 3 000 đề | số của reviewer: 0 câu sai dạng trong 3 000 đề | dưới ngưỡng theo giả lập của reviewer |
 | 6 | 50% (`fix-spelling` 24% + `picture-word-tone` 26%) | 50% | (1/2)^20 ≈ 1/1 000 000 |
 | 8 | 67% (`order`) | 67% | (1/3)^20 ≈ 3×10⁻¹⁰ |
 
-Mọi ô đều dưới 1/10 000. Giọng đọc: chỉ ô 1 và ô 3 nhận dạng nghe, và cả hai đều nhận thêm
-dạng đọc nên không giọng vẫn đủ câu; ô 3 không giọng là đọc từ (kho 95 + 130 câu), có giọng
-thêm nghe từ (208 câu). Không ô nào chỉ có câu nghe.
+Mọi ô đều dưới 1/10 000. Giọng đọc: chỉ ô 1 (`listen-picture`) và ô 2 (`listen-word`) nhận
+dạng nghe, và cả hai đều nhận thêm dạng đọc nên không giọng vẫn đủ câu. Có giọng thì
+khoảng 44% số đề không có câu nghe, 51% có một câu, còn lại có hai câu (số của reviewer).
+Không ô nào chỉ có câu nghe. Một từ chỉ hỏi một lần trong một đề: `fits` nhớ `item.word`
+của những câu đã nhận, từ trùng thì rút lại, xoá sổ nhớ khi `index === 0`; reviewer đã thử
+0 đề trùng từ, nhiều nhất 18 lần rút, vẫn dưới 20.
 
 ## Kho câu mỗi ô
 
@@ -86,11 +96,11 @@ chặng (cộng hai chặng có thể trùng từ nên số thật của cả ô
 
 | Ô | Câu khác nhau | Ghi chú |
 |---|---|---|
-| 1 | chặng 1: 51; chặng 2: 125 có giọng, 81 không giọng | Nhánh chặng 1 nhỏ nhất sau ô 8 |
-| 2 | 806 | |
-| 3 | 388 có giọng, 225 không giọng | |
-| 4 | 1 702 | `match` một mình 1 477 |
-| 5 | 1 348 | |
+| 1 | 294 có giọng, 252 không giọng | Số của reviewer |
+| 2 | 388 có giọng, 225 không giọng | |
+| 3 | 1 702 | `match` một mình 1 477 |
+| 4 | 1 348 | |
+| 5 | 153 | Số của reviewer: `passage-question` 66%, `passage-picture` 34% |
 | 6 | 90 | `fix-spelling` 24 + `picture-word-tone` 66 |
 | 7 | 225 | |
 | 8 | **32** | Ô nhỏ nhất, dưới 60 |
@@ -99,19 +109,20 @@ chặng (cộng hai chặng có thể trùng từ nên số thật của cả ô
 
 Ô 8 chỉ 32 câu xếp câu: mỗi đề một câu, đề ngay trước bị loại, nên một câu cụ thể quay lại
 sau khoảng 32 đề; bé làm thi thử mỗi tuần thì hơn nửa năm mới gặp lại, làm mỗi ngày thì
-khoảng một tháng. Đã ghi thành câu hỏi 1 trong plan.md. Ô 1 khi rút chặng 1 có 51 câu nhưng
-chặng 1 chỉ đứng ở khoảng nửa số đề, nên một câu chặng 1 cụ thể quay lại sau khoảng 100 đề.
+khoảng một tháng. Đã chọn sẵn giữ nguyên trong plan.md.
 
 ## Ôn lại mở đâu
 
 Nút ôn lại mở chặng của kỹ năng thật bé làm sai (`viet1-stage<n>` → Chặng n), không có chặng
 đại diện của ô. Chặng đích còn khoá thì lùi về chặng mở gần nhất phía trước trong cùng khối
-(khối 1: chặng 1–4, khối 2: 5–8, khối 3: 9–12; chặng đầu khối luôn mở), nhãn nút ghi chặng
-thật sẽ mở. Ví dụ không sao nào: đích 4 → mở 1, đích 8 → mở 5, đích 12 → mở 9.
+(khối 1: chặng 1–4, khối 2: 5–8, khối 3: 9–12, chặng 17 lùi trong khối của nó; chặng đầu
+khối luôn mở), nhãn nút ghi chặng thật sẽ mở. Ví dụ không sao nào: đích 4 → mở 1, đích 8 →
+mở 5, đích 12 → mở 9.
 
-## Hai đề mẫu (hạt 20261230 và 20261231, có giọng)
+## Hai đề mẫu theo bảng cũ (hạt 20261230 và 20261231, có giọng)
 
-Sinh bằng mã thật trên main `c0660126`: `planTermTest` rút chặng bằng `mulberry32(hạt)`, câu
+Hai đề này sinh theo bảng ô cũ (chưa có câu đọc hiểu chặng 17), giữ nguyên không sinh lại;
+số ô và tên phần trong hai đề là của bảng cũ. Sinh bằng mã thật trên main `c0660126`: `planTermTest` rút chặng bằng `mulberry32(hạt)`, câu
 sinh bằng `vietItemForStage` với rng của hộp luyện (`mulberry32(hạt ^ 0x9e3779b9)`), dạng
 không hợp ô thì rút lại như `fits`. Chưa có câu nào của đề trước để loại.
 
@@ -164,7 +175,7 @@ không hợp ô thì rút lại như `fits`. Chưa có câu nào của đề tr�
   (câu nghe phải nghe, câu tranh phải đọc từ hoặc nhìn tranh).
 - Năm câu đầu phần lớn là chọn tranh/nối câu: nhẹ hơn đề thật, đúng bậc 1. Câu chính tả chỉ
   một câu mỗi đề (ô 6); đề thật phần viết nặng hơn nhiều, game không hứa thay được.
-- Ô 4 cả hai đề đều ra đọc từ chọn tranh, chưa ra nối vần với tranh (`match` chiếm 50% ô):
+- Theo bảng cũ, ô 4 cả hai đề đều ra đọc từ chọn tranh, chưa ra nối vần với tranh (`match` chiếm 50% ô):
   tên phần "Vần và tranh" vẫn đúng cả hai dạng.
 - Câu khó nhất là tách tiếng "hoắm" (đề hai, câu 10): tiếng ít gặp với bé lớp 1, nhưng là
   câu bậc 3 cuối đề và thẻ tách sẵn ba hàng nên bé vẫn làm được bằng cách đọc chậm.
