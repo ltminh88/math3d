@@ -5,21 +5,13 @@
 import { describe, expect, it } from 'vitest';
 import { BLOCKED_SYLLABLES, isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
+import { isPartOf, PICTURE_NAMES, readsAlike, TABLE_PICTURES } from './sentence-checks';
 import { STAGE9_SENTENCES } from './sentences-stage9';
 import { STAGE10_SENTENCES } from './sentences-stage10';
 import { STAGE11_SENTENCES } from './sentences-stage11';
 import { STAGE12_SENTENCES } from './sentences-stage12';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { isSoundSyllable, splitSyllable } from './syllable';
-import { STAGE1_WORDS, STAGE2_WORDS, STAGE3_WORDS, STAGE4_WORDS } from './words';
-import { STAGE5_WORDS } from './words-stage5';
-import { STAGE6_WORDS } from './words-stage6';
-import { STAGE7_WORDS } from './words-stage7';
-import { STAGE8_WORDS } from './words-stage8';
-import { STAGE9_WORDS } from './words-stage9';
-import { STAGE10_WORDS } from './words-stage10';
-import { STAGE11_WORDS } from './words-stage11';
-import { STAGE12_WORDS } from './words-stage12';
 
 const STAGES = [
   [9, STAGE9_SENTENCES, 24],
@@ -28,29 +20,9 @@ const STAGES = [
   [12, STAGE12_SENTENCES, 40],
 ] as const;
 
-const TABLE_PICTURES = new Set(
-  [
-    STAGE1_WORDS,
-    STAGE2_WORDS,
-    STAGE3_WORDS,
-    STAGE4_WORDS,
-    STAGE5_WORDS,
-    STAGE6_WORDS,
-    STAGE7_WORDS,
-    STAGE8_WORDS,
-    STAGE9_WORDS,
-    STAGE10_WORDS,
-    STAGE11_WORDS,
-    STAGE12_WORDS,
-  ]
-    .flat()
-    .map((word) => word.picture)
-    .filter(Boolean),
-);
-
-// viết and cá sấu are everyday words blocked only because they sound like
-// a blocked syllable in one region; checked by written letters instead.
-const BLOCKED_EXEMPT = new Set(['viết', 'cá sấu']);
+// viết is an everyday word blocked only because it sounds like a blocked
+// syllable in one region; checked by written letters instead.
+const BLOCKED_EXEMPT = new Set(['viết']);
 
 describe('the short sentences of stages 9 to 12', () => {
   it.each(STAGES)('stage %i has its sentences', (_stage, sentences, count) => {
@@ -92,7 +64,14 @@ describe('the short sentences of stages 9 to 12', () => {
 
   it('the asked card stands in the sentence and carries a new rhyme', () => {
     for (const [stage, sentences] of STAGES) {
-      const fresh = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+      // Stage 12 is a revision stage: its asked card may carry any rhyme
+      // learned by then (cua and cưa carry ua and ưa of stage 3), not only
+      // a rhyme new to stage 12.
+      const fresh = new Set(
+        stage === 12
+          ? STAGE_SOUNDS.slice(0, 12).flatMap((sounds) => sounds.rhymes)
+          : (STAGE_SOUNDS[stage - 1]?.rhymes ?? []),
+      );
       for (const sentence of sentences) {
         expect(sentence.cards, sentence.asked).toContain(sentence.asked);
         expect(
@@ -134,6 +113,44 @@ describe('the short sentences of stages 9 to 12', () => {
       );
       expect(sharing.length).toBeGreaterThanOrEqual(16);
     }
+  });
+
+  it('a wrong word is no part of the right word, by syllables', () => {
+    for (const [, sentences] of STAGES)
+      for (const sentence of sentences) {
+        for (const wrong of sentence.wrong)
+          expect(isPartOf(wrong, sentence.asked), `${sentence.asked} / ${wrong}`).toBe(false);
+      }
+  });
+
+  it('a wrong word names neither of the two pictures', () => {
+    for (const [, sentences] of STAGES)
+      for (const sentence of sentences)
+        for (const wrong of sentence.wrong)
+          for (const picture of sentence.pictures)
+            expect(PICTURE_NAMES.get(picture)?.has(wrong), `${picture} / ${wrong}`).not.toBe(true);
+  });
+
+  it('the wrong words and the right word never read alike anywhere', () => {
+    for (const [, sentences] of STAGES)
+      for (const sentence of sentences) {
+        const words = [sentence.asked, ...sentence.wrong];
+        for (let i = 0; i < words.length; i++)
+          for (let j = i + 1; j < words.length; j++)
+            expect(readsAlike(words[i] ?? '', words[j] ?? ''), words.join(' / ')).toBe(false);
+      }
+  });
+
+  it('every stage 12 sentence shares exactly one picture with another', () => {
+    for (const sentence of STAGE12_SENTENCES)
+      expect(
+        STAGE12_SENTENCES.some(
+          (other) =>
+            other !== sentence &&
+            sentence.pictures.filter((picture) => other.pictures.includes(picture)).length === 1,
+        ),
+        sentence.cards.join(' '),
+      ).toBe(true);
   });
 
   it('no verb stands more than four times, and no verb with the same object twice', () => {
