@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../../i18n/i18n';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
-import { vietQuestionAloud } from './viet1-aloud';
+import { vietQuestionAloud, vietStepAloud } from './viet1-aloud';
 
 const item = (kind: string, key: string, extra: object = {}): ReasoningItem =>
   ({
@@ -146,6 +146,25 @@ const TABLE: readonly [string, string, string, string][] = [
     'Đọc câu này, chọn tranh đúng.',
     'Read this sentence and choose the right picture.',
   ],
+  [
+    'picture-sentence',
+    'pictureSentence',
+    'Nhìn tranh, chọn câu đúng.',
+    'Look at the picture and choose the right sentence.',
+  ],
+  [
+    'sentence-true-false',
+    'sentenceTrueFalse',
+    'Câu này có đúng với tranh không?',
+    'Does this sentence match the picture?',
+  ],
+  ['fill-word', 'fillWordNoPicture', 'Chọn từ còn thiếu.', 'Choose the missing word.'],
+  [
+    'order',
+    'orderNoPicture',
+    'Xếp các thẻ thành câu đúng.',
+    'Put the cards into the right sentence.',
+  ],
 ];
 
 describe('what the speaker reads', () => {
@@ -170,6 +189,31 @@ describe('what the speaker reads', () => {
     expect(vietQuestionAloud(word)).toBe('Nghe từ được đọc, chọn tiếng đúng. lá.');
     setLanguage('en');
     expect(vietQuestionAloud(word)).toBe('Listen to the word and choose the right syllable.');
+    setLanguage('vi');
+  });
+
+  it('a passage is never read: the command, then the step question', () => {
+    const passage = {
+      ...item('passage-question', 'pictureSentence'),
+      story: {
+        key: 'pictureSentence',
+        params: { passage: 'Bé đi học sớm.', question: 'Bé đi đâu?' },
+      },
+      steps: [
+        {
+          kind: 'choice',
+          prompt: { key: 'word', params: { word: 'Bé đi đâu?' } },
+          options: [],
+        },
+      ],
+    } as unknown as ReasoningItem;
+    setLanguage('vi');
+    expect(vietQuestionAloud(passage)).toBe('Nhìn tranh, chọn câu đúng.');
+    expect(vietStepAloud(passage, 0)).toBe('Bé đi đâu?');
+    setLanguage('en');
+    expect(vietStepAloud(passage, 0)).toBe('');
+    const idea = { ...passage, kind: 'passage-idea' } as unknown as ReasoningItem;
+    expect(vietStepAloud(idea, 0)).toBe('Bé đi đâu?');
     setLanguage('vi');
   });
 

@@ -1,0 +1,166 @@
+/* Passage and joining cards of stages 13–20, beside viet1-text.css. */
+/* A passage takes the width of the card:
+ the picture stands beside it and the
+   answers under it, or the passage stands in line after line in a narrow column. */
+.level-layer
+.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+  :is(
+      [data-kind="passage-question"],
+      [data-kind="passage-idea"],
+      [data-kind="passage-true-false"],
+      [data-kind="passage-events"],
+      [data-kind="passage-picture"]
+    )
+) {
+  grid-template:
+    "title title title" min-content
+    "picture story story" minmax(58px, auto)
+    "answers answers answers" min-content
+    "ask said said" minmax(44px, auto)
+    "hint hint hint" minmax(44px, auto)
+    "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is(
+          [data-kind="passage-question"],
+          [data-kind="passage-idea"],
+          [data-kind="passage-true-false"],
+          [data-kind="passage-events"],
+          [data-kind="passage-picture"]
+        )
+    ) {
+    grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr);
+
+    /* The buttons of a passage question are short: they stand in one row. */
+    & [data-kind="passage-question"] .kit-choices {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+  }
+  /* Joining cards keep a finger's room between them at every window. */
+  .level-layer
+  .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+    :is([data-kind="match-halves"], [data-kind="match-job"])
+  ) {
+    & :is(.kit-match, .kit-match__columns, .kit-match__column) {
+      gap: 8px;
+    }
+  }
+}
+/* The narrowest sideways windows: a passage stands in the exception letters and
+   the joining board takes the whole width under its command. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & :is([data-kind^="passage-"]) {
+      & .viet1-passage {
+        font-size: 16px;
+      }
+      & .viet1-question {
+        font-size: 16px;
+      }
+    }
+    &:has(:is([data-kind="match-halves"], [data-kind="match-job"])) {
+      grid-template:
+        "title title title" min-content
+        "picture story story" minmax(58px, auto)
+        "answers answers answers" min-content
+        "ask said said" minmax(44px, auto)
+        "hint hint hint" minmax(44px, auto)
+        "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+
+/* The passage line takes the whole story width, solved or not: a line that shrinks
+   to its longest word would stand the passage in a column of single syllables. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+  & .kit-step-card__story:has(.viet1-passage) {
+    text-align: left;
+  }
+  & .kit-question-line:has(.viet1-passage) {
+    display: flex;
+    width: 100%;
+  }
+  & .kit-question-line:has(.viet1-passage) > span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (min-width: 701px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
+    grid-template-rows: min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(
+        56px,
+        auto
+      ) min-content;
+  }
+}
+/* The narrowest upright phones: a passage in the exception letters beside a small
+   picture, so it stands in no more than five lines. */
+@media (max-width: 360px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
+
+    & .viet1-passage {
+      font-size: 16px;
+    }
+    & .viet1-question {
+      font-size: 16px;
+    }
+  }
+}
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind="match-halves"], [data-kind="match-job"])
+    ) {
+    grid-template-rows: min-content minmax(44px, auto) min-content minmax(44px, auto) min-content min-content;
+
+    & :is(.kit-match__left, .kit-match__right, .kit-match__done) {
+      min-height: 44px;
+    }
+  }
+}
+
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 16px;
+  }
+}
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind="match-halves"], [data-kind="match-job"])
+    ) {
+    padding-block: 2px;
+    row-gap: 2px;
+
+    & :is(.hint-area, .kit-step-card__story) {
+      font-size: 16px;
+    }
+  }
+}
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind="match-halves"], [data-kind="match-job"])
+    )
+    :is(.kit-match__left, .kit-match__right) {
+    height: 44px;
+    padding-block: 2px;
+  }
+}
+
+@media (max-width: 700px) and (max-aspect-ratio: 1 / 1) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
+    grid-template-rows: min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(
+        64px,
+        auto
+      ) min-content;
+  }
+}

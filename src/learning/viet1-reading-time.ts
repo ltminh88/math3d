@@ -26,9 +26,12 @@ export function vietReadingMs(item: ReasoningItem): number {
   if (viet.word && WORD_IN_LETTERS.has(viet.kind)) count += syllables(viet.word);
   // The first syllable stands in letters beside the blank.
   if (viet.kind === 'fill-last') count += 1;
-  // A sentence the child reads stands in the story.
-  const sentence = item.story.params?.sentence;
-  if (typeof sentence === 'string') count += syllables(sentence);
+  // A sentence the child reads stands in the story, and so do a passage and the
+  // question asked about it. The command itself is not counted: the speaker reads it.
+  for (const name of ['sentence', 'passage', 'question'] as const) {
+    const text = item.story.params?.[name];
+    if (typeof text === 'string') count += syllables(text);
+  }
   // Fill-word: the sentence stands beside its blank; the blank itself is not read.
   if (viet.kind === 'fill-word') {
     const blank = item.story.params?.blank;
@@ -48,9 +51,26 @@ export function vietReadingMs(item: ReasoningItem): number {
       const rows = (step as { rows?: unknown }).rows;
       if (rows) count += 3;
       else for (const tile of step.tiles) count += syllables(renderVietPrompt(tile));
-    } else if (step.kind === 'verdict') count += syllables(renderVietPrompt(step.statement));
-    else if (step.kind === 'match')
+    } else if (step.kind === 'verdict') {
+      // A statement already counted as the story sentence is read once, not twice.
+      const statement = renderVietPrompt(step.statement);
+      const told = item.story.params?.sentence;
+      if (
+        typeof told !== 'string' ||
+        told.replace(/[.!?]$/, '') !== statement.replace(/[.!?]$/, '')
+      )
+        count += syllables(statement);
+    } else if (step.kind === 'match') {
+      // Joining words to words, both columns are read; a picture column has no letters.
       for (const card of step.left) count += syllables(renderVietPrompt(card));
+      for (const card of step.right) {
+        const text = renderVietPrompt(card.label);
+        if (/\p{L}/u.test(text)) count += syllables(text);
+      }
+    }
+    const asked = step.prompt?.params?.question;
+    if (typeof asked === 'string' && asked !== item.story.params?.question)
+      count += syllables(asked);
   }
   return count * MS_FOR_EACH_SYLLABLE;
 }

@@ -11,6 +11,7 @@ export const VIET1_BLOCKS = [
   { block: 1, from: 1, to: 4 },
   { block: 2, from: 5, to: 8 },
   { block: 3, from: 9, to: 12 },
+  { block: 4, from: 13, to: 16 },
 ] as const;
 
 export const VIET1_STAGES: readonly VietStage[] = [
@@ -26,6 +27,7 @@ export const VIET1_STAGES: readonly VietStage[] = [
   { stage: 10, skills: ['viet1-stage10'] },
   { stage: 11, skills: ['viet1-stage11'] },
   { stage: 12, skills: ['viet1-stage12'] },
+  { stage: 13, skills: ['viet1-stage13'] },
 ];
 
 const words = defineBlockWords('viet1Stages', {
@@ -57,6 +59,24 @@ const words = defineBlockWords('viet1Stages', {
     guide11: 'Nghe kĩ âm đệm ở giữa vần nhé.',
     stage12: 'Ôn vần khó',
     guide12: 'Đọc chậm từng vần khó nhé.',
+    block4: 'Câu',
+    stage13: 'Bạn bè của em',
+    guide13: 'Đọc cả câu, xem ai làm gì nhé.',
+    stage14: 'Nhà em',
+    guide14: 'Đọc cả câu rồi nhìn tranh nhé.',
+    stage15: 'Trường em',
+    guide15: 'Đọc kĩ từng câu về trường nhé.',
+    stage16: 'Việc nên làm',
+    guide16: 'Đọc câu, nghĩ xem việc nào nên làm nhé.',
+    block5: 'Truyện và đoạn văn',
+    stage17: 'Truyện con vật',
+    guide17: 'Đọc chậm từng câu trong truyện nhé.',
+    stage18: 'Thiên nhiên quanh em',
+    guide18: 'Đọc kĩ, nhìn xem có gì quanh em nhé.',
+    stage19: 'Mắt em nhìn',
+    guide19: 'Nhìn kĩ tranh rồi đọc câu nhé.',
+    stage20: 'Quê hương em',
+    guide20: 'Đọc chậm đoạn văn về quê hương nhé.',
   },
   en: {
     block1: 'Sounds and tones',
@@ -86,6 +106,24 @@ const words = defineBlockWords('viet1Stages', {
     guide11: 'Listen for the glide in the middle of the rhyme.',
     stage12: 'Hard rhymes again',
     guide12: 'Read each hard rhyme slowly.',
+    block4: 'Sentences',
+    stage13: 'My friends',
+    guide13: 'Read the whole sentence: who does what?',
+    stage14: 'My home',
+    guide14: 'Read the whole sentence, then look at the picture.',
+    stage15: 'My school',
+    guide15: 'Read each sentence about school carefully.',
+    stage16: 'Good things to do',
+    guide16: 'Read the sentence and think which deed is good.',
+    block5: 'Stories and texts',
+    stage17: 'Animal stories',
+    guide17: 'Read each sentence of the story slowly.',
+    stage18: 'Nature around me',
+    guide18: 'Read carefully and look at what is around you.',
+    stage19: 'What my eyes see',
+    guide19: 'Look at the picture carefully, then read the sentence.',
+    stage20: 'My home town',
+    guide20: 'Read the text about your home town slowly.',
   },
 });
 

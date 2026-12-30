@@ -1,0 +1,345 @@
+// Sample text cards of stages 13–20 at their longest: the forms muse-min has not
+// dealt yet stand here built from sample sentences on a real card of the same shape,
+// so their letters and layout are measured before the forms arrive. A: three sentence
+// buttons; B: a sentence with Đúng/Sai; C: a passage, its question, three buttons;
+// D: a passage with three event cards to order; E: joining words to words; F: three
+// like things on one button; G: a long sentence on the card. Both languages, with a
+// voice, asked, hinted, wrong and right.
+import { type Page, test } from '@playwright/test';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { vietItemForStage } from '../../src/viet1/viet-generators';
+import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { giveTheDeviceAVoice } from './spoken-questions';
+import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
+
+test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
+});
+
+const FRAMES = [
+  [1194, 834],
+  [1024, 694],
+  [390, 664],
+  [844, 390],
+  [568, 320],
+  [320, 568],
+  [693, 320],
+] as const;
+
+interface Base {
+  skill: string;
+  seed: number;
+  tier: 1 | 2 | 3;
+}
+
+function base(kind: string): Base {
+  for (let stage = 9; stage <= 14; stage++)
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 400; seed++) {
+        const item = vietItemForStage(stage, mulberry32(seed), tier, { voice: true });
+        if (item.kind === kind) return { skill: `viet1-stage${stage}`, seed, tier };
+      }
+  throw new Error(`no ${kind} question to build on`);
+}
+
+const SHAPES = [
+  { shape: 'A', kind: 'picture-sentence', on: 'picture-sentence' },
+  { shape: 'B', kind: 'sentence-true-false', on: 'sentence-true-false' },
+  { shape: 'C', kind: 'passage-question', on: 'picture-sentence' },
+  { shape: 'D', kind: 'passage-events', on: 'order' },
+  { shape: 'E', kind: 'match-halves', on: 'match-sentence' },
+  { shape: 'F', kind: 'picture-count', on: 'picture-sentence' },
+  { shape: 'G', kind: 'fill-word', on: 'fill-word' },
+] as const;
+
+async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
+  await page.addInitScript((lang) => {
+    Object.assign(globalThis, { __VIET1_READY__: true });
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang }));
+  }, language);
+  await giveTheDeviceAVoice(page);
+  await page.addInitScript(() => {
+    const voice = (lang: string) => ({ lang, name: lang, localService: true });
+    const device = globalThis as unknown as { __testSpeech: { getVoices(): unknown[] } };
+    device.__testSpeech.getVoices = () => [voice('vi-VN'), voice('en-US')];
+  });
+  await openAs(page, GRADE1_NAME);
+  expect(await page.evaluate(() => window.__game?.enterHomeLevel('viet1', 1))).toBe('entered');
+  await expect(page.locator('.viet1-panel .kit-step')).toBeVisible();
+}
+
+function measure(page: Page, width: number, height: number, shape: string, kind: string, on: Base) {
+  return page.evaluate(
+    async ({ w, h, shape, kind, skill, seed, tier }) => {
+      const settle = () =>
+        new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+      const sweep = (
+        window as unknown as {
+          __levelSweep: {
+            present(
+              s: string,
+              seed: number,
+              t: number,
+            ): { kind: string; index?: number; answer?: boolean | number[]; pairs?: number[] }[];
+          };
+        }
+      ).__levelSweep;
+      const faults: string[] = [];
+      const exception =
+        (w === 320 && h === 568) || (w === 568 && h === 320) || (w === 693 && h === 320);
+      const big = w > 700 && h > 559;
+      const textLeast = exception ? 16 : big ? (h < 760 ? 24 : 28) : w > h ? 18 : 20;
+      const buttonLeast = exception ? 16 : big ? 24 : 18;
+      const promptLeast = exception ? 16 : big ? 24 : 18;
+
+      const build = () => {
+        const step = sweep.present(skill, seed, tier)[0] as {
+          kind: string;
+          index?: number;
+          answer?: boolean | number[];
+          pairs?: number[];
+        };
+        const panel = document.querySelector('.viet1-panel') as HTMLElement;
+        const card = panel.querySelector('[data-kind]') as HTMLElement;
+        card.dataset.kind = kind;
+        card.toggleAttribute('data-sentence', true);
+        card.toggleAttribute('data-text', shape !== 'E' && shape !== 'F');
+        const buttons = [...panel.querySelectorAll<HTMLElement>('.kit-choices button')];
+        const story = panel.querySelector('.kit-step-card__story') as HTMLElement;
+        const passage = 'Sáng nay bé đi học sớm. Bé gặp bạn ở cổng trường. Hai bạn cùng vào lớp.';
+        const putPassage = (question?: string) => {
+          const words = story.querySelector('.kit-question-line > span') as HTMLElement;
+          words.textContent = '';
+          const text = document.createElement('span');
+          text.className = 'viet1-passage';
+          text.textContent = passage;
+          words.append(text);
+          if (question) {
+            const asked = document.createElement('span');
+            asked.className = 'viet1-question';
+            asked.textContent = question;
+            words.append(asked);
+          }
+        };
+        if (shape === 'A') {
+          const labels = [
+            'bé cùng bạn đá bóng ở sân cỏ',
+            'bé cùng bạn chơi bóng ở sân cỏ',
+            'hai bạn cùng đá bóng ở sân nhà',
+          ];
+          buttons.forEach((button, at) => {
+            button.textContent = labels[at] ?? labels[0] ?? '';
+          });
+        } else if (shape === 'B') {
+          const statement = panel.querySelector('.kit-step__statement') as HTMLElement;
+          statement.textContent = 'Bé cùng bạn đá bóng ở sân trường.';
+        } else if (shape === 'C') {
+          putPassage('Bé gặp bạn ở đâu vào buổi sáng?');
+          const labels = ['ở cổng trường học nhé', 'ở sân trường học nhé', 'ở lớp học của bé nhé'];
+          buttons.forEach((button, at) => {
+            button.textContent = labels[at] ?? labels[0] ?? '';
+          });
+        } else if (shape === 'D') {
+          putPassage();
+          const labels = ['bé đi học rất sớm', 'bé gặp bạn ở cổng', 'hai bạn vào lớp học'];
+          panel.querySelectorAll<HTMLElement>('.kit-order__tile').forEach((tile, at) => {
+            tile.textContent = labels[at % labels.length] ?? '';
+          });
+        } else if (shape === 'E') {
+          const left = ['bé đi học rất sớm', 'bé gặp bạn ở cổng', 'hai bạn vào lớp học'];
+          const right = ['ở sân trường nhỏ', 'ở cổng trường học', 'cùng cô giáo của bé'];
+          panel.querySelectorAll<HTMLElement>('.kit-match__left').forEach((one, at) => {
+            one.textContent = left[at % left.length] ?? '';
+          });
+          panel.querySelectorAll<HTMLElement>('.kit-match__right').forEach((one, at) => {
+            one.textContent = right[at % right.length] ?? '';
+          });
+        } else if (shape === 'F') {
+          buttons.forEach((button) => {
+            button.textContent = '🦆🦆🦆';
+          });
+        } else if (shape === 'G') {
+          const line = panel.querySelector('.viet1-word-line') as HTMLElement | null;
+          if (line) line.textContent = 'Bé và bạn cùng nhau đá bóng ở sân trường vui.';
+        }
+        return step;
+      };
+
+      const look = (state: string) => {
+        const panel = document.querySelector('.viet1-panel') as HTMLElement;
+        const at = `${state}: `;
+        if (!exception && panel.scrollHeight > panel.clientHeight + 1)
+          faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px`);
+        if (w === 568 && h === 320 && panel.scrollHeight - panel.clientHeight > 40)
+          faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px over 40`);
+        const speaker = panel.querySelector('.kit-question-speaker') as HTMLElement | null;
+        if (!speaker || speaker.offsetParent === null) faults.push(`${at}no speaker in sight`);
+        const panelBox = panel.getBoundingClientRect();
+        const buttons = [...panel.querySelectorAll<HTMLElement>('.kit-step button')].filter(
+          (button) => button.offsetParent !== null,
+        );
+        const least = big ? 56 : 44;
+        for (const button of buttons) {
+          const box = button.getBoundingClientRect();
+          if (box.height < least - 0.5 || box.width < 43.5)
+            faults.push(
+              `${at}"${button.textContent}" ${Math.round(box.width)}x${Math.round(box.height)}`,
+            );
+          const middle = document.elementFromPoint(
+            box.left + box.width / 2,
+            box.top + box.height / 2,
+          );
+          const inSight =
+            box.top + box.height / 2 >= panelBox.top && box.top + box.height / 2 <= panelBox.bottom;
+          if (inSight && middle !== button && !button.contains(middle))
+            faults.push(`${at}"${button.textContent}" covered at its middle`);
+        }
+        for (let i = 0; i < buttons.length; i++)
+          for (let j = i + 1; j < buttons.length; j++) {
+            const a = (buttons[i] as HTMLElement).getBoundingClientRect();
+            const b = (buttons[j] as HTMLElement).getBoundingClientRect();
+            const dx = Math.max(b.left - a.right, a.left - b.right);
+            const dy = Math.max(b.top - a.bottom, a.top - b.bottom);
+            if (dx < 0 && dy < 0) faults.push(`${at}buttons overlap`);
+            else if (Math.max(dx, dy) < 7.5 && dx > -8 && dy > -8)
+              faults.push(`${at}buttons ${Math.round(Math.max(dx, dy))} px apart`);
+          }
+        const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const text = node.textContent ?? '';
+          const parent = node.parentElement;
+          if (!/[\p{L}\p{N}]/u.test(text) || !parent) continue;
+          if (parent.closest('.kit-match__pair-no, .kit-sr-only, svg')) continue;
+          if (parent.offsetParent === null) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const button = parent.closest('button');
+          const box = button ? button.getBoundingClientRect() : panelBox;
+          for (const line of range.getClientRects()) {
+            if (!line.width || !line.height) continue;
+            const over = Math.max(
+              box.left - line.left,
+              line.right - box.right,
+              button || !exception ? box.top - line.top : 0,
+              button || !exception ? line.bottom - box.bottom : 0,
+            );
+            if (over > 1)
+              faults.push(`${at}line "${text.trim().slice(0, 40)}" ${Math.round(over)} px outside`);
+          }
+        }
+        const sizeOf = (el: Element | null): number =>
+          el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
+        const check = (selector: string, leastSize: number, name: string) => {
+          for (const el of panel.querySelectorAll<HTMLElement>(selector)) {
+            if (el.offsetParent === null) continue;
+            if (sizeOf(el) < leastSize - 0.5) faults.push(`${at}${name} ${sizeOf(el)}px`);
+          }
+        };
+        if (shape === 'A' || shape === 'C') check('.kit-choices button', buttonLeast, 'button');
+        if (shape === 'B') {
+          check('.kit-step__statement', textLeast, 'sentence');
+          check('.kit-verdict button', buttonLeast, 'button');
+        }
+        if (shape === 'C' || shape === 'D') check('.viet1-passage', textLeast, 'passage');
+        if (shape === 'C') check('.viet1-question', promptLeast, 'question');
+        if (shape === 'D') check('.kit-order__tile', buttonLeast, 'event card');
+        if (shape === 'E') check('.kit-match__left, .kit-match__right', buttonLeast, 'join card');
+        if (shape === 'G') check('.viet1-word-line', textLeast, 'sentence');
+        if (shape === 'F')
+          for (const button of panel.querySelectorAll<HTMLElement>('.kit-choices button')) {
+            const each = button.getBoundingClientRect().width / 3;
+            const font = sizeOf(button);
+            if (font < (big ? 40 : 28) - 0.5) faults.push(`${at}thing ${font}px`);
+            if (each < 27.5) faults.push(`${at}thing room ${Math.round(each)}px`);
+          }
+        const passage = panel.querySelector<HTMLElement>('.viet1-passage');
+        if (passage) {
+          const style = getComputedStyle(passage);
+          const font = Number.parseFloat(style.fontSize);
+          const leading = Number.parseFloat(style.lineHeight);
+          if (leading < font * 1.35 - 0.5) faults.push(`${at}passage leading ${leading}px`);
+          if (style.textAlign !== 'left') faults.push(`${at}passage not left`);
+          const range = document.createRange();
+          range.selectNodeContents(passage);
+          const lines = [...range.getClientRects()].filter((r) => r.width > 0).length;
+          if (lines > (big ? 3 : 5)) faults.push(`${at}passage ${lines} lines`);
+        }
+        return buttons.map((button) => {
+          const box = button.getBoundingClientRect();
+          return [box.left, box.top];
+        });
+      };
+
+      let step = build();
+      await settle();
+      const before = look('asked');
+      const hint = document.querySelector('.numberfort-hint-button') as HTMLElement;
+      hint.click();
+      hint.click();
+      hint.click();
+      await settle();
+      const after = look('hinted');
+      if (!exception)
+        for (let i = 0; i < Math.min(before.length, after.length); i++) {
+          const moved = Math.hypot(
+            (after[i]?.[0] ?? 0) - (before[i]?.[0] ?? 0),
+            (after[i]?.[1] ?? 0) - (before[i]?.[1] ?? 0),
+          );
+          if (moved > 3) faults.push(`button ${i} moved ${Math.round(moved)} px`);
+        }
+      const buttons = [...document.querySelectorAll<HTMLElement>('.viet1-panel .kit-step button')];
+      if (step.kind === 'choice' || step.kind === 'verdict') {
+        const wrong =
+          step.kind === 'choice' ? ((step.index ?? 0) + 1) % buttons.length : step.answer ? 1 : 0;
+        buttons[wrong]?.click();
+        await settle();
+        look('wrong');
+        const right = step.kind === 'choice' ? (step.index ?? 0) : step.answer ? 0 : 1;
+        buttons[right]?.click();
+        await settle();
+        look('right');
+      } else {
+        for (const right of [false, true]) {
+          step = build();
+          await settle();
+          const panel = document.querySelector('.viet1-panel') as HTMLElement;
+          if (step.pairs) {
+            const pairs = step.pairs;
+            const pictures = [...panel.querySelectorAll<HTMLElement>('.kit-match__right')];
+            [...panel.querySelectorAll<HTMLElement>('.kit-match__left')].forEach((card, at) => {
+              card.click();
+              pictures[pairs[right ? at : (at + 1) % pairs.length] as number]?.click();
+            });
+            panel.querySelector<HTMLElement>('.kit-match__done')?.click();
+          } else {
+            const answer = step.answer as number[];
+            const cards = right ? answer : [...answer].reverse();
+            for (const card of cards)
+              panel.querySelector<HTMLElement>(`.kit-order__tile[data-tile="${card}"]`)?.click();
+            panel.querySelector<HTMLElement>('.kit-order__done')?.click();
+          }
+          await settle();
+          look(right ? 'all right' : 'all wrong');
+        }
+      }
+      return faults;
+    },
+    { w: width, h: height, shape, kind, ...on },
+  );
+}
+
+for (const language of ['vi', 'en'] as const)
+  test(`sample text cards fit, ${language}`, async ({ page }) => {
+    await open(page, language);
+    for (const [width, height] of FRAMES) {
+      await page.setViewportSize({ width, height });
+      for (const { shape, kind, on } of SHAPES) {
+        const faults = await measure(page, width, height, shape, kind, base(on));
+        expect.soft(faults, `${language} ${width}x${height} shape ${shape}`).toEqual([]);
+      }
+    }
+  });

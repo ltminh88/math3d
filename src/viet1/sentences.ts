@@ -6,6 +6,8 @@ import { STAGE11_SENTENCES } from './sentences-stage11';
 import { STAGE12_SENTENCES } from './sentences-stage12';
 import type { ShortSentence } from './short-sentence';
 import type { ThemeSentence } from './theme-sentence';
+import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
+import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
 
 export type { ShortSentence } from './short-sentence';
 export { STAGE9_SENTENCES, STAGE10_SENTENCES, STAGE11_SENTENCES, STAGE12_SENTENCES };
@@ -25,8 +27,8 @@ export type { ThemeSentence } from './theme-sentence';
 
 /** The theme sentences of stages 13–16, gathered the same way. */
 export const THEME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSentence[]>> = {
-  13: [],
-  14: [],
+  13: STAGE13_THEME_SENTENCES,
+  14: STAGE14_THEME_SENTENCES,
 };
 
 /** The theme sentences of one stage, or none while its table is not written yet. */

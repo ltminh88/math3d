@@ -1,0 +1,154 @@
+/* A text card (stages 13–20): a long sentence or a passage stands in letters a child
+   reads line by line, broken between syllables only, never between the two syllables
+   of a name. Sentence buttons each take a row of their own. The card is marked
+   data-text in viet1-scene.ts when a sentence on it is longer than 24 letters, and
+   data-kind names its form. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+  --viet-text: 28px;
+  --viet-text-button: 26px;
+  --viet-prompt: 24px;
+
+  & :is(.viet1-word-line, .kit-step__statement, .viet1-passage) {
+    font-size: var(--viet-text);
+    line-height: 1.35;
+    text-align: left;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  & .viet1-passage {
+    display: block;
+    line-height: 1.4;
+  }
+  & :is(.kit-step-card__story, .kit-step__prompt, .viet1-question) {
+    font-size: var(--viet-prompt);
+    line-height: 1.3;
+  }
+  & .viet1-question {
+    display: block;
+    text-align: left;
+  }
+  /* Three sentence buttons, each on a row of its own, read from the left. */
+  &
+    :is(
+      [data-kind="picture-sentence"],
+      [data-kind="right-deed"],
+      [data-kind="passage-idea"],
+      [data-kind="passage-question"],
+      [data-kind="passage-picture"]
+    )
+    .kit-choices {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .kit-choices button {
+    padding-inline: 12px;
+    font-size: var(--viet-text-button);
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+  }
+  & .kit-verdict button {
+    font-size: var(--viet-text-button);
+  }
+  /* Joining words to words: both columns are letters, neither is a picture. */
+  & :is([data-kind="match-halves"], [data-kind="match-job"]) {
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 10px;
+      font-size: var(--viet-text-button);
+      line-height: 1.25;
+      white-space: normal;
+    }
+    & .kit-match__columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+
+/* Lower iPad windows: the text letters step down, never under the floor. */
+@media (min-width: 701px) and (max-height: 759px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text: 24px;
+    --viet-text-button: 24px;
+  }
+}
+
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text: 22px;
+    --viet-text-button: 20px;
+    --viet-prompt: 18px;
+
+    & .kit-choices button {
+      padding-inline: 10px;
+    }
+  }
+}
+
+/* Phones held sideways: the text stands in the smaller letters of a sentence card. */
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text: 20px;
+    --viet-text-button: 18px;
+  }
+}
+
+/* The narrowest sideways windows: the picture stands beside the command and the
+   sentence buttons in rows under them, each wide enough for its sentence. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is(
+          [data-kind="picture-sentence"],
+          [data-kind="right-deed"],
+          [data-kind="passage-idea"],
+          [data-kind="sentence-true-false"],
+          [data-kind="deed-true-false"],
+          [data-kind="passage-true-false"]
+        )
+    ) {
+    grid-template:
+      "title title title" min-content
+      "picture story story" minmax(58px, auto)
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(44px, auto)
+      "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Joining words to words stands in text letters even when each card is short, and
+   three like things on one button stand at one size, never parted. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+  --viet-join: 26px;
+
+  & :is([data-kind="match-halves"], [data-kind="match-job"]) {
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 10px;
+      font-size: var(--viet-join);
+      line-height: 1.25;
+      white-space: normal;
+    }
+    & .kit-match__columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  & [data-kind="picture-count"] .kit-choices button {
+    font-size: 56px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 20px;
+
+    & [data-kind="picture-count"] .kit-choices button {
+      font-size: 40px;
+    }
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 18px;
+  }
+}

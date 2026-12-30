@@ -11,6 +11,8 @@ import './viet1-panel.css';
 import './viet1-panel-phones.css';
 import './viet1-match.css';
 import './viet1-sentence.css';
+import './viet1-text.css';
+import './viet1-passage.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
@@ -31,8 +33,10 @@ function start(ctx: LevelContext): LevelSession {
               skills: VIET1_STAGES.flatMap((row) => row.skills),
             })
         : undefined,
-    onRoundShown(card) {
+    onRoundShown(card, plan) {
       card.toggleAttribute('data-words', true);
+      const kind = (plan.item as { kind?: string }).kind;
+      if (kind) card.dataset.kind = kind;
       // The word to read stands on its own line, never broken across lines.
       const story = card.querySelector('.kit-step-card__story');
       const words = story?.querySelector('.kit-question-line > span') ?? story;
@@ -46,11 +50,15 @@ function start(ctx: LevelContext): LevelSession {
         words.append(word);
       }
       // A sentence takes smaller letters than a word, and two lines where one is too narrow.
+      // It may stand in the story, as the statement, on a matching card or on a button.
       const lines = card.querySelectorAll(
-        '.viet1-word-line, .kit-step__statement, .kit-match__left',
+        '.viet1-word-line, .kit-step__statement, .kit-match__left, .kit-choices button, .viet1-passage, .viet1-question',
       );
       const isLong = (line: Element) => (line.textContent ?? '').trim().split(/\s+/).length > 2;
       card.toggleAttribute('data-sentence', [...lines].some(isLong));
+      // A long sentence or passage stands in the letters of a text card, not of a word.
+      const isText = (line: Element) => (line.textContent ?? '').trim().length > 24;
+      card.toggleAttribute('data-text', [...lines].some(isText));
     },
   });
 }

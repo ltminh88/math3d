@@ -56,6 +56,7 @@ const ENGLISH_FIND: Readonly<Record<string, string>> = {
   findInitial: 'Which syllable begins with this sound?',
   findRhyme: 'Which syllable has this rhyme?',
   findTone: 'Which syllable has this tone?',
+  findInSentence: 'Which syllable has this rhyme?',
 };
 
 /** The command with the word to read taken out of it: the story is built
@@ -69,6 +70,8 @@ function commandAloud(item: VietAloudItem): string {
     words: '',
     blank: '',
     sentence: '',
+    passage: '',
+    question: '',
   };
   if (typeof params.initial === 'string')
     params.initial = INITIAL_ALOUD[params.initial] ?? params.initial;
@@ -88,5 +91,29 @@ export function vietQuestionAloud(item: ReasoningItem): string {
   return viet.spoken ? `${command} ${viet.spoken}.` : command;
 }
 
-/** The next step asks nothing the command has not: the speaker stays quiet. */
-export const vietStepAloud = (): string => '';
+/** Passage forms: the speaker reads the command, then the step's question — the
+ * passage itself is the child's to read. In English a passage question is read as
+ * the command alone. Every other step asks nothing the command has not. */
+const PASSAGE_KINDS = new Set([
+  'passage-question',
+  'passage-idea',
+  'passage-true-false',
+  'passage-events',
+]);
+
+export function vietStepAloud(item: ReasoningItem, stepIndex: number): string {
+  const viet = item as VietAloudItem;
+  if (!viet.kind || !PASSAGE_KINDS.has(viet.kind)) return '';
+  if (getLanguage() === 'en' && viet.kind === 'passage-question') return '';
+  const step = viet.steps[stepIndex];
+  if (!step?.prompt?.key) return '';
+  const params: Record<string, string | number> = {
+    ...(step.prompt.params ?? {}),
+    passage: '',
+    sentence: '',
+  };
+  return renderVietPrompt({ key: step.prompt.key, params })
+    .replace(/\s+([.?!])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
