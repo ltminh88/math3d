@@ -65,30 +65,33 @@ jobs:
       # minutes instead, and one desktop shard became a mobile one. At 70-80 minutes a shard
       # desktop got its fifth back: no shard should pass 60. Then mobile shards took 73 and 92
       # minutes beside desktop's 40: desktop gave its fifth to mobile, and both tablet projects
-      # got one more. This account runs 20 jobs at once; with parity and Safari four wait some
-      # five minutes for the first of those to end.
+      # got one more. Then one tablet-landscape shard took 88 minutes, holding most of the
+      # grade-1 Vietnamese specs, and one desktop shard 71 while others were done in 21: these
+      # two projects got one more, tablet-portrait and mobile gave one each, and the weights
+      # were worked out anew. This account runs 20 jobs at once; with parity and Safari four
+      # wait some five minutes for the first of those to end.
       matrix:
         include:
-          - { project: desktop-chromium, shard: 1, of: 4 }
-          - { project: desktop-chromium, shard: 2, of: 4 }
-          - { project: desktop-chromium, shard: 3, of: 4 }
-          - { project: desktop-chromium, shard: 4, of: 4 }
-          - { project: tablet-portrait, shard: 1, of: 7 }
-          - { project: tablet-portrait, shard: 2, of: 7 }
-          - { project: tablet-portrait, shard: 3, of: 7 }
-          - { project: tablet-portrait, shard: 4, of: 7 }
-          - { project: tablet-portrait, shard: 5, of: 7 }
-          - { project: tablet-portrait, shard: 6, of: 7 }
-          - { project: tablet-portrait, shard: 7, of: 7 }
-          - { project: mobile-pixel, shard: 1, of: 5 }
-          - { project: mobile-pixel, shard: 2, of: 5 }
-          - { project: mobile-pixel, shard: 3, of: 5 }
-          - { project: mobile-pixel, shard: 4, of: 5 }
-          - { project: mobile-pixel, shard: 5, of: 5 }
-          - { project: tablet-landscape, shard: 1, of: 4 }
-          - { project: tablet-landscape, shard: 2, of: 4 }
-          - { project: tablet-landscape, shard: 3, of: 4 }
-          - { project: tablet-landscape, shard: 4, of: 4 }
+          - { project: desktop-chromium, shard: 1, of: 5 }
+          - { project: desktop-chromium, shard: 2, of: 5 }
+          - { project: desktop-chromium, shard: 3, of: 5 }
+          - { project: desktop-chromium, shard: 4, of: 5 }
+          - { project: desktop-chromium, shard: 5, of: 5 }
+          - { project: tablet-portrait, shard: 1, of: 6 }
+          - { project: tablet-portrait, shard: 2, of: 6 }
+          - { project: tablet-portrait, shard: 3, of: 6 }
+          - { project: tablet-portrait, shard: 4, of: 6 }
+          - { project: tablet-portrait, shard: 5, of: 6 }
+          - { project: tablet-portrait, shard: 6, of: 6 }
+          - { project: mobile-pixel, shard: 1, of: 4 }
+          - { project: mobile-pixel, shard: 2, of: 4 }
+          - { project: mobile-pixel, shard: 3, of: 4 }
+          - { project: mobile-pixel, shard: 4, of: 4 }
+          - { project: tablet-landscape, shard: 1, of: 5 }
+          - { project: tablet-landscape, shard: 2, of: 5 }
+          - { project: tablet-landscape, shard: 3, of: 5 }
+          - { project: tablet-landscape, shard: 4, of: 5 }
+          - { project: tablet-landscape, shard: 5, of: 5 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -98,7 +101,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # How many tests each shard takes, in file order, worked out from the e2e-timing files
-      # uploaded below: the mean of three runs, because one machine is up to a quarter slower
+      # uploaded below: the mean of five runs, because one machine is up to a quarter slower
       # than the next. Playwright reads them as shares, so they stay about right while tests
       # are added; work them out again when a shard passes 80 minutes.
       # The 3D picture is drawn on the processor here: with half a dot for each pixel of the page
@@ -109,10 +112,10 @@ jobs:
           VITE_PIXEL_RATIO_CAP: '0.5'
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "268:402:499:416",
-            "tablet-portrait": "219:195:253:33:200:454:231",
-            "mobile-pixel": "198:408:314:205:282",
-            "tablet-landscape": "273:218:540:376"
+            "desktop-chromium": "233:199:303:547:396",
+            "tablet-portrait": "233:389:90:187:437:342",
+            "mobile-pixel": "325:555:210:408",
+            "tablet-landscape": "288:188:420:461:141"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in
