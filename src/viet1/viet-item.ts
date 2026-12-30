@@ -20,7 +20,8 @@ export type VietKind =
   | 'find-tone'
   | 'true-false'
   | 'order'
-  | 'match';
+  | 'match'
+  | 'listen-word';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;

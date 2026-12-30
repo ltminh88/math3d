@@ -29,6 +29,7 @@ function expectedHints(item: VietItem): [string, string] {
     case 'fill-initial':
       return [LOOK_PICTURE, 'Gọi tên tranh, nghe xem tiếng ấy bắt đầu thế nào nhé!'];
     case 'listen-picture':
+    case 'listen-word':
       return ['Bấm loa để nghe lại nhé!', 'Nghe xong, gọi tên từng tranh nhé!'];
     case 'fix-spelling': {
       const initial = splitSyllable(item.word)?.initial;
