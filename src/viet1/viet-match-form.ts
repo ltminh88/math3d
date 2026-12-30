@@ -90,6 +90,8 @@ function matchItem(
 
 /** Stage 2, tier 1: join each word to its picture. */
 export function matchWordPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(stage)));
+  const pool = pictured(single(wordsUpTo(stage))).filter(
+    (entry) => !entry.picture?.startsWith('svg:'),
+  );
   return matchItem(rng, stage, tier, pool, (entry) => entry.word, 'matchWordPicture');
 }

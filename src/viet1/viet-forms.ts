@@ -11,8 +11,8 @@ import { CONFUSABLE_INITIALS, confusablesOf, soundsAlike } from './same-sound';
 import { joinSyllable, soundTriple } from './syllable';
 import { buildStep } from './viet-build-step';
 import { makeVietItem, type VietHints, type VietItem } from './viet-item';
-import { headOf, isNameOfPicture, pick, pickTarget, shuffled } from './viet-pick';
-import { type VietWord, wordsUpTo } from './words';
+import { headOf, isNameOfPicture, pick, pickMostlyFresh, pickTarget, shuffled } from './viet-pick';
+import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
 export const PICTURE_HINTS: VietHints = [hint('hintPicture'), hint('hintSpell')];
@@ -52,10 +52,11 @@ export const pictureOption = (word: VietWord, correct: boolean): ChoiceOption =>
 });
 
 export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(Math.min(stage, 3)))).filter(
+  const pool = pictured(single(wordsUpTo(stage))).filter(
     (word) => headOf(word.word)?.initial !== '',
   );
-  const target = pick(rng, pool);
+  const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+  const target = pickMostlyFresh(rng, pool, fresh);
   return makeVietItem(
     stage,
     tier,
@@ -69,10 +70,11 @@ export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
 }
 
 export function split(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = single(wordsUpTo(Math.min(stage, 3))).filter(
+  const pool = single(wordsUpTo(stage)).filter(
     (word) => !word.picture && headOf(word.word)?.initial !== '',
   );
-  const target = pick(rng, pool);
+  const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+  const target = pickMostlyFresh(rng, pool, fresh);
   return makeVietItem(
     stage,
     tier,

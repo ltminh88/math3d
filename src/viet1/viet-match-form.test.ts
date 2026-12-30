@@ -3,6 +3,7 @@
 // least two of the three words are near each other, so the child must read them.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
+import { matchWordPicture } from './viet-match-form';
 import { headOf } from './viet-pick';
 import { renderVietPrompt } from './viet-strings';
 import { items } from './viet-test-sweep';
@@ -61,6 +62,15 @@ describe('the matching question of stage 2', () => {
           if (other !== word)
             expect(names.has(other), `${other} also names ${picture}`).toBe(false);
       });
+    }
+  });
+
+  it('never deals a drawn svg: picture on the right', () => {
+    for (let seed = 0; seed < 500; seed++) {
+      const item = matchWordPicture(mulberry32(seed * 7 + 6), 6, 1);
+      const step = item.steps[0];
+      if (step?.kind !== 'match') continue;
+      for (const option of step.right) expect(renderVietPrompt(option.label)).not.toMatch(/^svg:/);
     }
   });
 

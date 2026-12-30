@@ -11,6 +11,13 @@ import type { VietWord } from './words-types';
 export const pick = <T>(rng: Rng, values: readonly T[]): T =>
   values[Math.floor(rng() * values.length)] as T;
 
+/** A target drawn mostly from the fresh subset when there is one: at least three quarters
+ * of a stage's questions ask its new sounds, the rest review earlier ones. */
+export function pickMostlyFresh<T>(rng: Rng, pool: readonly T[], fresh: readonly T[]): T {
+  if (fresh.length && rng() < 0.8) return pick(rng, fresh);
+  return pick(rng, pool);
+}
+
 export function shuffled<T>(rng: Rng, values: readonly T[]): T[] {
   const out = [...values];
   for (let at = out.length - 1; at > 0; at--) {
@@ -85,25 +92,21 @@ export function liesInside(one: string, other: string): boolean {
   );
 }
 
+const BESIDE_CACHE = new WeakMap<VietWord, WeakMap<VietWord, boolean>>();
+
 /** A word may stand as a wrong answer beside a target: near it, not another name of its
  * picture, nor the same picture under another word, nor read aloud the same as it, and
  * neither word nor any name of either picture lies whole inside the other. */
-const BESIDE_CACHE = new Map<string, boolean>();
-
 export function canStandBeside(target: VietWord, other: VietWord): boolean {
-  const key = [
-    target.word,
-    target.picture ?? '',
-    ...(target.alsoCalled ?? []),
-    '|',
-    other.word,
-    other.picture ?? '',
-    ...(other.alsoCalled ?? []),
-  ].join(' ');
-  const cached = BESIDE_CACHE.get(key);
+  let byOther = BESIDE_CACHE.get(target);
+  if (!byOther) {
+    byOther = new WeakMap();
+    BESIDE_CACHE.set(target, byOther);
+  }
+  const cached = byOther.get(other);
   if (cached !== undefined) return cached;
   const beside = besideUncached(target, other);
-  BESIDE_CACHE.set(key, beside);
+  byOther.set(other, beside);
   return beside;
 }
 

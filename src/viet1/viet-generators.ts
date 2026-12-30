@@ -6,6 +6,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { isBlockedSyllable } from './blocked-syllables';
 import { CONFUSABLE_TONES } from './same-sound';
 import { isSoundSyllable, joinSyllable, TONES } from './syllable';
+import { fillRhyme } from './viet-fill-rhyme';
 import { find, order, trueFalse } from './viet-find-forms';
 import {
   build,
@@ -20,6 +21,7 @@ import {
   wordOption,
 } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
+import { listenWord } from './viet-listen-word';
 import { matchWordPicture } from './viet-match-form';
 import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { fixSpelling } from './viet-spelling-form';
@@ -29,6 +31,10 @@ export type { VietItem, VietKind } from './viet-item';
 
 /** Stage 2 picture questions: at least half ask a word with a sound new to the stage. */
 function pictureTarget(rng: Rng, stage: number, targets: VietWord[], pool: VietWord[]): VietWord {
+  if (stage >= 5 && rng() < 0.8) {
+    const fresh = targets.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+    if (fresh.length) return pickTarget(rng, fresh, pool, 2);
+  }
   if (stage === 2 && rng() < 0.65) {
     const fresh = targets.filter((word) => (WORDS_BY_STAGE[2] ?? []).includes(word));
     if (fresh.length) return pickTarget(rng, fresh, pool, 2);
@@ -57,7 +63,7 @@ function pictureWord(rng: Rng, stage: number, tier: SkillTier): VietItem {
 }
 
 function pictureWordTone(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = single(wordsUpTo(Math.min(stage, 3)));
+  const pool = single(wordsUpTo(stage));
   const target = pictureTarget(rng, stage, pictured(pool), pool);
   const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
   const cleanTones = TONES.filter((tone) => {
@@ -141,6 +147,31 @@ function listenPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
 type Generator = (rng: Rng, stage: number, tier: SkillTier) => VietItem;
 
 function kindsFor(stage: number, tier: SkillTier, voice: boolean): Generator[] {
+  if (stage === 5) {
+    // The stage's own forms stand at least half the time; the rest review known ways.
+    const table = wordsUpTo(5);
+    if (tier === 1) {
+      const kinds: Generator[] = [pictureWord, wordPicture];
+      if (voice)
+        kinds.push(
+          (rng, s, t) => listenWord(rng, s, t, table),
+          (rng, s, t) => listenWord(rng, s, t, table),
+        );
+      return kinds;
+    }
+    if (tier === 2)
+      return [
+        (rng, s, t) => fillRhyme(rng, s, t, table),
+        (rng, s, t) => fillRhyme(rng, s, t, table),
+        build,
+      ];
+    return [
+      (rng, s, t) => fillRhyme(rng, s, t, table),
+      (rng, s, t) => fillRhyme(rng, s, t, table),
+      split,
+      (rng, s, t) => find(rng, s, t, 'find-rhyme'),
+    ];
+  }
   if (tier === 1) {
     if (stage === 4) return [wordPicture, trueFalse];
     const kinds = [pictureWord, wordPicture];

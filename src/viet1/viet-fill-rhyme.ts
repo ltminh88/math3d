@@ -8,10 +8,11 @@ import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
+import { STAGE_SOUNDS } from './stage-sounds';
 import { joinSyllable, soundTriple } from './syllable';
 import { choiceStep, pictured, single } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
-import { headOf, isNameOfPicture, pick, shuffled } from './viet-pick';
+import { headOf, isNameOfPicture, pickMostlyFresh, shuffled } from './viet-pick';
 import { nearRhymes } from './viet-rhyme-groups';
 import type { VietWord } from './words-types';
 
@@ -29,23 +30,40 @@ function wrongRhymesOf(stage: number, target: VietWord): string[] {
   });
 }
 
+const READY = new WeakMap<readonly VietWord[], Map<number, VietWord[]>>();
+
 export function fillRhyme(
   rng: Rng,
   stage: number,
   tier: SkillTier,
   table: readonly VietWord[],
 ): VietItem {
-  const targets = pictured(single(table)).filter((word) => headOf(word.word)?.initial !== '');
-  const ready = targets.filter((target) => {
-    const wrong = wrongRhymesOf(stage, target);
-    const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
-    return wrong.length >= 2 && wrong.some((rhyme) => nearRhymes(head.rhyme, rhyme));
-  });
-  const target = pick(rng, ready);
+  let byStage = READY.get(table);
+  if (!byStage) {
+    byStage = new Map();
+    READY.set(table, byStage);
+  }
+  let ready = byStage.get(stage);
+  if (!ready) {
+    const targets = pictured(single(table)).filter((word) => headOf(word.word)?.initial !== '');
+    ready = targets.filter((target) => {
+      const wrong = wrongRhymesOf(stage, target);
+      const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
+      return wrong.length >= 2 && wrong.some((rhyme) => nearRhymes(head.rhyme, rhyme));
+    });
+    byStage.set(stage, ready);
+  }
+  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+  const target = pickMostlyFresh(
+    rng,
+    ready,
+    ready.filter((word) => freshRhymes.has(headOf(word.word)?.rhyme ?? '')),
+  );
   const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
   const clean = wrongRhymesOf(stage, target);
   const near = clean.filter((rhyme) => nearRhymes(head.rhyme, rhyme));
-  const wrong: string[] = [pick(rng, near)];
+  // Both wrong rhymes stand near the right one when the stage has two such rhymes.
+  const wrong = shuffled(rng, near).slice(0, 2);
   for (const rhyme of shuffled(
     rng,
     clean.filter((one) => !wrong.includes(one)),

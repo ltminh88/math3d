@@ -6,9 +6,10 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { soundsAlike } from './same-sound';
+import { STAGE_SOUNDS } from './stage-sounds';
 import { choiceStep, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
-import { headOf, liesInside, pick, shuffled, soundAlike } from './viet-pick';
+import { headOf, liesInside, pickMostlyFresh, shuffled, soundAlike } from './viet-pick';
 import { rhymesReadAlike, vowelGroupOf } from './viet-rhyme-groups';
 import type { VietWord } from './words-types';
 
@@ -33,6 +34,8 @@ function besideByEar(target: VietWord, other: VietWord): boolean {
   return !(target.picture && other.picture === target.picture);
 }
 
+const READY = new WeakMap<readonly VietWord[], VietWord[]>();
+
 export function listenWord(
   rng: Rng,
   stage: number,
@@ -40,10 +43,17 @@ export function listenWord(
   table: readonly VietWord[],
 ): VietItem {
   const pool = single(table);
-  const ready = pool.filter(
-    (target) => pool.filter((other) => besideByEar(target, other)).length >= 2,
+  let ready = READY.get(table);
+  if (!ready) {
+    ready = pool.filter((target) => pool.filter((other) => besideByEar(target, other)).length >= 2);
+    READY.set(table, ready);
+  }
+  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+  const target = pickMostlyFresh(
+    rng,
+    ready,
+    ready.filter((word) => freshRhymes.has(headOf(word.word)?.rhyme ?? '')),
   );
-  const target = pick(rng, ready);
   const wrong: VietWord[] = [];
   for (const other of shuffled(
     rng,

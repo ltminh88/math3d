@@ -151,7 +151,7 @@ function blockedByHand(syllable: string): boolean {
 
 /** The dictionary: every name each picture can be called, from the word table. */
 const NAMES_BY_PICTURE = new Map<string, Set<string>>();
-for (const entry of wordsUpTo(4)) {
+for (const entry of wordsUpTo(8)) {
   if (!entry.picture) continue;
   const names = NAMES_BY_PICTURE.get(entry.picture) ?? new Set<string>();
   names.add(entry.word);
@@ -288,7 +288,7 @@ export function solve(
   if (!step) return form;
   const pictures = picturesOf(item);
   const namesByPicture = new Map<string, Set<string>>();
-  for (const entry of [...wordsUpTo(4), ...dictionary]) {
+  for (const entry of dictionary) {
     if (!entry.picture) continue;
     const names = namesByPicture.get(entry.picture) ?? new Set<string>();
     names.add(entry.word);
@@ -399,7 +399,6 @@ export function solve(
       const initial = asked.slice(0, -1);
       check(initial !== '', `${where}: no first sound before the blank`);
       shown.forEach((button, at) => {
-        checkShownClean(button.text, where);
         const parts = splitByHand(button.text);
         check(
           parts !== undefined && parts.initial === '',

@@ -76,11 +76,11 @@ export type ReasoningStep =
       readonly prompt: PromptRef;
       readonly tiles: readonly PromptRef[];
       readonly answer: readonly number[];
-      /** The cards lie in rows, one to be taken from each: first sound, rhyme, tone. `tiles` holds
-       * them one row after the other, `answer` the right card of each row. */
       /** The whole word or sentence the tiles make, for the tick line, written as in a
        * book: an ordering question settles on the sentence, not the cards with commas. */
       readonly solved?: PromptRef;
+      /** The cards lie in rows, one to be taken from each: first sound, rhyme, tone. `tiles` holds
+       * them one row after the other, `answer` the right card of each row. */
       readonly rows?: {
         readonly initials: readonly string[];
         readonly rhymes: readonly string[];
