@@ -73,10 +73,10 @@ export const STAGE18_SENTENCES: readonly NatureSentence[] = [
     'loằng quăng,oằn mình',
   ),
   t('sông|chảy|qua|làng quê', '', '', '', '', 'sông', 'sống,sồng'),
-  t('biển|có sóng|buổi chiều|mát', '', '', '', '', 'biển', 'tiền,kiến'),
+  t('biển|có sóng|buổi chiều|mát', '', '', '', '', 'biển', 'tiền,miệng'),
   t('cây khoẻ|cho bóng mát|ngoài sân|trưa', '', '', '', '', 'cây khoẻ', 'cây khoe,cây khoá'),
-  t('bé|đọc chuyện|về ong|ngoài vườn', '', '', '', '', 'chuyện', 'thuyền,tuyết'),
+  t('bé|đọc chuyện|về ong|ngoài vườn', '', '', '', '', 'đọc chuyện', 'đọc thuyền,đọc tuyết'),
   t('chó|ngoạm|xương|ngoài sân', '', '', '', '', 'ngoạm', 'ngoan,ngoài'),
   t('thuyền|trôi|trên sông|buổi sáng', '', '', '', '', 'trôi', 'trồi,trố'),
-  t('tuần này|trời|mưa nhiều|buổi chiều', '', '', '', '', 'tuần', 'tuân,tuấn'),
+  t('tuần này|trời|mưa nhiều|buổi chiều', '', '', '', '', 'tuần này', 'tuân này,tuấn này'),
 ];
