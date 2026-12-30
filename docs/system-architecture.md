@@ -116,8 +116,9 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   know by heart carry a name (`sum: '3+4'`): the device keeps them one by one in `FactStat.sums`
   (`src/learning/asked-sums.ts`, never in a save code), and `next-sum.ts` asks missed ones again,
   then new ones, then the one asked longest ago.
-- **Grade-1 Vietnamese** (`src/viet1/`, `src/levels/viet1/`): 24 stages in six blocks,
-  stages 1–12 open, the rest written on branches and not open yet; one level, `viet1`,
+- **Grade-1 Vietnamese** (`src/viet1/`, `src/levels/viet1/`): 24 stages in six blocks;
+  which stages are open is `VIET1_READY_STAGES` and which are written is
+  `VIET1_WRITTEN_STAGES` (`src/viet1/viet1-readiness.ts`); one level, `viet1`,
   entered from the third tab of the grade-1 child's page once a stage is listed in
   `VIET1_READY_STAGES`. See `docs/vietnamese-grade-1.md`.
 - **Reading aloud** (`src/ui/kit/question-voice.ts`, `question-speaker.ts`): grade-1 questions,

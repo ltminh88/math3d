@@ -1,9 +1,10 @@
 # Grade-1 Vietnamese
 
 The third subject on the grade-1 child's home page, beside English and maths.
-24 stages in six blocks of four; stages 1–12 are open today (blocks 1–3),
-stages 13–24 are written on branches and **not open yet** — every number below
-names the file it was read from, and a stage that is not on `main` says so.
+24 stages in six blocks of four. Which stages are open is
+`VIET1_READY_STAGES` and which are written is `VIET1_WRITTEN_STAGES`
+(`src/viet1/viet1-readiness.ts`) — every number below names the file it was
+read from.
 One run is 8 questions of one stage (`src/levels/viet1/viet1-scene.ts`, the
 grade-1 maths run planner with Vietnamese skills `viet1-stage<n>`).
 
@@ -13,10 +14,11 @@ grade-1 maths run planner with Vietnamese skills `viet1-stage<n>`).
   `stage-sounds.ts`, `learning-order.ts`), the word and sentence tables
   (`words-stage<n>.ts`, `sentences-stage<n>.ts`, gathered by `words.ts` and
   `sentences.ts`), one file per question form (`viet-*.ts`), the form tables
-  (`viet-kinds.ts`, `viet-kinds-9-12.ts`, and on branches `viet-kinds-13-16.ts`,
-  `viet-kinds-17-20.ts`, `viet-kinds-21-24.ts`), the strings
-  (`viet-strings.ts`, plus `viet-strings-17-20.ts` and `viet-strings-21-24.ts`
-  on branches), and `viet1-readiness.ts`, which lists the stages a child may
+  (`viet-kinds.ts`, `viet-kinds-9-12.ts`, `viet-kinds-13-16.ts`;
+  `viet-kinds-17-20.ts` and `viet-kinds-21-24.ts` arrive with their stages),
+  the strings (`viet-strings.ts`; `viet-strings-17-20.ts` and
+  `viet-strings-21-24.ts` arrive with their stages), and
+  `viet1-readiness.ts`, which lists the stages a child may
   play (`VIET1_READY_STAGES`) apart from the stages written so far
   (`VIET1_WRITTEN_STAGES`).
 - `src/levels/viet1/` — the level shell: `viet1-stages.ts` (the one table of
@@ -33,9 +35,9 @@ grade-1 maths run planner with Vietnamese skills `viet1-stage<n>`).
 
 ## The 24 stages and their forms, by tier
 
-Read from the `viet-kinds*.ts` tables. A form listed twice stands twice as
-often; the stage's own forms stand at least half the time and the rest is
-review. Listening forms stand only with a Vietnamese voice on the device.
+Read from the `viet-kinds*.ts` tables. A form listed twice (×2) is dealt
+about twice as often as a form listed once. Listening forms stand only when
+the game is in Vietnamese and the device has a Vietnamese voice.
 Tier is the child's Leitner step in the stage (boxes 1–2, 3–4, 5).
 
 | Stage | Tier 1 | Tier 2 | Tier 3 |
@@ -65,9 +67,9 @@ Tier is the child's Leitner step in the stage (boxes 1–2, 3–4, 5).
 | 23 | passage-picture, passage-ending ×2 | passage-events ×2, passage-ending | passage-events ×2, passage-ending |
 | 24 | review of the four groups below, same tier and voice | | |
 
-Stages 13–24 are **not open yet**: their form tables and content tables live
-on branches, and a form stands only while its stage has a table row it can
-deal. Stage 24 has no form of its own: it draws from four groups alike —
+Which of stages 13–24 are open is `VIET1_READY_STAGES`; which are written
+is `VIET1_WRITTEN_STAGES`. A form stands only while its stage has a table
+row it can deal. Stage 24 has no form of its own: it draws from four groups alike —
 stages 1–8, 9–12, 13–16 with 18 and 20, and 17, 19, 21–23 (`viet-review.ts`)
 — and only the skill becomes `viet1-stage24`.
 
@@ -99,11 +101,12 @@ alike with the right word anywhere. Every stage 12 sentence shares exactly
 one picture with another sentence, so the two wrong scenes can each share one
 picture with the right scene (`sentences-stage-9-12.test.ts`).
 
-**Later tables (not open yet)** follow the same shape: theme sentences and
-deed sentences of 13–16 (`theme-sentence.ts`), passages of 17 and 19
-(`passage.ts`), nature sentences of 18 (`nature-sentence.ts`), job places of
-20 (`job-place.ts`), long passages of 21–23 (`long-passage.ts`: three or
-four printed sentences, each part filled only where its questions need it).
+**Later tables** follow the same shape: theme sentences and deed sentences
+of 13–16 (`theme-sentence.ts`); the files of stages 17–24 arrive with their
+stages — passages of 17 and 19 (`passage.ts`), nature sentences of 18
+(`nature-sentence.ts`), job places of 20 (`job-place.ts`), long passages of
+21–23 (`long-passage.ts`: three or four printed sentences, each part filled
+only where its questions need it).
 `sentences.ts` gathers every table; an empty table means the stage deals
 only the forms that need no table, or nothing.
 
@@ -115,9 +118,14 @@ only the forms that need no table, or nothing.
   is the one answer every generator and test reads.
 - **Read alike** (`same-sound.ts`, `viet-rhyme-groups.ts`): first sounds and
   rhymes that sound the same somewhere in the country, or that a child easily
-  mixes up, are listed once; a wrong button never sounds like the right one,
-  and the two wrong scenes of a sentence question never read alike with the
-  right one.
+  mixes up, are listed once. In `picture-word`, `listen-word`, the `find-*`
+  forms, `fill-initial`, `fill-word`, `fix-sentence` and the passage forms a
+  wrong button never sounds like the right one. In `picture-word-tone`,
+  `fill-rhyme`, `fill-last`, `fix-final` and `fix-spelling` it may — and in
+  `proper-name` the buttons may differ only by the capital letter. That is
+  deliberate: in those forms the written letters are the question, and the
+  picture says which word it is. The two wrong scenes of a sentence question
+  never read alike with the right one.
 - **Never met** (`blocked-syllables.ts`): one list of syllables a child must
   never meet, checked on every word, card, button and distractor the
   generators can deal, including a rhyme card standing alone. The list is
@@ -128,8 +136,10 @@ only the forms that need no table, or nothing.
 The speaker reads the command alone — never the word the child must read and
 never the word buttons; a listening question reads its word or sentence
 after the command (`src/levels/viet1/viet1-aloud.ts`). First sounds are sent
-as they are taught, tone names by their names. Without a Vietnamese voice
-there is no loudspeaker button and no listening form stands.
+as they are taught, tone names by their names. Without a voice for the
+language of the game there is no loudspeaker button; a listening question
+stands only when the game is in Vietnamese and the device has a Vietnamese
+voice.
 Answering time grows by 1.5 s for each syllable the child must read
 (`MS_FOR_EACH_SYLLABLE = 1500`, `src/learning/viet1-reading-time.ts`): the
 word in letters, the syllables on word buttons and word cards, the sentence
@@ -143,10 +153,11 @@ the speaker reads it. Daily practice holds at most 5 Vietnamese items
 1. Write the content table and gather it in `sentences.ts` (or `words.ts`);
    the form tables already name the forms, and a form stands by itself once
    its table has a row it can deal.
-2. Add the stage to `VIET1_WRITTEN_STAGES` while it is being written, then to
-   `VIET1_READY_STAGES` in `src/viet1/viet1-readiness.ts` — whole blocks
-   only, from stage 1 on, never part of a block. Names, guides and block
-   titles live in `src/levels/viet1/viet1-stages.ts`; add the block there
+2. Add the stage to `VIET1_WRITTEN_STAGES` in
+   `src/viet1/viet1-readiness.ts` once its content table and its cards are
+   done; add the whole block to `VIET1_READY_STAGES` once that block has been
+   approved — whole blocks only, from stage 1 on, never part of a block.
+   Names, guides and block titles live in `src/levels/viet1/viet1-stages.ts`; add the block there
    before its stages can stand on the page.
 3. The ready-stages test must stay green without being edited for the new
    block: it checks properties, not a list.
