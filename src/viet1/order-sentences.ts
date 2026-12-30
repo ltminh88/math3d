@@ -2,7 +2,9 @@
 // word a card (a two-syllable word stands on one card), every syllable learned by stage 4,
 // and the two settled pictures beside them — who, and what. Only one order makes sense:
 // swapping any two cards makes nonsense, so there is no "A and B" and no two people or
-// animals around "có" or "chờ". Lower case, no full stop.
+// animals around "có" or "chờ". For later stages too: no adjective standing last (it can
+// move before the verb and still make a sentence), and no "chỉ" with an animal (the two
+// ends swap into a sentence too). Lower case, no full stop.
 
 export interface OrderSentence {
   /** The cards in their right order. */
@@ -43,8 +45,6 @@ export const ORDER_SENTENCES: readonly OrderSentence[] = [
   s('mẹ|mua|quả|bí', '👩', '🎃'),
   s('cô|mở|cửa sổ', '👩‍🏫', '🪟'),
   s('bé|mở|cửa', '👶', '🚪'),
-  s('mẹ|mua|cá|to', '👩', '🐟'),
-  s('bé|vẽ|nhà|nhỏ', '👶', '🏠'),
   s('bố|sửa|ghế gỗ', '👨', '🪑🪵'),
   s('bà|pha|cà phê', '👵', '☕'),
   s('cô|giữ|chìa', '👩‍🏫', '🔑'),
@@ -62,8 +62,8 @@ export const ORDER_SENTENCES: readonly OrderSentence[] = [
   s('bà|mua|ngô', '👵', '🌽'),
   s('bố|mua|gà', '👨', '🐔'),
   s('mẹ|mua|nho', '👩', '🍇'),
-  s('bé|chỉ|khỉ', '👶', '🐵'),
-  s('cô|chỉ|hổ', '👩‍🏫', '🐯'),
+  s('bé|vẽ|khỉ', '👶', '🐵'),
+  s('cô|vẽ|hổ', '👩‍🏫', '🐯'),
   s('bà|giữ|ô', '👵', '☂️'),
   s('bố|rửa|xe', '👨', '🚗'),
 ];

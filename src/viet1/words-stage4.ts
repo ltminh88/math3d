@@ -13,7 +13,7 @@ const w = (word: string, phrase: string, picture = '', alsoCalled = ''): VietWor
 
 export const STAGE4_WORDS: readonly VietWord[] = [
   w('lá khô', 'lá khô rơi', '🍂', 'lá'),
-  w('cà chua', 'cà chua đỏ', '🍅', 'cà'),
+  w('cà chua', 'cà chua đỏ', '🍅', 'cà quả'),
   w('cửa sổ', 'cửa sổ sáng', '🪟', 'cửa'),
   w('cà phê', 'cà phê thơm', '☕', 'cà'),
   w('ba lô', 'ba lô đi học', '🎒', 'ba'),
@@ -21,7 +21,7 @@ export const STAGE4_WORDS: readonly VietWord[] = [
   w('sư tử', 'sư tử gầm', '🦁'),
   w('hà mã', 'hà mã dưới nước', '🦛'),
   w('ô tô', 'ô tô chạy', '🚙', 'xe'),
-  w('ca sĩ', 'ca sĩ hát', '🧑‍🎤'),
+  w('ca sĩ', 'ca sĩ hát', '🧑‍🎤', 'cô'),
   w('đi bộ', 'đi bộ đến trường', '🚶', 'đi'),
   w('vỏ sò', 'vỏ sò trắng', '🐚', 'sò'),
   w('chú hề', 'chú hề cười', '🤡', 'hề chú'),
@@ -31,8 +31,8 @@ export const STAGE4_WORDS: readonly VietWord[] = [
   w('sữa chua', 'sữa chua mát', '', 'sữa'),
   w('hồ cá', 'hồ cá trong', '🏞️🐟', 'hồ cá'),
   w('cửa nhà', 'cửa nhà mở', '🚪🏠', 'cửa nhà'),
-  w('bố mẹ', 'bố mẹ đi làm', '👨👩', 'bố mẹ'),
-  w('mẹ bé', 'mẹ bé nấu cơm', '👩👶', 'mẹ bé'),
+  w('bố mẹ', 'bố mẹ đi làm', '👨👩', 'bố mẹ ba má'),
+  w('mẹ bé', 'mẹ bé nấu cơm', '👩👶', 'mẹ bé má mợ trẻ'),
   w('chị bé', 'chị bé học bài', '👧👶', 'chị bé'),
   w('phở bò', 'phở bò nóng', '🍲🐄', 'phở bò'),
   w('phở gà', 'phở gà nóng', '🍲🐔', 'phở gà'),

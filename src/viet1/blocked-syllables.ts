@@ -6,7 +6,9 @@
 // syllable they show and every joining of the cards in one question. A syllable that sounds
 // like a blocked one somewhere in the country is blocked too: hỏi and ngã are one tone in
 // the south, and v, d, gi, r (likewise ch/tr, s/x, c/k, g/gh, ng/ngh) are one first sound
-// somewhere. l and n are left apart on purpose: joining them would ban an everyday word.
+// somewhere, and the rhymes y and i are read the same, so a card y joins to a syllable
+// that sounds like a blocked one with i. l and n are left apart on purpose: joining them
+// would ban an everyday word.
 import { sameSoundGroup } from './same-sound';
 import { joinSyllable, splitSyllable, type Tone } from './syllable';
 
@@ -100,8 +102,11 @@ export function isBlockedSyllable(syllable: string): boolean {
       const initials = group && !group.includes('l') ? group : [split.initial];
       const tones: Tone[] =
         split.tone === 'hoi' || split.tone === 'nga' ? ['hoi', 'nga'] : [split.tone];
+      const rhymes = split.rhyme === 'y' || split.rhyme === 'i' ? ['y', 'i'] : [split.rhyme];
       blocked = initials.some((initial) =>
-        tones.some((tone) => BLOCKED_SYLLABLES.has(joinSyllable(initial, split.rhyme, tone))),
+        tones.some((tone) =>
+          rhymes.some((rhyme) => BLOCKED_SYLLABLES.has(joinSyllable(initial, rhyme, tone))),
+        ),
       );
     }
   }

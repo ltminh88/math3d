@@ -60,4 +60,15 @@ describe('the ordering sentences of stage 4', () => {
         `| ${sentence.cards.join(' ')} | ${sentence.pictures[0]} | ${sentence.pictures[1]} |`,
       );
   });
+
+  it('47 sentences: no adjective last, no chỉ with an animal (reviewed table)', () => {
+    expect(ORDER_SENTENCES).toHaveLength(47);
+    const sentences = ORDER_SENTENCES.map((sentence) => sentence.cards.join(' '));
+    expect(sentences).not.toContain('mẹ mua cá to');
+    expect(sentences).not.toContain('bé vẽ nhà nhỏ');
+    expect(sentences).not.toContain('bé chỉ khỉ');
+    expect(sentences).not.toContain('cô chỉ hổ');
+    expect(sentences).toContain('bé vẽ khỉ');
+    expect(sentences).toContain('cô vẽ hổ');
+  });
 });

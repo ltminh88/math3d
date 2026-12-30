@@ -13,15 +13,15 @@ const w = (word: string, phrase: string, picture = '', alsoCalled = ''): VietWor
 
 export const STAGE1_WORDS: readonly VietWord[] = [
   w('cá', 'con cá bơi', '🐟'),
-  w('bé', 'bé đi học', '👶'),
+  w('bé', 'bé đi học', '👶', 'trẻ'),
   w('khỉ', 'khỉ leo cây', '🐵'),
   w('chó', 'chó sủa', '🐶'),
   w('dê', 'dê ăn cỏ', '🐐'),
   w('lá', 'lá cây xanh', '🍃'),
-  w('bà', 'bà kể chuyện', '👵', 'mẹ má cô chị'),
+  w('bà', 'bà kể chuyện', '👵', 'mẹ má cô chị già'),
   w('bố', 'bố đi làm', '👨', 'ba chú'),
   w('bò', 'bò ăn cỏ', '🐄'),
-  w('cà', 'quả cà tím', '🍆'),
+  w('cà', 'quả cà tím', '🍆', 'quả'),
   w('cờ', 'lá cờ đỏ', '🚩', 'lá cờ'),
   w('đá', 'cục đá to', '🪨'),
   w('hồ', 'hồ nước trong', '🏞️'),
