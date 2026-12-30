@@ -23,6 +23,7 @@
 @import "./daily-practice-math-low-phones.css";
 @import "./practice-dialog-grade1-maths.css";
 @import "./practice-dialog-viet1.css";
+@import "./practice-dialog-viet1-sentences.css";
 
 /* Daily practice (phase 11): the HUD button in the top bar next to the quest card, and the
    dialog panel's own pieces (the quiz dialog and the step kit bring their own styles). */
