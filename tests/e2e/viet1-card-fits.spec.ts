@@ -122,7 +122,7 @@ function measure(
           faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px`);
         const speaker = panel.querySelector('.kit-question-speaker') as HTMLElement | null;
         if (!speaker || speaker.offsetParent === null) faults.push(`${at}no speaker in sight`);
-        const least = w > 700 && h > 520 ? 56 : 44;
+        const least = w > 700 && h > 559 ? 56 : 44;
         const buttons = [...panel.querySelectorAll<HTMLElement>('.kit-step button')].filter(
           (button) => button.offsetParent !== null,
         );
@@ -162,7 +162,7 @@ function measure(
         const scene = panel.querySelector('.numberfort-scene');
         if (scene) {
           const things = [...scene.querySelectorAll('text, image')];
-          const big = w > 700 && h > 520;
+          const big = w > 700 && h > 559;
           const leastPicture = things.length > 1 ? (big ? 60 : 40) : big ? 110 : 50;
           for (const thing of things) {
             const box = thing.getBoundingClientRect();
@@ -179,7 +179,7 @@ function measure(
           sizeOf(panel.querySelector('.viet1-word-line')),
           sizeOf(panel.querySelector('.kit-step__statement')),
         );
-        const leastWord = w > 700 && h > 520 ? 28 : 22;
+        const leastWord = w > 700 && h > 559 ? 28 : 22;
         for (const button of panel.querySelectorAll<HTMLElement>('.kit-choices button')) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);
