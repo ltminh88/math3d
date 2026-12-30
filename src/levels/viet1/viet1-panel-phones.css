@@ -106,9 +106,12 @@
     & :is(.kit-order, .kit-order__bank) {
       gap: 8px;
     }
-    /* A passage has no picture and never stands in its place: viet1-passage.css
-       gives it the whole width. */
-    &:not(:has(> .numberfort-scene > svg)):not(:has([data-kind^="passage-"])) {
+    /* Choosing a passage's picture and ordering its events stand over the
+       whole width (viet1-passage.css); other passages stand where the
+       picture would, beside their answers. */
+    &:not(:has(> .numberfort-scene > svg)):not(
+        :has(:is([data-kind="passage-picture"], [data-kind="passage-events"]))
+      ) {
       --g1-question: picture;
     }
     &:has(.viet1-build) {

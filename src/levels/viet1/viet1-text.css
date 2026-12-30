@@ -8,24 +8,16 @@
   --viet-text-button: 26px;
   --viet-prompt: 24px;
 
-  & :is(.viet1-word-line, .kit-step__statement, .viet1-passage) {
+  & :is(.viet1-word-line, .kit-step__statement) {
     font-size: var(--viet-text);
     line-height: 1.35;
     text-align: left;
     text-wrap: balance;
     white-space: normal;
   }
-  & .viet1-passage {
-    display: block;
-    line-height: 1.4;
-  }
-  & :is(.kit-step-card__story, .kit-step__prompt, .viet1-question) {
+  & :is(.kit-step-card__story, .kit-step__prompt) {
     font-size: var(--viet-prompt);
     line-height: 1.3;
-  }
-  & .viet1-question {
-    display: block;
-    text-align: left;
   }
   /* Three sentence buttons, each on a row of its own, read from the left. */
   &
@@ -33,7 +25,10 @@
       [data-kind="picture-sentence"],
       [data-kind="right-deed"],
       [data-kind="passage-idea"],
-      [data-kind="passage-question"]
+      [data-kind="passage-question"],
+      [data-kind="passage-pair"],
+      [data-kind="passage-about"],
+      [data-kind="passage-ending"]
     )
     .kit-choices {
     grid-auto-flow: row;
@@ -106,10 +101,8 @@
       :is(
           [data-kind="picture-sentence"],
           [data-kind="right-deed"],
-          [data-kind="passage-idea"],
           [data-kind="sentence-true-false"],
-          [data-kind="deed-true-false"],
-          [data-kind="passage-true-false"]
+          [data-kind="deed-true-false"]
         )
     ) {
     grid-template:
