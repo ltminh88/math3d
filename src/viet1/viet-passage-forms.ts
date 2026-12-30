@@ -7,7 +7,8 @@ import type { Passage } from './passage';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietHints, type VietItem } from './viet-item';
 import { pick, shuffled } from './viet-pick';
-import { canDealWrongScenes, type SceneSentence, wrongSentences } from './viet-sentence-pick';
+import type { SceneSentence } from './viet-sentence-pick';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const hint = (key: string): PromptRef => ({ key });
 export const passageText = (passage: Passage): string => passage.sentences.join(' ');

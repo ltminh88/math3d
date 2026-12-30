@@ -9,14 +9,13 @@ import { makeVietItem, type VietItem } from './viet-item';
 import { pairOption } from './viet-listen-sentence';
 import {
   type AnySentence,
-  canDealWrongScenes,
   pickSentence,
   printedSentence,
   type SceneSentence,
   sentenceText,
   sentenceWith,
-  wrongSentences,
 } from './viet-sentence-pick';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const hint = (key: string): PromptRef => ({ key });
 
