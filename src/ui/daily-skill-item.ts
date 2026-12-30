@@ -2,8 +2,6 @@
 // same step/hint flow as the levels (ReasoningRoundFlow), so steps and hints behave exactly
 // as the child knows them. A solved item pays +5 coins, no XP; a revealed one pays nothing.
 
-import { isGrade1Skill } from '../grade1/grade1-item-for-skill';
-import { questionAloud, stepAloud } from '../grade1/question-aloud';
 import { dailyRewardPopText } from '../learning/scoring';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { ReasoningRoundFlow } from '../levels/shared/reasoning-round-flow';
@@ -15,6 +13,7 @@ import {
   plainWrongSentence,
   wrongAnswerFeedback,
 } from '../levels/shared/wrong-answer-feedback';
+import { putWordOnItsOwnLine } from '../levels/viet1/viet1-word-line';
 import { wordsForSkill } from '../practice/words-for-skill';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
@@ -25,11 +24,11 @@ import '../styles/picture-labels-scenes.css';
 import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { mountItemPicture } from './daily-item-picture';
 import { td } from './daily-practice-strings';
+import { dailyItemSpoken, dailyStepAloud, mountDailySpeaker } from './daily-skill-voice';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { announce } from './kit/aria-announcer';
 import { setExpressionText } from './kit/expression-spans';
-import { mountQuestionSpeaker } from './kit/question-speaker';
 import { createStepCard } from './kit/step-card';
 
 export { skillItemHtml } from './daily-skill-item-html';
@@ -71,7 +70,7 @@ export function mountSkillItem(
     feedbackEl.className = `feedback ${tone}`.trim();
     announce(text);
     if (!speaker) return;
-    const asked = nextStep === undefined ? '' : stepAloud(plan.item, nextStep);
+    const asked = nextStep === undefined ? '' : dailyStepAloud(plan.skillId, plan.item, nextStep);
     speaker.say(tone === 'success' ? asked : `${text} ${asked}`);
   };
 
@@ -157,15 +156,19 @@ export function mountSkillItem(
     signal,
   });
   stepsHost.append(card.element);
-  const forGrade1 = isGrade1Skill(plan.skillId);
-  if (forGrade1) stepsHost.classList.add('daily-steps--grade1');
-  const speaker = forGrade1
-    ? mountQuestionSpeaker(card.element, {
-        question: () => questionAloud(plan.item, card.currentStep()),
-        signal,
-      })
-    : null;
+  const spoken = dailyItemSpoken(plan.skillId);
+  if (spoken) stepsHost.classList.add('daily-steps--grade1');
+  const vietnamese = plan.skillId.startsWith('viet1-');
+  if (vietnamese) stepsHost.classList.add('daily-steps--viet1');
+  const speaker = mountDailySpeaker(
+    plan.skillId,
+    plan.item,
+    card.element,
+    () => card.currentStep(),
+    signal,
+  );
   const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
+  if (vietnamese) putWordOnItsOwnLine(card.element);
   if (story) picture.caption(story);
 
   const hint = () => {
@@ -186,7 +189,7 @@ export function mountSkillItem(
     cb.onNext();
   });
   leaveButton.addEventListener('click', () => cb.onLeave());
-  announce(`${forGrade1 ? '' : trr('badge')} ${story?.textContent ?? ''}`.trim());
+  announce(`${spoken ? '' : trr('badge')} ${story?.textContent ?? ''}`.trim());
   return {
     destroy: () => {
       speaker?.stop();

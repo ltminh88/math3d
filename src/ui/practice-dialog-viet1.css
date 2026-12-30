@@ -1,0 +1,193 @@
+/* A Vietnamese question in the practice box: the word to read is the largest text and
+   stands on its own line, word buttons and cards are big enough for small fingers, and
+   the nine build cards, the syllable being built and the done button stand together
+   without scrolling. Sizes follow the play screen: word to read at least 40px on a
+   tablet and 30px on a phone, word buttons at least 28/22px, buttons and cards at
+   least 56/44px tall and 8px apart. */
+#dialog-content#dialog-content:has(> .daily-steps--viet1) {
+  --v1-word: 30px;
+  --v1-button-text: 22px;
+  --v1-button: 44px;
+  --v1-picture: 40px;
+  --v1-gap: 8px;
+
+  & :is(.viet1-word-line, .kit-step__statement) {
+    font-size: var(--v1-word);
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+  & .viet1-word-line {
+    display: block;
+  }
+  & .kit-step__answer {
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & :is(.kit-choices, .kit-verdict, .kit-order, .kit-order__bank),
+  & :is(.kit-match, .kit-match__columns, .kit-match__column) {
+    gap: var(--v1-gap);
+  }
+  & :is(.kit-choices, .kit-verdict) button {
+    min-height: var(--v1-button);
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & :is(.kit-order__slot, .kit-order__tile, .kit-order__done, .kit-match button) {
+    min-height: var(--v1-button);
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+
+  /* The word is never broken, so the column it stands in is at least as wide as the word:
+     otherwise a long one ("chong chóng") lies over the first answer. */
+  & .kit-step-card:has(.viet1-word-line) {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 1.5fr);
+  }
+
+  /* Words to join to pictures: both columns in rows of one height. A picture is drawn inside a
+     taller line of its own font, which must not make the box scroll. */
+  & .kit-match__column {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+  & .kit-match :is(.kit-match__left, .kit-match__right) {
+    height: auto;
+    padding: 2px 14px;
+    text-align: center;
+  }
+  & .kit-match .kit-match__left {
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  & .kit-match .kit-match__right {
+    overflow: hidden;
+    font-size: var(--v1-picture);
+    line-height: 1.1;
+  }
+
+  /* The syllable as it grows and Done side by side, under them three rows of three cards. The
+     card's own sheet turns the rows into columns on a low screen: here they stay rows. */
+  & .viet1-build {
+    display: grid;
+    grid-template: "shown check" auto "bank bank" auto / minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: var(--v1-gap);
+    padding: 0;
+  }
+  & .viet1-build-shown {
+    grid-area: shown;
+    min-height: 0;
+    font-size: var(--v1-word);
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  & .viet1-build-check {
+    grid-area: check;
+    min-width: 104px;
+  }
+  & .viet1-build > .kit-order__bank {
+    grid-area: bank;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .viet1-build-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--v1-gap);
+  }
+  & .viet1-build-card {
+    min-width: 0;
+    padding: 2px;
+    line-height: 1.2;
+  }
+  & .viet1-tone-mark {
+    width: fit-content;
+    min-width: 28px;
+    min-height: 22px;
+    margin: 0 auto;
+  }
+  & .viet1-tone-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+  & .viet1-tone-name {
+    font-size: 12px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+
+/* Tablets and computers. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    --v1-word: 40px;
+    --v1-button-text: 28px;
+    --v1-button: 56px;
+    --v1-picture: 56px;
+
+    & .viet1-tone-mark {
+      min-width: 42px;
+      min-height: 32px;
+    }
+    & .viet1-tone-mark svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+
+/* Phones held sideways. */
+@media (max-height: 520px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    & .viet1-build {
+      --v1-gap: 6px;
+    }
+    /* The question and its loudspeaker stand beside the board, so they stay after a wrong answer. */
+    & .kit-step-card:has(.kit-match) {
+      display: grid;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    & .kit-step-card:is(:has(.viet1-word-line), :has(.kit-match)) {
+      grid-template-columns: minmax(min-content, 2fr) minmax(0, 5fr);
+    }
+    & .kit-step-card:has(.kit-match) .kit-step-card__story {
+      display: block;
+      padding-right: 0;
+      font-size: 16px;
+    }
+    & .kit-match .kit-match__right {
+      line-height: 1;
+    }
+    & > .daily-footer button {
+      min-height: 45px;
+      padding-block: 6px;
+    }
+  }
+  /* Beside a picture the answers leave room under them: the hint opens there, so the picture and
+     the words keep their height. Cards to put in order or to build from need the whole column: then
+     it opens under the words. */
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has(.daily-scene > .dialog-scene) {
+    & > .daily-scene {
+      grid-row: 3 / 5;
+    }
+    & > .daily-hint-area {
+      grid-column: 2;
+      grid-row: 4;
+    }
+    &:has(.kit-order__bank) > .daily-scene {
+      grid-row: 3;
+    }
+    &:has(.kit-order__bank) > .daily-steps {
+      grid-row: 3 / 5;
+    }
+    &:has(.kit-order__bank) > .daily-hint-area {
+      grid-column: 1;
+    }
+  }
+}

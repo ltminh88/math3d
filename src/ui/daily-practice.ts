@@ -7,7 +7,7 @@
 import { anyGrade1StageReady, grade1StageReady } from '../grade1/grade1-readiness';
 import { type ContentAccess, contentAccessFor } from '../learning/content-access';
 import { dayNumber } from '../learning/daily-intervals';
-import { isGrade1MathsKey } from '../learning/daily-key-access';
+import { isGrade1MathsKey, isVietKey } from '../learning/daily-key-access';
 import {
   DAILY_UNLOCK_LEVEL,
   dailySeed,
@@ -21,8 +21,10 @@ import { lastRunItems } from '../learning/last-run-items';
 import type { FactStat } from '../learning/learning-types';
 import { DAILY_PLAY_KEY } from '../learning/replay-pay';
 import { runStartSeeds } from '../learning/run-start-seed';
+import { VIET1_LEVEL, viet1Allowed } from '../learning/viet1-access';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { DailyRunCommit, GameStore } from '../store/game-store-api';
+import { anyVietStageReady } from '../viet1/viet1-readiness';
 import { activeLearner } from './active-learner';
 import { finishScreenHtml } from './daily-finish-screen';
 import { td } from './daily-practice-strings';
@@ -86,8 +88,10 @@ export function openDailyPractice(): void {
   const access = contentAccessFor(learner);
   // A child without the big map's math opens it with English or with grade-1 maths.
   const grade1Maths = grade1MathsAllowed(learner) && anyGrade1StageReady();
+  const viet1 = viet1Allowed(learner) && anyVietStageReady();
   const openers = access.math ? [DAILY_UNLOCK_LEVEL] : ['island'];
   if (grade1Maths) openers.push(GRADE1_MATHS_LEVEL);
+  if (viet1) openers.push(VIET1_LEVEL);
   if (!openers.some((level) => dailyUnlocked(snapshot.levelProgress, level))) {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
@@ -107,13 +111,14 @@ export function openDailyPractice(): void {
     lookUnlocked: gameState.progress.questComplete,
     access,
     grade1Maths,
+    viet1,
   });
   if (keys.length === 0) {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');
     return;
   }
   // An iPad lets a page speak only after a tap that it was asked to speak in: this one.
-  if (keys.some(isGrade1MathsKey)) unlockQuestionVoice();
+  if (keys.some(isGrade1MathsKey) || keys.some(isVietKey)) unlockQuestionVoice();
   // The set stays the day's set; the items re-draw on each start of the day, so a set
   // left before an answer (nothing committed) never shows the same item again.
   const itemSeed = runStartSeeds.seedFor(`${snapshot.profile.id}:daily:${today}`, seed);
