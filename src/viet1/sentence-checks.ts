@@ -4,6 +4,7 @@
 // like the right word in any region.
 import { sameSoundGroup } from './same-sound';
 import { splitSyllable } from './syllable';
+import { rhymesReadAlike } from './viet-rhyme-groups';
 import { STAGE1_WORDS, STAGE2_WORDS, STAGE3_WORDS, STAGE4_WORDS } from './words';
 import { STAGE5_WORDS } from './words-stage5';
 import { STAGE6_WORDS } from './words-stage6';
@@ -45,8 +46,9 @@ for (const word of TABLE_WORDS) {
 
 /**
  * Whether two words are read the same somewhere in the country: first sounds
- * one sound in a region (l and n stay apart, as in the blocked table), the
- * rhymes i and y read the same, and hỏi and ngã are one tone in the south.
+ * one sound in a region (l and n stay apart, as in the blocked table), rhymes
+ * read the same in a region (`rhymesReadAlike`, i and y among them), and hỏi
+ * and ngã are one tone in the south.
  */
 export const readsAlike = (a: string, b: string): boolean => {
   const left = a.split(' ');
@@ -61,7 +63,7 @@ export const readsAlike = (a: string, b: string): boolean => {
       (![one.initial, two.initial].includes('l') &&
         ![one.initial, two.initial].includes('n') &&
         (sameSoundGroup(one.initial)?.includes(two.initial) ?? false));
-    const rhyme = one.rhyme === two.rhyme || [one.rhyme, two.rhyme].sort().join() === 'i,y';
+    const rhyme = one.rhyme === two.rhyme || rhymesReadAlike(one.rhyme, two.rhyme);
     const tone = one.tone === two.tone || [one.tone, two.tone].sort().join() === 'hoi,nga';
     return initial && rhyme && tone;
   });

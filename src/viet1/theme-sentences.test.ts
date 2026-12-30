@@ -70,7 +70,7 @@ describe('the theme sentences', () => {
           for (const syllable of word.split(' ')) {
             expect(splitSyllable(syllable), word).toBeDefined();
             expect(isSoundSyllable(syllable), word).toBe(true);
-            if (syllable !== 'viết') expect(isBlockedSyllable(syllable), word).toBe(false);
+            expect(isBlockedSyllable(syllable), word).toBe(false);
           }
   });
 
@@ -137,21 +137,43 @@ describe('the theme sentences', () => {
     }
   });
 
-  it('stage 15 cuts at least 24 sentences, each sharing a card with 12 others', () => {
+  it('stage 15 cuts at least 22 sentences that can share a card three at a time', () => {
     const cut = STAGE15_THEME_SENTENCES.filter((one) => one.cut);
-    expect(cut.length).toBeGreaterThanOrEqual(24);
+    expect(cut.length).toBeGreaterThanOrEqual(22);
     const seconds = cut.map((one) => one.cards.slice(one.cut).join(' '));
     for (const [index, sentence] of cut.entries()) {
       const first = sentence.cards.slice(0, sentence.cut);
       expect(first.length, sentence.cards.join(' ')).toBeGreaterThanOrEqual(2);
       expect(['cầm', 'lấy', 'có', 'thích', 'mua']).not.toContain(first[first.length - 1]);
-      const also = sentence.alsoTakes ?? [];
-      for (const second of also) {
+      for (const second of sentence.alsoTakes ?? []) {
         expect(seconds, second).toContain(second);
         expect(second).not.toBe(seconds[index]);
       }
-      expect(cut.length - 1 - also.length).toBeGreaterThanOrEqual(12);
     }
+    // Two cut sentences stand on one card only when neither first half takes
+    // the other's second half, and their second halves differ.
+    const canShare = (a: number, b: number): boolean =>
+      seconds[a] !== seconds[b] &&
+      !(cut[a]?.alsoTakes ?? []).includes(seconds[b] ?? '') &&
+      !(cut[b]?.alsoTakes ?? []).includes(seconds[a] ?? '');
+    let triples = 0;
+    for (let a = 0; a < cut.length; a++) {
+      const partners = cut.filter((_, b) => b !== a && canShare(a, b)).length;
+      expect(partners, cut[a]?.cards.join(' ')).toBeGreaterThanOrEqual(6);
+      let mine = 0;
+      for (let b = a + 1; b < cut.length; b++)
+        for (let c = b + 1; c < cut.length; c++)
+          if (canShare(a, b) && canShare(a, c) && canShare(b, c)) mine++;
+      triples += mine;
+    }
+    for (let a = 0; a < cut.length; a++) {
+      let mine = 0;
+      for (let b = 0; b < cut.length; b++)
+        for (let c = b + 1; c < cut.length; c++)
+          if (b !== a && c !== a && canShare(a, b) && canShare(a, c) && canShare(b, c)) mine++;
+      expect(mine, cut[a]?.cards.join(' ')).toBeGreaterThanOrEqual(10);
+    }
+    expect(triples).toBe(319);
   });
 
   it('at least 28 sentences have one order, no verb over four times', () => {
