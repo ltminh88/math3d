@@ -6,11 +6,11 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
     sentences: [
       'Hà thả cá nhỏ xuống ao.',
       'Cá bơi quanh lá sen xanh.',
-      'Hà rải ít mồi xuống nước.',
+      'Hà thả ít mồi xuống nước.',
       'Cá đớp mồi, vẫy đuôi vui.',
     ],
-    events: ['thả cá nhỏ', 'bơi quanh lá', 'rải ít mồi', 'cá đớp mồi'],
-    endings: ['Ao sen vẫn chưa có cá nhỏ.', 'Hà chưa thả cá xuống ao.'],
+    events: ['thả cá nhỏ', 'cá quanh lá sen', 'thả ít mồi', 'cá đớp mồi'],
+    endings: ['Hà chưa thả cá xuống ao.', 'Vịt đớp mồi, vẫy đuôi vui.'],
   },
   {
     sentences: [
@@ -19,8 +19,8 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Kén nứt, bướm chui ra ngoài.',
       'Bướm xoè cánh bay lên cao.',
     ],
-    events: ['ăn lá cây', 'trong kén trắng', 'bướm chui ra', 'xoè cánh bay'],
-    endings: ['Sâu vẫn ăn lá cây xanh mãi.', 'Kén trắng vẫn kín, chưa nứt ra.'],
+    events: ['sâu ăn lá', 'nằm trong kén', 'bướm chui ra', 'bướm bay lên'],
+    endings: ['Kén trắng đóng kín mãi.', 'Ong xoè cánh bay lên cao.'],
   },
   {
     sentences: [
@@ -29,18 +29,18 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Ong bay về tổ trên cây.',
       'Tổ ong đầy mật vàng thơm.',
     ],
-    events: ['bay tới khóm', 'hút mật trong', 'bay về tổ', 'đầy mật vàng'],
-    endings: ['Khóm hoa cúc vẫn chưa có ong.', 'Ong vẫn ở mãi trong tổ.'],
+    events: ['bay tới hoa cúc', 'ong hút mật', 'ong bay về tổ', 'tổ đầy mật'],
+    endings: ['Ong chưa hút mật hoa nào.', 'Tổ chim đầy mật vàng thơm.'],
   },
   {
     sentences: [
       'Ếch ngồi yên bên bờ ao.',
       'Muỗi bay qua trước mặt ếch.',
-      'Ếch phóng lưỡi bắt muỗi nhanh.',
+      'Ếch phóng lưỡi, bắt được muỗi.',
       'Ếch nhảy xuống ao bơi mát.',
     ],
-    events: ['ngồi yên bên', 'muỗi bay qua', 'phóng lưỡi bắt', 'nhảy xuống ao'],
-    endings: ['Bờ ao vẫn trống, không có ếch.', 'Ếch vẫn bơi mãi giữa ao sâu.'],
+    events: ['ếch ngồi yên', 'muỗi bay qua', 'ếch bắt muỗi', 'nhảy xuống ao'],
+    endings: ['Ếch chưa bắt được muỗi nào.', 'Rùa nhảy xuống ao bơi mát.'],
   },
   {
     sentences: [
@@ -50,7 +50,7 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Rùa con nở, đi ra biển.',
     ],
     events: ['lên bãi cát', 'đẻ trứng trắng', 'rùa lấp cát', 'rùa con nở'],
-    endings: ['Bãi cát vẫn trống, không có trứng.', 'Rùa vẫn bơi mãi ngoài biển xa.'],
+    endings: ['Bãi cát trống trơn cả đêm.', 'Gà con nở, đi ra biển.'],
   },
   {
     sentences: [
@@ -59,8 +59,8 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Buồng chuối non hiện dần lên.',
       'Chuối chín vàng, ông hái xuống.',
     ],
-    events: ['trồng chuối', 'lá xanh to', 'buồng chuối non', 'chuối chín vàng'],
-    endings: ['Sau nhà vẫn chưa có cây chuối.', 'Cây chuối vẫn nhỏ, chưa lớn lên.'],
+    events: ['trồng chuối', 'lá xanh to', 'buồng chuối non', 'hái chuối chín'],
+    endings: ['Cây chuối héo khô sau nhà.', 'Cam chín vàng, ông hái xuống.'],
   },
   {
     sentences: [
@@ -69,8 +69,8 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Bé đạp xe quanh sân nhà.',
       'Bé dừng xe, cười rất vui.',
     ],
-    events: ['bơm bánh xe', 'bé đội mũ', 'đạp xe quanh', 'bé dừng xe'],
-    endings: ['Bánh xe vẫn xẹp, chưa bơm hơi.', 'Bé vẫn chưa ngồi lên xe.'],
+    events: ['bố bơm bánh xe', 'bé đội mũ', 'đạp quanh sân', 'bé dừng xe'],
+    endings: ['Bé vẫn chưa ngồi lên xe.', 'Bà dừng xe, cười rất vui.'],
   },
   {
     sentences: [
@@ -80,6 +80,6 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Bánh chín thơm, cả nhà ăn Tết.',
     ],
     events: ['ngâm gạo nếp', 'gói bánh chưng', 'bố luộc bánh', 'bánh chín thơm'],
-    endings: ['Gạo nếp vẫn chưa ngâm qua đêm.', 'Cả nhà chưa gói bánh chưng.'],
+    endings: ['Cả nhà chưa gói bánh chưng.', 'Cơm chín thơm, cả nhà ăn Tết.'],
   },
 ];

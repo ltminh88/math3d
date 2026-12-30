@@ -11,18 +11,18 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🐶', '🧺'],
     events: ['đặt giỏ táo', 'ngửi giỏ táo', 'lấy quả táo', 'chó ngồi chờ'],
-    endings: ['Sáng nay, sân vẫn trống không.', 'Lan chưa đặt gì ngoài sân.'],
+    endings: ['Lan chưa đặt gì ngoài sân.', 'Mèo ngồi chờ bên giỏ.'],
   },
   {
     sentences: [
-      'Trưa nắng, chó nằm nghỉ mệt.',
+      'Trưa nắng, chó nằm dưới gốc cây.',
       'Bố xách xô nước tới gần.',
       'Bố rót nước vào bát nhỏ.',
       'Chó uống nước ngon lành.',
     ],
     pictures: ['🐶', '🪣'],
-    events: ['chó nằm nghỉ', 'xách xô nước', 'rót nước vào', 'chó uống nước'],
-    endings: ['Bố chưa xách xô nào tới.', 'Bát nhỏ vẫn khô cong cả trưa.'],
+    events: ['chó nằm nghỉ', 'xách xô nước', 'rót vào bát', 'chó uống nước'],
+    endings: ['Bát nhỏ khô cong cả trưa.', 'Gà uống nước ngon lành.'],
   },
   {
     sentences: [
@@ -32,8 +32,8 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
       'Chó vẫy đuôi rất mừng.',
     ],
     pictures: ['🐶', '🔑'],
-    events: ['cầm chìa mở', 'bước vào sân', 'chạy tới đón', 'chó vẫy đuôi'],
-    endings: ['Cổng sân vẫn đóng chặt cả chiều.', 'Mẹ chưa về tới nhà mình.'],
+    events: ['mở cổng sân', 'bước vào sân', 'chó chạy tới', 'chó vẫy đuôi'],
+    endings: ['Mẹ chưa về tới nhà mình.', 'Mèo vẫy đuôi rất mừng.'],
   },
   {
     sentences: [
@@ -43,8 +43,8 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
       'Hà mang quà tặng bạn Chi.',
     ],
     pictures: ['🐶', '🎁'],
-    events: ['gói quà cho', 'đặt quà lên', 'nằm cạnh bàn', 'mang quà tặng'],
-    endings: ['Hà chưa gói quà cho ai.', 'Bàn học vẫn trống không có gì.'],
+    events: ['gói quà', 'đặt quà lên bàn', 'chó nhìn quà', 'mang đi tặng'],
+    endings: ['Hà chưa gói quà cho ai.', 'Hà mang quà tặng bạn Tú.'],
   },
   {
     sentences: [
@@ -54,8 +54,8 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
       'Thỏ ăn lá rau ngon lành.',
     ],
     pictures: ['🐰', '🧺'],
-    events: ['bỏ vào giỏ', 'nhảy tới gần', 'lấy lá rau', 'ăn lá rau'],
-    endings: ['Giỏ rau vẫn trống không có lá.', 'Bà chưa hái rau ngoài vườn.'],
+    events: ['bà hái rau', 'thỏ nhảy tới', 'lấy lá rau', 'thỏ ăn rau'],
+    endings: ['Giỏ của bà trống trơn.', 'Dê ăn lá rau ngon lành.'],
   },
   {
     sentences: [
@@ -65,8 +65,8 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
       'Thỏ nhảy ra bãi cỏ xanh.',
     ],
     pictures: ['🐰', '🪣'],
-    events: ['đặt xô ngoài', 'nấp dưới mái', 'xô đầy nước', 'nhảy ra bãi'],
-    endings: ['Trời vẫn nắng gắt cả buổi sáng.', 'Xô vẫn khô, chưa có nước.'],
+    events: ['đặt xô ra sân', 'thỏ nấp mưa', 'mưa tạnh', 'thỏ ra bãi cỏ'],
+    endings: ['Cái xô khô cong cả buổi.', 'Chó nhảy ra bãi cỏ xanh.'],
   },
   {
     sentences: [
@@ -76,18 +76,18 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
       'Lan mang quà tặng mẹ.',
     ],
     pictures: ['🐰', '🎁'],
-    events: ['vẽ tranh', 'gói quà', 'nhảy tới ngửi', 'mang quà tặng'],
-    endings: ['Lan chưa vẽ tranh tặng ai.', 'Giấy màu vẫn còn nguyên cả tờ.'],
+    events: ['vẽ tranh', 'gói quà', 'thỏ ngửi quà', 'tặng quà cho mẹ'],
+    endings: ['Lan chưa vẽ tranh tặng ai.', 'Lan mang quà tặng cô.'],
   },
   {
     sentences: [
       'Sáng nay, cô nhận được thư.',
-      'Cô mở bì thư ra đọc.',
-      'Thỏ nhảy vào lớp ngồi yên.',
-      'Cô đọc thư cho cả lớp.',
+      'Cô mở thư cho cả lớp xem.',
+      'Trong thư có ảnh một chú thỏ.',
+      'Cả lớp vỗ tay cười vui.',
     ],
     pictures: ['🐰', '✉️'],
-    events: ['nhận được thư', 'mở bì thư', 'nhảy vào lớp', 'đọc thư cho'],
-    endings: ['Cô chưa nhận thư của ai.', 'Bì thư vẫn dán kín chưa mở.'],
+    events: ['cô nhận thư', 'cô mở thư', 'thấy ảnh thỏ', 'cả lớp vỗ tay'],
+    endings: ['Thư vẫn dán kín, chưa ai mở.', 'Cả nhà vỗ tay cười vui.'],
   },
 ];

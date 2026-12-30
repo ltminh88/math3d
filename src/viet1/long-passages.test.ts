@@ -14,6 +14,16 @@ import { isSoundSyllable, splitSyllable } from './syllable';
 const UNLEARNED = new Set(['oang', 'oanh', 'uya', 'oeo', 'uynh', 'oong']);
 const syllables = (text: string): string[] => text.replace(/[.,?]/g, '').split(' ').filter(Boolean);
 const lowerText = (passage: LongPassage): string => passage.sentences.join(' ').toLowerCase();
+/** Whether `part` stands in `text`, counted in whole syllables. */
+const standsIn = (part: string, text: string): boolean =>
+  ` ${syllables(text.toLowerCase()).join(' ')} `.includes(
+    ` ${syllables(part.toLowerCase()).join(' ')} `,
+  );
+/** How many syllables of `part` also stand in `text`. */
+const sharedSyllables = (part: string, text: string): number => {
+  const words = new Set(syllables(text.toLowerCase()));
+  return syllables(part.toLowerCase()).filter((syllable) => words.has(syllable)).length;
+};
 
 const checkSyllables = (text: string): void => {
   for (const syllable of syllables(text)) {
@@ -103,7 +113,7 @@ describe('the long passages', () => {
     const wrongCounts = new Map<string, number>();
     let questions = 0;
     let withTextWrong = 0;
-    const kinds = [['ở đâu'], ['khi nào'], ['vì sao'], [' ai'], ['thế nào']];
+    const kinds = ['ở đâu', 'khi nào', 'vì sao', 'ai', 'thế nào'];
     const kindCounts = kinds.map(() => 0);
     for (const passage of STAGE21_PASSAGES) {
       expect(passage.sentences).toHaveLength(3);
@@ -127,9 +137,9 @@ describe('the long passages', () => {
         expect(question.ask.toLowerCase(), question.ask).not.toContain(
           question.right.toLowerCase(),
         );
-        const next = passage.questions?.[index + 1];
-        if (next)
-          expect(question.ask.toLowerCase(), question.ask).not.toContain(next.right.toLowerCase());
+        // Neighbouring questions share a card: neither may tell the other's answer.
+        for (const near of [passage.questions?.[index - 1], passage.questions?.[index + 1]])
+          if (near) expect(standsIn(near.right, question.ask), question.ask).toBe(false);
         const answers = [question.right, ...question.wrong];
         for (const answer of answers) {
           expect(syllables(answer).length, answer).toBeGreaterThanOrEqual(1);
@@ -141,11 +151,11 @@ describe('the long passages', () => {
         expect(Math.max(...lengths) - Math.min(...lengths), question.ask).toBeLessThanOrEqual(1);
         if (!question.ask.toLowerCase().includes('vì sao'))
           expect(text, question.ask).toContain(question.right.toLowerCase());
-        if (question.wrong.some((wrong) => text.includes(wrong.toLowerCase()))) withTextWrong++;
+        if (question.wrong.some((wrong) => standsIn(wrong, text))) withTextWrong++;
         for (const wrong of question.wrong)
           wrongCounts.set(wrong, (wrongCounts.get(wrong) ?? 0) + 1);
         kinds.forEach((words, kind) => {
-          if (words.some((word) => question.ask.toLowerCase().includes(word))) {
+          if (standsIn(words, question.ask)) {
             kindCounts[kind] = (kindCounts[kind] ?? 0) + 1;
             hasKind = true;
           }
@@ -153,8 +163,9 @@ describe('the long passages', () => {
       });
       expect(hasKind, text).toBe(true);
     }
-    for (const [wrong, count] of wrongCounts) expect(count, wrong).toBeLessThanOrEqual(3);
-    expect(withTextWrong * 3).toBeGreaterThanOrEqual(questions * 2);
+    for (const [wrong, count] of wrongCounts) expect(count, wrong).toBeLessThanOrEqual(5);
+    // Looking for the one answer that stands in the text must not be enough.
+    expect(withTextWrong * 2).toBeGreaterThanOrEqual(questions);
     for (const count of kindCounts) expect(count).toBeGreaterThanOrEqual(10);
   });
 
@@ -178,13 +189,14 @@ describe('the long passages', () => {
           expect(phrase, phrase).not.toContain('.');
           checkSyllables(phrase);
         }
-        for (const wrong of about.wrong) {
-          expect(text, wrong).toContain(wrong);
-          expect(
-            passage.sentences.filter((sentence) => sentence.toLowerCase().includes(wrong)),
-            wrong,
-          ).toHaveLength(1);
-        }
+        const lengths = [about.right, ...about.wrong].map((phrase) => syllables(phrase).length);
+        expect(Math.max(...lengths) - Math.min(...lengths), about.right).toBeLessThanOrEqual(1);
+        // The first wrong phrase is a detail of the text, the second is not told in it.
+        const [detail = '', untold = ''] = about.wrong;
+        expect(sharedSyllables(detail, text) * 2, detail).toBeGreaterThanOrEqual(
+          syllables(detail).length,
+        );
+        expect(sharedSyllables(untold, text), untold).toBeLessThan(syllables(untold).length);
       }
       const says = passage.says;
       if (says) {
@@ -237,14 +249,27 @@ describe('the long passages', () => {
         expect(syllables(event).length, event).toBeLessThanOrEqual(4);
         expect(event.length, event).toBeLessThanOrEqual(15);
         expect(event, event).toBe(event.toLowerCase());
-        expect(passage.sentences[index]?.toLowerCase(), event).toContain(event);
+        // An event retells its own sentence, and no other sentence fits it better.
+        const shared = passage.sentences.map((sentence) => sharedSyllables(event, sentence));
+        expect(shared[index], event).toBeGreaterThanOrEqual(2);
+        expect(Math.max(...shared), event).toBe(shared[index]);
         checkSyllables(event);
       });
+      // The second wrong ending is the right one with a single syllable changed to
+      // something the text never tells, so the endings alone do not give it away.
+      const twin = syllables(passage.endings?.[1] ?? '');
+      const changed = syllables(last).flatMap((syllable, at) =>
+        syllable.toLowerCase() === twin[at]?.toLowerCase() ? [] : [twin[at] ?? ''],
+      );
+      expect(twin, last).toHaveLength(syllables(last).length);
+      expect(changed, last).toHaveLength(1);
+      expect(standsIn(changed[0] ?? '', text), last).toBe(false);
       for (const ending of passage.endings ?? []) {
         expect(
           Math.abs(syllables(ending).length - syllables(last).length),
           ending,
         ).toBeLessThanOrEqual(2);
+        expect(ending.length, ending).toBeLessThanOrEqual(32);
         expect(ending[0], ending).toBe(ending[0]?.toUpperCase());
         expect(ending.endsWith('.'), ending).toBe(true);
         checkSyllables(ending);

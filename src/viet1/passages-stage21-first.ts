@@ -3,7 +3,6 @@ import type { LongPassage } from './long-passage';
 
 export const STAGE21_FIRST: readonly LongPassage[] = [
   {
-    // 1, home
     sentences: [
       'Bé kê ghế ở sân sáng nay.',
       'Bà ngồi ghế trước nhà uống trà.',
@@ -11,63 +10,60 @@ export const STAGE21_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🪑', '🏠'],
     questions: [
-      { ask: 'Bé kê ghế khi nào?', right: 'sáng nay', wrong: ['trưa nay', 'hôm qua'] },
-      { ask: 'Ai ngồi ghế uống trà?', right: 'bà', wrong: ['bé', 'bố'] },
-      { ask: 'Bà cười thế nào?', right: 'vui', wrong: ['buồn', 'giận'] },
+      { ask: 'Ai kê ghế sáng nay?', right: 'bé', wrong: ['bà', 'chị'] },
+      { ask: 'Bà ngồi uống trà ở đâu?', right: 'trước nhà', wrong: ['trong bếp', 'ngoài vườn'] },
+      { ask: 'Trà thế nào?', right: 'rất thơm', wrong: ['rất đắng', 'rất nhạt'] },
     ],
   },
   {
-    // 2, home
     sentences: [
       'Chiều nay mẹ xếp đĩa vào giỏ.',
-      'Mẹ mang giỏ ra vườn cùng Lan.',
-      'Bánh trên đĩa thơm, Lan ăn ngon.',
+      'Lan mang giỏ ra vườn cùng bé.',
+      'Bánh trên đĩa thơm, bé ăn ngon.',
     ],
     pictures: ['🍽️', '🧺'],
     questions: [
-      { ask: 'Mẹ xếp gì vào giỏ?', right: 'đĩa', wrong: ['bánh', 'khăn'] },
-      { ask: 'Mẹ mang giỏ cùng ai?', right: 'Lan', wrong: ['bà', 'chú'] },
-      { ask: 'Lan ăn thế nào?', right: 'ngon', wrong: ['thơm', 'dở'] },
+      { ask: 'Ai xếp đĩa vào giỏ?', right: 'mẹ', wrong: ['Lan', 'chú'] },
+      { ask: 'Lan mang giỏ đi đâu?', right: 'ra vườn', wrong: ['ra sân', 'ra chợ'] },
+      { ask: 'Ai ăn bánh ngon?', right: 'bé', wrong: ['mẹ', 'chị'] },
     ],
   },
   {
     sentences: [
-      'Ông ra sân đi bộ sáng sớm.',
-      'Chi đi theo ông trong vườn.',
-      'Trưa nay ông khát, uống trà mát.',
+      'Sáng sớm, ông ra sân đi bộ.',
+      'Chi mang nước ra cho ông.',
+      'Ông khát, uống liền hai cốc.',
     ],
     questions: [
-      { ask: 'Người ra sân đi bộ là ai?', right: 'ông', wrong: ['Chi', 'bạn Chi'] },
-      { ask: 'Chi đi theo ông ở đâu?', right: 'vườn', wrong: ['sân', 'đường'] },
-      { ask: 'Ông uống trà vì sao?', right: 'khát', wrong: ['đói bụng', 'buồn ngủ'] },
+      { ask: 'Ai đi bộ ở sân?', right: 'ông', wrong: ['Chi', 'chú'] },
+      { ask: 'Chi mang gì ra sân?', right: 'nước', wrong: ['bánh', 'ghế'] },
+      { ask: 'Vì sao ông uống hai cốc?', right: 'ông khát', wrong: ['ông đói', 'trời mưa'] },
     ],
   },
   {
-    // 4, home
     sentences: [
-      'Tối nay Lan mở vở ở nhà.',
+      'Buổi tối, Lan mở vở ở nhà.',
       'Lan chép bài chăm chỉ bên bố.',
-      'Sáng mai mẹ xem vở, khen Lan.',
+      'Hôm sau, mẹ xem vở, khen Lan.',
     ],
     pictures: ['📓', '🏠'],
     questions: [
-      { ask: 'Lan mở vở khi nào?', right: 'tối nay', wrong: ['sáng mai', 'trưa mai'] },
-      { ask: 'Ai ngồi bên Lan?', right: 'bố', wrong: ['ông', 'chú'] },
-      { ask: 'Mẹ khen Lan vì sao?', right: 'chăm chỉ', wrong: ['mở vở', 'hát hay'] },
+      { ask: 'Lan mở vở khi nào?', right: 'buổi tối', wrong: ['hôm sau', 'buổi trưa'] },
+      { ask: 'Ai ngồi bên Lan?', right: 'bố', wrong: ['mẹ', 'anh'] },
+      { ask: 'Vì sao mẹ khen Lan?', right: 'Lan chăm chỉ', wrong: ['Lan hát hay', 'Lan nấu cơm'] },
     ],
   },
   {
-    // 5, home
     sentences: [
       'Bé lấy thìa trong tủ sáng nay.',
-      'Bé ngồi ở bếp ăn cháo.',
-      'Ăn xong, bé cất thìa vào tủ.',
+      'Bé ngồi cạnh bà ăn cháo.',
+      'Ăn xong, mẹ rửa thìa giúp bé.',
     ],
     pictures: ['🥄', '🗄️'],
     questions: [
-      { ask: 'Bé lấy thìa ở đâu?', right: 'tủ', wrong: ['cổng', 'vườn'] },
-      { ask: 'Bé ăn gì ở bếp?', right: 'cháo', wrong: ['thìa', 'cơm'] },
-      { ask: 'Bé cất thìa khi nào?', right: 'ăn xong', wrong: ['sáng nay', 'tối qua'] },
+      { ask: 'Bé lấy thìa ở đâu?', right: 'trong tủ', wrong: ['trên bàn', 'trong giỏ'] },
+      { ask: 'Ai ngồi cạnh bé?', right: 'bà', wrong: ['mẹ', 'chị'] },
+      { ask: 'Mẹ rửa thìa khi nào?', right: 'ăn xong', wrong: ['đang ăn', 'chưa ăn'] },
     ],
   },
   {
@@ -77,13 +73,12 @@ export const STAGE21_FIRST: readonly LongPassage[] = [
       'Chiều nay quạt chạy, gió mát.',
     ],
     questions: [
-      { ask: 'Chú sửa quạt khi nào?', right: 'trưa nay', wrong: ['chiều mai', 'sáng mai'] },
-      { ask: 'Khăn được đưa cho chú bởi ai?', right: 'Hà', wrong: ['ông', 'bạn Lan'] },
-      { ask: 'Quạt mát vì sao?', right: 'quạt chạy', wrong: ['trời mưa', 'gió to'] },
+      { ask: 'Chú sửa quạt khi nào?', right: 'trưa nay', wrong: ['chiều nay', 'sáng nay'] },
+      { ask: 'Ai đưa khăn cho chú?', right: 'Hà', wrong: ['Nam', 'Chi'] },
+      { ask: 'Vì sao có gió mát?', right: 'quạt chạy', wrong: ['trời mưa', 'mở cửa sổ'] },
     ],
   },
   {
-    // 7, home
     sentences: [
       'Chiều nay Nam đội mũ ra cửa.',
       'Nam chạy ra sân chơi bóng.',
@@ -91,13 +86,12 @@ export const STAGE21_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🧢', '🚪'],
     questions: [
-      { ask: 'Nam đội mũ khi nào?', right: 'chiều nay', wrong: ['sáng qua', 'tối qua'] },
+      { ask: 'Nam đội mũ khi nào?', right: 'chiều nay', wrong: ['sáng nay', 'tối qua'] },
       { ask: 'Nam chơi bóng ở đâu?', right: 'sân', wrong: ['cửa', 'vườn'] },
-      { ask: 'Nam đội mũ vì sao?', right: 'trời nắng', wrong: ['chơi bóng', 'trời mưa'] },
+      { ask: 'Vì sao Nam đội mũ?', right: 'trời nắng', wrong: ['trời mưa', 'trời lạnh'] },
     ],
   },
   {
-    // 8, home
     sentences: [
       'Tối nay cả nhà ăn cơm sớm.',
       'Mẹ bày đĩa cá thơm lên bàn.',
@@ -105,9 +99,9 @@ export const STAGE21_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🍽️', '🏠'],
     questions: [
-      { ask: 'Cả nhà ăn cơm khi nào?', right: 'tối nay', wrong: ['chiều qua', 'trưa qua'] },
-      { ask: 'Đĩa cá do ai bày?', right: 'mẹ', wrong: ['bé', 'bố'] },
-      { ask: 'Bé rửa đĩa khi nào?', right: 'ăn xong', wrong: ['tối nay', 'ngày mai'] },
+      { ask: 'Cả nhà ăn cơm khi nào?', right: 'tối nay', wrong: ['trưa nay', 'hôm qua'] },
+      { ask: 'Ai bày đĩa cá lên bàn?', right: 'mẹ', wrong: ['bé', 'anh'] },
+      { ask: 'Bé rửa đĩa khi nào?', right: 'ăn xong', wrong: ['đang ăn', 'chưa ăn'] },
     ],
   },
 ];
