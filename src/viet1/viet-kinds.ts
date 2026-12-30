@@ -12,6 +12,7 @@ import { build, fillInitial, split } from './viet-forms';
 import type { VietItem } from './viet-item';
 import { kindsFor9To12 } from './viet-kinds-9-12';
 import { kindsFor13To16 } from './viet-kinds-13-16';
+import { kindsFor17To20 } from './viet-kinds-17-20';
 import { listenWord } from './viet-listen-word';
 import { matchRhymePicture, matchWordPicture } from './viet-match-form';
 import { orderWord } from './viet-order-word';
@@ -34,6 +35,7 @@ export function kindsFor(
   forms: PictureForms,
 ): VietGenerator[] {
   const { pictureWord, pictureWordTone, wordPicture, listenPicture } = forms;
+  if (stage >= 17 && stage <= 20) return kindsFor17To20(stage, tier, voice);
   if (stage >= 13 && stage <= 16) return kindsFor13To16(stage, tier, voice);
   if (stage >= 9) return kindsFor9To12(stage, tier, voice, forms);
   if (stage === 8) {

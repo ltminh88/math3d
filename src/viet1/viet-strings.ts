@@ -5,9 +5,11 @@
 // tone, splitting and building.
 import { defineBlockWords } from '../grade1/grade1-block-words';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { vietWords17To20 } from './viet-strings-17-20';
 
 export const vietWords = defineBlockWords('viet1', {
   vi: {
+    ...vietWords17To20.vi,
     word: '{word}',
     sentence: '{sentence}',
     picture: '{picture}',
@@ -87,6 +89,7 @@ export const vietWords = defineBlockWords('viet1', {
     hintNamePictureCards: 'Gọi tên tranh thành tiếng, rồi tìm từng thẻ nhé!',
   },
   en: {
+    ...vietWords17To20.en,
     word: '{word}',
     sentence: '{sentence}',
     picture: '{picture}',
@@ -174,6 +177,8 @@ const SENTENCE_PARAM: Readonly<Record<string, string>> = {
   fixSentence: 'sentence',
   fillWord: 'blank',
   fillWordNoPicture: 'blank',
+  findInSentence: 'sentence',
+  properName: 'blank',
 };
 
 /** A whole sentence as a book prints it: a capital first letter and a full stop. */

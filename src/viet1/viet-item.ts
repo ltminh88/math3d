@@ -35,7 +35,15 @@ export type VietKind =
   | 'picture-sentence'
   | 'match-halves'
   | 'right-deed'
-  | 'deed-true-false';
+  | 'deed-true-false'
+  | 'passage-picture'
+  | 'passage-question'
+  | 'passage-idea'
+  | 'passage-true-false'
+  | 'passage-events'
+  | 'find-in-sentence'
+  | 'match-job'
+  | 'proper-name';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;

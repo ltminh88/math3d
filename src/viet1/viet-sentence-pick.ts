@@ -15,6 +15,11 @@ import { rhymesReadAlike } from './viet-rhyme-groups';
 export interface SceneSentence {
   readonly cards: readonly string[];
   readonly pictures?: readonly [string, string];
+  /** The card asked about and its two wrong words, when the row carries them. */
+  readonly asked?: string;
+  readonly wrong?: readonly [string, string];
+  /** A nature sentence's seen picture and the two that differ in number or colour. */
+  readonly seen?: { readonly right: string; readonly wrong: readonly [string, string] };
 }
 
 /** Any sentence table row: short sentences always have pictures, theme ones may not. */
