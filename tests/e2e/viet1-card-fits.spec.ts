@@ -239,6 +239,23 @@ function measure(
         await settle();
         look('right');
       }
+      if (step.kind === 'order' && Array.isArray(step.answer)) {
+        const tiles = [...document.querySelectorAll<HTMLElement>('.viet1-panel .kit-order__tile')];
+        const done = document.querySelector<HTMLElement>(
+          '.viet1-panel .kit-order__done, .viet1-panel .viet1-build-check',
+        );
+        const answer = step.answer;
+        const wrongOrder = [...answer].reverse();
+        if (wrongOrder.every((tile, at) => tile === answer[at])) wrongOrder.reverse();
+        for (const tile of wrongOrder) tiles[tile]?.click();
+        done?.click();
+        await settle();
+        look('order wrong in full');
+        for (const tile of answer) tiles[tile]?.click();
+        done?.click();
+        await settle();
+        look('order right');
+      }
       return faults;
     },
     { w: width, h: height, skill: question[0], seed: question[1], tier: question[2] },
