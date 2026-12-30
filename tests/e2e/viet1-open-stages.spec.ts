@@ -63,7 +63,9 @@ for (const lang of ['vi', 'en'] as const) {
     await page.evaluate(() => window.__game?.seedStageProgress('viet1', Array(23).fill(2)));
     await expect(card(page, 24)).toBeEnabled();
 
-    // Stage 9 asks a question.
+    // Stage 9 asks a question; open its block first.
+    await press(titles.nth(2));
+    await card(page, 9).scrollIntoViewIfNeeded();
     await press(card(page, 9));
     await expect(page.locator('.viet1-panel')).toBeVisible();
     const total = await page.evaluate(
