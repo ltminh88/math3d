@@ -26,9 +26,12 @@ function expectedHints(item: VietItem): [string, string] {
     case 'word-picture':
     case 'split':
       return [LOOK_READ, PLAN_SPELL];
+    case 'fill-rhyme':
+      return [LOOK_PICTURE, 'Gọi tên tranh, đọc phần sau âm đầu nhé!'];
     case 'fill-initial':
       return [LOOK_PICTURE, 'Gọi tên tranh, nghe xem tiếng ấy bắt đầu thế nào nhé!'];
     case 'listen-picture':
+    case 'listen-word':
       return ['Bấm loa để nghe lại nhé!', 'Nghe xong, gọi tên từng tranh nhé!'];
     case 'fix-spelling': {
       const initial = splitSyllable(item.word)?.initial;
@@ -47,8 +50,12 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_READ, 'Nhìn dấu trên mỗi tiếng nhé!'];
     case 'true-false':
       return [LOOK_PICTURE, 'Đọc từ trên thẻ, rồi nhìn lại tranh nhé!'];
+    case 'order-word':
+      return [LOOK_PICTURE, 'Đọc hai tiếng, tiếng nào đứng trước nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'match':
+      return ['Đọc từng tiếng, tìm tranh của nó nhé!', LOOK_PICTURE];
   }
 }
 
@@ -65,8 +72,8 @@ describe('stages 1 to 4 generators', () => {
         expect(item.hints).toHaveLength(1);
         expect(item.hints[0]).toHaveLength(2);
         expect(item.hints[0]?.map((hint) => renderVietPrompt(hint))).toEqual(expectedHints(item));
-        // Listening shows its pictures as buttons, so its hints may name them.
-        if (!item.scene && item.kind !== 'listen-picture')
+        // Listening and matching show their pictures as buttons, so hints may name them.
+        if (!item.scene && item.kind !== 'listen-picture' && item.kind !== 'match')
           for (const hint of item.hints.flat())
             expect(renderVietPrompt(hint).toLowerCase()).not.toContain('tranh');
         // Nothing empty is asked: every word put into the story stands there, and the

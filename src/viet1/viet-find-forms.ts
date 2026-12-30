@@ -8,8 +8,8 @@ import { INITIAL_SPOKEN, sameSoundGroup } from './same-sound';
 import { TONE_NAMES, type Tone } from './syllable';
 import { choiceStep, pictured, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
-import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
-import { type VietWord, wordsUpTo } from './words';
+import { headOf, pick, pickMostlyFresh, pickTarget, shuffled, wrongWords } from './viet-pick';
+import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
 const READY = new Map<string, VietWord[]>();
@@ -17,7 +17,7 @@ const READY = new Map<string, VietWord[]>();
 const PLAIN_RHYME = /^[aeiouy]+$/;
 
 export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): VietItem {
-  const all = single(wordsUpTo(Math.min(stage, 3)));
+  const all = single(wordsUpTo(stage));
   // A word with no first sound is never asked about its first sound, and never stands as a
   // wrong answer there either: the question would name no sound at all.
   const pool =
@@ -60,7 +60,11 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
     });
     READY.set(cacheKey, ready);
   }
-  const target = pick(rng, ready);
+  const target = pickMostlyFresh(
+    rng,
+    ready,
+    ready.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word)),
+  );
   const asked = featureOf(target);
   const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
   const wrong = shuffled(
@@ -155,6 +159,7 @@ export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
         prompt: { key: '' },
         tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.card } })),
         answer: cards.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
+        solved: { key: 'word', params: { word: cards.join(' ') } },
       },
     ],
     [hint('hintPicture'), hint('hintOrder')],
