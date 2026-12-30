@@ -11,11 +11,11 @@
   --v1-match-text: 20px;
   --v1-sentence-button: 18px;
   --v1-prompt: 17px;
-  --v1-event: 16px;
+  --v1-event: 18px;
 
   /* The passage: its own block, left, room to breathe. With a picture the line
      stands under the picture, outside the card, so the mark is read on the box. */
-  &:has([data-kind^="passage-"]) .viet1-word-line {
+  &:has(:is([data-kind^="passage-"], [data-kind="find-in-passage"])) .viet1-word-line {
     display: block;
     font-size: var(--v1-text);
     line-height: 1.4;
@@ -66,7 +66,8 @@
     & :is(.kit-match__left, .kit-match__right) {
       font-size: var(--v1-match-text);
       line-height: 1.25;
-      padding-inline: 8px;
+      /* Room on both sides, so the pair's number never lies on a letter. */
+      padding-inline: 24px;
       white-space: normal;
       text-wrap: balance;
       position: relative;
@@ -125,88 +126,6 @@
     --v1-match-text: 26px;
     --v1-sentence-button: 24px;
     --v1-prompt: 22px;
-    --v1-event: 20px;
-  }
-}
-
-/* Phones held sideways: the passage keeps 18px, and a card without a picture
-   splits the box in two so the text column is wide enough for few lines. */
-@media (max-height: 520px) {
-  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
-    --v1-text: 18px;
-    --v1-match-text: 18px;
-    --v1-event: 13px;
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-text]):not(
-      :has(.daily-scene > .dialog-scene)
-    )
-    .kit-step-card:has(.viet1-word-line) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]):not(
-      :has(.daily-scene > .dialog-scene)
-    )
-    .kit-step-card:has(.viet1-word-line) {
-    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1)
-    [data-kind="passage-events"]
-    :is(.kit-order__slots, .kit-order__bank) {
-    gap: 6px;
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1)
-    [data-kind="passage-events"]
-    .kit-order__tile {
-    padding-inline: 2px;
-  }
-}
-
-/* Upright phones: four event cards in two rows of two, each wide enough for
-   two lines; four in a row squeezed every word onto its own line. */
-@media (max-width: 700px) and (min-height: 521px) {
-  #dialog-content#dialog-content:has(> .daily-steps--viet1)
-    [data-kind="passage-events"]
-    :is(.kit-order__slots, .kit-order__bank) {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-text]) {
-    & > #dialog-title {
-      margin-bottom: 0;
-    }
-    & > .daily-steps {
-      margin-bottom: 0;
-    }
-    & > .daily-hint-area {
-      margin-block: 4px;
-      padding-block: 4px;
-    }
-    & > .daily-footer {
-      margin-block: 4px;
-    }
-    &
-      :is(
-        [data-text],
-        [data-kind="deed-true-false"],
-        [data-kind="sentence-true-false"],
-        [data-kind="picture-sentence"],
-        [data-kind="right-deed"],
-        [data-kind="match-halves"],
-        [data-kind="match-job"]
-      )
-      .kit-step__prompt {
-      margin-bottom: 4px;
-    }
-  }
-  #dialog-content#dialog-content:has(> .daily-steps--viet1) [data-kind="passage-events"] {
-    & .kit-order {
-      gap: 6px;
-    }
-    & .kit-order__slot {
-      min-height: 44px;
-    }
-    & .kit-order__tile {
-      padding-block: 2px;
-    }
+    --v1-event: 24px;
   }
 }

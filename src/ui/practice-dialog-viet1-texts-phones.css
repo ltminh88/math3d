@@ -1,0 +1,151 @@
+/* Long-text Vietnamese questions in the practice box on phones: how the cards of
+   practice-dialog-viet1-texts.css stand in a window held sideways or upright. Letters are
+   never under 17px: where the room runs out the parts are laid out anew instead. */
+
+/* Phones held sideways: the passage keeps 18px, and a card without a picture
+   splits the box in two so the text column is wide enough for few lines. */
+@media (max-height: 520px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    --v1-text: 18px;
+    --v1-match-text: 18px;
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-text]):not(
+      :has(.daily-scene > .dialog-scene)
+    )
+    .kit-step-card:has(.viet1-word-line) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1)
+    :is([data-kind="match-halves"], [data-kind="match-job"])
+    :is(.kit-match__left, .kit-match__right) {
+    padding-inline: 8px 24px;
+  }
+
+  /* Event cards: the passage takes the whole width, two lines, and Done stands beside the
+     two rows of cards. In a column beside the passage a card broke into four lines and Done
+     slid under the open hint. */
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]):not(
+    :has(.daily-scene > .dialog-scene)
+  ) .kit-step-card:has(.viet1-word-line) {
+    display: block;
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) [data-kind="passage-events"] {
+    & .kit-order {
+      display: grid;
+      grid-template: "slots done" auto "bank done" auto / minmax(0, 1fr) auto;
+      gap: 6px 8px;
+    }
+    & .kit-order__slots {
+      grid-area: slots;
+      gap: 8px;
+    }
+    & .kit-order__bank {
+      grid-area: bank;
+      gap: 8px;
+    }
+    & .kit-order__done {
+      grid-area: done;
+      width: auto;
+      min-width: 84px;
+      margin: 0;
+    }
+    & .kit-order__tile {
+      padding: 3px 4px;
+    }
+  }
+}
+
+/* The narrowest and the lowest of them: one size less, so nothing hides under the hint. */
+@media (max-height: 520px) and (max-width: 660px), (max-height: 345px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]) {
+    --v1-text: 17px;
+    --v1-event: 17px;
+
+    & .viet1-word-line {
+      line-height: 1.3;
+    }
+    & .kit-order {
+      gap: 4px 8px;
+    }
+  }
+}
+
+/* The smallest phone held sideways closes the gaps around a long card, so nothing scrolls. */
+@media (max-height: 360px) and (max-width: 660px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has(
+    :is([data-text], .kit-order__slot:nth-child(4))
+  ) {
+    row-gap: 2px;
+    padding-block: 4px;
+
+    & > :is(.daily-footer, .daily-hint-area, .feedback) {
+      margin-block: 0;
+    }
+  }
+}
+
+/* Four cards of a sentence to order stand in one row on every phone held sideways; dealt
+   three and one they pushed Done under the open hint. */
+@media (max-height: 420px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1)
+    [data-kind="order"]
+    .kit-order__bank:has(> :nth-child(4)) {
+    flex-wrap: nowrap;
+
+    & .kit-order__tile {
+      flex: 1 1 auto;
+      min-width: min-content;
+      padding-inline: 6px;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* Upright phones: four event cards in two rows of two, each wide enough for
+   two lines; four in a row squeezed every word onto its own line. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) [data-kind="passage-events"] {
+    & :is(.kit-order__slots, .kit-order__bank) {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 8px;
+    }
+    & .kit-order__slot {
+      min-height: 44px;
+    }
+    & .kit-order__tile {
+      padding-block: 2px;
+    }
+  }
+}
+
+/* The small ones of them close the gaps around the card; taller phones have the room. */
+@media (max-width: 700px) and (min-height: 521px) and (max-height: 700px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-text]) {
+    & > :is(#dialog-title, .daily-steps) {
+      margin-bottom: 0;
+    }
+    & > .daily-hint-area {
+      margin-block: 4px;
+      padding-block: 4px;
+    }
+    & > .daily-footer {
+      margin-block: 4px;
+    }
+    & .kit-step__prompt {
+      margin-bottom: 4px;
+    }
+  }
+}
+@media (max-width: 374px) and (min-height: 521px) and (max-height: 700px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]) {
+    & .viet1-word-line {
+      line-height: 1.3;
+    }
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 6px;
+    }
+  }
+}

@@ -23,6 +23,7 @@ const SIZES = [
   [810, 1080],
   [844, 390],
   [740, 360],
+  [640, 360],
   [667, 375],
   [412, 839],
   [390, 664],
@@ -36,6 +37,7 @@ const GROUPS: readonly (readonly [string, number, number][])[] = [
     ['viet1-stage13', 156, 1],
     ['viet1-stage13', 102, 1],
     ['viet1-stage13', 54, 2],
+    ['viet1-stage13', 24, 2],
     ['viet1-stage14', 573, 1],
     ['viet1-stage14', 245, 1],
     ['viet1-stage14', 21, 2],
@@ -74,11 +76,13 @@ const GROUPS: readonly (readonly [string, number, number][])[] = [
     ['viet1-stage20', 15, 2],
     ['viet1-stage20', 195, 2],
     ['viet1-stage20', 116, 3],
+    ['viet1-stage20', 49, 2],
   ],
   [
     ['viet1-stage21', 10, 1],
     ['viet1-stage21', 220, 1],
     ['viet1-stage21', 466, 2],
+    ['viet1-stage21', 162, 2],
     ['viet1-stage22', 114, 1],
     ['viet1-stage22', 241, 1],
     ['viet1-stage22', 217, 2],
@@ -86,6 +90,7 @@ const GROUPS: readonly (readonly [string, number, number][])[] = [
     ['viet1-stage23', 1, 1],
     ['viet1-stage23', 399, 1],
     ['viet1-stage23', 26, 2],
+    ['viet1-stage23', 129, 2],
   ],
 ];
 
@@ -120,6 +125,9 @@ function measure(
         ...root.querySelectorAll<HTMLElement>(selector),
       ];
       const tablet = w > 700 && h > 559;
+      // The narrowest and the lowest sideways windows: event questions stand one size smaller.
+      const tight = w > h && (w <= 660 || h <= 345);
+      const narrow = w < 375;
       const textSize = tablet ? 28 : w > h ? 18 : 20;
       const sizeOf = (el: Element | null): number =>
         el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
@@ -137,6 +145,8 @@ function measure(
           faults.push(`${at}scrolls sideways ${content.scrollWidth - content.clientWidth} px`);
         const speaker = content.querySelector('.kit-question-speaker') as HTMLElement | null;
         if (!speaker || speaker.offsetParent === null) faults.push(`${at}no speaker in sight`);
+        const card = content.querySelector('.kit-step-card') as HTMLElement | null;
+        const kind = card?.dataset.kind ?? '';
         const least = tablet ? 56 : 44;
         const buttons = all('.kit-step button', content).filter(
           (button) => button.offsetParent !== null,
@@ -170,13 +180,14 @@ function measure(
             const rb = b.getBoundingClientRect();
             const dx = Math.max(rb.left - ra.right, ra.left - rb.right);
             const dy = Math.max(rb.top - ra.bottom, ra.top - rb.bottom);
-            const apart =
-              w > h &&
-              (a.classList.contains('viet1-build-card') || b.classList.contains('viet1-build-card'))
-                ? 6
-                : 8;
+            const closer =
+              (narrow && kind === 'passage-events') ||
+              (w > h &&
+                (a.classList.contains('viet1-build-card') ||
+                  b.classList.contains('viet1-build-card')));
+            const apart = closer ? 6 : 8;
             if (dx < 0 && dy < 0) faults.push(`${at}buttons overlap`);
-            else if (Math.max(dx, dy) < apart - 0.5 && dx > -apart && dy > -apart)
+            else if (Math.max(dx, dy) < apart - 0.5)
               faults.push(
                 `${at}"${a.textContent?.trim()}" and "${b.textContent?.trim()}" ${Math.max(dx, dy).toFixed(1)} px apart`,
               );
@@ -211,14 +222,15 @@ function measure(
             }
           }
         }
-        const card = content.querySelector('.kit-step-card') as HTMLElement | null;
-        const kind = card?.dataset.kind ?? '';
         const word = content.querySelector('.viet1-word-line') as HTMLElement | null;
-        if (kind.startsWith('passage-') && word?.textContent?.trim()) {
-          if (sizeOf(word) < textSize - 0.5)
-            faults.push(`${at}passage ${sizeOf(word)}px under ${textSize}`);
+        const passage = kind.startsWith('passage-') || kind === 'find-in-passage';
+        if (passage && word?.textContent?.trim()) {
+          const leastText = tight && kind === 'passage-events' ? 17 : textSize;
+          if (sizeOf(word) < leastText - 0.5)
+            faults.push(`${at}passage ${sizeOf(word)}px under ${leastText}`);
           const style = getComputedStyle(word);
-          if (Number.parseFloat(style.lineHeight) / sizeOf(word) < 1.34)
+          const leastHeight = (tight || narrow) && kind === 'passage-events' ? 1.29 : 1.34;
+          if (Number.parseFloat(style.lineHeight) / sizeOf(word) < leastHeight)
             faults.push(`${at}passage line height ${style.lineHeight}`);
           if (style.textAlign !== 'left' && style.textAlign !== 'start')
             faults.push(`${at}passage aligned ${style.textAlign}`);
@@ -255,9 +267,30 @@ function measure(
             faults.push(`${at}prompt not bold`);
         }
         if (kind === 'passage-events')
-          for (const tile of all('.kit-order__tile', content))
+          for (const tile of all('.kit-order__tile', content)) {
+            const leastEvent = tablet ? 24 : tight ? 17 : 18;
+            if (sizeOf(tile) < leastEvent - 0.5)
+              faults.push(`${at}event card ${sizeOf(tile)}px under ${leastEvent}`);
             if (linesOf(tile) > 2)
               faults.push(`${at}event card "${tile.textContent?.trim()}" ${linesOf(tile)} lines`);
+          }
+        // The number of a pair stands beside the words, never on a letter.
+        for (const mark of all('.kit-match__pair-no', content)) {
+          const own = mark.closest('button') as HTMLElement;
+          const at2 = mark.getBoundingClientRect();
+          const walk = document.createTreeWalker(own, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+            if (mark.contains(node) || !node.textContent?.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const line of range.getClientRects())
+              if (
+                Math.min(line.right, at2.right) - Math.max(line.left, at2.left) > 1 &&
+                Math.min(line.bottom, at2.bottom) - Math.max(line.top, at2.top) > 1
+              )
+                faults.push(`${at}pair number on "${node.textContent.trim()}"`);
+          }
+        }
         if (['picture-sentence', 'right-deed', 'passage-idea', 'passage-ending'].includes(kind)) {
           const choices = all('.kit-choices button', content).filter(
             (button) => button.offsetParent !== null,
