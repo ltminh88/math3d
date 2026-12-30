@@ -5,28 +5,28 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import type { ThemeSentence } from './theme-sentence';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import {
   buttonSentences,
   hasWrongSceneEachSide,
   pickSentence,
+  type SceneSentence,
   sentenceText,
   wrongSentences,
 } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
 
-const syllables = (sentence: ThemeSentence): number => sentenceText(sentence).split(' ').length;
-const nearLength = (a: ThemeSentence, b: ThemeSentence): boolean =>
+const syllables = (sentence: SceneSentence): number => sentenceText(sentence).split(' ').length;
+const nearLength = (a: SceneSentence, b: SceneSentence): boolean =>
   Math.abs(syllables(a) - syllables(b)) <= 2;
 
 export function pictureSentence(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly ThemeSentence[],
+  table: readonly SceneSentence[],
 ): VietItem {
   const scene = pickSentence(rng, buttonSentences(table), (one) =>
     hasWrongSceneEachSide(one, table, (other) => !nearLength(one, other)),

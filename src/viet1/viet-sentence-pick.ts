@@ -9,15 +9,20 @@ import type { Rng } from '../learning/seeded-rng';
 import { headOf, pick, shuffled, soundAlike } from './viet-pick';
 import { rhymesReadAlike } from './viet-rhyme-groups';
 
-/** Any sentence table row: short sentences always have pictures, theme ones may not. */
-export interface AnySentence {
+/** A sentence with a scene: cards and, when one fits, its two pictures. Deed sentences
+ * of stage 16 are scene sentences too; they carry no asked card. */
+export interface SceneSentence {
   readonly cards: readonly string[];
   readonly pictures?: readonly [string, string];
+}
+
+/** Any sentence table row: short sentences always have pictures, theme ones may not. */
+export interface AnySentence extends SceneSentence {
   readonly asked: string;
   readonly wrong: readonly [string, string];
 }
 
-export const sentenceText = (sentence: AnySentence): string => sentence.cards.join(' ');
+export const sentenceText = (sentence: SceneSentence): string => sentence.cards.join(' ');
 
 /** The sentence with its asked card replaced, by a blank or by a wrong word. */
 export function sentenceWith(sentence: AnySentence, word: string): string {
@@ -35,19 +40,19 @@ const buttonPicture = (picture: string): boolean =>
   singleEmoji(picture) || picture.startsWith('svg:');
 
 /** Sentences whose two pictures can stand on a button. */
-export const buttonSentences = <S extends AnySentence>(table: readonly S[]): S[] =>
+export const buttonSentences = <S extends SceneSentence>(table: readonly S[]): S[] =>
   table.filter((sentence) => sentence.pictures?.every(buttonPicture));
 
 /** Sentences whose two pictures are each one emoji, for the matching card. */
-export const picturedSentences = <S extends AnySentence>(table: readonly S[]): S[] =>
+export const picturedSentences = <S extends SceneSentence>(table: readonly S[]): S[] =>
   table.filter((sentence) => sentence.pictures?.every(singleEmoji));
 
 const pairKey = (pictures: readonly [string, string]): string => [...pictures].sort().join('|');
 
-type Exclude<S extends AnySentence> = (sentence: S) => boolean;
+type Exclude<S extends SceneSentence> = (sentence: S) => boolean;
 
 /** Other scenes that may stand beside this one: a different pair, not excluded. */
-function neighbours<S extends AnySentence>(
+function neighbours<S extends SceneSentence>(
   target: S,
   table: readonly S[],
   exclude: Exclude<S>,
@@ -65,7 +70,7 @@ function neighbours<S extends AnySentence>(
   return rest;
 }
 
-const sharesOnly = (target: AnySentence, other: AnySentence, at: 0 | 1): boolean =>
+const sharesOnly = (target: SceneSentence, other: SceneSentence, at: 0 | 1): boolean =>
   Boolean(
     target.pictures &&
       other.pictures &&
@@ -74,15 +79,15 @@ const sharesOnly = (target: AnySentence, other: AnySentence, at: 0 | 1): boolean
   );
 
 const DEAL_CACHE = new WeakMap<
-  readonly AnySentence[],
-  WeakMap<AnySentence, Map<string, boolean>>
+  readonly SceneSentence[],
+  WeakMap<SceneSentence, Map<string, boolean>>
 >();
 
 /** Two other sentences each share exactly one of this one's pictures, so the two
  * wrong scenes can be dealt and the child must read the whole sentence. Remembered
  * per table and target: the whole table is held against every sentence otherwise.
  * `excludeKey` names the exclusion, since each call builds a fresh closure. */
-export function canDealWrongScenes<S extends AnySentence>(
+export function canDealWrongScenes<S extends SceneSentence>(
   target: S,
   table: readonly S[],
   exclude: Exclude<S> = () => false,
@@ -110,7 +115,7 @@ export function canDealWrongScenes<S extends AnySentence>(
 }
 
 /** A wrong scene stands on each side: one sharing the first picture, one the second. */
-export function hasWrongSceneEachSide<S extends AnySentence>(
+export function hasWrongSceneEachSide<S extends SceneSentence>(
   target: S,
   table: readonly S[],
   exclude: Exclude<S> = () => false,
@@ -123,7 +128,7 @@ export function hasWrongSceneEachSide<S extends AnySentence>(
 }
 
 /** Two wrong scenes: one sharing the first picture, one the second, when both stand. */
-export function wrongSentences<S extends AnySentence>(
+export function wrongSentences<S extends SceneSentence>(
   rng: Rng,
   target: S,
   table: readonly S[],
@@ -144,7 +149,7 @@ export function wrongSentences<S extends AnySentence>(
 }
 
 /** A sentence drawn from the usable part of the table. */
-export function pickSentence<S extends AnySentence>(
+export function pickSentence<S extends SceneSentence>(
   rng: Rng,
   table: readonly S[],
   usable: (sentence: S) => boolean = () => true,
@@ -156,7 +161,7 @@ export function pickSentence<S extends AnySentence>(
 
 /** Two sentences read the same somewhere: syllable by syllable, same first sound and tone,
  * rhymes alike by ear (including iên/iêng and their kin in RHYME_SAME_SOUND). */
-export function sentencesReadAlike(a: AnySentence, b: AnySentence): boolean {
+export function sentencesReadAlike(a: SceneSentence, b: SceneSentence): boolean {
   const left = sentenceText(a);
   const right = sentenceText(b);
   if (left === right) return false;

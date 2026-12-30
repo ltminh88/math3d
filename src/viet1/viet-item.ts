@@ -32,7 +32,10 @@ export type VietKind =
   | 'fix-sentence'
   | 'sentence-picture'
   | 'sentence-true-false'
-  | 'picture-sentence';
+  | 'picture-sentence'
+  | 'match-halves'
+  | 'right-deed'
+  | 'deed-true-false';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;
