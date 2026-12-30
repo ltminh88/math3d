@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { isBlockedSyllable } from './blocked-syllables';
 import type { Passage } from './passage';
 import { STAGE17_PASSAGES } from './passages-stage17';
+import { STAGE19_PASSAGES } from './passages-stage19';
 import { SCENE_PICTURES } from './scene-pictures';
 import { TABLE_PICTURES } from './sentence-checks';
 import { isSoundSyllable, splitSyllable } from './syllable';
@@ -114,6 +115,10 @@ const checkPassages = (passages: readonly Passage[], story: boolean): void => {
 describe('the passages', () => {
   it('stage 17 stories follow the passage rules', () => {
     checkPassages(STAGE17_PASSAGES, true);
+  });
+
+  it('stage 19 passages follow the passage rules', () => {
+    checkPassages(STAGE19_PASSAGES, false);
   });
 
   it('stage 17 second questions spread over the five kinds', () => {
