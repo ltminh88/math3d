@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BLOCKED_SYLLABLES, isBlockedSyllable } from './blocked-syllables';
+import { HARD_TO_NAME_9_12 } from './hard-to-name-9-12';
 import { learnedBy } from './learning-order';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { isSoundSyllable, joinSyllable, splitSyllable } from './syllable';
@@ -22,9 +23,9 @@ import { STAGE12_WORDS } from './words-stage12';
 
 const STAGES: readonly (readonly [number, readonly VietWord[], number, number])[] = [
   [9, STAGE9_WORDS, 64, 24],
-  [10, STAGE10_WORDS, 64, 28],
-  [11, STAGE11_WORDS, 64, 16],
-  [12, STAGE12_WORDS, 96, 16],
+  [10, STAGE10_WORDS, 64, 36],
+  [11, STAGE11_WORDS, 64, 27],
+  [12, STAGE12_WORDS, 96, 36],
 ];
 
 const EARLIER = [
@@ -40,13 +41,15 @@ const EARLIER = [
 
 // Rhymes with fewer than three everyday words a six-year-old says, written
 // by hand with the reason instead of filling the count with rare words:
-// ươu has hươu and bướu, its third word is about drink; oam has ngoạm and
-// nhoàm nhoàm, oăm has khoằm and hoắm, and no third word of either is one
-// a child says at home.
+// ươu has hươu and hươu cao cổ, its third word is about drink; oam has
+// ngoạm xương and nhoàm nhoàm, oăm has mỏ khoằm and hoắm, oăng has
+// oăng oẳng and loằng ngoằng, and no third word of any is one a child
+// says at home.
 const RHYME_FLOOR: Readonly<Record<string, number>> = {
   '10:ươu': 2,
   '12:oam': 2,
   '12:oăm': 2,
+  '12:oăng': 2,
 };
 
 // Whole everyday words a syllable of which only sounds like a blocked one
@@ -65,7 +68,7 @@ describe('the word table of stages 9 to 12', () => {
     expect(words).toHaveLength(count);
     expect(new Set(words.map((word) => word.word)).size).toBe(count);
     const withPicture = words.filter((word) => word.picture);
-    expect(withPicture.length).toBeGreaterThanOrEqual(pictured);
+    expect(withPicture.length).toBe(pictured);
     const pictures = withPicture.map((word) => word.picture);
     expect(new Set(pictures).size).toBe(pictures.length);
     // No drawing yet in this push: every picture is an emoji a child sees.
@@ -127,6 +130,49 @@ describe('the word table of stages 9 to 12', () => {
           expect(canStandBeside(entry, other), `${entry.word} / ${name}`).toBe(false);
           expect(canStandBeside(other, entry), `${name} / ${entry.word}`).toBe(false);
         }
+  });
+
+  it('no picture of stages 9 to 12 is shared with any word of stages 1 to 12', () => {
+    for (const [, words] of STAGES)
+      for (const entry of words) {
+        if (!entry.picture) continue;
+        const sharing = allWords.filter((word) => word.picture === entry.picture);
+        expect(
+          sharing.map((word) => word.word),
+          entry.word,
+        ).toEqual([entry.word]);
+      }
+  });
+
+  it('every word of stages 9 to 11 carries a rhyme new to its stage', () => {
+    for (const [stage, words] of STAGES.slice(0, 3)) {
+      const fresh = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+      for (const entry of words)
+        expect(
+          syllables(entry.word).some((syllable) => fresh.has(splitSyllable(syllable)?.rhyme ?? '')),
+          `${stage}: ${entry.word}`,
+        ).toBe(true);
+    }
+  });
+
+  it('the hard-to-name pictured words are exactly the settled nine', () => {
+    expect([...HARD_TO_NAME_9_12].sort()).toEqual(
+      [
+        'yêu',
+        'tạm biệt',
+        'dây điện',
+        'máy chiếu',
+        'siêu thị',
+        'đám cưới',
+        'khoẻ',
+        'ảo thuật',
+        'mĩ thuật',
+      ].sort(),
+    );
+    const pictured = new Set(
+      STAGES.flatMap(([, words]) => words.filter((word) => word.picture).map((word) => word.word)),
+    );
+    for (const word of HARD_TO_NAME_9_12) expect(pictured.has(word), word).toBe(true);
   });
 
   it('words-stage-9-12.md prints the same table', () => {
