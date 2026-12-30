@@ -50,6 +50,8 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_READ, 'Nhìn dấu trên mỗi tiếng nhé!'];
     case 'true-false':
       return [LOOK_PICTURE, 'Đọc từ trên thẻ, rồi nhìn lại tranh nhé!'];
+    case 'order-word':
+      return [LOOK_PICTURE, 'Đọc hai tiếng, tiếng nào đứng trước nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
     case 'match':

@@ -217,7 +217,8 @@ export type Form =
   | 'order'
   | 'match'
   | 'listen-word'
-  | 'fill-rhyme';
+  | 'fill-rhyme'
+  | 'order-word';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -242,6 +243,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Match each word to its picture.', 'match'],
     ['Nghe từ được đọc, chọn tiếng đúng.', 'listen-word'],
     ['Listen to the word and choose the right syllable.', 'listen-word'],
+    ['Nhìn tranh, xếp hai tiếng thành từ đúng.', 'order-word'],
+    ['Look at the picture and put the two syllables in order.', 'order-word'],
   ];
   for (const [text, form] of exact)
     if (story === text) return { form, asked: form === 'find-tone' ? 'không dấu' : '' };
@@ -535,6 +538,33 @@ export function solve(
         `${where}: cards answer ${answerCombo?.joined}, picture is ${[...names].join('/')}`,
       );
     }
+    return form;
+  }
+
+  if (step.kind === 'order' && form === 'order-word') {
+    const cards = step.tiles.map((tile) => renderVietPrompt(tile));
+    for (const card of cards) checkShownClean(card, where);
+    check(pictures.length === 1, `${where}: expected one picture`);
+    const names = namesHere(pictures[0] as string);
+    check(names.size > 0, `${where}: picture names nothing in the table`);
+    check(step.answer.length === 2, `${where}: answer is not two cards`);
+    const spelled = step.answer.map((at) => cards[at]).join(' ');
+    check(
+      names.has(spelled),
+      `${where}: answer spells “${spelled}”, picture is ${[...names].join('/')}`,
+    );
+    // No other pair of cards, in either order, names the picture: spares stay spare.
+    cards.forEach((one, i) => {
+      cards.forEach((two, j) => {
+        if (i === j) return;
+        if (i === step.answer[0] && j === step.answer[1]) return;
+        check(!names.has(`${one} ${two}`), `${where}: cards ${one} ${two} also name the picture`);
+      });
+    });
+    check(
+      !(cards[0] === spelled.split(' ')[0] && cards[1] === spelled.split(' ')[1]),
+      `${where}: right cards already stand first in order`,
+    );
     return form;
   }
 
