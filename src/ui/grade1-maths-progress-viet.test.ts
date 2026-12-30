@@ -28,7 +28,7 @@ describe('grade1MathsProgressHtml with Vietnamese rows', () => {
     expect(vi).toContain('Số đến 10');
     expect(vi).toContain('Đã qua 3/6 chặng');
     expect(vi).toContain('Tiếng Việt');
-    expect(vi).toContain('Âm đầu và dấu');
+    expect(vi).toContain('Âm và dấu');
     expect(vi).toContain('Đã qua 2/4 chặng');
     expect(vi).toContain('10 câu gần nhất: đúng ngay lần đầu 7 câu');
     setLanguage('en');
