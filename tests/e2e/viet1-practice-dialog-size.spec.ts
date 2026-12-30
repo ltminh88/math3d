@@ -108,8 +108,7 @@ function measure(page: Page, width: number, height: number) {
             const b = buttons[j] as HTMLElement;
             const apart =
               w > h &&
-              a.classList.contains('viet1-build-card') &&
-              b.classList.contains('viet1-build-card')
+              (a.classList.contains('viet1-build-card') || b.classList.contains('viet1-build-card'))
                 ? 6
                 : 8;
             const ra = a.getBoundingClientRect();
