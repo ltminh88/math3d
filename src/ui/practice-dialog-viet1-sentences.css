@@ -8,7 +8,9 @@
    tablet), and never under 28px on a tablet, 20px on a phone held upright,
    18px held sideways; matching sentences at least 26/18/18px. */
 #dialog-content#dialog-content:has(> .daily-steps--viet1) {
-  & [data-sentence] .viet1-word-line {
+  /* The sentence of a question with a picture stands under the picture, outside
+     the card that carries the mark, so the mark is looked for in the whole box. */
+  &:has([data-sentence]) .viet1-word-line {
     font-size: 22px;
     line-height: 1.25;
     white-space: normal;
@@ -19,7 +21,9 @@
   & [data-sentence] .kit-match__left {
     font-size: 18px;
     line-height: 1.1;
-    padding-inline: 8px;
+    /* Room for the pair number in the corner, the same on both sides so the
+       letters stay in the middle and never run under the number. */
+    padding-inline: 24px;
     white-space: normal;
     /* Balanced lines keep the pair number beside the last word instead of
        dropping it to a third line of its own. */
@@ -39,10 +43,25 @@
   }
 }
 
+/* Four cards to order stand in one row on the lowest phone held sideways:
+   wrapped, the fourth card drops to a row of its own and the box scrolls. */
+@media (max-height: 359px) and (min-aspect-ratio: 1 / 1) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    & .kit-order__bank:has(> :nth-child(4)) {
+      flex-wrap: nowrap;
+    }
+    & .kit-order__bank:has(> :nth-child(4)) .kit-order__tile {
+      flex: 1 1 0;
+      min-width: min-content;
+      padding-inline: 8px;
+    }
+  }
+}
+
 /* Tablets and computers. */
 @media (min-width: 701px) and (min-height: 600px) {
   #dialog-content#dialog-content:has(> .daily-steps--viet1) {
-    & [data-sentence] .viet1-word-line {
+    &:has([data-sentence]) .viet1-word-line {
       font-size: 32px;
     }
     & [data-sentence] .kit-match__left {

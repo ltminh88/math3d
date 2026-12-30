@@ -180,11 +180,18 @@ function measure(
           }
         }
         const word = content.querySelector('.viet1-word-line') as HTMLElement | null;
-        const sentence = word?.closest('[data-sentence]') != null;
+        // A sentence with a picture stands under the picture, outside the card
+        // that carries the mark, and is still a sentence to read.
+        const sentence =
+          word?.closest('[data-sentence]') != null ||
+          content.querySelector('[data-sentence]') != null;
         if (word) {
           const least = sentence ? (tablet ? 28 : w > h ? 18 : 20) : tablet ? 40 : 30;
           if (sizeOf(word) < least - 0.5)
             faults.push(`${at}${sentence ? 'sentence' : 'word'} to read ${sizeOf(word)}px`);
+          // A sentence stands at its own size, not at the size of a word.
+          if (sentence && sizeOf(word) > (tablet ? 32 : 22) + 0.5)
+            faults.push(`${at}sentence to read at word size ${sizeOf(word)}px`);
           const line = Number.parseFloat(getComputedStyle(word).lineHeight);
           if (word.getBoundingClientRect().height > line * (sentence ? 2.5 : 1.5))
             faults.push(`${at}${sentence ? 'sentence' : 'word'} to read wraps too far`);
@@ -201,6 +208,51 @@ function measure(
                 `${at}sentence ${sizeOf(word)}px under command ${command}px or buttons ${onButtons}px`,
               );
           }
+          // The letters to read stand whole inside the box and touch no other line.
+          const range = document.createRange();
+          range.selectNodeContents(word);
+          for (const line of range.getClientRects()) {
+            if (line.left < box.left - 1 || line.right > box.right + 1)
+              faults.push(`${at}letters to read leave the box`);
+            for (const other of all('.daily-hint-area, .feedback')) {
+              if (other.offsetParent === null || !other.textContent?.trim()) continue;
+              const rect = other.getBoundingClientRect();
+              if (
+                Math.min(line.right, rect.right) - Math.max(line.left, rect.left) > 1 &&
+                Math.min(line.bottom, rect.bottom) - Math.max(line.top, rect.top) > 1
+              )
+                faults.push(`${at}letters to read touch another line`);
+            }
+          }
+        }
+        // The pair number in the corner of a matching button lies over no letters
+        // of the sentence on the left; on the right it badges the picture's corner.
+        for (const no of all('.kit-match__left .kit-match__pair-no', content)) {
+          const number = no.getBoundingClientRect();
+          const button = no.closest('button');
+          if (!button || number.width === 0) continue;
+          const letters = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+          for (let node = letters.nextNode(); node; node = letters.nextNode()) {
+            if (node.parentElement?.closest('.kit-match__pair-no')) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const line of range.getClientRects())
+              if (
+                Math.min(line.right, number.right) - Math.max(line.left, number.left) > 1 &&
+                Math.min(line.bottom, number.bottom) - Math.max(line.top, number.top) > 1
+              )
+                faults.push(`${at}pair number lies over the letters`);
+          }
+        }
+        // Four sentence cards to order stand in one row on the lowest window held
+        // sideways, where a wrapped fourth card would make the box scroll.
+        if (w > h && h < 360) {
+          const tiles = all('.kit-order__bank .kit-order__tile', content).filter(
+            (tile) => tile.offsetParent !== null,
+          );
+          const tops = tiles.map((tile) => tile.getBoundingClientRect().top);
+          if (tiles.length === 4 && Math.max(...tops) - Math.min(...tops) > 4)
+            faults.push(`${at}order cards not in one row`);
         }
         for (const button of all('.kit-choices button, .kit-match__left', content)) {
           if (button.querySelector('svg')) continue;
@@ -352,23 +404,30 @@ function sentenceQuestions(language: 'vi' | 'en'): [string, number, number][] {
                 ? step.left
                 : [];
           keep(item.kind, [item.story, ...labels].map(renderVietPrompt).join('').length, question);
+          // The widest sentence that also stands with a picture, under the picture.
+          if (item.kind === 'fix-sentence' && item.scene)
+            keep('fix-sentence-picture', renderVietPrompt(item.story).length, question);
         } else if (item.kind === 'order' && step.kind === 'order') {
           const cards = step.tiles.map(renderVietPrompt);
           keep('order-whole', cards.join(' ').length, question);
           keep('order-card', Math.max(...cards.map((card) => card.length)), question);
-          if (cards.length === 4)
+          if (cards.length === 4) {
+            keep('order-four', cards.join(' ').length, question);
             keep(
               'order-uneven',
               Math.max(...cards.map((c) => c.length)) - Math.min(...cards.map((c) => c.length)),
               question,
             );
+          }
         }
       }
   setLanguage('vi');
   const wanted = [
     ...SENTENCE_KINDS.filter((kind) => language === 'vi' || kind !== 'listen-sentence'),
+    'fix-sentence-picture',
     'order-whole',
     'order-card',
+    'order-four',
     'order-uneven',
   ];
   expect([...widest.keys()].sort()).toEqual([...wanted].sort());
