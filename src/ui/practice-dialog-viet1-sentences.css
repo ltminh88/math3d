@@ -1,0 +1,71 @@
+/* A sentence question of stages 9-12 in the practice box: the sentence to read
+   stands smaller than a word and may take two lines, broken between syllables,
+   and a sentence on the left button of the matching board wraps inside its
+   button instead of running under the picture. Only cards marked as holding a
+   sentence, and only those two lines: word questions of stages 1-8 keep their
+   sizes to the pixel. The sentence is never smaller than the command above it
+   or the letters on the card's own buttons (22px on a phone, 28px on a
+   tablet), and never under 28px on a tablet, 20px on a phone held upright,
+   18px held sideways; matching sentences at least 26/18/18px. */
+#dialog-content#dialog-content:has(> .daily-steps--viet1) {
+  /* The sentence of a question with a picture stands under the picture, outside
+     the card that carries the mark, so the mark is looked for in the whole box. */
+  &:has([data-sentence]) .viet1-word-line {
+    font-size: 22px;
+    line-height: 1.25;
+    white-space: normal;
+    /* Wide enough for two lines even where the story column would shrink to
+       the longest word once the answers are gone. */
+    min-width: 8.5em;
+  }
+  & [data-sentence] .kit-match__left {
+    font-size: 18px;
+    line-height: 1.1;
+    /* Room for the pair number in the corner, the same on both sides so the
+       letters stay in the middle and never run under the number. */
+    padding-inline: 24px;
+    white-space: normal;
+    /* Balanced lines share the sentence over two even lines instead of
+       leaving one short word alone on the second line. */
+    text-wrap: balance;
+  }
+  /* The pair number rides in the corner of its button: in the flow it drops to
+     a line of its own under a pair of pictures and the board grows over the
+     footer on a low phone. */
+  & [data-sentence] :is(.kit-match__left, .kit-match__right) {
+    position: relative;
+  }
+  & [data-sentence] .kit-match__pair-no {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    margin-left: 0;
+  }
+}
+
+/* Four cards to order stand in one row on the lowest phone held sideways:
+   wrapped, the fourth card drops to a row of its own and the box scrolls. */
+@media (max-height: 359px) and (min-aspect-ratio: 1 / 1) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    & .kit-order__bank:has(> :nth-child(4)) {
+      flex-wrap: nowrap;
+    }
+    & .kit-order__bank:has(> :nth-child(4)) .kit-order__tile {
+      flex: 1 1 0;
+      min-width: min-content;
+      padding-inline: 8px;
+    }
+  }
+}
+
+/* Tablets and computers. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    &:has([data-sentence]) .viet1-word-line {
+      font-size: 32px;
+    }
+    & [data-sentence] .kit-match__left {
+      font-size: 26px;
+    }
+  }
+}
