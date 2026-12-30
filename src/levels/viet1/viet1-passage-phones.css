@@ -1,0 +1,145 @@
+/* Passage cards on upright phones and the lowest windows, after
+   viet1-passage-sideways.css, in the order these rules first stood. */
+/* Upright phones: the passage in the smaller text letters, no stage name,
+   so the hint opening over it need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --viet-text: 20px;
+
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 48px;
+    }
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+  }
+}
+
+/* Two questions on a passage card: the settled line stands over the question
+   after it in the answers' column, not in the stage name's place as a typed
+   two-step sum does, and the passage does not move for it. */
+@media (min-width: 701px) and (min-height: 560px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    & > .numberfort-stage {
+      visibility: visible;
+    }
+    & .kit-step-card__steps {
+      display: flex;
+      grid-area: answers;
+      padding-top: 0;
+    }
+    & .kit-step--done {
+      position: static;
+      grid-area: auto;
+    }
+  }
+}
+
+/* Upright phone, the event cards: tiles at a finger's height and tighter
+   gaps, so the hint opening over them need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+    & :is(.kit-order__slot, .kit-order__tile, .kit-order__done) {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The lowest sideways windows: the passage takes the whole width and the
+   answers stand under it, in the exception letters. */
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --g1-question: story;
+
+    grid-template:
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(0, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 2px;
+    padding-block: 4px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & .kit-step-card__story {
+      grid-area: story;
+    }
+    & > .numberfort-hint {
+      grid-area: hint;
+    }
+    & > .numberfort-next {
+      grid-area: next;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 44px;
+    }
+    & .kit-step-card__story {
+      line-height: 1.15;
+    }
+  }
+}
+
+/* Upright phones, choosing the picture: the hint's room is kept from the
+   start, as on an upright iPad, so the buttons stay under the finger. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
+      min-content;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.25;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    row-gap: 1px;
+    padding-block: 2px;
+
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+}
+
+/* The narrowest upright phones, choosing the picture: the pictures give way
+   before the passage does, so its row is never squeezed under the buttons. */
+@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 72px;
+    }
+  }
+}
