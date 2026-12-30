@@ -9,6 +9,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 export const vietWords = defineBlockWords('viet1', {
   vi: {
     word: '{word}',
+    sentence: '{sentence}',
     picture: '{picture}',
     initial: '{initial}',
     pictureWord: 'Nhìn tranh, chọn từ đúng.',
@@ -73,6 +74,7 @@ export const vietWords = defineBlockWords('viet1', {
   },
   en: {
     word: '{word}',
+    sentence: '{sentence}',
     picture: '{picture}',
     initial: '{initial}',
     pictureWord: 'Look at the picture and choose the right word.',
@@ -137,8 +139,25 @@ export const vietWords = defineBlockWords('viet1', {
   },
 });
 
+/** The prompts that show a whole sentence, and the parameter that holds it. */
+const SENTENCE_PARAM: Readonly<Record<string, string>> = {
+  sentence: 'sentence',
+  sentencePicture: 'sentence',
+  fixSentence: 'sentence',
+  fillWord: 'blank',
+  fillWordNoPicture: 'blank',
+};
+
+/** A whole sentence as a book prints it: a capital first letter and a full stop. */
+const asPrinted = (sentence: string): string =>
+  sentence && `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+
 /** Renders one prompt of a Vietnamese question in the page's language. */
 export function renderVietPrompt(prompt: PromptRef): string {
   if (!prompt.key) return '';
+  const holder = SENTENCE_PARAM[prompt.key];
+  const sentence = holder && prompt.params?.[holder];
+  if (holder && typeof sentence === 'string')
+    return vietWords.text(prompt.key, { ...prompt.params, [holder]: asPrinted(sentence) });
   return vietWords.text(prompt.key, prompt.params);
 }

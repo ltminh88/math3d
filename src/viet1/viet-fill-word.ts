@@ -7,7 +7,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import type { ShortSentence } from './short-sentence';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
-import { pickSentence, sentenceText, sentenceWith } from './viet-sentence-pick';
+import { pickSentence, printedSentence, sentenceText, sentenceWith } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
 
@@ -32,7 +32,7 @@ export function fillWord(
       rng,
       wordOption(sentence.asked, true),
       sentence.wrong.map((word) => wordOption(word, false)),
-      sentenceText(sentence),
+      printedSentence(sentence),
     ),
     [hint('hintFillWord'), hint('hintFillWordTry')],
     { pictures: sentence.pictures },

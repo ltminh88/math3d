@@ -121,6 +121,15 @@ function soundAlike(a: string, b: string): boolean {
   );
 }
 
+/** A whole sentence stands printed as in a book, with a capital and a full stop; gives back
+ * its words as the table has them. */
+function readPrinted(shown: string, where: string): string {
+  const first = shown.charAt(0);
+  check(/[^.]\.$/.test(shown), `${where}: no single full stop after “${shown}”`);
+  check(first === first.toUpperCase(), `${where}: no capital letter in “${shown}”`);
+  return `${first.toLowerCase()}${shown.slice(1, -1)}`;
+}
+
 /** Two sentences read the same somewhere, by hand: syllable by syllable. */
 function sentencesAlikeByHand(a: string, b: string): boolean {
   if (a === b) return false;
@@ -556,12 +565,14 @@ export function solve(
         if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
       });
     } else if (form === 'sentence-picture') {
-      checkShownClean(asked, where);
-      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === asked);
+      const read = readPrinted(asked, where);
+      checkShownClean(read, where);
+      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === read);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${asked}”`);
       pairButtons(fitting[0] as SolverSentence, where);
     } else if (form === 'fix-sentence') {
       check(pictures.length === 2, `${where}: expected two pictures`);
+      const read = readPrinted(asked, where);
       const fitting = sentences.filter(
         (sentence) =>
           JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
@@ -569,7 +580,7 @@ export function solve(
             (word) =>
               sentence.cards
                 .map((card, at) => (at === sentence.cards.indexOf(sentence.asked) ? word : card))
-                .join(' ') === asked,
+                .join(' ') === read,
           ),
       );
       check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the printed one`);
@@ -601,12 +612,13 @@ export function solve(
       });
     } else if (form === 'fill-word') {
       check(pictures.length === 2, `${where}: expected two pictures`);
+      const read = readPrinted(asked, where);
       const fitting = sentences.filter(
         (sentence) =>
           JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
           sentence.cards
             .map((card, at) => (at === sentence.cards.indexOf(sentence.asked) ? '___' : card))
-            .join(' ') === asked,
+            .join(' ') === read,
       );
       check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the blank`);
       const sentence = fitting[0] as SolverSentence;
@@ -824,8 +836,9 @@ export function solve(
     );
     check(sharing, `${where}: no two picture pairs share a picture`);
     left.forEach((text, at) => {
-      checkShownClean(text, where);
-      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === text);
+      const read = readPrinted(text, where);
+      checkShownClean(read, where);
+      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === read);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${text}”`);
       const pair = (fitting[0] as SolverSentence).pictures.join('');
       check(

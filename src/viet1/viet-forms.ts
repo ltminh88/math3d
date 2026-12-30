@@ -27,14 +27,18 @@ export function choiceStep(
   rng: Rng,
   right: ChoiceOption,
   wrong: ChoiceOption[],
-  solved?: string,
+  solved?: string | PromptRef,
 ): VietItem['steps'] {
   return [
     {
       kind: 'choice',
       prompt: { key: '' },
       options: shuffled(rng, [right, ...wrong]),
-      ...(solved ? { solved: { key: 'word', params: { word: solved } } } : {}),
+      ...(solved
+        ? {
+            solved: typeof solved === 'string' ? { key: 'word', params: { word: solved } } : solved,
+          }
+        : {}),
     },
   ];
 }
