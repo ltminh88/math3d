@@ -113,6 +113,8 @@ export function canStandBeside(target: VietWord, other: VietWord): boolean {
 
 function besideUncached(target: VietWord, other: VietWord): boolean {
   if (other.word === target.word) return false;
+  // Asked first: it is the cheapest check, and it turns away nine words in ten.
+  if (!nearWords(target.word, other.word)) return false;
   // Read aloud the same as the word or as any other name of either picture: a card giỏ
   // beside a vỏ sò picture still sounds like vỏ, one of its names.
   const targetNames = [target.word, ...(target.alsoCalled ?? [])];
@@ -136,8 +138,7 @@ function besideUncached(target: VietWord, other: VietWord): boolean {
     return false;
   if (target.alsoCalled?.includes(other.word)) return false;
   if (other.alsoCalled?.includes(target.word)) return false;
-  if (target.picture && other.picture === target.picture) return false;
-  return nearWords(target.word, other.word);
+  return !(target.picture && other.picture === target.picture);
 }
 
 /** Wrong answers for a target from a pool: near it, and no two sharing one picture, so a
@@ -173,10 +174,14 @@ export function pickTarget(
   let ready = READY_CACHE.get(key);
   if (!ready) {
     ready = targets.filter((target) => {
-      const beside = pool.filter((other) => canStandBeside(target, other));
-      const pictures = new Set(beside.map((other) => other.picture).filter(Boolean));
-      const unpictured = beside.filter((other) => !other.picture).length;
-      return pictures.size + unpictured >= count;
+      const pictures = new Set<string>();
+      let unpictured = 0;
+      return pool.some((other) => {
+        if (!canStandBeside(target, other)) return false;
+        if (other.picture) pictures.add(other.picture);
+        else unpictured++;
+        return pictures.size + unpictured >= count;
+      });
     });
     READY_CACHE.set(key, ready);
   }

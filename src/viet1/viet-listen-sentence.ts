@@ -39,7 +39,7 @@ export function listenSentence(
   const alike = (one: ShortSentence, other: ShortSentence): boolean =>
     sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table, (other) => alike(one, other)),
+    canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
   );
   const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
   const scenes = [sentence, ...wrong];

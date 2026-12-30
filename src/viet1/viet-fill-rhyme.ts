@@ -23,8 +23,6 @@ import type { VietWord } from './words-types';
 
 const hint = (key: string): PromptRef => ({ key });
 
-/** The clean wrong rhymes for a target: learned by the stage, joining soundly with its
- * first sound and tone to no blocked syllable and no name of the picture. */
 interface Candidate {
   readonly target: VietWord;
   /** Which syllable carries the blank. */
@@ -33,6 +31,8 @@ interface Candidate {
   readonly fresh: boolean;
 }
 
+/** The clean wrong rhymes for a target: learned by the stage, joining soundly with its
+ * first sound and tone to no blocked syllable and no name of the picture. */
 function wrongRhymesOf(stage: number, candidate: Candidate): string[] {
   const { target, at, head } = candidate;
   const syllables = target.word.split(' ');
