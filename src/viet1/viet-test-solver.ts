@@ -231,7 +231,8 @@ export type Form =
   | 'order-word'
   | 'fill-last'
   | 'fix-final'
-  | 'fill-word';
+  | 'fill-word'
+  | 'match-sentence';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -255,6 +256,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Nối tiếng với tranh đúng.', 'match'],
     ['Match each word to its picture.', 'match'],
     ['Nối vần với tranh đúng.', 'match'],
+    ['Nối câu với tranh đúng.', 'match-sentence'],
+    ['Match each sentence to its picture.', 'match-sentence'],
     ['Match each rhyme to its picture.', 'match'],
     ['Nhìn tranh, chọn từ viết đúng.', 'fix-final'],
     ['Look at the picture and choose the word written right.', 'fix-final'],
@@ -662,6 +665,42 @@ export function solve(
       `${where}: answer spells “${spelled}”, pictures say “${sentence.cards.join(' ')}”`,
     );
     check(cards.join(' ') !== spelled, `${where}: cards already stand in their right order`);
+    return form;
+  }
+
+  if (step.kind === 'match' && form === 'match-sentence') {
+    const left = step.left.map((card) => renderVietPrompt(card));
+    const right = step.right.map((option) => renderVietPrompt(option.label));
+    check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
+    check(new Set(left).size === 3, `${where}: a sentence stands twice on the left`);
+    check(new Set(right).size === 3, `${where}: a picture pair stands twice on the right`);
+    const picturesOfPair = (pair: string): string[] =>
+      [...pair].filter((letter) => letter !== '\ufe0f');
+    const sharing = right.some((pair, at) =>
+      right.some(
+        (other, i) =>
+          i > at && picturesOfPair(pair).some((picture) => picturesOfPair(other).includes(picture)),
+      ),
+    );
+    check(sharing, `${where}: no two picture pairs share a picture`);
+    left.forEach((text, at) => {
+      checkShownClean(text, where);
+      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === text);
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${text}”`);
+      const pair = (fitting[0] as SolverSentence).pictures.join('');
+      check(
+        right[step.pairs[at] as number] === pair,
+        `${where}: “${text}” is joined to ${right[step.pairs[at] as number]}, its pictures are ${pair}`,
+      );
+      check(
+        right.filter((one) => one === pair).length === 1,
+        `${where}: the pair ${pair} stands more than once`,
+      );
+    });
+    check(
+      JSON.stringify([...step.pairs].sort((a, b) => a - b)) === '[0,1,2]',
+      `${where}: pairs are not one picture pair each`,
+    );
     return form;
   }
 

@@ -5,6 +5,7 @@ import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ShortSentence } from './short-sentence';
 import { fillWord } from './viet-fill-word';
+import { matchSentence } from './viet-match-sentence';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
 
@@ -47,6 +48,18 @@ describe('sentence forms of stages 9–12', () => {
         expect(step.options).toHaveLength(3);
         expect(renderVietPrompt(step.solved ?? { key: '' })).toBe(item.word);
         expect(item.story.params?.blank).toContain('___');
+      }
+    }
+    setLanguage('vi');
+  });
+
+  it('match-sentence: three sentences, three picture pairs, two sharing a picture', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (let seed = 0; seed < 200; seed++) {
+        const item = matchSentence(mulberry32(seed), 9, 1, HAND_SENTENCES);
+        expect(item.kind).toBe('match-sentence');
+        expect(solve(item, [], HAND_SENTENCES)).toBe('match-sentence');
       }
     }
     setLanguage('vi');
