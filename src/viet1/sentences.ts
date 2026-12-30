@@ -1,15 +1,19 @@
-// The short sentences of stages 9–12, gathered for the generators. The stage tables
-// (sentences-stage9.ts … sentences-stage12.ts) are written beside this file; until one
-// stands here its stage deals only the forms that need no sentence table.
+// The short sentences of stages 9–12, gathered for the generators from the
+// stage tables beside this file (sentences-stage9.ts … sentences-stage12.ts).
+import { STAGE9_SENTENCES } from './sentences-stage9';
+import { STAGE10_SENTENCES } from './sentences-stage10';
+import { STAGE11_SENTENCES } from './sentences-stage11';
+import { STAGE12_SENTENCES } from './sentences-stage12';
 import type { ShortSentence } from './short-sentence';
 
 export type { ShortSentence } from './short-sentence';
+export { STAGE9_SENTENCES, STAGE10_SENTENCES, STAGE11_SENTENCES, STAGE12_SENTENCES };
 
 export const SENTENCES_BY_STAGE: Readonly<Record<number, readonly ShortSentence[]>> = {
-  9: [],
-  10: [],
-  11: [],
-  12: [],
+  9: STAGE9_SENTENCES,
+  10: STAGE10_SENTENCES,
+  11: STAGE11_SENTENCES,
+  12: STAGE12_SENTENCES,
 };
 
 /** The sentences of one stage, or none while its table is not written yet. */
