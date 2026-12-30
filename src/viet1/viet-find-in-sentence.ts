@@ -6,9 +6,11 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { rhymesOfStages } from './learning-order';
+import type { LongPassage } from './long-passage';
 import type { NatureSentence } from './nature-sentence';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
+import { firstSentence, passageText } from './viet-passage-forms';
 import { headOf, pick, shuffled } from './viet-pick';
 import { sentenceText } from './viet-sentence-pick';
 
@@ -89,5 +91,103 @@ export function findInSentence(
       asked.syllable,
     ),
     [hint('hintRead'), hint('hintFindRhyme')],
+  );
+}
+
+/** Proper names never asked about and never a wrong button, even sentence-first. */
+const NAMES = new Set(['nam', 'hà', 'lan', 'bình', 'chi', 'tú']);
+
+interface PassageAsked {
+  readonly passage: LongPassage;
+  readonly syllable: string;
+  readonly rhyme: string;
+  readonly wrong: readonly string[];
+}
+
+/** The syllables of a text as buttons: no punctuation, written small. */
+const passageSyllables = (passage: LongPassage): string[] =>
+  passageText(passage)
+    .replace(/[.,!?;:]/g, '')
+    .toLowerCase()
+    .split(' ')
+    .filter(Boolean);
+
+function passageAskedOf(passage: LongPassage, learned: ReadonlySet<string>): PassageAsked[] {
+  const syllables = passageSyllables(passage);
+  const rhymes = syllables.map((one) => headOf(one)?.rhyme ?? '');
+  const out: PassageAsked[] = [];
+  [...new Set(syllables)].forEach((syllable) => {
+    if (NAMES.has(syllable)) return;
+    const rhyme = headOf(syllable)?.rhyme ?? '';
+    if (!learned.has(rhyme)) return;
+    // Exactly one different syllable of the text carries the rhyme.
+    const carrying = [...new Set(syllables.filter((_one, at) => rhymes[at] === rhyme))];
+    if (carrying.length !== 1) return;
+    const wrong = [...new Set(syllables)].filter(
+      (one) => one !== syllable && !NAMES.has(one) && headOf(one)?.rhyme !== rhyme,
+    );
+    if (wrong.length >= 2) out.push({ passage, syllable, rhyme, wrong });
+  });
+  return out;
+}
+
+const RHYMES_5_TO_12 = rhymesOfStages(5, 12);
+const RHYMES_9_TO_12 = rhymesOfStages(9, 12);
+const POOL_CACHE = new WeakMap<readonly LongPassage[], PassageAsked[]>();
+
+/** Every syllable a table can ask about, remembered per table: the whole table is
+ * read against every question otherwise. */
+function passagePool(table: readonly LongPassage[]): PassageAsked[] {
+  let pool = POOL_CACHE.get(table);
+  if (!pool) {
+    pool = table.flatMap((passage) => passageAskedOf(passage, RHYMES_5_TO_12));
+    POOL_CACHE.set(table, pool);
+  }
+  return pool;
+}
+
+/** A passage of the table can be asked about in this form. */
+export const findInPassageUsable = (table: readonly LongPassage[]): boolean =>
+  passagePool(table).length > 0;
+
+export function findInPassage(
+  rng: Rng,
+  stage: number,
+  tier: SkillTier,
+  table: readonly LongPassage[],
+): VietItem {
+  const pool = passagePool(table);
+  if (!pool.length) throw new Error('viet find-in-passage: no passage to ask about');
+  const preferred = pool.filter((one) => RHYMES_9_TO_12.has(one.rhyme));
+  const asked = pick(rng, preferred.length ? preferred : pool);
+  const sharesLetter = (one: string): boolean =>
+    [...(headOf(one)?.rhyme ?? '')].some((letter) => asked.rhyme.includes(letter));
+  const near = shuffled(rng, asked.wrong.filter(sharesLetter));
+  const far = shuffled(
+    rng,
+    asked.wrong.filter((one) => !sharesLetter(one)),
+  );
+  const wrong = [...near, ...far].slice(0, 2);
+  const buttons = [asked.syllable, ...wrong];
+  return makeVietItem(
+    stage,
+    tier,
+    'find-in-passage',
+    firstSentence(asked.passage),
+    {
+      key: 'findInPassage',
+      params: {
+        rhyme: asked.rhyme,
+        passage: passageText(asked.passage),
+        words: buttons.join(', '),
+      },
+    },
+    choiceStep(
+      rng,
+      wordOption(asked.syllable, true),
+      wrong.map((one) => wordOption(one, false)),
+      asked.syllable,
+    ),
+    [hint('hintRead'), hint('hintFindRhymeWord')],
   );
 }

@@ -6,10 +6,12 @@
 import { defineBlockWords } from '../grade1/grade1-block-words';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { vietWords17To20 } from './viet-strings-17-20';
+import { vietWords21To24 } from './viet-strings-21-24';
 
 export const vietWords = defineBlockWords('viet1', {
   vi: {
     ...vietWords17To20.vi,
+    ...vietWords21To24.vi,
     word: '{word}',
     sentence: '{sentence}',
     picture: '{picture}',
@@ -90,6 +92,7 @@ export const vietWords = defineBlockWords('viet1', {
   },
   en: {
     ...vietWords17To20.en,
+    ...vietWords21To24.en,
     word: '{word}',
     sentence: '{sentence}',
     picture: '{picture}',

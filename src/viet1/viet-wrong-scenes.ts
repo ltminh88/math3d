@@ -6,9 +6,43 @@ import type { Rng } from '../learning/seeded-rng';
 import { pick, shuffled } from './viet-pick';
 import { buttonSentences, type SceneSentence } from './viet-sentence-pick';
 
-const pairKey = (pictures: readonly [string, string]): string => [...pictures].sort().join('|');
+const PAIR_KEYS = new WeakMap<SceneSentence, string>();
+
+/** A scene's picture pair as one key, remembered per sentence. */
+function pairKey(sentence: SceneSentence): string {
+  let key = PAIR_KEYS.get(sentence);
+  if (key === undefined) {
+    key = [...(sentence.pictures ?? [])].sort().join('|');
+    PAIR_KEYS.set(sentence, key);
+  }
+  return key;
+}
 
 type Exclude<S extends SceneSentence> = (sentence: S) => boolean;
+
+const BUTTON_CACHE = new WeakMap<readonly SceneSentence[], SceneSentence[]>();
+const ROWS_CACHE = new WeakMap<readonly object[], unknown[]>();
+
+/** Rows made from a table, remembered per table. */
+export function cachedRows<T extends object, R>(table: readonly T[], make: (one: T) => R): R[] {
+  let rows = ROWS_CACHE.get(table) as R[] | undefined;
+  if (!rows) {
+    rows = table.map(make);
+    ROWS_CACHE.set(table, rows);
+  }
+  return rows;
+}
+
+/** The button sentences of a table, remembered: segmenting every picture each time
+ * a neighbour is sought is the slow part of dealing a scene. */
+function buttonRows<S extends SceneSentence>(table: readonly S[]): S[] {
+  let rows = BUTTON_CACHE.get(table);
+  if (!rows) {
+    rows = buttonSentences(table);
+    BUTTON_CACHE.set(table, rows);
+  }
+  return rows as S[];
+}
 
 /** Other scenes that may stand beside this one: a different pair, not excluded. */
 function neighbours<S extends SceneSentence>(
@@ -17,11 +51,11 @@ function neighbours<S extends SceneSentence>(
   exclude: Exclude<S>,
 ): S[] {
   if (!target.pictures) return [];
-  const seen = new Set([pairKey(target.pictures)]);
+  const seen = new Set([pairKey(target)]);
   const rest: S[] = [];
-  for (const sentence of buttonSentences(table)) {
+  for (const sentence of buttonRows(table)) {
     if (exclude(sentence) || !sentence.pictures) continue;
-    const key = pairKey(sentence.pictures);
+    const key = pairKey(sentence);
     if (seen.has(key)) continue;
     seen.add(key);
     rest.push(sentence);

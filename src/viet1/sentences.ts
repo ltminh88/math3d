@@ -2,15 +2,18 @@
 // stage tables beside this file (sentences-stage9.ts … sentences-stage12.ts).
 // Later stages gather their tables the same way; until one stands here its
 // stage deals only the forms that need no sentence table.
-
 import { STAGE16_DEED_SENTENCES } from './deed-sentences-stage16';
 import type { JobPlace } from './job-place';
 import { JOB_PLACES } from './job-places';
+import type { LongPassage } from './long-passage';
 import type { NatureSentence } from './nature-sentence';
 import { STAGE18_SENTENCES } from './nature-sentences-stage18';
 import type { Passage } from './passage';
 import { STAGE17_PASSAGES } from './passages-stage17';
 import { STAGE19_PASSAGES } from './passages-stage19';
+import { STAGE21_PASSAGES } from './passages-stage21';
+import { STAGE22_PASSAGES } from './passages-stage22';
+import { STAGE23_PASSAGES } from './passages-stage23';
 import { STAGE9_SENTENCES } from './sentences-stage9';
 import { STAGE10_SENTENCES } from './sentences-stage10';
 import { STAGE11_SENTENCES } from './sentences-stage11';
@@ -99,3 +102,16 @@ export const NAME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSent
 /** The name sentences of one stage, or none while its table is not written yet. */
 export const nameSentencesOf = (stage: number): readonly ThemeSentence[] =>
   NAME_SENTENCES_BY_STAGE[stage] ?? [];
+
+export type { LongPassage } from './long-passage';
+
+/** The long passages of stages 21–23, gathered the same way. */
+export const LONG_PASSAGES_BY_STAGE: Readonly<Record<number, readonly LongPassage[]>> = {
+  21: STAGE21_PASSAGES,
+  22: STAGE22_PASSAGES,
+  23: STAGE23_PASSAGES,
+};
+
+/** The long passages of one stage, or none while its table is not written yet. */
+export const longPassagesOf = (stage: number): readonly LongPassage[] =>
+  LONG_PASSAGES_BY_STAGE[stage] ?? [];

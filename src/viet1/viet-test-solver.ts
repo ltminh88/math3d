@@ -288,7 +288,12 @@ export type Form =
   | 'passage-events'
   | 'find-in-sentence'
   | 'match-job'
-  | 'proper-name';
+  | 'proper-name'
+  | 'passage-pair'
+  | 'find-in-passage'
+  | 'passage-gap'
+  | 'passage-about'
+  | 'passage-ending';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -373,15 +378,25 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Read this, then answer: (.+)$/, 'passage-question'],
     [/^Đọc bài rồi xếp thẻ: (.+)$/, 'passage-events'],
     [/^Read this, then order the cards: (.+)$/, 'passage-events'],
+    [/^Chọn từ còn thiếu trong bài: (.+)$/, 'passage-gap'],
+    [/^Choose the missing word: (.+)$/, 'passage-gap'],
+    [/^Đọc bài rồi chọn câu cuối: (.+)$/, 'passage-ending'],
+    [/^Read this, then choose the last sentence: (.+)$/, 'passage-ending'],
     [/^Chọn cách viết đúng tên riêng: (.+)$/, 'proper-name'],
     [/^Choose the right way to write the name: (.+)$/, 'proper-name'],
     [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
     [/^Which syllable has the (.+) tone\?$/, 'find-tone'],
   ];
+  const gapInEnglish = story.match(/^Choose the missing word: (.+\. .+)$/);
+  if (gapInEnglish) return { form: 'passage-gap', asked: gapInEnglish[1] as string };
   const findIn = story.match(
     /^(?:Tìm tiếng có vần|Find the syllable with the rhyme) (.+?) (?:trong câu:|in this sentence:) (.+)$/,
   );
   if (findIn) return { form: 'find-in-sentence', asked: `${findIn[1]}\n${findIn[2]}` };
+  const findInText = story.match(
+    /^(?:Tìm tiếng có vần|Find the syllable with the rhyme) (.+?) (?:trong bài:|in this text:) (.+)$/,
+  );
+  if (findInText) return { form: 'find-in-passage', asked: `${findInText[1]}\n${findInText[2]}` };
   for (const [pattern, form] of patterns) {
     const found = story.match(pattern);
     if (found) return { form, asked: found[1] as string };
@@ -408,7 +423,7 @@ export interface SolverSentence {
 export interface SolverPassage {
   readonly sentences: readonly string[];
   readonly pictures?: readonly [string, string];
-  readonly questions: readonly {
+  readonly questions?: readonly {
     readonly ask: string;
     readonly right: string;
     readonly wrong: readonly [string, string];
@@ -416,6 +431,9 @@ export interface SolverPassage {
   readonly idea?: { readonly right: string; readonly wrong: readonly [string, string] };
   readonly events?: readonly string[];
   readonly says?: { readonly right: string; readonly wrong: string };
+  readonly about?: { readonly right: string; readonly wrong: readonly [string, string] };
+  readonly gap?: { readonly word: string; readonly wrong: readonly [string, string] };
+  readonly endings?: readonly [string, string];
 }
 
 export interface SolverJob {
@@ -439,8 +457,44 @@ export function solve(
     const promptKey = item.steps[0]?.prompt.key;
     if (promptKey === 'passageIdeaPrompt') form = 'passage-idea';
     if (promptKey === 'passageTrueFalsePrompt') form = 'passage-true-false';
+    if (promptKey === 'passageAboutPrompt') form = 'passage-about';
+    if (item.steps.length === 2) form = 'passage-pair';
   }
   const where = `${form} “${story}”`;
+  if (form === 'passage-pair') {
+    check(item.steps.length === 2, `${where}: not two steps`);
+    check(item.hints.length === 2, `${where}: not two hint pairs`);
+    const fitting = (tables.passages ?? []).filter((one) => one.sentences.join(' ') === asked);
+    check(fitting.length === 1, `${where}: ${fitting.length} passages read as shown`);
+    const passage = fitting[0] as SolverPassage;
+    const questions = passage.questions ?? [];
+    let firstAt = -1;
+    item.steps.forEach((pairStep, at) => {
+      check(pairStep.kind === 'choice', `${where}: step ${at} is no choice`);
+      if (pairStep.kind !== 'choice') return;
+      const prompt = renderVietPrompt(pairStep.prompt);
+      const questionAt = questions.findIndex((one) => one.ask === prompt);
+      check(questionAt >= 0, `${where}: no question asks “${prompt}”`);
+      if (at === 0) firstAt = questionAt;
+      check(questionAt === firstAt + at, `${where}: questions do not follow each other`);
+      const question = questions[questionAt] as (typeof questions)[number];
+      const texts = pairStep.options.map((option) => renderVietPrompt(option.label));
+      check(texts.length === 3, `${where}: step ${at} has ${texts.length} buttons`);
+      pairStep.options.forEach((option, on) => {
+        checkShownClean(texts[on] as string, where);
+        check(
+          option.correct === (texts[on] === question.right),
+          `${where}: button ${texts[on]} marked ${option.correct}`,
+        );
+        if (texts[on] !== question.right)
+          check(
+            (question.wrong as readonly string[]).includes(texts[on] as string),
+            `${where}: button ${texts[on]} is no wrong answer of the question`,
+          );
+      });
+    });
+    return form;
+  }
   const step = item.steps[0];
   check(item.steps.length === 1 && step !== undefined, `${where}: not one step`);
   if (!step) return form;
@@ -794,7 +848,8 @@ export function solve(
     } else if (
       form === 'passage-picture' ||
       form === 'passage-question' ||
-      form === 'passage-idea'
+      form === 'passage-idea' ||
+      form === 'passage-about'
     ) {
       const passages = tables.passages ?? [];
       const fitting = passages.filter((one) => one.sentences.join(' ') === asked);
@@ -823,7 +878,7 @@ export function solve(
         check(firstShared && secondShared, `${where}: wrong pairs share one side only`);
       } else if (form === 'passage-question') {
         const prompt = renderVietPrompt(step.prompt);
-        const question = passage.questions.find((one) => one.ask === prompt);
+        const question = (passage.questions ?? []).find((one) => one.ask === prompt);
         check(question !== undefined, `${where}: no question asks “${prompt}”`);
         shown.forEach((button, at) => {
           checkShownClean(button.text, where);
@@ -832,6 +887,22 @@ export function solve(
             check(
               ((question?.wrong ?? []) as readonly string[]).includes(button.text),
               `${where}: button ${button.text} is no wrong answer of the question`,
+            );
+        });
+      } else if (form === 'passage-about') {
+        check(
+          ['Bài này nói về điều gì?', 'What is this text about?'].includes(
+            renderVietPrompt(step.prompt),
+          ),
+          `${where}: the prompt does not ask what the text is about`,
+        );
+        shown.forEach((button, at) => {
+          checkShownClean(button.text, where);
+          matches[at] = button.text === passage.about?.right;
+          if (!matches[at])
+            check(
+              ((passage.about?.wrong ?? []) as readonly string[]).includes(button.text),
+              `${where}: button “${button.text}” is no part-only answer`,
             );
         });
       } else {
@@ -852,6 +923,85 @@ export function solve(
             );
         });
       }
+    } else if (form === 'passage-gap') {
+      const fitting = (tables.passages ?? []).filter((one) => {
+        if (!one.gap) return false;
+        const text = one.sentences.join(' ');
+        const at = text.indexOf(one.gap.word);
+        return (
+          at >= 0 && `${text.slice(0, at)}___${text.slice(at + one.gap.word.length)}` === asked
+        );
+      });
+      check(fitting.length === 1, `${where}: ${fitting.length} passages fit the blank`);
+      const passage = fitting[0] as SolverPassage;
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        matches[at] = button.text === passage.gap?.word;
+        if (!matches[at])
+          check(
+            ((passage.gap?.wrong ?? []) as readonly string[]).includes(button.text),
+            `${where}: button ${button.text} is no wrong word of the gap`,
+          );
+      });
+      const settled = passage.sentences.find((one) => one.includes(passage.gap?.word ?? ''));
+      check(
+        renderVietPrompt(step.solved ?? { key: '' }) === settled,
+        `${where}: the settled line is not the sentence with the word`,
+      );
+    } else if (form === 'passage-ending') {
+      check(
+        ['Câu nào hợp làm câu cuối?', 'Which sentence fits best at the end?'].includes(
+          renderVietPrompt(step.prompt),
+        ),
+        `${where}: the prompt does not ask for the last sentence`,
+      );
+      const fitting = (tables.passages ?? []).filter(
+        (one) => one.sentences.slice(0, 3).join(' ') === asked,
+      );
+      check(fitting.length === 1, `${where}: ${fitting.length} passages read as shown`);
+      const passage = fitting[0] as SolverPassage;
+      shown.forEach((button, at) => {
+        readPrinted(button.text, where);
+        checkShownClean(button.text, where);
+        matches[at] = button.text === passage.sentences[3];
+        if (!matches[at])
+          check(
+            ((passage.endings ?? []) as readonly string[]).includes(button.text),
+            `${where}: button “${button.text}” is no ending of the passage`,
+          );
+      });
+    } else if (form === 'find-in-passage') {
+      const [rhyme, printed] = asked.split('\n');
+      const syllables = (printed as string)
+        .replace(/[.,!?;:]/g, '')
+        .toLowerCase()
+        .split(' ')
+        .filter(Boolean);
+      for (const syllable of syllables) checkShownClean(syllable, where);
+      const names = new Set(['nam', 'hà', 'lan', 'bình', 'chi', 'tú']);
+      const carrying = [...new Set(syllables.filter((one) => splitByHand(one)?.rhyme === rhyme))];
+      check(carrying.length === 1, `${where}: rhyme ${rhyme} in ${carrying.length} syllables`);
+      const right = carrying[0] as string;
+      check(!names.has(right), `${where}: the syllable asked about is a name`);
+      const texts = shown.map((button) => button.text);
+      check(new Set(texts).size === texts.length, `${where}: a button stands twice`);
+      const sharesLetter = (one: string): boolean =>
+        [...(splitByHand(one)?.rhyme ?? '')].some((letter) => (rhyme as string).includes(letter));
+      const nearAvailable = [...new Set(syllables.filter((one) => one !== right))].filter(
+        (one) => !names.has(one) && splitByHand(one)?.rhyme !== rhyme && sharesLetter(one),
+      ).length;
+      let nearShown = 0;
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        check(syllables.includes(button.text), `${where}: button ${button.text} not in text`);
+        check(!names.has(button.text), `${where}: button ${button.text} is a name`);
+        matches[at] = splitByHand(button.text)?.rhyme === rhyme;
+        if (!matches[at] && sharesLetter(button.text)) nearShown++;
+      });
+      check(
+        nearShown === Math.min(2, nearAvailable),
+        `${where}: ${nearShown} wrong buttons share a letter with ${rhyme}, ${nearAvailable} could`,
+      );
     } else if (form === 'find-in-sentence') {
       const [rhyme, printed] = asked.split('\n');
       const read = readPrinted(printed as string, where);
@@ -1129,7 +1279,7 @@ export function solve(
     const events = (fitting[0] as SolverPassage).events ?? [];
     const cards = step.tiles.map((tile) => renderVietPrompt(tile));
     for (const card of cards) checkShownClean(card, where);
-    check(cards.length === 3, `${where}: not three event cards`);
+    check(cards.length === events.length && [3, 4].includes(cards.length), `${where}: event cards`);
     const spelled = step.answer.map((at) => cards[at]);
     check(
       JSON.stringify(spelled) === JSON.stringify(events),
