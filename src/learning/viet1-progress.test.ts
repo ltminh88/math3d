@@ -1,6 +1,7 @@
 // One row per grade-1 Vietnamese block the child has met: stages passed among the open
 // ones, and the last ten first tries across the block's skills, newest skill first.
 import { describe, expect, it } from 'vitest';
+import { VIET1_STAGES } from '../levels/viet1/viet1-stages';
 import type { FactStat } from './learning-types';
 import { newFactStat } from './leitner-box';
 import { viet1Progress } from './viet1-progress';
@@ -39,10 +40,11 @@ describe('viet1Progress', () => {
   });
 
   it('a block not in the stage table has no row yet', () => {
+    const next = Math.max(...VIET1_STAGES.map(({ stage }) => stage)) + 1;
     const rows = viet1Progress({
-      stageStars: [0, 0, 0, 0, 1],
-      readyStages: [1, 2, 3, 4, 5, 6, 7, 8],
-      factStats: { 'sk:viet1-stage5': stat({ recent: 0b101, recentCount: 3 }) },
+      stageStars: [...Array.from({ length: next - 1 }, () => 0), 1],
+      readyStages: Array.from({ length: next }, (_, at) => at + 1),
+      factStats: { [`sk:viet1-stage${next}`]: stat({ recent: 0b101, recentCount: 3 }) },
     });
     expect(rows).toEqual([]);
   });

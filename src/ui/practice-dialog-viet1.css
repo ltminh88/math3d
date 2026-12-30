@@ -8,6 +8,7 @@
   --v1-word: 30px;
   --v1-button-text: 22px;
   --v1-button: 44px;
+  --v1-picture: 40px;
   --v1-gap: 8px;
 
   & :is(.viet1-word-line, .kit-step__statement) {
@@ -24,7 +25,8 @@
     font-size: var(--v1-button-text);
     font-weight: 800;
   }
-  & :is(.kit-choices, .kit-verdict, .kit-match, .kit-order, .kit-order__bank) {
+  & :is(.kit-choices, .kit-verdict, .kit-order, .kit-order__bank),
+  & :is(.kit-match, .kit-match__columns, .kit-match__column) {
     gap: var(--v1-gap);
   }
   & :is(.kit-choices, .kit-verdict) button {
@@ -36,6 +38,33 @@
     min-height: var(--v1-button);
     font-size: var(--v1-button-text);
     font-weight: 800;
+  }
+
+  /* The word is never broken, so the column it stands in is at least as wide as the word:
+     otherwise a long one ("chong chóng") lies over the first answer. */
+  & .kit-step-card:has(.viet1-word-line) {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 1.5fr);
+  }
+
+  /* Words to join to pictures: both columns in rows of one height. A picture is drawn inside a
+     taller line of its own font, which must not make the box scroll. */
+  & .kit-match__column {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+  & .kit-match :is(.kit-match__left, .kit-match__right) {
+    height: auto;
+    padding: 2px 14px;
+    text-align: center;
+  }
+  & .kit-match .kit-match__left {
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  & .kit-match .kit-match__right {
+    overflow: hidden;
+    font-size: var(--v1-picture);
+    line-height: 1.1;
   }
 
   /* The syllable as it grows and Done side by side, under them three rows of three cards. The
@@ -99,6 +128,7 @@
     --v1-word: 40px;
     --v1-button-text: 28px;
     --v1-button: 56px;
+    --v1-picture: 56px;
 
     & .viet1-tone-mark {
       min-width: 42px;
@@ -116,6 +146,23 @@
   #dialog-content#dialog-content:has(> .daily-steps--viet1) {
     & .viet1-build {
       --v1-gap: 6px;
+    }
+    /* The question and its loudspeaker stand beside the board, so they stay after a wrong answer. */
+    & .kit-step-card:has(.kit-match) {
+      display: grid;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    & .kit-step-card:is(:has(.viet1-word-line), :has(.kit-match)) {
+      grid-template-columns: minmax(min-content, 2fr) minmax(0, 5fr);
+    }
+    & .kit-step-card:has(.kit-match) .kit-step-card__story {
+      display: block;
+      padding-right: 0;
+      font-size: 16px;
+    }
+    & .kit-match .kit-match__right {
+      line-height: 1;
     }
     & > .daily-footer button {
       min-height: 45px;

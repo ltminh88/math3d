@@ -1,8 +1,9 @@
 // A Vietnamese question in the practice box, the widest real question of each
-// of the thirteen kinds of stages 1-4, opened one by one in the box itself:
+// kind of stages 1-8, opened one by one in the box itself:
 // just asked, with three hints open, answered wrong, and done, in both
 // languages with a voice for each. No scroll, no button covered, cut or
-// overlapping, buttons apart, and the word to read large on its own line.
+// overlapping, buttons apart, the word to read large on its own line, and
+// letters inside their own button and over no other one.
 // Every state is proved reached before it is measured.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -21,6 +22,7 @@ const SIZES = [
   [834, 1194],
   [810, 1080],
   [748, 670],
+  [1133, 637],
   [667, 331],
   [740, 360],
   [844, 390],
@@ -28,21 +30,35 @@ const SIZES = [
   [360, 640],
 ] as const;
 
-// skill, seed, tier: the widest question of each kind (stage 1-4 kinds).
+// skill, seed, tier: the widest question of each kind of stages 1-4.
 const QUESTIONS: readonly [string, number, number][] = [
   ['viet1-stage4', 79, 1],
-  ['viet1-stage2', 353, 1],
+  ['viet1-stage2', 45, 1],
   ['viet1-stage1', 1, 2],
   ['viet1-stage2', 154, 2],
   ['viet1-stage2', 7, 2],
   ['viet1-stage2', 10, 3],
   ['viet1-stage3', 309, 3],
   ['viet1-stage2', 205, 3],
-  ['viet1-stage2', 2, 1],
+  ['viet1-stage2', 4, 1],
+  ['viet1-stage2', 22, 1],
   ['viet1-stage2', 373, 2],
   ['viet1-stage3', 109, 2],
   ['viet1-stage4', 1, 1],
   ['viet1-stage4', 2, 2],
+];
+
+// The wider ones of stages 5-8. In English only the short command above them differs: once is enough.
+const LATER_QUESTIONS: readonly [string, number, number][] = [
+  ['viet1-stage8', 178, 1],
+  ['viet1-stage8', 609, 1],
+  ['viet1-stage8', 245, 3],
+  ['viet1-stage8', 18, 2],
+  ['viet1-stage7', 61, 2],
+  ['viet1-stage7', 1, 3],
+  ['viet1-stage5', 398, 1],
+  ['viet1-stage6', 7, 1],
+  ['viet1-stage6', 177, 3],
 ];
 
 async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
@@ -59,7 +75,12 @@ async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await openAs(page, GRADE1_NAME);
 }
 
-function measure(page: Page, width: number, height: number) {
+function measure(
+  page: Page,
+  width: number,
+  height: number,
+  questions: readonly [string, number, number][],
+) {
   return page.evaluate(
     async ({ w, h, questions }) => {
       const settle = () =>
@@ -75,6 +96,8 @@ function measure(page: Page, width: number, height: number) {
         const content = document.querySelector('#dialog-content') as HTMLElement;
         if (content.scrollHeight > content.clientHeight + 1)
           faults.push(`${at}scrolls ${content.scrollHeight - content.clientHeight} px`);
+        const sizeOf = (el: Element | null): number =>
+          el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
         const speaker = content.querySelector('.kit-question-speaker') as HTMLElement | null;
         if (!speaker || speaker.offsetParent === null) faults.push(`${at}no speaker in sight`);
         const least = tablet ? 56 : 44;
@@ -121,8 +144,37 @@ function measure(page: Page, width: number, height: number) {
                 `${at}"${a.textContent?.trim()}" and "${b.textContent?.trim()}" ${Math.max(dx, dy).toFixed(1)} px apart`,
               );
           }
-        const sizeOf = (el: Element | null): number =>
-          el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
+        const letters = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+        for (let node = letters.nextNode(); node; node = letters.nextNode()) {
+          const own = node.parentElement as HTMLElement;
+          const text = node.textContent?.trim();
+          if (!text || own.offsetParent === null || own.closest('svg, .kit-match__pair-no'))
+            continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const line of range.getClientRects()) {
+            // A line is taller than its letters: only the letters count.
+            const air = Math.max(0, (line.height - sizeOf(own)) / 2);
+            const top = line.top + air;
+            const bottom = line.bottom - air;
+            for (const button of buttons) {
+              const rect = button.getBoundingClientRect();
+              if (button.contains(own)) {
+                if (
+                  line.left < rect.left - 1 ||
+                  line.right > rect.right + 1 ||
+                  top < rect.top - 1 ||
+                  bottom > rect.bottom + 1
+                )
+                  faults.push(`${at}"${text}" leaves its button`);
+              } else if (
+                Math.min(line.right, rect.right) - Math.max(line.left, rect.left) > 1 &&
+                Math.min(bottom, rect.bottom) - Math.max(top, rect.top) > 1
+              )
+                faults.push(`${at}"${text}" lies over a button`);
+            }
+          }
+        }
         const word = content.querySelector('.viet1-word-line') as HTMLElement | null;
         if (word) {
           if (sizeOf(word) < (tablet ? 40 : 30) - 0.5)
@@ -132,10 +184,13 @@ function measure(page: Page, width: number, height: number) {
             faults.push(`${at}word to read wraps`);
         }
         const leastWord = tablet ? 28 : 22;
-        for (const button of all('.kit-choices button', content)) {
+        for (const button of all('.kit-choices button, .kit-match__left', content)) {
           if (button.querySelector('svg')) continue;
           if (sizeOf(button) < leastWord - 0.5) faults.push(`${at}word button ${sizeOf(button)}px`);
         }
+        for (const card of all('.kit-match__right', content))
+          if (sizeOf(card) < (tablet ? 56 : 40) - 0.5)
+            faults.push(`${at}picture card ${sizeOf(card)}px`);
       };
       type Step = NonNullable<
         ReturnType<NonNullable<Window['__game']>['openPracticeItem']>
@@ -181,8 +236,10 @@ function measure(page: Page, width: number, height: number) {
               press(text as string);
             all('.viet1-build-check', row)[0]?.click();
           } else {
-            for (const tile of all('.kit-order__bank .kit-order__tile', row).reverse())
-              tile.click();
+            // Cards of an earlier try go back first; wrong is the right order turned round.
+            for (const tile of all('.kit-order__slots .kit-order__tile', row)) tile.click();
+            for (const at of right ? step.answer : [...step.answer].reverse())
+              all(`.kit-order__bank .kit-order__tile[data-tile="${at}"]`, row)[0]?.click();
             all('.kit-order__done', row)[0]?.click();
           }
         }
@@ -219,7 +276,7 @@ function measure(page: Page, width: number, height: number) {
       }
       return faults;
     },
-    { w: width, h: height, questions: QUESTIONS },
+    { w: width, h: height, questions },
   );
 }
 
@@ -228,6 +285,7 @@ for (const language of ['vi', 'en'] as const)
     test(`vietnamese practice box fits ${language} ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, language);
-      const faults = await measure(page, width, height);
+      const questions = language === 'vi' ? [...QUESTIONS, ...LATER_QUESTIONS] : QUESTIONS;
+      const faults = await measure(page, width, height, questions);
       expect(faults, `${language} ${width}x${height}`).toEqual([]);
     });
