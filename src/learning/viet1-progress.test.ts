@@ -38,13 +38,13 @@ describe('viet1Progress', () => {
     ]);
   });
 
-  it('hides a block not met yet and shows the one that was', () => {
+  it('a block not in the stage table has no row yet', () => {
     const rows = viet1Progress({
       stageStars: [0, 0, 0, 0, 1],
       readyStages: [1, 2, 3, 4, 5, 6, 7, 8],
       factStats: { 'sk:viet1-stage5': stat({ recent: 0b101, recentCount: 3 }) },
     });
-    expect(rows).toEqual([{ block: 2, passed: 1, stages: 4, recent: { tried: 3, correct: 2 } }]);
+    expect(rows).toEqual([]);
   });
 
   it('does not count a star on a stage that is not open', () => {

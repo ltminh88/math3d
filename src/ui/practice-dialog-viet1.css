@@ -8,55 +8,88 @@
   --v1-word: 30px;
   --v1-button-text: 22px;
   --v1-button: 44px;
+  --v1-gap: 8px;
 
-  & .kit-step__statement {
+  & :is(.viet1-word-line, .kit-step__statement) {
     font-size: var(--v1-word);
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.4;
     text-align: center;
     white-space: nowrap;
   }
-  & :is(.kit-choices, .kit-verdict) {
-    gap: 8px;
+  & .viet1-word-line {
+    display: block;
+  }
+  & .kit-step__answer {
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & :is(.kit-choices, .kit-verdict, .kit-match, .kit-order, .kit-order__bank) {
+    gap: var(--v1-gap);
   }
   & :is(.kit-choices, .kit-verdict) button {
     min-height: var(--v1-button);
     font-size: var(--v1-button-text);
     font-weight: 800;
   }
-  & :is(.kit-order__slot, .kit-order__tile, .kit-match button, .viet1-build-card) {
+  & :is(.kit-order__slot, .kit-order__tile, .kit-order__done, .kit-match button) {
     min-height: var(--v1-button);
     font-size: var(--v1-button-text);
     font-weight: 800;
   }
+
+  /* The syllable as it grows and Done side by side, under them three rows of three cards. The
+     card's own sheet turns the rows into columns on a low screen: here they stay rows. */
   & .viet1-build {
     display: grid;
-    gap: 8px;
-    justify-items: center;
+    grid-template: "shown check" auto "bank bank" auto / minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: var(--v1-gap);
+    padding: 0;
   }
   & .viet1-build-shown {
+    grid-area: shown;
+    min-height: 0;
     font-size: var(--v1-word);
     font-weight: 800;
     line-height: 1.25;
+    text-align: center;
     white-space: nowrap;
   }
-  & .viet1-build .kit-order__bank {
+  & .viet1-build-check {
+    grid-area: check;
+    min-width: 104px;
+  }
+  & .viet1-build > .kit-order__bank {
+    grid-area: bank;
     display: grid;
-    gap: 8px;
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
   & .viet1-build-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--v1-gap);
   }
-  & .viet1-build-check {
-    min-height: var(--v1-button);
-    font-size: var(--v1-button-text);
-    font-weight: 800;
+  & .viet1-build-card {
+    min-width: 0;
+    padding: 2px;
+    line-height: 1.2;
   }
-  & .kit-match {
-    gap: 8px;
+  & .viet1-tone-mark {
+    width: fit-content;
+    min-width: 28px;
+    min-height: 22px;
+    margin: 0 auto;
+  }
+  & .viet1-tone-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+  & .viet1-tone-name {
+    font-size: 12px;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 }
 
@@ -66,17 +99,48 @@
     --v1-word: 40px;
     --v1-button-text: 28px;
     --v1-button: 56px;
+
+    & .viet1-tone-mark {
+      min-width: 42px;
+      min-height: 32px;
+    }
+    & .viet1-tone-mark svg {
+      width: 26px;
+      height: 26px;
+    }
   }
 }
 
-/* Phones held sideways: keep the finger sizes, tighten the gaps around them. */
-@media (max-height: 460px) {
+/* Phones held sideways. */
+@media (max-height: 520px) {
   #dialog-content#dialog-content:has(> .daily-steps--viet1) {
-    & .kit-step__statement {
-      line-height: 1.15;
-    }
     & .viet1-build {
-      gap: 6px;
+      --v1-gap: 6px;
+    }
+    & > .daily-footer button {
+      min-height: 45px;
+      padding-block: 6px;
+    }
+  }
+  /* Beside a picture the answers leave room under them: the hint opens there, so the picture and
+     the words keep their height. Cards to put in order or to build from need the whole column: then
+     it opens under the words. */
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has(.daily-scene > .dialog-scene) {
+    & > .daily-scene {
+      grid-row: 3 / 5;
+    }
+    & > .daily-hint-area {
+      grid-column: 2;
+      grid-row: 4;
+    }
+    &:has(.kit-order__bank) > .daily-scene {
+      grid-row: 3;
+    }
+    &:has(.kit-order__bank) > .daily-steps {
+      grid-row: 3 / 5;
+    }
+    &:has(.kit-order__bank) > .daily-hint-area {
+      grid-column: 1;
     }
   }
 }

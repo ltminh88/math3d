@@ -13,6 +13,7 @@ import {
   plainWrongSentence,
   wrongAnswerFeedback,
 } from '../levels/shared/wrong-answer-feedback';
+import { putWordOnItsOwnLine } from '../levels/viet1/viet1-word-line';
 import { wordsForSkill } from '../practice/words-for-skill';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
@@ -157,7 +158,8 @@ export function mountSkillItem(
   stepsHost.append(card.element);
   const spoken = dailyItemSpoken(plan.skillId);
   if (spoken) stepsHost.classList.add('daily-steps--grade1');
-  if (plan.skillId.startsWith('viet1-')) stepsHost.classList.add('daily-steps--viet1');
+  const vietnamese = plan.skillId.startsWith('viet1-');
+  if (vietnamese) stepsHost.classList.add('daily-steps--viet1');
   const speaker = mountDailySpeaker(
     plan.skillId,
     plan.item,
@@ -166,6 +168,7 @@ export function mountSkillItem(
     signal,
   );
   const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
+  if (vietnamese) putWordOnItsOwnLine(card.element);
   if (story) picture.caption(story);
 
   const hint = () => {

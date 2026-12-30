@@ -12,6 +12,7 @@ import {
 } from '../learning/grade1-maths-progress';
 import { VIET1_LEVEL, viet1Allowed } from '../learning/viet1-access';
 import { type Viet1ProgressRow, viet1Progress } from '../learning/viet1-progress';
+import { VIET1_STAGES, vietBlockName } from '../levels/viet1/viet1-stages';
 import { anyVietStageReady, vietStageReady } from '../viet1/viet1-readiness';
 import { activeLearner } from './active-learner';
 import { openDialog } from './dialog';
@@ -20,15 +21,6 @@ import { byId, icon } from './icons';
 import { connectedStore } from './progress-sync';
 
 const isShown = (): boolean => grade1MathsAllowed(activeLearner()) && anyGrade1StageReady();
-
-const VIET_BLOCK_KEYS = [
-  'vietBlock1',
-  'vietBlock2',
-  'vietBlock3',
-  'vietBlock4',
-  'vietBlock5',
-  'vietBlock6',
-] as const;
 
 /** One block: its name, the stages passed, and the last questions when they were recorded. */
 function rowHtml(row: Grade1MathsProgressRow, name: string, subject?: string): string {
@@ -69,9 +61,7 @@ export function grade1MathsProgressHtml(
   );
   const viet = sectionHtml(
     tg('vietSection'),
-    vietRows
-      .map((row) => rowHtml(row, tg(VIET_BLOCK_KEYS[row.block - 1] ?? 'vietBlock1'), 'viet1'))
-      .join(''),
+    vietRows.map((row) => rowHtml(row, vietBlockName(row.block), 'viet1')).join(''),
     tg('vietEmpty'),
     vietRows.length > 0,
   );
@@ -92,7 +82,7 @@ function openGrade1MathsProgress(): void {
     ? viet1Progress({
         stageStars: snapshot?.levelProgress[VIET1_LEVEL]?.stageStars ?? [],
         factStats: snapshot?.factStats ?? {},
-        readyStages: Array.from({ length: 24 }, (_, i) => i + 1).filter((stage) =>
+        readyStages: VIET1_STAGES.map(({ stage }) => stage).filter((stage) =>
           vietStageReady(stage),
         ),
       })
