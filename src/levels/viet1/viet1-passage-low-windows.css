@@ -136,6 +136,18 @@
     padding-block: 8px;
   }
 }
+/* Two questions one after the other in a nearly square window: the settled line and a question
+   of two lines stand over the answers, so the buttons give the card their spare height. */
+@media (min-width: 701px) and (min-height: 560px) and (max-height: 760px) and (
+    min-aspect-ratio: 43 / 50
+  ) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-pair"])
+    .kit-choices
+    button {
+    min-height: 58px;
+  }
+}
 @media (min-width: 701px) and (min-height: 560px) and (max-height: 640px) and (
     min-aspect-ratio: 21 / 20
   ) {

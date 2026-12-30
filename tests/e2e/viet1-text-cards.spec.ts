@@ -33,9 +33,12 @@ async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await expect(page.locator('.viet1-panel .kit-step')).toBeVisible();
 }
 
-/** The longest real passage question of every kind, stages 17–23, as the game deals it.
+/** The longest real passage question of every kind, stages 17–23, as the game deals it, and
+ * of the cards with two questions also the one whose questions are the longest: the settled
+ * line and a question of two lines take more room than a longer passage does.
  * Looked for once: dealing eight thousand questions again for every window took longer
  * than all the measuring. */
+const TWO_LONG_QUESTIONS = 'passage-pair, two long questions';
 const LONGEST = new Map<string, { letters: number; item: ReturnType<typeof vietItemForStage> }>();
 
 function passageKind(kind: string) {
@@ -47,6 +50,10 @@ function passageKind(kind: string) {
           const letters = JSON.stringify(item.story).length + JSON.stringify(item.steps).length;
           if (letters > (LONGEST.get(`${item.kind}`)?.letters ?? 0))
             LONGEST.set(`${item.kind}`, { letters, item });
+          if (item.kind !== 'passage-pair') continue;
+          const asked = JSON.stringify(item.steps.map((step) => step.prompt)).length;
+          if (asked > (LONGEST.get(TWO_LONG_QUESTIONS)?.letters ?? 0))
+            LONGEST.set(TWO_LONG_QUESTIONS, { letters: asked, item });
         }
   const best = LONGEST.get(kind);
   if (!best) throw new Error(`no ${kind} question to show`);
@@ -339,6 +346,9 @@ for (const language of ['vi', 'en'] as const)
           const faults = await measurePassage(page, width, height, kind, passageKind(kind));
           expect.soft(faults, `${language} ${width}x${height} ${kind}`).toEqual([]);
         }
+        const pair = passageKind(TWO_LONG_QUESTIONS);
+        const faults = await measurePassage(page, width, height, 'passage-pair', pair);
+        expect.soft(faults, `${language} ${width}x${height} ${TWO_LONG_QUESTIONS}`).toEqual([]);
       }
     });
 
