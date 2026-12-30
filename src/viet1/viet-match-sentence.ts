@@ -8,7 +8,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import type { ShortSentence } from './short-sentence';
 import { makeVietItem, type VietItem } from './viet-item';
 import { shuffled } from './viet-pick';
-import { picturedSentences, sentenceText } from './viet-sentence-pick';
+import { picturedSentences, printedSentence, sentenceText } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
 
@@ -56,7 +56,7 @@ export function matchSentence(
       {
         kind: 'match',
         prompt: { key: '' },
-        left: sentences.map((word) => ({ key: 'word', params: { word } })),
+        left: chosen.map(printedSentence),
         right: right.map((sentence) => ({
           label: { key: 'picture', params: { picture: sentence.pictures.join('') } },
         })),
