@@ -1,6 +1,6 @@
 # Development roadmap
 
-Status snapshot 2026-12-27 (main at #454). What changed for the child is listed in
+Status snapshot 2026-12-30 (main at #490). What changed for the child is listed in
 `docs/project-changelog.md`; this file tracks the English work (islands, two modes, workbook,
 book packs), the maths plan and the open tail across all plans. Nothing here starts without a
 reviewer TASK or a direct order from the author.
@@ -76,11 +76,23 @@ questions read aloud. Approved by the author on 2026-12-27.
 |---|---|---|
 | 1 | The level, the second tab, the loudspeaker, daily practice, save code; one sample stage | done |
 | 2–4 | Things to count by touch; stages 1–6, numbers to 10; stages 7–12, adding and taking away within 10 | done |
-| 5 | Every question read through and measured; stages 1–17 open on main (#477) | done; closes with the release |
-| 6 | Stages 13–17, numbers to 100; stages 18–21, adding and taking away to 100 | written; 18–21 not open yet |
-| 7 | Stages 22–25, shapes and places; 26–29, lengths, full hours, days of the week | 26–29 written, not open yet; 22–25 in review |
+| 5 | Every question read through and measured; all six blocks released on 2026-12-29 | done; the author still watches one sitting on the real iPad |
+| 6 | Stages 13–17, numbers to 100; stages 18–21, adding and taking away to 100 | done |
+| 7 | Stages 22–25, shapes and places; 26–29, lengths, full hours, days of the week | done |
 
 A block opens whole or not at all: its stages are listed in `GRADE1_READY_STAGES`.
+
+## Practice test for the end of term 1
+
+Plan: `plans/261229-0200-practice-test-end-of-term-1/` (#487): ten questions and a mark out of ten
+for each child, no hints, no coins. On main since 2026-12-29.
+
+## Vietnamese for the grade-1 child
+
+Approved by the author on 2026-12-29: 24 stages behind a third tab, opened block by block. The level
+and stages 1–4 (sounds and tones) are on main and still closed (#490); stages 5–16 are being written
+on their branches; nothing of it can be played yet. The daily practice will deal at most seven maths
+and five Vietnamese questions out of fifteen, the rest English.
 
 ## Toán 3 KNTT: đủ dạng bài (math)
 
@@ -134,4 +146,4 @@ iPad.
 
 A Look card in the mode-1 English home and more books for the grade-1 child: asked on 2026-12-23,
 the author chose the kilogram question instead. On 2026-12-27 the author chose maths for the
-grade-1 child as the next large piece of work.
+grade-1 child as the next large piece of work, on 2026-12-29 Vietnamese for the same child.

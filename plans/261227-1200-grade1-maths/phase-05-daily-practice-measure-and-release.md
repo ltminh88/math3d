@@ -39,7 +39,7 @@
 - [x] Đo mọi màn hình
 - [x] Đọc từng câu
 - [x] Soát độc lập
-- [ ] Anh cho phép lên trang thật
+- [x] Anh cho phép lên trang thật (29/12, cả sáu khối)
 
 ## Success Criteria
 Bé tự làm một lượt từ đầu tới cuối trên iPad thật mà không cần người lớn đọc hộ (anh quan sát một buổi). Không test cũ nào phải sửa ở phase này.
