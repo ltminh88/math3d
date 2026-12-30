@@ -78,16 +78,16 @@ export const STAGE17_FOURTH: readonly Passage[] = [
     events: ['gặm bánh', 'nghe tiếng mèo', 'chạy về tổ'],
   },
   {
-    sentences: ['Bướm bay quanh khóm hoa hồng.', 'Chiều mát, nó đậu trên lá xanh.'],
+    sentences: ['Bướm bay quanh khóm hoa hồng.', 'Nắng tắt, nó đậu trên lá xanh.'],
     questions: [
       { ask: 'Bướm bay quanh gì?', right: 'khóm hoa', wrong: ['lá xanh', 'cành cây'] },
-      { ask: 'Bướm đậu trên lá khi nào?', right: 'chiều mát', wrong: ['sáng sớm', 'buổi trưa'] },
+      { ask: 'Bướm đậu trên lá khi nào?', right: 'nắng tắt', wrong: ['sáng sớm', 'buổi trưa'] },
     ],
     idea: {
       right: 'Bướm đậu trên lá xanh.',
       wrong: ['Bướm đậu trên hoa hồng.', 'Ong đậu trên lá xanh.'],
     },
-    events: ['bay quanh hoa', 'chiều mát', 'đậu trên lá'],
+    events: ['bay quanh hoa', 'nắng tắt', 'đậu trên lá'],
   },
   {
     sentences: ['Chim đậu cành cây, hót líu lo.', 'Bé nghe, vẫy tay chào chim.'],

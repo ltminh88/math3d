@@ -89,7 +89,7 @@ export const STAGE19_FOURTH: readonly Passage[] = [
     pictures: ['👩', '🌹'],
     questions: [
       { ask: 'Cái gì đỏ rực lên?', right: 'cánh hoa', wrong: ['lọ', 'mặt trời'] },
-      { ask: 'Hoa đỏ rực khi nào?', right: 'đèn bật lên', wrong: ['mẹ cắm hoa', 'trời tối đen'] },
+      { ask: 'Hoa đỏ rực khi nào?', right: 'đèn bật lên', wrong: ['đèn tắt đi', 'trời tối đen'] },
     ],
     says: { right: 'Đèn sáng làm hoa rực lên.', wrong: 'Đèn tắt làm hoa rực lên.' },
   },
