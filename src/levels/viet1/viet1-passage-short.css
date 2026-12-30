@@ -1,0 +1,194 @@
+/* Passage cards on short windows, after viet1-passage-phones.css. */
+/* Short upright windows, the event cards: the board takes the whole width
+   under the passage, tiles at a finger's height and tighter gaps, so it
+   need not scroll. Done keeps the height of a button on a big window. */
+@media (min-width: 701px) and (max-height: 820px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    --g1-question: story;
+
+    grid-template:
+      "title title title" min-content
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(56px, auto)
+      "hint hint hint" minmax(56px, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 3px;
+    padding-block: 6px 8px;
+
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & .viet1-word-line {
+      line-height: 1.2;
+    }
+    & .kit-order {
+      display: grid;
+      grid-template: "slots slots" auto "bank done" auto / minmax(0, 1fr) auto;
+      gap: 4px;
+    }
+    & .kit-order__slots {
+      grid-area: slots;
+    }
+    & .kit-order__bank {
+      grid-area: bank;
+    }
+    & .kit-order__done {
+      grid-area: done;
+      min-height: 56px;
+      padding-inline: 18px;
+    }
+    & :is(.kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+    & :is(.kit-order__slot, .kit-order__tile) {
+      min-height: 44px;
+    }
+    & .kit-order__tile:not(.viet1-build-card) {
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    & .kit-order__done {
+      align-self: start;
+    }
+  }
+}
+
+/* Lower upright windows: the passage column widens, the answers stand at
+   a big window's button height, and the hint's kept room tightens. */
+@media (min-width: 701px) and (max-height: 759px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
+          [data-kind="passage-picture"]
+        ):not([data-kind="passage-events"])
+    ) {
+    --g1-answer: 56px;
+
+    grid-template-columns: minmax(0, 2.2fr) 72px minmax(0, 1.2fr);
+    grid-template-rows: min-content auto minmax(56px, auto) minmax(84px, auto);
+    row-gap: 3px;
+    padding-block: 6px 8px;
+
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & .viet1-word-line {
+      line-height: 1.2;
+    }
+    & :is(.kit-step--done, .kit-step__prompt) {
+      line-height: 1.15;
+    }
+  }
+}
+
+/* Short upright phones: the rows tighten and the buttons stand at a
+   finger's height, so the hint opening need not push them or scroll. */
+@media (max-width: 700px) and (max-height: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    row-gap: 2px;
+    padding-block: 4px;
+
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 44px;
+    }
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & .viet1-word-line {
+      line-height: 1.2;
+    }
+    & .kit-order__tile:not(.viet1-build-card) {
+      padding-block: 2px;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 3px;
+    }
+    & .kit-step__prompt {
+      line-height: 1.15;
+    }
+    & .kit-step-card__steps {
+      gap: 3px;
+    }
+    & .kit-choices {
+      gap: 4px;
+    }
+    & .kit-step-card__story {
+      line-height: 1.15;
+    }
+    & .viet1-word-line {
+      line-height: 1.15;
+    }
+    & > .numberfort-hint-button {
+      min-height: 44px;
+    }
+    &:has([data-kind="passage-events"]) {
+      row-gap: 1px;
+      padding-block: 2px;
+
+      & .kit-step-card__story {
+        line-height: 1.05;
+      }
+      & .viet1-word-line {
+        line-height: 1.05;
+      }
+      & .kit-order__tile:not(.viet1-build-card) {
+        padding-block: 0;
+        line-height: 1.05;
+      }
+      & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+        gap: 2px;
+      }
+    }
+  }
+}
+
+/* Upright phones, choosing the picture: the hint's room is kept from the
+   start, as on an upright iPad, so the buttons stay under the finger. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
+      min-content;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.1;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    row-gap: 1px;
+    padding-block: 2px;
+
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+}
+
+/* The narrowest upright phones, choosing the picture: the pictures give way
+   before the passage does, so its row is never squeezed under the buttons. */
+@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 72px;
+    }
+  }
+}

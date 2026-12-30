@@ -75,7 +75,7 @@
       "story story story" auto
       "answers answers answers" min-content
       "ask said said" minmax(44px, auto)
-      "hint hint hint" minmax(0, auto)
+      "hint hint hint" minmax(45px, auto)
       "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
     row-gap: 1px;
     padding-block: 2px;
@@ -97,64 +97,6 @@
     }
     & .kit-step-card__story {
       line-height: 1.1;
-    }
-  }
-}
-
-/* Short upright windows, the event cards: tiles at a finger's height and
-   tighter gaps, as on an upright phone, so the board need not scroll. */
-@media (min-width: 701px) and (max-height: 820px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
-    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
-      gap: 4px;
-    }
-    & :is(.kit-order__slot, .kit-order__tile, .kit-order__done) {
-      min-height: 44px;
-    }
-  }
-}
-
-/* Upright phones, choosing the picture: the hint's room is kept from the
-   start, as on an upright iPad, so the buttons stay under the finger. */
-@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      [data-kind="passage-picture"]
-    ) {
-    grid-template-rows:
-      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
-      min-content;
-  }
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
-    & .kit-step-card__story {
-      line-height: 1.25;
-    }
-  }
-}
-
-@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
-    row-gap: 1px;
-    padding-block: 2px;
-
-    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
-      gap: 4px;
-    }
-  }
-}
-
-/* The narrowest upright phones, choosing the picture: the pictures give way
-   before the passage does, so its row is never squeezed under the buttons. */
-@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      [data-kind="passage-picture"]
-    ) {
-    & .kit-choices button svg {
-      max-height: 72px;
     }
   }
 }

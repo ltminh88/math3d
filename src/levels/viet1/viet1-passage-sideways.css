@@ -24,8 +24,11 @@
     }
     & .kit-step-card__story {
       align-self: start;
-      line-height: 1.25;
-      padding-top: 6px;
+      line-height: 1.2;
+      padding-top: 2px;
+    }
+    & .kit-choices {
+      gap: 4px;
     }
   }
   .level-layer
@@ -73,8 +76,9 @@
 }
 
 /* Sideways, the passage stands where the picture would and the answers in
-   their column beside it, so a second question never moves the text. */
-@media (min-aspect-ratio: 21 / 20) {
+   their column beside it, so a second question never moves the text. The
+   low windows above keep their own narrower frame and smaller buttons. */
+@media (min-height: 560px) and (min-aspect-ratio: 21 / 20) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
       :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
@@ -98,6 +102,79 @@
     }
     & :is(.kit-choices, .kit-verdict) button {
       min-height: 56px;
+    }
+  }
+}
+
+/* Lower sideways windows, an iPad beside another app: the passage column
+   widens and its lines tighten, and the event cards take the whole width
+   under the passage as on the low windows, so neither need scroll. */
+@media (min-height: 560px) and (max-height: 759px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
+          [data-kind="passage-picture"]
+        ):not([data-kind="passage-events"])
+    ) {
+    grid-template-columns: minmax(0, 2.6fr) 88px minmax(0, 1.2fr);
+    grid-template-rows: min-content auto minmax(56px, auto) minmax(76px, auto);
+    row-gap: 2px;
+    padding-block: 4px 6px;
+
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & .viet1-word-line {
+      line-height: 1.2;
+    }
+    & :is(.kit-step--done, .kit-step__prompt) {
+      line-height: 1.15;
+    }
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    --g1-question: story;
+
+    grid-template:
+      "title title title" min-content
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(56px, auto)
+      "hint hint hint" minmax(56px, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 3px;
+    padding-block: 6px 8px;
+
+    & .kit-step-card__story {
+      line-height: 1.2;
+    }
+    & .viet1-word-line {
+      line-height: 1.2;
+    }
+    & .kit-order {
+      display: grid;
+      grid-template: "slots slots" auto "bank done" auto / minmax(0, 1fr) auto;
+      gap: 6px;
+    }
+    & .kit-order__slots {
+      grid-area: slots;
+    }
+    & .kit-order__bank {
+      grid-area: bank;
+    }
+    & .kit-order__done {
+      grid-area: done;
+      padding-inline: 18px;
+    }
+    & :is(.kit-order__slots, .kit-order__bank) {
+      gap: 6px;
+    }
+    & .kit-order__tile:not(.viet1-build-card) {
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    & .kit-order__done {
+      align-self: start;
     }
   }
 }

@@ -121,7 +121,7 @@
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
       .viet1-word-line
-    ):has(.kit-choices) {
+    ):has(.kit-choices):not(:has(:is([data-kind^="passage-"], [data-kind="find-in-passage"]))) {
     grid-template:
       "picture story story" minmax(58px, auto)
       "answers answers answers" min-content

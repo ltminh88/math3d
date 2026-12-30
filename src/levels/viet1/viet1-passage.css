@@ -83,7 +83,7 @@
       [data-kind="passage-picture"]
     ) {
     grid-template-rows:
-      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(130px, auto)
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(116px, auto)
       min-content;
   }
 }
@@ -143,6 +143,7 @@
     & :is(.kit-match__left, .kit-match__right) {
       height: 44px;
       padding-block: 2px;
+      padding-inline: 4px;
     }
   }
 }
