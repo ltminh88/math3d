@@ -75,6 +75,18 @@
       min-content;
   }
 }
+/* Shorter upright windows: the kept room gives way before the card scrolls;
+   the hint itself stands well inside what is left. */
+@media (min-width: 701px) and (max-height: 820px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(130px, auto)
+      min-content;
+  }
+}
 
 @media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
   /* Joining cards keep a finger's room between them at every window. */
@@ -89,16 +101,25 @@
 }
 
 /* The narrowest windows, held sideways or upright: a passage stands in the
-   exception letters, and the joining board takes the whole width under its
-   command. */
+   smallest letters a sentence card takes, and the joining board takes the
+   whole width under its command. Upright at 320 px the buttons keep the
+   phone letters, as on every upright phone. */
 @media (max-height: 345px) and (min-aspect-ratio: 21 / 20), (max-width: 320px) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
       :is([data-kind^="passage-"], [data-kind="find-in-passage"])
     ) {
-    --viet-text: 16px;
-    --viet-text-button: 16px;
-    --viet-prompt: 16px;
+    --viet-text: 18px;
+    --viet-text-button: 18px;
+    --viet-prompt: 18px;
+  }
+}
+@media (max-width: 320px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --viet-text-button: 20px;
   }
 }
 @media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {

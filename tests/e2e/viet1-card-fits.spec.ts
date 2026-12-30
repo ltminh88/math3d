@@ -393,6 +393,9 @@ function measure(page: Page, width: number, height: number, question: Question) 
           'right-deed',
           'passage-idea',
           'passage-question',
+          'passage-pair',
+          'passage-about',
+          'passage-ending',
           'proper-name',
         ].includes(kind);
         for (const button of panel.querySelectorAll<HTMLElement>(answerButtons)) {
