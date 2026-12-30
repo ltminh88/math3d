@@ -18,6 +18,8 @@ const subjects = (): readonly HomeSubject[] =>
 /** The other child finds maths in the village; this one finds it here, once a stage is ready. */
 export const twoSubjects = (): boolean => !mathAllowed() && anyGrade1StageReady();
 
+export const threeSubjects = (): boolean => twoSubjects() && anyVietStageReady();
+
 const greetingOf = (page: HTMLElement): HTMLElement[] =>
   ['.english-home-hello', '.english-home-title'].flatMap(
     (part) => page.querySelector<HTMLElement>(part) ?? [],
