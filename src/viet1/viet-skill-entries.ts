@@ -4,9 +4,10 @@
 // answered by choosing and ordering cards; no new family is added for them.
 import { entry, type SkillEntry } from '../learning/skill-entry';
 import { vietSkillId } from './viet-item';
+import { VIET1_WRITTEN_STAGES } from './viet1-readiness';
 
 export const VIET1_ENTRIES: readonly SkillEntry[] = Object.freeze(
-  [1, 2, 3, 4].map((stage) => entry(vietSkillId(stage), 'logic', [])),
+  VIET1_WRITTEN_STAGES.map((stage) => entry(vietSkillId(stage), 'logic', [])),
 );
 
 export const isVietSkill = (id: string): boolean => VIET1_ENTRIES.some((one) => one.id === id);

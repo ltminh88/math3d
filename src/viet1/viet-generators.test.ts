@@ -19,36 +19,51 @@ const PLAN_SPELL = 'Đánh vần: âm đầu, rồi vần, rồi dấu nhé!';
 function expectedHints(item: VietItem): [string, string] {
   switch (item.kind) {
     case 'picture-word':
+      return ['Gọi tên tranh thành tiếng, rồi đọc từng từ nhé!', PLAN_SPELL];
     case 'build':
-      return [LOOK_PICTURE, PLAN_SPELL];
+      return ['Gọi tên tranh thành tiếng, rồi tìm từng thẻ nhé!', PLAN_SPELL];
     case 'picture-word-tone':
       return [LOOK_PICTURE, 'Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!'];
     case 'word-picture':
     case 'split':
       return [LOOK_READ, PLAN_SPELL];
+    case 'fill-rhyme':
+      return [LOOK_PICTURE, 'Gọi tên tranh, đọc phần sau âm đầu nhé!'];
     case 'fill-initial':
       return [LOOK_PICTURE, 'Gọi tên tranh, nghe xem tiếng ấy bắt đầu thế nào nhé!'];
     case 'listen-picture':
       return ['Bấm loa để nghe lại nhé!', 'Nghe xong, gọi tên từng tranh nhé!'];
+    case 'listen-word':
+      return ['Bấm loa để nghe lại nhé!', 'Nghe xong, đọc từng nút nhé!'];
     case 'fix-spelling': {
       const initial = splitSyllable(item.word)?.initial;
       return [
         LOOK_PICTURE,
         initial === 'gi' || initial === 'd'
           ? 'Đọc từng nút, xem cả âm đầu và dấu nhé!'
-          : 'Nhớ luật: trước e, ê, i viết k, gh, ngh nhé!',
+          : 'Trước e, ê, i viết k, gh, ngh; trước chữ khác viết c, g, ng nhé!',
       ];
     }
     case 'find-initial':
-      return [LOOK_READ, 'Nhìn chữ đứng đầu mỗi tiếng nhé!'];
+      return [LOOK_READ, 'Đọc to từng tiếng, nghe âm đầu nhé!'];
     case 'find-rhyme':
       return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];
     case 'find-tone':
       return [LOOK_READ, 'Nhìn dấu trên mỗi tiếng nhé!'];
     case 'true-false':
       return [LOOK_PICTURE, 'Đọc từ trên thẻ, rồi nhìn lại tranh nhé!'];
+    case 'order-word':
+      return [LOOK_PICTURE, 'Đọc hai tiếng, tiếng nào đứng trước nhé!'];
+    case 'fill-last':
+      return [LOOK_PICTURE, 'Đọc tiếng đầu, nghĩ xem từ nào hợp với tranh nhé!'];
+    case 'fix-final':
+      return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'match':
+      return item.story.key === 'matchRhymePicture'
+        ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]
+        : ['Đọc từng tiếng, tìm tranh của nó nhé!', LOOK_PICTURE];
   }
 }
 
@@ -65,8 +80,8 @@ describe('stages 1 to 4 generators', () => {
         expect(item.hints).toHaveLength(1);
         expect(item.hints[0]).toHaveLength(2);
         expect(item.hints[0]?.map((hint) => renderVietPrompt(hint))).toEqual(expectedHints(item));
-        // Listening shows its pictures as buttons, so its hints may name them.
-        if (!item.scene && item.kind !== 'listen-picture')
+        // Listening and matching show their pictures as buttons, so hints may name them.
+        if (!item.scene && item.kind !== 'listen-picture' && item.kind !== 'match')
           for (const hint of item.hints.flat())
             expect(renderVietPrompt(hint).toLowerCase()).not.toContain('tranh');
         // Nothing empty is asked: every word put into the story stands there, and the

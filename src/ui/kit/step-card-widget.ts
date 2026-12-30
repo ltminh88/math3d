@@ -124,6 +124,7 @@ export function createStepWidget(
         }
       },
       doc,
+      step.answer.length,
     );
     return order;
   }

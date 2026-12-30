@@ -66,6 +66,7 @@ function commandAloud(item: VietAloudItem): string {
   const params: Record<string, string | number> = {
     ...(item.story.params ?? {}),
     word: '',
+    words: '',
     blank: '',
   };
   if (typeof params.initial === 'string')

@@ -11,6 +11,17 @@ import { INITIAL_ALOUD, vietQuestionAloud } from './viet1-aloud';
 const INITIALS = Object.values(INITIAL_ALOUD);
 const TONES = ['ngang', 'huyền', 'sắc', 'hỏi', 'ngã', 'nặng'];
 const RHYMES = [
+  'ach',
+  'êch',
+  'ich',
+  'och',
+  'uch',
+  'anh',
+  'ênh',
+  'inh',
+  'ong',
+  'ưu',
+  'ươu',
   'a',
   'ă',
   'â',
@@ -173,6 +184,18 @@ const FIXED = new Set([
   'Does this word match the picture?',
   'Look at the picture and put the cards into the right sentence.',
   'Match each word to its picture.',
+  'Nối vần với tranh đúng.',
+  'Nghe từ được đọc, chọn tiếng đúng.',
+  'Nhìn tranh, chọn vần còn thiếu.',
+  'Nhìn tranh, xếp hai tiếng thành từ đúng.',
+  'Nhìn tranh, chọn tiếng cuối còn thiếu.',
+  'Nhìn tranh, chọn từ viết đúng.',
+  'Match each rhyme to its picture.',
+  'Listen to the word and choose the right syllable.',
+  'Look at the picture and choose the missing rhyme.',
+  'Look at the picture and put the two syllables in order.',
+  'Look at the picture and choose the missing last syllable.',
+  'Look at the picture and choose the word written right.',
 ]);
 
 function fits(line: string): boolean {
@@ -187,10 +210,10 @@ function fits(line: string): boolean {
 }
 
 describe('the speaker on real questions', () => {
-  it('4 stages, 3 tiers, 300 seeds, both languages', { timeout: 120_000 }, () => {
+  it('8 stages, 3 tiers, 300 seeds, both languages', { timeout: 120_000 }, () => {
     for (const language of ['vi', 'en'] as const) {
       setLanguage(language);
-      for (let stage = 1; stage <= 4; stage++)
+      for (let stage = 1; stage <= 8; stage++)
         for (const tier of [1, 2, 3] as SkillTier[])
           for (let seed = 1; seed <= 300; seed++) {
             const item = vietItemForStage(stage, mulberry32(seed * 31 + stage), tier, {

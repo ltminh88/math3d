@@ -29,8 +29,10 @@ const learning = (seed: number, stage: number, box: number, previous: number[] =
 });
 
 describe('a Vietnamese run', () => {
-  it('40 runs of every stage at every tier keep the run rules', { timeout: 60_000 }, () => {
-    for (const { stage, skills } of VIET1_STAGES)
+  it.each(VIET1_STAGES)(
+    '40 runs of stage $stage at every tier keep the run rules',
+    { timeout: 60_000 },
+    ({ stage, skills }) => {
       for (const box of [0, 2, 4]) {
         let previous: number[] = [];
         for (let seed = 1; seed <= 40; seed++) {
@@ -46,5 +48,6 @@ describe('a Vietnamese run', () => {
           previous = prints;
         }
       }
-  });
+    },
+  );
 });

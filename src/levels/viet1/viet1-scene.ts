@@ -10,6 +10,7 @@ import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
 import { putWordOnItsOwnLine } from './viet1-word-line';
 import './viet1-panel.css';
 import './viet1-panel-phones.css';
+import './viet1-match.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];

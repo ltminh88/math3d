@@ -20,6 +20,8 @@ export function createTapOrderStep(
   tiles: readonly string[],
   onDone: (sequence: number[]) => void,
   doc: Document = document,
+  // Fewer slots than tiles leaves spare cards in the bank; maths asks every tile.
+  slotCount: number = tiles.length,
 ): TapOrderStep {
   if (tiles.length < 2 || tiles.length > 5) {
     throw new RangeError(`createTapOrderStep needs 2-5 tiles, got ${tiles.length}`);
@@ -48,7 +50,7 @@ export function createTapOrderStep(
     );
 
   const refreshDone = () => {
-    done.disabled = disabled || sequence().length !== tiles.length;
+    done.disabled = disabled || sequence().length !== slotCount;
   };
 
   /** One tap moves the tile: bank -> first empty slot, slot -> back to the bank. */
@@ -78,7 +80,7 @@ export function createTapOrderStep(
     tile.dataset.tile = String(index);
     bank.appendChild(tile);
   }
-  for (let i = 0; i < tiles.length; i++) {
+  for (let i = 0; i < slotCount; i++) {
     const slot = doc.createElement('div');
     slot.className = 'kit-order__slot';
     slots.appendChild(slot);

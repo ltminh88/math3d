@@ -1,0 +1,691 @@
+// A solver for Vietnamese questions: it answers each question the way a child must, from
+// what the child sees and hears alone — the story drawn out as words in Vietnamese and in
+// English, the picture, the words on the buttons and cards, and the word the speaker reads.
+// It never reads `item.word` or `item.kind` to find the answer, and it splits a syllable
+// with the hand-written tables below, never `splitSyllable`, so a generator that puts
+// `correct` on a wrong button, reads a wrong word aloud, names a wrong rhyme or tone in
+// the story, drops the tone from a blank, shows a picture that is not the word's, or lets
+// another name of the picture stand as a wrong button turns this file red. The word table
+// and the ordering-sentence table are its dictionary, as they are the child's vocabulary;
+// the blocked syllables and the sounds read the same in some region are written out by
+// hand here, not imported, so taking the sound part out of the production check is caught
+// too. Stages 5–24 reuse this file: widen the sweep and the dictionary, keep the solver.
+import { ORDER_SENTENCES } from './order-sentences';
+import type { VietItem } from './viet-generators';
+import { renderVietPrompt } from './viet-strings';
+import { wordsUpTo } from './words';
+
+/** Tone names in tone order, as a child meets them on the cards. */
+const TONE_NAMES = ['không dấu', 'huyền', 'sắc', 'hỏi', 'ngã', 'nặng'] as const;
+type ToneName = (typeof TONE_NAMES)[number];
+
+/** Each vowel family in tone order: không dấu, huyền, sắc, hỏi, ngã, nặng. */
+const VOWEL_FAMILIES =
+  'aàáảãạ ăằắẳẵặ âầấẩẫậ eèéẻẽẹ êềếểễệ iìíỉĩị oòóỏõọ ôồốổỗộ ơờớởỡợ uùúủũụ ưừứửữự yỳýỷỹỵ'.split(' ');
+const PLAIN = new Map<string, { base: string; tone: ToneName }>();
+for (const family of VOWEL_FAMILIES)
+  [...family].forEach((letter, at) => {
+    const tone = TONE_NAMES[at];
+    if (tone) PLAIN.set(letter, { base: family[0] as string, tone });
+  });
+const VOWELS = new Set(VOWEL_FAMILIES.map((family) => family[0]));
+const INITIALS = 'ngh ng nh ch kh gh gi ph qu th tr b c d đ g h k l m n p r s t v x'.split(' ');
+
+interface Parts {
+  readonly initial: string;
+  readonly rhyme: string;
+  readonly tone: ToneName;
+}
+
+/** One syllable split by hand into first sound, rhyme and tone name. */
+function splitByHand(syllable: string): Parts | undefined {
+  const written = syllable.normalize('NFC').toLowerCase().trim();
+  if (!written || written.includes(' ')) return undefined;
+  let tone: ToneName = 'không dấu';
+  let plain = '';
+  for (const letter of written) {
+    const found = PLAIN.get(letter);
+    plain += found?.base ?? letter;
+    if (found && found.tone !== 'không dấu') tone = found.tone;
+  }
+  const hasVowel = (text: string): boolean => [...text].some((letter) => VOWELS.has(letter));
+  if (plain === 'y' || plain.startsWith('yê')) return { initial: '', rhyme: plain, tone };
+  for (const initial of INITIALS) {
+    if (!plain.startsWith(initial)) continue;
+    let rhyme = plain.slice(initial.length);
+    if (initial === 'qu' && rhyme.startsWith('y') && rhyme.length > 1) rhyme = `u${rhyme}`;
+    if (initial === 'gi' && (!hasVowel(rhyme) || rhyme.startsWith('ê'))) rhyme = `i${rhyme}`;
+    if (hasVowel(rhyme)) return { initial, rhyme, tone };
+  }
+  return hasVowel(plain) ? { initial: '', rhyme: plain, tone } : undefined;
+}
+
+/** Three parts joined by hand into the written syllable. */
+function joinByHand(initial: string, rhyme: string, tone: ToneName): string {
+  const letters = [...rhyme];
+  const vowels = letters.flatMap((letter, at) => (VOWELS.has(letter) ? [at] : []));
+  const marked = vowels.filter((at) => 'ăâêôơư'.includes(letters[at] as string));
+  const pair = letters.slice(vowels[0], (vowels[1] ?? 0) + 1).join('');
+  const at =
+    marked.at(-1) ??
+    (/[^aeiouyăâêôơư]$/.test(rhyme)
+      ? vowels.at(-1)
+      : ['oa', 'oe', 'uy'].includes(pair)
+        ? vowels[1]
+        : vowels[0]);
+  if (at !== undefined) {
+    const family = VOWEL_FAMILIES.find((one) => one[0] === letters[at]) as string;
+    letters[at] = [...family][TONE_NAMES.indexOf(tone)] as string;
+  }
+  const toned = letters.join('');
+  if (initial === 'gi' && rhyme.startsWith('i')) return `g${toned}`;
+  if (initial === 'qu' && rhyme.startsWith('uy')) return `q${toned}`;
+  return `${initial}${toned}`;
+}
+
+/** First sounds read the same in some region, written by hand. */
+const SAME_SOUND: readonly (readonly string[])[] = [
+  ['c', 'k'],
+  ['g', 'gh'],
+  ['ng', 'ngh'],
+  ['gi', 'd', 'r', 'v'],
+  ['tr', 'ch'],
+  ['s', 'x'],
+  ['l', 'n'],
+];
+const initialsAlike = (a: string, b: string): boolean =>
+  a === b || SAME_SOUND.some((group) => group.includes(a) && group.includes(b));
+const tonesAlike = (a: ToneName, b: ToneName): boolean =>
+  a === b || (['hỏi', 'ngã'].includes(a) && ['hỏi', 'ngã'].includes(b));
+const rhymesAlike = (a: string, b: string): boolean =>
+  a === b || (a === 'y' && b === 'i') || (a === 'i' && b === 'y');
+
+/** Two different words read aloud the same somewhere in the country. */
+function soundAlike(a: string, b: string): boolean {
+  if (a === b) return false;
+  const left = a.split(' ');
+  const right = b.split(' ');
+  return (
+    left.length === right.length &&
+    left.every((syllable, at) => {
+      const one = splitByHand(syllable);
+      const two = splitByHand(right[at] as string);
+      return Boolean(
+        one &&
+          two &&
+          initialsAlike(one.initial, two.initial) &&
+          rhymesAlike(one.rhyme, two.rhyme) &&
+          tonesAlike(one.tone, two.tone),
+      );
+    })
+  );
+}
+
+/** Syllables that must never reach a child, already named in the code, written by hand. */
+const BLOCKED_BY_HAND = new Set(
+  (
+    'buồi cặc cặt cu dái địt đéo đĩ điếm lồn mu vú đụ đù chịch xoạc nứng dâm tục bậy hiếp ' +
+    'cứt đái ỉa tè són rặn bô xí khắm ngu đần ngốc dốt khờ dại khùng điên què chột điếc câm ' +
+    'lùn béo mập gầy xấu lười nhát hèn lé sứt thọt cụt mù đui chết giết mộ ma quỷ tù phò mọi mán khựa'
+  ).split(' '),
+);
+
+/** Blocked by spelling or by sound: hỏi = ngã, the first-sound groups above except l/n
+ * (joining those would ban an everyday word), and the rhymes y and i read the same. */
+function blockedByHand(syllable: string): boolean {
+  const written = syllable.normalize('NFC').toLowerCase();
+  if (BLOCKED_BY_HAND.has(written)) return true;
+  const parts = splitByHand(written);
+  if (!parts) return false;
+  const group = SAME_SOUND.find((one) => one.includes(parts.initial));
+  const initials = group && !group.includes('l') ? group : [parts.initial];
+  const tones: ToneName[] =
+    parts.tone === 'hỏi' || parts.tone === 'ngã' ? ['hỏi', 'ngã'] : [parts.tone];
+  const rhymes = parts.rhyme === 'y' || parts.rhyme === 'i' ? ['y', 'i'] : [parts.rhyme];
+  return initials.some((initial) =>
+    tones.some((tone) =>
+      rhymes.some((rhyme) => BLOCKED_BY_HAND.has(joinByHand(initial, rhyme, tone))),
+    ),
+  );
+}
+
+/** The dictionary: every name each picture can be called, from the word table. */
+const NAMES_BY_PICTURE = new Map<string, Set<string>>();
+for (const entry of wordsUpTo(8)) {
+  if (!entry.picture) continue;
+  const names = NAMES_BY_PICTURE.get(entry.picture) ?? new Set<string>();
+  names.add(entry.word);
+  for (const also of entry.alsoCalled ?? []) names.add(also);
+  NAMES_BY_PICTURE.set(entry.picture, names);
+}
+const namesOf = (picture: string): ReadonlySet<string> =>
+  NAMES_BY_PICTURE.get(picture) ?? new Set();
+
+/** Rhymes read the same in one region, written by hand: a listening question and the
+ * wrong button of a picture question never hold two of one group. */
+const RHYME_SAME_SOUND: readonly (readonly string[])[] = [
+  ['an', 'ang'],
+  ['ăn', 'ăng', 'anh'],
+  ['ân', 'âng'],
+  ['un', 'ung'],
+  ['ưn', 'ưng'],
+  ['in', 'inh'],
+  ['ên', 'ênh'],
+  ['at', 'ac'],
+  ['ăt', 'ăc', 'ach'],
+  ['ât', 'âc'],
+  ['ut', 'uc'],
+  ['ưt', 'ưc'],
+  ['it', 'ich'],
+  ['êt', 'êch'],
+  ['iu', 'ưu'],
+  ['i', 'y'],
+  ['ôm', 'ơm'],
+  ['ôp', 'ơp'],
+];
+const rhymeGroupsAlike = (a: string, b: string): boolean =>
+  a !== b && RHYME_SAME_SOUND.some((group) => group.includes(a) && group.includes(b));
+
+/** The vowel group of a rhyme by hand: a ă â, o ô ơ, e ê, u ư, and i with y. */
+function vowelGroup(rhyme: string): string {
+  const vowel = [...rhyme].find((letter) => 'aăâeêioôơuưy'.includes(letter)) ?? '';
+  for (const group of ['aăâ', 'oôơ', 'eê', 'uư', 'iy']) if (group.includes(vowel)) return group;
+  return vowel;
+}
+
+function check(holds: boolean, what: string): void {
+  if (!holds) throw new Error(what);
+}
+const TABLE_WORDS = new Set(wordsUpTo(8).map((entry) => entry.word));
+
+function checkShownClean(text: string, where: string): void {
+  // A whole word of the table may stand even when one syllable reads like a blocked one.
+  if (TABLE_WORDS.has(text)) return;
+  for (const syllable of text.split(' ').filter(Boolean))
+    check(!blockedByHand(syllable), `${where}: blocked syllable shown: ${syllable}`);
+}
+
+export type Form =
+  | 'picture-word'
+  | 'picture-word-tone'
+  | 'word-picture'
+  | 'build'
+  | 'split'
+  | 'fill-initial'
+  | 'listen-picture'
+  | 'fix-spelling'
+  | 'find-initial'
+  | 'find-rhyme'
+  | 'find-tone'
+  | 'true-false'
+  | 'order'
+  | 'match'
+  | 'listen-word'
+  | 'fill-rhyme'
+  | 'order-word'
+  | 'fill-last'
+  | 'fix-final';
+
+/** The form of a question and what it asks about, read off the story as drawn in words. */
+function readStory(story: string): { form: Form; asked: string } {
+  const exact: readonly (readonly [string, Form])[] = [
+    ['Nhìn tranh, chọn từ đúng.', 'picture-word'],
+    ['Look at the picture and choose the right word.', 'picture-word'],
+    ['Nhìn tranh, chọn từ đúng dấu.', 'picture-word-tone'],
+    ['Look at the picture and choose the word with the right tone.', 'picture-word-tone'],
+    ['Nhìn tranh, ghép tiếng đúng.', 'build'],
+    ['Look at the picture and build the right syllable.', 'build'],
+    ['Nghe từ được đọc, chọn tranh đúng.', 'listen-picture'],
+    ['Listen to the word and choose the right picture.', 'listen-picture'],
+    ['Nhìn tranh, chọn cách viết đúng.', 'fix-spelling'],
+    ['Look at the picture and choose the right spelling.', 'fix-spelling'],
+    ['Tiếng nào không có dấu thanh?', 'find-tone'],
+    ['Which syllable has no tone mark?', 'find-tone'],
+    ['Từ này có đúng với tranh không?', 'true-false'],
+    ['Does this word match the picture?', 'true-false'],
+    ['Nhìn tranh, xếp các thẻ thành câu đúng.', 'order'],
+    ['Look at the picture and put the cards into the right sentence.', 'order'],
+    ['Nối tiếng với tranh đúng.', 'match'],
+    ['Match each word to its picture.', 'match'],
+    ['Nối vần với tranh đúng.', 'match'],
+    ['Match each rhyme to its picture.', 'match'],
+    ['Nhìn tranh, chọn từ viết đúng.', 'fix-final'],
+    ['Look at the picture and choose the word written right.', 'fix-final'],
+    ['Nghe từ được đọc, chọn tiếng đúng.', 'listen-word'],
+    ['Listen to the word and choose the right syllable.', 'listen-word'],
+    ['Nhìn tranh, xếp hai tiếng thành từ đúng.', 'order-word'],
+    ['Look at the picture and put the two syllables in order.', 'order-word'],
+  ];
+  for (const [text, form] of exact)
+    if (story === text) return { form, asked: form === 'find-tone' ? 'không dấu' : '' };
+  const patterns: readonly (readonly [RegExp, Form])[] = [
+    [/^Đọc từ này, chọn tranh đúng: (.+)$/, 'word-picture'],
+    [/^Read this word and choose the right picture: (.+)$/, 'word-picture'],
+    [/^Tách tiếng này: (.+)$/, 'split'],
+    [/^Split this syllable: (.+)$/, 'split'],
+    [/^Nhìn tranh, chọn âm đầu còn thiếu: (.+)$/, 'fill-initial'],
+    [/^Look at the picture and choose the missing first sound: (.+)$/, 'fill-initial'],
+    [/^Nhìn tranh, chọn tiếng cuối còn thiếu: (.+)$/, 'fill-last'],
+    [/^Look at the picture and choose the missing last syllable: (.+)$/, 'fill-last'],
+    [/^Nhìn tranh, chọn vần còn thiếu: (.+)$/, 'fill-rhyme'],
+    [/^Look at the picture and choose the missing rhyme: (.+)$/, 'fill-rhyme'],
+    [/^Tiếng nào bắt đầu bằng âm (.+)\?$/, 'find-initial'],
+    [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
+    [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
+    [/^Which syllable has the rhyme (.+)\?$/, 'find-rhyme'],
+    [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
+    [/^Which syllable has the (.+) tone\?$/, 'find-tone'],
+  ];
+  for (const [pattern, form] of patterns) {
+    const found = story.match(pattern);
+    if (found) return { form, asked: found[1] as string };
+  }
+  throw new Error(`story the solver cannot read: ${story}`);
+}
+
+const picturesOf = (item: VietItem): readonly string[] =>
+  item.scene?.kind === 'g1-word-picture' ? item.scene.pictures : [];
+
+/** Solves one question from what the child sees and hears; returns its form. */
+export function solve(
+  item: VietItem,
+  dictionary: readonly { word: string; picture?: string; alsoCalled?: readonly string[] }[] = [],
+): Form {
+  const story = renderVietPrompt(item.story);
+  check(!/\{\w+\}/.test(story), `unfilled story: ${story}`);
+  const { form, asked } = readStory(story);
+  const where = `${form} “${story}”`;
+  const step = item.steps[0];
+  check(item.steps.length === 1 && step !== undefined, `${where}: not one step`);
+  if (!step) return form;
+  const pictures = picturesOf(item);
+  const namesByPicture = new Map<string, Set<string>>();
+  for (const entry of dictionary) {
+    if (!entry.picture) continue;
+    const names = namesByPicture.get(entry.picture) ?? new Set<string>();
+    names.add(entry.word);
+    for (const also of entry.alsoCalled ?? []) names.add(also);
+    namesByPicture.set(entry.picture, names);
+  }
+  const namesHere = (picture: string): ReadonlySet<string> =>
+    namesByPicture.get(picture) ?? namesOf(picture);
+
+  if (step.kind === 'choice') {
+    // A button shows its picture or its words, never both.
+    const shown = step.options.map((option) =>
+      option.drawing
+        ? { picture: option.drawing.replace(/^picture:/, ''), text: '' }
+        : { picture: '', text: renderVietPrompt(option.label) },
+    );
+    const matches: boolean[] = shown.map(() => false);
+    const onePicture = (): ReadonlySet<string> => {
+      check(pictures.length === 1, `${where}: expected one picture, saw ${pictures.length}`);
+      const names = namesHere(pictures[0] as string);
+      check(names.size > 0, `${where}: picture ${pictures[0]} names nothing in the table`);
+      return names;
+    };
+    if (
+      form === 'picture-word' ||
+      form === 'picture-word-tone' ||
+      form === 'fix-spelling' ||
+      form === 'fix-final'
+    ) {
+      const names = onePicture();
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        matches[at] = names.has(button.text);
+      });
+      if (form === 'picture-word') {
+        // The other two forms ask about spelling, so a button read the same may stand
+        // there; here the child sounds the buttons out against the picture's name.
+        const right = shown.find((_, at) => matches[at])?.text ?? '';
+        shown.forEach((button, at) => {
+          if (matches[at]) return;
+          check(
+            !soundAlike(button.text, right) &&
+              ![...names].some((name) => soundAlike(button.text, name)),
+            `${where}: wrong button ${button.text} reads like the right word ${right}`,
+          );
+        });
+      }
+    } else if (form === 'word-picture' || form === 'listen-picture') {
+      const heard = form === 'word-picture' ? asked : (item.spoken ?? '');
+      check(heard !== '', `${where}: nothing for the child to read or hear`);
+      checkShownClean(heard, where);
+      shown.forEach((button, at) => {
+        const names = namesHere(button.picture);
+        check(names.size > 0, `${where}: button picture ${button.picture} names nothing`);
+        matches[at] = names.has(heard);
+        if (!matches[at] && form === 'listen-picture')
+          check(
+            ![...names].some((name) => soundAlike(name, heard)),
+            `${where}: wrong picture can be called a word read like ${heard}`,
+          );
+      });
+    } else if (form === 'listen-word') {
+      const heard = item.spoken ?? '';
+      check(heard !== '', `${where}: nothing for the child to hear`);
+      checkShownClean(heard, where);
+      const heardParts = splitByHand(heard);
+      check(heardParts !== undefined, `${where}: heard word does not split`);
+      const groups = new Set<string>();
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const parts = splitByHand(button.text);
+        check(parts !== undefined, `${where}: button ${button.text} does not split`);
+        if (!parts || !heardParts) return;
+        groups.add(vowelGroup(parts.rhyme));
+        matches[at] = button.text === heard;
+        if (!matches[at]) {
+          check(!soundAlike(button.text, heard), `${where}: wrong button reads like ${heard}`);
+          check(
+            !rhymeGroupsAlike(parts.rhyme, heardParts.rhyme),
+            `${where}: wrong button rhyme ${parts.rhyme} reads like ${heardParts.rhyme}`,
+          );
+        }
+      });
+      check(groups.size === shown.length, `${where}: buttons share a vowel group`);
+    } else if (form === 'fill-initial') {
+      const names = onePicture();
+      check(asked.startsWith('_'), `${where}: blank does not stand first: ${asked}`);
+      const blank = splitByHand(asked.slice(1));
+      check(blank !== undefined && blank.initial === '', `${where}: unreadable blank ${asked}`);
+      if (!blank) return form;
+      // The blank keeps the rhyme and the tone of a name of the picture: a blank that
+      // has lost its tone mark matches no name and fails here.
+      const fitting = [...names].filter((name) => {
+        const parts = splitByHand(name);
+        return parts?.rhyme === blank.rhyme && parts.tone === blank.tone;
+      });
+      check(fitting.length > 0, `${where}: no name of the picture fits the blank ${asked}`);
+      shown.forEach((button, at) => {
+        const joined = joinByHand(button.text, blank.rhyme, blank.tone);
+        matches[at] = fitting.some((name) => splitByHand(name)?.initial === button.text);
+        if (!matches[at]) {
+          check(!names.has(joined), `${where}: wrong button joins to a name: ${joined}`);
+          check(!blockedByHand(joined), `${where}: wrong button joins to blocked ${joined}`);
+          check(
+            !fitting.some((name) => soundAlike(joined, name)),
+            `${where}: wrong button joins to ${joined}, read like a name of the picture`,
+          );
+        }
+      });
+    } else if (form === 'fill-rhyme') {
+      const names = onePicture();
+      check(asked.endsWith('_'), `${where}: blank does not stand last: ${asked}`);
+      const initial = asked.slice(0, -1);
+      check(initial !== '', `${where}: no first sound before the blank`);
+      shown.forEach((button, at) => {
+        const parts = splitByHand(button.text);
+        check(
+          parts !== undefined && parts.initial === '',
+          `${where}: button ${button.text} is no rhyme`,
+        );
+        if (!parts) return;
+        const joined = joinByHand(initial, parts.rhyme, parts.tone);
+        matches[at] = names.has(joined);
+        if (!matches[at]) {
+          check(!blockedByHand(joined), `${where}: wrong button joins to blocked ${joined}`);
+          check(
+            ![...names].some((name) => soundAlike(joined, name)),
+            `${where}: wrong button joins to ${joined}, read like a name of the picture`,
+          );
+        }
+      });
+    } else if (form === 'fill-last') {
+      const names = onePicture();
+      const blank = asked.split(' ');
+      check(blank.length === 2 && blank[1] === '_', `${where}: blank is not last: ${asked}`);
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const joined = `${blank[0]} ${button.text}`;
+        matches[at] = names.has(joined);
+        const parts = splitByHand(button.text);
+        if (parts && 'ctp'.includes(parts.rhyme.slice(-1)))
+          check(
+            ['sắc', 'nặng', 'không dấu'].includes(parts.tone),
+            `${where}: button ${button.text} ends in c/t/p with tone ${parts.tone}`,
+          );
+        if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
+      });
+    } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
+      check(asked !== '', `${where}: the story asks about nothing`);
+      if (form === 'find-tone')
+        check((TONE_NAMES as readonly string[]).includes(asked), `${where}: unknown tone ${asked}`);
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const parts = splitByHand(button.text);
+        check(parts !== undefined, `${where}: button ${button.text} does not split`);
+        if (!parts) return;
+        matches[at] =
+          form === 'find-initial'
+            ? parts.initial === asked
+            : form === 'find-rhyme'
+              ? parts.rhyme === asked
+              : parts.tone === asked;
+        if (!matches[at] && form === 'find-initial')
+          check(
+            !initialsAlike(parts.initial, asked),
+            `${where}: wrong button ${button.text} begins with a sound read like ${asked}`,
+          );
+      });
+    } else {
+      check(false, `${where}: choice step in a form the solver reads otherwise`);
+    }
+    const solved = matches.flatMap((match, at) => (match ? [at] : []));
+    check(
+      solved.length === 1,
+      `${where}: ${solved.length} buttons are right (${shown.map((b) => b.text || b.picture).join(' / ')})`,
+    );
+    const marked = step.options.flatMap((option, at) => (option.correct ? [at] : []));
+    check(marked.length === 1, `${where}: ${marked.length} buttons marked correct`);
+    check(
+      solved[0] === marked[0],
+      `${where}: solver picks button ${solved[0]}, question marks ${marked[0]} ` +
+        `(${shown.map((b) => b.text || b.picture).join(' / ')})`,
+    );
+    return form;
+  }
+
+  if (step.kind === 'verdict') {
+    check(form === 'true-false', `${where}: verdict step outside true-false`);
+    check(pictures.length === 1, `${where}: expected one picture`);
+    const names = namesHere(pictures[0] as string);
+    check(names.size > 0, `${where}: picture names nothing in the table`);
+    const statement = renderVietPrompt(step.statement);
+    checkShownClean(statement, where);
+    const expected = names.has(statement);
+    check(
+      step.answer === expected,
+      `${where}: card says ${statement}, picture is ${[...names].join('/')}, answer ${step.answer}`,
+    );
+    if (!expected)
+      check(
+        ![...names].some((name) => soundAlike(statement, name)),
+        `${where}: card ${statement} reads like a name of the picture`,
+      );
+    return form;
+  }
+
+  if (step.kind === 'order' && step.rows) {
+    check(form === 'build' || form === 'split', `${where}: rows outside build/split`);
+    const { initials, rhymes, tones } = step.rows;
+    const tiles = step.tiles.map((tile) => renderVietPrompt(tile));
+    check(
+      JSON.stringify(tiles) === JSON.stringify([...initials, ...rhymes, ...tones]),
+      `${where}: tiles are not the three rows`,
+    );
+    check(step.answer.length === 3, `${where}: answer is not one card a row`);
+    const picked = [
+      initials[step.answer[0] as number],
+      rhymes[(step.answer[1] as number) - initials.length],
+      tones[(step.answer[2] as number) - initials.length - rhymes.length],
+    ];
+    check(picked.every(Boolean), `${where}: answer stands outside the rows`);
+    const combos: { parts: Parts; joined: string; at: readonly number[] }[] = [];
+    initials.forEach((initial, i) => {
+      rhymes.forEach((rhyme, r) => {
+        tones.forEach((tone, t) => {
+          const parts = { initial, rhyme, tone: tone as ToneName };
+          const joined = joinByHand(initial, rhyme, tone as ToneName);
+          check(!blockedByHand(joined), `${where}: cards join to blocked ${joined}`);
+          combos.push({
+            parts,
+            joined,
+            at: [i, initials.length + r, initials.length + rhymes.length + t],
+          });
+        });
+      });
+    });
+    const answerCombo = combos.find(
+      (combo) => JSON.stringify(combo.at) === JSON.stringify(step.answer),
+    );
+    check(answerCombo !== undefined, `${where}: answer is no joining of the cards`);
+    if (form === 'split') {
+      checkShownClean(asked, where);
+      const parts = splitByHand(asked);
+      check(parts !== undefined, `${where}: ${asked} does not split`);
+      check(
+        answerCombo?.joined === asked &&
+          answerCombo.parts.initial === parts?.initial &&
+          answerCombo.parts.rhyme === parts?.rhyme &&
+          answerCombo.parts.tone === parts?.tone,
+        `${where}: cards answer ${answerCombo?.joined}, story asks to split ${asked}`,
+      );
+      check(
+        combos.filter((combo) => combo.joined === asked).length === 1,
+        `${where}: more than one joining makes ${asked}`,
+      );
+    } else {
+      check(pictures.length === 1, `${where}: expected one picture`);
+      const names = namesHere(pictures[0] as string);
+      check(names.size > 0, `${where}: picture names nothing in the table`);
+      const right = combos.filter((combo) => names.has(combo.joined));
+      check(
+        right.length === 1,
+        `${where}: ${right.length} joinings name the picture (${right.map((c) => c.joined).join('/')})`,
+      );
+      check(
+        right[0]?.joined === answerCombo?.joined,
+        `${where}: cards answer ${answerCombo?.joined}, picture is ${[...names].join('/')}`,
+      );
+    }
+    return form;
+  }
+
+  if (step.kind === 'order' && form === 'order-word') {
+    const cards = step.tiles.map((tile) => renderVietPrompt(tile));
+    for (const card of cards) checkShownClean(card, where);
+    check(pictures.length === 1, `${where}: expected one picture`);
+    const names = namesHere(pictures[0] as string);
+    check(names.size > 0, `${where}: picture names nothing in the table`);
+    check(step.answer.length === 2, `${where}: answer is not two cards`);
+    const spelled = step.answer.map((at) => cards[at]).join(' ');
+    check(
+      names.has(spelled),
+      `${where}: answer spells “${spelled}”, picture is ${[...names].join('/')}`,
+    );
+    // No other pair of cards, in either order, names the picture: spares stay spare.
+    cards.forEach((one, i) => {
+      cards.forEach((two, j) => {
+        if (i === j) return;
+        if (i === step.answer[0] && j === step.answer[1]) return;
+        check(!names.has(`${one} ${two}`), `${where}: cards ${one} ${two} also name the picture`);
+      });
+    });
+    check(
+      !(cards[0] === spelled.split(' ')[0] && cards[1] === spelled.split(' ')[1]),
+      `${where}: right cards already stand first in order`,
+    );
+    return form;
+  }
+
+  if (step.kind === 'order') {
+    check(form === 'order', `${where}: plain order step outside the ordering form`);
+    const cards = step.tiles.map((tile) => renderVietPrompt(tile));
+    for (const card of cards) checkShownClean(card, where);
+    const fitting = ORDER_SENTENCES.filter(
+      (sentence) =>
+        JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+        JSON.stringify([...sentence.cards].sort()) === JSON.stringify([...cards].sort()),
+    );
+    check(
+      fitting.length === 1,
+      `${where}: ${fitting.length} sentences fit cards ${cards.join(' / ')} and pictures ${pictures.join(' ')}`,
+    );
+    const sentence = fitting[0] as (typeof ORDER_SENTENCES)[number];
+    check(
+      JSON.stringify([...step.answer].sort((a, b) => a - b)) ===
+        JSON.stringify(cards.map((_, at) => at)),
+      `${where}: answer is not every card once`,
+    );
+    const spelled = step.answer.map((at) => cards[at]).join(' ');
+    check(
+      spelled === sentence.cards.join(' '),
+      `${where}: answer spells “${spelled}”, pictures say “${sentence.cards.join(' ')}”`,
+    );
+    check(cards.join(' ') !== spelled, `${where}: cards already stand in their right order`);
+    return form;
+  }
+
+  if (step.kind === 'match') {
+    check(form === 'match', `${where}: match step outside the matching form`);
+    const left = step.left.map((card) => renderVietPrompt(card));
+    const right = step.right.map((option) => renderVietPrompt(option.label));
+    check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
+    check(new Set(left).size === 3, `${where}: a word stands twice on the left`);
+    check(new Set(right).size === 3, `${where}: a picture stands twice on the right`);
+    const rhymeCards = item.story.key === 'matchRhymePicture';
+    if (!rhymeCards) for (const word of left) checkShownClean(word, where);
+    // A card lies whole inside a name, syllable by syllable, or holds one.
+    const inside = (one: string, other: string): boolean => {
+      const part = one.split(' ');
+      const whole = other.split(' ');
+      return (
+        part.length < whole.length &&
+        whole.some(
+          (_, at) =>
+            at + part.length <= whole.length &&
+            part.every((syllable, i) => whole[at + i] === syllable),
+        )
+      );
+    };
+    const fits = (word: string, names: ReadonlySet<string>): boolean =>
+      [...names].some((name) => {
+        // A rhyme card fits a name whose syllable carries exactly that rhyme and tone.
+        if (rhymeCards) {
+          const parts = name.split(' ').map((syllable) => splitByHand(syllable));
+          return parts.some((part) => part && joinByHand('', part.rhyme, part.tone) === word);
+        }
+        return name === word || soundAlike(name, word) || inside(word, name) || inside(name, word);
+      });
+    const nearPair = left.some((word, at) =>
+      left.some((other, i) => {
+        if (i <= at) return false;
+        const one = splitByHand(word);
+        const two = splitByHand(other);
+        return Boolean(one && two && (one.initial === two.initial || one.rhyme === two.rhyme));
+      }),
+    );
+    check(nearPair, `${where}: no two words on the left are near (${left.join(' / ')})`);
+    left.forEach((word, at) => {
+      const picture = right[step.pairs[at] as number] as string;
+      const names = namesHere(picture);
+      check(names.size > 0, `${where}: picture ${picture} names nothing in the table`);
+      check(
+        rhymeCards ? fits(word, names) : names.has(word),
+        `${where}: ${word} does not name ${picture} (${[...names].join('/')})`,
+      );
+      for (const other of left)
+        if (other !== word) check(!fits(other, names), `${where}: ${other} also fits ${picture}`);
+    });
+    check(
+      JSON.stringify([...step.pairs].sort((a, b) => a - b)) === '[0,1,2]',
+      `${where}: pairs are not one picture each`,
+    );
+    return form;
+  }
+
+  check(false, `${where}: step kind ${step.kind} the solver cannot play`);
+  return form;
+}

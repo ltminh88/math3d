@@ -5,7 +5,7 @@ import { tshop } from '../../shop/shop-strings';
 import { openDailyPractice } from '../daily-practice';
 import { td } from '../daily-practice-strings';
 import { th } from './english-home-strings';
-import { twoSubjects } from './home-subject-tabs';
+import { threeSubjects, twoSubjects } from './home-subject-tabs';
 
 function toolButton(id: string, label: string, onClick: () => void): HTMLButtonElement {
   const button = document.createElement('button');
@@ -26,7 +26,9 @@ export function renderEnglishHomeLearnerTools(host: HTMLElement, mathAllowed: bo
   }
   const note = document.createElement('p');
   note.className = 'english-home-locked-note';
-  note.textContent = th(twoSubjects() ? 'twoSubjectsNote' : 'englishOnlyNote');
+  note.textContent = th(
+    threeSubjects() ? 'threeSubjectsNote' : twoSubjects() ? 'twoSubjectsNote' : 'englishOnlyNote',
+  );
   const row = document.createElement('div');
   row.className = 'english-home-tools';
   row.append(

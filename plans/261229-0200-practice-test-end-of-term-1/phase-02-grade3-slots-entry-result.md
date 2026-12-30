@@ -6,7 +6,7 @@
 `src/ui/lesson-practice.ts` · `src/learning/kntt-lesson-index.ts`
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Cần phase 1. Đưa đề lớp 3 vào hộp chọn bài: thẻ thi thử trên
+Ưu tiên cao. Trạng thái: done. Cần phase 1. Đưa đề lớp 3 vào hộp chọn bài: thẻ thi thử trên
 cùng, đề 10 ô phủ bài 1–44, nút ôn lại mở bài của đúng kỹ năng sai.
 
 ## Key Insights

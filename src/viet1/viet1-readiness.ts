@@ -1,10 +1,10 @@
-// Which Vietnamese stages may reach a child: none yet. Stages 1–4 are written and closed
+// Which Vietnamese stages may reach a child: none yet. Stages 1–8 are written and closed
 // until the save code, the daily cap and the parent progress stand; only then does the
 // first block open and the third subject button stand on the page. Test builds may open
 // the written stages through `globalThis.__VIET1_READY__ = true`, like grade-1 maths.
 
 /** Stages written so far. */
-export const VIET1_WRITTEN_STAGES: readonly number[] = [1, 2, 3, 4];
+export const VIET1_WRITTEN_STAGES: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /** Stages a child may play. Empty for now: the subject is closed. */
 export const VIET1_READY_STAGES: readonly number[] = [];

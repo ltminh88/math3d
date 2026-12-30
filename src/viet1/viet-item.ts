@@ -19,7 +19,13 @@ export type VietKind =
   | 'find-rhyme'
   | 'find-tone'
   | 'true-false'
-  | 'order';
+  | 'order'
+  | 'match'
+  | 'listen-word'
+  | 'fill-rhyme'
+  | 'order-word'
+  | 'fill-last'
+  | 'fix-final';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;
