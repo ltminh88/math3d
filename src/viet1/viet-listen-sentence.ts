@@ -10,19 +10,23 @@ import type { ShortSentence } from './short-sentence';
 import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import {
+  type AnySentence,
+  buttonSentences,
+  canDealWrongScenes,
   pickSentence,
-  picturedSentences,
   sentencesReadAlike,
   sentenceText,
-  wrongPairs,
+  wrongSentences,
 } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
 
-export const pairOption = (pair: readonly [string, string], correct: boolean): ChoiceOption => ({
-  id: pair.join(''),
-  label: { key: 'picture', params: { picture: pair.join('') } },
-  drawing: `picture:${pair.join('')}`,
+/** A two-picture button: the scene's sentence is its name, as a one-picture button
+ * carries the name of its thing. */
+export const pairOption = (sentence: AnySentence, correct: boolean): ChoiceOption => ({
+  id: sentenceText(sentence),
+  label: { key: 'word', params: { word: sentenceText(sentence) } },
+  drawing: `picture:${(sentence.pictures ?? []).join('|')}`,
   correct,
 });
 
@@ -32,19 +36,23 @@ export function listenSentence(
   tier: SkillTier,
   table: readonly ShortSentence[],
 ): VietItem {
-  const sentence = pickSentence(rng, picturedSentences(table));
-  const wrong = wrongPairs(rng, sentence, table, (other) => sentencesReadAlike(sentence, other));
-  const pairs = [sentence.pictures, ...wrong];
+  const alike = (one: ShortSentence, other: ShortSentence): boolean =>
+    sentencesReadAlike(one, other);
+  const sentence = pickSentence(rng, buttonSentences(table), (one) =>
+    canDealWrongScenes(one, table, (other) => alike(one, other)),
+  );
+  const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
+  const scenes = [sentence, ...wrong];
   return makeVietItem(
     stage,
     tier,
     'listen-sentence',
     sentenceText(sentence),
-    { key: 'listenSentence', params: { words: pairs.map((pair) => pair.join('')).join(', ') } },
+    { key: 'listenSentence', params: { words: scenes.map(sentenceText).join(', ') } },
     choiceStep(
       rng,
-      pairOption(sentence.pictures, true),
-      wrong.map((pair) => pairOption(pair, false)),
+      pairOption(sentence, true),
+      wrong.map((one) => pairOption(one, false)),
       sentenceText(sentence),
     ),
     [hint('hintListen'), hint('hintListenSentence')],

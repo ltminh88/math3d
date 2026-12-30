@@ -211,6 +211,14 @@ const RHYME_SAME_SOUND: readonly (readonly string[])[] = [
   ['iêt', 'iêc'],
   ['uôt', 'uôc'],
   ['ươt', 'ươc'],
+  ['iêm', 'im'],
+  ['iêp', 'ip'],
+  ['iêu', 'yêu', 'iu', 'ươu', 'ưu'],
+  ['uôm', 'um'],
+  ['uôi', 'ui'],
+  ['ươm', 'ưm'],
+  ['ươp', 'ưp'],
+  ['ươi', 'ưi'],
 ];
 const rhymeGroupsAlike = (a: string, b: string): boolean =>
   a !== b && RHYME_SAME_SOUND.some((group) => group.includes(a) && group.includes(b));
@@ -311,6 +319,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
     [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
     [/^Which syllable has the rhyme (.+)\?$/, 'find-rhyme'],
+    [/^Từ nào có vần (.+)\?$/, 'find-rhyme'],
+    [/^Which word has the rhyme (.+)\?$/, 'find-rhyme'],
     [/^Đọc câu này, chọn tranh đúng: (.+)$/, 'sentence-picture'],
     [/^Read this sentence and choose the right picture: (.+)$/, 'sentence-picture'],
     [/^Câu này sai một từ, chọn từ đúng: (.+)$/, 'fix-sentence'],
@@ -364,17 +374,56 @@ export function solve(
 
   if (step.kind === 'choice') {
     // A button shows its picture or its words, never both.
-    const shown = step.options.map((option) =>
-      option.drawing
-        ? { picture: option.drawing.replace(/^picture:/, ''), text: '' }
-        : { picture: '', text: renderVietPrompt(option.label) },
-    );
+    const shown = step.options.map((option) => ({
+      picture: option.drawing ? option.drawing.replace(/^picture:/, '') : '',
+      text: option.drawing ? '' : renderVietPrompt(option.label),
+      label: renderVietPrompt(option.label),
+    }));
     const matches: boolean[] = shown.map(() => false);
     const onePicture = (): ReadonlySet<string> => {
       check(pictures.length === 1, `${where}: expected one picture, saw ${pictures.length}`);
       const names = namesHere(pictures[0] as string);
       check(names.size > 0, `${where}: picture ${pictures[0]} names nothing in the table`);
       return names;
+    };
+    const pairButtons = (
+      sentence: SolverSentence,
+      where2: string,
+      excluded: (one: SolverSentence) => boolean = () => false,
+    ): void => {
+      let firstShared = false;
+      let secondShared = false;
+      shown.forEach((button, at) => {
+        check(button.picture !== '', `${where2}: button ${at} shows no picture pair`);
+        const pair = button.picture.split('|');
+        check(pair.length === 2, `${where2}: button ${at} is no pair: ${button.picture}`);
+        const owner = sentences.find(
+          (one) => one.cards.join(' ') === button.label,
+        ) as SolverSentence;
+        check(
+          owner !== undefined && JSON.stringify(owner.pictures) === JSON.stringify(pair),
+          `${where2}: button ${at} named “${button.label}” does not hold its scene`,
+        );
+        matches[at] = JSON.stringify(pair) === JSON.stringify(sentence.pictures);
+        if (matches[at]) return;
+        const shared = pair.filter((picture) => sentence.pictures.includes(picture)).length;
+        check(shared === 1, `${where2}: wrong pair ${button.picture} shares ${shared} pictures`);
+        if (pair[0] === sentence.pictures[0]) firstShared = true;
+        if (pair[1] === sentence.pictures[1]) secondShared = true;
+      });
+      const sideStands = (at: 0 | 1): boolean =>
+        sentences.some(
+          (one) =>
+            !excluded(one) &&
+            one.pictures[at] === sentence.pictures[at] &&
+            one.pictures[1 - at] !== sentence.pictures[1 - at],
+        );
+      check(firstShared || secondShared, `${where2}: no wrong pair shares a picture`);
+      if (sideStands(0) && sideStands(1))
+        check(
+          firstShared && secondShared,
+          `${where2}: wrong pairs do not share first and second picture in turn`,
+        );
     };
     if (
       form === 'picture-word' ||
@@ -464,8 +513,10 @@ export function solve(
       });
     } else if (form === 'fill-rhyme') {
       const names = onePicture();
-      check(asked.endsWith('_'), `${where}: blank does not stand last: ${asked}`);
-      const initial = asked.slice(0, -1);
+      const blankParts = asked.split(' ');
+      const blankAt = blankParts.findIndex((one) => one.endsWith('_'));
+      check(blankAt >= 0, `${where}: no blank stands in ${asked}`);
+      const initial = (blankParts[blankAt] as string).slice(0, -1);
       check(initial !== '', `${where}: no first sound before the blank`);
       shown.forEach((button, at) => {
         const parts = splitByHand(button.text);
@@ -474,10 +525,14 @@ export function solve(
           `${where}: button ${button.text} is no rhyme`,
         );
         if (!parts) return;
-        const joined = joinByHand(initial, parts.rhyme, parts.tone);
+        const joinedSyllable = joinByHand(initial, parts.rhyme, parts.tone);
+        const joined = blankParts.map((one, i) => (i === blankAt ? joinedSyllable : one)).join(' ');
         matches[at] = names.has(joined);
         if (!matches[at]) {
-          check(!blockedByHand(joined), `${where}: wrong button joins to blocked ${joined}`);
+          check(
+            !blockedByHand(joinedSyllable),
+            `${where}: wrong button joins to blocked ${joined}`,
+          );
           check(
             ![...names].some((name) => soundAlike(joined, name)),
             `${where}: wrong button joins to ${joined}, read like a name of the picture`,
@@ -504,30 +559,18 @@ export function solve(
       checkShownClean(asked, where);
       const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === asked);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${asked}”`);
-      const sentence = fitting[0] as SolverSentence;
-      const pairOf = (pair: string): string[] => [...pair].filter((letter) => letter !== '\ufe0f');
-      let sharing = false;
-      shown.forEach((button, at) => {
-        check(button.picture !== '', `${where}: button ${at} shows no picture pair`);
-        matches[at] = button.picture === sentence.pictures.join('');
-        if (matches[at]) return;
-        const shared = pairOf(button.picture).filter((picture) =>
-          sentence.pictures.includes(picture),
-        ).length;
-        check(shared < 2, `${where}: wrong pair ${button.picture} holds both right pictures`);
-        if (shared === 1) sharing = true;
-      });
-      check(sharing, `${where}: no wrong pair shares exactly one picture`);
+      pairButtons(fitting[0] as SolverSentence, where);
     } else if (form === 'fix-sentence') {
       check(pictures.length === 2, `${where}: expected two pictures`);
       const fitting = sentences.filter(
         (sentence) =>
           JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
-          sentence.cards
-            .map((card, at) =>
-              at === sentence.cards.indexOf(sentence.asked) ? sentence.wrong[0] : card,
-            )
-            .join(' ') === asked,
+          sentence.wrong.some(
+            (word) =>
+              sentence.cards
+                .map((card, at) => (at === sentence.cards.indexOf(sentence.asked) ? word : card))
+                .join(' ') === asked,
+          ),
       );
       check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the printed one`);
       const sentence = fitting[0] as SolverSentence;
@@ -547,25 +590,15 @@ export function solve(
       const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === heard);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${heard}”`);
       const sentence = fitting[0] as SolverSentence;
-      const pairOf = (pair: string): string[] => [...pair].filter((letter) => letter !== '\ufe0f');
-      let sharing = false;
+      pairButtons(sentence, where, (one) => sentencesAlikeByHand(one.cards.join(' '), heard));
       shown.forEach((button, at) => {
-        check(button.picture !== '', `${where}: button ${at} shows no picture pair`);
-        matches[at] = button.picture === sentence.pictures.join('');
         if (matches[at]) return;
-        const shared = pairOf(button.picture).filter((picture) =>
-          sentence.pictures.includes(picture),
-        ).length;
-        check(shared < 2, `${where}: wrong pair ${button.picture} holds both right pictures`);
-        if (shared === 1) sharing = true;
-        const owners = sentences.filter((one) => one.pictures.join('') === button.picture);
-        for (const owner of owners)
-          check(
-            !sentencesAlikeByHand(owner.cards.join(' '), heard),
-            `${where}: wrong pair belongs to “${owner.cards.join(' ')}”, read like “${heard}”`,
-          );
+        const owner = sentences.find((one) => one.cards.join(' ') === button.label);
+        check(
+          owner !== undefined && !sentencesAlikeByHand(owner.cards.join(' '), heard),
+          `${where}: wrong scene “${button.label}” is read like “${heard}”`,
+        );
       });
-      check(sharing, `${where}: no wrong pair shares exactly one picture`);
     } else if (form === 'fill-word') {
       check(pictures.length === 2, `${where}: expected two pictures`);
       const fitting = sentences.filter(
@@ -592,19 +625,28 @@ export function solve(
         check((TONE_NAMES as readonly string[]).includes(asked), `${where}: unknown tone ${asked}`);
       shown.forEach((button, at) => {
         checkShownClean(button.text, where);
-        const parts = splitByHand(button.text);
-        check(parts !== undefined, `${where}: button ${button.text} does not split`);
+        const syllables = button.text.split(' ').map((one) => splitByHand(one));
+        check(
+          syllables.every((one) => one !== undefined),
+          `${where}: button ${button.text} does not split`,
+        );
+        const parts = syllables[0];
         if (!parts) return;
         matches[at] =
           form === 'find-initial'
             ? parts.initial === asked
             : form === 'find-rhyme'
-              ? parts.rhyme === asked
+              ? syllables.some((one) => one?.rhyme === asked)
               : parts.tone === asked;
         if (!matches[at] && form === 'find-initial')
           check(
             !initialsAlike(parts.initial, asked),
             `${where}: wrong button ${button.text} begins with a sound read like ${asked}`,
+          );
+        if (!matches[at] && form === 'find-rhyme')
+          check(
+            syllables.every((one) => one && !rhymeGroupsAlike(one.rhyme, asked)),
+            `${where}: wrong button ${button.text} holds a rhyme read like ${asked}`,
           );
       });
     } else {

@@ -9,8 +9,9 @@ import { fillWord } from './viet-fill-word';
 import { order } from './viet-find-forms';
 import { fixSentence } from './viet-fix-sentence';
 import { kindsFor9To12 } from './viet-kinds-9-12';
-import { listenSentence } from './viet-listen-sentence';
+import { listenSentence, pairOption } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
+import { singleEmoji, wrongSentences } from './viet-sentence-pick';
 import { sentencePicture } from './viet-sentence-picture';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
@@ -36,6 +37,11 @@ const HAND_SENTENCES: readonly ShortSentence[] = [
   s('mẹ|mua|sữa', '👩', '🥛', 'sữa', ['trà', 'nước']),
   s('bé|ăn|cơm', '👶', '🍚', 'cơm', ['cháo', 'bánh']),
   s('bố|giữ|búa', '👨', '🔨', 'búa', ['cưa', 'đinh']),
+  s('bố|ăn|cá', '👨', '🐟', 'cá', ['cơm', 'bánh']),
+  s('bé|mua|sữa', '👶', '🥛', 'sữa', ['trà', 'nước']),
+  s('bà|vẽ|nhà', '👵', '🏠', 'nhà', ['trường', 'chợ']),
+  s('cô|khám|bé', 'svg:nurse', '👶', 'bé', ['mẹ', 'bà']),
+  s('mẹ|ôm|bé', '👩', '👶', 'bé', ['bà', 'cô']),
 ];
 
 afterAll(() => setLanguage('vi'));
@@ -85,7 +91,7 @@ describe('sentence forms of stages 9–12', () => {
     setLanguage('vi');
   });
 
-  it('fix-sentence: the printed sentence carries the first wrong word, pictures on the card', () => {
+  it('fix-sentence: the printed sentence carries a wrong word, pictures on the card', () => {
     for (const lang of ['vi', 'en'] as const) {
       setLanguage(lang);
       for (let seed = 0; seed < 200; seed++) {
@@ -155,5 +161,68 @@ describe('sentence forms of stages 9–12', () => {
     expect(rhymeRow(10, 'buồn')).toContain('ươn');
     expect(rhymeRow(11, 'hoa')).toContain('a');
     expect(rhymeRow(11, 'thuyền')).toContain('iên');
+  });
+
+  it('singleEmoji counts a joined picture as one, two pictures as two', () => {
+    expect(singleEmoji('👩‍🏫')).toBe(true);
+    expect(singleEmoji('👨‍🌾')).toBe(true);
+    expect(singleEmoji('🧙‍♀️')).toBe(true);
+    expect(singleEmoji('✉️')).toBe(true);
+    expect(singleEmoji('👩🐟')).toBe(false);
+    expect(singleEmoji('svg:nurse')).toBe(false);
+  });
+
+  it('wrong pairs share the first picture once and the second once', () => {
+    const target = HAND_SENTENCES[0] as ShortSentence;
+    for (let seed = 0; seed < 200; seed++) {
+      const wrong = wrongSentences(mulberry32(seed), target, HAND_SENTENCES);
+      expect(wrong).toHaveLength(2);
+      const texts = wrong.map((one) => one.cards.join(' '));
+      expect(new Set(texts).size).toBe(2);
+      expect(
+        wrong.some(
+          (one) => one.pictures[0] === target.pictures[0] && one.pictures[1] !== target.pictures[1],
+        ),
+      ).toBe(true);
+      expect(
+        wrong.some(
+          (one) => one.pictures[1] === target.pictures[1] && one.pictures[0] !== target.pictures[0],
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('a pair button carries its scene sentence and both pictures, svg allowed', () => {
+    const nurse = HAND_SENTENCES.find((one) => one.pictures[0] === 'svg:nurse') as ShortSentence;
+    const option = pairOption(nurse, true);
+    expect(option.id).toBe('cô khám bé');
+    expect(option.label).toEqual({ key: 'word', params: { word: 'cô khám bé' } });
+    expect(option.drawing).toBe('picture:svg:nurse|👶');
+    // The svg scene can stand as the right button of sentence-picture.
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 400; seed++) {
+      const item = sentencePicture(mulberry32(seed), 12, 1, HAND_SENTENCES);
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') continue;
+      for (const one of step.options) seen.add(one.drawing ?? '');
+      expect(solve(item, [], HAND_SENTENCES)).toBe('sentence-picture');
+    }
+    expect(seen.has('picture:svg:nurse|👶')).toBe(true);
+  });
+
+  it('fix-sentence prints either wrong word over the seeds', () => {
+    const printed = new Set<string>();
+    for (let seed = 0; seed < 200; seed++) {
+      const item = fixSentence(mulberry32(seed), 11, 2, HAND_SENTENCES);
+      printed.add(String(item.story.params?.sentence));
+    }
+    const both = HAND_SENTENCES.some((one) =>
+      one.wrong.every((word) =>
+        [...printed].some(
+          (text) => text === one.cards.map((c) => (c === one.asked ? word : c)).join(' '),
+        ),
+      ),
+    );
+    expect(both).toBe(true);
   });
 });

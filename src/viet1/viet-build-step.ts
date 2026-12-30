@@ -29,8 +29,7 @@ export function buildStep(
   // alsoCalled holds the syllables of other names; the word itself is the right joining.
   const names = new Set(alsoCalled.filter((name) => name !== word));
   // Before a glide rhyme the sound is written qu, never c: no card pair joins c to oa.
-  const glide = (rhyme: string): boolean =>
-    /^(oa|oe|oă|oâ|uê|uy|uâ|uơ)/.test(rhyme) || rhyme.startsWith('oăng');
+  const glide = (rhyme: string): boolean => /^(oa|oe|oă|oâ|uê|uy|uâ|uơ)/.test(rhyme);
   const clean = (initialCards: string[], rhymeCards: string[], tones: Tone[]): boolean =>
     initialCards.every((initial) =>
       rhymeCards.every((rhyme) =>

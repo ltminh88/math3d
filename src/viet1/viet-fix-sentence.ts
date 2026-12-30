@@ -1,5 +1,5 @@
 // Fix the wrong word of a short sentence (stage 11): the two pictures stand on the card,
-// the sentence stands in the story with the first wrong word in place of the asked card,
+// the sentence stands in the story with one of its wrong words in place of the asked card,
 // and the buttons are the asked word and its two wrong words. The sentence table comes
 // in as a parameter.
 import type { Rng } from '../learning/seeded-rng';
@@ -8,6 +8,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import type { ShortSentence } from './short-sentence';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
+import { pick } from './viet-pick';
 import { pickSentence, sentenceText, sentenceWith } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -28,7 +29,7 @@ export function fixSentence(
     {
       key: 'fixSentence',
       params: {
-        sentence: sentenceWith(sentence, sentence.wrong[0]),
+        sentence: sentenceWith(sentence, pick(rng, sentence.wrong)),
         words: buttons.join(', '),
       },
     },

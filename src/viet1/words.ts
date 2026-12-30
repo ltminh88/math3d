@@ -1,4 +1,4 @@
-// The word table of stages 1–8, gathered for the generators. A stage may ask about its own
+// The word tables, gathered for the generators. A stage may ask about its own
 // words and every earlier stage's; `wordsUpTo` is that cumulative table.
 
 import { STAGE1_WORDS } from './words-stage1';
@@ -40,8 +40,10 @@ const UP_TO = new Map<number, VietWord[]>();
 export function wordsUpTo(stage: number): VietWord[] {
   let words = UP_TO.get(stage);
   if (!words) {
-    words = [1, 2, 3, 4, 5, 6, 7, 8]
+    words = Object.keys(WORDS_BY_STAGE)
+      .map(Number)
       .filter((n) => n <= stage)
+      .sort((a, b) => a - b)
       .flatMap((n) => WORDS_BY_STAGE[n] ?? []);
     UP_TO.set(stage, words);
   }

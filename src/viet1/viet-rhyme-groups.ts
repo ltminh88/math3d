@@ -32,6 +32,9 @@ const FINAL_GROUPS: readonly (readonly string[])[] = [
   ['c', 't', 'p'],
   ['n', 'ng', 'nh'],
 ];
+
+import { CONFUSABLE_RHYMES } from './same-sound';
+
 const DIPHTHONG_GROUPS: readonly (readonly string[])[] = [
   ['ai', 'ay', 'ây'],
   ['ao', 'au', 'âu'],
@@ -39,12 +42,18 @@ const DIPHTHONG_GROUPS: readonly (readonly string[])[] = [
   ['ui', 'ưi'],
   ['eo', 'êu'],
   ['iu', 'ưu'],
+  ['oa', 'oe'],
+  ['iêu', 'êu', 'iu', 'ươu'],
+  ['uôi', 'ôi', 'ui', 'ươi'],
+  ['ươi', 'ơi', 'ưi', 'uôi'],
+  ['ươu', 'ưu'],
 ];
 
 /** Two rhymes stand near: one is a fair wrong button for the other. */
 export function nearRhymes(a: string, b: string): boolean {
   if (a === b) return false;
   if (DIPHTHONG_GROUPS.some((group) => group.includes(a) && group.includes(b))) return true;
+  if (CONFUSABLE_RHYMES.some((group) => group.includes(a) && group.includes(b))) return true;
   const left = rhymeParts(a);
   const right = rhymeParts(b);
   if (left.final === right.final && left.final !== '')
@@ -81,6 +90,14 @@ export const RHYME_SAME_SOUND: readonly (readonly string[])[] = [
   ['iêt', 'iêc'],
   ['uôt', 'uôc'],
   ['ươt', 'ươc'],
+  ['iêm', 'im'],
+  ['iêp', 'ip'],
+  ['iêu', 'yêu', 'iu', 'ươu', 'ưu'],
+  ['uôm', 'um'],
+  ['uôi', 'ui'],
+  ['ươm', 'ưm'],
+  ['ươp', 'ưp'],
+  ['ươi', 'ưi'],
 ];
 
 export const rhymesReadAlike = (a: string, b: string): boolean =>
