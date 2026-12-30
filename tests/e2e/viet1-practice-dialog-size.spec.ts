@@ -118,7 +118,9 @@ function measure(page: Page, width: number, height: number) {
             const dy = Math.max(rb.top - ra.bottom, ra.top - rb.bottom);
             if (dx < 0 && dy < 0) faults.push(`${at}buttons overlap`);
             else if (Math.max(dx, dy) < apart - 0.5 && dx > -apart && dy > -apart)
-              faults.push(`${at}buttons ${Math.round(Math.max(dx, dy))} px apart`);
+              faults.push(
+                `${at}"${a.textContent?.trim()}" and "${b.textContent?.trim()}" ${Math.max(dx, dy).toFixed(1)} px apart`,
+              );
           }
         const sizeOf = (el: Element | null): number =>
           el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
