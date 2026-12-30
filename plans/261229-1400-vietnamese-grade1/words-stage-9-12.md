@@ -159,7 +159,7 @@ trong bài thử thay vì nhặt từ hiếm: ươu (chặng 10) hai từ, oam, 
 | 10 | vượt | vượt qua cầu |  |  |  |
 | 10 | ướp | ướp cá ngon |  |  |  |
 | 10 | mướp | mướp xanh dài |  |  |  |
-| 10 | cướp cờ | cướp cờ vui lắm |  |  |  |
+| 10 | giàn mướp | giàn mướp sai quả |  |  |  |
 | 10 | lượm | lượm lá rơi |  |  |  |
 | 10 | sườn | sườn nướng thơm |  |  |  |
 | 10 | lươn | lươn trơn tuột |  |  |  |

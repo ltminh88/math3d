@@ -70,7 +70,7 @@ export const STAGE10_WORDS: readonly VietWord[] = [
   w('vượt', 'vượt qua cầu'),
   w('ướp', 'ướp cá ngon'),
   w('mướp', 'mướp xanh dài'),
-  w('cướp cờ', 'cướp cờ vui lắm'),
+  w('giàn mướp', 'giàn mướp sai quả'),
   w('lượm', 'lượm lá rơi'),
   w('sườn', 'sườn nướng thơm'),
   w('lươn', 'lươn trơn tuột'),
