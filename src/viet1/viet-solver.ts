@@ -222,7 +222,8 @@ export type Form =
   | 'match'
   | 'listen-word'
   | 'fill-rhyme'
-  | 'order-word';
+  | 'order-word'
+  | 'fill-last';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -261,6 +262,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Split this syllable: (.+)$/, 'split'],
     [/^Nhìn tranh, chọn âm đầu còn thiếu: (.+)$/, 'fill-initial'],
     [/^Look at the picture and choose the missing first sound: (.+)$/, 'fill-initial'],
+    [/^Nhìn tranh, chọn tiếng cuối còn thiếu: (.+)$/, 'fill-last'],
+    [/^Look at the picture and choose the missing last syllable: (.+)$/, 'fill-last'],
     [/^Nhìn tranh, chọn vần còn thiếu: (.+)$/, 'fill-rhyme'],
     [/^Look at the picture and choose the missing rhyme: (.+)$/, 'fill-rhyme'],
     [/^Tiếng nào bắt đầu bằng âm (.+)\?$/, 'find-initial'],
@@ -420,6 +423,22 @@ export function solve(
             `${where}: wrong button joins to ${joined}, read like a name of the picture`,
           );
         }
+      });
+    } else if (form === 'fill-last') {
+      const names = onePicture();
+      const blank = asked.split(' ');
+      check(blank.length === 2 && blank[1] === '_', `${where}: blank is not last: ${asked}`);
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const joined = `${blank[0]} ${button.text}`;
+        matches[at] = names.has(joined);
+        const parts = splitByHand(button.text);
+        if (parts && 'ctp'.includes(parts.rhyme.slice(-1)))
+          check(
+            ['sắc', 'nặng', 'không dấu'].includes(parts.tone),
+            `${where}: button ${button.text} ends in c/t/p with tone ${parts.tone}`,
+          );
+        if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
       });
     } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
       check(asked !== '', `${where}: the story asks about nothing`);
