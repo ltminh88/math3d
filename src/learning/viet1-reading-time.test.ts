@@ -69,7 +69,10 @@ describe('Vietnamese reading time', () => {
       step?.kind === 'choice'
         ? step.options.reduce(
             (sum, option) =>
-              sum + String(option.label.params?.word ?? '').trim().split(/\s+/).length,
+              sum +
+              String(option.label.params?.word ?? '')
+                .trim()
+                .split(/\s+/).length,
             0,
           )
         : 0;

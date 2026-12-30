@@ -3,8 +3,8 @@
 // A wrong word must fail both: it names neither picture, and it never sounds
 // like the right word in any region.
 import { sameSoundGroup } from './same-sound';
-import { rhymesReadAlike } from './viet-rhyme-groups';
 import { splitSyllable } from './syllable';
+import { rhymesReadAlike } from './viet-rhyme-groups';
 import { STAGE1_WORDS, STAGE2_WORDS, STAGE3_WORDS, STAGE4_WORDS } from './words';
 import { STAGE5_WORDS } from './words-stage5';
 import { STAGE6_WORDS } from './words-stage6';
