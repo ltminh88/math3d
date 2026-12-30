@@ -115,4 +115,29 @@ describe('the passages', () => {
   it('stage 17 stories follow the passage rules', () => {
     checkPassages(STAGE17_PASSAGES, true);
   });
+
+  it('stage 17 second questions spread over the five kinds', () => {
+    const kinds = [
+      ['ở đâu', 'vào đâu', 'qua đâu'],
+      ['khi nào', 'lúc nào'],
+      ['vì sao'],
+      ['cho ai', 'mời ai', 'gọi ai'],
+      ['thế nào'],
+    ];
+    for (const words of kinds)
+      expect(
+        STAGE17_PASSAGES.filter((one) =>
+          words.some((word) => one.questions[1].ask.toLowerCase().includes(word)),
+        ).length,
+        words[0],
+      ).toBeGreaterThanOrEqual(6);
+    expect(
+      STAGE17_PASSAGES.filter((one) => one.sentences.join(' ').includes('xong,')).length,
+    ).toBeLessThanOrEqual(4);
+    for (const passage of STAGE17_PASSAGES) {
+      const text = new Set(syllables(passage.sentences.join(' ').toLowerCase()));
+      for (const event of passage.events ?? [])
+        for (const syllable of syllables(event)) expect(text.has(syllable), event).toBe(true);
+    }
+  });
 });
