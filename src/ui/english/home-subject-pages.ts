@@ -74,6 +74,8 @@ const PAGES: Readonly<Record<HomeSubject, () => HomeSubjectPage>> = {
     cardsGroup: th('vietCardsGroup'),
     blocks: vietHomeBlocks(activeLearner(), starsOf(VIET1_LEVEL)),
     blockTitle: vietBlockTitle,
+    // Unset, every card would start with the word "Chữ" of the English alphabet: "Chữ Lá khô".
+    nameOf: ({ name }) => name,
     enter: enterVietStage,
   }),
 };
