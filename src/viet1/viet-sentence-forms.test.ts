@@ -58,7 +58,10 @@ describe('sentence forms of stages 9–12', () => {
         expect(step?.kind).toBe('choice');
         if (step?.kind !== 'choice') continue;
         expect(step.options).toHaveLength(3);
-        expect(renderVietPrompt(step.solved ?? { key: '' })).toBe(item.word);
+        // The solved line is the sentence as a book prints it.
+        expect(renderVietPrompt(step.solved ?? { key: '' })).toBe(
+          `${item.word.charAt(0).toUpperCase()}${item.word.slice(1)}.`,
+        );
         expect(item.story.params?.blank).toContain('___');
       }
     }

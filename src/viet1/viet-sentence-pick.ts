@@ -6,6 +6,7 @@
 // carry an svg: drawing; the matching card takes only single-emoji pictures, because
 // its right side prints words.
 import type { Rng } from '../learning/seeded-rng';
+import type { PromptRef } from '../reasoning/reasoning-types';
 import { headOf, pick, shuffled, soundAlike } from './viet-pick';
 import { rhymesReadAlike } from './viet-rhyme-groups';
 
@@ -23,6 +24,12 @@ export interface AnySentence extends SceneSentence {
 }
 
 export const sentenceText = (sentence: SceneSentence): string => sentence.cards.join(' ');
+
+/** The same sentence as the child sees it whole: printed as in a book, not as cards. */
+export const printedSentence = (sentence: AnySentence): PromptRef => ({
+  key: 'sentence',
+  params: { sentence: sentenceText(sentence) },
+});
 
 /** The sentence with its asked card replaced, by a blank or by a wrong word. */
 export function sentenceWith(sentence: AnySentence, word: string): string {

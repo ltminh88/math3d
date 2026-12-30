@@ -12,6 +12,7 @@ import {
   type SceneSentence,
   canDealWrongScenes,
   pickSentence,
+  printedSentence,
   sentenceText,
   wrongSentences,
 } from './viet-sentence-pick';
@@ -45,7 +46,7 @@ export function sentencePicture(
       rng,
       pairOption(sentence, true),
       wrong.map((one) => pairOption(one, false)),
-      sentenceText(sentence),
+      printedSentence(sentence),
     ),
     [hint('hintRead'), hint('hintSentencePicture')],
   );
