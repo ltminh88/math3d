@@ -157,6 +157,7 @@ const FIXED = new Set([
   'Tiếng nào không có dấu thanh?',
   'Từ này có đúng với tranh không?',
   'Nhìn tranh, xếp các thẻ thành câu đúng.',
+  'Nối tiếng với tranh đúng.',
   'Look at the picture and choose the right word.',
   'Look at the picture and choose the word with the right tone.',
   'Read this word and choose the right picture.',
@@ -171,6 +172,7 @@ const FIXED = new Set([
   'Which syllable has no tone mark?',
   'Does this word match the picture?',
   'Look at the picture and put the cards into the right sentence.',
+  'Match each word to its picture.',
 ]);
 
 function fits(line: string): boolean {

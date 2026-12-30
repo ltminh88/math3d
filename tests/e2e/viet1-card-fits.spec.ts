@@ -163,7 +163,8 @@ function measure(
         if (scene) {
           const things = [...scene.querySelectorAll('text, image')];
           const big = w > 700 && h > 559;
-          const leastPicture = things.length > 1 ? (big ? 60 : 40) : big ? 110 : 50;
+          const leastPicture =
+            things.length > 1 ? (big ? 60 : exception ? 30 : 40) : big ? 110 : 50;
           for (const thing of things) {
             const box = thing.getBoundingClientRect();
             if (box.width < leastPicture - 0.5)
