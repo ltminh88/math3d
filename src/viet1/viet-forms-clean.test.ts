@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import { isBlockedSyllable } from './blocked-syllables';
-import { joinSyllable, splitSyllable, TONES, type Tone } from './syllable';
+import { joinSyllable, splitSyllable, type Tone } from './syllable';
 import { type VietItem, vietItemForStage } from './viet-generators';
 import { renderVietPrompt } from './viet-strings';
 import { wordsUpTo } from './words';
@@ -60,11 +60,8 @@ function checkItem(item: VietItem): void {
           expect(isBlockedSyllable(joined), `${where}: ${joined}`).toBe(false);
         }
       }
-      if (item.kind === 'fill-last') {
-        const first = item.word.split(' ')[0] as string;
+      if (item.kind === 'fill-last')
         expect(isBlockedSyllable(button), `${where}: ${button}`).toBe(false);
-        void first;
-      }
     }
   }
   if (step?.kind === 'order' && step.rows) {
@@ -82,7 +79,6 @@ function checkItem(item: VietItem): void {
     step?.kind === 'match' ||
     (step?.kind === 'choice' && step.options.some((option) => option.drawing));
   if (!hasPicture) expect(hints, where).not.toMatch(/tranh|picture/i);
-  void TONES;
 }
 
 describe('stages 1–8 stay clean', () => {

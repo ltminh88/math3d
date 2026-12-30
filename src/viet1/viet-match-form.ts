@@ -136,6 +136,6 @@ export function matchRhymePicture(rng: Rng, stage: number, tier: SkillTier): Vie
     'matchRhymePicture',
     rhymeFits,
     'hintMatchRhyme',
-    (a, b) => rhymesReadAlike(headOf(a)?.rhyme ?? a, headOf(b)?.rhyme ?? b),
+    (a, b) => soundAlike(a, b) || rhymesReadAlike(headOf(a)?.rhyme ?? a, headOf(b)?.rhyme ?? b),
   );
 }

@@ -3,8 +3,8 @@
 // least two of the three words are near each other, so the child must read them.
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
-import { matchWordPicture } from './viet-match-form';
-import { headOf } from './viet-pick';
+import { matchRhymePicture, matchWordPicture } from './viet-match-form';
+import { headOf, soundAlike } from './viet-pick';
 import { renderVietPrompt } from './viet-strings';
 import { items } from './viet-test-sweep';
 import { wordsUpTo } from './words';
@@ -71,6 +71,22 @@ describe('the matching question of stage 2', () => {
       const step = item.steps[0];
       if (step?.kind !== 'match') continue;
       for (const option of step.right) expect(renderVietPrompt(option.label)).not.toMatch(/^svg:/);
+    }
+  });
+
+  it('never stands two rhyme cards that read the same in the south (hỏi beside ngã)', () => {
+    // Seeds 2270, 2356 and 2732 of stage 6 tier 1 once dealt ủ/ũ, ỗ/ổ and ổ/ỗ together.
+    for (let seed = 0; seed < 6000; seed++) {
+      const item = matchRhymePicture(mulberry32(seed), 6, 1);
+      const step = item.steps[0];
+      if (step?.kind !== 'match') continue;
+      const left = step.left.map((card) => renderVietPrompt(card));
+      for (let i = 0; i < left.length; i++)
+        for (let j = i + 1; j < left.length; j++)
+          expect(
+            soundAlike(left[i] as string, left[j] as string),
+            `${seed}: ${left.join('/')}`,
+          ).toBe(false);
     }
   });
 

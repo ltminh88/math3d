@@ -19,6 +19,23 @@ const twoPictures = (picture: string): boolean =>
   !picture.includes('\u200d') &&
   [...picture].filter((letter) => letter !== '\ufe0f').length > 1;
 
+const SPARES = new WeakMap<readonly VietWord[], WeakMap<VietWord, string[]>>();
+
+/** The spare cards for one word, kept per word like wrongCached in viet-fill-last. */
+function sparesCached(table: readonly VietWord[], target: VietWord): string[] {
+  let byWord = SPARES.get(table);
+  if (!byWord) {
+    byWord = new WeakMap();
+    SPARES.set(table, byWord);
+  }
+  let spares = byWord.get(target);
+  if (!spares) {
+    spares = sparesOf(table, target);
+    byWord.set(target, spares);
+  }
+  return spares;
+}
+
 function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
   const [first, second] = target.word.split(' ') as [string, string];
   const names = new Set([target.word, ...(target.alsoCalled ?? [])]);
@@ -65,7 +82,7 @@ export function orderWord(
       // A card stands alone, so neither half may read like a blocked syllable.
       if (parts.some((part) => isBlockedSyllable(part))) return false;
       if (picturedNames.has(`${parts[1]} ${parts[0]}`)) return false;
-      return sparesOf(table, entry).length >= spareCount;
+      return sparesCached(table, entry).length >= spareCount;
     });
     bySpares.set(spareCount, targets);
   }
@@ -78,7 +95,7 @@ export function orderWord(
     ),
   );
   const halves = target.word.split(' ');
-  const spares = shuffled(rng, sparesOf(table, target)).slice(0, spareCount);
+  const spares = shuffled(rng, sparesCached(table, target)).slice(0, spareCount);
   let tiles = shuffled(
     rng,
     [...halves, ...spares].map((card, at) => ({ card, at })),

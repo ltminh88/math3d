@@ -53,8 +53,8 @@ export function soundAlike(a: string, b: string): boolean {
   return (
     left.length === right.length &&
     left.every((syllable, at) => {
-      const one = splitSyllable(syllable);
-      const two = splitSyllable(right[at] as string);
+      const one = headOf(syllable);
+      const two = headOf(right[at] as string);
       if (!one || !two) return false;
       const initial =
         one.initial === two.initial ||
