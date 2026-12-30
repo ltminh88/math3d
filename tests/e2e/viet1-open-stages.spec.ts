@@ -32,16 +32,29 @@ const WORDS = {
   },
 } as const;
 
+async function openVietnamese(page: Page, press: Press, lang: keyof typeof WORDS): Promise<void> {
+  await page.addInitScript((l) => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+  }, lang);
+  await openAs(page, GRADE1_NAME);
+  await expect(page.locator('#english-home')).toBeVisible();
+  await press(tab(page, WORDS[lang].tab));
+  await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'vietnamese');
+}
+
+async function expectEightQuestions(page: Page): Promise<void> {
+  await expect(page.locator('.viet1-panel')).toBeVisible();
+  const total = await page.evaluate(
+    () =>
+      (window as unknown as { __viet1?: { state(): { total: number } } }).__viet1?.state().total,
+  );
+  expect(total).toBe(8);
+}
+
 for (const lang of ['vi', 'en'] as const) {
   test(`all six Vietnamese blocks stand open on the home page, ${lang}`, async ({ page }, info) => {
     const press: Press = presser(info);
-    await page.addInitScript((l) => {
-      localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
-    }, lang);
-    await openAs(page, GRADE1_NAME);
-    await expect(page.locator('#english-home')).toBeVisible();
-    await press(tab(page, WORDS[lang].tab));
-    await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'vietnamese');
+    await openVietnamese(page, press, lang);
 
     // Every block stands with its four cards: the first can be entered,
     // the next three wait for the stage before them.
@@ -59,17 +72,20 @@ for (const lang of ['vi', 'en'] as const) {
     await expect(card(page, 10)).toBeEnabled();
     await expect(card(page, 11)).toBeDisabled();
 
-    // Stars through stage 23 open the last stage, 24.
-    await page.evaluate(() => window.__game?.seedStageProgress('viet1', Array(23).fill(2)));
-    await expect(card(page, 24)).toBeEnabled();
-
     // Stage 9 asks a question.
     await press(card(page, 9));
-    await expect(page.locator('.viet1-panel')).toBeVisible();
-    const total = await page.evaluate(
-      () =>
-        (window as unknown as { __viet1?: { state(): { total: number } } }).__viet1?.state().total,
-    );
-    expect(total).toBe(8);
+    await expectEightQuestions(page);
   });
 }
+
+// With the stars of stage 23 the last block unfolds and the earlier ones fold up.
+test('stars through stage 23 open the last stage, and it asks its questions', async ({
+  page,
+}, info) => {
+  const press: Press = presser(info);
+  await openVietnamese(page, press, 'vi');
+  await page.evaluate(() => window.__game?.seedStageProgress('viet1', Array(23).fill(2)));
+  await expect(card(page, 24)).toBeEnabled();
+  await press(card(page, 24));
+  await expectEightQuestions(page);
+});

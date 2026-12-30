@@ -84,12 +84,15 @@
   }
 }
 
-/* Four cards of a sentence to order stand in one row on every phone held sideways; dealt
-   three and one they pushed Done under the open hint. */
+/* Four cards of a sentence to order stand in one row on every phone held sideways, and so
+   do three without a picture; in two rows they pushed Done under the open hint. */
 @media (max-height: 420px) {
   #dialog-content#dialog-content:has(> .daily-steps--viet1)
     [data-kind="order"]
-    .kit-order__bank:has(> :nth-child(4)) {
+    .kit-order__bank:has(> :nth-child(4)),
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):not(:has(.daily-scene > .dialog-scene))
+    [data-kind="order"]
+    .kit-order__bank {
     flex-wrap: nowrap;
 
     & .kit-order__tile {
@@ -141,6 +144,9 @@
 }
 @media (max-width: 374px) and (min-height: 521px) and (max-height: 700px) {
   #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]) {
+    & > .daily-footer {
+      margin-block: 0;
+    }
     & .viet1-word-line {
       line-height: 1.3;
     }

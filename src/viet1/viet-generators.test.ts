@@ -108,7 +108,7 @@ function expectedHints(item: VietItem): [string, string] {
     case 'passage-events':
       return [
         'Đọc từng thẻ, tìm chỗ của nó trong bài nhé!',
-        'Việc nào được kể trước thì xếp trước nhé!',
+        'Việc nào kể trước thì xếp trước nhé!',
       ];
     case 'find-in-sentence':
       return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];

@@ -20,7 +20,7 @@ export const vietWords17To20 = {
     hintPassageTrueFalse: 'Tìm chỗ nói điều ấy trong bài nhé!',
     hintPassageTrueFalseWords: 'So từng từ của câu này với bài nhé!',
     hintPassageEvents: 'Đọc từng thẻ, tìm chỗ của nó trong bài nhé!',
-    hintPassageEventsFirst: 'Việc nào được kể trước thì xếp trước nhé!',
+    hintPassageEventsFirst: 'Việc nào kể trước thì xếp trước nhé!',
     hintMatchJob: 'Nghĩ xem mỗi người làm việc gì nhé!',
     hintMatchJobWhere: 'Nghĩ xem việc ấy làm ở đâu nhé!',
     hintProperName: 'Tên người, tên nơi chốn thì viết hoa nhé!',
