@@ -13,10 +13,12 @@ import { STAGE12_SENTENCES } from './sentences-stage12';
 import { isSoundSyllable, splitSyllable } from './syllable';
 import type { ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
+import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
 import { VIET_DRAWN_PICTURES } from './viet-drawn-pictures';
 
 const STAGES: readonly (readonly [number, readonly ThemeSentence[]])[] = [
   [13, STAGE13_THEME_SENTENCES],
+  [14, STAGE14_THEME_SENTENCES],
 ];
 
 // The verb is the second card and its object the last card, in these tables
