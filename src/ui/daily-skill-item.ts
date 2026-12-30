@@ -157,6 +157,7 @@ export function mountSkillItem(
   stepsHost.append(card.element);
   const spoken = dailyItemSpoken(plan.skillId);
   if (spoken) stepsHost.classList.add('daily-steps--grade1');
+  if (plan.skillId.startsWith('viet1-')) stepsHost.classList.add('daily-steps--viet1');
   const speaker = mountDailySpeaker(
     plan.skillId,
     plan.item,

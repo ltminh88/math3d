@@ -1,0 +1,82 @@
+/* A Vietnamese question in the practice box: the word to read is the largest text and
+   stands on its own line, word buttons and cards are big enough for small fingers, and
+   the nine build cards, the syllable being built and the done button stand together
+   without scrolling. Sizes follow the play screen: word to read at least 40px on a
+   tablet and 30px on a phone, word buttons at least 28/22px, buttons and cards at
+   least 56/44px tall and 8px apart. */
+#dialog-content#dialog-content:has(> .daily-steps--viet1) {
+  --v1-word: 30px;
+  --v1-button-text: 22px;
+  --v1-button: 44px;
+
+  & .kit-step__statement {
+    font-size: var(--v1-word);
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  & :is(.kit-choices, .kit-verdict) {
+    gap: 8px;
+  }
+  & :is(.kit-choices, .kit-verdict) button {
+    min-height: var(--v1-button);
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & :is(.kit-order__slot, .kit-order__tile, .kit-match button, .viet1-build-card) {
+    min-height: var(--v1-button);
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & .viet1-build {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+  & .viet1-build-shown {
+    font-size: var(--v1-word);
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  & .viet1-build .kit-order__bank {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
+  & .viet1-build-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  & .viet1-build-check {
+    min-height: var(--v1-button);
+    font-size: var(--v1-button-text);
+    font-weight: 800;
+  }
+  & .kit-match {
+    gap: 8px;
+  }
+}
+
+/* Tablets and computers. */
+@media (min-width: 701px) and (min-height: 600px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    --v1-word: 40px;
+    --v1-button-text: 28px;
+    --v1-button: 56px;
+  }
+}
+
+/* Phones held sideways: keep the finger sizes, tighten the gaps around them. */
+@media (max-height: 460px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    & .kit-step__statement {
+      line-height: 1.15;
+    }
+    & .viet1-build {
+      gap: 6px;
+    }
+  }
+}
