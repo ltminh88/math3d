@@ -75,6 +75,12 @@ export const RHYME_SAME_SOUND: readonly (readonly string[])[] = [
   ['i', 'y'],
   ['ôm', 'ơm'],
   ['ôp', 'ơp'],
+  ['iên', 'iêng'],
+  ['uôn', 'uông'],
+  ['ươn', 'ương'],
+  ['iêt', 'iêc'],
+  ['uôt', 'uôc'],
+  ['ươt', 'ươc'],
 ];
 
 export const rhymesReadAlike = (a: string, b: string): boolean =>

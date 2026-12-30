@@ -182,6 +182,12 @@ const RHYME_SAME_SOUND: readonly (readonly string[])[] = [
   ['i', 'y'],
   ['ôm', 'ơm'],
   ['ôp', 'ơp'],
+  ['iên', 'iêng'],
+  ['uôn', 'uông'],
+  ['ươn', 'ương'],
+  ['iêt', 'iêc'],
+  ['uôt', 'uôc'],
+  ['ươt', 'ươc'],
 ];
 const rhymeGroupsAlike = (a: string, b: string): boolean =>
   a !== b && RHYME_SAME_SOUND.some((group) => group.includes(a) && group.includes(b));
@@ -224,7 +230,8 @@ export type Form =
   | 'fill-rhyme'
   | 'order-word'
   | 'fill-last'
-  | 'fix-final';
+  | 'fix-final'
+  | 'fill-word';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -273,6 +280,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
     [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
     [/^Which syllable has the rhyme (.+)\?$/, 'find-rhyme'],
+    [/^Nhìn tranh, chọn từ còn thiếu: (.+)$/, 'fill-word'],
+    [/^Look at the picture and choose the missing word: (.+)$/, 'fill-word'],
     [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
     [/^Which syllable has the (.+) tone\?$/, 'find-tone'],
   ];
@@ -287,9 +296,17 @@ const picturesOf = (item: VietItem): readonly string[] =>
   item.scene?.kind === 'g1-word-picture' ? item.scene.pictures : [];
 
 /** Solves one question from what the child sees and hears; returns its form. */
+export interface SolverSentence {
+  readonly cards: readonly string[];
+  readonly pictures: readonly [string, string];
+  readonly asked: string;
+  readonly wrong: readonly [string, string];
+}
+
 export function solve(
   item: VietItem,
   dictionary: readonly { word: string; picture?: string; alsoCalled?: readonly string[] }[] = [],
+  sentences: readonly SolverSentence[] = [],
 ): Form {
   const story = renderVietPrompt(item.story);
   check(!/\{\w+\}/.test(story), `unfilled story: ${story}`);
@@ -447,6 +464,26 @@ export function solve(
             `${where}: button ${button.text} ends in c/t/p with tone ${parts.tone}`,
           );
         if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
+      });
+    } else if (form === 'fill-word') {
+      check(pictures.length === 2, `${where}: expected two pictures`);
+      const fitting = sentences.filter(
+        (sentence) =>
+          JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+          sentence.cards
+            .map((card, at) => (at === sentence.cards.indexOf(sentence.asked) ? '___' : card))
+            .join(' ') === asked,
+      );
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the blank`);
+      const sentence = fitting[0] as SolverSentence;
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        matches[at] = button.text === sentence.asked;
+        if (!matches[at])
+          check(
+            sentence.wrong.includes(button.text),
+            `${where}: button ${button.text} is no wrong word of the sentence`,
+          );
       });
     } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
       check(asked !== '', `${where}: the story asks about nothing`);

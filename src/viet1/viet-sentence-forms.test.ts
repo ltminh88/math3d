@@ -1,0 +1,54 @@
+// The sentence forms of stages 9–12, drawn from a small hand-written table until the real
+// sentence tables stand: each form solves from what the child sees, in both languages.
+import { afterAll, describe, expect, it } from 'vitest';
+import { setLanguage } from '../i18n/i18n';
+import { mulberry32 } from '../learning/seeded-rng';
+import type { ShortSentence } from './short-sentence';
+import { fillWord } from './viet-fill-word';
+import { renderVietPrompt } from './viet-strings';
+import { solve } from './viet-test-solver';
+
+const s = (
+  cards: string,
+  who: string,
+  what: string,
+  asked: string,
+  wrong: [string, string],
+): ShortSentence => ({ cards: cards.split('|'), pictures: [who, what], asked, wrong });
+
+const HAND_SENTENCES: readonly ShortSentence[] = [
+  s('mẹ|mua|cá', '👩', '🐟', 'cá', ['thịt', 'rau']),
+  s('bố|sửa|xe đạp', '👨', '🚲', 'xe đạp', ['xe máy', 'ô tô']),
+  s('bé|vẽ|nhà', '👶', '🏠', 'nhà', ['trường', 'chợ']),
+  s('bà|mua|cà chua', '👵', '🍅', 'cà chua', ['khoai', 'hành']),
+  s('mẹ|pha|trà', '👩', '🍵', 'trà', ['sữa', 'cà phê']),
+  s('bé|giữ|ba lô', '👶', '🎒', 'ba lô', ['mũ', 'vở']),
+  s('bố|mua|gà', '👨', '🐔', 'gà', ['vịt', 'heo']),
+  s('bà|mở|thư', '👵', '✉️', 'thư', ['sách', 'vở']),
+  s('cô|vẽ|cờ', '👩‍🏫', '🚩', 'cờ', ['hoa', 'nhà']),
+  s('mẹ|mua|sữa', '👩', '🥛', 'sữa', ['trà', 'nước']),
+  s('bé|ăn|cơm', '👶', '🍚', 'cơm', ['cháo', 'bánh']),
+  s('bố|giữ|búa', '👨', '🔨', 'búa', ['cưa', 'đinh']),
+];
+
+afterAll(() => setLanguage('vi'));
+
+describe('sentence forms of stages 9–12', () => {
+  it('fill-word: blank in the story, asked and its two wrong words on the buttons', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (let seed = 0; seed < 200; seed++) {
+        const item = fillWord(mulberry32(seed), 9, 2, HAND_SENTENCES);
+        expect(item.kind).toBe('fill-word');
+        expect(solve(item, [], HAND_SENTENCES)).toBe('fill-word');
+        const step = item.steps[0];
+        expect(step?.kind).toBe('choice');
+        if (step?.kind !== 'choice') continue;
+        expect(step.options).toHaveLength(3);
+        expect(renderVietPrompt(step.solved ?? { key: '' })).toBe(item.word);
+        expect(item.story.params?.blank).toContain('___');
+      }
+    }
+    setLanguage('vi');
+  });
+});

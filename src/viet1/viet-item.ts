@@ -25,7 +25,8 @@ export type VietKind =
   | 'fill-rhyme'
   | 'order-word'
   | 'fill-last'
-  | 'fix-final';
+  | 'fix-final'
+  | 'fill-word';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;

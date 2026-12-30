@@ -60,6 +60,11 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'fill-word':
+      return [
+        'Đọc cả câu, nhìn tranh xem thiếu gì nhé!',
+        'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!',
+      ];
     case 'match':
       return item.story.key === 'matchRhymePicture'
         ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]
