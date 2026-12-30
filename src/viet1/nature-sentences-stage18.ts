@@ -72,5 +72,5 @@ export const STAGE18_SENTENCES: readonly NatureSentence[] = [
   t('bác|cuốc|đất|trồng khoai', '', '', '', '', 'cuốc', 'cuốn,cuộc'),
   t('dây bầu|leo|loằng ngoằng|trên giàn', '', '', '', '', 'loằng ngoằng', 'loằng quăng,loăn ngoằn'),
   t('mây trời|màu|trắng|hoặc|xám', '', '', '', '', 'hoặc', 'hoắt,ngoặc'),
-  t('giếng|cổ|trong vườn|sâu hoắm', '', '', '', '', 'sâu hoắm', 'sâu hoắn,sâu hoắc'),
+  t('giếng|cổ|trong vườn|sâu hoắm', '', '', '', '', 'sâu hoắm', 'sâu hoắn,sâu răng'),
 ];

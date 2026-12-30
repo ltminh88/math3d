@@ -907,10 +907,10 @@ export function solve(
         });
       } else {
         check(
-          ['Câu nào kể đúng cả bài?', 'Which sentence tells the whole story?'].includes(
+          ['Câu nào đúng với bài?', 'Which sentence fits the story?'].includes(
             renderVietPrompt(step.prompt),
           ),
-          `${where}: the prompt does not ask for the whole story`,
+          `${where}: the prompt does not ask which sentence fits`,
         );
         shown.forEach((button, at) => {
           const read = readPrinted(button.text, where);

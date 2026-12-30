@@ -13,7 +13,7 @@ export interface Passage {
   readonly pictures?: readonly [string, string];
   /** The first asks for something the text names; the second where, when, why, for whom or how. */
   readonly questions: readonly [PassageQuestion, PassageQuestion];
-  /** Of a story: the sentence that tells all of it, and two that are only half right. */
+  /** Of a story: a sentence that is true of it, and two that are only half right. */
   readonly idea?: { readonly right: string; readonly wrong: readonly [string, string] };
   /** Of a story: what happens, in its order. */
   readonly events?: readonly string[];

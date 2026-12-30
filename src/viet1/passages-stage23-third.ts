@@ -54,7 +54,7 @@ export const STAGE23_THIRD: readonly LongPassage[] = [
       'Mèo chạy theo vồ bóng len.',
     ],
     events: ['bé cuộn len', 'mèo vờn bóng', 'bóng vào góc', 'mèo vồ bóng'],
-    endings: ['Mèo nằm ngủ cả buổi chiều.', 'Chó chạy theo vồ bóng len.'],
+    endings: ['Bóng len nằm yên trên bàn.', 'Chó chạy theo vồ bóng len.'],
   },
   {
     sentences: [

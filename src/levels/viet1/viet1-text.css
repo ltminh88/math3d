@@ -44,10 +44,13 @@
   & .kit-verdict button {
     font-size: var(--viet-text-button);
   }
-  /* A syllable to find and Đúng/Sai under a passage stand in the letters of
-     the text itself, never a step under the sentence to read. */
+  /* A syllable to find, the word for a gap and Đúng/Sai under a passage stand in the
+     letters of the text itself, never a step under the sentence to read. */
   &
-    :is([data-kind="find-in-sentence"] .kit-choices, [data-kind="passage-true-false"] .kit-verdict)
+    :is(
+      :is([data-kind="find-in-sentence"], [data-kind="fill-word"]) .kit-choices,
+      [data-kind="passage-true-false"] .kit-verdict
+    )
     button {
     font-size: var(--viet-text);
   }
@@ -65,11 +68,22 @@
   }
 }
 
-/* Lower iPad windows: the text letters step down, never under the floor. */
+/* Lower iPad windows: the letters of the buttons step down, never under the floor; a single
+   sentence has the room to keep its own (a passage: viet1-passage-low-windows.css). */
 @media (min-width: 701px) and (max-height: 759px) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
-    --viet-text: 24px;
     --viet-text-button: 24px;
+  }
+}
+/* A gap in a long sentence: three lines beside the loudspeaker leave less for the words. */
+@media (min-width: 701px) and (min-height: 560px) and (max-height: 759px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="fill-word"][data-text]
+    )
+    .kit-choices
+    button {
+    min-height: 56px;
   }
 }
 
@@ -107,7 +121,7 @@
     ) {
     grid-template:
       "title title title" min-content
-      "picture story story" minmax(58px, auto)
+      "picture story story" minmax(68px, auto)
       "answers answers answers" min-content
       "ask said said" minmax(44px, auto)
       "hint hint hint" minmax(44px, auto)
@@ -165,6 +179,10 @@
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
     --viet-join: 20px;
     --viet-sentence-button: 20px;
+
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 6px;
+    }
 
     & [data-kind="picture-count"] .kit-choices button {
       font-size: 28px;

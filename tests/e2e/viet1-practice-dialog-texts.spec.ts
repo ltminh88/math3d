@@ -31,7 +31,8 @@ const SIZES = [
 ] as const;
 
 // skill, seed, tier: the widest question of each kind, found by dealing seeds
-// 1-600 of every stage and keeping the longest text of each kind.
+// 1-600 of every stage and keeping the longest text of each kind, and beside it
+// the one with the longest single button or card where that is another question.
 const GROUPS: readonly (readonly [string, number, number][])[] = [
   [
     ['viet1-stage13', 156, 1],
@@ -65,29 +66,37 @@ const GROUPS: readonly (readonly [string, number, number][])[] = [
     ['viet1-stage18', 418, 2],
     ['viet1-stage18', 80, 3],
     ['viet1-stage18', 367, 3],
+    ['viet1-stage18', 36, 1],
+    ['viet1-stage17', 73, 2],
   ],
   [
     ['viet1-stage19', 145, 1],
     ['viet1-stage19', 48, 1],
     ['viet1-stage19', 321, 2],
+    ['viet1-stage19', 56, 2],
+    ['viet1-stage19', 50, 3],
     ['viet1-stage20', 1, 1],
     ['viet1-stage20', 286, 1],
     ['viet1-stage20', 236, 1],
     ['viet1-stage20', 15, 2],
-    ['viet1-stage20', 195, 2],
+    ['viet1-stage20', 25, 2],
+    ['viet1-stage20', 260, 2],
     ['viet1-stage20', 116, 3],
     ['viet1-stage20', 49, 2],
   ],
   [
     ['viet1-stage21', 10, 1],
+    ['viet1-stage21', 48, 1],
     ['viet1-stage21', 220, 1],
     ['viet1-stage21', 466, 2],
     ['viet1-stage21', 162, 2],
     ['viet1-stage22', 114, 1],
+    ['viet1-stage22', 28, 1],
     ['viet1-stage22', 241, 1],
     ['viet1-stage22', 217, 2],
     ['viet1-stage22', 114, 3],
     ['viet1-stage23', 1, 1],
+    ['viet1-stage23', 10, 1],
     ['viet1-stage23', 399, 1],
     ['viet1-stage23', 26, 2],
     ['viet1-stage23', 129, 2],
@@ -388,14 +397,16 @@ function measure(
   );
 }
 
+// One page plays all five groups of a size: the game opens 16 times, not 110. The English
+// box differs in its commands only, so the sizes where these are tightest are enough.
+const ENGLISH_SIZES = [SIZES[0], SIZES[2], SIZES[5], SIZES[9], SIZES[10]] as const;
 for (const language of ['vi', 'en'] as const)
-  for (const [width, height] of SIZES)
-    for (const [group, questions] of GROUPS.entries())
-      test(`vietnamese text practice box fits ${language} ${width}x${height} group ${group + 1}`, async ({
-        page,
-      }) => {
-        await page.setViewportSize({ width, height });
-        await open(page, language);
-        const faults = await measure(page, width, height, questions);
-        expect(faults, `${language} ${width}x${height} group ${group + 1}`).toEqual([]);
-      });
+  for (const [width, height] of language === 'vi' ? SIZES : ENGLISH_SIZES)
+    test(`vietnamese text practice box fits ${language} ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, language);
+      for (const [group, questions] of GROUPS.entries())
+        expect
+          .soft(await measure(page, width, height, questions), `group ${group + 1}`)
+          .toEqual([]);
+    });

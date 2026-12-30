@@ -101,6 +101,9 @@ export function findInSentence(
 
 /** Proper names never asked about and never a wrong button, even sentence-first. */
 const NAMES = new Set(['nam', 'hà', 'lan', 'bình', 'chi', 'tú']);
+/** The command's own words: the speaker reads them out, so none of them is ever the answer. */
+const IN_THE_COMMAND = new Set(['tìm', 'tiếng', 'có', 'vần', 'trong', 'bài']);
+const RHYMES_5_TO_12 = rhymesOfStages(5, 12);
 
 interface PassageAsked {
   readonly passage: LongPassage;
@@ -117,14 +120,15 @@ const passageSyllables = (passage: LongPassage): string[] =>
     .split(' ')
     .filter(Boolean);
 
-function passageAskedOf(passage: LongPassage, learned: ReadonlySet<string>): PassageAsked[] {
+/** What a text can be asked about: its hard rhymes, or the easier ones where it has none. */
+function passageAskedOf(passage: LongPassage): PassageAsked[] {
   const syllables = passageSyllables(passage);
   const rhymes = syllables.map((one) => headOf(one)?.rhyme ?? '');
   const out: PassageAsked[] = [];
   [...new Set(syllables)].forEach((syllable) => {
-    if (NAMES.has(syllable) || isBareRhyme(syllable)) return;
+    if (NAMES.has(syllable) || IN_THE_COMMAND.has(syllable) || isBareRhyme(syllable)) return;
     const rhyme = headOf(syllable)?.rhyme ?? '';
-    if (!learned.has(rhyme)) return;
+    if (!RHYMES_5_TO_12.has(rhyme)) return;
     // Exactly one different syllable of the text carries the rhyme.
     const carrying = [...new Set(syllables.filter((_one, at) => rhymes[at] === rhyme))];
     if (carrying.length !== 1) return;
@@ -133,19 +137,17 @@ function passageAskedOf(passage: LongPassage, learned: ReadonlySet<string>): Pas
     );
     if (wrong.length >= 2) out.push({ passage, syllable, rhyme, wrong });
   });
-  return out;
+  const hard = out.filter((one) => rhymesOf9To12().has(one.rhyme));
+  return hard.length ? hard : out;
 }
 
-const RHYMES_5_TO_12 = rhymesOfStages(5, 12);
-const RHYMES_9_TO_12 = rhymesOfStages(9, 12);
-const POOL_CACHE = new WeakMap<readonly LongPassage[], PassageAsked[]>();
+const POOL_CACHE = new WeakMap<readonly LongPassage[], PassageAsked[][]>();
 
-/** Every syllable a table can ask about, remembered per table: the whole table is
- * read against every question otherwise. */
-function passagePool(table: readonly LongPassage[]): PassageAsked[] {
+/** What a table's texts can be asked about, remembered: it is read for every question. */
+function passagePool(table: readonly LongPassage[]): PassageAsked[][] {
   let pool = POOL_CACHE.get(table);
   if (!pool) {
-    pool = table.flatMap((passage) => passageAskedOf(passage, RHYMES_5_TO_12));
+    pool = table.map(passageAskedOf).filter((rows) => rows.length);
     POOL_CACHE.set(table, pool);
   }
   return pool;
@@ -163,8 +165,8 @@ export function findInPassage(
 ): VietItem {
   const pool = passagePool(table);
   if (!pool.length) throw new Error('viet find-in-passage: no passage to ask about');
-  const preferred = pool.filter((one) => RHYMES_9_TO_12.has(one.rhyme));
-  const asked = pick(rng, preferred.length ? preferred : pool);
+  // The text first, then its rhyme: a text with many rhymes would come ten times as often.
+  const asked = pick(rng, pick(rng, pool));
   const sharesLetter = (one: string): boolean =>
     [...(headOf(one)?.rhyme ?? '')].some((letter) => asked.rhyme.includes(letter));
   const near = shuffled(rng, asked.wrong.filter(sharesLetter));

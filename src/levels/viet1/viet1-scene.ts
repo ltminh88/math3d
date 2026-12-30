@@ -15,6 +15,10 @@ import './viet1-match.css';
 import './viet1-sentence.css';
 import './viet1-text.css';
 import './viet1-passage.css';
+import './viet1-passage-frames.css';
+import './viet1-passage-smallest.css';
+import './viet1-passage-events.css';
+import './viet1-passage-low-windows.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];

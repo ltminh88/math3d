@@ -52,15 +52,15 @@ export const STAGE17_SECOND: readonly Passage[] = [
     events: ['qua cầu', 'ghé nhà bạn', 'mang bánh'],
   },
   {
-    sentences: ['Sóc hái cà chua, thỏ hái táo.', 'Sóc rửa cà chua mời chim.'],
+    sentences: ['Sóc hái cà chua, khỉ hái táo.', 'Sóc rửa cà chua mời chim.'],
     pictures: ['🐿️', '🍅'],
     questions: [
       { ask: 'Sóc hái gì?', right: 'cà chua', wrong: ['quả táo', 'quả cam'] },
-      { ask: 'Sóc mời ai ăn cà chua?', right: 'chim', wrong: ['thỏ', 'mèo'] },
+      { ask: 'Sóc mời ai ăn cà chua?', right: 'chim', wrong: ['khỉ', 'mèo'] },
     ],
     idea: {
       right: 'Sóc mời chim ăn cà chua.',
-      wrong: ['Sóc mời chim ăn táo.', 'Thỏ mời chim ăn cà chua.'],
+      wrong: ['Sóc mời chim ăn táo.', 'Khỉ mời chim ăn cà chua.'],
     },
     events: ['hái cà chua', 'rửa cà chua', 'mời chim'],
   },
@@ -111,16 +111,16 @@ export const STAGE17_SECOND: readonly Passage[] = [
     events: ['hái hoa', 'chiều về', 'tặng hoa'],
   },
   {
-    sentences: ['Ếch trồng cà chua ngoài vườn.', 'Mưa xuống, nó che lá cho cây.'],
+    sentences: ['Ếch trồng cà chua ngoài vườn.', 'Mưa xuống, nó che ô cho cây.'],
     pictures: ['🐸', '🍅'],
     questions: [
-      { ask: 'Ếch trồng gì?', right: 'cà chua', wrong: ['lá', 'vườn'] },
-      { ask: 'Vì sao ếch che lá?', right: 'mưa xuống', wrong: ['trời nắng', 'gió to'] },
+      { ask: 'Ếch trồng gì?', right: 'cà chua', wrong: ['dưa hấu', 'bắp cải'] },
+      { ask: 'Vì sao ếch che ô?', right: 'mưa xuống', wrong: ['trời nắng', 'gió to'] },
     ],
     idea: {
-      right: 'Ếch che lá cho cà chua.',
-      wrong: ['Ếch che hoa cho cà chua.', 'Cóc che lá cho cà chua.'],
+      right: 'Ếch che ô cho cà chua.',
+      wrong: ['Ếch che ô cho bắp cải.', 'Cóc che ô cho cà chua.'],
     },
-    events: ['trồng cà chua', 'mưa xuống', 'che lá'],
+    events: ['trồng cà chua', 'mưa xuống', 'che ô'],
   },
 ];

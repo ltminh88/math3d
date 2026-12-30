@@ -32,7 +32,7 @@
 @media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
     & > .numberfort-scene:has(> svg) {
-      min-height: 64px;
+      min-height: 68px;
     }
     & > .numberfort-scene > svg {
       max-height: min(26vh, 200px);
@@ -93,6 +93,15 @@
   }
 }
 
+/* The narrowest upright phones: the longest word for a gap ("ngoằng") stays inside its button. */
+@media (max-width: 359px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & :is([data-kind="fill-word"], [data-kind="find-in-sentence"]) {
+      --viet-text: 20px;
+    }
+  }
+}
+
 /* Held sideways: a question in words alone stands where the picture would, the answers beside it. */
 @media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20),
   (max-height: 559px) and (min-width: 701px) and (max-width: 1100px) {
@@ -130,6 +139,11 @@
     }
     & :is(.kit-order, .kit-order__bank) {
       gap: 6px;
+    }
+    /* High answers reach below the picture's row: what stands beside the question keeps to
+       the foot of its row, clear of them. The events of a passage stand under it instead. */
+    &:not(:has([data-kind="passage-events"])) > :is(.numberfort-hint-button, .feedback) {
+      align-self: end;
     }
   }
 }
@@ -171,5 +185,14 @@
       font-size: 15px;
       line-height: 1.15;
     }
+  }
+}
+/* The narrowest of them: the word to split ("nguyên") ends before the first card. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(.viet1-build) {
+    --viet-word: 24px;
+
+    grid-template-columns: minmax(min-content, 1.1fr) auto minmax(0, 1fr);
+    column-gap: 8px;
   }
 }

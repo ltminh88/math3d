@@ -70,7 +70,7 @@ export const STAGE19_THIRD: readonly Passage[] = [
   {
     sentences: ['Đêm hè, đom đóm bay quanh ao.', 'Đuôi nó sáng như đèn nhỏ.'],
     questions: [
-      { ask: 'Đuôi đóm sáng như gì?', right: 'đèn nhỏ', wrong: ['ao', 'mặt trời'] },
+      { ask: 'Đuôi đom đóm sáng như gì?', right: 'đèn nhỏ', wrong: ['ao', 'mặt trời'] },
       { ask: 'Đom đóm bay khi nào?', right: 'đêm hè', wrong: ['trưa hè', 'sáng sớm'] },
     ],
     says: { right: 'Đom đóm sáng trong đêm.', wrong: 'Đom đóm sáng giữa trưa.' },

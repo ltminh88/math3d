@@ -9,8 +9,8 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Sóc ôm hạt dẻ ăn ngon lành.',
     ],
     about: { right: 'sóc trong rừng sâu', wrong: ['cây cao che nắng', 'thỏ trong rừng sâu'] },
-    says: { right: 'Hai con sóc nhảy qua cành.', wrong: 'Ba con sóc nhảy qua cành.' },
-    gap: { word: 'ôm', wrong: ['ốm', 'ộm'] },
+    says: { right: 'Hai con sóc nhảy qua cành.', wrong: 'Hai con sóc ngủ trên cành.' },
+    gap: { word: 'ôm', wrong: ['ốm', 'êm'] },
   },
   {
     sentences: [
@@ -20,7 +20,7 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Chiều mát, ong bay về tổ.',
     ],
     about: { right: 'ong quanh hoa cúc', wrong: ['ong bay về tổ', 'bướm quanh hoa cúc'] },
-    says: { right: 'Sáu con ong bay quanh hoa.', wrong: 'Năm con ong bay quanh hoa.' },
+    says: { right: 'Sáu con ong bay quanh hoa.', wrong: 'Sáu con chim bay quanh hoa.' },
     gap: { word: 'nở', wrong: ['nơ', 'nợ'] },
   },
   {
@@ -41,7 +41,7 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Trăng lên, đàn ếch lặng yên.',
     ],
     about: { right: 'ếch quanh ao sen', wrong: ['sen hồng đầu hè', 'cá trong ao sen'] },
-    says: { right: 'Tám con ếch ngồi quanh bờ.', wrong: 'Bảy con ếch ngồi quanh bờ.' },
+    says: { right: 'Tám con ếch ngồi quanh bờ.', wrong: 'Tám con ếch bơi quanh bờ.' },
     gap: { word: 'vang', wrong: ['vàng', 'vạng'] },
   },
   {
@@ -62,7 +62,7 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Tối xuống, trâu về nhà.',
     ],
     about: { right: 'trâu bên ruộng lúa', wrong: ['chim trên lưng trâu', 'ngựa bên ruộng lúa'] },
-    says: { right: 'Hai con trâu gặm cỏ gần ruộng.', wrong: 'Ba con trâu gặm cỏ gần ruộng.' },
+    says: { right: 'Hai con trâu gặm cỏ gần ruộng.', wrong: 'Hai con trâu gặm lúa gần ruộng.' },
     gap: { word: 'óng', wrong: ['ông', 'ỏng'] },
   },
   {
@@ -83,7 +83,7 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Nắng lên, sương tan dần.',
     ],
     about: { right: 'sương trên sườn núi', wrong: ['chim trên cành thông', 'tuyết trên sườn núi'] },
-    says: { right: 'Có năm cây thông trên núi.', wrong: 'Có bốn cây thông trên núi.' },
+    says: { right: 'Có năm cây thông trên núi.', wrong: 'Có năm cây dừa trên núi.' },
     gap: { word: 'tan', wrong: ['ban', 'man'] },
   },
 ];

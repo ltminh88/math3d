@@ -60,7 +60,7 @@ export const STAGE23_FOURTH: readonly LongPassage[] = [
       'Chuối chín vàng, ông hái xuống.',
     ],
     events: ['trồng chuối', 'lá xanh to', 'buồng chuối non', 'hái chuối chín'],
-    endings: ['Cây chuối héo khô sau nhà.', 'Cam chín vàng, ông hái xuống.'],
+    endings: ['Cây chuối không có quả nào.', 'Cam chín vàng, ông hái xuống.'],
   },
   {
     sentences: [

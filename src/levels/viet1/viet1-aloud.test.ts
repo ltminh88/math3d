@@ -221,7 +221,7 @@ describe('what the speaker reads', () => {
       kind: 'passage-idea',
       steps: [{ kind: 'choice', prompt: { key: 'passageIdeaPrompt' }, options: [] }],
     } as unknown as ReasoningItem;
-    expect(vietStepAloud(idea, 0)).toBe('Which sentence tells the whole story?');
+    expect(vietStepAloud(idea, 0)).toBe('Which sentence fits the story?');
     setLanguage('vi');
   });
 

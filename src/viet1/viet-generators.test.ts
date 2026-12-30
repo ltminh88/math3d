@@ -92,7 +92,10 @@ function expectedHints(item: VietItem): [string, string] {
         'Thử nghĩ xem: làm vậy thì chuyện gì xảy ra?',
       ];
     case 'passage-picture':
-      return ['Đọc từng câu một, xem bài nói về ai nhé!', 'Tìm tranh có đủ hai thứ trong bài nhé!'];
+      return [
+        'Đọc từng câu một, xem bài nói về ai, về gì nhé!',
+        'Tìm tranh có đủ hai thứ trong bài nhé!',
+      ];
     case 'passage-question':
       return [
         'Đọc câu hỏi, rồi tìm chỗ nói điều ấy trong bài nhé!',

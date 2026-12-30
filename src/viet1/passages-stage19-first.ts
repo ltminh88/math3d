@@ -70,11 +70,11 @@ export const STAGE19_FIRST: readonly Passage[] = [
     says: { right: 'Cả đàn kiến cùng về tổ.', wrong: 'Một con kiến tự về tổ.' },
   },
   {
-    sentences: ['Trời mưa to, đường làng trơn ướt.', 'Mẹ che ô đưa Tú đi học.'],
+    sentences: ['Trời mưa to, đường làng trơn ướt.', 'Bố che ô đưa Tú đi học.'],
     pictures: ['🌧️', '☂️'],
     questions: [
       { ask: 'Cái gì trơn ướt?', right: 'đường làng', wrong: ['ô', 'sân gạch'] },
-      { ask: 'Mẹ đưa Tú đi đâu?', right: 'đi học', wrong: ['đi chợ', 'về quê'] },
+      { ask: 'Bố đưa Tú đi đâu?', right: 'đi học', wrong: ['đi chợ', 'về quê'] },
     ],
     says: { right: 'Tú đi học lúc trời mưa.', wrong: 'Tú đi học lúc trời nắng.' },
   },

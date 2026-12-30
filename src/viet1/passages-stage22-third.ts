@@ -10,8 +10,8 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
     ],
     pictures: ['🐔', '🍃'],
     about: { right: 'gà mẹ và đàn con', wrong: ['đống lá khô trên sân', 'đàn vịt con dưới ao'] },
-    says: { right: 'Năm gà con chạy quanh lá.', wrong: 'Bốn gà con chạy quanh lá.' },
-    gap: { word: 'bới', wrong: ['bơi', 'bợi'] },
+    says: { right: 'Năm gà con chạy quanh lá.', wrong: 'Năm gà con chạy quanh ao.' },
+    gap: { word: 'bới', wrong: ['bơi', 'mới'] },
   },
   {
     sentences: [
@@ -33,7 +33,7 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
     ],
     pictures: ['🐔', '🍇'],
     about: { right: 'gà dưới giàn nho', wrong: ['gà chạy ra sân', 'chó dưới giàn nho'] },
-    says: { right: 'Bảy con gà đứng dưới giàn.', wrong: 'Sáu con gà đứng dưới giàn.' },
+    says: { right: 'Bảy con gà đứng dưới giàn.', wrong: 'Bảy con vịt đứng dưới giàn.' },
     gap: { word: 'sau', wrong: ['sâu', 'sao'] },
   },
   {
@@ -58,7 +58,7 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
       'Nắng dịu dần khi chiều xuống.',
     ],
     about: { right: 'trưa hè trên sân', wrong: ['ba bạn dưới cây', 'đêm hè trên sân'] },
-    says: { right: 'Ba bạn nhỏ ngồi dưới bóng cây.', wrong: 'Hai bạn nhỏ ngồi dưới bóng cây.' },
+    says: { right: 'Ba bạn nhỏ ngồi dưới bóng cây.', wrong: 'Ba bạn nhỏ ngồi trong lớp.' },
     gap: { word: 'trải', wrong: ['trái', 'trại'] },
   },
   {
@@ -69,7 +69,7 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
       'Trưa, vịt lên bờ rỉa lông.',
     ],
     about: { right: 'vịt bơi trên sông', wrong: ['đáy cát dưới sông', 'cá bơi dưới sông'] },
-    says: { right: 'Bốn con vịt bơi trên sông.', wrong: 'Ba con vịt bơi trên sông.' },
+    says: { right: 'Bốn con vịt bơi trên sông.', wrong: 'Bốn con vịt bơi trong ao.' },
     gap: { word: 'veo', wrong: ['véo', 'vẹo'] },
   },
   {
@@ -80,7 +80,7 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
     ],
     about: { right: 'cua trên bờ biển', wrong: ['sóng vỗ bờ cát', 'bé tắm dưới biển'] },
     says: { right: 'Năm con cua bò trên cát.', wrong: 'Bốn con cua bò trên cát.' },
-    gap: { word: 'ngang', wrong: ['ngáng', 'ngạng'] },
+    gap: { word: 'ngang', wrong: ['ngáng', 'ngành'] },
   },
   {
     sentences: [
@@ -90,7 +90,7 @@ export const STAGE22_THIRD: readonly LongPassage[] = [
       'Chiều xuống, dê về nhà.',
     ],
     about: { right: 'đàn dê trên núi', wrong: ['mây trắng trên núi', 'đàn bò trên núi'] },
-    says: { right: 'Ba con dê leo sườn núi.', wrong: 'Hai con dê leo sườn núi.' },
-    gap: { word: 'gặm', wrong: ['gắm', 'gâm'] },
+    says: { right: 'Ba con dê leo sườn núi.', wrong: 'Ba con bò leo sườn núi.' },
+    gap: { word: 'gặm', wrong: ['gắm', 'gầm'] },
   },
 ];

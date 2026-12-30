@@ -11,7 +11,7 @@ export interface LongPassage {
   readonly questions?: readonly [PassageQuestion, PassageQuestion, PassageQuestion];
   /** What the whole text is about, and two things that only one sentence of it tells. */
   readonly about?: { readonly right: string; readonly wrong: readonly [string, string] };
-  /** The text in other words, and the same with its number or its time changed. */
+  /** The text in other words, and the same with one detail changed, not always its number. */
   readonly says?: { readonly right: string; readonly wrong: string };
   /** A word that stands once in the text, and two near it in spelling that make no sense there. */
   readonly gap?: { readonly word: string; readonly wrong: readonly [string, string] };

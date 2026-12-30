@@ -28,10 +28,10 @@ export const STAGE17_FOURTH: readonly Passage[] = [
     events: ['hái chuối', 'mang chuối', 'mời khỉ'],
   },
   {
-    sentences: ['Thỏ nhặt táo xanh, mèo nhặt lá.', 'Thỏ rửa táo rồi mời bạn cáo.'],
+    sentences: ['Thỏ nhặt táo xanh, mèo nhặt rau.', 'Thỏ rửa táo rồi mời bạn cáo.'],
     pictures: ['🐰', '🍏'],
     questions: [
-      { ask: 'Thỏ nhặt gì?', right: 'táo xanh', wrong: ['lá', 'quả cam'] },
+      { ask: 'Thỏ nhặt gì?', right: 'táo xanh', wrong: ['rau', 'quả cam'] },
       { ask: 'Thỏ mời ai ăn táo?', right: 'cáo', wrong: ['mèo', 'chim'] },
     ],
     idea: { right: 'Thỏ mời cáo ăn táo.', wrong: ['Thỏ mời mèo ăn táo.', 'Thỏ mời cáo ăn chuối.'] },

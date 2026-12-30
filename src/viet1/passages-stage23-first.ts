@@ -55,7 +55,7 @@ export const STAGE23_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🐰', '🧺'],
     events: ['bà hái rau', 'thỏ nhảy tới', 'lấy lá rau', 'thỏ ăn rau'],
-    endings: ['Giỏ của bà trống trơn.', 'Dê ăn lá rau ngon lành.'],
+    endings: ['Vườn nhà bà không có rau.', 'Dê ăn lá rau ngon lành.'],
   },
   {
     sentences: [

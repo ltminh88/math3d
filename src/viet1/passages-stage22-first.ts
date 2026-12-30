@@ -33,7 +33,7 @@ export const STAGE22_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🌧️', '🍇'],
     about: { right: 'mưa trên giàn nho', wrong: ['nho bóng dưới nắng', 'chim trên giàn nho'] },
-    says: { right: 'Có bốn chùm nho nhỏ.', wrong: 'Có ba chùm nho nhỏ.' },
+    says: { right: 'Có bốn chùm nho nhỏ.', wrong: 'Có bốn chùm nho to.' },
     gap: { word: 'giàn', wrong: ['gián', 'gian'] },
   },
   {
@@ -56,7 +56,7 @@ export const STAGE22_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🌬️', '🍃'],
     about: { right: 'gió thổi lá khô', wrong: ['lá nằm bên thềm', 'mưa rơi trên sân'] },
-    says: { right: 'Bảy chiếc lá khô bay.', wrong: 'Sáu chiếc lá khô bay.' },
+    says: { right: 'Bảy chiếc lá khô bay.', wrong: 'Bảy chiếc lá non bay.' },
     gap: { word: 'thềm', wrong: ['thêm', 'thèm'] },
   },
   {
@@ -79,7 +79,7 @@ export const STAGE22_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🌬️', '🍇'],
     about: { right: 'gió lay giàn nho', wrong: ['nắng lên buổi trưa', 'bé hái chùm nho'] },
-    says: { right: 'Ba chùm nho đung đưa.', wrong: 'Hai chùm nho đung đưa.' },
+    says: { right: 'Ba chùm nho đung đưa.', wrong: 'Ba chùm nho nằm yên.' },
     gap: { word: 'lay', wrong: ['tay', 'may'] },
   },
   {
@@ -91,7 +91,7 @@ export const STAGE22_FIRST: readonly LongPassage[] = [
     ],
     pictures: ['🌬️', '🍅'],
     about: { right: 'cà chua trong gió', wrong: ['gió nhẹ lúc tối', 'cà chua trong bếp'] },
-    says: { right: 'Có ba cây cà chua.', wrong: 'Có hai cây cà chua.' },
+    says: { right: 'Có ba cây cà chua.', wrong: 'Quả cà chua còn xanh.' },
     gap: { word: 'bóng', wrong: ['bông', 'bỏng'] },
   },
 ];
