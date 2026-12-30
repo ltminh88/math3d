@@ -403,9 +403,7 @@ function passageKind(kind: string) {
         }
       }
   if (!best) throw new Error(`no ${kind} question to show`);
-  // Stages 21–23 are not written yet, so their card stands under a written
-  // stage's skill; the question itself is the real one the game deals.
-  return { ...best, skillId: 'viet1-stage17' };
+  return best;
 }
 
 const PASSAGE_KINDS = [
