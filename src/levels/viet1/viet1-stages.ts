@@ -81,9 +81,9 @@ const words = defineBlockWords('viet1Stages', {
     stage18: 'Thiên nhiên quanh em',
     guide18: 'Đọc kĩ, nhìn xem có gì quanh em nhé.',
     stage19: 'Mắt em nhìn',
-    guide19: 'Nhìn kĩ tranh rồi đọc câu nhé.',
+    guide19: 'Đọc chậm từng câu, nhớ kĩ nhé.',
     stage20: 'Quê hương em',
-    guide20: 'Đọc chậm đoạn văn về quê hương nhé.',
+    guide20: 'Đọc kĩ từng câu về quê hương nhé.',
   },
   en: {
     block1: 'Sounds and tones',
@@ -128,9 +128,9 @@ const words = defineBlockWords('viet1Stages', {
     stage18: 'Nature around me',
     guide18: 'Read carefully and look at what is around you.',
     stage19: 'What my eyes see',
-    guide19: 'Look at the picture carefully, then read the sentence.',
+    guide19: 'Read each sentence slowly and remember it.',
     stage20: 'My home town',
-    guide20: 'Read the text about your home town slowly.',
+    guide20: 'Read each sentence about your home town carefully.',
   },
 });
 

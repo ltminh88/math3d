@@ -33,9 +33,25 @@ const asScene = (passage: Passage): PassageScene => ({
   passage,
 });
 
+/** The passages of one table as scenes, remembered: fresh scenes on every draw
+ * would defeat every memory kept per table and target. */
+const SCENES = new WeakMap<readonly Passage[], PassageScene[]>();
+const scenesOf = (table: readonly Passage[]): PassageScene[] => {
+  let scenes = SCENES.get(table);
+  if (!scenes) {
+    scenes = table.map(asScene);
+    SCENES.set(table, scenes);
+  }
+  return scenes;
+};
+
 /** This passage's scene can stand with two wrong scenes, one sharing each picture. */
 export const passagePictureUsable = (passage: Passage, table: readonly Passage[]): boolean =>
-  Boolean(passage.pictures) && canDealWrongScenes(asScene(passage), table.map(asScene));
+  Boolean(passage.pictures) &&
+  canDealWrongScenes(
+    scenesOf(table).find((scene) => scene.passage === passage) as PassageScene,
+    scenesOf(table),
+  );
 
 const sceneOption = (passage: Passage, correct: boolean): ChoiceOption => ({
   id: firstSentence(passage),
@@ -56,9 +72,11 @@ export function passagePicture(
   table: readonly Passage[],
 ): VietItem {
   const passage = pickPassage(rng, table, (one) => passagePictureUsable(one, table));
-  const wrong = wrongSentences(rng, asScene(passage), table.map(asScene)).map(
-    (scene) => scene.passage,
-  );
+  const wrong = wrongSentences(
+    rng,
+    scenesOf(table).find((scene) => scene.passage === passage) as PassageScene,
+    scenesOf(table),
+  ).map((scene) => scene.passage);
   const scenes = [passage, ...wrong];
   return makeVietItem(
     stage,
