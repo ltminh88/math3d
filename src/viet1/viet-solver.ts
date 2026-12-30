@@ -216,7 +216,8 @@ export type Form =
   | 'true-false'
   | 'order'
   | 'match'
-  | 'listen-word';
+  | 'listen-word'
+  | 'fill-rhyme';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -251,6 +252,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Split this syllable: (.+)$/, 'split'],
     [/^Nhìn tranh, chọn âm đầu còn thiếu: (.+)$/, 'fill-initial'],
     [/^Look at the picture and choose the missing first sound: (.+)$/, 'fill-initial'],
+    [/^Nhìn tranh, chọn vần còn thiếu: (.+)$/, 'fill-rhyme'],
+    [/^Look at the picture and choose the missing rhyme: (.+)$/, 'fill-rhyme'],
     [/^Tiếng nào bắt đầu bằng âm (.+)\?$/, 'find-initial'],
     [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
     [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
@@ -383,6 +386,29 @@ export function solve(
           check(!blockedByHand(joined), `${where}: wrong button joins to blocked ${joined}`);
           check(
             !fitting.some((name) => soundAlike(joined, name)),
+            `${where}: wrong button joins to ${joined}, read like a name of the picture`,
+          );
+        }
+      });
+    } else if (form === 'fill-rhyme') {
+      const names = onePicture();
+      check(asked.endsWith('_'), `${where}: blank does not stand last: ${asked}`);
+      const initial = asked.slice(0, -1);
+      check(initial !== '', `${where}: no first sound before the blank`);
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const parts = splitByHand(button.text);
+        check(
+          parts !== undefined && parts.initial === '',
+          `${where}: button ${button.text} is no rhyme`,
+        );
+        if (!parts) return;
+        const joined = joinByHand(initial, parts.rhyme, parts.tone);
+        matches[at] = names.has(joined);
+        if (!matches[at]) {
+          check(!blockedByHand(joined), `${where}: wrong button joins to blocked ${joined}`);
+          check(
+            ![...names].some((name) => soundAlike(joined, name)),
             `${where}: wrong button joins to ${joined}, read like a name of the picture`,
           );
         }

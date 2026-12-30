@@ -26,6 +26,8 @@ function expectedHints(item: VietItem): [string, string] {
     case 'word-picture':
     case 'split':
       return [LOOK_READ, PLAN_SPELL];
+    case 'fill-rhyme':
+      return [LOOK_PICTURE, 'Gọi tên tranh, đọc phần sau âm đầu nhé!'];
     case 'fill-initial':
       return [LOOK_PICTURE, 'Gọi tên tranh, nghe xem tiếng ấy bắt đầu thế nào nhé!'];
     case 'listen-picture':
