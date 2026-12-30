@@ -3,14 +3,7 @@
 // right, and what it is about. A scene stands only on a sentence without
 // "không", so the words alone must decide the rest.
 
-export interface DeedSentence {
-  readonly cards: readonly string[];
-  readonly pictures?: readonly [string, string];
-  /** Whether doing what it says is right. */
-  readonly good: boolean;
-  /** What it is about; two sentences about the same thing make the closest pair. */
-  readonly about: string;
-}
+import type { DeedSentence } from './theme-sentence';
 
 const d = (
   cards: string,

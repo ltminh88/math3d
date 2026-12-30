@@ -4,6 +4,8 @@
 // the vowel inside one group (a ă â · o ô ơ · e ê · u ư), or keeps the vowel and changes
 // the final sound (n/m, c/t/p, n/ng/nh, ai/ay/ây, ao/au/âu).
 
+import { CONFUSABLE_RHYMES } from './same-sound';
+
 const VOWEL_GROUPS: readonly (readonly string[])[] = [
   ['a', 'ă', 'â'],
   ['o', 'ô', 'ơ'],
@@ -32,8 +34,6 @@ const FINAL_GROUPS: readonly (readonly string[])[] = [
   ['c', 't', 'p'],
   ['n', 'ng', 'nh'],
 ];
-
-import { CONFUSABLE_RHYMES } from './same-sound';
 
 const DIPHTHONG_GROUPS: readonly (readonly string[])[] = [
   ['ai', 'ay', 'ây'],
