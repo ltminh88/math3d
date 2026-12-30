@@ -31,6 +31,10 @@ export const VIET1_STAGES: readonly VietStage[] = [
   { stage: 14, skills: ['viet1-stage14'] },
   { stage: 15, skills: ['viet1-stage15'] },
   { stage: 16, skills: ['viet1-stage16'] },
+  { stage: 17, skills: ['viet1-stage17'] },
+  { stage: 18, skills: ['viet1-stage18'] },
+  { stage: 19, skills: ['viet1-stage19'] },
+  { stage: 20, skills: ['viet1-stage20'] },
 ];
 
 const words = defineBlockWords('viet1Stages', {

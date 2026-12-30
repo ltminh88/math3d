@@ -3,8 +3,9 @@
 // so their letters and layout are measured before the forms arrive. A: three sentence
 // buttons; B: a sentence with Đúng/Sai; C: a passage, its question, three buttons;
 // D: a passage with three event cards to order; E: joining words to words; F: three
-// like things on one button; G: a long sentence on the card. Both languages, with a
-// voice, asked, hinted, wrong and right.
+// like things on one button; G: a long sentence on the card. The passages C and D are
+// real questions of stages 17 and 19 with no picture, put on the panel as they stand.
+// Both languages, with a voice, asked, hinted, wrong and right.
 import { type Page, test } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import { vietItemForStage } from '../../src/viet1/viet-generators';
@@ -44,6 +45,31 @@ function base(kind: string): Base {
   throw new Error(`no ${kind} question to build on`);
 }
 
+/** The longest real passage question of stages 17 and 19, as the game deals it. */
+function passage(kind: string) {
+  let best: ReturnType<typeof vietItemForStage> | undefined;
+  let letters = 0;
+  for (const stage of [17, 19])
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 400; seed++) {
+        const item = vietItemForStage(stage, mulberry32(seed), tier, { voice: true });
+        if (item.kind !== kind) continue;
+        const step = item.steps[0] as { options?: { label: { params?: { word?: string } } }[] };
+        const size =
+          String(item.story.params?.passage ?? '').length +
+          (step.options ?? []).reduce(
+            (sum, option) => sum + String(option.label.params?.word ?? '').length,
+            0,
+          );
+        if (size > letters) {
+          letters = size;
+          best = item;
+        }
+      }
+  if (!best) throw new Error(`no ${kind} question to show`);
+  return best;
+}
+
 const SHAPES = [
   { shape: 'A', kind: 'picture-sentence', on: 'picture-sentence' },
   { shape: 'B', kind: 'sentence-true-false', on: 'sentence-true-false' },
@@ -70,9 +96,17 @@ async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await expect(page.locator('.viet1-panel .kit-step')).toBeVisible();
 }
 
-function measure(page: Page, width: number, height: number, shape: string, kind: string, on: Base) {
+function measure(
+  page: Page,
+  width: number,
+  height: number,
+  shape: string,
+  kind: string,
+  on: Base,
+  item?: ReturnType<typeof vietItemForStage>,
+) {
   return page.evaluate(
-    async ({ w, h, shape, kind, skill, seed, tier }) => {
+    async ({ w, h, shape, kind, skill, seed, tier, item }) => {
       const settle = () =>
         new Promise<void>((done) =>
           requestAnimationFrame(() => requestAnimationFrame(() => done())),
@@ -97,6 +131,28 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
       const promptLeast = exception ? 16 : big ? 24 : 18;
 
       const build = () => {
+        if (item) {
+          // A real passage question, with no picture: it stands as the game deals it.
+          (window as unknown as { __viet1: { show(one: unknown): void } }).__viet1.show(item);
+          const shown = (
+            item as unknown as {
+              steps: {
+                kind: string;
+                options?: { correct?: boolean }[];
+                answer?: boolean | number[];
+              }[];
+            }
+          ).steps[0] as {
+            kind: string;
+            options?: { correct?: boolean }[];
+            answer?: boolean | number[];
+          };
+          return {
+            kind: shown.kind,
+            index: shown.options?.findIndex((option) => option.correct),
+            answer: shown.answer,
+          } as { kind: string; index?: number; answer?: boolean | number[]; pairs?: number[] };
+        }
         const step = sweep.present(skill, seed, tier)[0] as {
           kind: string;
           index?: number;
@@ -109,22 +165,6 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
         card.toggleAttribute('data-sentence', true);
         card.toggleAttribute('data-text', shape !== 'E' && shape !== 'F');
         const buttons = [...panel.querySelectorAll<HTMLElement>('.kit-choices button')];
-        const story = panel.querySelector('.kit-step-card__story') as HTMLElement;
-        const passage = 'Sáng nay bé đi học sớm. Bé gặp bạn ở cổng trường. Hai bạn cùng vào lớp.';
-        const putPassage = (question?: string) => {
-          const words = story.querySelector('.kit-question-line > span') as HTMLElement;
-          words.textContent = '';
-          const text = document.createElement('span');
-          text.className = 'viet1-passage';
-          text.textContent = passage;
-          words.append(text);
-          if (question) {
-            const asked = document.createElement('span');
-            asked.className = 'viet1-question';
-            asked.textContent = question;
-            words.append(asked);
-          }
-        };
         if (shape === 'A') {
           // The longest picture-sentence button of stage 18 runs to about 36 letters.
           const labels = [
@@ -138,18 +178,6 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
         } else if (shape === 'B') {
           const statement = panel.querySelector('.kit-step__statement') as HTMLElement;
           statement.textContent = 'Bé cùng bạn đá bóng ở sân trường.';
-        } else if (shape === 'C') {
-          putPassage('Bé gặp bạn ở đâu vào buổi sáng?');
-          const labels = ['ở cổng trường học nhé', 'ở sân trường học nhé', 'ở lớp học của bé nhé'];
-          buttons.forEach((button, at) => {
-            button.textContent = labels[at] ?? labels[0] ?? '';
-          });
-        } else if (shape === 'D') {
-          putPassage();
-          const labels = ['bé đi học rất sớm', 'bé gặp bạn ở cổng', 'hai bạn vào lớp học'];
-          panel.querySelectorAll<HTMLElement>('.kit-order__tile').forEach((tile, at) => {
-            tile.textContent = labels[at % labels.length] ?? '';
-          });
         } else if (shape === 'E') {
           const left = ['bé đi học rất sớm', 'bé gặp bạn ở cổng', 'hai bạn vào lớp học'];
           const right = ['ở sân trường nhỏ', 'ở cổng trường học', 'cùng cô giáo của bé'];
@@ -248,8 +276,8 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
           check('.kit-step__statement', textLeast, 'sentence');
           check('.kit-verdict button', buttonLeast, 'button');
         }
-        if (shape === 'C' || shape === 'D') check('.viet1-passage', textLeast, 'passage');
-        if (shape === 'C') check('.viet1-question', promptLeast, 'question');
+        if (shape === 'C' || shape === 'D') check('.viet1-word-line', textLeast, 'passage');
+        if (shape === 'C') check('.kit-step__prompt', promptLeast, 'question');
         if (shape === 'D') check('.kit-order__tile', buttonLeast, 'event card');
         if (shape === 'E') check('.kit-match__left, .kit-match__right', buttonLeast, 'join card');
         if (shape === 'G') check('.viet1-word-line', textLeast, 'sentence');
@@ -260,7 +288,10 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
             if (font < (big ? 40 : 28) - 0.5) faults.push(`${at}thing ${font}px`);
             if (each < 27.5) faults.push(`${at}thing room ${Math.round(each)}px`);
           }
-        const passage = panel.querySelector<HTMLElement>('.viet1-passage');
+        const passage =
+          shape === 'C' || shape === 'D'
+            ? panel.querySelector<HTMLElement>('.viet1-word-line')
+            : null;
         if (passage) {
           const style = getComputedStyle(passage);
           const font = Number.parseFloat(style.fontSize);
@@ -332,7 +363,7 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
       }
       return faults;
     },
-    { w: width, h: height, shape, kind, ...on },
+    { w: width, h: height, shape, kind, ...on, item },
   );
 }
 
@@ -342,7 +373,15 @@ for (const language of ['vi', 'en'] as const)
     for (const [width, height] of FRAMES) {
       await page.setViewportSize({ width, height });
       for (const { shape, kind, on } of SHAPES) {
-        const faults = await measure(page, width, height, shape, kind, base(on));
+        const faults = await measure(
+          page,
+          width,
+          height,
+          shape,
+          kind,
+          base(on),
+          shape === 'C' || shape === 'D' ? passage(kind) : undefined,
+        );
         expect.soft(faults, `${language} ${width}x${height} shape ${shape}`).toEqual([]);
       }
     }

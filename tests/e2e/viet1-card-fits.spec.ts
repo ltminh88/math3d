@@ -62,6 +62,7 @@ const KINDS = [
   'fill-last',
   'fill-rhyme',
   'fill-word',
+  'find-in-sentence',
   'find-initial',
   'find-rhyme',
   'find-tone',
@@ -73,12 +74,19 @@ const KINDS = [
   'listen-word',
   'match',
   'match-halves',
+  'match-job',
   'match-sentence',
   'order',
   'order-word',
+  'passage-events',
+  'passage-idea',
+  'passage-picture',
+  'passage-question',
+  'passage-true-false',
   'picture-sentence',
   'picture-word',
   'picture-word-tone',
+  'proper-name',
   'right-deed',
   'sentence-picture',
   'sentence-true-false',
@@ -375,7 +383,13 @@ function measure(page: Page, width: number, height: number, question: Question) 
           ? '.kit-choices button, .kit-verdict button'
           : '.kit-choices button';
         const kind = panel.querySelector<HTMLElement>('[data-kind]')?.dataset.kind ?? '';
-        const textButton = ['picture-sentence', 'right-deed'].includes(kind);
+        const textButton = [
+          'picture-sentence',
+          'right-deed',
+          'passage-idea',
+          'passage-question',
+          'proper-name',
+        ].includes(kind);
         for (const button of panel.querySelectorAll<HTMLElement>(answerButtons)) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);

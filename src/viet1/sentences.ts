@@ -5,12 +5,17 @@
 
 import { STAGE16_DEED_SENTENCES } from './deed-sentences-stage16';
 import type { JobPlace } from './job-place';
+import { JOB_PLACES } from './job-places';
 import type { NatureSentence } from './nature-sentence';
+import { STAGE18_SENTENCES } from './nature-sentences-stage18';
 import type { Passage } from './passage';
+import { STAGE17_PASSAGES } from './passages-stage17';
+import { STAGE19_PASSAGES } from './passages-stage19';
 import { STAGE9_SENTENCES } from './sentences-stage9';
 import { STAGE10_SENTENCES } from './sentences-stage10';
 import { STAGE11_SENTENCES } from './sentences-stage11';
 import { STAGE12_SENTENCES } from './sentences-stage12';
+import { STAGE20_NAME_SENTENCES, STAGE20_SENTENCES } from './sentences-stage20';
 import type { ShortSentence } from './short-sentence';
 import type { DeedSentence, ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
@@ -38,7 +43,7 @@ export const THEME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSen
   13: STAGE13_THEME_SENTENCES,
   14: STAGE14_THEME_SENTENCES,
   15: STAGE15_THEME_SENTENCES,
-  20: [],
+  20: STAGE20_SENTENCES,
 };
 
 /** The theme sentences of one stage, or none while its table is not written yet. */
@@ -58,8 +63,8 @@ export type { Passage } from './passage';
 
 /** The passages of stages 17 and 19, gathered the same way. */
 export const PASSAGES_BY_STAGE: Readonly<Record<number, readonly Passage[]>> = {
-  17: [],
-  19: [],
+  17: STAGE17_PASSAGES,
+  19: STAGE19_PASSAGES,
 };
 
 /** The passages of one stage, or none while its table is not written yet. */
@@ -69,7 +74,7 @@ export type { NatureSentence } from './nature-sentence';
 
 /** The nature sentences of stage 18, gathered the same way. */
 export const NATURE_SENTENCES_BY_STAGE: Readonly<Record<number, readonly NatureSentence[]>> = {
-  18: [],
+  18: STAGE18_SENTENCES,
 };
 
 /** The nature sentences of one stage, or none while its table is not written yet. */
@@ -80,7 +85,7 @@ export type { JobPlace } from './job-place';
 
 /** Who works where at stage 20, gathered the same way. */
 export const JOB_PLACES_BY_STAGE: Readonly<Record<number, readonly JobPlace[]>> = {
-  20: [],
+  20: JOB_PLACES,
 };
 
 /** The jobs of one stage, or none while its table is not written yet. */
@@ -88,7 +93,7 @@ export const jobPlacesOf = (stage: number): readonly JobPlace[] => JOB_PLACES_BY
 
 /** The sentences with a proper name at stage 20: the asked card is the name. */
 export const NAME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSentence[]>> = {
-  20: [],
+  20: STAGE20_NAME_SENTENCES,
 };
 
 /** The name sentences of one stage, or none while its table is not written yet. */

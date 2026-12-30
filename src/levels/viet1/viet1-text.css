@@ -33,8 +33,7 @@
       [data-kind="picture-sentence"],
       [data-kind="right-deed"],
       [data-kind="passage-idea"],
-      [data-kind="passage-question"],
-      [data-kind="passage-picture"]
+      [data-kind="passage-question"]
     )
     .kit-choices {
     grid-auto-flow: row;
@@ -49,6 +48,13 @@
   }
   & .kit-verdict button {
     font-size: var(--viet-text-button);
+  }
+  /* A syllable to find and Đúng/Sai under a passage stand in the letters of
+     the text itself, never a step under the sentence to read. */
+  &
+    :is([data-kind="find-in-sentence"] .kit-choices, [data-kind="passage-true-false"] .kit-verdict)
+    button {
+    font-size: var(--viet-text);
   }
   /* Joining words to words: both columns are letters, neither is a picture. */
   & :is([data-kind="match-halves"], [data-kind="match-job"]) {
