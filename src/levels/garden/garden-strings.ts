@@ -135,7 +135,7 @@ const define = (defineFn: typeof defineStrings) =>
       hintBrackets: 'Brackets first, then the rest.',
       hintMulFirst: 'Multiply and divide first; add and subtract after.',
       hintFindBrackets: 'Look for the brackets ( ) in the sum.',
-      hintFindMul: 'Look for the × or : sign in the sum.',
+      hintFindMul: 'Look for the × or ÷ sign in the sum.',
       hintThenLeftRight: 'Work out the rest from left to right.',
       hintFirstBrackets: 'The part to do first is in the brackets.',
       hintFirstMulDiv: 'The part to do first is a multiplication or division.',

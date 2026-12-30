@@ -27,7 +27,9 @@ describe('hints for the full cars', () => {
         expect(reasoningHint(chamber.item, rung, FULL)).not.toMatch(ONE_MORE[lang]);
         expect(caveHintText(cs, rung, chamber, FULL)).not.toMatch(ONE_MORE[lang]);
       }
-      expect(reasoningHint(chamber.item, 3, FULL)).toContain(`${total} : ${per} = ?`);
+      expect(reasoningHint(chamber.item, 3, FULL)).toContain(
+        `${total} ${lang === 'en' ? '÷' : ':'} ${per} = ?`,
+      );
       expect(reasoningHint(chamber.item, 3, NEEDED)).toMatch(ONE_MORE[lang]);
       expect(caveHintText(cs, 2, chamber, NEEDED)).toMatch(ONE_MORE[lang]);
     }

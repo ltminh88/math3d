@@ -187,7 +187,7 @@ describe('choose-sign nudges for results the child cannot work out', () => {
       params: { a: 15, o1: ':', b: 5, c: 9 },
     });
     expect(vi).toBe('Thử tính 15 : 5 trước, rồi xem số đó có chia đều cho 9 được không nhỉ?');
-    expect(en).toBe('Try 15 : 5 first, then see: can that number be split equally into 9 groups?');
+    expect(en).toBe('Try 15 ÷ 5 first, then see: can that number be split equally into 9 groups?');
   });
 
   it('tier 3 second blank over 100: 15 ? 6 ? 5 = 85 picking × second asks whether it beats 85 (vi + en)', () => {
@@ -214,7 +214,7 @@ describe('choose-sign nudges for results the child cannot work out', () => {
       params: { a: 15, o1: ':', b: 5, c: 9 },
     });
     expect(vi).toBe('Thử tính 15 : 5 trước, rồi xem số đó có đủ để bớt đi 9 không nhỉ?');
-    expect(en).toBe('Try 15 : 5 first, then see: is that number enough to take 9 away?');
+    expect(en).toBe('Try 15 ÷ 5 first, then see: is that number enough to take 9 away?');
   });
 
   it('tier 3 second blank : where left-to-right hits the target: 12 ? 3 ? 3 = 3 keeps the generic sentence', () => {

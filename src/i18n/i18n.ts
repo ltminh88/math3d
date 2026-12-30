@@ -4,6 +4,7 @@
 // in the app settings store (shared with the legacy translator).
 import { appSettings } from '../store/app-settings';
 import type { SettingsStore } from '../store/settings-store';
+import { applyEnglishDivisionSign } from './english-division-sign';
 import { applyEnglishSingularPlural } from './english-singular-plural';
 import { applyEnglishTermOverrides } from './english-term-overrides';
 
@@ -81,7 +82,9 @@ export function t(fullKey: string, params?: Params): string {
   }
   const shown = interpolate(text, params);
   if (import.meta.env?.MODE === 'test' && UNFILLED.test(shown)) reportUnfilled(fullKey, shown);
-  return current === 'en' ? applyEnglishSingularPlural(applyEnglishTermOverrides(shown)) : shown;
+  return current === 'en'
+    ? applyEnglishDivisionSign(applyEnglishSingularPlural(applyEnglishTermOverrides(shown)))
+    : shown;
 }
 
 /** Stored setting > navigator language starting with "vi" > en for other known langs > vi. */
