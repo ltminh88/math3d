@@ -10,6 +10,7 @@ import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
 import { showWordsToRead } from './viet1-word-line';
 import './viet1-panel.css';
 import './viet1-panel-phones.css';
+import './viet1-order-phones.css';
 import './viet1-match.css';
 import './viet1-sentence.css';
 import './viet1-text.css';
