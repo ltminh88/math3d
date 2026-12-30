@@ -24,6 +24,18 @@
     grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
   }
 }
+/* 640 to 659 px wide, four slots in one row leave the shortest card too narrow still:
+   the picture gives a little more. */
+@media (max-height: 430px) and (min-width: 640px) and (max-width: 659px) and (
+    min-aspect-ratio: 21 / 20
+  ) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      .kit-order__slot:nth-child(4)
+    ) {
+    grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr);
+  }
+}
 /* The lowest windows: the English command is longer and stands on four lines there. */
 @media (max-height: 345px) and (max-width: 760px) and (min-aspect-ratio: 21 / 20) {
   .level-layer

@@ -108,12 +108,11 @@
     ) {
     grid-template:
       "title title title" min-content
-      "picture story story" minmax(58px, auto)
+      "picture picture picture" minmax(44px, auto)
       "answers answers answers" min-content
-      "ask said said" minmax(44px, auto)
-      "hint hint hint" minmax(44px, auto)
-      "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: min-content minmax(44px, auto) min-content minmax(44px, auto) min-content min-content;
+      "ask hint hint" minmax(44px, auto)
+      "said said said" min-content
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
     padding-block: 2px;
     row-gap: 2px;
 
@@ -124,9 +123,6 @@
       height: 44px;
       padding-block: 2px;
     }
-  }
-  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
-    --viet-join: 16px;
   }
 }
 
