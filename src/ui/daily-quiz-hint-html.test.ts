@@ -52,7 +52,7 @@ describe('daily / lesson hints in English', () => {
       'Share 12 stones equally among 3 friends. How many stones does each friend get? Count each group!',
     );
     expect(textOf(hint(div, 2))).toBe('Skip count by 3: 3, 6, 9, 12… How many 3s did you count?');
-    expect(textOf(hint(div, 3))).toBe("12 : 3 = 4. Let's try again!");
+    expect(textOf(hint(div, 3))).toBe("12 ÷ 3 = 4. Let's try again!");
   });
 });
 

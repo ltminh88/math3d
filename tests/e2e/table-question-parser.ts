@@ -35,13 +35,13 @@ export function parseTableQuestion(
     const label = correct?.label ?? '';
     const mul = label.match(/^(\d+)\s*×\s*(\d+)$/);
     if (mul) return { answer: target, fx: Number(mul[1]), fy: Number(mul[2]) };
-    const div = label.match(/^(\d+)\s*:\s*(\d+)$/);
+    const div = label.match(/^(\d+)\s*[:÷]\s*(\d+)$/);
     if (div) return { answer: target, fx: Number(div[1]) / Number(div[2]), fy: Number(div[2]) };
     throw new Error(`cannot parse which-fact choices for target ${target}`);
   }
   // compare-sign: "Điền dấu thích hợp: 6 × 4 ☐ 25" — the answer is
   // the sign code ('<' = 1, '=' = 2, '>' = 3, matching the option values).
-  am = a.match(/(\d+)\s*([×:])\s*(\d+)\s*☐\s*(\d+)/);
+  am = a.match(/(\d+)\s*([×:÷])\s*(\d+)\s*☐\s*(\d+)/);
   if (am) {
     const [x, y, cmp] = [Number(am[1]), Number(am[3]), Number(am[4])];
     const result = am[2] === '×' ? x * y : x / y;
@@ -52,7 +52,7 @@ export function parseTableQuestion(
   const eq = equation.trim();
   if (eq) {
     // Direct: "a × b = ?" asks the product; "c : b = ?" asks the quotient.
-    let m = eq.match(/^(\d+)\s*([×:])\s*(\d+)\s*=/);
+    let m = eq.match(/^(\d+)\s*([×:÷])\s*(\d+)\s*=/);
     if (m) {
       const [a, b] = [Number(m[1]), Number(m[3])];
       return m[2] === '×' ? { answer: a * b, fx: a, fy: b } : { answer: a / b, fx: a / b, fy: b };
@@ -70,7 +70,7 @@ export function parseTableQuestion(
       return { answer: f, fx: Number(m[1]), fy: f };
     }
     // Div-link on a div fact: "? : b = a" asks the dividend c = a * b.
-    m = eq.match(/^\?\s*:\s*(\d+)\s*=\s*(\d+)$/);
+    m = eq.match(/^\?\s*[:÷]\s*(\d+)\s*=\s*(\d+)$/);
     if (m) {
       const [b, a] = [Number(m[1]), Number(m[2])];
       return { answer: a * b, fx: a, fy: b };
