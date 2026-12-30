@@ -4,8 +4,11 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ShortSentence } from './short-sentence';
+import { buildStep } from './viet-build-step';
 import { fillWord } from './viet-fill-word';
+import { order } from './viet-find-forms';
 import { fixSentence } from './viet-fix-sentence';
+import { kindsFor9To12 } from './viet-kinds-9-12';
 import { listenSentence } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
 import { sentencePicture } from './viet-sentence-picture';
@@ -105,5 +108,52 @@ describe('sentence forms of stages 9–12', () => {
       }
     }
     setLanguage('vi');
+  });
+
+  it('order takes the sentence table of the stage', () => {
+    for (let seed = 0; seed < 100; seed++) {
+      const item = order(mulberry32(seed), 10, 2, HAND_SENTENCES);
+      expect(item.kind).toBe('order');
+      expect(solve(item, [], HAND_SENTENCES)).toBe('order');
+    }
+  });
+
+  it('kindsFor 9–12 follows the table of forms, sentence forms only with a table', () => {
+    const forms = {
+      pictureWord: () => fillWord(mulberry32(1), 9, 1, HAND_SENTENCES),
+      pictureWordTone: () => fillWord(mulberry32(1), 9, 1, HAND_SENTENCES),
+      wordPicture: () => fillWord(mulberry32(1), 9, 1, HAND_SENTENCES),
+      listenPicture: () => fillWord(mulberry32(1), 9, 1, HAND_SENTENCES),
+    };
+    const kindsOf = (stage: number, tier: 1 | 2 | 3, voice: boolean, table = HAND_SENTENCES) =>
+      kindsFor9To12(stage, tier, voice, forms, table).map(
+        (make, at) => make(mulberry32(at * 13 + stage), stage, tier).kind,
+      );
+    expect(kindsOf(9, 1, true)).toEqual([
+      'match-sentence',
+      'match-sentence',
+      'fill-word',
+      'fill-word',
+    ]);
+    expect(kindsOf(10, 1, true).slice(0, 2)).toEqual(['listen-sentence', 'listen-sentence']);
+    expect(kindsOf(10, 1, false)).not.toContain('listen-sentence');
+    expect(kindsOf(11, 3, true)).toEqual(['fix-sentence', 'fix-sentence', 'split', 'build']);
+    expect(kindsOf(12, 1, true).slice(0, 2)).toEqual(['sentence-picture', 'sentence-picture']);
+    // No sentence table yet: no sentence form stands.
+    expect(kindsOf(9, 1, true, [])).not.toContain('match-sentence');
+  });
+
+  it('build cards mix the rhymes of stages 9–12', () => {
+    const rhymeRow = (stage: number, word: string): string[] => {
+      for (let seed = 0; seed < 50; seed++) {
+        const step = buildStep(mulberry32(seed), stage, word)[0];
+        if (step?.kind === 'order' && step.rows) return [...step.rows.rhymes];
+      }
+      return [];
+    };
+    expect(rhymeRow(9, 'biển')).toContain('yên');
+    expect(rhymeRow(10, 'buồn')).toContain('ươn');
+    expect(rhymeRow(11, 'hoa')).toContain('a');
+    expect(rhymeRow(11, 'thuyền')).toContain('iên');
   });
 });

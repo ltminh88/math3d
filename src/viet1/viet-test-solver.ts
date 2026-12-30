@@ -742,7 +742,7 @@ export function solve(
     check(form === 'order', `${where}: plain order step outside the ordering form`);
     const cards = step.tiles.map((tile) => renderVietPrompt(tile));
     for (const card of cards) checkShownClean(card, where);
-    const fitting = ORDER_SENTENCES.filter(
+    const fitting = (sentences.length ? sentences : ORDER_SENTENCES).filter(
       (sentence) =>
         JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
         JSON.stringify([...sentence.cards].sort()) === JSON.stringify([...cards].sort()),

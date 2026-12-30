@@ -5,6 +5,7 @@ import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { ORDER_SENTENCES } from './order-sentences';
 import { INITIAL_SPOKEN, sameSoundGroup } from './same-sound';
+import type { ShortSentence } from './short-sentence';
 import { TONE_NAMES, type Tone } from './syllable';
 import { choiceStep, pictured, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
@@ -138,8 +139,13 @@ export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
   );
 }
 
-export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const sentence = pick(rng, ORDER_SENTENCES);
+export function order(
+  rng: Rng,
+  stage: number,
+  tier: SkillTier,
+  table: readonly ShortSentence[] = [],
+): VietItem {
+  const sentence = pick(rng, table.length ? table : ORDER_SENTENCES);
   const cards = sentence.cards;
   // The cards never stand already in their right order.
   let tiles = shuffled(

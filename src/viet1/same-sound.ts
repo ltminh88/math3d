@@ -35,6 +35,37 @@ export const CONFUSABLE_RHYMES: readonly (readonly string[])[] = [
   ['e', 'ê'],
   ['u', 'ư'],
   ['ia', 'ua', 'ưa'],
+  // Stages 9–12: iê/yê/ia, uô/ươ/ua/ưa, then rhymes with and without the glide.
+  ['iê', 'yê', 'ia'],
+  ['iên', 'yên'],
+  ['iêu', 'yêu'],
+  ['uô', 'ươ', 'ua', 'ưa'],
+  ['uôi', 'ươi'],
+  ['uôm', 'ươm'],
+  ['uôc', 'ươc'],
+  ['uôt', 'ươt'],
+  ['uôn', 'ươn'],
+  ['uông', 'ương'],
+  ['oa', 'a'],
+  ['oe', 'e'],
+  ['oan', 'an'],
+  ['oăn', 'ăn'],
+  ['oat', 'at'],
+  ['oăt', 'ăt'],
+  ['oai', 'ai'],
+  ['uê', 'ê'],
+  ['uy', 'y'],
+  ['uân', 'ân'],
+  ['uât', 'ât'],
+  ['uyên', 'iên'],
+  ['uyêt', 'iêt'],
+  ['oac', 'ac'],
+  ['oăc', 'ăc'],
+  ['oam', 'am'],
+  ['oăm', 'ăm'],
+  ['oach', 'ach'],
+  ['oăng', 'ăng'],
+  ['uơ', 'ơ'],
 ];
 
 /** Tones a child easily mixes up, by their ids. */
@@ -46,8 +77,11 @@ export function confusablesOf(
   right: string,
   taught: ReadonlySet<string>,
 ): string[] {
-  const group = groups.find((one) => one.includes(right));
-  return group ? group.filter((one) => one !== right && taught.has(one)) : [];
+  const near = new Set<string>();
+  for (const group of groups)
+    if (group.includes(right))
+      for (const one of group) if (one !== right && taught.has(one)) near.add(one);
+  return [...near];
 }
 
 /** What the speaker reads for each first sound, so a question never asks for a sound whose
