@@ -126,10 +126,11 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
           }
         };
         if (shape === 'A') {
+          // The longest picture-sentence button of stage 18 runs to about 36 letters.
           const labels = [
-            'bé cùng bạn đá bóng ở sân cỏ',
-            'bé cùng bạn chơi bóng ở sân cỏ',
-            'hai bạn cùng đá bóng ở sân nhà',
+            'Bé và bạn cùng đá bóng ở sân trường.',
+            'Hai bạn cùng chơi bóng ở sân trường.',
+            'Bé cùng bạn đá bóng ở sân trường nhỏ.',
           ];
           buttons.forEach((button, at) => {
             button.textContent = labels[at] ?? labels[0] ?? '';

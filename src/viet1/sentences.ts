@@ -12,7 +12,9 @@ import { STAGE12_SENTENCES } from './sentences-stage12';
 import type { ShortSentence } from './short-sentence';
 import type { DeedSentence, ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
+import { STAGE16_DEED_SENTENCES } from './deed-sentences-stage16';
 import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
+import { STAGE15_THEME_SENTENCES } from './theme-sentences-stage15';
 
 export type { ShortSentence } from './short-sentence';
 export { STAGE9_SENTENCES, STAGE10_SENTENCES, STAGE11_SENTENCES, STAGE12_SENTENCES };
@@ -34,7 +36,7 @@ export type { DeedSentence, ThemeSentence } from './theme-sentence';
 export const THEME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSentence[]>> = {
   13: STAGE13_THEME_SENTENCES,
   14: STAGE14_THEME_SENTENCES,
-  15: [],
+  15: STAGE15_THEME_SENTENCES,
   20: [],
 };
 
@@ -44,7 +46,7 @@ export const themeSentencesOf = (stage: number): readonly ThemeSentence[] =>
 
 /** The deed sentences of stage 16, gathered the same way. */
 export const DEED_SENTENCES_BY_STAGE: Readonly<Record<number, readonly DeedSentence[]>> = {
-  16: [],
+  16: STAGE16_DEED_SENTENCES,
 };
 
 /** The deed sentences of one stage, or none while its table is not written yet. */
