@@ -63,4 +63,33 @@ describe('the deed sentences', () => {
     );
     expect(notDoingGood.length).toBeGreaterThanOrEqual(4);
   });
+
+  it('one sentence a scene, and scenes that can be wrong on either side', () => {
+    const scenes = STAGE16_DEED_SENTENCES.filter((one) => one.pictures);
+    const pairs = scenes.map((one) => (one.pictures ?? []).join('|'));
+    expect(new Set(pairs).size).toBe(pairs.length);
+    const twoSided = scenes.filter((one) => {
+      const [first, second] = one.pictures ?? [];
+      return (
+        scenes.some((other) => other !== one && other.pictures?.[0] === first) &&
+        scenes.some((other) => other !== one && other.pictures?.[1] === second)
+      );
+    });
+    expect(twoSided.length).toBeGreaterThanOrEqual(16);
+  });
+
+  it('a pair about one thing cuts its cards the same way after "không"', () => {
+    const byAbout = new Map<string, typeof STAGE16_DEED_SENTENCES>();
+    for (const sentence of STAGE16_DEED_SENTENCES)
+      byAbout.set(sentence.about, [...(byAbout.get(sentence.about) ?? []), sentence]);
+    for (const group of byAbout.values()) {
+      const withNot = group.find((one) => one.cards.includes('không'));
+      const without = group.find((one) => !one.cards.includes('không'));
+      if (!withNot || !without) continue;
+      const at = withNot.cards.indexOf('không');
+      expect(withNot.cards.slice(at + 1), withNot.about).toEqual(
+        without.cards.slice(without.cards.length - (withNot.cards.length - at - 1)),
+      );
+    }
+  });
 });
