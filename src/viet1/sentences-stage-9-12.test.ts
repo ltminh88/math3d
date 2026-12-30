@@ -116,7 +116,6 @@ describe('the short sentences of stages 9 to 12', () => {
       }
   });
 
-
   it('at least sixteen sentences a stage have two single-emoji pictures', () => {
     const segmenter = new Intl.Segmenter('vi', { granularity: 'grapheme' });
     const single = (picture: string) =>
