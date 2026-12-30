@@ -43,7 +43,9 @@ describe('cave remainder hints', () => {
         for (let seed = 0; seed < 50; seed++) {
           const c = chamber('div-rem-ceil', box, seed);
           const p = c.item.story.params as { total: number; per: number };
-          expect(caveHintText(cs, 3, c, 0)).toContain(`${p.total} : ${p.per} = ? ${rem}`);
+          expect(caveHintText(cs, 3, c, 0)).toContain(
+            `${p.total} ${lang === 'en' ? '÷' : ':'} ${p.per} = ? ${rem}`,
+          );
         }
     }
     expect(checked).toBe(400);

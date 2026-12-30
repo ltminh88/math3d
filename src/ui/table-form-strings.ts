@@ -12,6 +12,10 @@ const tw = defineStrings('tableForm', {
     thing1: '🧁 cái bánh',
     thing2: '✏️ cây bút chì',
     thing3: '🔵 viên bi',
+    thing0Many: '🍎 quả táo',
+    thing1Many: '🧁 cái bánh',
+    thing2Many: '✏️ cây bút chì',
+    thing3Many: '🔵 viên bi',
     mulStory: 'Có {b} nhóm, mỗi nhóm {a} {thing}.',
     mulAsk: 'Có tất cả bao nhiêu?',
     divStory: 'Có {c} {thing}, chia đều vào {b} nhóm.',
@@ -29,6 +33,10 @@ const tw = defineStrings('tableForm', {
     thing1: '🧁 cupcake',
     thing2: '✏️ pencil',
     thing3: '🔵 marble',
+    thing0Many: '🍎 apples',
+    thing1Many: '🧁 cupcakes',
+    thing2Many: '✏️ pencils',
+    thing3Many: '🔵 marbles',
     mulStory: 'There are {b} groups with {a} {thing} each.',
     mulAsk: 'How many are there in total?',
     divStory: 'There are {c} {thing}, shared equally into {b} groups.',
@@ -46,11 +54,17 @@ export function tableFormThing(nounIndex: number): string {
   return tw(`thing${nounIndex}` as 'thing0');
 }
 
+// The noun follows its number in the story, so English picks singular/plural
+// here: the picture between number and noun hides it from the general pass.
+function thingFor(nounIndex: number, count: number): string {
+  return count === 1 ? tableFormThing(nounIndex) : tw(`thing${nounIndex}Many` as 'thing0Many');
+}
+
 /** Eyebrow + story + ask for the groups form of a table question. */
 export function groupsTexts(q: Question) {
   const { x, y, z } = tableTriple(q);
-  const thing = tableFormThing(q.nounIndex ?? 0);
   const div = q.factKey.startsWith('div:');
+  const thing = thingFor(q.nounIndex ?? 0, div ? z : x);
   return {
     eyebrow: tw('eyebrow'),
     story: div ? tw('divStory', { c: z, b: y, thing }) : tw('mulStory', { b: y, a: x, thing }),
