@@ -56,7 +56,12 @@ describe('answerText prefers the whole solved word or sentence', () => {
         if (item.kind !== 'order' && item.kind !== 'fill-initial') continue;
         seen.add(item.kind);
         const step = item.steps[0] as ReasoningStep;
-        expect(answerText(step, renderVietPrompt)).toBe(item.word);
+        // An ordering question settles on its sentence printed as in a book.
+        const settled =
+          item.kind === 'order'
+            ? `${item.word.charAt(0).toUpperCase()}${item.word.slice(1)}.`
+            : item.word;
+        expect(answerText(step, renderVietPrompt)).toBe(settled);
         expect(answerText(step, renderVietPrompt)).not.toContain(',');
       }
     }
