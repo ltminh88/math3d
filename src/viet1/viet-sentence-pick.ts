@@ -87,6 +87,19 @@ export function canDealWrongScenes<S extends AnySentence>(
   );
 }
 
+/** A wrong scene stands on each side: one sharing the first picture, one the second. */
+export function hasWrongSceneEachSide<S extends AnySentence>(
+  target: S,
+  table: readonly S[],
+  exclude: Exclude<S> = () => false,
+): boolean {
+  const rest = neighbours(target, table, exclude);
+  return (
+    rest.some((other) => sharesOnly(target, other, 0)) &&
+    rest.some((other) => sharesOnly(target, other, 1))
+  );
+}
+
 /** Two wrong scenes: one sharing the first picture, one the second, when both stand. */
 export function wrongSentences<S extends AnySentence>(
   rng: Rng,

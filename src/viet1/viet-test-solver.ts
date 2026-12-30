@@ -266,7 +266,9 @@ export type Form =
   | 'match-sentence'
   | 'listen-sentence'
   | 'fix-sentence'
-  | 'sentence-picture';
+  | 'sentence-picture'
+  | 'sentence-true-false'
+  | 'picture-sentence';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -287,6 +289,12 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Does this word match the picture?', 'true-false'],
     ['Nhìn tranh, xếp các thẻ thành câu đúng.', 'order'],
     ['Look at the picture and put the cards into the right sentence.', 'order'],
+    ['Xếp các thẻ thành câu đúng.', 'order'],
+    ['Put the cards into the right sentence.', 'order'],
+    ['Câu này có đúng với tranh không?', 'sentence-true-false'],
+    ['Does this sentence match the picture?', 'sentence-true-false'],
+    ['Nhìn tranh, chọn câu đúng.', 'picture-sentence'],
+    ['Look at the picture and choose the right sentence.', 'picture-sentence'],
     ['Nối tiếng với tranh đúng.', 'match'],
     ['Match each word to its picture.', 'match'],
     ['Nối vần với tranh đúng.', 'match'],
@@ -327,6 +335,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^One word in this sentence is wrong\. Choose the right one: (.+)$/, 'fix-sentence'],
     [/^Nhìn tranh, chọn từ còn thiếu: (.+)$/, 'fill-word'],
     [/^Look at the picture and choose the missing word: (.+)$/, 'fill-word'],
+    [/^Chọn từ còn thiếu: (.+)$/, 'fill-word'],
+    [/^Choose the missing word: (.+)$/, 'fill-word'],
     [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
     [/^Which syllable has the (.+) tone\?$/, 'find-tone'],
   ];
@@ -343,7 +353,7 @@ const picturesOf = (item: VietItem): readonly string[] =>
 /** Solves one question from what the child sees and hears; returns its form. */
 export interface SolverSentence {
   readonly cards: readonly string[];
-  readonly pictures: readonly [string, string];
+  readonly pictures?: readonly [string, string];
   readonly asked: string;
   readonly wrong: readonly [string, string];
 }
@@ -404,19 +414,21 @@ export function solve(
           owner !== undefined && JSON.stringify(owner.pictures) === JSON.stringify(pair),
           `${where2}: button ${at} named “${button.label}” does not hold its scene`,
         );
-        matches[at] = JSON.stringify(pair) === JSON.stringify(sentence.pictures);
+        matches[at] = JSON.stringify(pair) === JSON.stringify(sentence.pictures ?? []);
         if (matches[at]) return;
-        const shared = pair.filter((picture) => sentence.pictures.includes(picture)).length;
+        const shared = pair.filter((picture) =>
+          (sentence.pictures ?? ([] as readonly string[])).includes(picture),
+        ).length;
         check(shared === 1, `${where2}: wrong pair ${button.picture} shares ${shared} pictures`);
-        if (pair[0] === sentence.pictures[0]) firstShared = true;
-        if (pair[1] === sentence.pictures[1]) secondShared = true;
+        if (pair[0] === sentence.pictures?.[0]) firstShared = true;
+        if (pair[1] === sentence.pictures?.[1]) secondShared = true;
       });
       const sideStands = (at: 0 | 1): boolean =>
         sentences.some(
           (one) =>
             !excluded(one) &&
-            one.pictures[at] === sentence.pictures[at] &&
-            one.pictures[1 - at] !== sentence.pictures[1 - at],
+            one.pictures?.[at] === sentence.pictures?.[at] &&
+            one.pictures?.[1 - at] !== sentence.pictures?.[1 - at],
         );
       check(firstShared || secondShared, `${where2}: no wrong pair shares a picture`);
       if (sideStands(0) && sideStands(1))
@@ -564,7 +576,7 @@ export function solve(
       check(pictures.length === 2, `${where}: expected two pictures`);
       const fitting = sentences.filter(
         (sentence) =>
-          JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+          JSON.stringify(sentence.pictures ?? []) === JSON.stringify(pictures) &&
           sentence.wrong.some(
             (word) =>
               sentence.cards
@@ -600,10 +612,10 @@ export function solve(
         );
       });
     } else if (form === 'fill-word') {
-      check(pictures.length === 2, `${where}: expected two pictures`);
+      check(pictures.length === 0 || pictures.length === 2, `${where}: expected a scene or none`);
       const fitting = sentences.filter(
         (sentence) =>
-          JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+          JSON.stringify(sentence.pictures ?? []) === JSON.stringify(pictures) &&
           sentence.cards
             .map((card, at) => (at === sentence.cards.indexOf(sentence.asked) ? '___' : card))
             .join(' ') === asked,
@@ -618,6 +630,24 @@ export function solve(
             sentence.wrong.includes(button.text),
             `${where}: button ${button.text} is no wrong word of the sentence`,
           );
+      });
+    } else if (form === 'picture-sentence') {
+      check(pictures.length === 2, `${where}: expected two pictures`);
+      const lengths = shown.map((button) => button.text.split(' ').length);
+      check(
+        Math.max(...lengths) - Math.min(...lengths) <= 2,
+        `${where}: buttons differ by more than two syllables`,
+      );
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const owner = sentences.find((one) => one.cards.join(' ') === button.text);
+        check(owner !== undefined, `${where}: button “${button.text}” is no sentence`);
+        if (!owner?.pictures) return;
+        matches[at] = JSON.stringify(owner.pictures) === JSON.stringify(pictures);
+        if (!matches[at]) {
+          const shared = owner.pictures.filter((picture) => pictures.includes(picture)).length;
+          check(shared === 1, `${where}: wrong sentence shares ${shared} pictures`);
+        }
       });
     } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
       check(asked !== '', `${where}: the story asks about nothing`);
@@ -664,6 +694,21 @@ export function solve(
       `${where}: solver picks button ${solved[0]}, question marks ${marked[0]} ` +
         `(${shown.map((b) => b.text || b.picture).join(' / ')})`,
     );
+    return form;
+  }
+
+  if (step.kind === 'verdict' && form === 'sentence-true-false') {
+    check(pictures.length === 2, `${where}: expected two pictures`);
+    const statement = renderVietPrompt(step.statement);
+    checkShownClean(statement, where);
+    const owner = sentences.find((one) => one.cards.join(' ') === statement);
+    check(owner !== undefined, `${where}: statement “${statement}” is no sentence`);
+    const expected = JSON.stringify(owner?.pictures ?? []) === JSON.stringify(pictures);
+    check(step.answer === expected, `${where}: statement fits scene: ${expected}`);
+    if (!expected) {
+      const shared = (owner?.pictures ?? []).filter((picture) => pictures.includes(picture)).length;
+      check(shared === 1, `${where}: wrong statement shares ${shared} pictures`);
+    }
     return form;
   }
 
@@ -786,7 +831,7 @@ export function solve(
     for (const card of cards) checkShownClean(card, where);
     const fitting = (sentences.length ? sentences : ORDER_SENTENCES).filter(
       (sentence) =>
-        JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+        JSON.stringify(sentence.pictures ?? []) === JSON.stringify(pictures) &&
         JSON.stringify([...sentence.cards].sort()) === JSON.stringify([...cards].sort()),
     );
     check(
@@ -827,7 +872,7 @@ export function solve(
       checkShownClean(text, where);
       const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === text);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${text}”`);
-      const pair = (fitting[0] as SolverSentence).pictures.join('');
+      const pair = ((fitting[0] as SolverSentence).pictures ?? []).join('');
       check(
         right[step.pairs[at] as number] === pair,
         `${where}: “${text}” is joined to ${right[step.pairs[at] as number]}, its pictures are ${pair}`,

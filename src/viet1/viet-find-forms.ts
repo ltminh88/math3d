@@ -5,13 +5,13 @@ import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { ORDER_SENTENCES } from './order-sentences';
 import { INITIAL_SPOKEN, sameSoundGroup } from './same-sound';
-import type { ShortSentence } from './short-sentence';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { TONE_NAMES, type Tone } from './syllable';
 import { choiceStep, pictured, single, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
 import { headOf, pick, pickMostlyFresh, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { rhymesReadAlike } from './viet-rhyme-groups';
+import type { AnySentence } from './viet-sentence-pick';
 import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -172,9 +172,16 @@ export function order(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly ShortSentence[] = [],
+  table: readonly (AnySentence & { readonly manyOrders?: true })[] = [],
 ): VietItem {
-  const sentence = pick(rng, table.length ? table : ORDER_SENTENCES);
+  // Cards that two people could change places in are never dealt to order.
+  const dealable = table.filter((one) => !one.manyOrders);
+  type Orderable = {
+    readonly cards: readonly string[];
+    readonly pictures?: readonly [string, string];
+  };
+  const pool: readonly Orderable[] = dealable.length ? dealable : ORDER_SENTENCES;
+  const sentence = pick(rng, pool);
   const cards = sentence.cards;
   // The cards never stand already in their right order.
   let tiles = shuffled(
@@ -191,7 +198,7 @@ export function order(
     tier,
     'order',
     cards.join(' '),
-    { key: 'order' },
+    { key: sentence.pictures ? 'order' : 'orderNoPicture' },
     [
       {
         kind: 'order',
@@ -201,7 +208,7 @@ export function order(
         solved: { key: 'word', params: { word: cards.join(' ') } },
       },
     ],
-    [hint('hintPicture'), hint('hintOrder')],
+    [hint(sentence.pictures ? 'hintPicture' : 'hintRead'), hint('hintOrder')],
     { pictures: sentence.pictures },
   );
 }

@@ -1,13 +1,14 @@
-// Fill the missing word of a short sentence (stages 9–12): the two pictures stand on the
-// card, the sentence stands in the story with a blank where the asked card was, and the
-// buttons are the asked word and its two wrong words. The sentence table is a parameter.
+// Fill the missing word of a sentence (stages 9–14): the two pictures stand on the card
+// when the sentence has a scene, the sentence stands in the story with a blank where the
+// asked card was, and the buttons are the asked word and its two wrong words. A sentence
+// with no scene asks by words alone, and its hints never mention a picture. The sentence
+// table is a parameter.
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import type { ShortSentence } from './short-sentence';
 import { choiceStep, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
-import { pickSentence, sentenceText, sentenceWith } from './viet-sentence-pick';
+import { type AnySentence, pickSentence, sentenceText, sentenceWith } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
 
@@ -15,7 +16,7 @@ export function fillWord(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly ShortSentence[],
+  table: readonly AnySentence[],
 ): VietItem {
   const sentence = pickSentence(rng, table);
   const buttons = [sentence.asked, ...sentence.wrong];
@@ -25,7 +26,7 @@ export function fillWord(
     'fill-word',
     sentenceText(sentence),
     {
-      key: 'fillWord',
+      key: sentence.pictures ? 'fillWord' : 'fillWordNoPicture',
       params: { blank: sentenceWith(sentence, '___'), words: buttons.join(', ') },
     },
     choiceStep(
@@ -34,7 +35,7 @@ export function fillWord(
       sentence.wrong.map((word) => wordOption(word, false)),
       sentenceText(sentence),
     ),
-    [hint('hintFillWord'), hint('hintFillWordTry')],
+    [hint(sentence.pictures ? 'hintFillWord' : 'hintFillWordNoPicture'), hint('hintFillWordTry')],
     { pictures: sentence.pictures },
   );
 }
