@@ -6,6 +6,10 @@
 // letters inside their own button and over no other one.
 // Every state is proved reached before it is measured.
 import { type Page, test } from '@playwright/test';
+import { setLanguage } from '../../src/i18n/i18n';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { type VietItem, vietItemForStage } from '../../src/viet1/viet-generators';
+import { renderVietPrompt } from '../../src/viet1/viet-strings';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
@@ -176,17 +180,40 @@ function measure(
           }
         }
         const word = content.querySelector('.viet1-word-line') as HTMLElement | null;
+        const sentence = word?.closest('[data-sentence]') != null;
         if (word) {
-          if (sizeOf(word) < (tablet ? 40 : 30) - 0.5)
-            faults.push(`${at}word to read ${sizeOf(word)}px`);
+          const least = sentence ? (tablet ? 28 : w > h ? 18 : 20) : tablet ? 40 : 30;
+          if (sizeOf(word) < least - 0.5)
+            faults.push(`${at}${sentence ? 'sentence' : 'word'} to read ${sizeOf(word)}px`);
           const line = Number.parseFloat(getComputedStyle(word).lineHeight);
-          if (word.getBoundingClientRect().height > line * 1.5)
-            faults.push(`${at}word to read wraps`);
+          if (word.getBoundingClientRect().height > line * (sentence ? 2.5 : 1.5))
+            faults.push(`${at}${sentence ? 'sentence' : 'word'} to read wraps too far`);
+          if (sentence) {
+            const command = sizeOf(content.querySelector('.kit-question-line > span'));
+            const onButtons = Math.max(
+              0,
+              ...all('.kit-choices button, .kit-match__left', content)
+                .filter((button) => !button.querySelector('svg'))
+                .map(sizeOf),
+            );
+            if (sizeOf(word) < Math.max(command, onButtons) - 0.5)
+              faults.push(
+                `${at}sentence ${sizeOf(word)}px under command ${command}px or buttons ${onButtons}px`,
+              );
+          }
         }
-        const leastWord = tablet ? 28 : 22;
         for (const button of all('.kit-choices button, .kit-match__left', content)) {
           if (button.querySelector('svg')) continue;
-          if (sizeOf(button) < leastWord - 0.5) faults.push(`${at}word button ${sizeOf(button)}px`);
+          const least =
+            button.classList.contains('kit-match__left') &&
+            button.closest('[data-sentence]') != null
+              ? tablet
+                ? 26
+                : 18
+              : tablet
+                ? 28
+                : 22;
+          if (sizeOf(button) < least - 0.5) faults.push(`${at}word button ${sizeOf(button)}px`);
         }
         for (const card of all('.kit-match__right', content))
           if (sizeOf(card) < (tablet ? 56 : 40) - 0.5)
@@ -289,3 +316,79 @@ for (const language of ['vi', 'en'] as const)
       const faults = await measure(page, width, height, questions);
       expect(faults, `${language} ${width}x${height}`).toEqual([]);
     });
+
+/** The widest real question of each sentence kind of stages 9-12, found among the ones
+ * the game deals, so the cases follow the tables as they change. Order needs three:
+ * the widest whole sentence, the longest single card, and the four cards most uneven. */
+const SENTENCE_KINDS = [
+  'match-sentence',
+  'fill-word',
+  'fix-sentence',
+  'listen-sentence',
+  'sentence-picture',
+] as const;
+const sentenceCache = new Map<string, [string, number, number][]>();
+function sentenceQuestions(language: 'vi' | 'en'): [string, number, number][] {
+  const cached = sentenceCache.get(language);
+  if (cached) return cached;
+  setLanguage(language);
+  const widest = new Map<string, { letters: number; question: [string, number, number] }>();
+  const keep = (key: string, letters: number, question: [string, number, number]) => {
+    if (letters > (widest.get(key)?.letters ?? -1)) widest.set(key, { letters, question });
+  };
+  for (const stage of [9, 10, 11, 12])
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 800; seed++) {
+        const item: VietItem = vietItemForStage(stage, mulberry32(seed), tier, {
+          voice: language === 'vi',
+        });
+        const step = item.steps[0] as VietItem['steps'][number];
+        const question: [string, number, number] = [`viet1-stage${stage}`, seed, tier];
+        if ((SENTENCE_KINDS as readonly string[]).includes(item.kind)) {
+          const labels =
+            step.kind === 'choice'
+              ? step.options.filter((option) => !option.drawing).map((option) => option.label)
+              : step.kind === 'match'
+                ? step.left
+                : [];
+          keep(item.kind, [item.story, ...labels].map(renderVietPrompt).join('').length, question);
+        } else if (item.kind === 'order' && step.kind === 'order') {
+          const cards = step.tiles.map(renderVietPrompt);
+          keep('order-whole', cards.join(' ').length, question);
+          keep('order-card', Math.max(...cards.map((card) => card.length)), question);
+          if (cards.length === 4)
+            keep(
+              'order-uneven',
+              Math.max(...cards.map((c) => c.length)) - Math.min(...cards.map((c) => c.length)),
+              question,
+            );
+        }
+      }
+  setLanguage('vi');
+  const wanted = [
+    ...SENTENCE_KINDS.filter((kind) => language === 'vi' || kind !== 'listen-sentence'),
+    'order-whole',
+    'order-card',
+    'order-uneven',
+  ];
+  expect([...widest.keys()].sort()).toEqual([...wanted].sort());
+  const questions = wanted.map((key) => widest.get(key)?.question as [string, number, number]);
+  sentenceCache.set(language, questions);
+  return questions;
+}
+
+const PHONE_SIZES = SIZES.filter(([width, height]) => !(width > 700 && height > 559));
+for (const [width, height] of SIZES)
+  test(`vietnamese practice box sentences vi ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, 'vi');
+    const faults = await measure(page, width, height, sentenceQuestions('vi'));
+    expect(faults, `vi sentences ${width}x${height}`).toEqual([]);
+  });
+for (const [width, height] of [[1194, 834], ...PHONE_SIZES] as const)
+  test(`vietnamese practice box sentences en ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, 'en');
+    const faults = await measure(page, width, height, sentenceQuestions('en'));
+    expect(faults, `en sentences ${width}x${height}`).toEqual([]);
+  });

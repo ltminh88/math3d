@@ -68,6 +68,7 @@ function commandAloud(item: VietAloudItem): string {
     word: '',
     words: '',
     blank: '',
+    sentence: '',
   };
   if (typeof params.initial === 'string')
     params.initial = INITIAL_ALOUD[params.initial] ?? params.initial;

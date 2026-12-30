@@ -26,6 +26,18 @@ export function vietReadingMs(item: ReasoningItem): number {
   if (viet.word && WORD_IN_LETTERS.has(viet.kind)) count += syllables(viet.word);
   // The first syllable stands in letters beside the blank.
   if (viet.kind === 'fill-last') count += 1;
+  // A sentence the child reads stands in the story.
+  const sentence = item.story.params?.sentence;
+  if (typeof sentence === 'string') count += syllables(sentence);
+  // Fill-word: the sentence stands beside its blank; the blank itself is not read.
+  if (viet.kind === 'fill-word') {
+    const blank = item.story.params?.blank;
+    if (typeof blank === 'string')
+      count += blank
+        .trim()
+        .split(/\s+/)
+        .filter((token) => token !== '' && token !== '___').length;
+  }
   for (const step of playableSteps(item)) {
     if (step.kind === 'choice')
       for (const option of step.options) {

@@ -13,7 +13,7 @@ import {
   plainWrongSentence,
   wrongAnswerFeedback,
 } from '../levels/shared/wrong-answer-feedback';
-import { putWordOnItsOwnLine } from '../levels/viet1/viet1-word-line';
+import { showWordsToRead } from '../levels/viet1/viet1-word-line';
 import { wordsForSkill } from '../practice/words-for-skill';
 import '../styles/dialog-scene.css';
 import '../styles/dialog-scene-market.css';
@@ -168,7 +168,7 @@ export function mountSkillItem(
     signal,
   );
   const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
-  if (vietnamese) putWordOnItsOwnLine(card.element);
+  if (vietnamese) showWordsToRead(card.element);
   if (story) picture.caption(story);
 
   const hint = () => {

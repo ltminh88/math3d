@@ -116,6 +116,36 @@ const TABLE: readonly [string, string, string, string][] = [
     'Nhìn tranh, chọn từ viết đúng.',
     'Look at the picture and choose the word written right.',
   ],
+  [
+    'fill-word',
+    'fillWord',
+    'Nhìn tranh, chọn từ còn thiếu.',
+    'Look at the picture and choose the missing word.',
+  ],
+  [
+    'match-sentence',
+    'matchSentence',
+    'Nối câu với tranh đúng.',
+    'Match each sentence to its picture.',
+  ],
+  [
+    'listen-sentence',
+    'listenSentence',
+    'Nghe câu được đọc, chọn tranh đúng.',
+    'Listen to the sentence and choose the right picture.',
+  ],
+  [
+    'fix-sentence',
+    'fixSentence',
+    'Câu này sai một từ, chọn từ đúng.',
+    'One word in this sentence is wrong. Choose the right one.',
+  ],
+  [
+    'sentence-picture',
+    'sentencePicture',
+    'Đọc câu này, chọn tranh đúng.',
+    'Read this sentence and choose the right picture.',
+  ],
 ];
 
 describe('what the speaker reads', () => {

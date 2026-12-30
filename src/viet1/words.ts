@@ -9,6 +9,10 @@ import { STAGE5_WORDS } from './words-stage5';
 import { STAGE6_WORDS } from './words-stage6';
 import { STAGE7_WORDS } from './words-stage7';
 import { STAGE8_WORDS } from './words-stage8';
+import { STAGE9_WORDS } from './words-stage9';
+import { STAGE10_WORDS } from './words-stage10';
+import { STAGE11_WORDS } from './words-stage11';
+import { STAGE12_WORDS } from './words-stage12';
 import type { VietWord } from './words-types';
 
 export type { VietWord } from './words-types';
@@ -21,6 +25,10 @@ export {
   STAGE6_WORDS,
   STAGE7_WORDS,
   STAGE8_WORDS,
+  STAGE9_WORDS,
+  STAGE10_WORDS,
+  STAGE11_WORDS,
+  STAGE12_WORDS,
 };
 
 export const WORDS_BY_STAGE: Readonly<Record<number, readonly VietWord[]>> = {
@@ -32,6 +40,10 @@ export const WORDS_BY_STAGE: Readonly<Record<number, readonly VietWord[]>> = {
   6: STAGE6_WORDS,
   7: STAGE7_WORDS,
   8: STAGE8_WORDS,
+  9: STAGE9_WORDS,
+  10: STAGE10_WORDS,
+  11: STAGE11_WORDS,
+  12: STAGE12_WORDS,
 };
 
 const UP_TO = new Map<number, VietWord[]>();
