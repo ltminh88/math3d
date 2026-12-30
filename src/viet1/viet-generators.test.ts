@@ -110,7 +110,7 @@ function expectedHints(item: VietItem): [string, string] {
     case 'find-in-sentence':
       return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];
     case 'match-job':
-      return ['Nghĩ xem mỗi người làm việc gì nhé!', 'Việc ấy làm ở đâu nhé!'];
+      return ['Nghĩ xem mỗi người làm việc gì nhé!', 'Nghĩ xem việc ấy làm ở đâu nhé!'];
     case 'proper-name':
       return [
         'Tên người, tên nơi chốn thì viết hoa nhé!',

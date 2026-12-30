@@ -22,7 +22,7 @@ export const vietWords17To20 = {
     hintPassageEvents: 'Đọc từng thẻ, tìm chỗ của nó trong bài nhé!',
     hintPassageEventsFirst: 'Việc nào được kể trước thì xếp trước nhé!',
     hintMatchJob: 'Nghĩ xem mỗi người làm việc gì nhé!',
-    hintMatchJobWhere: 'Việc ấy làm ở đâu nhé!',
+    hintMatchJobWhere: 'Nghĩ xem việc ấy làm ở đâu nhé!',
     hintProperName: 'Tên người, tên nơi chốn thì viết hoa nhé!',
     hintProperNameLetters: 'Xem chữ đầu của từng tiếng trong tên nhé!',
   },
