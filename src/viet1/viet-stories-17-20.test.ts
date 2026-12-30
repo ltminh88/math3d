@@ -128,7 +128,7 @@ const nameRow = (cards: string, asked: string, wrong: [string, string]): ThemeSe
 const NAMES: readonly ThemeSentence[] = [
   nameRow('bé|đi|Hà Nội', 'Hà Nội', ['Hà nội', 'hà Nội']),
   nameRow('mẹ|ở|Đà Nẵng', 'Đà Nẵng', ['Đà nẵng', 'đà Nẵng']),
-  nameRow('bạn|Minh Anh|học|giỏi', 'Minh Anh', ['Minh anh', 'minh Anh']),
+  nameRow('bạn|Lan Anh|học|giỏi', 'Lan Anh', ['Lan anh', 'lan Anh']),
   nameRow('bé|đến|Nha Trang', 'Nha Trang', ['Nha trang', 'nha Trang']),
 ];
 

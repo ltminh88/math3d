@@ -18,6 +18,10 @@ const hint = (key: string): PromptRef => ({ key });
 
 export const rhymesOf9To12 = (): ReadonlySet<string> => rhymesOfStages(9, 12);
 
+/** A syllable with no first sound is the very rhyme asked about, printed and read
+ * out: it is never the answer. */
+const isBareRhyme = (syllable: string): boolean => headOf(syllable.toLowerCase())?.initial === '';
+
 interface Asked {
   readonly sentence: NatureSentence;
   readonly syllable: string;
@@ -35,6 +39,7 @@ function askedOf(sentence: NatureSentence, fresh: ReadonlySet<string>): Asked[] 
   syllables.forEach((syllable, at) => {
     const rhyme = rhymes[at] as string;
     if (!fresh.has(rhyme) || rhymes.filter((one) => one === rhyme).length !== 1) return;
+    if (isBareRhyme(syllable)) return;
     const others = [...new Set(syllables.filter((one) => one !== syllable))].filter(
       (one) => headOf(one.toLowerCase())?.rhyme !== rhyme,
     );
@@ -117,7 +122,7 @@ function passageAskedOf(passage: LongPassage, learned: ReadonlySet<string>): Pas
   const rhymes = syllables.map((one) => headOf(one)?.rhyme ?? '');
   const out: PassageAsked[] = [];
   [...new Set(syllables)].forEach((syllable) => {
-    if (NAMES.has(syllable)) return;
+    if (NAMES.has(syllable) || isBareRhyme(syllable)) return;
     const rhyme = headOf(syllable)?.rhyme ?? '';
     if (!learned.has(rhyme)) return;
     // Exactly one different syllable of the text carries the rhyme.
