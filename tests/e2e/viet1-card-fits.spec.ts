@@ -8,12 +8,14 @@ import { mulberry32 } from '../../src/learning/seeded-rng';
 import { type VietItem, vietItemForStage } from '../../src/viet1/viet-generators';
 import { renderVietPrompt } from '../../src/viet1/viet-strings';
 import { VIET1_WRITTEN_STAGES } from '../../src/viet1/viet1-readiness';
-import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
+import { expect } from './legacy-live-save-fixtures';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
-test.describe.configure({ timeout: SLOW_TEST_MS });
+// Every kind at four window sizes, asked to right: with the long-passage
+// kinds in, a group takes over four minutes on a slow machine.
+test.describe.configure({ timeout: 360_000 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
 });
