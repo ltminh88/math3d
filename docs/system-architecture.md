@@ -91,7 +91,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   (`book-or-own-item.ts`); only a value check always plays the pack's.
   The pack never joins daily practice.
 - **Daily practice**: at most 3 English items per run (for the grade-1 child the whole
-  set but at most 7 items of grade-1 maths, spread among the English ones), only once
+  set but at most 7 items of grade-1 maths and at most 5 of grade-1 Vietnamese
+  (`DAILY_VIET1_MAX`), spread among the English ones), only once
   the island is unlocked; Look items join only when the Look gate is open. Daily items
   are dynamically imported, so the English widgets, speaker and CSS stay out of the
   daily dialog's chunk until the first English item.
@@ -115,10 +116,15 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   know by heart carry a name (`sum: '3+4'`): the device keeps them one by one in `FactStat.sums`
   (`src/learning/asked-sums.ts`, never in a save code), and `next-sum.ts` asks missed ones again,
   then new ones, then the one asked longest ago.
+- **Grade-1 Vietnamese** (`src/viet1/`, `src/levels/viet1/`): 24 stages in six blocks,
+  stages 1–12 open, the rest written on branches and not open yet; one level, `viet1`,
+  entered from the third tab of the grade-1 child's page once a stage is listed in
+  `VIET1_READY_STAGES`. See `docs/vietnamese-grade-1.md`.
 - **Reading aloud** (`src/ui/kit/question-voice.ts`, `question-speaker.ts`): grade-1 questions,
   hints and remarks are read by a voice that lives on the device, never by one that sends the
-  words away. Without a voice for the language of the game there is no loudspeaker button. An
-  iPad lets a page speak only after a tap it was asked to speak in, so the tap that opens a
+  words away; a Vietnamese question reads its command alone, never the word to read
+  (`src/levels/viet1/viet1-aloud.ts`). Without a voice for the language of the game
+  there is no loudspeaker button. An iPad lets a page speak only after a tap it was asked to speak in, so the tap that opens a
   stage or the daily practice asks. Test builds hear only `__testSpeech`.
 - **Pay per answer** (`src/learning/scoring.ts`, `reward-policy.ts`, `replay-pay.ts`):
   first try full, one miss half, two or more nothing; then the child's policy (grade 3:
@@ -160,7 +166,8 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **Store** (`src/store/`): progress has one source of truth, the game store
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
   export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when
-  look-ex has stars, `M3D11` when grade-1 maths has stars); shipped
+  look-ex has stars, `M3D11` when grade-1 maths has stars, `M3D12` when grade-1
+  Vietnamese has stars); shipped
   versions never change format. Four small device-only stores sit beside it in
   `localStorage`, outside save codes, the outbox and Supabase: `math3d.runStarts`
   (`src/learning/run-start-seed.ts`, start count per scope, so a re-entered run deals a
