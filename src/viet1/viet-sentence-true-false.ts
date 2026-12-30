@@ -8,14 +8,8 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import type { ThemeSentence } from './theme-sentence';
 import { makeVietItem, type VietItem } from './viet-item';
 import { pick } from './viet-pick';
-import {
-  buttonSentences,
-  canDealWrongScenes,
-  pickSentence,
-  printedSentence,
-  sentenceText,
-  wrongSentences,
-} from './viet-sentence-pick';
+import { buttonSentences, pickSentence, printedSentence, sentenceText } from './viet-sentence-pick';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const hint = (key: string): PromptRef => ({ key });
 

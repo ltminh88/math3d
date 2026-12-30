@@ -11,14 +11,13 @@ import { makeVietItem, type VietItem } from './viet-item';
 import {
   type AnySentence,
   buttonSentences,
-  canDealWrongScenes,
   pickSentence,
   printedSentence,
   type SceneSentence,
   sentencesReadAlike,
   sentenceText,
-  wrongSentences,
 } from './viet-sentence-pick';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const hint = (key: string): PromptRef => ({ key });
 

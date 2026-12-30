@@ -51,7 +51,10 @@ export function kindsFor13To16(
   }
   if (stage === 14) {
     if (tier === 1)
-      return [...twice(theme(sentencePicture)), ...(voice ? [theme(listenSentence)] : [])];
+      return [
+        ...twice(theme(sentencePicture)),
+        voice ? theme(listenSentence) : theme(pictureSentence),
+      ];
     if (tier === 2) return [...twice(theme(sentenceTrueFalse)), theme(sentencePicture)];
     return [theme(sentenceTrueFalse), theme(pictureSentence), theme(order), theme(fillWord)];
   }
