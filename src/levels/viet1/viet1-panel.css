@@ -42,6 +42,14 @@
   & .kit-order__done {
     min-height: 56px;
   }
+  /* A card to put in order holds a word, not a digit: it stands in the letters of a
+     word button and takes a row of its own before it is squeezed narrower than its word. */
+  & .kit-order__tile:not(.viet1-build-card) {
+    flex: 1 1 76px;
+    padding-inline: 4px;
+    font-size: var(--viet-answer);
+    line-height: 1.2;
+  }
 
   /* The syllable as it grows and Done above three rows of three: first sound, rhyme, tone. */
   & .viet1-build {

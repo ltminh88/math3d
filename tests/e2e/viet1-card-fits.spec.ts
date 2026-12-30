@@ -171,6 +171,8 @@ function measure(page: Page, width: number, height: number, question: Question) 
         const at = `${state}: `;
         if (!exception && panel.scrollHeight > panel.clientHeight + 1)
           faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px`);
+        if (w === 568 && h === 320 && panel.scrollHeight - panel.clientHeight > 40)
+          faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px over 40`);
         const speaker = panel.querySelector('.kit-question-speaker') as HTMLElement | null;
         if (!speaker || speaker.offsetParent === null) faults.push(`${at}no speaker in sight`);
         const least = w > 700 && h > 559 ? 56 : 44;
@@ -198,6 +200,34 @@ function measure(page: Page, width: number, height: number, question: Question) 
           );
           if (middle !== button && !button.contains(middle))
             faults.push(`${at}"${button.textContent}" covered at its middle`);
+        }
+        // Every line of letters stands inside its own button, or inside the card where
+        // it belongs to no button: a word wider than its button is cut for the child.
+        const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const text = node.textContent ?? '';
+          const parent = node.parentElement;
+          if (!/[\p{L}\p{N}]/u.test(text) || !parent) continue;
+          if (parent.closest('.kit-match__pair-no, .kit-sr-only, svg')) continue;
+          if (parent.offsetParent === null && getComputedStyle(parent).position !== 'fixed')
+            continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const button = parent.closest('button');
+          const box = button ? button.getBoundingClientRect() : panelBox;
+          for (const line of range.getClientRects()) {
+            if (!line.width || !line.height) continue;
+            const over = Math.max(
+              box.left - line.left,
+              line.right - box.right,
+              button || !exception ? box.top - line.top : 0,
+              button || !exception ? line.bottom - box.bottom : 0,
+            );
+            if (over > 1)
+              faults.push(
+                `${at}line "${text.trim().slice(0, 40)}" ${Math.round(over)} px outside its ${button ? 'button' : 'card'}`,
+              );
+          }
         }
         const apart = h <= 520 ? 4 : 8;
         for (let i = 0; i < buttons.length; i++)
@@ -244,17 +274,41 @@ function measure(page: Page, width: number, height: number, question: Question) 
           sizeOf(panel.querySelector('.viet1-word-line')),
           sizeOf(panel.querySelector('.kit-step__statement')),
         );
-        const leastWord = w > 700 && h > 559 ? 28 : 22;
-        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__left'))
-          if (sizeOf(card) < leastWord - 0.5) faults.push(`${at}match card ${sizeOf(card)}px`);
-        const leastThing = w > 700 && h > 559 ? 56 : 40;
+        const big = w > 700 && h > 559;
+        const leastWord = big ? 28 : 22;
+        // A sentence stands in smaller letters than a word, its matching cards smaller
+        // still, and no button of such a card in letters larger than the sentence.
+        const sentenceCard = panel.querySelector('[data-sentence]') !== null;
+        const leastSentence = h <= 345 ? 18 : big ? 28 : 20;
+        const leastMatchSentence = h <= 345 ? 18 : big ? 26 : 18;
+        const sentences = [
+          ...panel.querySelectorAll<HTMLElement>('.viet1-word-line, .kit-step__statement'),
+        ].filter((line) => (line.textContent ?? '').trim().split(/\s+/).length > 2);
+        for (const line of sentences)
+          if (sizeOf(line) < leastSentence - 0.5) faults.push(`${at}sentence ${sizeOf(line)}px`);
+        const matchLeft = panel.querySelector<HTMLElement>('.kit-match__left');
+        const sentenceSize = Math.max(
+          0,
+          ...sentences.map(sizeOf),
+          sentenceCard && matchLeft ? sizeOf(matchLeft) : 0,
+        );
+        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__left')) {
+          const least = sentenceCard ? leastMatchSentence : leastWord;
+          if (sizeOf(card) < least - 0.5) faults.push(`${at}match card ${sizeOf(card)}px`);
+        }
+        const leastThing = big ? 56 : 40;
         for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right'))
           if (sizeOf(card) < leastThing - 0.5) faults.push(`${at}match picture ${sizeOf(card)}px`);
-        for (const button of panel.querySelectorAll<HTMLElement>('.kit-choices button')) {
+        const answerButtons = sentenceCard
+          ? '.kit-choices button, .kit-verdict button'
+          : '.kit-choices button';
+        for (const button of panel.querySelectorAll<HTMLElement>(answerButtons)) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);
-          if (size < leastWord - 0.5) faults.push(`${at}word button ${size}px`);
-          if (reading && size > reading + 0.5) faults.push(`${at}word button larger than the word`);
+          const least = sentenceCard ? leastSentence : leastWord;
+          if (size < least - 0.5) faults.push(`${at}word button ${size}px`);
+          const limit = sentenceCard ? sentenceSize : reading;
+          if (limit && size > limit + 0.5) faults.push(`${at}word button larger than the word`);
         }
         return buttons.map((button) => {
           const box = button.getBoundingClientRect();

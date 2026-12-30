@@ -10,6 +10,7 @@ import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
 import './viet1-panel.css';
 import './viet1-panel-phones.css';
 import './viet1-match.css';
+import './viet1-sentence.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
@@ -44,6 +45,12 @@ function start(ctx: LevelContext): LevelSession {
         words.textContent = `${text.slice(0, colon + 1)} `;
         words.append(word);
       }
+      // A sentence takes smaller letters than a word, and two lines where one is too narrow.
+      const lines = card.querySelectorAll(
+        '.viet1-word-line, .kit-step__statement, .kit-match__left',
+      );
+      const isLong = (line: Element) => (line.textContent ?? '').trim().split(/\s+/).length > 2;
+      card.toggleAttribute('data-sentence', [...lines].some(isLong));
     },
   });
 }
