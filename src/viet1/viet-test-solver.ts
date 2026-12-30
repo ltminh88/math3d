@@ -196,7 +196,11 @@ function vowelGroup(rhyme: string): string {
 function check(holds: boolean, what: string): void {
   if (!holds) throw new Error(what);
 }
+const TABLE_WORDS = new Set(wordsUpTo(8).map((entry) => entry.word));
+
 function checkShownClean(text: string, where: string): void {
+  // A whole word of the table may stand even when one syllable reads like a blocked one.
+  if (TABLE_WORDS.has(text)) return;
   for (const syllable of text.split(' ').filter(Boolean))
     check(!blockedByHand(syllable), `${where}: blocked syllable shown: ${syllable}`);
 }
@@ -218,7 +222,9 @@ export type Form =
   | 'match'
   | 'listen-word'
   | 'fill-rhyme'
-  | 'order-word';
+  | 'order-word'
+  | 'fill-last'
+  | 'fix-final';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -241,6 +247,10 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Look at the picture and put the cards into the right sentence.', 'order'],
     ['Nối tiếng với tranh đúng.', 'match'],
     ['Match each word to its picture.', 'match'],
+    ['Nối vần với tranh đúng.', 'match'],
+    ['Match each rhyme to its picture.', 'match'],
+    ['Nhìn tranh, chọn từ viết đúng.', 'fix-final'],
+    ['Look at the picture and choose the word written right.', 'fix-final'],
     ['Nghe từ được đọc, chọn tiếng đúng.', 'listen-word'],
     ['Listen to the word and choose the right syllable.', 'listen-word'],
     ['Nhìn tranh, xếp hai tiếng thành từ đúng.', 'order-word'],
@@ -255,6 +265,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Split this syllable: (.+)$/, 'split'],
     [/^Nhìn tranh, chọn âm đầu còn thiếu: (.+)$/, 'fill-initial'],
     [/^Look at the picture and choose the missing first sound: (.+)$/, 'fill-initial'],
+    [/^Nhìn tranh, chọn tiếng cuối còn thiếu: (.+)$/, 'fill-last'],
+    [/^Look at the picture and choose the missing last syllable: (.+)$/, 'fill-last'],
     [/^Nhìn tranh, chọn vần còn thiếu: (.+)$/, 'fill-rhyme'],
     [/^Look at the picture and choose the missing rhyme: (.+)$/, 'fill-rhyme'],
     [/^Tiếng nào bắt đầu bằng âm (.+)\?$/, 'find-initial'],
@@ -312,7 +324,12 @@ export function solve(
       check(names.size > 0, `${where}: picture ${pictures[0]} names nothing in the table`);
       return names;
     };
-    if (form === 'picture-word' || form === 'picture-word-tone' || form === 'fix-spelling') {
+    if (
+      form === 'picture-word' ||
+      form === 'picture-word-tone' ||
+      form === 'fix-spelling' ||
+      form === 'fix-final'
+    ) {
       const names = onePicture();
       shown.forEach((button, at) => {
         checkShownClean(button.text, where);
@@ -414,6 +431,22 @@ export function solve(
             `${where}: wrong button joins to ${joined}, read like a name of the picture`,
           );
         }
+      });
+    } else if (form === 'fill-last') {
+      const names = onePicture();
+      const blank = asked.split(' ');
+      check(blank.length === 2 && blank[1] === '_', `${where}: blank is not last: ${asked}`);
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        const joined = `${blank[0]} ${button.text}`;
+        matches[at] = names.has(joined);
+        const parts = splitByHand(button.text);
+        if (parts && 'ctp'.includes(parts.rhyme.slice(-1)))
+          check(
+            ['sắc', 'nặng', 'không dấu'].includes(parts.tone),
+            `${where}: button ${button.text} ends in c/t/p with tone ${parts.tone}`,
+          );
+        if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
       });
     } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
       check(asked !== '', `${where}: the story asks about nothing`);
@@ -602,7 +635,8 @@ export function solve(
     check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
     check(new Set(left).size === 3, `${where}: a word stands twice on the left`);
     check(new Set(right).size === 3, `${where}: a picture stands twice on the right`);
-    for (const word of left) checkShownClean(word, where);
+    const rhymeCards = item.story.key === 'matchRhymePicture';
+    if (!rhymeCards) for (const word of left) checkShownClean(word, where);
     // A card lies whole inside a name, syllable by syllable, or holds one.
     const inside = (one: string, other: string): boolean => {
       const part = one.split(' ');
@@ -617,10 +651,14 @@ export function solve(
       );
     };
     const fits = (word: string, names: ReadonlySet<string>): boolean =>
-      [...names].some(
-        (name) =>
-          name === word || soundAlike(name, word) || inside(word, name) || inside(name, word),
-      );
+      [...names].some((name) => {
+        // A rhyme card fits a name whose syllable carries exactly that rhyme and tone.
+        if (rhymeCards) {
+          const parts = name.split(' ').map((syllable) => splitByHand(syllable));
+          return parts.some((part) => part && joinByHand('', part.rhyme, part.tone) === word);
+        }
+        return name === word || soundAlike(name, word) || inside(word, name) || inside(name, word);
+      });
     const nearPair = left.some((word, at) =>
       left.some((other, i) => {
         if (i <= at) return false;
@@ -635,7 +673,7 @@ export function solve(
       const names = namesHere(picture);
       check(names.size > 0, `${where}: picture ${picture} names nothing in the table`);
       check(
-        names.has(word),
+        rhymeCards ? fits(word, names) : names.has(word),
         `${where}: ${word} does not name ${picture} (${[...names].join('/')})`,
       );
       for (const other of left)

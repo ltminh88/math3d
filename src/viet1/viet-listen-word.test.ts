@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import { answerText } from '../ui/kit/step-answer-text';
 import { listenWord } from './viet-listen-word';
-import { solve } from './viet-solver';
 import { renderVietPrompt } from './viet-strings';
+import { solve } from './viet-test-solver';
 import type { VietWord } from './words-types';
 
 const w = (word: string, picture = '', alsoCalled = ''): VietWord => ({

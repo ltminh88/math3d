@@ -255,6 +255,7 @@ tiếng trẻ sáu tuổi nói hoặc nghe hằng ngày và đứng một mình 
 | 7 | nhịp | gõ nhịp đều |  |  |
 | 7 | giúp | giúp bạn học |  |  |
 | 7 | chụp | chụp ảnh đẹp |  |  |
+| 7 | tê giác | tê giác to lớn | 🦏 |  |
 | 8 | bánh mì | bánh mì giòn | 🍞 | bánh, mì |
 | 8 | bánh quy | bánh quy giòn | 🍪 | bánh |
 | 8 | bánh kem | bánh kem ngọt | 🍰 | bánh, kem |

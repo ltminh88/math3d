@@ -6,15 +6,35 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
+import { STAGE_SOUNDS } from './stage-sounds';
 import { makeVietItem, type VietItem } from './viet-item';
-import { pick, shuffled } from './viet-pick';
+import { headOf, pickMostlyFresh, shuffled, soundAlike } from './viet-pick';
 import type { VietWord } from './words-types';
 
 const hint = (key: string): PromptRef => ({ key });
 
 /** A picture drawn with two drawings side by side, not one drawing. */
 const twoPictures = (picture: string): boolean =>
-  !picture.includes('\u200d') && [...picture].filter((letter) => letter !== '\ufe0f').length > 1;
+  !picture.startsWith('svg:') &&
+  !picture.includes('\u200d') &&
+  [...picture].filter((letter) => letter !== '\ufe0f').length > 1;
+
+const SPARES = new WeakMap<readonly VietWord[], WeakMap<VietWord, string[]>>();
+
+/** The spare cards for one word, kept per word like wrongCached in viet-fill-last. */
+function sparesCached(table: readonly VietWord[], target: VietWord): string[] {
+  let byWord = SPARES.get(table);
+  if (!byWord) {
+    byWord = new WeakMap();
+    SPARES.set(table, byWord);
+  }
+  let spares = byWord.get(target);
+  if (!spares) {
+    spares = sparesOf(table, target);
+    byWord.set(target, spares);
+  }
+  return spares;
+}
 
 function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
   const [first, second] = target.word.split(' ') as [string, string];
@@ -24,6 +44,8 @@ function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
     (spare) =>
       spare !== first &&
       spare !== second &&
+      !soundAlike(spare, first) &&
+      !soundAlike(spare, second) &&
       !isBlockedSyllable(spare) &&
       !names.has(`${spare} ${second}`) &&
       !names.has(`${first} ${spare}`) &&
@@ -31,6 +53,8 @@ function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
       !names.has(`${second} ${spare}`),
   );
 }
+
+const TARGETS = new WeakMap<readonly VietWord[], Map<number, VietWord[]>>();
 
 export function orderWord(
   rng: Rng,
@@ -44,16 +68,34 @@ export function orderWord(
       .filter((entry) => entry.picture)
       .flatMap((entry) => [entry.word, ...(entry.alsoCalled ?? [])]),
   );
-  const targets = table.filter((entry) => {
-    if (!entry.picture || twoPictures(entry.picture)) return false;
-    const parts = entry.word.split(' ');
-    if (parts.length !== 2) return false;
-    if (picturedNames.has(`${parts[1]} ${parts[0]}`)) return false;
-    return sparesOf(table, entry).length >= spareCount;
-  });
-  const target = pick(rng, targets);
+  let bySpares = TARGETS.get(table);
+  if (!bySpares) {
+    bySpares = new Map();
+    TARGETS.set(table, bySpares);
+  }
+  let targets = bySpares.get(spareCount);
+  if (!targets) {
+    targets = table.filter((entry) => {
+      if (!entry.picture || twoPictures(entry.picture)) return false;
+      const parts = entry.word.split(' ');
+      if (parts.length !== 2) return false;
+      // A card stands alone, so neither half may read like a blocked syllable.
+      if (parts.some((part) => isBlockedSyllable(part))) return false;
+      if (picturedNames.has(`${parts[1]} ${parts[0]}`)) return false;
+      return sparesCached(table, entry).length >= spareCount;
+    });
+    bySpares.set(spareCount, targets);
+  }
+  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+  const target = pickMostlyFresh(
+    rng,
+    targets,
+    targets.filter((entry) =>
+      entry.word.split(' ').some((part) => freshRhymes.has(headOf(part)?.rhyme ?? '')),
+    ),
+  );
   const halves = target.word.split(' ');
-  const spares = shuffled(rng, sparesOf(table, target)).slice(0, spareCount);
+  const spares = shuffled(rng, sparesCached(table, target)).slice(0, spareCount);
   let tiles = shuffled(
     rng,
     [...halves, ...spares].map((card, at) => ({ card, at })),

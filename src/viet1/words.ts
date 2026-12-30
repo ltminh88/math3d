@@ -34,9 +34,9 @@ export const WORDS_BY_STAGE: Readonly<Record<number, readonly VietWord[]>> = {
   8: STAGE8_WORDS,
 };
 
-/** Every word learned by the end of a stage, in stage order. */
 const UP_TO = new Map<number, VietWord[]>();
 
+/** Every word learned by the end of a stage, in stage order. */
 export function wordsUpTo(stage: number): VietWord[] {
   let words = UP_TO.get(stage);
   if (!words) {

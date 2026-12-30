@@ -112,7 +112,11 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
 
 export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = pictured(wordsUpTo(stage));
-  const target = pickTarget(rng, pool, pool, 1);
+  const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+  const target =
+    stage >= 5 && fresh.length && rng() < 0.8
+      ? pickTarget(rng, fresh, pool, 1)
+      : pickTarget(rng, pool, pool, 1);
   const right = rng() < 0.5;
   const shown = right ? target : (wrongWords(rng, target, pool, 1)[0] as VietWord);
   return makeVietItem(

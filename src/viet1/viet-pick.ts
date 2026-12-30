@@ -6,6 +6,7 @@
 import type { Rng } from '../learning/seeded-rng';
 import { sameSoundGroup } from './same-sound';
 import { splitSyllable } from './syllable';
+import { rhymesReadAlike } from './viet-rhyme-groups';
 import type { VietWord } from './words-types';
 
 export const pick = <T>(rng: Rng, values: readonly T[]): T =>
@@ -52,8 +53,8 @@ export function soundAlike(a: string, b: string): boolean {
   return (
     left.length === right.length &&
     left.every((syllable, at) => {
-      const one = splitSyllable(syllable);
-      const two = splitSyllable(right[at] as string);
+      const one = headOf(syllable);
+      const two = headOf(right[at] as string);
       if (!one || !two) return false;
       const initial =
         one.initial === two.initial ||
@@ -117,6 +118,15 @@ function besideUncached(target: VietWord, other: VietWord): boolean {
   const targetNames = [target.word, ...(target.alsoCalled ?? [])];
   const otherNames = [other.word, ...(other.alsoCalled ?? [])];
   if (targetNames.some((name) => otherNames.some((otherName) => soundAlike(name, otherName))))
+    return false;
+  // Rhymes read the same in one region never stand beside each other either.
+  const rhymesOf = (names: string[]): string[] =>
+    names.flatMap((name) => name.split(' ').map((syllable) => headOf(syllable)?.rhyme ?? ''));
+  if (
+    rhymesOf(targetNames).some((rhyme) =>
+      rhymesOf(otherNames).some((otherRhyme) => rhymesReadAlike(rhyme, otherRhyme)),
+    )
+  )
     return false;
   if (
     targetNames.some((name) =>
