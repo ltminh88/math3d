@@ -51,25 +51,42 @@ function recentOf(
   return tried > 0 ? { tried, correct } : undefined;
 }
 
-export function grade1MathsProgress({
-  stageStars,
-  factStats,
-  readyStages,
-}: Grade1MathsProgressInput): Grade1MathsProgressRow[] {
+/** One block of a subject, as the rows below read it. */
+export interface ProgressBlock {
+  readonly block: number;
+  readonly stages: readonly number[];
+  readonly skills: readonly string[];
+}
+
+/** The rows of one subject: a block the child has not met stays out altogether. */
+export function progressRows(
+  blocks: readonly ProgressBlock[],
+  { stageStars, factStats, readyStages }: Grade1MathsProgressInput,
+): Grade1MathsProgressRow[] {
   const ready = new Set(readyStages);
   const rows: Grade1MathsProgressRow[] = [];
-  for (const { block, from, to } of GRADE1_BLOCKS) {
-    const stages = GRADE1_STAGES.filter(({ stage }) => stage >= from && stage <= to);
-    const skills = stages.flatMap(({ skills: ids }) => ids);
+  for (const { block, stages, skills } of blocks) {
     const met =
-      stages.some(({ stage }) => (stageStars[stage - 1] ?? 0) > 0) ||
+      stages.some((stage) => (stageStars[stage - 1] ?? 0) > 0) ||
       skills.some((id) => (factStats[`sk:${id}`]?.attempts ?? 0) > 0);
     if (!met) continue;
     const passed = stages.filter(
-      ({ stage }) => ready.has(stage) && (stageStars[stage - 1] ?? 0) >= 1,
+      (stage) => ready.has(stage) && (stageStars[stage - 1] ?? 0) >= 1,
     ).length;
     const recent = recentOf(skills, factStats);
-    rows.push({ block, passed, stages: to - from + 1, ...(recent ? { recent } : {}) });
+    rows.push({ block, passed, stages: stages.length, ...(recent ? { recent } : {}) });
   }
   return rows;
+}
+
+export function grade1MathsProgress(input: Grade1MathsProgressInput): Grade1MathsProgressRow[] {
+  const blocks = GRADE1_BLOCKS.map(({ block, from, to }) => {
+    const stages = GRADE1_STAGES.filter(({ stage }) => stage >= from && stage <= to);
+    return {
+      block,
+      stages: stages.map(({ stage }) => stage),
+      skills: stages.flatMap(({ skills: ids }) => ids),
+    };
+  });
+  return progressRows(blocks, input);
 }

@@ -56,6 +56,13 @@ async function measure(page: Page, subject: string) {
       sideways: home.scrollWidth - home.clientWidth,
       columns: new Set(blocks.map((b) => Math.round(b.left))).size,
       note: home.querySelector('.english-home-locked-note')?.textContent ?? '',
+      heading: (() => {
+        const title = home.querySelector('.english-home-title');
+        return {
+          display: title ? getComputedStyle(title).display : '',
+          text: title?.textContent ?? '',
+        };
+      })(),
       tabs: tabs.map((tab) => ({
         subject: tab.subject,
         height: tab.box.height,
@@ -110,6 +117,20 @@ for (const lang of ['vi', 'en'] as const) {
         const words =
           lang === 'vi' ? ['tiếng Anh', 'Toán', 'Tiếng Việt'] : ['English', 'maths', 'Vietnamese'];
         if (!words.every((word) => m.note.includes(word))) failures.push(`${at}: note "${m.note}"`);
+        // A phone held sideways shrinks the heading to a pixel for the screen reader
+        // instead of hiding it: it still stands, naming the subject that is open.
+        if ((w === 740 && h === 360) || (w === 844 && h === 390)) {
+          const titles =
+            lang === 'vi'
+              ? { english: 'Tiếng Anh lớp 1', maths: 'Toán lớp 1', vietnamese: 'Tiếng Việt lớp 1' }
+              : {
+                  english: 'English Grade 1',
+                  maths: 'Grade 1 Maths',
+                  vietnamese: 'Grade 1 Vietnamese',
+                };
+          if (m.heading.display === 'none' || m.heading.text !== titles[subject])
+            failures.push(`${at}: heading ${m.heading.display} "${m.heading.text}"`);
+        }
       }
     }
     expect(failures, failures.join('\n')).toEqual([]);

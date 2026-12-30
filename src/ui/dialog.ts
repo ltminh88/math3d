@@ -18,10 +18,14 @@ export function openDialog(title: string, bodyHtml: string, kind: DialogKind): v
   const world = getWorld();
   world.paused = true;
   world.clearInput();
+  const previousKind = gameState.dialogKind;
   gameState.dialogKind = kind;
-  byId('dialog-content').innerHTML = translateLongText(
-    `<h2 id="dialog-title">${title}</h2>${bodyHtml}`,
-  );
+  const content = byId('dialog-content');
+  content.innerHTML = translateLongText(`<h2 id="dialog-title">${title}</h2>${bodyHtml}`);
+  // A dialog opened from another starts at its top, title and all, however far the one
+  // before was scrolled; the same dialog drawn again keeps its place, so the settings
+  // do not jump when a switch redraws them.
+  if (kind !== previousKind) content.scrollTop = 0;
   const dialog = byId<HTMLDialogElement>('dialog');
   if (!dialog.open) {
     dialog.showModal();
@@ -32,7 +36,7 @@ export function openDialog(title: string, bodyHtml: string, kind: DialogKind): v
     // control) so keyboard / screen-reader users land inside the dialog without
     // focusing the close button — a focused button would swallow number keys
     // meant for the number pad and turn Enter into "close".
-    byId('dialog-content').focus({ preventScroll: true });
+    content.focus({ preventScroll: true });
   }
 }
 

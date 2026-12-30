@@ -1,5 +1,40 @@
 # Project changelog
 
+## 2026-12-30 — English mode writes numbers and division the English way
+
+- Grade-3 questions about reading and writing numbers use English number words, up to 100,000.
+- Division is written ÷ in every English question, hint and picture. Vietnamese keeps the colon.
+- "Correct answers" in Settings counts first tries only: the last ten questions of each skill.
+
+## 2026-12-30 — Two more kinds of questions for grade 1
+
+- Stage 11 also asks for sums with two signs, such as 8 − 4 + 5: the answer, a missing number, or
+  the right sign between the sum and a number.
+- Stage 4 also asks for the greatest or the least of three or four numbers, or of four sums.
+- Both kinds are in the practice test. The number of stages and stars is unchanged.
+- Four written answers stand two by two on phones held upright and in shared iPad windows, so the
+  card no longer scrolls there.
+
+## 2026-12-30 — Groundwork for grade-1 Vietnamese, not open yet
+
+- The level, its card and the questions of stages 1–4 (sounds and tones) are in the game but closed:
+  a child sees no change until a stage opens.
+- Joining a first sound, a rhyme and a tone into a syllable is a new way to answer, by three rows of
+  cards.
+
+## 2026-12-29 — A practice test for the end of term 1
+
+- Both children can take a practice test: ten questions, one point each, and a point only when the
+  whole question is right at the first try. There is no hint button. A question missed can be tried
+  again for no point; after three misses its answer is shown and the test goes on.
+- Grade 3 finds it on top of the lesson list (lessons 1 to 44), grade 1 under the maths stages
+  (numbers to 10, adding and subtracting to 10, shapes and places).
+- The last page shows the score, the ten areas, and at most three buttons that open the lesson or the
+  stage of a question missed. No coins and no XP; the answers count in the statistics as usual. The
+  next test deals no question of the one before.
+- Questions about "how many times as many" stay within the times tables.
+- Column sums in the garden no longer scroll in English on phones with a notch held sideways.
+
 ## 2026-12-29 — Signs over the world keep apart
 
 - Where two signs over the village would cover each other, one steps up or down to the nearest clear

@@ -7,6 +7,7 @@ import { anyVietStageReady } from '../../viet1/viet1-readiness';
 import { mathAllowed } from '../learner-landing';
 import { th } from './english-home-strings';
 import './home-subject-tabs.css';
+import './home-three-subjects.css';
 
 export type HomeSubject = 'english' | 'maths' | 'vietnamese';
 

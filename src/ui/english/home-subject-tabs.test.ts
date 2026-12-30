@@ -50,8 +50,8 @@ describe('the tabs of the two subjects', () => {
 
   it('shows both subjects and says which one is open', () => {
     render('english');
-    expect(tabs().map((tab) => tab.textContent)).toEqual(['Tiếng Anh', 'Toán']);
-    expect(pressed()).toEqual(['true', 'false']);
+    expect(tabs().map((tab) => tab.textContent)).toEqual(['Tiếng Anh', 'Toán', 'Tiếng Việt']);
+    expect(pressed()).toEqual(['true', 'false', 'false']);
     expect(page.dataset.subject).toBe('english');
     const group = tabs()[0]?.parent;
     expect(group?.getAttribute('role')).toBe('group');
@@ -64,7 +64,7 @@ describe('the tabs of the two subjects', () => {
     render('maths');
     expect(tabs()).toEqual(before);
     expect(tabs()[1]).toBe(before[1]);
-    expect(pressed()).toEqual(['false', 'true']);
+    expect(pressed()).toEqual(['false', 'true', 'false']);
     expect(page.dataset.subject).toBe('maths');
   });
 

@@ -6,7 +6,7 @@
 `src/grade1/grade1-stages.ts` · `src/grade1/grade1-readiness.ts`
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Cần phase 1 và khối 5 hình/vị trí (chặng 22–25) đã gộp vào
+Ưu tiên cao. Trạng thái: done. Cần phase 1 và khối 5 hình/vị trí (chặng 22–25) đã gộp vào
 `main`. Đưa đề lớp 1 vào trang Toán, dưới các khối chặng; nút ôn lại mở chặng của đúng kỹ năng sai (chặng khoá thì lùi trong cùng khối).
 
 ## Key Insights

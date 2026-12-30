@@ -1,16 +1,17 @@
 ---
 title: "Thi thử cuối học kì 1 cho hai bé (Term 1 practice test)"
 description: "Mỗi bé một đề 10 câu, 1 điểm cho câu đúng ngay lần đầu, làm lại không điểm, không gợi ý. Lớp 3 phủ bài 1–44, lớp 1 phủ số, cộng trừ trong 10, hình và vị trí. Dùng lại hộp luyện tập, không xu, không XP, làm bao nhiêu lần cũng được."
-status: pending
+status: done
 priority: P1
 effort: "3 PR"
 branch: muse-88/plan-practice-test-term-1
 tags: [math, grade1, grade3, practice-test]
 created: 2026-12-29
-updated: "2026-12-29T02:00:00+07:00"
+updated: "2026-12-30T04:16:37.809Z"
+closedAt: "2026-12-30T04:16:37.809Z"
 ---
 # Thi thử cuối học kì 1 cho hai bé (Term 1 practice test)
-Chưa viết dòng code nào; bảng ô, mã kỹ năng thật và hai đề mẫu đầy đủ ở [slots-and-sample-tests.md](slots-and-sample-tests.md).
+Đã xong và lên trang thật ngày 29/12 (#487); bảng ô, mã kỹ năng thật và hai đề mẫu đầy đủ ở [slots-and-sample-tests.md](slots-and-sample-tests.md).
 ## Bé sẽ thấy gì
 - **Lớp 3:** trên cùng hộp chọn bài ("Ôn theo bài"), trên nút "Học tiếp", có thẻ **"Thi thử cuối
   học kì 1"** (tiếng Anh: **"Term 1 practice test"**) kèm dòng nhỏ "10 câu · đúng ngay lần đầu
@@ -47,9 +48,9 @@ Chưa viết dòng code nào; bảng ô, mã kỹ năng thật và hai đề m�
 ## Phases
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Chế độ kiểm tra trong hộp luyện tập](phase-01-core-test-mode.md): bậc cố định theo ô, tắt gợi ý, tắt xu/XP và luật chơi lại, màn kết quả dùng chung | pending |
-| 02 | [Lớp 3: bảng ô bài 1–44, nút trên hộp chọn bài, nút ôn lại mở bài](phase-02-grade3-slots-entry-result.md); cần: 1 | pending |
-| 03 | [Lớp 1: bảng ô số/cộng trừ 10/hình/vị trí, nút dưới các khối, nút ôn lại mở chặng](phase-03-grade1-slots-entry-result.md); cần: 1 và khối 5 (chặng 22–25) đã gộp | pending |
+| 01 | [Chế độ kiểm tra trong hộp luyện tập](phase-01-core-test-mode.md): bậc cố định theo ô, tắt gợi ý, tắt xu/XP và luật chơi lại, màn kết quả dùng chung | done |
+| 02 | [Lớp 3: bảng ô bài 1–44, nút trên hộp chọn bài, nút ôn lại mở bài](phase-02-grade3-slots-entry-result.md); cần: 1 | done |
+| 03 | [Lớp 1: bảng ô số/cộng trừ 10/hình/vị trí, nút dưới các khối, nút ôn lại mở chặng](phase-03-grade1-slots-entry-result.md); cần: 1 và khối 5 (chặng 22–25) đã gộp | done |
 
 Ba PR, file không trùng nhau: PR 1 gộp trước, PR 2 và PR 3 làm song song trên nền PR 1.
 
