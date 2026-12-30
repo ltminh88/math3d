@@ -48,8 +48,10 @@ for (const lang of ['vi', 'en'] as const) {
     const titles = page.locator('.english-home-block-title');
     for (const [at, title] of WORDS[lang].blocks.entries())
       await expect(titles.nth(at)).toHaveText(title);
-    await expect(card(page, 9)).toBeEnabled();
-    for (const stage of [10, 11, 12, 13, 17, 21, 24])
+    // The first stage of every open block can be entered; the rest wait for
+    // the stage before them.
+    for (const stage of [1, 5, 9, 13, 17, 21]) await expect(card(page, stage)).toBeEnabled();
+    for (const stage of [2, 6, 10, 11, 12, 14, 18, 22, 24])
       await expect(card(page, stage)).toBeDisabled();
 
     // A star on stage 9 opens stage 10; stage 11 still waits.

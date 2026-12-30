@@ -1,6 +1,6 @@
-// Which Vietnamese stages may reach a child. All six blocks are open on this trial
-// branch, so the whole year can be played through before it reaches main. Test builds may
-// still force the written stages through `globalThis.__VIET1_READY__ = true`, like grade-1 maths.
+// Which Vietnamese stages may reach a child. Every block is open, so the whole year
+// can be played through. Test builds may still force the written stages through
+// `globalThis.__VIET1_READY__ = true`, like grade-1 maths.
 
 /** Stages written so far. */
 export const VIET1_WRITTEN_STAGES: readonly number[] = [
