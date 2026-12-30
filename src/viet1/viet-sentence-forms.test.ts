@@ -8,6 +8,7 @@ import { fillWord } from './viet-fill-word';
 import { fixSentence } from './viet-fix-sentence';
 import { listenSentence } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
+import { sentencePicture } from './viet-sentence-picture';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
 
@@ -89,6 +90,18 @@ describe('sentence forms of stages 9–12', () => {
         expect(item.kind).toBe('fix-sentence');
         expect(solve(item, [], HAND_SENTENCES)).toBe('fix-sentence');
         expect(item.scene?.kind).toBe('g1-word-picture');
+      }
+    }
+    setLanguage('vi');
+  });
+
+  it('sentence-picture: read the sentence, choose its picture pair', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (let seed = 0; seed < 200; seed++) {
+        const item = sentencePicture(mulberry32(seed), 12, 1, HAND_SENTENCES);
+        expect(item.kind).toBe('sentence-picture');
+        expect(solve(item, [], HAND_SENTENCES)).toBe('sentence-picture');
       }
     }
     setLanguage('vi');

@@ -257,7 +257,8 @@ export type Form =
   | 'fill-word'
   | 'match-sentence'
   | 'listen-sentence'
-  | 'fix-sentence';
+  | 'fix-sentence'
+  | 'sentence-picture';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -310,6 +311,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
     [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
     [/^Which syllable has the rhyme (.+)\?$/, 'find-rhyme'],
+    [/^Đọc câu này, chọn tranh đúng: (.+)$/, 'sentence-picture'],
+    [/^Read this sentence and choose the right picture: (.+)$/, 'sentence-picture'],
     [/^Câu này sai một từ, chọn từ đúng: (.+)$/, 'fix-sentence'],
     [/^One word in this sentence is wrong\. Choose the right one: (.+)$/, 'fix-sentence'],
     [/^Nhìn tranh, chọn từ còn thiếu: (.+)$/, 'fill-word'],
@@ -497,6 +500,24 @@ export function solve(
           );
         if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
       });
+    } else if (form === 'sentence-picture') {
+      checkShownClean(asked, where);
+      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === asked);
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${asked}”`);
+      const sentence = fitting[0] as SolverSentence;
+      const pairOf = (pair: string): string[] => [...pair].filter((letter) => letter !== '\ufe0f');
+      let sharing = false;
+      shown.forEach((button, at) => {
+        check(button.picture !== '', `${where}: button ${at} shows no picture pair`);
+        matches[at] = button.picture === sentence.pictures.join('');
+        if (matches[at]) return;
+        const shared = pairOf(button.picture).filter((picture) =>
+          sentence.pictures.includes(picture),
+        ).length;
+        check(shared < 2, `${where}: wrong pair ${button.picture} holds both right pictures`);
+        if (shared === 1) sharing = true;
+      });
+      check(sharing, `${where}: no wrong pair shares exactly one picture`);
     } else if (form === 'fix-sentence') {
       check(pictures.length === 2, `${where}: expected two pictures`);
       const fitting = sentences.filter(

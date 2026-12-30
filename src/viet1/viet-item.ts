@@ -29,7 +29,8 @@ export type VietKind =
   | 'fill-word'
   | 'match-sentence'
   | 'listen-sentence'
-  | 'fix-sentence';
+  | 'fix-sentence'
+  | 'sentence-picture';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;
