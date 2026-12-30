@@ -175,7 +175,11 @@ describe('theme sentence forms of stages 13–14', () => {
       'sentence-picture',
       'listen-sentence',
     ]);
-    expect(kindsOf(14, 1, false)).toEqual(['sentence-picture', 'sentence-picture']);
+    expect(kindsOf(14, 1, false)).toEqual([
+      'sentence-picture',
+      'sentence-picture',
+      'picture-sentence',
+    ]);
     expect(kindsOf(14, 2, true)).toEqual([
       'sentence-true-false',
       'sentence-true-false',

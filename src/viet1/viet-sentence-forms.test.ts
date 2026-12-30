@@ -11,10 +11,11 @@ import { fixSentence } from './viet-fix-sentence';
 import { kindsFor9To12 } from './viet-kinds-9-12';
 import { listenSentence, pairOption } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
-import { canDealWrongScenes, singleEmoji, wrongSentences } from './viet-sentence-pick';
+import { singleEmoji } from './viet-sentence-pick';
 import { sentencePicture } from './viet-sentence-picture';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const s = (
   cards: string,
