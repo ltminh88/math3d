@@ -94,6 +94,7 @@ for (const lang of ['vi', 'en'] as const) {
           document.querySelector<HTMLElement>(`.home-subject-tab[data-subject="${open}"]`)?.click();
         }, subject);
         await page.waitForTimeout(60);
+        await expect(page.locator('#english-home')).toHaveAttribute('data-subject', subject);
         const m = await measure(page, subject);
         const at = `${lang} ${w}x${h} ${subject}`;
         if (ipad && m.scroll > 1) failures.push(`${at}: scroll ${m.scroll}`);
