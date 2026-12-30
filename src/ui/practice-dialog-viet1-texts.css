@@ -135,12 +135,29 @@
   #dialog-content#dialog-content:has(> .daily-steps--viet1) {
     --v1-text: 18px;
     --v1-match-text: 18px;
+    --v1-event: 13px;
   }
   #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-text]):not(
       :has(.daily-scene > .dialog-scene)
     )
     .kit-step-card:has(.viet1-word-line) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1):has([data-kind="passage-events"]):not(
+      :has(.daily-scene > .dialog-scene)
+    )
+    .kit-step-card:has(.viet1-word-line) {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1)
+    [data-kind="passage-events"]
+    :is(.kit-order__slots, .kit-order__bank) {
+    gap: 6px;
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet1)
+    [data-kind="passage-events"]
+    .kit-order__tile {
+    padding-inline: 2px;
   }
 }
 
