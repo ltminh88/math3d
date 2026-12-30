@@ -143,7 +143,10 @@
     & :is(.kit-match__left, .kit-match__right) {
       height: 44px;
       padding-block: 2px;
-      padding-inline: 4px;
+      padding-inline: 2px;
+    }
+    & .kit-match__columns {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
     }
   }
 }

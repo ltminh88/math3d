@@ -62,14 +62,19 @@
   }
 }
 
-@media (max-width: 700px) and (min-height: 621px) and (max-height: 700px) and (
-    max-aspect-ratio: 21 / 20
-  ) {
+@media (max-width: 700px) and (max-height: 700px) and (max-aspect-ratio: 21 / 20) {
   .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-events"]
+    ) {
+    grid-template-rows: min-content min-content minmax(0, auto) auto auto 44px min-content;
+
     & .kit-order__tile:not(.viet1-build-card) {
       padding-block: 3px;
       line-height: 1.1;
+    }
+    & > .numberfort-hint {
+      padding-block: 0;
     }
   }
 }

@@ -30,6 +30,13 @@
     & .kit-choices {
       gap: 4px;
     }
+    & :is(.kit-choices, .kit-verdict) button {
+      padding-block: 2px;
+      line-height: 1.15;
+    }
+    & .kit-step__prompt {
+      line-height: 1.15;
+    }
   }
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
@@ -116,7 +123,7 @@
           [data-kind="passage-picture"]
         ):not([data-kind="passage-events"])
     ) {
-    grid-template-columns: minmax(0, 3.6fr) 88px minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 3fr) 88px minmax(0, 1.1fr);
     grid-template-rows: 28px auto minmax(56px, auto) minmax(76px, auto);
     row-gap: 2px;
     padding-block: 4px 6px;
@@ -140,10 +147,10 @@
       "story story story" auto
       "answers answers answers" min-content
       "ask said said" minmax(56px, auto)
-      "hint hint hint" minmax(56px, auto)
+      "hint hint hint" minmax(50px, auto)
       "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 2px;
-    padding-block: 4px 6px;
+    row-gap: 1px;
+    padding-block: 2px 4px;
 
     & .kit-step-card__story {
       line-height: 1.2;
