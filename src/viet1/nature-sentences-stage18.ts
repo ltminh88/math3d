@@ -1,0 +1,82 @@
+// The nature sentences of stage 18, written for this game: five to eight
+// syllables, a scene or a seen picture where one fits, and two wrong words
+// near the right word in spelling. Counting and colour sentences carry
+// `seen` instead of a scene pair.
+import type { NatureSentence } from './nature-sentence';
+
+const t = (
+  cards: string,
+  first: string,
+  second: string,
+  seenRight: string,
+  seenWrong: string,
+  asked: string,
+  wrong: string,
+): NatureSentence => ({
+  cards: cards.split('|'),
+  ...(first ? { pictures: [first, second] as const } : {}),
+  ...(seenRight
+    ? { seen: { right: seenRight, wrong: seenWrong.split(',') as [string, string] } }
+    : {}),
+  asked,
+  wrong: wrong.split(',') as [string, string],
+});
+
+export const STAGE18_SENTENCES: readonly NatureSentence[] = [
+  t('ba|con vịt|bơi|dưới ao', '', '', '🦆🦆🦆', '🦆🦆,🦆', 'ba', 'hai,một'),
+  t('hai|gà con|đi|theo mẹ|buổi chiều', '', '', '🐤🐤', '🐤,🐤🐤🐤', 'hai', 'ba,một'),
+  t('một|con bọ rùa|đậu|trên chiếc lá', '', '', '🐞', '🐞🐞,🐞🐞🐞', 'một', 'hai,ba'),
+  t('ba|bông hoa|nở|ngoài vườn', '', '', '🌸🌸🌸', '🌸🌸,🌸', 'ba', 'hai,một'),
+  t('hai|quả táo|chín|trên cây|ngoài vườn', '', '', '🍎🍎', '🍎,🍎🍎🍎', 'hai', 'ba,một'),
+  t('ba|chiếc lá|rơi|xuống sân', '', '', '🍃🍃🍃', '🍃🍃,🍃', 'ba', 'hai,một'),
+  t('hai|con chim|đậu|trên cành|buổi chiều', '', '', '🐦🐦', '🐦,🐦🐦🐦', 'hai', 'ba,một'),
+  t('ba|con cá|bơi|dưới nước', '', '', '🐟🐟🐟', '🐟🐟,🐟', 'ba', 'hai,một'),
+  t('một|con ong|bay|trên hoa|buổi chiều', '', '', '🐝', '🐝🐝,🐝🐝🐝', 'một', 'hai,ba'),
+  t('hai|con bướm|bay|trên hoa', '', '', '🦋🦋', '🦋,🦋🦋🦋', 'hai', 'ba,một'),
+  t('ba|con ếch|ngồi|bên ao|buổi chiều', '', '', '🐸🐸🐸', '🐸🐸,🐸', 'ba', 'hai,một'),
+  t('hai|con thỏ|ăn cỏ|ngoài vườn', '', '', '🐰🐰', '🐰,🐰🐰🐰', 'hai', 'ba,một'),
+  t('lá|ngoài vườn|màu|xanh', '', '', '🍃', '🍁,🍂', 'xanh', 'đỏ,vàng'),
+  t('quả táo|chín|màu|đỏ|ngoài vườn', '', '', '🍎', '🍏,🍋', 'đỏ', 'xanh,vàng'),
+  t('quả chuối|chín|màu|vàng', '', '', '🍌', '🍏,🍎', 'vàng', 'xanh,đỏ'),
+  t('bông hoa|nở|màu|hồng', '', '', '🌸', '🌻,🌹', 'hồng', 'vàng,đỏ'),
+  t('con chim|nhỏ|màu|xanh|buổi chiều', '', '', '🐦', '🦩,🦢', 'xanh', 'hồng,trắng'),
+  t('con cá|nhỏ|màu|vàng|dưới nước', '', '', '🐠', '🐟,🦈', 'vàng', 'xanh,xám'),
+  t('lá khô|trên sân|màu|vàng', '', '', '🍂', '🍃,🍁', 'vàng', 'xanh,đỏ'),
+  t('quả cam|chín|màu|cam', '', '', '🍊', '🍏,🍋', 'cam', 'xanh,vàng'),
+  t('bé|tưới|hoa|ngoài vườn', '👶', '🌸', '', '', 'hoa', 'loa,khoá'),
+  t('bạn|ngắm|biển|buổi chiều', 'svg:friend', '🌊', '', '', 'biển', 'tiền,kiến'),
+  t('hai bạn|trồng|cây|ngoài sân|buổi chiều', 'svg:friend', '🌳', '', '', 'cây', 'mây,dây'),
+  t('bé|nhặt|lá khô|dưới cây|buổi chiều', '👶', '🍂', '', '', 'lá khô', 'lá xanh,lá đỏ'),
+  t('bạn|cho|gà con|ăn thóc', 'svg:friend', '🐤', '', '', 'gà con', 'gà mái,vịt con'),
+  t('bé|xem|ong|bay trên hoa', '👶', '🐝', '', '', 'ong', 'bọ,kiến'),
+  t('cô|chỉ|bọ rùa|trên lá|buổi chiều', '👩‍🏫', '🐞', '', '', 'bọ rùa', 'cáo nhỏ,kiến đen'),
+  t('bé|nghe|chim|hót trên cành', '👶', '🐦', '', '', 'nghe', 'xe,tre'),
+  t('bạn|thả|diều|ngoài bãi cỏ', 'svg:friend', '🪁', '', '', 'diều', 'điều,chiều'),
+  t('voi|huơ vòi|bên ao|buổi sáng', '🐘', '🌊', '', '', 'huơ vòi', 'huơ tay,huơ chân'),
+  t('bé|hái|xoài|ngoài vườn', '👶', '🥭', '', '', 'xoài', 'khoai,loài'),
+  t('bé|khoác|áo|tưới rau|ngoài vườn', '👶', '🥬', '', '', 'khoác', 'khoá,khoai'),
+  t('mưa|rơi|xuống|sân trường|buổi chiều', '', '', '', '', 'mưa', 'mùa,mớ'),
+  t('nắng|chiếu|vào|sân nhà', '', '', '', '', 'nắng', 'nặng,lắng'),
+  t('gió|thổi|lá|bay xa', '', '', '', '', 'thổi', 'thỏi,thôi'),
+  t('chim khuyên|hót|buổi sáng|trên cành', '', '', '', '', 'hót', 'hạt,cát'),
+  t('ếch|nhảy oạch|xuống ao|buổi tối', '', '', '', '', 'nhảy oạch', 'nhảy oách,nhảy ạch'),
+  t('cá|bơi|dưới nước|mát', '', '', '', '', 'bơi', 'bới,bời'),
+  t('hoa|nở|mùa xuân|ngoài vườn', '', '', '', '', 'nở', 'nợ,nơ'),
+  t('lá|rụng|xuống|đường làng|mùa thu', '', '', '', '', 'rụng', 'rung,rủn'),
+  t(
+    'dây leo|loằng ngoằng|trên cây|ngoài vườn',
+    '',
+    '',
+    '',
+    '',
+    'loằng ngoằng',
+    'loằng quăng,oằn mình',
+  ),
+  t('sông|chảy|qua|làng quê', '', '', '', '', 'sông', 'sống,sồng'),
+  t('biển|có sóng|buổi chiều|mát', '', '', '', '', 'biển', 'tiền,kiến'),
+  t('cây khoẻ|cho bóng mát|ngoài sân|trưa', '', '', '', '', 'cây khoẻ', 'cây khoe,cây khoá'),
+  t('bé|đọc chuyện|về ong|ngoài vườn', '', '', '', '', 'chuyện', 'thuyền,tuyết'),
+  t('chó|ngoạm|xương|ngoài sân', '', '', '', '', 'ngoạm', 'ngoan,ngoài'),
+  t('thuyền|trôi|trên sông|buổi sáng', '', '', '', '', 'trôi', 'trồi,trố'),
+  t('tuần này|trời|mưa nhiều|buổi chiều', '', '', '', '', 'tuần', 'tuân,tuấn'),
+];
