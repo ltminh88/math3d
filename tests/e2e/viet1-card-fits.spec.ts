@@ -62,6 +62,7 @@ const QUESTIONS: readonly [string, number, number][] = [
   ['viet1-stage3', 109, 2],
   ['viet1-stage4', 1, 1],
   ['viet1-stage4', 2, 2],
+  ['viet1-stage2', 1, 1],
 ];
 
 async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
@@ -180,6 +181,11 @@ function measure(
           sizeOf(panel.querySelector('.kit-step__statement')),
         );
         const leastWord = w > 700 && h > 559 ? 28 : 22;
+        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__left'))
+          if (sizeOf(card) < leastWord - 0.5) faults.push(`${at}match card ${sizeOf(card)}px`);
+        const leastThing = w > 700 && h > 559 ? 56 : 40;
+        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right'))
+          if (sizeOf(card) < leastThing - 0.5) faults.push(`${at}match picture ${sizeOf(card)}px`);
         for (const button of panel.querySelectorAll<HTMLElement>('.kit-choices button')) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);
