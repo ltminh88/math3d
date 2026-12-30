@@ -10,4 +10,10 @@ export interface ThemeSentence {
   readonly wrong: readonly [string, string];
   /** Two people could change places ("bé" and "bạn"), so its cards are never dealt to order. */
   readonly manyOrders?: true;
+  /** Where the matching card cuts the sentence: how many cards stand in its first half.
+   * Left out when the sentence is never cut. */
+  readonly cut?: number;
+  /** Second halves of other sentences that this first half could take too; the two never
+   * stand on one card. */
+  readonly alsoTakes?: readonly string[];
 }
