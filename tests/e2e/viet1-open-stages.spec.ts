@@ -1,4 +1,4 @@
-// The third block of grade-1 Vietnamese is open for real: no test flag is set here, so
+// All six blocks of grade-1 Vietnamese are open for real: no test flag is set here, so
 // the page of the younger child shows what a child at home sees, in both languages.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -15,14 +15,25 @@ const card = (page: Page, stage: number): Locator =>
   page.locator(`.english-home-card[data-stage="${stage}"]`);
 
 const WORDS = {
-  vi: { tab: 'Tiếng Việt', blocks: ['Âm và dấu', 'Vần', 'Vần khó'] },
-  en: { tab: 'Vietnamese', blocks: ['Sounds and tones', 'Rhymes', 'Hard rhymes'] },
+  vi: {
+    tab: 'Tiếng Việt',
+    blocks: ['Âm và dấu', 'Vần', 'Vần khó', 'Câu', 'Truyện và đoạn văn', 'Đọc hiểu'],
+  },
+  en: {
+    tab: 'Vietnamese',
+    blocks: [
+      'Sounds and tones',
+      'Rhymes',
+      'Hard rhymes',
+      'Sentences',
+      'Stories and texts',
+      'Reading',
+    ],
+  },
 } as const;
 
 for (const lang of ['vi', 'en'] as const) {
-  test(`the third Vietnamese block stands open on the home page, ${lang}`, async ({
-    page,
-  }, info) => {
+  test(`all six Vietnamese blocks stand open on the home page, ${lang}`, async ({ page }, info) => {
     const press: Press = presser(info);
     await page.addInitScript((l) => {
       localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
@@ -32,18 +43,23 @@ for (const lang of ['vi', 'en'] as const) {
     await press(tab(page, WORDS[lang].tab));
     await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'vietnamese');
 
-    // The third block stands with its four cards: the first can be entered,
+    // Every block stands with its four cards: the first can be entered,
     // the next three wait for the stage before them.
     const titles = page.locator('.english-home-block-title');
     for (const [at, title] of WORDS[lang].blocks.entries())
       await expect(titles.nth(at)).toHaveText(title);
     await expect(card(page, 9)).toBeEnabled();
-    for (const stage of [10, 11, 12]) await expect(card(page, stage)).toBeDisabled();
+    for (const stage of [10, 11, 12, 13, 17, 21, 24])
+      await expect(card(page, stage)).toBeDisabled();
 
     // A star on stage 9 opens stage 10; stage 11 still waits.
     await page.evaluate(() => window.__game?.seedStageProgress('viet1', Array(9).fill(2)));
     await expect(card(page, 10)).toBeEnabled();
     await expect(card(page, 11)).toBeDisabled();
+
+    // Stars through stage 23 open the last stage, 24.
+    await page.evaluate(() => window.__game?.seedStageProgress('viet1', Array(23).fill(2)));
+    await expect(card(page, 24)).toBeEnabled();
 
     // Stage 9 asks a question.
     await press(card(page, 9));
