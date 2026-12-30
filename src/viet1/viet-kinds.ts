@@ -13,9 +13,11 @@ import type { VietItem } from './viet-item';
 import { kindsFor9To12 } from './viet-kinds-9-12';
 import { kindsFor13To16 } from './viet-kinds-13-16';
 import { kindsFor17To20 } from './viet-kinds-17-20';
+import { kindsFor21To24 } from './viet-kinds-21-24';
 import { listenWord } from './viet-listen-word';
 import { matchRhymePicture, matchWordPicture } from './viet-match-form';
 import { orderWord } from './viet-order-word';
+import type { DrawStage } from './viet-review';
 import { fixSpelling } from './viet-spelling-form';
 import { wordsUpTo } from './words';
 
@@ -33,8 +35,10 @@ export function kindsFor(
   tier: SkillTier,
   voice: boolean,
   forms: PictureForms,
+  drawStage?: DrawStage,
 ): VietGenerator[] {
   const { pictureWord, pictureWordTone, wordPicture, listenPicture } = forms;
+  if (stage >= 21 && stage <= 24) return kindsFor21To24(stage, tier, voice, undefined, drawStage);
   if (stage >= 17 && stage <= 20) return kindsFor17To20(stage, tier, voice);
   if (stage >= 13 && stage <= 16) return kindsFor13To16(stage, tier, voice);
   if (stage >= 9) return kindsFor9To12(stage, tier, voice, forms);

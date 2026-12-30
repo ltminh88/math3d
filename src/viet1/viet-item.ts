@@ -43,7 +43,12 @@ export type VietKind =
   | 'passage-events'
   | 'find-in-sentence'
   | 'match-job'
-  | 'proper-name';
+  | 'proper-name'
+  | 'passage-pair'
+  | 'find-in-passage'
+  | 'passage-gap'
+  | 'passage-about'
+  | 'passage-ending';
 
 export type VietItem = Grade1Item & {
   readonly kind: VietKind;
@@ -67,10 +72,16 @@ export function makeVietItem(
   word: string,
   story: PromptRef,
   steps: VietItem['steps'],
-  hints: VietHints,
-  extra: { pictures?: readonly string[]; spoken?: string; needsVoice?: boolean } = {},
+  hints: VietHints | readonly VietHints[],
+  extra: {
+    pictures?: readonly string[];
+    spoken?: string;
+    needsVoice?: boolean;
+    asks?: readonly string[];
+  } = {},
 ): VietItem {
-  const { pictures, ...rest } = extra;
+  const { pictures, asks, ...rest } = extra;
+  const pairs = (Array.isArray(hints[0]) ? hints : [hints]) as readonly VietHints[];
   return {
     skillId: vietSkillId(stage),
     tier,
@@ -79,11 +90,11 @@ export function makeVietItem(
     story,
     steps,
     work: [],
-    hints: [hints],
+    hints: pairs,
     // A run asks one word once, and the kinds take turns: the run planner of grade-1
     // maths already reads these two fields that way.
     numbers: word,
-    asks: [kind],
+    asks: asks ?? [kind],
     ...(pictures?.length ? { scene: { kind: 'g1-word-picture' as const, pictures } } : {}),
     ...rest,
   };
