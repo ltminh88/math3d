@@ -123,5 +123,9 @@
 @media (min-width: 701px) and (min-height: 560px) and (max-height: 660px) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
     padding-block: 8px 10px;
+
+    & :is(.kit-order, .kit-order__bank) {
+      gap: 8px;
+    }
   }
 }

@@ -178,3 +178,22 @@
     min-height: 44px;
   }
 }
+
+/* Three subjects on a tablet held sideways: the wide card has room for the greeting beside the
+   tabs, one row as with two subjects, so the stages keep the height they had. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1279px) and (
+    min-height: 600px
+  ),
+  (orientation: landscape) and (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .english-home[data-subjects="3"] .home-subject-bar {
+    grid-template-columns: 1fr auto;
+  }
+  .english-home[data-subjects="3"] .home-subject-tabs {
+    grid-area: 1 / 2 / span 2;
+    order: 0;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    flex: none;
+    width: clamp(110px, 15vw, 150px);
+  }
+}

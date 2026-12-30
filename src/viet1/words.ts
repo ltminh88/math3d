@@ -1,23 +1,49 @@
-// The word table of stages 1–4, gathered for the generators. A stage may ask about its own
+// The word table of stages 1–8, gathered for the generators. A stage may ask about its own
 // words and every earlier stage's; `wordsUpTo` is that cumulative table.
 
 import { STAGE1_WORDS } from './words-stage1';
 import { STAGE2_WORDS } from './words-stage2';
 import { STAGE3_WORDS } from './words-stage3';
 import { STAGE4_WORDS } from './words-stage4';
+import { STAGE5_WORDS } from './words-stage5';
+import { STAGE6_WORDS } from './words-stage6';
+import { STAGE7_WORDS } from './words-stage7';
+import { STAGE8_WORDS } from './words-stage8';
 import type { VietWord } from './words-types';
 
 export type { VietWord } from './words-types';
-export { STAGE1_WORDS, STAGE2_WORDS, STAGE3_WORDS, STAGE4_WORDS };
+export {
+  STAGE1_WORDS,
+  STAGE2_WORDS,
+  STAGE3_WORDS,
+  STAGE4_WORDS,
+  STAGE5_WORDS,
+  STAGE6_WORDS,
+  STAGE7_WORDS,
+  STAGE8_WORDS,
+};
 
 export const WORDS_BY_STAGE: Readonly<Record<number, readonly VietWord[]>> = {
   1: STAGE1_WORDS,
   2: STAGE2_WORDS,
   3: STAGE3_WORDS,
   4: STAGE4_WORDS,
+  5: STAGE5_WORDS,
+  6: STAGE6_WORDS,
+  7: STAGE7_WORDS,
+  8: STAGE8_WORDS,
 };
+
+const UP_TO = new Map<number, VietWord[]>();
 
 /** Every word learned by the end of a stage, in stage order. */
 export function wordsUpTo(stage: number): VietWord[] {
-  return [1, 2, 3, 4].filter((n) => n <= stage).flatMap((n) => WORDS_BY_STAGE[n] ?? []);
+  let words = UP_TO.get(stage);
+  if (!words) {
+    words = [1, 2, 3, 4, 5, 6, 7, 8]
+      .filter((n) => n <= stage)
+      .flatMap((n) => WORDS_BY_STAGE[n] ?? []);
+    UP_TO.set(stage, words);
+  }
+  return words;
 }

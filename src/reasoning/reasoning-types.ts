@@ -41,6 +41,9 @@ export type ReasoningStep =
       readonly kind: 'choice';
       readonly prompt: PromptRef;
       readonly options: readonly ChoiceOption[];
+      /** The whole word or sentence the right button completes, for the tick line: a
+       * missing-first-sound question settles on the whole word, not the sound alone. */
+      readonly solved?: PromptRef;
     }
   /** Choose all correct options, then "Xong". */
   | {
@@ -73,6 +76,9 @@ export type ReasoningStep =
       readonly prompt: PromptRef;
       readonly tiles: readonly PromptRef[];
       readonly answer: readonly number[];
+      /** The whole word or sentence the tiles make, for the tick line, written as in a
+       * book: an ordering question settles on the sentence, not the cards with commas. */
+      readonly solved?: PromptRef;
       /** The cards lie in rows, one to be taken from each: first sound, rhyme, tone. `tiles` holds
        * them one row after the other, `answer` the right card of each row. */
       readonly rows?: {

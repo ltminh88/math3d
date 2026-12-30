@@ -10,7 +10,7 @@ import {
 } from './same-sound';
 import { joinSyllable, TONE_NAMES, TONES, type Tone } from './syllable';
 import type { VietItem } from './viet-item';
-import { headOf, pick, shuffled } from './viet-pick';
+import { headOf, shuffled } from './viet-pick';
 
 /** Cards for building or splitting: three rows of three, the right part in each row among
  * near ones a child easily mixes up with it. No joining of the cards is a blocked syllable
@@ -37,50 +37,54 @@ export function buildStep(
         }),
       ),
     );
-  // One row: the right card, one card easily mixed up with it when the stage has taught
-  // such a card, and one more, shuffled.
-  const drawRow = (right: string, all: string[], confusables: string[]): string[] => {
-    const wrong: string[] = [];
-    if (confusables.length) wrong.push(pick(rng, confusables));
-    for (const value of shuffled(
-      rng,
-      all.filter((one) => one !== right && !wrong.includes(one)),
-    )) {
-      if (wrong.length >= 2) break;
-      wrong.push(value);
-    }
-    return shuffled(rng, [right, ...wrong]);
-  };
+  // Cards are dealt one by one: the right card first, then a card easily mixed up with
+  // it when the stage has taught one, then any card — each only while every joining of
+  // the cards already lying there stays clean. A row that cannot fill is dealt again.
   let initialCards: string[] = [];
   let rhymeCards: string[] = [];
   let tones: Tone[] = [];
-  for (let attempt = 0; attempt < 1000; attempt++) {
-    tones = drawRow(
-      head.tone,
-      [...TONES],
-      CONFUSABLE_TONES.includes(head.tone)
-        ? CONFUSABLE_TONES.filter((tone) => tone !== head.tone)
-        : [],
-    ) as Tone[];
-    rhymeCards = drawRow(
-      head.rhyme,
-      rhymes,
-      confusablesOf(CONFUSABLE_RHYMES, head.rhyme, known.rhymes),
-    );
-    initialCards = drawRow(
-      head.initial,
-      initials,
-      confusablesOf(CONFUSABLE_INITIALS, head.initial, known.initials),
-    );
-    if (
-      initialCards.length === 3 &&
-      rhymeCards.length === 3 &&
-      tones.length === 3 &&
-      clean(initialCards, rhymeCards, tones)
-    )
-      break;
-    if (attempt === 999) throw new Error(`no clean build cards for ${word} at stage ${stage}`);
+  const fill = <T>(row: T[], confusables: readonly T[], all: readonly T[]): boolean => {
+    const tryCards = (cards: readonly T[], upTo: number): void => {
+      for (const card of shuffled(rng, cards)) {
+        if (row.length >= upTo) return;
+        if (row.includes(card)) continue;
+        row.push(card);
+        if (!clean(initialCards, rhymeCards, tones)) row.pop();
+      }
+    };
+    if (confusables.some((one) => !row.includes(one))) {
+      tryCards(confusables, 2);
+      if (row.length < 2) return false;
+    }
+    tryCards(all, 3);
+    return row.length === 3;
+  };
+  let dealt = false;
+  for (let attempt = 0; attempt < 200 && !dealt; attempt++) {
+    initialCards = [head.initial];
+    rhymeCards = [head.rhyme];
+    tones = [head.tone];
+    dealt =
+      fill(
+        tones,
+        CONFUSABLE_TONES.includes(head.tone)
+          ? CONFUSABLE_TONES.filter((tone) => tone !== head.tone)
+          : [],
+        'ctp'.includes(head.rhyme.slice(-1)) && head.rhyme.length > 1
+          ? (['ngang', 'sac', 'nang'] as Tone[])
+          : [...TONES],
+      ) &&
+      fill(rhymeCards, confusablesOf(CONFUSABLE_RHYMES, head.rhyme, known.rhymes), rhymes) &&
+      fill(
+        initialCards,
+        confusablesOf(CONFUSABLE_INITIALS, head.initial, known.initials),
+        initials,
+      );
   }
+  if (!dealt) throw new Error(`no clean build cards for ${word} at stage ${stage}`);
+  initialCards = shuffled(rng, initialCards);
+  rhymeCards = shuffled(rng, rhymeCards);
+  tones = shuffled(rng, tones);
   const toneCards = tones.map((tone) => TONE_NAMES[tone]);
   const tiles = [...initialCards, ...rhymeCards, ...toneCards];
   return [

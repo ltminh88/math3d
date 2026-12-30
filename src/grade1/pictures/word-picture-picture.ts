@@ -5,6 +5,7 @@ import { LOOK_SVG_PICTURES } from '../../english/content/look/look-svg-pictures'
 import { SVG_PICTURES } from '../../english/content/svg-pictures';
 import { svgEl } from '../../levels/workshop/workshop-shape-svg';
 import { sceneRoot } from '../../ui/dialog-scenes/dialog-scene-svg';
+import { VIET_DRAWN_PICTURES } from '../../viet1/viet-drawn-pictures';
 import type { DrawGrade1Picture } from './grade1-picture';
 import type { WordPictureScene } from './grade1-scenes';
 
@@ -19,7 +20,7 @@ export function graphemes(picture: string): string[] {
 export function wordPictureAt(picture: string, x: number, y: number, size: number): SVGElement {
   if (picture.startsWith('svg:')) {
     const name = picture.slice('svg:'.length);
-    const href = LOOK_SVG_PICTURES[name] ?? SVG_PICTURES[name] ?? '';
+    const href = VIET_DRAWN_PICTURES[name] ?? LOOK_SVG_PICTURES[name] ?? SVG_PICTURES[name] ?? '';
     return svgEl('image', { x: x - size / 2, y: y - size / 2, width: size, height: size, href });
   }
   const group = svgEl('g', { class: 'g1-word-picture__group' });

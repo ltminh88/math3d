@@ -10,9 +10,10 @@ import { learnedBy } from './learning-order';
 import { CONFUSABLE_INITIALS, confusablesOf, soundsAlike } from './same-sound';
 import { joinSyllable, soundTriple } from './syllable';
 import { buildStep } from './viet-build-step';
+import { nameableAlone } from './viet-hard-pictures';
 import { makeVietItem, type VietHints, type VietItem } from './viet-item';
-import { headOf, isNameOfPicture, pick, pickTarget, shuffled } from './viet-pick';
-import { type VietWord, wordsUpTo } from './words';
+import { headOf, isNameOfPicture, pick, pickMostlyFresh, pickTarget, shuffled } from './viet-pick';
+import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
 export const PICTURE_HINTS: VietHints = [hint('hintPicture'), hint('hintSpell')];
@@ -26,8 +27,16 @@ export function choiceStep(
   rng: Rng,
   right: ChoiceOption,
   wrong: ChoiceOption[],
+  solved?: string,
 ): VietItem['steps'] {
-  return [{ kind: 'choice', prompt: { key: '' }, options: shuffled(rng, [right, ...wrong]) }];
+  return [
+    {
+      kind: 'choice',
+      prompt: { key: '' },
+      options: shuffled(rng, [right, ...wrong]),
+      ...(solved ? { solved: { key: 'word', params: { word: solved } } } : {}),
+    },
+  ];
 }
 
 export const wordOption = (word: string, correct: boolean): ChoiceOption => ({
@@ -43,35 +52,60 @@ export const pictureOption = (word: VietWord, correct: boolean): ChoiceOption =>
   correct,
 });
 
+/** A target with a clean set of build cards; a word with none stands outside the pool. */
+function buildableTarget(
+  rng: Rng,
+  stage: number,
+  pool: VietWord[],
+  fresh: VietWord[],
+): { target: VietWord; steps: VietItem['steps'] } {
+  for (let tries = 0; tries < 100; tries++) {
+    const target = pickMostlyFresh(rng, pool, fresh);
+    try {
+      return { target, steps: buildStep(rng, stage, target.word, target.alsoCalled) };
+    } catch {
+      // No clean cards for this word at this stage: draw another target.
+    }
+  }
+  throw new Error(`no buildable word at stage ${stage}`);
+}
+
 export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(Math.min(stage, 3)))).filter(
-    (word) => headOf(word.word)?.initial !== '',
+  const pool = pictured(single(wordsUpTo(stage))).filter(
+    (word) =>
+      nameableAlone(word.word) &&
+      headOf(word.word)?.initial !== '' &&
+      (stage !== 7 || 'ctp'.includes((headOf(word.word)?.rhyme ?? '').slice(-1))),
   );
-  const target = pick(rng, pool);
+  const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+  const { target, steps } = buildableTarget(rng, stage, pool, fresh);
   return makeVietItem(
     stage,
     tier,
     'build',
     target.word,
     { key: 'build' },
-    buildStep(rng, stage, target.word, target.alsoCalled),
-    PICTURE_HINTS,
-    { pictures: target.picture ? [target.picture] : [] },
+    steps,
+    [hint('hintNamePictureCards'), hint('hintSpell')],
+    {
+      pictures: target.picture ? [target.picture] : [],
+    },
   );
 }
 
 export function split(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = single(wordsUpTo(Math.min(stage, 3))).filter(
+  const pool = single(wordsUpTo(stage)).filter(
     (word) => !word.picture && headOf(word.word)?.initial !== '',
   );
-  const target = pick(rng, pool);
+  const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
+  const { target, steps } = buildableTarget(rng, stage, pool, fresh);
   return makeVietItem(
     stage,
     tier,
     'split',
     target.word,
     { key: 'split', params: { word: target.word } },
-    buildStep(rng, stage, target.word),
+    steps,
     READ_HINTS,
     {},
   );
@@ -79,7 +113,9 @@ export function split(rng: Rng, stage: number, tier: SkillTier): VietItem {
 
 export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = single(wordsUpTo(stage));
-  const targets = pictured(pool).filter((word) => headOf(word.word)?.initial !== '');
+  const targets = pictured(pool).filter(
+    (word) => nameableAlone(word.word) && headOf(word.word)?.initial !== '',
+  );
   // A wrong first sound joins soundly with this rhyme, sounds different from the right one
   // in every region, and joins to no blocked syllable and no name of the picture, nor one
   // read aloud the same as a name.
@@ -143,6 +179,7 @@ export function fillInitial(rng: Rng, stage: number, tier: SkillTier): VietItem 
       rng,
       option(head.initial, true),
       wrong.map((i) => option(i, false)),
+      target.word,
     ),
     [hint('hintPicture'), hint('hintFillInitial')],
     { pictures: target.picture ? [target.picture] : [] },
