@@ -5,6 +5,7 @@ import { isBlockedSyllable } from './blocked-syllables';
 import type { LongPassage } from './long-passage';
 import { STAGE21_PASSAGES } from './passages-stage21';
 import { STAGE22_PASSAGES } from './passages-stage22';
+import { STAGE23_PASSAGES } from './passages-stage23';
 import { SCENE_PICTURES } from './scene-pictures';
 import { PICTURE_NAMES, readsAlike, TABLE_PICTURES } from './sentence-checks';
 import { STAGE_SOUNDS } from './stage-sounds';
@@ -156,6 +157,7 @@ describe('the long passages', () => {
     expect(withTextWrong * 3).toBeGreaterThanOrEqual(questions * 2);
     for (const count of kindCounts) expect(count).toBeGreaterThanOrEqual(10);
   });
+
   it('stage 22 passages follow the common rules with about, says and gap', () => {
     checkCommon(STAGE22_PASSAGES);
     expect(STAGE22_PASSAGES.filter((one) => one.sentences.length === 3)).toHaveLength(16);
@@ -217,5 +219,36 @@ describe('the long passages', () => {
       }
     }
     for (const [wrong, count] of gapWrongCounts) expect(count, wrong).toBeLessThanOrEqual(2);
+  });
+
+  it('stage 23 passages follow the common rules with events and endings', () => {
+    checkCommon(STAGE23_PASSAGES);
+    for (const passage of STAGE23_PASSAGES) {
+      const text = lowerText(passage);
+      expect(passage.sentences).toHaveLength(4);
+      expect(passage.events, text).toHaveLength(4);
+      expect(passage.endings, text).toHaveLength(2);
+      const last = passage.sentences[3] ?? '';
+      expect(syllables(last).length, last).toBeGreaterThanOrEqual(4);
+      expect(syllables(last).length, last).toBeLessThanOrEqual(8);
+      expect(last.length, last).toBeLessThanOrEqual(32);
+      (passage.events ?? []).forEach((event, index) => {
+        expect(syllables(event).length, event).toBeGreaterThanOrEqual(2);
+        expect(syllables(event).length, event).toBeLessThanOrEqual(4);
+        expect(event.length, event).toBeLessThanOrEqual(15);
+        expect(event, event).toBe(event.toLowerCase());
+        expect(passage.sentences[index]?.toLowerCase(), event).toContain(event);
+        checkSyllables(event);
+      });
+      for (const ending of passage.endings ?? []) {
+        expect(
+          Math.abs(syllables(ending).length - syllables(last).length),
+          ending,
+        ).toBeLessThanOrEqual(2);
+        expect(ending[0], ending).toBe(ending[0]?.toUpperCase());
+        expect(ending.endsWith('.'), ending).toBe(true);
+        checkSyllables(ending);
+      }
+    }
   });
 });
