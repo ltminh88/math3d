@@ -4,10 +4,13 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { isBlockedSyllable } from './blocked-syllables';
+import { learnedBy } from './learning-order';
 import { CONFUSABLE_TONES } from './same-sound';
 import { isSoundSyllable, joinSyllable, TONES } from './syllable';
+import { fillLast } from './viet-fill-last';
 import { fillRhyme } from './viet-fill-rhyme';
 import { find, order, trueFalse } from './viet-find-forms';
+import { fixFinal } from './viet-fix-final';
 import {
   build,
   choiceStep,
@@ -148,6 +151,26 @@ function listenPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
 type Generator = (rng: Rng, stage: number, tier: SkillTier) => VietItem;
 
 function kindsFor(stage: number, tier: SkillTier, voice: boolean): Generator[] {
+  if (stage === 7) {
+    const table = wordsUpTo(7);
+    const rhymes = [...learnedBy(7).rhymes];
+    if (tier === 1) {
+      const kinds: Generator[] = [pictureWord, wordPicture];
+      if (voice) kinds.push(listenPicture, listenPicture);
+      return kinds;
+    }
+    if (tier === 2)
+      return [
+        (rng, s, t) => fillLast(rng, s, t, table, rhymes),
+        (rng, s, t) => fillLast(rng, s, t, table, rhymes),
+        build,
+      ];
+    return [
+      (rng, s, t) => fillLast(rng, s, t, table, rhymes),
+      (rng, s, t) => fixFinal(rng, s, t, table),
+      split,
+    ];
+  }
   if (stage === 6) {
     const table = wordsUpTo(6);
     if (tier === 1) return [matchRhymePicture, matchRhymePicture, pictureWord, wordPicture];

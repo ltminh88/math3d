@@ -53,7 +53,9 @@ export const pictureOption = (word: VietWord, correct: boolean): ChoiceOption =>
 
 export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
   const pool = pictured(single(wordsUpTo(stage))).filter(
-    (word) => headOf(word.word)?.initial !== '',
+    (word) =>
+      headOf(word.word)?.initial !== '' &&
+      (stage !== 7 || 'ctp'.includes((headOf(word.word)?.rhyme ?? '').slice(-1))),
   );
   const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
   const target = pickMostlyFresh(rng, pool, fresh);

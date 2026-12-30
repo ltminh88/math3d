@@ -58,7 +58,9 @@ export function fillLast(
 ): VietItem {
   const targets = pictured(table).filter(
     (entry) =>
-      entry.word.split(' ').length === 2 && wrongSyllablesOf(entry, learnedRhymes).length >= 2,
+      entry.word.split(' ').length === 2 &&
+      !entry.word.split(' ').some((part) => isBlockedSyllable(part)) &&
+      wrongSyllablesOf(entry, learnedRhymes).length >= 2,
   );
   const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
   const fresh = targets.filter((entry) =>

@@ -57,7 +57,8 @@ export function buildStep(
   for (let attempt = 0; attempt < 1000; attempt++) {
     tones = drawRow(
       head.tone,
-      [...TONES],
+      // A rhyme ending in c, t or p: only sắc, nặng and no mark stand in the row.
+      'ctp'.includes(head.rhyme.slice(-1)) ? ['ngang', 'sac', 'nang'] : [...TONES],
       CONFUSABLE_TONES.includes(head.tone)
         ? CONFUSABLE_TONES.filter((tone) => tone !== head.tone)
         : [],
