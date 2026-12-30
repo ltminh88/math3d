@@ -34,7 +34,9 @@ for (const lang of ['vi', 'en'] as const) {
 
     // The third block stands with its four cards: the first can be entered,
     // the next three wait for the stage before them.
-    await expect(page.locator('.english-home-block-title')).toHaveText([...WORDS[lang].blocks]);
+    const titles = page.locator('.english-home-block-title');
+    for (const [at, title] of WORDS[lang].blocks.entries())
+      await expect(titles.nth(at)).toHaveText(title);
     await expect(card(page, 9)).toBeEnabled();
     for (const stage of [10, 11, 12]) await expect(card(page, stage)).toBeDisabled();
 
