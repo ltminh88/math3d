@@ -36,18 +36,7 @@ function start(ctx: LevelContext): LevelSession {
         : undefined,
     onRoundShown(card, plan) {
       card.toggleAttribute('data-words', true);
-      const kind = (plan.item as { kind?: string }).kind;
-      if (kind) card.dataset.kind = kind;
-      showWordsToRead(card);
-      // A sentence may also stand on a button, in a passage or as its question, and a
-      // long one takes the letters of a text card, not of a word.
-      const lines = card.querySelectorAll(
-        '.viet1-word-line, .kit-step__statement, .kit-match__left, .kit-choices button, .viet1-passage, .viet1-question',
-      );
-      const isLong = (line: Element) => (line.textContent ?? '').trim().split(/\s+/).length > 2;
-      if ([...lines].some(isLong)) card.toggleAttribute('data-sentence', true);
-      const isText = (line: Element) => (line.textContent ?? '').trim().length > 24;
-      card.toggleAttribute('data-text', [...lines].some(isText));
+      showWordsToRead(card, (plan.item as { kind?: string }).kind);
     },
   });
 }
