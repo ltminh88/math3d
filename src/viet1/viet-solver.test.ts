@@ -1,11 +1,11 @@
 // The sweep that solves every Vietnamese question from what the child sees, in both
-// languages. The solver itself lives in viet-solver.ts so the stage 5–8 form tests can
+// languages. The solver itself lives in viet-test-solver.ts so the stage 5–8 form tests can
 // solve their hand-table questions with the same eyes.
 import { afterAll, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { isBlockedSyllable } from './blocked-syllables';
 import type { VietItem } from './viet-generators';
-import { type Form, solve } from './viet-solver';
+import { type Form, solve } from './viet-test-solver';
 import { items, TIERS } from './viet-test-sweep';
 
 afterAll(() => setLanguage('vi'));

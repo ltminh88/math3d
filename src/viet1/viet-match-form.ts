@@ -13,6 +13,7 @@ import { joinSyllable } from './syllable';
 import { pictured, single } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { headOf, liesInside, nearWords, shuffled, soundAlike } from './viet-pick';
+import { rhymesReadAlike } from './viet-rhyme-groups';
 import { type VietWord, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -31,6 +32,7 @@ function pickThree(
   pool: readonly VietWord[],
   cardOf: (entry: VietWord) => string,
   cardFits: (card: string, entry: VietWord) => boolean = fits,
+  cardsAlike: (a: string, b: string) => boolean = () => false,
 ): VietWord[] {
   for (let tries = 0; tries < 200; tries++) {
     const chosen: VietWord[] = [];
@@ -38,6 +40,7 @@ function pickThree(
       if (chosen.length >= 3) break;
       if (chosen.some((one) => one.picture === entry.picture)) continue;
       if (chosen.some((one) => cardOf(one) === cardOf(entry))) continue;
+      if (chosen.some((one) => cardsAlike(cardOf(one), cardOf(entry)))) continue;
       const cards = [...chosen.map(cardOf), cardOf(entry)];
       const entries = [...chosen, entry];
       const eachFitsOne = entries.every(
@@ -65,8 +68,10 @@ function matchItem(
   cardOf: (entry: VietWord) => string,
   storyKey: string,
   cardFits?: (card: string, entry: VietWord) => boolean,
+  firstHint = 'hintMatch',
+  cardsAlike?: (a: string, b: string) => boolean,
 ): VietItem {
-  const chosen = pickThree(rng, pool, cardOf, cardFits);
+  const chosen = pickThree(rng, pool, cardOf, cardFits, cardsAlike);
   const cards = chosen.map(cardOf);
   let right = shuffled(rng, chosen);
   for (let tries = 0; tries < 10 && right.every((entry, at) => entry === chosen[at]); tries++)
@@ -89,7 +94,7 @@ function matchItem(
         pairs: chosen.map((entry) => right.indexOf(entry)),
       },
     ],
-    [hint('hintMatch'), hint('hintPicture')],
+    [hint(firstHint), hint('hintPicture')],
   );
 }
 
@@ -122,5 +127,15 @@ export function matchRhymePicture(rng: Rng, stage: number, tier: SkillTier): Vie
         return head !== undefined && joinSyllable('', head.rhyme, head.tone) === card;
       }),
     );
-  return matchItem(rng, stage, tier, from, cardOf, 'matchRhymePicture', rhymeFits);
+  return matchItem(
+    rng,
+    stage,
+    tier,
+    from,
+    cardOf,
+    'matchRhymePicture',
+    rhymeFits,
+    'hintMatchRhyme',
+    (a, b) => rhymesReadAlike(headOf(a)?.rhyme ?? a, headOf(b)?.rhyme ?? b),
+  );
 }

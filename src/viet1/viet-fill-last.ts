@@ -49,6 +49,23 @@ function wrongSyllablesOf(target: VietWord, learned: readonly string[]): string[
   return [...wrong];
 }
 
+const WRONG_CACHE = new WeakMap<VietWord, Map<string, string[]>>();
+
+function wrongCached(target: VietWord, learned: readonly string[]): string[] {
+  let byKey = WRONG_CACHE.get(target);
+  if (!byKey) {
+    byKey = new Map();
+    WRONG_CACHE.set(target, byKey);
+  }
+  const key = learned.join(' ');
+  let wrong = byKey.get(key);
+  if (!wrong) {
+    wrong = wrongSyllablesOf(target, learned);
+    byKey.set(key, wrong);
+  }
+  return wrong;
+}
+
 export function fillLast(
   rng: Rng,
   stage: number,
@@ -60,25 +77,29 @@ export function fillLast(
     (entry) =>
       entry.word.split(' ').length === 2 &&
       !entry.word.split(' ').some((part) => isBlockedSyllable(part)) &&
-      wrongSyllablesOf(entry, learnedRhymes).length >= 2,
+      wrongCached(entry, learnedRhymes).length >= 2,
   );
   const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
   const fresh = targets.filter((entry) =>
     entry.word.split(' ').some((part) => freshRhymes.has(headOf(part)?.rhyme ?? '')),
   );
+  const freshFirst = targets.filter((entry) =>
+    freshRhymes.has(headOf(entry.word.split(' ')[0] as string)?.rhyme ?? ''),
+  );
   const endsCtp = (entry: VietWord): boolean => {
     const last = entry.word.split(' ')[1] as string;
-    return 'ctp'.includes(rhymeParts(headOf(last)?.rhyme ?? '').final);
+    const final = rhymeParts(headOf(last)?.rhyme ?? '').final;
+    return final !== '' && 'ctp'.includes(final);
   };
   // Most targets end in c, t or p; the rest keep the stage's new rhymes in front.
   const pool = rng() < 0.65 ? targets.filter(endsCtp) : targets;
-  const target = pickMostlyFresh(
-    rng,
-    pool.length ? pool : targets,
-    fresh.filter((entry) => (pool.length ? pool : targets).includes(entry)),
-  );
+  const inPool = (entry: VietWord): boolean => (pool.length ? pool : targets).includes(entry);
+  const target = pickMostlyFresh(rng, pool.length ? pool : targets, [
+    ...freshFirst.filter(inPool),
+    ...fresh.filter(inPool),
+  ]);
   const [first, last] = target.word.split(' ') as [string, string];
-  const wrong = shuffled(rng, wrongSyllablesOf(target, learnedRhymes)).slice(0, 2);
+  const wrong = shuffled(rng, wrongCached(target, learnedRhymes)).slice(0, 2);
   const option = (word: string, correct: boolean): ChoiceOption => ({
     id: word,
     label: { key: 'word', params: { word } },

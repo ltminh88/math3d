@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import { fillLast } from './viet-fill-last';
-import { solve } from './viet-solver';
 import { renderVietPrompt } from './viet-strings';
+import { solve } from './viet-test-solver';
 import type { VietWord } from './words-types';
 
 const w = (word: string, picture: string, alsoCalled?: string[]): VietWord => ({

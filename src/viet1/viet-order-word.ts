@@ -8,14 +8,16 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { makeVietItem, type VietItem } from './viet-item';
-import { headOf, pickMostlyFresh, shuffled } from './viet-pick';
+import { headOf, pickMostlyFresh, shuffled, soundAlike } from './viet-pick';
 import type { VietWord } from './words-types';
 
 const hint = (key: string): PromptRef => ({ key });
 
 /** A picture drawn with two drawings side by side, not one drawing. */
 const twoPictures = (picture: string): boolean =>
-  !picture.includes('\u200d') && [...picture].filter((letter) => letter !== '\ufe0f').length > 1;
+  !picture.startsWith('svg:') &&
+  !picture.includes('\u200d') &&
+  [...picture].filter((letter) => letter !== '\ufe0f').length > 1;
 
 function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
   const [first, second] = target.word.split(' ') as [string, string];
@@ -25,6 +27,8 @@ function sparesOf(table: readonly VietWord[], target: VietWord): string[] {
     (spare) =>
       spare !== first &&
       spare !== second &&
+      !soundAlike(spare, first) &&
+      !soundAlike(spare, second) &&
       !isBlockedSyllable(spare) &&
       !names.has(`${spare} ${second}`) &&
       !names.has(`${first} ${spare}`) &&

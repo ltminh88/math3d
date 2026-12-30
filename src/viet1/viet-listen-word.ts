@@ -78,7 +78,7 @@ export function listenWord(
       wrong.map((one) => wordOption(one.word, false)),
       target.word,
     ),
-    [hint('hintListen'), hint('hintListenName')],
+    [hint('hintListen'), hint('hintListenButtons')],
     { spoken: target.word, needsVoice: true },
   );
 }

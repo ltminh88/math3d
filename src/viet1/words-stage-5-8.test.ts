@@ -21,7 +21,7 @@ import { STAGE8_WORDS } from './words-stage8';
 const STAGES: readonly (readonly [number, readonly VietWord[], number])[] = [
   [5, STAGE5_WORDS, 80],
   [6, STAGE6_WORDS, 80],
-  [7, STAGE7_WORDS, 88],
+  [7, STAGE7_WORDS, 89],
   [8, STAGE8_WORDS, 72],
 ];
 
@@ -147,6 +147,7 @@ const SETTLED_PICTURES: Readonly<Record<number, readonly (readonly [string, stri
     ['bát', 'svg:bowl'],
     ['quạt', 'svg:fan'],
     ['bếp', 'svg:stove'],
+    ['tê giác', '🦏'],
   ],
   8: [
     ['bánh mì', '🍞'],

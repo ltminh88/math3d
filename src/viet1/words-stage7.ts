@@ -100,4 +100,5 @@ export const STAGE7_WORDS: readonly VietWord[] = [
   w('nhịp', 'gõ nhịp đều'),
   w('giúp', 'giúp bạn học'),
   w('chụp', 'chụp ảnh đẹp'),
+  w('tê giác', 'tê giác to lớn', '🦏'),
 ];

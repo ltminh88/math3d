@@ -11,6 +11,7 @@ import { learnedBy } from './learning-order';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { joinSyllable, soundTriple } from './syllable';
 import { choiceStep, pictured, single } from './viet-forms';
+import { nameableAlone } from './viet-hard-pictures';
 import { makeVietItem, type VietItem } from './viet-item';
 import { headOf, isNameOfPicture, pickMostlyFresh, shuffled } from './viet-pick';
 import { nearRhymes } from './viet-rhyme-groups';
@@ -45,7 +46,9 @@ export function fillRhyme(
   }
   let ready = byStage.get(stage);
   if (!ready) {
-    const targets = pictured(single(table)).filter((word) => headOf(word.word)?.initial !== '');
+    const targets = pictured(single(table)).filter(
+      (word) => nameableAlone(word.word) && headOf(word.word)?.initial !== '',
+    );
     ready = targets.filter((target) => {
       const wrong = wrongRhymesOf(stage, target);
       const head = headOf(target.word) as NonNullable<ReturnType<typeof headOf>>;
