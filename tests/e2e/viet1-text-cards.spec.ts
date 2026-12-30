@@ -197,7 +197,10 @@ function measure(page: Page, width: number, height: number, shape: string, kind:
           const inSight =
             box.top + box.height / 2 >= panelBox.top && box.top + box.height / 2 <= panelBox.bottom;
           if (inSight && middle !== button && !button.contains(middle))
-            faults.push(`${at}"${button.textContent}" covered at its middle`);
+            faults.push(
+              `${at}"${button.textContent}" covered at its middle by ${middle?.tagName}.${middle?.className} ` +
+                `at ${Math.round(box.left)},${Math.round(box.top)} scroll ${panel.scrollTop}`,
+            );
         }
         for (let i = 0; i < buttons.length; i++)
           for (let j = i + 1; j < buttons.length; j++) {

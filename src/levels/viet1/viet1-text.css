@@ -120,7 +120,22 @@
    three like things on one button stand at one size, never parted. */
 .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
   --viet-join: 26px;
+  --viet-sentence-button: 26px;
 
+  /* A sentence on a button takes a row of its own even when it is not long
+     enough to make the whole card a text card. */
+  & :is([data-kind="picture-sentence"], [data-kind="right-deed"]) .kit-choices {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+
+    & button {
+      padding-inline: 12px;
+      font-size: var(--viet-sentence-button);
+      line-height: 1.25;
+      text-align: left;
+      white-space: normal;
+    }
+  }
   & :is([data-kind="match-halves"], [data-kind="match-job"]) {
     & :is(.kit-match__left, .kit-match__right) {
       padding-inline: 10px;
@@ -133,22 +148,34 @@
     }
   }
   & [data-kind="picture-count"] .kit-choices button {
+    min-width: 0;
+    overflow: hidden;
+    padding-inline: 2px;
     font-size: 56px;
+    letter-spacing: -0.15em;
     line-height: 1.1;
     white-space: nowrap;
+  }
+}
+@media (min-width: 701px) and (max-height: 759px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-sentence-button: 24px;
   }
 }
 @media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
     --viet-join: 20px;
+    --viet-sentence-button: 20px;
 
     & [data-kind="picture-count"] .kit-choices button {
-      font-size: 40px;
+      font-size: 28px;
+      letter-spacing: -0.25em;
     }
   }
 }
 @media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
     --viet-join: 18px;
+    --viet-sentence-button: 18px;
   }
 }

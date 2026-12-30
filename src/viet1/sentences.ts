@@ -2,6 +2,8 @@
 // stage tables beside this file (sentences-stage9.ts … sentences-stage12.ts).
 // Later stages gather their tables the same way; until one stands here its
 // stage deals only the forms that need no sentence table.
+
+import { STAGE16_DEED_SENTENCES } from './deed-sentences-stage16';
 import type { JobPlace } from './job-place';
 import type { NatureSentence } from './nature-sentence';
 import type { Passage } from './passage';
@@ -12,7 +14,6 @@ import { STAGE12_SENTENCES } from './sentences-stage12';
 import type { ShortSentence } from './short-sentence';
 import type { DeedSentence, ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
-import { STAGE16_DEED_SENTENCES } from './deed-sentences-stage16';
 import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
 import { STAGE15_THEME_SENTENCES } from './theme-sentences-stage15';
 

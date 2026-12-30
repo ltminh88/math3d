@@ -57,6 +57,7 @@ const FRAMES = [
 /** Every kind of question the written stages deal; without a Vietnamese voice none is by ear. */
 const KINDS = [
   'build',
+  'deed-true-false',
   'fill-initial',
   'fill-last',
   'fill-rhyme',
@@ -70,7 +71,6 @@ const KINDS = [
   'listen-picture',
   'listen-sentence',
   'listen-word',
-  'deed-true-false',
   'match',
   'match-halves',
   'match-sentence',
@@ -364,15 +364,32 @@ function measure(page: Page, width: number, height: number, question: Question) 
           if (sizeOf(card) < least - 0.5) faults.push(`${at}match card ${sizeOf(card)}px`);
         }
         const leastThing = big ? 56 : 40;
-        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right'))
-          if (sizeOf(card) < leastThing - 0.5) faults.push(`${at}match picture ${sizeOf(card)}px`);
+        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right')) {
+          // Joining words to words: the right card is letters, measured as the left.
+          const letters = /\p{L}/u.test(card.textContent ?? '');
+          const least = letters ? leastMatchSentence : leastThing;
+          if (sizeOf(card) < least - 0.5)
+            faults.push(`${at}match ${letters ? 'card' : 'picture'} ${sizeOf(card)}px`);
+        }
         const answerButtons = sentenceCard
           ? '.kit-choices button, .kit-verdict button'
           : '.kit-choices button';
+        const kind = panel.querySelector<HTMLElement>('[data-kind]')?.dataset.kind ?? '';
+        const textButton = ['picture-sentence', 'right-deed'].includes(kind);
         for (const button of panel.querySelectorAll<HTMLElement>(answerButtons)) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);
-          const least = sentenceCard ? leastSentence : leastWord;
+          // A whole sentence on a button stands in text letters, a step under the
+          // sentence to read: 24px on an iPad, 20 on a phone, 18 held sideways.
+          const least = textButton
+            ? big
+              ? 24
+              : h <= 520
+                ? 18
+                : 20
+            : sentenceCard
+              ? leastSentence
+              : leastWord;
           if (size < least - 0.5) faults.push(`${at}word button ${size}px`);
           const limit = sentenceCard ? sentenceSize : reading;
           if (limit && size > limit + 0.5) faults.push(`${at}word button larger than the word`);
