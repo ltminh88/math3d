@@ -29,6 +29,15 @@ export function vietReadingMs(item: ReasoningItem): number {
   // A sentence the child reads stands in the story.
   const sentence = item.story.params?.sentence;
   if (typeof sentence === 'string') count += syllables(sentence);
+  // Fill-word: the sentence stands beside its blank; the blank itself is not read.
+  if (viet.kind === 'fill-word') {
+    const blank = item.story.params?.blank;
+    if (typeof blank === 'string')
+      count += blank
+        .trim()
+        .split(/\s+/)
+        .filter((token) => token !== '' && token !== '___').length;
+  }
   for (const step of playableSteps(item)) {
     if (step.kind === 'choice')
       for (const option of step.options) {
