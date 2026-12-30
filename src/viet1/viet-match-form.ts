@@ -8,9 +8,11 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { isBlockedSyllable } from './blocked-syllables';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { joinSyllable } from './syllable';
 import { pictured, single } from './viet-forms';
+import { nameableAlone } from './viet-hard-pictures';
 import { makeVietItem, type VietItem } from './viet-item';
 import { headOf, liesInside, nearWords, shuffled, soundAlike } from './viet-pick';
 import { rhymesReadAlike } from './viet-rhyme-groups';
@@ -109,16 +111,21 @@ export function matchWordPicture(rng: Rng, stage: number, tier: SkillTier): Viet
 /** Stage 6, tiers 1 and 3: join each rhyme (with its tone) to a picture whose word
  * carries it. Mostly the stage's new rhymes; only emoji pictures stand on the right. */
 export function matchRhymePicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(stage))).filter(
-    (entry) => !entry.picture?.startsWith('svg:'),
-  );
-  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
-  const fresh = pool.filter((entry) => freshRhymes.has(headOf(entry.word)?.rhyme ?? ''));
-  const from = fresh.length >= 3 && rng() < 0.8 ? fresh : pool;
   const cardOf = (entry: VietWord): string => {
     const head = headOf(entry.word) as NonNullable<ReturnType<typeof headOf>>;
     return joinSyllable('', head.rhyme, head.tone);
   };
+  // The card shows the rhyme alone: it must be a syllable a child may meet by itself, and
+  // since nothing gives the word, the picture must be one a child can name.
+  const pool = pictured(single(wordsUpTo(stage))).filter(
+    (entry) =>
+      !entry.picture?.startsWith('svg:') &&
+      nameableAlone(entry.word) &&
+      !isBlockedSyllable(cardOf(entry)),
+  );
+  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+  const fresh = pool.filter((entry) => freshRhymes.has(headOf(entry.word)?.rhyme ?? ''));
+  const from = fresh.length >= 3 && rng() < 0.8 ? fresh : pool;
   // A rhyme card fits a picture when a name of it carries exactly that rhyme and tone.
   const rhymeFits = (card: string, entry: VietWord): boolean =>
     [entry.word, ...(entry.alsoCalled ?? [])].some((name) =>
