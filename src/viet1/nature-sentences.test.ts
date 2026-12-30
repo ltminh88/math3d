@@ -18,9 +18,9 @@ const NUMBERS = new Set(['một', 'hai', 'ba']);
 const COLOURS = new Set(['đỏ', 'xanh', 'vàng', 'hồng', 'trắng', 'cam', 'xám']);
 
 describe('the nature sentences', () => {
-  it('48 sentences, 5 to 8 syllables, 4 to 6 cards, every syllable sound', () => {
-    expect(STAGE18_SENTENCES).toHaveLength(48);
-    expect(new Set(STAGE18_SENTENCES.map((one) => one.cards.join('|'))).size).toBe(48);
+  it('50 sentences, 5 to 8 syllables, 4 to 6 cards, every syllable sound', () => {
+    expect(STAGE18_SENTENCES).toHaveLength(50);
+    expect(new Set(STAGE18_SENTENCES.map((one) => one.cards.join('|'))).size).toBe(50);
     for (const sentence of STAGE18_SENTENCES) {
       const text = sentence.cards.join(' ');
       expect(sentence.cards.length, text).toBeGreaterThanOrEqual(4);
