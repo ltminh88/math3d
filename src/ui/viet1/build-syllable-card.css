@@ -90,3 +90,24 @@
     min-height: 48px;
   }
 }
+
+/* Three rows of three cards, straight columns: initial, rhyme, tone. On a
+   landscape phone the rows turn into three columns. */
+.viet1-build > .kit-order__bank {
+  display: grid;
+  gap: 8px;
+  justify-items: stretch;
+}
+.viet1-build-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .viet1-build > .kit-order__bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .viet1-build-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

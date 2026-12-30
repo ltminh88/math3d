@@ -5,6 +5,7 @@
 // 8 gates at 6 draw calls each instead of 16).
 import { DoubleSide, Group, Mesh, MeshStandardMaterial, PlaneGeometry, TorusGeometry } from 'three';
 import type { LevelGate } from '../../config/level-gate-config';
+import { getLanguage } from '../../i18n/i18n';
 import type { WorldBuildContext } from '../../world/world-build-context';
 import { WORLD_LIGHTING } from '../../world/world-lighting-tuning';
 import { addBox, addCylinder, addMesh, addSphere } from '../../world/world-primitives';
@@ -78,7 +79,16 @@ export function buildLevelGate(ctx: WorldBuildContext, gate: LevelGate): LevelGa
   }
   addBox(scratch, frame, 0, 3, 0, 3.1, 0.24, 0.24, WOOD);
   group.add(bakedPart(frame, 'frame'));
-  addSign(group, gate.sign, 0, 3.75, 0.05, 1.9, '#ffd064', '#6b4a1c');
+  addSign(
+    group,
+    getLanguage() === 'en' ? (gate.signEn ?? gate.sign) : gate.sign,
+    0,
+    3.75,
+    0.05,
+    1.9,
+    '#ffd064',
+    '#6b4a1c',
+  );
   const locked = portalMaterial(0x9fb0bf, 0x1d2a33, 0.78);
   const open = portalMaterial(0xffe9a3, 0xffc24a, 0.86);
   const portal = new Mesh(new PlaneGeometry(2.3, 2.75), locked);

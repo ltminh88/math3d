@@ -7,6 +7,7 @@
 // Va=getLegacyLanguage, rg=setLegacyLanguage, Cn=translateText, Ln=translateLongText,
 // Wa=translateDomTree, jl=LEGACY_TRANSLATIONS_EN.
 import { appSettings } from '../store/app-settings';
+import { applyEnglishDivisionSign } from './english-division-sign';
 import { applyEnglishTermOverrides } from './english-term-overrides';
 import { LEGACY_TRANSLATIONS_EN } from './legacy-translations-en';
 
@@ -78,6 +79,8 @@ const SENTENCE_RULES: ReadonlyArray<readonly [RegExp, string]> = [
     'Skip count by $1: $2… How many $3s did you count?',
   ],
   [/(\d+) : (\d+) = (\d+)\. Mình cùng thử lại nhé!/g, "$1 : $2 = $3. Let's try again!"],
+  // The division review eyebrow (the multiplication one is in the table).
+  [/ÔN LẠI PHÉP CHIA/g, 'REVIEW DIVISION'],
 ];
 
 export function getLegacyLanguage(): LegacyLanguage {
@@ -93,7 +96,7 @@ export function setLegacyLanguage(language: LegacyLanguage): void {
 /** Whole-string lookup; unknown text is returned unchanged. */
 export function translateText(text: string): string {
   if (currentLanguage === 'vi') return text;
-  return applyEnglishTermOverrides(LEGACY_TRANSLATIONS_EN[text] ?? text);
+  return applyEnglishDivisionSign(applyEnglishTermOverrides(LEGACY_TRANSLATIONS_EN[text] ?? text));
 }
 
 /** Substring replacement (longest key first) plus hint-sentence patterns, for HTML/long text. */
@@ -102,7 +105,7 @@ export function translateLongText(text: string): string {
   let out = ENTRIES_LONGEST_FIRST.reduce((acc, [vi, en]) => acc.split(vi).join(en), text);
   for (const [pattern, replace] of STONE_GROUP_RULES) out = out.replace(pattern, replace);
   for (const [pattern, replacement] of SENTENCE_RULES) out = out.replace(pattern, replacement);
-  return applyEnglishTermOverrides(out);
+  return applyEnglishDivisionSign(applyEnglishTermOverrides(out));
 }
 
 /** Translates text nodes (exact match) and aria-label/title attributes. Never sets innerHTML. */

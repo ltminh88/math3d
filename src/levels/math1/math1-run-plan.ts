@@ -93,9 +93,18 @@ export function planGrade1Run(
   rounds: number,
   stage: number,
 ): ReasoningRoundPlan[] {
-  const stats = learning.stats();
   const skills = GRADE1_STAGES.find((row) => row.stage === stage)?.skills;
   if (!skills?.length) throw new Error(`grade-1 maths: stage ${stage} has no questions`);
+  return planStageRun(learning, rounds, skills);
+}
+
+/** One run of a stage of a grade-1 subject, from the skills the stage asks. */
+export function planStageRun(
+  learning: LevelLearning,
+  rounds: number,
+  skills: readonly string[],
+): ReasoningRoundPlan[] {
+  const stats = learning.stats();
   const shown = new Set<number>();
   const answers: string[] = [];
   const sums = new Set<string | undefined>();
@@ -114,7 +123,8 @@ export function planGrade1Run(
   const previous = learning.lastRun?.previous ?? [];
   const missedBefore = new Set<number>();
   let rareRound = -1;
-  return stageSkills(skills, stats, rounds).map((skillId, round) => {
+  const skillRounds = stageSkills(skills, stats, rounds);
+  return skillRounds.map((skillId, round) => {
     const factKey = skillKey(skillId);
     const tier = skillTierOf(stats[factKey]);
     const draw = () =>
@@ -152,7 +162,14 @@ export function planGrade1Run(
       if (shows) numbers.add(shows);
       rareMet ||= rare === true;
     } else {
-      if (rareRound < 0) rareRound = randInt(learning.rng, round, rounds - 1);
+      if (rareRound < 0) {
+        // The one rare sum stands in a round of its own skill, so a stage
+        // that mixes sum skills with others still deals exactly one.
+        const own = skillRounds
+          .map((id, i) => (id === skillId && i >= round ? i : -1))
+          .filter((i) => i >= 0);
+        rareRound = own[randInt(learning.rng, 0, own.length - 1)] as number;
+      }
       const rare = round === rareRound;
       const unwanted = (other: PracticeItem, rareMatters = true): boolean =>
         (rareMatters && Boolean((other as Grade1Item).rare) !== rare) ||

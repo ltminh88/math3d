@@ -1,6 +1,7 @@
 // Length-ladder picture (boost, Phase 2B): the units m -> dm -> cm -> mm as
 // four steps down a staircase, with x10 / :10 arrows between them. The
 // highlighted pair (the conversion the item asks about) is filled gold.
+import { getLanguage } from '../../../i18n/i18n';
 import { svgEl } from '../../../levels/workshop/workshop-shape-svg';
 import type { LengthScene } from '../../../measurement/length-scene-types';
 import type { LengthUnit } from '../../../measurement/length-units';
@@ -53,7 +54,17 @@ function renderLengthLadder(scene: LengthScene): SVGElement {
           class: 'ds-point',
         }),
       );
-      svg.append(dsLabel(ax + 24, ay - 10, scene.arrows ?? '×10', 'start', 'ds-ladder-arrow'));
+      const drawn = scene.arrows ?? '×10';
+      svg.append(
+        dsLabel(
+          ax + 24,
+          ay - 10,
+          // English writes division with ÷, Vietnamese keeps :10.
+          getLanguage() === 'en' ? drawn.replace(':10', '÷10') : drawn,
+          'start',
+          'ds-ladder-arrow',
+        ),
+      );
     }
   });
   return svg;

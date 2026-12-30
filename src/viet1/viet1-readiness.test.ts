@@ -1,17 +1,29 @@
-// Stages 1–4 are written but closed: no Vietnamese stage reaches a child in this PR, so the
-// third subject button does not stand on the page yet.
+// Which Vietnamese stages may reach a child: only listed ones, and only written stages are
+// listed. A test build may open every written stage.
 import { describe, expect, it } from 'vitest';
-import { anyVietStageReady, VIET1_READY_STAGES, vietStageReady } from './viet1-readiness';
+import {
+  anyVietStageReady,
+  VIET1_READY_STAGES,
+  VIET1_WRITTEN_STAGES,
+  vietStageReady,
+} from './viet1-readiness';
 
-describe('Vietnamese stages stay closed', () => {
-  it('no stage is ready', () => {
-    expect(VIET1_READY_STAGES).toEqual([]);
-    expect(anyVietStageReady()).toBe(false);
-    for (const stage of [1, 2, 3, 4]) expect(vietStageReady(stage)).toBe(false);
+describe('Vietnamese stages a child may reach', () => {
+  it('a stage is ready only when it is listed, and only written stages are listed', () => {
+    for (let stage = 1; stage <= 24; stage++) {
+      const listed = VIET1_READY_STAGES.includes(stage);
+      expect(vietStageReady(stage), `stage ${stage}`).toBe(listed);
+      if (listed) expect(VIET1_WRITTEN_STAGES).toContain(stage);
+    }
+    expect(anyVietStageReady()).toBe(VIET1_READY_STAGES.length > 0);
   });
-  it('a test build may open the written stages', () => {
-    expect(vietStageReady(1, { mode: 'test', override: true })).toBe(true);
-    expect(vietStageReady(5, { mode: 'test', override: true })).toBe(false);
-    expect(vietStageReady(1, { mode: 'production', override: true })).toBe(false);
+  it('a test build may open the written stages, a release only the listed ones', () => {
+    for (const stage of VIET1_WRITTEN_STAGES) {
+      expect(vietStageReady(stage, { mode: 'test', override: true })).toBe(true);
+      expect(vietStageReady(stage, { mode: 'production', override: true })).toBe(
+        VIET1_READY_STAGES.includes(stage),
+      );
+    }
+    expect(vietStageReady(25, { mode: 'test', override: true })).toBe(false);
   });
 });

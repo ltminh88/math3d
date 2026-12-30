@@ -10,11 +10,11 @@ import type { TermTestSlot } from './term-test-plan';
 
 export const GRADE1_TERM_TEST_SLOTS: readonly TermTestSlot[] = Object.freeze([
   { area: 'counting', tier: 1, pool: ['g1-count-to-10', 'g1-count-to-5'] },
-  { area: 'more-less', tier: 1, pool: ['g1-more-less', 'g1-signs'] },
+  { area: 'more-less', tier: 1, pool: ['g1-more-less', 'g1-signs', 'g1-greatest-least'] },
   { area: 'parts-and-sequence', tier: 1, pool: ['g1-how-many-and', 'g1-number-sequence'] },
   { area: 'add-10', tier: 1, pool: ['g1-join-groups', 'g1-add-within-10'] },
   { area: 'take-10', tier: 1, pool: ['g1-take-some-away', 'g1-take-within-10'] },
-  { area: 'compare-sums', tier: 2, pool: ['g1-compare-sums', 'g1-match-sums'] },
+  { area: 'compare-sums', tier: 2, pool: ['g1-compare-sums', 'g1-match-sums', 'g1-two-signs'] },
   { area: 'flat-shapes', tier: 2, pool: ['g1-flat-shapes', 'g1-count-shapes'] },
   { area: 'solids-and-places', tier: 2, pool: ['g1-box-and-cube', 'g1-where-is-it'] },
   {
@@ -32,6 +32,7 @@ export const GRADE1_TERM_TEST_SLOTS: readonly TermTestSlot[] = Object.freeze([
       'g1-match-sums',
       'g1-add-within-10',
       'g1-take-within-10',
+      'g1-two-signs',
     ],
   },
 ]);

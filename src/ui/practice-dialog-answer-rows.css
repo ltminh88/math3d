@@ -26,6 +26,20 @@
   }
 }
 
+/* The longest English reading is 54 letters ("seventy-three thousand three hundred
+   and seventy-three"), a line more per button than the Vietnamese one: on a low
+   sideways frame the four readings scrolled the item area (25 px at 740x360) where
+   the Vietnamese ones fit. Sentence answers keep their 16 px text there; only
+   the lines stand closer and the button padding narrows, buttons still well
+   over 44 px, so the whole question stands in the frame again. */
+@media (max-height: 520px) {
+  #dialog-content .kit-step-card .kit-choices--sentences .kit-choices__pair button {
+    font-size: 16px;
+    line-height: 1.2;
+    padding: 5px 7px;
+  }
+}
+
 /* An upright phone has no room for a long answer in half a row. Without a picture it has the
    height for one to a row, which reads better; under a picture, four rows left a clock 77 px high
    just when its hint said to look at it. */
