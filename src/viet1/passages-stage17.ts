@@ -81,7 +81,7 @@ export const STAGE17_PASSAGES: readonly Passage[] = [
     pictures: ['🐿️', '🌳'],
     questions: [
       { ask: 'Sóc nhặt gì?', right: 'hạt dẻ', wrong: ['quả táo', 'hạt ngô'] },
-      { ask: 'Sóc chia hạt cho ai?', right: 'bạn chim', wrong: ['bạn thỏ', 'bạn mèo'] },
+      { ask: 'Sóc chia hạt cho ai?', right: 'bạn chim', wrong: ['sóc', 'bạn mèo'] },
     ],
     idea: {
       right: 'Sóc chia hạt cho chim.',
