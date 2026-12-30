@@ -9,9 +9,22 @@ import { SOLID_FORMS } from '../shapes-and-place/solid-forms';
 import { drawFlatShape } from './flat-shape-drawing';
 import { drawSolid } from './solid-drawing';
 import { drawSolidThing } from './solid-things-drawing';
+import { graphemes, wordPictureAt } from './word-picture-picture';
 
 /** The face of a button that carries `drawing`, the `place`-th button of its row. */
 export function shapeInAButton(drawing: string, place = 0): SVGSVGElement {
+  if (drawing.startsWith('picture:')) {
+    const picture = drawing.slice('picture:'.length);
+    // Two things side by side get a wide face, each as large as a thing standing alone.
+    const two = graphemes(picture).length > 1;
+    const face = svgEl('svg', {
+      viewBox: two ? '-6 -6 232 132' : '-6 -6 132 132',
+      class: two ? 'g1-shape-face g1-shape-face--two' : 'g1-shape-face',
+      'aria-hidden': 'true',
+    });
+    face.append(wordPictureAt(picture, two ? 110 : 60, 60, two ? 220 : 110));
+    return face;
+  }
   const [formId = '', colour] = drawing.split(':');
   const face = svgEl('svg', {
     viewBox: '-6 -6 132 132',

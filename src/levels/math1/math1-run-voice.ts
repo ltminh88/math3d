@@ -15,13 +15,16 @@ export interface RunVoice {
   end(): void;
 }
 
-export function createRunVoice(signal: AbortSignal): RunVoice {
+export function createRunVoice(
+  signal: AbortSignal,
+  aloud: (item: ReasoningItem, stepIndex: number) => string = questionAloud,
+): RunVoice {
   let speaker: QuestionSpeaker | null = null;
   let answering = false;
   return {
     ask(card, item, currentStep) {
       speaker = mountQuestionSpeaker(card, {
-        question: () => questionAloud(item, currentStep()),
+        question: () => aloud(item, currentStep()),
         signal,
       });
       answering = true;

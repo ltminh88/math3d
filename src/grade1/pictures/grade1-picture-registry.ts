@@ -23,6 +23,7 @@ import { drawTwoPartBar } from './two-part-bar-picture';
 import { drawTwoRows } from './two-rows-picture';
 import { drawWeekStrip } from './week-strip-picture';
 import { drawWhere } from './where-picture';
+import { drawWordPicture } from './word-picture-picture';
 
 const PICTURES: {
   readonly [K in Grade1SceneKind]: DrawGrade1Picture<Extract<Grade1Scene, { kind: K }>>;
@@ -46,6 +47,7 @@ const PICTURES: {
   'g1-where': drawWhere,
   'g1-column-sum': drawColumnSum,
   'g1-two-part-bar': drawTwoPartBar,
+  'g1-word-picture': drawWordPicture,
 };
 
 export const hasGrade1Picture = (kind: string): boolean => Object.hasOwn(PICTURES, kind);

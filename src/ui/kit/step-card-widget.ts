@@ -1,5 +1,6 @@
 // The input widget for one step of a step card, picked by the step's kind: number
-// pad, choices, Đúng/Sai, clock, tap-order, tap-match or toggles + Xong. The card
+// pad, choices, Đúng/Sai, clock, tap-order, tap-match or toggles + Xong. An order step
+// with rows is build-a-syllable. The card
 // keeps the step chain and checks every answer the widget submits.
 
 import { shapeInAButton } from '../../grade1/pictures/shape-in-a-button';
@@ -9,6 +10,7 @@ import {
   wrongPairs,
 } from '../../reasoning/reasoning-step-answers';
 import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
+import { createBuildSyllableStep } from './build-syllable-step';
 import { createChoiceButtons } from './choice-buttons';
 import { createClockSetter } from './clock-setter';
 import { createMultiSelectButtons } from './multi-select-buttons';
@@ -97,6 +99,18 @@ export function createStepWidget(
     return step.snapMinutes === 60
       ? { ...clock, settle: () => clock.settle(step.h) }
       : { element: clock.element, destroy: clock.destroy };
+  }
+  if (step.kind === 'order' && step.rows) {
+    const build = createBuildSyllableStep(
+      { ...step, rows: step.rows },
+      (sequence) => {
+        const before = host.currentStep();
+        submit(sequence);
+        if (host.currentStep() === before) build.markWrong();
+      },
+      doc,
+    );
+    return build;
   }
   if (step.kind === 'order') {
     const order = createTapOrderStep(

@@ -3,12 +3,17 @@
 // top while the stages scroll by, so no tab slides away under the finger that pressed it. A page
 // with one subject has no bar: it is the page it was before there were two.
 import { anyGrade1StageReady } from '../../grade1/grade1-readiness';
+import { anyVietStageReady } from '../../viet1/viet1-readiness';
 import { mathAllowed } from '../learner-landing';
 import { th } from './english-home-strings';
 import './home-subject-tabs.css';
 
-const SUBJECTS = ['english', 'maths'] as const;
-export type HomeSubject = (typeof SUBJECTS)[number];
+export type HomeSubject = 'english' | 'maths' | 'vietnamese';
+
+/** Vietnamese stands third, and only once a Vietnamese stage is open; until then the bar is
+ * exactly the two-subject bar it was. */
+const subjects = (): readonly HomeSubject[] =>
+  anyVietStageReady() ? ['english', 'maths', 'vietnamese'] : ['english', 'maths'];
 
 /** The other child finds maths in the village; this one finds it here, once a stage is ready. */
 export const twoSubjects = (): boolean => !mathAllowed() && anyGrade1StageReady();
@@ -24,7 +29,7 @@ function addBar(page: HTMLElement, onChoose: (subject: HomeSubject) => void): HT
   tabs.setAttribute('role', 'group');
   tabs.setAttribute('aria-label', th('subjects'));
   tabs.append(
-    ...SUBJECTS.map((subject) => {
+    ...subjects().map((subject) => {
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'home-subject-tab';
@@ -54,9 +59,12 @@ export function renderHomeSubjectTabs(
   if (!twoSubjects()) {
     shown?.replaceWith(...greetingOf(page));
     delete page.dataset.subject;
+    delete page.dataset.subjects;
     return;
   }
   page.dataset.subject = open;
+  if (subjects().length > 2) page.dataset.subjects = String(subjects().length);
+  else delete page.dataset.subjects;
   const bar = shown ?? addBar(page, onChoose);
   for (const tab of bar.querySelectorAll<HTMLElement>('.home-subject-tab'))
     tab.setAttribute('aria-pressed', String(tab.dataset.subject === open));

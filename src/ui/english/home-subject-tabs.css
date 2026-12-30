@@ -128,3 +128,53 @@
     --tab: 48px;
   }
 }
+
+/* Three subjects: the greeting keeps its line and the tabs share a row of their own, so no
+   title is squeezed into a column and every tab stays a finger tall. */
+.english-home[data-subjects="3"] .home-subject-bar {
+  grid-template-columns: 1fr;
+}
+.english-home[data-subjects="3"] .home-subject-tabs {
+  grid-area: auto;
+  order: 3;
+}
+.english-home[data-subjects="3"] .home-subject-tab {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* Three subjects on a narrow phone: the longest tab name still fits its third of the bar,
+   and nothing slides sideways. */
+@media (max-width: 420px) {
+  .english-home[data-subjects="3"] .home-subject-tabs {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    padding-inline: 2px;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Three subjects on a phone held sideways: one row, at most 60px tall. The pressed tab
+   already says the subject's name, so the greeting and the title stand down here. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .english-home[data-subjects="3"] {
+    --air: 4px;
+    scroll-padding-top: 60px;
+  }
+  .english-home[data-subjects="3"] .home-subject-bar {
+    margin-bottom: 4px;
+    padding-block: var(--air);
+  }
+  .english-home[data-subjects="3"] .english-home-hello,
+  .english-home[data-subjects="3"] .english-home-title {
+    display: none;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    min-height: 44px;
+  }
+}

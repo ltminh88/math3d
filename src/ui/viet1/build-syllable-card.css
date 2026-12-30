@@ -1,0 +1,113 @@
+/* The build card: the joined syllable big on top, three rows of cards under it, each card a
+   finger tall. Rows wrap instead of shrinking, so a narrow phone keeps readable letters. */
+.viet1-build {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 16px;
+}
+.viet1-build-shown {
+  min-height: 72px;
+  font-family: var(--font-display, inherit);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.viet1-build-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.viet1-build-card {
+  min-width: 64px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 1px solid #d6dfc7;
+  border-radius: 16px;
+  background: #edf0e0;
+  font-family: var(--font-display, inherit);
+  font-size: 24px;
+  font-weight: 800;
+}
+.viet1-build-card[aria-pressed="true"] {
+  border-color: var(--ink, #223);
+  background: var(--ink, #223);
+  color: #fffbeb;
+}
+.viet1-build-check {
+  min-width: 140px;
+  min-height: 56px;
+  border: 1px solid #d6dfc7;
+  border-radius: 16px;
+  background: #fffbeb;
+  font-family: var(--font-display, inherit);
+  font-size: 20px;
+  font-weight: 800;
+}
+.viet1-build-check:disabled {
+  background: #f3f1e6;
+  color: #59614c;
+}
+.viet1-tone-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  border: 2px dashed #b9c4a3;
+  border-radius: 10px;
+}
+.viet1-tone-mark svg {
+  display: block;
+  height: 28px;
+  width: 28px;
+}
+.viet1-build-card[aria-pressed="true"] .viet1-tone-mark {
+  border-color: #fffbeb;
+}
+.viet1-tone-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+.viet1-build-card.viet1-build-wrong {
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .viet1-build {
+    gap: 8px;
+    padding: 10px;
+  }
+  .viet1-build-shown {
+    min-height: 48px;
+    font-size: 40px;
+  }
+  .viet1-build-card,
+  .viet1-build-check {
+    min-height: 48px;
+  }
+}
+
+/* Three rows of three cards, straight columns: initial, rhyme, tone. On a
+   landscape phone the rows turn into three columns. */
+.viet1-build > .kit-order__bank {
+  display: grid;
+  gap: 8px;
+  justify-items: stretch;
+}
+.viet1-build-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .viet1-build > .kit-order__bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .viet1-build-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

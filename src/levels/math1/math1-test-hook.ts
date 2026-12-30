@@ -35,16 +35,26 @@ export interface Math1TestHook {
 declare global {
   interface Window {
     __math1?: Math1TestHook;
+    __viet1?: Math1TestHook;
   }
 }
 
-export function installMath1TestHook(controller: NumberfortRoundController): () => void {
+export interface StageTestHookOptions {
+  readonly windowKey: '__math1' | '__viet1';
+  readonly level: string;
+  readonly skills: readonly string[];
+}
+
+export function installStageTestHook(
+  controller: NumberfortRoundController,
+  options: StageTestHookOptions,
+): () => void {
   const put = (plan: ReasoningRoundPlan): void => {
     (controller.plans as ReasoningRoundPlan[])[0] = plan;
     (controller as unknown as { index: number }).index = 0;
     controller.startRound();
   };
-  window.__math1 = {
+  window[options.windowKey] = {
     state: () => ({
       round: controller.round,
       total: controller.total,
@@ -61,8 +71,8 @@ export function installMath1TestHook(controller: NumberfortRoundController): () 
     },
   };
   const removeSweep = installLevelSweepHook({
-    level: 'math1',
-    skills: GRADE1_ENTRIES.map(({ id }) => id),
+    level: options.level,
+    skills: options.skills,
     present(skillId, seed, tier) {
       const stats = sweepStats(skillId, tier);
       const item = levelSkillItem(skillId, sweepRng(seed), tier, stats, new Set());
@@ -72,6 +82,14 @@ export function installMath1TestHook(controller: NumberfortRoundController): () 
   });
   return () => {
     removeSweep();
-    delete window.__math1;
+    delete window[options.windowKey];
   };
+}
+
+export function installMath1TestHook(controller: NumberfortRoundController): () => void {
+  return installStageTestHook(controller, {
+    windowKey: '__math1',
+    level: 'math1',
+    skills: GRADE1_ENTRIES.map(({ id }) => id),
+  });
 }

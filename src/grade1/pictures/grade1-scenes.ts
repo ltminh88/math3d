@@ -152,6 +152,13 @@ export interface TwoPartBarScene {
   readonly unknown: 'first' | 'second' | 'total' | 'difference';
 }
 
+/** The picture of a Vietnamese word: one picture, or two (who, and what). Its label
+ * says only "Tranh", never the name of the thing. */
+export interface WordPictureScene {
+  readonly kind: 'g1-word-picture';
+  readonly pictures: readonly string[];
+}
+
 export type Grade1Scene =
   | ThingsToCountScene
   | TenFrameScene
@@ -171,5 +178,6 @@ export type Grade1Scene =
   | SolidObjectScene
   | WhereScene
   | ColumnSumScene
-  | TwoPartBarScene;
+  | TwoPartBarScene
+  | WordPictureScene;
 export type Grade1SceneKind = Grade1Scene['kind'];

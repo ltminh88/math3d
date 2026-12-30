@@ -73,6 +73,13 @@ export type ReasoningStep =
       readonly prompt: PromptRef;
       readonly tiles: readonly PromptRef[];
       readonly answer: readonly number[];
+      /** The cards lie in rows, one to be taken from each: first sound, rhyme, tone. `tiles` holds
+       * them one row after the other, `answer` the right card of each row. */
+      readonly rows?: {
+        readonly initials: readonly string[];
+        readonly rhymes: readonly string[];
+        readonly tones: readonly string[];
+      };
     }
   /** Tap left, then right, to pair them; "Xong" checks all pairs. `pairs[i]` is
    * the index into `right` matched with `left[i]`. A wrong pair records the
