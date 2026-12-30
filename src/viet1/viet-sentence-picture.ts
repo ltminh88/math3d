@@ -8,12 +8,13 @@ import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { pairOption } from './viet-listen-sentence';
 import {
-  buttonSentences,
-  type SceneSentence,
+  type AnySentence,
   canDealWrongScenes,
   pickSentence,
   printedSentence,
+  type SceneSentence,
   sentenceText,
+  sentenceWith,
   wrongSentences,
 } from './viet-sentence-pick';
 
@@ -25,9 +26,45 @@ export function sentencePicture(
   tier: SkillTier,
   table: readonly SceneSentence[],
 ): VietItem {
-  const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table),
+  const sentence = pickSentence(
+    rng,
+    table.filter((one) => one.seen || one.pictures),
+    (one) => Boolean(one.seen) || canDealWrongScenes(one, table),
   );
+  if (sentence.seen) {
+    const seen = sentence.seen;
+    const altered = (word: string): string =>
+      sentence.asked ? sentenceWith(sentence as AnySentence, word) : sentenceText(sentence);
+    const seenOption = (picture: string, text: string, correct: boolean) => ({
+      id: text,
+      label: { key: 'word', params: { word: text } },
+      drawing: `picture:${picture}`,
+      correct,
+    });
+    const wrong = (sentence.wrong ?? []).map((word, at) =>
+      seenOption(seen.wrong[at] as string, altered(word), false),
+    );
+    return makeVietItem(
+      stage,
+      tier,
+      'sentence-picture',
+      sentenceText(sentence),
+      {
+        key: 'sentencePicture',
+        params: {
+          sentence: sentenceText(sentence),
+          words: [sentenceText(sentence), ...wrong.map((one) => one.id)].join(', '),
+        },
+      },
+      choiceStep(
+        rng,
+        seenOption(seen.right, sentenceText(sentence), true),
+        wrong,
+        printedSentence(sentence),
+      ),
+      [hint('hintRead'), hint('hintSentencePicture')],
+    );
+  }
   const wrong = wrongSentences(rng, sentence, table);
   const scenes = [sentence, ...wrong];
   return makeVietItem(

@@ -280,7 +280,15 @@ export type Form =
   | 'picture-sentence'
   | 'match-halves'
   | 'right-deed'
-  | 'deed-true-false';
+  | 'deed-true-false'
+  | 'passage-picture'
+  | 'passage-question'
+  | 'passage-idea'
+  | 'passage-true-false'
+  | 'passage-events'
+  | 'find-in-sentence'
+  | 'match-job'
+  | 'proper-name';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -307,6 +315,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Does this sentence match the picture?', 'sentence-true-false'],
     ['Nhìn tranh, chọn câu đúng.', 'picture-sentence'],
     ['Look at the picture and choose the right sentence.', 'picture-sentence'],
+    ['Nối người với nơi làm việc.', 'match-job'],
+    ['Match each person to where they work.', 'match-job'],
     ['Nối hai nửa thành câu đúng.', 'match-halves'],
     ['Match the halves to make sentences.', 'match-halves'],
     ['Việc nào nên làm?', 'right-deed'],
@@ -357,9 +367,21 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Look at the picture and choose the missing word: (.+)$/, 'fill-word'],
     [/^Chọn từ còn thiếu: (.+)$/, 'fill-word'],
     [/^Choose the missing word: (.+)$/, 'fill-word'],
+    [/^Đọc bài, chọn tranh đúng: (.+)$/, 'passage-picture'],
+    [/^Read this and choose the right picture: (.+)$/, 'passage-picture'],
+    [/^Đọc bài rồi trả lời: (.+)$/, 'passage-question'],
+    [/^Read this, then answer: (.+)$/, 'passage-question'],
+    [/^Đọc bài rồi xếp thẻ: (.+)$/, 'passage-events'],
+    [/^Read this, then order the cards: (.+)$/, 'passage-events'],
+    [/^Chọn cách viết đúng tên riêng: (.+)$/, 'proper-name'],
+    [/^Choose the right way to write the name: (.+)$/, 'proper-name'],
     [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
     [/^Which syllable has the (.+) tone\?$/, 'find-tone'],
   ];
+  const findIn = story.match(
+    /^(?:Tìm tiếng có vần|Find the syllable with the rhyme) (.+?) (?:trong câu:|in this sentence:) (.+)$/,
+  );
+  if (findIn) return { form: 'find-in-sentence', asked: `${findIn[1]}\n${findIn[2]}` };
   for (const [pattern, form] of patterns) {
     const found = story.match(pattern);
     if (found) return { form, asked: found[1] as string };
@@ -380,16 +402,44 @@ export interface SolverSentence {
   readonly alsoTakes?: readonly string[];
   readonly good?: boolean;
   readonly about?: string;
+  readonly seen?: { readonly right: string; readonly wrong: readonly [string, string] };
+}
+
+export interface SolverPassage {
+  readonly sentences: readonly string[];
+  readonly pictures?: readonly [string, string];
+  readonly questions: readonly {
+    readonly ask: string;
+    readonly right: string;
+    readonly wrong: readonly [string, string];
+  }[];
+  readonly idea?: { readonly right: string; readonly wrong: readonly [string, string] };
+  readonly events?: readonly string[];
+  readonly says?: { readonly right: string; readonly wrong: string };
+}
+
+export interface SolverJob {
+  readonly job: string;
+  readonly place: string;
+  readonly alsoAt?: readonly string[];
 }
 
 export function solve(
   item: VietItem,
   dictionary: readonly { word: string; picture?: string; alsoCalled?: readonly string[] }[] = [],
   sentences: readonly SolverSentence[] = [],
+  tables: { passages?: readonly SolverPassage[]; jobs?: readonly SolverJob[] } = {},
 ): Form {
   const story = renderVietPrompt(item.story);
   check(!/\{\w+\}/.test(story), `unfilled story: ${story}`);
-  const { form, asked } = readStory(story);
+  const read = readStory(story);
+  const asked = read.asked;
+  let form = read.form;
+  if (form === 'passage-question') {
+    const promptKey = item.steps[0]?.prompt.key;
+    if (promptKey === 'passageIdeaPrompt') form = 'passage-idea';
+    if (promptKey === 'passageTrueFalsePrompt') form = 'passage-true-false';
+  }
   const where = `${form} “${story}”`;
   const step = item.steps[0];
   check(item.steps.length === 1 && step !== undefined, `${where}: not one step`);
@@ -596,7 +646,30 @@ export function solve(
       checkShownClean(read, where);
       const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === read);
       check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${asked}”`);
-      pairButtons(fitting[0] as SolverSentence, where);
+      const owner = fitting[0] as SolverSentence;
+      if (owner.seen) {
+        const seen = owner.seen;
+        shown.forEach((button, at) => {
+          matches[at] = button.picture === seen.right;
+          if (matches[at]) {
+            check(button.label === read, `${where}: right button is named “${button.label}”`);
+          } else {
+            const wrongAt = seen.wrong.indexOf(button.picture as never);
+            check(wrongAt >= 0, `${where}: button ${button.picture} is no seen picture`);
+            const altered = owner.cards
+              .map((card, i) =>
+                i === owner.cards.indexOf(owner.asked ?? '')
+                  ? ((owner.wrong ?? [])[wrongAt] ?? '')
+                  : card,
+              )
+              .join(' ');
+            check(
+              button.label === altered,
+              `${where}: button ${button.picture} is named “${button.label}”, not “${altered}”`,
+            );
+          }
+        });
+      } else pairButtons(owner, where);
     } else if (form === 'fix-sentence') {
       check(pictures.length === 2, `${where}: expected two pictures`);
       const read = readPrinted(asked, where);
@@ -640,11 +713,12 @@ export function solve(
         );
       });
     } else if (form === 'fill-word') {
-      check(pictures.length === 0 || pictures.length === 2, `${where}: expected a scene or none`);
+      check(pictures.length <= 2, `${where}: expected a scene or none`);
       const read = readPrinted(asked, where);
       const fitting = sentences.filter(
         (sentence) =>
-          JSON.stringify(sentence.pictures ?? []) === JSON.stringify(pictures) &&
+          JSON.stringify(sentence.seen ? [sentence.seen.right] : (sentence.pictures ?? [])) ===
+            JSON.stringify(pictures) &&
           sentence.cards
             .map((card, at) => (at === sentence.cards.indexOf(sentence.asked ?? '') ? '___' : card))
             .join(' ') === read,
@@ -659,6 +733,23 @@ export function solve(
             ((sentence.wrong ?? []) as readonly string[]).includes(button.text),
             `${where}: button ${button.text} is no wrong word of the sentence`,
           );
+      });
+    } else if (form === 'picture-sentence' && pictures.length === 1) {
+      const owners = sentences.filter((one) => one.seen?.right === pictures[0]);
+      check(owners.length === 1, `${where}: ${owners.length} sentences are seen as shown`);
+      const owner = owners[0] as SolverSentence;
+      shown.forEach((button, at) => {
+        const read = readPrinted(button.text, where);
+        checkShownClean(read, where);
+        matches[at] = read === owner.cards.join(' ');
+        if (!matches[at]) {
+          const altered = (owner.wrong ?? []).map((word) =>
+            owner.cards
+              .map((card, i) => (i === owner.cards.indexOf(owner.asked ?? '') ? word : card))
+              .join(' '),
+          );
+          check(altered.includes(read), `${where}: wrong button “${read}” is no altered sentence`);
+        }
       });
     } else if (form === 'picture-sentence') {
       check(pictures.length === 2, `${where}: expected two pictures`);
@@ -700,6 +791,122 @@ export function solve(
           owners.some((one, at) => !matches[at] && one.about === target.about),
           `${where}: the same-about deed does not stand beside`,
         );
+    } else if (
+      form === 'passage-picture' ||
+      form === 'passage-question' ||
+      form === 'passage-idea'
+    ) {
+      const passages = tables.passages ?? [];
+      const fitting = passages.filter((one) => one.sentences.join(' ') === asked);
+      check(fitting.length === 1, `${where}: ${fitting.length} passages read as shown`);
+      const passage = fitting[0] as SolverPassage;
+      if (form === 'passage-picture') {
+        let firstShared = false;
+        let secondShared = false;
+        shown.forEach((button, at) => {
+          const pair = button.picture.split('|');
+          check(pair.length === 2, `${where}: button ${at} is no picture pair`);
+          const owner = passages.find((one) => one.sentences[0] === button.label);
+          check(
+            owner !== undefined && JSON.stringify(owner.pictures) === JSON.stringify(pair),
+            `${where}: button ${at} named “${button.label}” does not hold its scene`,
+          );
+          matches[at] = JSON.stringify(pair) === JSON.stringify(passage.pictures ?? []);
+          if (matches[at]) return;
+          const shared = pair.filter((picture) =>
+            (passage.pictures ?? ([] as readonly string[])).includes(picture),
+          ).length;
+          check(shared === 1, `${where}: wrong pair ${button.picture} shares ${shared} pictures`);
+          if (pair[0] === passage.pictures?.[0]) firstShared = true;
+          if (pair[1] === passage.pictures?.[1]) secondShared = true;
+        });
+        check(firstShared && secondShared, `${where}: wrong pairs share one side only`);
+      } else if (form === 'passage-question') {
+        const prompt = renderVietPrompt(step.prompt);
+        const question = passage.questions.find((one) => one.ask === prompt);
+        check(question !== undefined, `${where}: no question asks “${prompt}”`);
+        shown.forEach((button, at) => {
+          checkShownClean(button.text, where);
+          matches[at] = button.text === question?.right;
+          if (!matches[at])
+            check(
+              ((question?.wrong ?? []) as readonly string[]).includes(button.text),
+              `${where}: button ${button.text} is no wrong answer of the question`,
+            );
+        });
+      } else {
+        check(
+          ['Câu nào kể đúng cả bài?', 'Which sentence tells the whole story?'].includes(
+            renderVietPrompt(step.prompt),
+          ),
+          `${where}: the prompt does not ask for the whole story`,
+        );
+        shown.forEach((button, at) => {
+          const read = readPrinted(button.text, where);
+          checkShownClean(read, where);
+          matches[at] = button.text === passage.idea?.right;
+          if (!matches[at])
+            check(
+              ((passage.idea?.wrong ?? []) as readonly string[]).includes(button.text),
+              `${where}: button “${button.text}” is no half-right sentence`,
+            );
+        });
+      }
+    } else if (form === 'find-in-sentence') {
+      const [rhyme, printed] = asked.split('\n');
+      const read = readPrinted(printed as string, where);
+      checkShownClean(read, where);
+      const syllables = read.split(' ');
+      const rhymes = syllables.map((one) => splitByHand(one)?.rhyme ?? '');
+      check(
+        rhymes.filter((one) => one === rhyme).length === 1,
+        `${where}: rhyme ${rhyme} stands in ${rhymes.filter((one) => one === rhyme).length} syllables`,
+      );
+      const right = syllables[rhymes.indexOf(rhyme as string)] as string;
+      const texts = shown.map((button) => button.text);
+      check(new Set(texts).size === texts.length, `${where}: a button stands twice`);
+      const sharesLetter = (one: string): boolean =>
+        [...(splitByHand(one)?.rhyme ?? '')].some((letter) => (rhyme as string).includes(letter));
+      const nearAvailable = [...new Set(syllables.filter((one) => one !== right))].filter(
+        (one) => splitByHand(one)?.rhyme !== rhyme && sharesLetter(one),
+      ).length;
+      let nearShown = 0;
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        check(
+          syllables.includes(button.text),
+          `${where}: button ${button.text} is not in the sentence`,
+        );
+        matches[at] = splitByHand(button.text)?.rhyme === rhyme;
+        if (!matches[at] && sharesLetter(button.text)) nearShown++;
+      });
+      check(
+        nearShown === Math.min(2, nearAvailable),
+        `${where}: ${nearShown} wrong buttons share a letter with ${rhyme}, ${nearAvailable} could`,
+      );
+    } else if (form === 'proper-name') {
+      const read = readPrinted(asked, where);
+      const fitting = sentences.filter(
+        (sentence) =>
+          sentence.cards
+            .map((card, at) => (at === sentence.cards.indexOf(sentence.asked ?? '') ? '___' : card))
+            .join(' ') === read,
+      );
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the blank`);
+      const sentence = fitting[0] as SolverSentence;
+      const capitalised = (name: string): boolean =>
+        name.split(' ').every((one) => one.charAt(0) === one.charAt(0).toUpperCase());
+      check(capitalised(sentence.asked ?? ''), `${where}: the name carries no capital`);
+      shown.forEach((button, at) => {
+        matches[at] = button.text === sentence.asked;
+        if (!matches[at]) {
+          check(
+            ((sentence.wrong ?? []) as readonly string[]).includes(button.text),
+            `${where}: button ${button.text} is no wrong spelling of the name`,
+          );
+          check(!capitalised(button.text), `${where}: wrong button ${button.text} is capitalised`);
+        }
+      });
     } else if (form === 'find-initial' || form === 'find-rhyme' || form === 'find-tone') {
       check(asked !== '', `${where}: the story asks about nothing`);
       if (form === 'find-tone')
@@ -744,6 +951,28 @@ export function solve(
       solved[0] === marked[0],
       `${where}: solver picks button ${solved[0]}, question marks ${marked[0]} ` +
         `(${shown.map((b) => b.text || b.picture).join(' / ')})`,
+    );
+    return form;
+  }
+
+  if (step.kind === 'verdict' && form === 'passage-true-false') {
+    check(
+      ['Câu này có đúng với bài không?', 'Does this sentence match the text?'].includes(
+        renderVietPrompt(step.prompt),
+      ),
+      `${where}: the prompt does not ask against the text`,
+    );
+    const fitting = (tables.passages ?? []).filter((one) => one.sentences.join(' ') === asked);
+    check(fitting.length === 1, `${where}: ${fitting.length} passages read as shown`);
+    const passage = fitting[0] as SolverPassage;
+    const statement = renderVietPrompt(step.statement);
+    check(
+      statement === passage.says?.right || statement === passage.says?.wrong,
+      `${where}: statement “${statement}” is neither saying of the passage`,
+    );
+    check(
+      step.answer === (statement === passage.says?.right),
+      `${where}: statement matches the text: ${statement === passage.says?.right}`,
     );
     return form;
   }
@@ -890,6 +1119,32 @@ export function solve(
     return form;
   }
 
+  if (step.kind === 'order' && form === 'passage-events') {
+    check(
+      ['Việc nào xảy ra trước?', 'What happens first?'].includes(renderVietPrompt(step.prompt)),
+      `${where}: the prompt does not ask what happens first`,
+    );
+    const fitting = (tables.passages ?? []).filter((one) => one.sentences.join(' ') === asked);
+    check(fitting.length === 1, `${where}: ${fitting.length} passages read as shown`);
+    const events = (fitting[0] as SolverPassage).events ?? [];
+    const cards = step.tiles.map((tile) => renderVietPrompt(tile));
+    for (const card of cards) checkShownClean(card, where);
+    check(cards.length === 3, `${where}: not three event cards`);
+    const spelled = step.answer.map((at) => cards[at]);
+    check(
+      JSON.stringify(spelled) === JSON.stringify(events),
+      `${where}: answer orders ${spelled.join(' / ')}, the text tells ${events.join(' / ')}`,
+    );
+    check(cards.join(' ') !== spelled.join(' '), `${where}: cards already stand in their order`);
+    const settled = events.join(', ');
+    check(
+      renderVietPrompt(step.solved ?? { key: '' }) ===
+        `${settled.charAt(0).toUpperCase()}${settled.slice(1)}.`,
+      `${where}: the settled line is not the events as a sentence`,
+    );
+    return form;
+  }
+
   if (step.kind === 'order') {
     check(form === 'order', `${where}: plain order step outside the ordering form`);
     const cards = step.tiles.map((tile) => renderVietPrompt(tile));
@@ -915,6 +1170,41 @@ export function solve(
       `${where}: answer spells “${spelled}”, pictures say “${sentence.cards.join(' ')}”`,
     );
     check(cards.join(' ') !== spelled, `${where}: cards already stand in their right order`);
+    return form;
+  }
+
+  if (step.kind === 'match' && form === 'match-job') {
+    const left = step.left.map((card) => renderVietPrompt(card));
+    const right = step.right.map((option) => renderVietPrompt(option.label));
+    check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
+    check(new Set(left).size === 3, `${where}: a job stands twice on the left`);
+    check(new Set(right).size === 3, `${where}: a place stands twice on the right`);
+    check(
+      JSON.stringify([...step.pairs].sort((a, b) => a - b)) === '[0,1,2]',
+      `${where}: pairs are not one place each`,
+    );
+    check(
+      !left.every((_job, at) => step.pairs[at] === at),
+      `${where}: right side already stands in its right order`,
+    );
+    const owners = left.map((job) => {
+      checkShownClean(job, where);
+      const fitting = (tables.jobs ?? []).filter((one) => one.job === job);
+      check(fitting.length === 1, `${where}: ${fitting.length} rows name “${job}”`);
+      return fitting[0] as SolverJob;
+    });
+    owners.forEach((owner, at) => {
+      check(
+        right[step.pairs[at] as number] === owner.place,
+        `${where}: “${owner.job}” is joined to ${right[step.pairs[at] as number]}`,
+      );
+      for (const other of owners)
+        if (other !== owner)
+          check(
+            !(owner.alsoAt ?? []).includes(other.place),
+            `${where}: “${owner.job}” also works at “${other.place}”`,
+          );
+    });
     return form;
   }
 

@@ -26,13 +26,14 @@ export function fillWord(
 ): VietItem {
   const sentence = pickSentence(rng, table);
   const buttons = [sentence.asked, ...sentence.wrong];
+  const pictures = sentence.seen ? [sentence.seen.right] : sentence.pictures;
   return makeVietItem(
     stage,
     tier,
     'fill-word',
     sentenceText(sentence),
     {
-      key: sentence.pictures ? 'fillWord' : 'fillWordNoPicture',
+      key: pictures ? 'fillWord' : 'fillWordNoPicture',
       params: { blank: sentenceWith(sentence, '___'), words: buttons.join(', ') },
     },
     choiceStep(
@@ -41,7 +42,7 @@ export function fillWord(
       sentence.wrong.map((word) => wordOption(word, false)),
       printedSentence(sentence),
     ),
-    [hint(sentence.pictures ? 'hintFillWord' : 'hintFillWordNoPicture'), hint('hintFillWordTry')],
-    { pictures: sentence.pictures },
+    [hint(pictures ? 'hintFillWord' : 'hintFillWordNoPicture'), hint('hintFillWordTry')],
+    { pictures },
   );
 }

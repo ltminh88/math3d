@@ -91,6 +91,31 @@ function expectedHints(item: VietItem): [string, string] {
         'Đọc thật kĩ, đừng bỏ sót tiếng nào nhé!',
         'Thử nghĩ xem: làm vậy thì chuyện gì xảy ra?',
       ];
+    case 'passage-picture':
+      return ['Đọc từng câu một, xem bài nói về ai nhé!', 'Tìm tranh có đủ hai thứ trong bài nhé!'];
+    case 'passage-question':
+      return [
+        'Đọc câu hỏi, rồi tìm chỗ nói điều ấy trong bài nhé!',
+        'Đọc lại từng câu, so với từng nút nhé!',
+      ];
+    case 'passage-idea':
+      return ['Đọc cả bài, xem ai làm gì nhé!', 'Câu nào chỉ đúng một nửa thì bỏ đi nhé!'];
+    case 'passage-true-false':
+      return ['Tìm chỗ nói điều ấy trong bài nhé!', 'So từng từ của câu này với bài nhé!'];
+    case 'passage-events':
+      return [
+        'Đọc từng thẻ, tìm chỗ của nó trong bài nhé!',
+        'Việc nào được kể trước thì xếp trước nhé!',
+      ];
+    case 'find-in-sentence':
+      return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];
+    case 'match-job':
+      return ['Nghĩ xem mỗi người làm việc gì nhé!', 'Việc ấy làm ở đâu nhé!'];
+    case 'proper-name':
+      return [
+        'Tên người, tên nơi chốn thì viết hoa nhé!',
+        'Xem chữ đầu của từng tiếng trong tên nhé!',
+      ];
     case 'match':
       return item.story.key === 'matchRhymePicture'
         ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]

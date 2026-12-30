@@ -6,7 +6,7 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
 import { isBlockedSyllable } from './blocked-syllables';
-import { learnedBy } from './learning-order';
+import { learnedBy, rhymesOfStages } from './learning-order';
 import { CONFUSABLE_INITIALS, confusablesOf, soundsAlike } from './same-sound';
 import { joinSyllable, soundTriple } from './syllable';
 import { buildStep } from './viet-build-step';
@@ -28,11 +28,12 @@ export function choiceStep(
   right: ChoiceOption,
   wrong: ChoiceOption[],
   solved?: string | PromptRef,
+  prompt: PromptRef = { key: '' },
 ): VietItem['steps'] {
   return [
     {
       kind: 'choice',
-      prompt: { key: '' },
+      prompt,
       options: shuffled(rng, [right, ...wrong]),
       ...(solved
         ? {
@@ -74,12 +75,19 @@ function buildableTarget(
   throw new Error(`no buildable word at stage ${stage}`);
 }
 
-export function build(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const pool = pictured(single(wordsUpTo(stage))).filter(
+export function build(
+  rng: Rng,
+  stage: number,
+  tier: SkillTier,
+  table: readonly VietWord[] = wordsUpTo(stage),
+): VietItem {
+  const pool = pictured(single(table)).filter(
     (word) =>
       nameableAlone(word.word) &&
       headOf(word.word)?.initial !== '' &&
-      (stage !== 7 || 'ctp'.includes((headOf(word.word)?.rhyme ?? '').slice(-1))),
+      (stage !== 7 || 'ctp'.includes((headOf(word.word)?.rhyme ?? '').slice(-1))) &&
+      // Stage 18 builds a word carrying a rhyme of stages 9–12.
+      (stage !== 18 || rhymesOfStages(9, 12).has(headOf(word.word)?.rhyme ?? '')),
   );
   const fresh = pool.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word));
   const { target, steps } = buildableTarget(rng, stage, pool, fresh);

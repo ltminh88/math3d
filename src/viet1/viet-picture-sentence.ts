@@ -10,12 +10,14 @@ import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { shuffled } from './viet-pick';
 import {
+  type AnySentence,
   buttonSentences,
   pickSentence,
   printedSentence,
   type SceneSentence,
   sentenceOption,
   sentenceText,
+  sentenceWith,
 } from './viet-sentence-pick';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -56,7 +58,39 @@ export function pictureSentence(
   tier: SkillTier,
   table: readonly SceneSentence[],
 ): VietItem {
-  const scene = pickSentence(rng, buttonSentences(table), (one) => pairStands(one, table));
+  const scene = pickSentence(
+    rng,
+    table.filter((one) => one.seen || one.pictures),
+    (one) => Boolean(one.seen) || pairStands(one, table),
+  );
+  if (scene.seen) {
+    const altered = (scene.wrong ?? []).map((word) =>
+      scene.asked ? sentenceWith(scene as AnySentence, word) : sentenceText(scene),
+    );
+    const option = (text: string, correct: boolean) => ({
+      id: text,
+      label: printedSentence({ cards: text.split(' ') }),
+      correct,
+    });
+    return makeVietItem(
+      stage,
+      tier,
+      'picture-sentence',
+      sentenceText(scene),
+      {
+        key: 'pictureSentence',
+        params: { words: [sentenceText(scene), ...altered].join(', ') },
+      },
+      choiceStep(
+        rng,
+        option(sentenceText(scene), true),
+        altered.map((text) => option(text, false)),
+        printedSentence(scene),
+      ),
+      [hint('hintPicture'), hint('hintSentencePicture')],
+      { pictures: [scene.seen.right] },
+    );
+  }
   const { first, second } = sidesOf(scene, table);
   const pairs = first.flatMap((one) =>
     second.filter((other) => nearLength(one, other)).map((other) => [one, other] as const),

@@ -71,7 +71,9 @@ export function matchHalves(
     sentences.join(' / '),
     {
       key: 'matchHalves',
-      params: { words: [...chosen.map((one) => one.first), ...right.map((one) => one.second)].join(', ') },
+      params: {
+        words: [...chosen.map((one) => one.first), ...right.map((one) => one.second)].join(', '),
+      },
     },
     [
       {
