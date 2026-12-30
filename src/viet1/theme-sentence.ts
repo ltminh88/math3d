@@ -1,4 +1,4 @@
-/** A theme sentence of stages 13 and 14, read with every sound learned. */
+/** A theme sentence of stages 13–16, read with the sounds learned by its stage. */
 export interface ThemeSentence {
   /** The cards in their right order, one word a card. */
   readonly cards: readonly string[];

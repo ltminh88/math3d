@@ -73,6 +73,10 @@ describe('the theme sentences', () => {
         for (const wrong of sentence.wrong) {
           expect(wrong, sentence.asked).not.toBe(sentence.asked);
           expect(isPartOf(wrong, sentence.asked), `${sentence.asked} / ${wrong}`).toBe(false);
+          expect(isPartOf(sentence.asked, wrong), `${sentence.asked} / ${wrong}`).toBe(false);
+          expect(wrong.split(' ').length, wrong).toBe(sentence.asked.split(' ').length);
+          for (const card of sentence.cards)
+            if (card !== sentence.asked) expect(wrong, card).not.toBe(card);
           for (const picture of sentence.pictures ?? [])
             expect(PICTURE_NAMES.get(picture)?.has(wrong), `${picture} / ${wrong}`).not.toBe(true);
         }
@@ -81,6 +85,15 @@ describe('the theme sentences', () => {
           for (let j = i + 1; j < words.length; j++)
             expect(readsAlike(words[i] ?? '', words[j] ?? ''), words.join(' / ')).toBe(false);
       }
+  });
+
+  it('no wrong word stands more than twice in one table', () => {
+    for (const [, sentences] of STAGES) {
+      const counts = new Map<string, number>();
+      for (const sentence of sentences)
+        for (const wrong of sentence.wrong) counts.set(wrong, (counts.get(wrong) ?? 0) + 1);
+      for (const [wrong, count] of counts) expect(count, wrong).toBeLessThanOrEqual(2);
+    }
   });
 
   it('at least 24 scenes, each known, no pair twice, each sharing one picture', () => {
