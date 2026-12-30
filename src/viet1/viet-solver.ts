@@ -223,7 +223,8 @@ export type Form =
   | 'listen-word'
   | 'fill-rhyme'
   | 'order-word'
-  | 'fill-last';
+  | 'fill-last'
+  | 'fix-final';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -248,6 +249,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Match each word to its picture.', 'match'],
     ['Nối vần với tranh đúng.', 'match'],
     ['Match each rhyme to its picture.', 'match'],
+    ['Nhìn tranh, chọn từ viết đúng.', 'fix-final'],
+    ['Look at the picture and choose the word written right.', 'fix-final'],
     ['Nghe từ được đọc, chọn tiếng đúng.', 'listen-word'],
     ['Listen to the word and choose the right syllable.', 'listen-word'],
     ['Nhìn tranh, xếp hai tiếng thành từ đúng.', 'order-word'],
@@ -321,7 +324,12 @@ export function solve(
       check(names.size > 0, `${where}: picture ${pictures[0]} names nothing in the table`);
       return names;
     };
-    if (form === 'picture-word' || form === 'picture-word-tone' || form === 'fix-spelling') {
+    if (
+      form === 'picture-word' ||
+      form === 'picture-word-tone' ||
+      form === 'fix-spelling' ||
+      form === 'fix-final'
+    ) {
       const names = onePicture();
       shown.forEach((button, at) => {
         checkShownClean(button.text, where);

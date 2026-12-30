@@ -54,6 +54,8 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_PICTURE, 'Đọc hai tiếng, tiếng nào đứng trước nhé!'];
     case 'fill-last':
       return [LOOK_PICTURE, 'Đọc tiếng đầu, nghĩ xem từ nào hợp với tranh nhé!'];
+    case 'fix-final':
+      return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
     case 'match':
