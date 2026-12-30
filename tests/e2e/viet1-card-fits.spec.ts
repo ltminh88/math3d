@@ -74,6 +74,11 @@ const KINDS = [
   'split',
   'true-false',
   'word-picture',
+  'fill-word',
+  'fix-sentence',
+  'listen-sentence',
+  'match-sentence',
+  'sentence-picture',
 ];
 interface Question {
   skill: string;

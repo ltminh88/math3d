@@ -26,6 +26,9 @@ export function vietReadingMs(item: ReasoningItem): number {
   if (viet.word && WORD_IN_LETTERS.has(viet.kind)) count += syllables(viet.word);
   // The first syllable stands in letters beside the blank.
   if (viet.kind === 'fill-last') count += 1;
+  // A sentence the child reads stands in the story.
+  const sentence = item.story.params?.sentence;
+  if (typeof sentence === 'string') count += syllables(sentence);
   for (const step of playableSteps(item)) {
     if (step.kind === 'choice')
       for (const option of step.options) {

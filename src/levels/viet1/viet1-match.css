@@ -17,6 +17,8 @@
     padding-block: 2px;
     font-size: 56px;
     line-height: 1.1;
+    /* A scene card carries two pictures: they never part onto two lines. */
+    white-space: nowrap;
   }
   & .kit-match__done {
     min-height: 56px;
