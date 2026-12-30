@@ -125,7 +125,7 @@ export function order(
         tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.card } })),
         answer: cards.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
         // Stage 4 knows only words yet: its line keeps the letters of the cards.
-        solved: table.length
+        solved: dealable.length
           ? { key: 'sentence', params: { sentence: cards.join(' ') } }
           : { key: 'word', params: { word: cards.join(' ') } },
       },
