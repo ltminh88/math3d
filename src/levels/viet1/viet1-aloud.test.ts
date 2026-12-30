@@ -79,6 +79,12 @@ const TABLE: readonly [string, string, string, string][] = [
     'Does this word match the picture?',
   ],
   [
+    'match',
+    'matchWordPicture',
+    'Nối tiếng với tranh đúng.',
+    'Match each word to its picture.',
+  ],
+  [
     'order',
     'order',
     'Nhìn tranh, xếp các thẻ thành câu đúng.',

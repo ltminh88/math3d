@@ -1,0 +1,25 @@
+/* The matching board: three word cards to join to three pictures. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+  & .kit-match__left {
+    font-size: var(--viet-answer);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  & .kit-match__right {
+    font-size: 56px;
+    line-height: 1.2;
+  }
+  & .kit-match__done {
+    min-height: 56px;
+  }
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & .kit-match__right {
+      font-size: 40px;
+    }
+    & .kit-match__done {
+      min-height: 44px;
+    }
+  }
+}

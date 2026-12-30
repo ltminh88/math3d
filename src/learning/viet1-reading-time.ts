@@ -35,6 +35,8 @@ export function vietReadingMs(item: ReasoningItem): number {
       if (rows) count += 3;
       else for (const tile of step.tiles) count += syllables(renderVietPrompt(tile));
     } else if (step.kind === 'verdict') count += syllables(renderVietPrompt(step.statement));
+    else if (step.kind === 'match')
+      for (const card of step.left) count += syllables(renderVietPrompt(card));
   }
   return count * MS_FOR_EACH_SYLLABLE;
 }
