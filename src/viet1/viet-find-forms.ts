@@ -4,87 +4,34 @@ import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { ORDER_SENTENCES } from './order-sentences';
-import { INITIAL_SPOKEN, sameSoundGroup } from './same-sound';
+import type { ShortSentence } from './short-sentence';
 import { TONE_NAMES, type Tone } from './syllable';
-import { choiceStep, pictured, single, wordOption } from './viet-forms';
+import { findPool } from './viet-find-pool';
+import { choiceStep, pictured, wordOption } from './viet-forms';
 import { makeVietItem, type VietItem, type VietKind } from './viet-item';
-import { headOf, pick, pickMostlyFresh, pickTarget, shuffled, wrongWords } from './viet-pick';
+import { pick, pickMostlyFresh, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
-const READY = new Map<string, VietWord[]>();
 
-const PLAIN_RHYME = /^[aeiouy]+$/;
-
-export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): VietItem {
-  const all = single(wordsUpTo(stage));
-  // A word with no first sound is never asked about its first sound, and never stands as a
-  // wrong answer there either: the question would name no sound at all.
-  const pool =
-    kind === 'find-initial' ? all.filter((word) => headOf(word.word)?.initial !== '') : all;
-  const featureOf = (word: VietWord): string => {
-    const head = headOf(word.word) as NonNullable<ReturnType<typeof headOf>>;
-    return kind === 'find-initial' ? head.initial : kind === 'find-rhyme' ? head.rhyme : head.tone;
-  };
-  const eligible =
-    kind === 'find-tone'
-      ? pool.filter((word) => PLAIN_RHYME.test(headOf(word.word)?.rhyme ?? ''))
-      : pool;
-  const cacheKey = `${stage}|${kind}`;
-  let ready = READY.get(cacheKey);
-  if (!ready) {
-    ready = eligible.filter((target) => {
-      const asked = featureOf(target);
-      // The right word never is the thing asked about, printed or read aloud: asking for
-      // the sound b must not be answered by the word the speaker just read for b, asking
-      // for a rhyme not by that rhyme standing alone, asking for a tone not by its name.
-      const askedForms =
-        kind === 'find-initial'
-          ? [asked, INITIAL_SPOKEN[asked] ?? '']
-          : kind === 'find-rhyme'
-            ? [asked]
-            : [TONE_NAMES[asked as Tone]];
-      if (askedForms.includes(target.word)) return false;
-      const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
-      return (
-        eligible.filter(
-          (other) =>
-            other.word !== target.word &&
-            featureOf(other) !== asked &&
-            !(group?.includes(headOf(other.word)?.initial ?? '') ?? false) &&
-            // near the target, checked by hand here because the asked feature differs
-            (headOf(other.word)?.initial === headOf(target.word)?.initial ||
-              headOf(other.word)?.rhyme === headOf(target.word)?.rhyme),
-        ).length >= 2
-      );
-    });
-    READY.set(cacheKey, ready);
-  }
-  const target = pickMostlyFresh(
-    rng,
-    ready,
-    ready.filter((word) => (WORDS_BY_STAGE[stage] ?? []).includes(word)),
-  );
-  const asked = featureOf(target);
-  const group = kind === 'find-initial' ? sameSoundGroup(asked) : undefined;
-  const wrong = shuffled(
-    rng,
-    eligible.filter(
-      (other) =>
-        other.word !== target.word &&
-        featureOf(other) !== asked &&
-        !(group?.includes(headOf(other.word)?.initial ?? '') ?? false) &&
-        (headOf(other.word)?.initial === headOf(target.word)?.initial ||
-          headOf(other.word)?.rhyme === headOf(target.word)?.rhyme) &&
-        !target.alsoCalled?.includes(other.word) &&
-        !other.alsoCalled?.includes(target.word),
-    ),
-  ).slice(0, 2);
+export function find(
+  rng: Rng,
+  stage: number,
+  tier: SkillTier,
+  kind: VietKind,
+  table: readonly VietWord[] = wordsUpTo(stage),
+): VietItem {
+  const { ready, fresh, askedOf, wrongFor } = findPool(stage, kind, table);
+  const target = pickMostlyFresh(rng, ready, fresh);
+  const asked = askedOf(target);
+  const wrong = shuffled(rng, wrongFor(target)).slice(0, 2);
+  const twoSyllable =
+    kind === 'find-rhyme' && [target, ...wrong].some((word) => word.word.includes(' '));
   const story: PromptRef =
     kind === 'find-initial'
       ? { key: 'findInitial', params: { initial: asked } }
       : kind === 'find-rhyme'
-        ? { key: 'findRhyme', params: { rhyme: asked } }
+        ? { key: twoSyllable ? 'findRhymeWord' : 'findRhyme', params: { rhyme: asked } }
         : asked === 'ngang'
           ? { key: 'findNoTone' }
           : { key: 'findTone', params: { tone: TONE_NAMES[asked as Tone] } };
@@ -92,7 +39,9 @@ export function find(rng: Rng, stage: number, tier: SkillTier, kind: VietKind): 
     kind === 'find-initial'
       ? 'hintFindInitial'
       : kind === 'find-rhyme'
-        ? 'hintFindRhyme'
+        ? twoSyllable
+          ? 'hintFindRhymeWord'
+          : 'hintFindRhyme'
         : 'hintTone';
   return makeVietItem(
     stage,
@@ -138,8 +87,13 @@ export function trueFalse(rng: Rng, stage: number, tier: SkillTier): VietItem {
   );
 }
 
-export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
-  const sentence = pick(rng, ORDER_SENTENCES);
+export function order(
+  rng: Rng,
+  stage: number,
+  tier: SkillTier,
+  table: readonly ShortSentence[] = [],
+): VietItem {
+  const sentence = pick(rng, table.length ? table : ORDER_SENTENCES);
   const cards = sentence.cards;
   // The cards never stand already in their right order.
   let tiles = shuffled(
@@ -163,7 +117,7 @@ export function order(rng: Rng, stage: number, tier: SkillTier): VietItem {
         prompt: { key: '' },
         tiles: tiles.map((tile) => ({ key: 'word', params: { word: tile.card } })),
         answer: cards.map((_, at) => tiles.findIndex((tile) => tile.at === at)),
-        solved: { key: 'word', params: { word: cards.join(' ') } },
+        solved: { key: 'sentence', params: { sentence: cards.join(' ') } },
       },
     ],
     [hint('hintPicture'), hint('hintOrder')],

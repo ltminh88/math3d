@@ -9,6 +9,7 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 export const vietWords = defineBlockWords('viet1', {
   vi: {
     word: '{word}',
+    sentence: '{sentence}',
     picture: '{picture}',
     initial: '{initial}',
     pictureWord: 'Nhìn tranh, chọn từ đúng.',
@@ -21,6 +22,7 @@ export const vietWords = defineBlockWords('viet1', {
     fixSpelling: 'Nhìn tranh, chọn cách viết đúng.',
     findInitial: 'Tiếng nào bắt đầu bằng âm {initial}?',
     findRhyme: 'Tiếng nào có vần {rhyme}?',
+    findRhymeWord: 'Từ nào có vần {rhyme}?',
     findTone: 'Tiếng nào có dấu {tone}?',
     findNoTone: 'Tiếng nào không có dấu thanh?',
     trueFalse: 'Từ này có đúng với tranh không?',
@@ -32,7 +34,20 @@ export const vietWords = defineBlockWords('viet1', {
     orderWord: 'Nhìn tranh, xếp hai tiếng thành từ đúng.',
     fillLast: 'Nhìn tranh, chọn tiếng cuối còn thiếu: {blank}',
     fixFinal: 'Nhìn tranh, chọn từ viết đúng.',
+    fillWord: 'Nhìn tranh, chọn từ còn thiếu: {blank}',
+    matchSentence: 'Nối câu với tranh đúng.',
+    listenSentence: 'Nghe câu được đọc, chọn tranh đúng.',
+    fixSentence: 'Câu này sai một từ, chọn từ đúng: {sentence}',
+    sentencePicture: 'Đọc câu này, chọn tranh đúng: {sentence}',
     hintFixFinal: 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!',
+    hintFillWord: 'Đọc cả câu, nhìn tranh xem thiếu gì nhé!',
+    hintMatchSentence: 'Đọc từng câu, tìm tranh của nó nhé!',
+    hintListenSentence: 'Nghe xem có ai và có gì, rồi tìm tranh nhé!',
+    hintFixSentence: 'Đọc chậm từng tiếng, rồi nhìn tranh nhé!',
+    hintSentencePicture: 'Xem câu nói về ai và về gì nhé!',
+    hintFixSentenceFit: 'Từ nào không hợp với tranh thì thay từ ấy nhé!',
+    hintMatchSentenceWho: 'Xem trong câu có ai và có gì nhé!',
+    hintFillWordTry: 'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!',
     hintFillLast: 'Đọc tiếng đầu, nghĩ xem từ nào hợp với tranh nhé!',
     hintPicture: 'Nhìn tranh thật kĩ nhé!',
     hintMatch: 'Đọc từng tiếng, tìm tranh của nó nhé!',
@@ -51,6 +66,7 @@ export const vietWords = defineBlockWords('viet1', {
     hintOrderWord: 'Đọc hai tiếng, tiếng nào đứng trước nhé!',
     hintFindInitial: 'Đọc to từng tiếng, nghe âm đầu nhé!',
     hintFindRhyme: 'Bỏ âm đầu đi, đọc phần còn lại nhé!',
+    hintFindRhymeWord: 'Đọc từng tiếng, bỏ âm đầu rồi đọc phần còn lại nhé!',
     hintListenButtons: 'Nghe xong, đọc từng nút nhé!',
     hintMatchRhyme: 'Gọi tên từng tranh, nghe xem có vần nào nhé!',
     hintNamePictureRead: 'Gọi tên tranh thành tiếng, rồi đọc từng từ nhé!',
@@ -58,6 +74,7 @@ export const vietWords = defineBlockWords('viet1', {
   },
   en: {
     word: '{word}',
+    sentence: '{sentence}',
     picture: '{picture}',
     initial: '{initial}',
     pictureWord: 'Look at the picture and choose the right word.',
@@ -70,6 +87,7 @@ export const vietWords = defineBlockWords('viet1', {
     fixSpelling: 'Look at the picture and choose the right spelling.',
     findInitial: 'Which syllable begins with the sound {initial}?',
     findRhyme: 'Which syllable has the rhyme {rhyme}?',
+    findRhymeWord: 'Which word has the rhyme {rhyme}?',
     findTone: 'Which syllable has the {tone} tone?',
     findNoTone: 'Which syllable has no tone mark?',
     trueFalse: 'Does this word match the picture?',
@@ -81,7 +99,20 @@ export const vietWords = defineBlockWords('viet1', {
     orderWord: 'Look at the picture and put the two syllables in order.',
     fillLast: 'Look at the picture and choose the missing last syllable: {blank}',
     fixFinal: 'Look at the picture and choose the word written right.',
+    fillWord: 'Look at the picture and choose the missing word: {blank}',
+    matchSentence: 'Match each sentence to its picture.',
+    listenSentence: 'Listen to the sentence and choose the right picture.',
+    fixSentence: 'One word in this sentence is wrong. Choose the right one: {sentence}',
+    sentencePicture: 'Read this sentence and choose the right picture: {sentence}',
     hintFixFinal: 'Read the final sound and the tone of the last syllable!',
+    hintFillWord: 'Read the whole sentence, then see in the picture what is missing!',
+    hintMatchSentence: 'Read each sentence and find its picture!',
+    hintListenSentence: 'Listen for who and what, then find the picture!',
+    hintFixSentence: 'Read slowly, one syllable at a time, then look at the picture!',
+    hintSentencePicture: 'See who and what the sentence is about!',
+    hintFixSentenceFit: 'Change the word that does not fit the picture!',
+    hintMatchSentenceWho: 'See who and what is in the sentence!',
+    hintFillWordTry: 'Try each button in the gap and read the sentence again!',
     hintFillLast: 'Read the first syllable and think which word fits the picture!',
     hintPicture: 'Look at the picture carefully!',
     hintMatch: 'Read each word and find its picture!',
@@ -100,6 +131,7 @@ export const vietWords = defineBlockWords('viet1', {
     hintOrderWord: 'Read the two syllables: which one comes first?',
     hintFindInitial: 'Read each syllable aloud and listen to its first sound!',
     hintFindRhyme: 'Take the first sound away and read what is left!',
+    hintFindRhymeWord: 'Read each syllable, take its first sound away and read what is left!',
     hintListenButtons: 'After listening, read each button!',
     hintMatchRhyme: 'Name each picture and listen for its rhyme!',
     hintNamePictureRead: 'Say the name of the picture, then read each word!',
@@ -107,8 +139,25 @@ export const vietWords = defineBlockWords('viet1', {
   },
 });
 
+/** The prompts that show a whole sentence, and the parameter that holds it. */
+const SENTENCE_PARAM: Readonly<Record<string, string>> = {
+  sentence: 'sentence',
+  sentencePicture: 'sentence',
+  fixSentence: 'sentence',
+  fillWord: 'blank',
+  fillWordNoPicture: 'blank',
+};
+
+/** A whole sentence as a book prints it: a capital first letter and a full stop. */
+const asPrinted = (sentence: string): string =>
+  sentence && `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+
 /** Renders one prompt of a Vietnamese question in the page's language. */
 export function renderVietPrompt(prompt: PromptRef): string {
   if (!prompt.key) return '';
+  const holder = SENTENCE_PARAM[prompt.key];
+  const sentence = holder && prompt.params?.[holder];
+  if (holder && typeof sentence === 'string')
+    return vietWords.text(prompt.key, { ...prompt.params, [holder]: asPrinted(sentence) });
   return vietWords.text(prompt.key, prompt.params);
 }
