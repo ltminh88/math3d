@@ -63,15 +63,63 @@ function soundAlike(a: string, b: string): boolean {
   );
 }
 
+/** A syllable a wrong button joins to is no name of the picture, nor read aloud the
+ * same as one: dà beside the bà picture sounds like già, one of its names. */
+export function isNameOfPicture(joined: string, target: VietWord): boolean {
+  return [target.word, ...(target.alsoCalled ?? [])].some(
+    (name) => name === joined || soundAlike(name, joined),
+  );
+}
+
+/** One name lies whole inside another, syllable by syllable: ô in ô tô, bay in máy bay.
+ * Sharing letters is not enough — ba is no syllable of bàn. */
+function liesInside(one: string, other: string): boolean {
+  if (!other.includes(' ')) return false;
+  const inside = one.split(' ');
+  const whole = other.split(' ');
+  if (inside.length >= whole.length) return false;
+  return whole.some(
+    (_, at) =>
+      at + inside.length <= whole.length &&
+      inside.every((syllable, i) => whole[at + i] === syllable),
+  );
+}
+
 /** A word may stand as a wrong answer beside a target: near it, not another name of its
- * picture, nor the same picture under another word, nor read aloud the same as it. */
+ * picture, nor the same picture under another word, nor read aloud the same as it, and
+ * neither word nor any name of either picture lies whole inside the other. */
+const BESIDE_CACHE = new Map<string, boolean>();
+
 export function canStandBeside(target: VietWord, other: VietWord): boolean {
+  const key = [
+    target.word,
+    target.picture ?? '',
+    ...(target.alsoCalled ?? []),
+    '|',
+    other.word,
+    other.picture ?? '',
+    ...(other.alsoCalled ?? []),
+  ].join(' ');
+  const cached = BESIDE_CACHE.get(key);
+  if (cached !== undefined) return cached;
+  const beside = besideUncached(target, other);
+  BESIDE_CACHE.set(key, beside);
+  return beside;
+}
+
+function besideUncached(target: VietWord, other: VietWord): boolean {
   if (other.word === target.word) return false;
   // Read aloud the same as the word or as any other name of either picture: a card giỏ
   // beside a vỏ sò picture still sounds like vỏ, one of its names.
   const targetNames = [target.word, ...(target.alsoCalled ?? [])];
   const otherNames = [other.word, ...(other.alsoCalled ?? [])];
   if (targetNames.some((name) => otherNames.some((otherName) => soundAlike(name, otherName))))
+    return false;
+  if (
+    targetNames.some((name) =>
+      otherNames.some((otherName) => liesInside(name, otherName) || liesInside(otherName, name)),
+    )
+  )
     return false;
   if (target.alsoCalled?.includes(other.word)) return false;
   if (other.alsoCalled?.includes(target.word)) return false;
