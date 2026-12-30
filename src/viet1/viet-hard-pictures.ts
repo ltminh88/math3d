@@ -1,3 +1,5 @@
+import { HARD_TO_NAME_9_12 } from './hard-to-name-9-12';
+
 // Pictures a child only recognises once the word is already given: an old man for "già",
 // mountains for "hồ", letters for "chữ", headphones for "nghe", a burst for "nổ", a crown
 // for "vua", a worker for "thợ", a thinking face for "nghĩ", a cricket for "dế", a shell
@@ -18,4 +20,5 @@ export const HARD_PICTURE_WORDS: ReadonlySet<string> = new Set([
   'cặp',
 ]);
 
-export const nameableAlone = (word: string): boolean => !HARD_PICTURE_WORDS.has(word);
+export const nameableAlone = (word: string): boolean =>
+  !HARD_PICTURE_WORDS.has(word) && !HARD_TO_NAME_9_12.has(word);
