@@ -73,18 +73,40 @@ const sharesOnly = (target: AnySentence, other: AnySentence, at: 0 | 1): boolean
       other.pictures[1 - at] !== target.pictures[1 - at],
   );
 
+const DEAL_CACHE = new WeakMap<
+  readonly AnySentence[],
+  WeakMap<AnySentence, Map<string, boolean>>
+>();
+
 /** Two other sentences each share exactly one of this one's pictures, so the two
- * wrong scenes can be dealt and the child must read the whole sentence. */
+ * wrong scenes can be dealt and the child must read the whole sentence. Remembered
+ * per table and target: the whole table is held against every sentence otherwise.
+ * `excludeKey` names the exclusion, since each call builds a fresh closure. */
 export function canDealWrongScenes<S extends AnySentence>(
   target: S,
   table: readonly S[],
   exclude: Exclude<S> = () => false,
+  excludeKey = '',
 ): boolean {
-  return (
-    neighbours(target, table, exclude).filter(
-      (other) => sharesOnly(target, other, 0) || sharesOnly(target, other, 1),
-    ).length >= 2
-  );
+  let byTarget = DEAL_CACHE.get(table);
+  if (!byTarget) {
+    byTarget = new WeakMap();
+    DEAL_CACHE.set(table, byTarget);
+  }
+  let byKey = byTarget.get(target);
+  if (!byKey) {
+    byKey = new Map();
+    byTarget.set(target, byKey);
+  }
+  let dealt = byKey.get(excludeKey);
+  if (dealt === undefined) {
+    let count = 0;
+    dealt = neighbours(target, table, exclude).some(
+      (other) => (sharesOnly(target, other, 0) || sharesOnly(target, other, 1)) && ++count === 2,
+    );
+    byKey.set(excludeKey, dealt);
+  }
+  return dealt;
 }
 
 /** Two wrong scenes: one sharing the first picture, one the second, when both stand. */

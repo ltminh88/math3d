@@ -11,7 +11,7 @@ import { fixSentence } from './viet-fix-sentence';
 import { kindsFor9To12 } from './viet-kinds-9-12';
 import { listenSentence, pairOption } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
-import { singleEmoji, wrongSentences } from './viet-sentence-pick';
+import { canDealWrongScenes, singleEmoji, wrongSentences } from './viet-sentence-pick';
 import { sentencePicture } from './viet-sentence-picture';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
@@ -208,6 +208,45 @@ describe('sentence forms of stages 9–12', () => {
       expect(solve(item, [], HAND_SENTENCES)).toBe('sentence-picture');
     }
     expect(seen.has('picture:svg:nurse|👶')).toBe(true);
+  });
+
+  it('listen-sentence: a read-alike pair sharing a picture never stands beside, nor counts', () => {
+    // giỏ and dỏ read the same somewhere: the alike scene shares the first picture,
+    // the only other neighbour shares the second, so no two wrong scenes can be dealt.
+    const target = s('bà|giữ|giỏ', '👵', '🧺', 'giỏ', ['rổ', 'thúng']);
+    const alike = s('bà|giữ|dỏ', '👵', '🍎', 'dỏ', ['rổ', 'thúng']);
+    const second = s('bé|mua|giỏ', '👶', '🧺', 'giỏ', ['rổ', 'thúng']);
+    const thin = [target, alike, second];
+    expect(canDealWrongScenes(target, thin, (one) => one === alike)).toBe(false);
+    for (let seed = 0; seed < 50; seed++)
+      expect(() => listenSentence(mulberry32(seed), 10, 1, thin)).toThrow();
+    // With a third neighbour the question stands, and the alike scene is never dealt.
+    const first = s('bà|mua|trà', '👵', '🍵', 'trà', ['sữa', 'nước']);
+    const table = [...thin, first];
+    let dealt = 0;
+    for (let seed = 0; seed < 400; seed++) {
+      const item = listenSentence(mulberry32(seed), 10, 1, table);
+      const step = item.steps[0];
+      if (step?.kind !== 'choice') continue;
+      const ids = step.options.map((one) => one.id);
+      if (item.word === 'bà giữ giỏ') {
+        dealt++;
+        expect(ids).toHaveLength(3);
+        expect(ids).not.toContain('bà giữ dỏ');
+      }
+    }
+    expect(dealt).toBeGreaterThan(0);
+  });
+
+  it('match-sentence never takes a sentence with an svg: picture', () => {
+    for (let seed = 0; seed < 400; seed++) {
+      const item = matchSentence(mulberry32(seed), 9, 1, HAND_SENTENCES);
+      const step = item.steps[0];
+      expect(step?.kind).toBe('match');
+      if (step?.kind !== 'match') continue;
+      for (const one of step.right) expect(String(one.label.params?.picture)).not.toContain('svg:');
+      expect(item.word).not.toContain('cô khám bé');
+    }
   });
 
   it('fix-sentence prints either wrong word over the seeds', () => {
