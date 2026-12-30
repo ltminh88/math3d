@@ -1,17 +1,43 @@
-/* Passage and joining cards of stages 13–20, beside viet1-text.css. */
-/* A passage has no picture: its empty scene is hidden and the text takes the
-   whole width of the card, with the answers under it. Standing in the picture's
-   column it would run in line after line of a syllable or two. */
+/* Passage and joining cards of stages 13–23, beside viet1-text.css. A passage
+   card stands in the ordinary frame of the card: the passage where the picture
+   would stand, the answers beside or under it. Only choosing its picture has a
+   frame of its own, the three picture buttons in one row under the passage. */
 .level-layer
 .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-  :is(
-      [data-kind="passage-question"],
-      [data-kind="passage-idea"],
-      [data-kind="passage-true-false"],
-      [data-kind="passage-events"],
-      [data-kind="passage-picture"]
-    )
+  :is([data-kind^="passage-"], [data-kind="find-in-passage"])
 ) {
+  /* No picture of its own: the empty scene never takes room from the text. */
+  & > .numberfort-scene {
+    display: none;
+  }
+  & .kit-step-card__story {
+    text-align: left;
+  }
+  /* The passage takes the whole story width, solved or not: a line that shrinks
+     to its longest word would stand it in a column of single syllables. */
+  & .kit-question-line {
+    display: flex;
+    width: 100%;
+  }
+  & .kit-question-line > span {
+    flex: 1;
+    min-width: 0;
+  }
+  /* The settled line and the question after it stand in the button column,
+     in the letters of the question, never pushed aside by the list's count. */
+  & .kit-step-card__steps {
+    padding-left: 0;
+  }
+  & .kit-step--done {
+    font-size: var(--viet-prompt, 24px);
+    text-align: left;
+  }
+}
+
+/* Choosing the picture of a passage: the passage over three picture buttons
+   in one row. */
+.level-layer
+.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-picture"]) {
   --g1-question: story;
 
   grid-template:
@@ -22,30 +48,35 @@
     "hint hint hint" minmax(44px, auto)
     "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
 
-  & > .numberfort-scene {
-    display: none;
+  & .kit-choices {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  /* Upright, the ordinary frame puts the hint and the way on in one place
+     below; here each keeps its own row, or the hint stands in a row and a
+     column of its own beside the card. */
+  & > .numberfort-hint {
+    grid-area: hint;
+  }
+  & > .numberfort-next {
+    grid-area: next;
   }
 }
-@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+/* Upright, the hint's room is kept from the start, so the picture buttons
+   stay under the finger when it opens. */
+@media (min-width: 701px) and (max-aspect-ratio: 21 / 20) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      :is(
-          [data-kind="passage-question"],
-          [data-kind="passage-idea"],
-          [data-kind="passage-true-false"],
-          [data-kind="passage-events"],
-          [data-kind="passage-picture"]
-        )
+      [data-kind="passage-picture"]
     ) {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
-
-    /* The buttons of a passage question are short: they stand in one row. */
-    & [data-kind="passage-question"] .kit-choices {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: minmax(0, 1fr);
-    }
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(220px, auto)
+      min-content;
   }
+}
+
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
   /* Joining cards keep a finger's room between them at every window. */
   .level-layer
   .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
@@ -56,67 +87,18 @@
     }
   }
 }
-/* The narrowest sideways windows: a passage stands in the exception letters and
-   the joining board takes the whole width under its command. */
-@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
-    & :is([data-kind^="passage-"]) {
-      & .viet1-passage {
-        font-size: 16px;
-      }
-      & .viet1-question {
-        font-size: 16px;
-      }
-    }
-    &:has(:is([data-kind="match-halves"], [data-kind="match-job"])) {
-      grid-template:
-        "title title title" min-content
-        "picture story story" minmax(58px, auto)
-        "answers answers answers" min-content
-        "ask said said" minmax(44px, auto)
-        "hint hint hint" minmax(44px, auto)
-        "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-}
 
-/* The passage line takes the whole story width, solved or not: a line that shrinks
-   to its longest word would stand the passage in a column of single syllables. */
-.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
-  & .kit-step-card__story:has(.viet1-passage) {
-    text-align: left;
-  }
-  & .kit-question-line:has(.viet1-passage) {
-    display: flex;
-    width: 100%;
-  }
-  & .kit-question-line:has(.viet1-passage) > span {
-    flex: 1;
-    min-width: 0;
-  }
-}
-@media (min-width: 701px) {
+/* The narrowest windows, held sideways or upright: a passage stands in the
+   exception letters, and the joining board takes the whole width under its
+   command. */
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20), (max-width: 320px) {
   .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
-    grid-template-rows: min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(
-        56px,
-        auto
-      ) min-content;
-  }
-}
-/* The narrowest upright phones: a passage in the exception letters, so it
-   stands in no more than five lines. */
-@media (max-width: 360px) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
-
-    & .viet1-passage {
-      font-size: 16px;
-    }
-    & .viet1-question {
-      font-size: 16px;
-    }
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --viet-text: 16px;
+    --viet-text-button: 16px;
+    --viet-prompt: 16px;
   }
 }
 @media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
@@ -124,68 +106,86 @@
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
       :is([data-kind="match-halves"], [data-kind="match-job"])
     ) {
+    grid-template:
+      "title title title" min-content
+      "picture story story" minmax(58px, auto)
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(44px, auto)
+      "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: min-content minmax(44px, auto) min-content minmax(44px, auto) min-content min-content;
-
-    & :is(.kit-match__left, .kit-match__right, .kit-match__done) {
-      min-height: 44px;
-    }
-  }
-}
-
-@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
-    --viet-join: 16px;
-  }
-}
-@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      :is([data-kind="match-halves"], [data-kind="match-job"])
-    ) {
     padding-block: 2px;
     row-gap: 2px;
 
     & :is(.hint-area, .kit-step-card__story) {
       font-size: 16px;
     }
+    & :is(.kit-match__left, .kit-match__right) {
+      height: 44px;
+      padding-block: 2px;
+    }
   }
-}
-@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      :is([data-kind="match-halves"], [data-kind="match-job"])
-    )
-    :is(.kit-match__left, .kit-match__right) {
-    height: 44px;
-    padding-block: 2px;
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 16px;
   }
 }
 
-@media (max-width: 700px) and (max-aspect-ratio: 1 / 1) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
-    grid-template-rows: min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(
-        64px,
-        auto
-      ) min-content;
-  }
-}
-
-/* Low sideways windows: three sentence buttons under a passage stand in one
-   row, and the rows of the card give way before its letters do, so the card
-   need not scroll. */
+/* Low sideways windows: the rows of a passage card give way before its
+   letters do, so the card need not scroll. The event cards take the whole
+   width under the passage, Done beside their bank. */
 @media (max-height: 559px) and (min-aspect-ratio: 21 / 20) {
   .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(:is([data-kind^="passage-"])) {
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
     row-gap: 3px;
     padding-block: 6px 8px;
-    grid-template-rows: min-content auto min-content minmax(44px, auto) minmax(44px, auto) min-content;
 
     & :is(.kit-choices, .kit-verdict) button {
       min-height: 44px;
     }
-    /* Done stands beside the bank of event cards, not under it. */
-    & [data-kind="passage-events"] .kit-order {
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 6px;
+    }
+    /* The command and the passage stand in one flow of lines, not a line of
+       command over the passage: a low card has no line to spare. */
+    & .viet1-word-line {
+      display: inline;
+    }
+    & .kit-step-card__story {
+      align-self: start;
+      line-height: 1.25;
+      padding-top: 6px;
+    }
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
+          [data-kind="passage-picture"]
+        ):not([data-kind="passage-events"])
+    ) {
+    grid-template-columns: minmax(0, 2.2fr) 66px minmax(0, 1fr);
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 64px;
+    }
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    --g1-question: story;
+
+    grid-template:
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(44px, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+
+    & .kit-order {
       display: grid;
       grid-template: "slots slots" auto "bank done" auto / minmax(0, 1fr) auto;
     }
@@ -199,19 +199,179 @@
       grid-area: done;
       padding-inline: 18px;
     }
+  }
+}
 
-    & [data-kind="passage-idea"] .kit-choices {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: minmax(0, 1fr);
+/* Sideways, the passage stands where the picture would and the answers in
+   their column beside it, so a second question never moves the text. */
+@media (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
+          [data-kind="passage-picture"]
+        ):not([data-kind="passage-events"])
+    ) {
+    --g1-question: picture;
+
+    /* The hint button's column is fixed: a settled line joining the answers
+       must not widen it and squeeze the passage narrower. */
+    grid-template-columns: minmax(0, 1.9fr) 104px minmax(0, 1fr);
+
+    & .kit-step-card__story {
+      align-self: start;
     }
-    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+    & .kit-step-card__steps {
+      align-self: start;
+    }
+    & .kit-choices {
+      align-content: start;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 56px;
+    }
+  }
+}
+
+/* Upright phones: the passage in the smaller text letters, no stage name,
+   so the hint opening over it need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --viet-text: 20px;
+
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 48px;
+    }
+    & .kit-step-card__steps {
       gap: 6px;
     }
-    /* The command and the passage stand in one flow of lines, not a line of
-       command over the passage: a low card has no line to spare. */
-    & .viet1-word-line {
-      display: inline;
+  }
+}
+
+/* Two questions on a passage card: the settled line stands over the question
+   after it in the answers' column, not in the stage name's place as a typed
+   two-step sum does, and the passage does not move for it. */
+@media (min-width: 701px) and (min-height: 560px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    & > .numberfort-stage {
+      visibility: visible;
+    }
+    & .kit-step-card__steps {
+      display: flex;
+      grid-area: answers;
+      padding-top: 0;
+    }
+    & .kit-step--done {
+      position: static;
+      grid-area: auto;
+    }
+  }
+}
+
+/* Upright phone, the event cards: tiles at a finger's height and tighter
+   gaps, so the hint opening over them need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+    & :is(.kit-order__slot, .kit-order__tile, .kit-order__done) {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The lowest sideways windows: the passage takes the whole width and the
+   answers stand under it, in the exception letters. */
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --g1-question: story;
+
+    grid-template:
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(0, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 2px;
+    padding-block: 4px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & .kit-step-card__story {
+      grid-area: story;
+    }
+    & > .numberfort-hint {
+      grid-area: hint;
+    }
+    & > .numberfort-next {
+      grid-area: next;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 44px;
+    }
+    & .kit-step-card__story {
+      line-height: 1.15;
+    }
+  }
+}
+
+/* Upright phones, choosing the picture: the hint's room is kept from the
+   start, as on an upright iPad, so the buttons stay under the finger. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
+      min-content;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.25;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    row-gap: 1px;
+    padding-block: 2px;
+
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+}
+
+/* The narrowest upright phones, choosing the picture: the pictures give way
+   before the passage does, so its row is never squeezed under the buttons. */
+@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 72px;
     }
   }
 }

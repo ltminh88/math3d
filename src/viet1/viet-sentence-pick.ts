@@ -51,20 +51,45 @@ export function sentenceWith(sentence: AnySentence, word: string): string {
 
 const graphemes = new Intl.Segmenter('vi', { granularity: 'grapheme' });
 
-/** One emoji standing alone: a joined picture (👩‍🏫) is one, an svg: drawing is none. */
-export const singleEmoji = (picture: string): boolean =>
-  !picture.startsWith('svg:') && [...graphemes.segment(picture)].length === 1;
+const SINGLE_EMOJI = new Map<string, boolean>();
+
+/** One emoji standing alone: a joined picture (👩‍🏫) is one, an svg: drawing is none.
+ * Remembered per picture: a run draws hundreds of questions from one table, and
+ * segmenting the same pictures again is the slowest part of dealing one. */
+export const singleEmoji = (picture: string): boolean => {
+  let single = SINGLE_EMOJI.get(picture);
+  if (single === undefined) {
+    single = !picture.startsWith('svg:') && [...graphemes.segment(picture)].length === 1;
+    SINGLE_EMOJI.set(picture, single);
+  }
+  return single;
+};
 
 const buttonPicture = (picture: string): boolean =>
   singleEmoji(picture) || picture.startsWith('svg:');
 
-/** Sentences whose two pictures can stand on a button. */
-export const buttonSentences = <S extends SceneSentence>(table: readonly S[]): S[] =>
-  table.filter((sentence) => sentence.pictures?.every(buttonPicture));
+const BUTTON_SENTENCES = new WeakMap<readonly SceneSentence[], SceneSentence[]>();
+const PICTURED_SENTENCES = new WeakMap<readonly SceneSentence[], SceneSentence[]>();
+
+/** Sentences whose two pictures can stand on a button, remembered per table. */
+export const buttonSentences = <S extends SceneSentence>(table: readonly S[]): S[] => {
+  let sentences = BUTTON_SENTENCES.get(table) as S[] | undefined;
+  if (!sentences) {
+    sentences = table.filter((sentence) => sentence.pictures?.every(buttonPicture));
+    BUTTON_SENTENCES.set(table, sentences);
+  }
+  return sentences;
+};
 
 /** Sentences whose two pictures are each one emoji, for the matching card. */
-export const picturedSentences = <S extends SceneSentence>(table: readonly S[]): S[] =>
-  table.filter((sentence) => sentence.pictures?.every(singleEmoji));
+export const picturedSentences = <S extends SceneSentence>(table: readonly S[]): S[] => {
+  let sentences = PICTURED_SENTENCES.get(table) as S[] | undefined;
+  if (!sentences) {
+    sentences = table.filter((sentence) => sentence.pictures?.every(singleEmoji));
+    PICTURED_SENTENCES.set(table, sentences);
+  }
+  return sentences;
+};
 
 /** A sentence drawn from the usable part of the table. */
 export function pickSentence<S extends SceneSentence>(
