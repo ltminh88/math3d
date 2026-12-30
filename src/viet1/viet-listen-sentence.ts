@@ -37,7 +37,7 @@ export function listenSentence(
 ): VietItem {
   const alike = (one: AnySentence, other: AnySentence): boolean => sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table, (other) => alike(one, other)),
+    canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
   );
   const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
   const scenes = [sentence, ...wrong];

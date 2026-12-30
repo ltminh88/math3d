@@ -2,6 +2,7 @@
 // (sentences-stage9.ts … sentences-stage12.ts) are written beside this file; until one
 // stands here its stage deals only the forms that need no sentence table.
 import type { ShortSentence } from './short-sentence';
+import type { ThemeSentence } from './theme-sentence';
 
 export type { ShortSentence } from './short-sentence';
 
@@ -15,8 +16,6 @@ export const SENTENCES_BY_STAGE: Readonly<Record<number, readonly ShortSentence[
 /** The sentences of one stage, or none while its table is not written yet. */
 export const sentencesOf = (stage: number): readonly ShortSentence[] =>
   SENTENCES_BY_STAGE[stage] ?? [];
-
-import type { ThemeSentence } from './theme-sentence';
 
 export type { ThemeSentence } from './theme-sentence';
 
