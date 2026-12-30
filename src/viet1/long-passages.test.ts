@@ -1,0 +1,158 @@
+// The long passages of stages 21 to 23: three or four printed sentences,
+// the scene grid, and what each stage asks about its text.
+import { describe, expect, it } from 'vitest';
+import { isBlockedSyllable } from './blocked-syllables';
+import type { LongPassage } from './long-passage';
+import { STAGE21_PASSAGES } from './passages-stage21';
+import { SCENE_PICTURES } from './scene-pictures';
+import { PICTURE_NAMES, TABLE_PICTURES } from './sentence-checks';
+import { STAGE_SOUNDS } from './stage-sounds';
+import { isSoundSyllable, splitSyllable } from './syllable';
+
+const UNLEARNED = new Set(['oang', 'oanh', 'uya', 'oeo', 'uynh', 'oong']);
+const syllables = (text: string): string[] => text.replace(/[.,?]/g, '').split(' ').filter(Boolean);
+const lowerText = (passage: LongPassage): string => passage.sentences.join(' ').toLowerCase();
+
+const checkSyllables = (text: string): void => {
+  for (const syllable of syllables(text)) {
+    const lower = syllable.toLowerCase();
+    const split = splitSyllable(lower);
+    expect(split, text).toBeDefined();
+    expect(isSoundSyllable(lower), text).toBe(true);
+    expect(isBlockedSyllable(lower), text).toBe(false);
+    expect(UNLEARNED.has(split?.rhyme ?? ''), text).toBe(false);
+  }
+};
+
+const pictureNames = (picture: string): string[] => [
+  ...(PICTURE_NAMES.get(picture) ?? []),
+  ...(SCENE_PICTURES[picture] ? [SCENE_PICTURES[picture]] : []),
+];
+
+const checkCommon = (passages: readonly LongPassage[]): void => {
+  expect(passages).toHaveLength(32);
+  const openers = new Map<string, number>();
+  for (const passage of passages) {
+    const text = passage.sentences.join(' ');
+    expect(text, text).not.toMatch(/[0-9():]/);
+    for (const sentence of passage.sentences) {
+      expect(syllables(sentence).length, sentence).toBeGreaterThanOrEqual(3);
+      expect(syllables(sentence).length, sentence).toBeLessThanOrEqual(9);
+      expect(sentence[0], sentence).toBe(sentence[0]?.toUpperCase());
+      expect(sentence.endsWith('.'), sentence).toBe(true);
+      checkSyllables(sentence);
+    }
+    if (passage.sentences.length === 3) {
+      expect(syllables(text).length, text).toBeGreaterThanOrEqual(14);
+      expect(syllables(text).length, text).toBeLessThanOrEqual(24);
+      expect(text.length, text).toBeLessThanOrEqual(95);
+    } else {
+      expect(passage.sentences).toHaveLength(4);
+      expect(syllables(text).length, text).toBeGreaterThanOrEqual(16);
+      expect(syllables(text).length, text).toBeLessThanOrEqual(28);
+      expect(text.length, text).toBeLessThanOrEqual(115);
+    }
+    const opener = syllables(text)[0]?.toLowerCase() ?? '';
+    openers.set(opener, (openers.get(opener) ?? 0) + 1);
+  }
+  for (const [opener, count] of openers) expect(count, opener).toBeLessThanOrEqual(4);
+
+  const scenes = passages.filter((one) => one.pictures);
+  expect(scenes).toHaveLength(20);
+  const pairs = scenes.map((one) => (one.pictures ?? []).join('|'));
+  expect(new Set(pairs).size).toBe(pairs.length);
+  for (const scene of scenes) {
+    for (const picture of scene.pictures ?? [])
+      expect(TABLE_PICTURES.has(picture) || picture in SCENE_PICTURES, picture).toBe(true);
+    expect(
+      scenes.filter((other) => {
+        if (other === scene) return false;
+        const samePlace = (scene.pictures ?? []).filter(
+          (picture, index) => other.pictures?.[index] === picture,
+        ).length;
+        return samePlace === 1;
+      }).length,
+      lowerText(scene),
+    ).toBeGreaterThanOrEqual(2);
+    // The text names both of its pictures and no other scene of the table.
+    const text = ` ${lowerText(scene).replace(/[.,?]/g, '')} `;
+    for (const picture of scene.pictures ?? [])
+      expect(
+        pictureNames(picture).some((name) => text.includes(` ${name} `)),
+        `${picture} in ${text}`,
+      ).toBe(true);
+    for (const other of scenes) {
+      if (other === scene) continue;
+      const names = (other.pictures ?? []).map((picture) =>
+        pictureNames(picture).some((name) => text.includes(` ${name} `)),
+      );
+      expect(names.every(Boolean), `${other.pictures} in ${text}`).toBe(false);
+    }
+  }
+};
+
+const NEW_RHYMES = new Set(
+  STAGE_SOUNDS.filter((one) => one.stage >= 5 && one.stage <= 12).flatMap((one) => one.rhymes),
+);
+
+describe('the long passages', () => {
+  it('stage 21 passages follow the common rules and ask three questions', () => {
+    checkCommon(STAGE21_PASSAGES);
+    const wrongCounts = new Map<string, number>();
+    let questions = 0;
+    let withTextWrong = 0;
+    const kinds = [['ở đâu'], ['khi nào'], ['vì sao'], [' ai'], ['thế nào']];
+    const kindCounts = kinds.map(() => 0);
+    for (const passage of STAGE21_PASSAGES) {
+      expect(passage.sentences).toHaveLength(3);
+      expect(passage.questions).toHaveLength(3);
+      const text = lowerText(passage);
+      // At least two rhymes of stages 5-12 carried by exactly one syllable.
+      const rhymeCounts = new Map<string, number>();
+      for (const syllable of syllables(text)) {
+        const rhyme = splitSyllable(syllable)?.rhyme ?? '';
+        if (NEW_RHYMES.has(rhyme)) rhymeCounts.set(rhyme, (rhymeCounts.get(rhyme) ?? 0) + 1);
+      }
+      expect(
+        [...rhymeCounts.values()].filter((count) => count === 1).length,
+        text,
+      ).toBeGreaterThanOrEqual(2);
+      let hasKind = false;
+      (passage.questions ?? []).forEach((question, index) => {
+        questions++;
+        expect(question.ask.length, question.ask).toBeLessThanOrEqual(34);
+        expect(question.ask.endsWith('?'), question.ask).toBe(true);
+        expect(question.ask.toLowerCase(), question.ask).not.toContain(
+          question.right.toLowerCase(),
+        );
+        const next = passage.questions?.[index + 1];
+        if (next)
+          expect(question.ask.toLowerCase(), question.ask).not.toContain(next.right.toLowerCase());
+        const answers = [question.right, ...question.wrong];
+        for (const answer of answers) {
+          expect(syllables(answer).length, answer).toBeGreaterThanOrEqual(1);
+          expect(syllables(answer).length, answer).toBeLessThanOrEqual(4);
+          expect(answer.length, answer).toBeLessThanOrEqual(18);
+          checkSyllables(answer);
+        }
+        const lengths = answers.map((answer) => syllables(answer).length);
+        expect(Math.max(...lengths) - Math.min(...lengths), question.ask).toBeLessThanOrEqual(1);
+        if (!question.ask.toLowerCase().includes('vì sao'))
+          expect(text, question.ask).toContain(question.right.toLowerCase());
+        if (question.wrong.some((wrong) => text.includes(wrong.toLowerCase()))) withTextWrong++;
+        for (const wrong of question.wrong)
+          wrongCounts.set(wrong, (wrongCounts.get(wrong) ?? 0) + 1);
+        kinds.forEach((words, kind) => {
+          if (words.some((word) => question.ask.toLowerCase().includes(word))) {
+            kindCounts[kind] = (kindCounts[kind] ?? 0) + 1;
+            hasKind = true;
+          }
+        });
+      });
+      expect(hasKind, text).toBe(true);
+    }
+    for (const [wrong, count] of wrongCounts) expect(count, wrong).toBeLessThanOrEqual(3);
+    expect(withTextWrong * 3).toBeGreaterThanOrEqual(questions * 2);
+    for (const count of kindCounts) expect(count).toBeGreaterThanOrEqual(10);
+  });
+});
