@@ -8,8 +8,8 @@ import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { pairOption } from './viet-listen-sentence';
 import {
-  type AnySentence,
   buttonSentences,
+  type SceneSentence,
   canDealWrongScenes,
   pickSentence,
   printedSentence,
@@ -23,7 +23,7 @@ export function sentencePicture(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly AnySentence[],
+  table: readonly SceneSentence[],
 ): VietItem {
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
     canDealWrongScenes(one, table),

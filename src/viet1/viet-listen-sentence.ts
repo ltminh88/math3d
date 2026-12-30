@@ -14,6 +14,7 @@ import {
   canDealWrongScenes,
   pickSentence,
   printedSentence,
+  type SceneSentence,
   sentencesReadAlike,
   sentenceText,
   wrongSentences,
@@ -23,7 +24,7 @@ const hint = (key: string): PromptRef => ({ key });
 
 /** A two-picture button: the scene's sentence is its name, as a one-picture button
  * carries the name of its thing. */
-export const pairOption = (sentence: AnySentence, correct: boolean): ChoiceOption => ({
+export const pairOption = (sentence: SceneSentence, correct: boolean): ChoiceOption => ({
   id: sentenceText(sentence),
   label: { key: 'word', params: { word: sentenceText(sentence) } },
   drawing: `picture:${(sentence.pictures ?? []).join('|')}`,
@@ -38,7 +39,7 @@ export function listenSentence(
 ): VietItem {
   const alike = (one: AnySentence, other: AnySentence): boolean => sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
+    canDealWrongScenes(one, table, { key: 'read-alike', test: (other) => alike(one, other) }),
   );
   const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
   const scenes = [sentence, ...wrong];

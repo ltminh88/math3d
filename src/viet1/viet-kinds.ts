@@ -34,7 +34,7 @@ export function kindsFor(
   forms: PictureForms,
 ): VietGenerator[] {
   const { pictureWord, pictureWordTone, wordPicture, listenPicture } = forms;
-  if (stage === 13 || stage === 14) return kindsFor13To16(stage, tier, voice);
+  if (stage >= 13 && stage <= 16) return kindsFor13To16(stage, tier, voice);
   if (stage >= 9) return kindsFor9To12(stage, tier, voice, forms);
   if (stage === 8) {
     const table = wordsUpTo(8);

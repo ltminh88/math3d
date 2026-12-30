@@ -12,6 +12,7 @@ import {
   buttonSentences,
   canDealWrongScenes,
   pickSentence,
+  printedSentence,
   sentenceText,
   wrongSentences,
 } from './viet-sentence-pick';
@@ -32,12 +33,12 @@ export function sentenceTrueFalse(
     tier,
     'sentence-true-false',
     sentenceText(scene),
-    { key: 'sentenceTrueFalse', params: { sentence: sentenceText(statement) } },
+    { key: 'sentenceTrueFalse', params: { words: sentenceText(statement) } },
     [
       {
         kind: 'verdict',
         prompt: { key: '' },
-        statement: { key: 'word', params: { word: sentenceText(statement) } },
+        statement: printedSentence(statement),
         answer: right,
       },
     ],

@@ -5,7 +5,7 @@ import { STAGE10_SENTENCES } from './sentences-stage10';
 import { STAGE11_SENTENCES } from './sentences-stage11';
 import { STAGE12_SENTENCES } from './sentences-stage12';
 import type { ShortSentence } from './short-sentence';
-import type { ThemeSentence } from './theme-sentence';
+import type { DeedSentence, ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
 import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
 
@@ -23,14 +23,24 @@ export const SENTENCES_BY_STAGE: Readonly<Record<number, readonly ShortSentence[
 export const sentencesOf = (stage: number): readonly ShortSentence[] =>
   SENTENCES_BY_STAGE[stage] ?? [];
 
-export type { ThemeSentence } from './theme-sentence';
+export type { DeedSentence, ThemeSentence } from './theme-sentence';
 
 /** The theme sentences of stages 13–16, gathered the same way. */
 export const THEME_SENTENCES_BY_STAGE: Readonly<Record<number, readonly ThemeSentence[]>> = {
   13: STAGE13_THEME_SENTENCES,
   14: STAGE14_THEME_SENTENCES,
+  15: [],
 };
 
 /** The theme sentences of one stage, or none while its table is not written yet. */
 export const themeSentencesOf = (stage: number): readonly ThemeSentence[] =>
   THEME_SENTENCES_BY_STAGE[stage] ?? [];
+
+/** The deed sentences of stage 16, gathered the same way. */
+export const DEED_SENTENCES_BY_STAGE: Readonly<Record<number, readonly DeedSentence[]>> = {
+  16: [],
+};
+
+/** The deed sentences of one stage, or none while its table is not written yet. */
+export const deedSentencesOf = (stage: number): readonly DeedSentence[] =>
+  DEED_SENTENCES_BY_STAGE[stage] ?? [];
