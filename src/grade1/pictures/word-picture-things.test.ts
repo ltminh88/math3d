@@ -39,6 +39,21 @@ import { shapeInAButton } from './shape-in-a-button';
 
 describe('a picture button', () => {
   it('two things get a wide face, one thing keeps the square', () => {
+    const node = () => ({
+      attrs: {} as Record<string, string>,
+      children: [] as unknown[],
+      setAttribute(name: string, value: string) {
+        this.attrs[name] = value;
+      },
+      getAttribute(name: string) {
+        return this.attrs[name] ?? null;
+      },
+      append(child: unknown) {
+        this.children.push(child);
+      },
+      textContent: '',
+    });
+    Object.assign(globalThis, { document: { createElementNS: () => node() } });
     const two = shapeInAButton('picture:🌧️💨');
     expect(two.getAttribute('viewBox')).toBe('-6 -6 232 132');
     expect(two.getAttribute('class')).toContain('g1-shape-face--two');
