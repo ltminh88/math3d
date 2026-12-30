@@ -36,10 +36,12 @@ export function wrongPairs(
   rng: Rng,
   target: ShortSentence,
   table: readonly ShortSentence[],
+  exclude: (sentence: ShortSentence) => boolean = () => false,
 ): [string, string][] {
   const seen = new Set([pairKey(target.pictures)]);
   const pairs: [string, string][] = [];
   for (const sentence of picturedSentences(table)) {
+    if (exclude(sentence)) continue;
     const key = pairKey(sentence.pictures);
     if (seen.has(key)) continue;
     seen.add(key);

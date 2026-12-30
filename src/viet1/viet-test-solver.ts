@@ -121,6 +121,29 @@ function soundAlike(a: string, b: string): boolean {
   );
 }
 
+/** Two sentences read the same somewhere, by hand: syllable by syllable. */
+function sentencesAlikeByHand(a: string, b: string): boolean {
+  if (a === b) return false;
+  if (soundAlike(a, b)) return true;
+  const left = a.split(' ');
+  const right = b.split(' ');
+  return (
+    left.length === right.length &&
+    left.every((syllable, at) => {
+      if (syllable === right[at]) return true;
+      const one = splitByHand(syllable);
+      const two = splitByHand(right[at] as string);
+      return Boolean(
+        one &&
+          two &&
+          initialsAlike(one.initial, two.initial) &&
+          tonesAlike(one.tone, two.tone) &&
+          rhymeGroupsAlike(one.rhyme, two.rhyme),
+      );
+    })
+  );
+}
+
 /** Syllables that must never reach a child, already named in the code, written by hand. */
 const BLOCKED_BY_HAND = new Set(
   (
@@ -232,7 +255,8 @@ export type Form =
   | 'fill-last'
   | 'fix-final'
   | 'fill-word'
-  | 'match-sentence';
+  | 'match-sentence'
+  | 'listen-sentence';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -258,6 +282,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Nối vần với tranh đúng.', 'match'],
     ['Nối câu với tranh đúng.', 'match-sentence'],
     ['Match each sentence to its picture.', 'match-sentence'],
+    ['Nghe câu được đọc, chọn tranh đúng.', 'listen-sentence'],
+    ['Listen to the sentence and choose the right picture.', 'listen-sentence'],
     ['Match each rhyme to its picture.', 'match'],
     ['Nhìn tranh, chọn từ viết đúng.', 'fix-final'],
     ['Look at the picture and choose the word written right.', 'fix-final'],
@@ -468,6 +494,32 @@ export function solve(
           );
         if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
       });
+    } else if (form === 'listen-sentence') {
+      const heard = item.spoken ?? '';
+      check(heard !== '', `${where}: nothing for the child to hear`);
+      checkShownClean(heard, where);
+      const fitting = sentences.filter((sentence) => sentence.cards.join(' ') === heard);
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences read “${heard}”`);
+      const sentence = fitting[0] as SolverSentence;
+      const pairOf = (pair: string): string[] => [...pair].filter((letter) => letter !== '\ufe0f');
+      let sharing = false;
+      shown.forEach((button, at) => {
+        check(button.picture !== '', `${where}: button ${at} shows no picture pair`);
+        matches[at] = button.picture === sentence.pictures.join('');
+        if (matches[at]) return;
+        const shared = pairOf(button.picture).filter((picture) =>
+          sentence.pictures.includes(picture),
+        ).length;
+        check(shared < 2, `${where}: wrong pair ${button.picture} holds both right pictures`);
+        if (shared === 1) sharing = true;
+        const owners = sentences.filter((one) => one.pictures.join('') === button.picture);
+        for (const owner of owners)
+          check(
+            !sentencesAlikeByHand(owner.cards.join(' '), heard),
+            `${where}: wrong pair belongs to “${owner.cards.join(' ')}”, read like “${heard}”`,
+          );
+      });
+      check(sharing, `${where}: no wrong pair shares exactly one picture`);
     } else if (form === 'fill-word') {
       check(pictures.length === 2, `${where}: expected two pictures`);
       const fitting = sentences.filter(

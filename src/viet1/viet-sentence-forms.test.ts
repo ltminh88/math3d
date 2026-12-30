@@ -5,6 +5,7 @@ import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ShortSentence } from './short-sentence';
 import { fillWord } from './viet-fill-word';
+import { listenSentence } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
@@ -60,6 +61,20 @@ describe('sentence forms of stages 9–12', () => {
         const item = matchSentence(mulberry32(seed), 9, 1, HAND_SENTENCES);
         expect(item.kind).toBe('match-sentence');
         expect(solve(item, [], HAND_SENTENCES)).toBe('match-sentence');
+      }
+    }
+    setLanguage('vi');
+  });
+
+  it('listen-sentence: the whole sentence is spoken, three picture pairs to choose', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (let seed = 0; seed < 200; seed++) {
+        const item = listenSentence(mulberry32(seed), 10, 1, HAND_SENTENCES);
+        expect(item.kind).toBe('listen-sentence');
+        expect(item.needsVoice).toBe(true);
+        expect(item.spoken).toBe(item.word);
+        expect(solve(item, [], HAND_SENTENCES)).toBe('listen-sentence');
       }
     }
     setLanguage('vi');
