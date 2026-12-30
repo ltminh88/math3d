@@ -34,3 +34,16 @@ describe('word picture things', () => {
     expect(pictures).toBeGreaterThan(100);
   });
 });
+
+import { shapeInAButton } from './shape-in-a-button';
+
+describe('a picture button', () => {
+  it('two things get a wide face, one thing keeps the square', () => {
+    const two = shapeInAButton('picture:🌧️💨');
+    expect(two.getAttribute('viewBox')).toBe('-6 -6 232 132');
+    expect(two.getAttribute('class')).toContain('g1-shape-face--two');
+    const one = shapeInAButton('picture:🍎');
+    expect(one.getAttribute('viewBox')).toBe('-6 -6 132 132');
+    expect(one.getAttribute('class')).not.toContain('g1-shape-face--two');
+  });
+});
