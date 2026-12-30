@@ -3,13 +3,13 @@ import type { Passage } from './passage';
 
 export const STAGE17_THIRD: readonly Passage[] = [
   {
-    sentences: ['Sóc nhặt dép, bạn mèo quét sân.', 'Nó mang dép trả bạn thỏ.'],
+    sentences: ['Sóc nhặt dép, mèo quét sân.', 'Sóc mang dép trả bạn thỏ.'],
     pictures: ['🐿️', '🩴'],
     questions: [
       { ask: 'Sóc nhặt gì?', right: 'dép', wrong: ['sân', 'lá'] },
-      { ask: 'Sóc trả dép cho ai?', right: 'bạn thỏ', wrong: ['bạn mèo', 'bạn chim'] },
+      { ask: 'Sóc trả dép cho ai?', right: 'thỏ', wrong: ['mèo', 'chim'] },
     ],
-    idea: { right: 'Sóc trả dép cho thỏ.', wrong: ['Sóc trả mũ cho thỏ.', 'Thỏ trả dép cho sóc.'] },
+    idea: { right: 'Sóc trả dép cho thỏ.', wrong: ['Sóc trả mũ cho thỏ.', 'Sóc trả dép cho mèo.'] },
     events: ['nhặt dép', 'mang dép', 'trả bạn thỏ'],
   },
   {
@@ -26,42 +26,46 @@ export const STAGE17_THIRD: readonly Passage[] = [
     events: ['trồng cây', 'tưới nước', 'cây lớn dần'],
   },
   {
-    sentences: ['Rùa nhặt lá khô ngoài sân.', 'Nó bỏ lá vào giỏ, quét sân chậm rãi.'],
+    sentences: ['Trời mưa to, rùa đi rất chậm.', 'Nó hái lá sen che lên đầu.'],
     pictures: ['🐢', '🍃'],
     questions: [
-      { ask: 'Rùa nhặt gì?', right: 'lá khô', wrong: ['sân', 'giỏ'] },
-      { ask: 'Rùa quét sân thế nào?', right: 'chậm rãi', wrong: ['nhanh nhẹn', 'vội vàng'] },
+      { ask: 'Rùa hái gì?', right: 'lá sen', wrong: ['hoa sen', 'quả cam'] },
+      {
+        ask: 'Vì sao rùa hái lá sen?',
+        right: 'trời mưa to',
+        wrong: ['trời nắng to', 'trời gió to'],
+      },
     ],
     idea: {
-      right: 'Rùa nhặt lá rồi quét sân.',
-      wrong: ['Rùa nhặt hoa rồi quét sân.', 'Thỏ nhặt lá rồi quét sân.'],
+      right: 'Rùa hái lá sen che mưa.',
+      wrong: ['Rùa hái hoa sen che mưa.', 'Thỏ hái lá sen che mưa.'],
     },
-    events: ['nhặt lá', 'bỏ vào giỏ', 'quét sân'],
+    events: ['trời mưa to', 'hái lá sen', 'che lên đầu'],
   },
   {
-    sentences: ['Ong lấy mật ong, bạn chim hót.', 'Nó chia mật, bạn bướm ăn ngon.'],
+    sentences: ['Ong biếu bướm hũ mật ong.', 'Bướm nếm thử rồi khen rất ngon.'],
     pictures: ['🐝', '🍯'],
     questions: [
-      { ask: 'Ong lấy gì?', right: 'mật ong', wrong: ['chim', 'hoa'] },
-      { ask: 'Ong chia mật cho ai?', right: 'bạn bướm', wrong: ['bạn chim', 'bạn thỏ'] },
+      { ask: 'Ong biếu bướm gì?', right: 'hũ mật ong', wrong: ['bó hoa', 'quả táo'] },
+      { ask: 'Bướm khen mật thế nào?', right: 'rất ngon', wrong: ['rất đắng', 'rất chua'] },
     ],
     idea: {
-      right: 'Ong chia mật cho bướm.',
-      wrong: ['Ong chia hoa cho bướm.', 'Bướm chia mật cho ong.'],
+      right: 'Ong biếu bướm mật ong.',
+      wrong: ['Ong biếu chim mật ong.', 'Ong biếu bướm bó hoa.'],
     },
-    events: ['lấy mật ong', 'chia mật', 'bướm ăn ngon'],
+    events: ['biếu mật ong', 'nếm thử', 'khen ngon'],
   },
   {
-    sentences: ['Mèo rửa bát rồi lau bàn sạch.', 'Mẹ về, nó khoe bàn sạch.'],
+    sentences: ['Mèo rửa bát, lỡ làm vỡ cốc.', 'Nó xin lỗi, mẹ ôm nó vào lòng.'],
     questions: [
-      { ask: 'Mèo rửa gì?', right: 'bát', wrong: ['bàn', 'ghế'] },
-      { ask: 'Vì sao mèo khoe?', right: 'bàn đã sạch', wrong: ['bát đã vỡ', 'trời đã tối'] },
+      { ask: 'Mèo làm vỡ gì?', right: 'cốc', wrong: ['bát', 'đĩa'] },
+      { ask: 'Vì sao mèo xin lỗi?', right: 'làm vỡ cốc', wrong: ['dậy muộn', 'làm ướt áo'] },
     ],
     idea: {
-      right: 'Mèo rửa bát, lau bàn.',
-      wrong: ['Mèo rửa cốc, lau bàn.', 'Thỏ rửa bát, lau bàn.'],
+      right: 'Mèo làm vỡ cốc, xin lỗi mẹ.',
+      wrong: ['Mèo làm vỡ bát, xin lỗi mẹ.', 'Mèo làm vỡ cốc, bỏ chạy.'],
     },
-    events: ['rửa bát', 'lau bàn', 'khoe bàn sạch'],
+    events: ['làm vỡ cốc', 'xin lỗi mẹ', 'mẹ ôm mèo'],
   },
   {
     sentences: ['Gà mẹ ấp trứng trong ổ rơm.', 'Sáng sớm, trứng nở, gà con kêu.'],
@@ -76,50 +80,50 @@ export const STAGE17_THIRD: readonly Passage[] = [
     events: ['ấp trứng', 'trứng nở', 'gà con kêu'],
   },
   {
-    sentences: ['Dê ăn cỏ trên bãi cỏ xanh.', 'Chiều về, nó uống nước bên suối.'],
+    sentences: ['Dê leo đồi gặm cỏ xanh.', 'Chiều về, nó uống nước bên suối.'],
     questions: [
-      { ask: 'Dê ăn gì?', right: 'cỏ', wrong: ['suối', 'nước'] },
-      { ask: 'Dê uống nước khi nào?', right: 'chiều về', wrong: ['sáng sớm', 'buổi trưa'] },
+      { ask: 'Dê gặm gì?', right: 'cỏ', wrong: ['suối', 'rơm'] },
+      { ask: 'Dê uống nước ở đâu?', right: 'bên suối', wrong: ['trên đồi', 'dưới ao'] },
     ],
     idea: {
-      right: 'Dê ăn cỏ, uống nước suối.',
-      wrong: ['Dê ăn lá, uống nước suối.', 'Bò ăn cỏ, uống nước suối.'],
+      right: 'Dê gặm cỏ, uống nước suối.',
+      wrong: ['Dê gặm lá, uống nước suối.', 'Bò gặm cỏ, uống nước suối.'],
     },
-    events: ['ăn cỏ', 'chiều về', 'uống nước'],
+    events: ['leo đồi', 'gặm cỏ', 'uống nước'],
   },
   {
-    sentences: ['Cừu giặt khăn rồi phơi lên dây.', 'Gió thổi, khăn khô thơm tho.'],
+    sentences: ['Cừu giặt khăn rồi phơi lên dây.', 'Gió thổi, khăn khô, thơm tho.'],
     questions: [
-      { ask: 'Cừu giặt gì?', right: 'khăn', wrong: ['dây', 'gió'] },
-      { ask: 'Khăn khô thế nào?', right: 'thơm tho', wrong: ['ẩm ướt', 'lạnh ngắt'] },
+      { ask: 'Cừu giặt gì?', right: 'khăn', wrong: ['dây', 'áo'] },
+      { ask: 'Khăn phơi xong thế nào?', right: 'thơm tho', wrong: ['ướt sũng', 'lấm lem'] },
     ],
     idea: {
-      right: 'Cừu phơi khăn cho khô.',
-      wrong: ['Cừu phơi áo cho khô.', 'Dê phơi khăn cho khô.'],
+      right: 'Cừu giặt khăn rồi phơi khô.',
+      wrong: ['Cừu giặt áo rồi phơi khô.', 'Dê giặt khăn rồi phơi khô.'],
     },
     events: ['giặt khăn', 'phơi khăn', 'khăn khô'],
   },
   {
-    sentences: ['Ngựa kéo xe qua đường làng.', 'Đến nơi, nó dừng uống nước ở chợ.'],
+    sentences: ['Ngựa kéo xe ra chợ làng.', 'Đến chợ, nó dừng lại uống nước.'],
     questions: [
-      { ask: 'Ngựa kéo gì?', right: 'xe', wrong: ['chợ', 'đường'] },
-      { ask: 'Ngựa dừng uống nước ở đâu?', right: 'ở chợ', wrong: ['ở làng', 'ở sân'] },
+      { ask: 'Ngựa kéo gì?', right: 'xe', wrong: ['nước', 'gỗ'] },
+      { ask: 'Ngựa dừng lại ở đâu?', right: 'ở chợ', wrong: ['ở suối', 'ở ruộng'] },
     ],
     idea: {
-      right: 'Ngựa kéo xe qua đường làng.',
-      wrong: ['Ngựa kéo xe qua bãi cỏ.', 'Bò kéo xe qua đường làng.'],
+      right: 'Ngựa kéo xe ra chợ làng.',
+      wrong: ['Ngựa kéo xe ra bờ suối.', 'Bò kéo xe ra chợ làng.'],
     },
-    events: ['kéo xe', 'đến nơi', 'uống nước'],
+    events: ['kéo xe', 'đến chợ', 'uống nước'],
   },
   {
-    sentences: ['Bò gặm cỏ rồi uống nước.', 'Nó nằm nghỉ ngoài sân.'],
+    sentences: ['Bò gặm cỏ rồi uống nước suối.', 'Trời nắng, nó nằm nghỉ dưới cây.'],
     questions: [
       { ask: 'Bò gặm gì?', right: 'cỏ', wrong: ['nước', 'rơm'] },
-      { ask: 'Bò nằm nghỉ ở đâu?', right: 'ngoài sân', wrong: ['trong chuồng', 'dưới cây'] },
+      { ask: 'Vì sao bò nằm dưới cây?', right: 'trời nắng', wrong: ['trời mưa', 'trời tối'] },
     ],
     idea: {
-      right: 'Bò gặm cỏ rồi nằm nghỉ.',
-      wrong: ['Bò gặm rơm rồi nằm nghỉ.', 'Ngựa gặm cỏ rồi nằm nghỉ.'],
+      right: 'Bò ăn no rồi nằm nghỉ.',
+      wrong: ['Bò ăn no rồi kéo xe.', 'Ngựa ăn no rồi nằm nghỉ.'],
     },
     events: ['gặm cỏ', 'uống nước', 'nằm nghỉ'],
   },

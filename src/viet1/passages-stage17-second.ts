@@ -16,23 +16,23 @@ export const STAGE17_SECOND: readonly Passage[] = [
     events: ['quét sân', 'nhặt lá', 'bỏ vào giỏ'],
   },
   {
-    sentences: ['Chó tưới hoa, bạn thỏ ngửi hồng.', 'Nó gọi mèo ra ngắm hoa.'],
+    sentences: ['Chó tưới hoa ngoài sân.', 'Hoa nở, nó gọi mèo ra ngắm.'],
     pictures: ['🐶', '🌸'],
     questions: [
-      { ask: 'Chó tưới gì?', right: 'hoa', wrong: ['hồng', 'cỏ'] },
-      { ask: 'Chó gọi ai ra ngắm hoa?', right: 'mèo', wrong: ['thỏ', 'gà'] },
+      { ask: 'Chó tưới gì?', right: 'hoa', wrong: ['sân', 'rau'] },
+      { ask: 'Chó gọi ai ra ngắm hoa?', right: 'mèo', wrong: ['chó', 'gà'] },
     ],
     idea: {
-      right: 'Chó gọi mèo ngắm hoa.',
-      wrong: ['Chó gọi thỏ ngắm hoa.', 'Mèo gọi chó ngắm hoa.'],
+      right: 'Chó gọi mèo ra ngắm hoa.',
+      wrong: ['Chó gọi thỏ ra ngắm hoa.', 'Chó gọi mèo ra ngắm cá.'],
     },
-    events: ['tưới hoa', 'ngửi hồng', 'gọi mèo'],
+    events: ['tưới hoa', 'hoa nở', 'gọi mèo'],
   },
   {
     sentences: ['Vịt nhặt lá sen bên ao.', 'Nó che lá cho đàn con ngủ.'],
     pictures: ['🦆', '🍃'],
     questions: [
-      { ask: 'Vịt nhặt gì?', right: 'lá sen', wrong: ['hồ', 'đàn con'] },
+      { ask: 'Vịt nhặt gì?', right: 'lá sen', wrong: ['hoa sen', 'đàn con'] },
       { ask: 'Vịt che lá cho ai?', right: 'đàn con', wrong: ['đàn gà', 'đàn cá'] },
     ],
     idea: { right: 'Vịt che lá cho con.', wrong: ['Vịt che hoa cho con.', 'Gà che lá cho con.'] },
@@ -52,17 +52,17 @@ export const STAGE17_SECOND: readonly Passage[] = [
     events: ['qua cầu', 'ghé nhà bạn', 'mang bánh'],
   },
   {
-    sentences: ['Sóc hái cà chua, bạn thỏ hái táo.', 'Nó rửa cà chua mời bạn chim.'],
+    sentences: ['Sóc hái cà chua, thỏ hái táo.', 'Sóc rửa cà chua mời chim.'],
     pictures: ['🐿️', '🍅'],
     questions: [
-      { ask: 'Sóc rửa gì?', right: 'cà chua', wrong: ['quả táo', 'quả cam'] },
-      { ask: 'Sóc mời ai ăn cà chua?', right: 'bạn chim', wrong: ['bạn thỏ', 'bạn mèo'] },
+      { ask: 'Sóc hái gì?', right: 'cà chua', wrong: ['quả táo', 'quả cam'] },
+      { ask: 'Sóc mời ai ăn cà chua?', right: 'chim', wrong: ['thỏ', 'mèo'] },
     ],
     idea: {
       right: 'Sóc mời chim ăn cà chua.',
-      wrong: ['Sóc mời chim ăn quả táo.', 'Thỏ mời chim ăn cà chua.'],
+      wrong: ['Sóc mời chim ăn táo.', 'Thỏ mời chim ăn cà chua.'],
     },
-    events: ['hái cà chua', 'rửa cà chua', 'mời bạn chim'],
+    events: ['hái cà chua', 'rửa cà chua', 'mời chim'],
   },
   {
     sentences: ['Gấu giặt dép rồi phơi ngoài sân.', 'Tối đến, nó cất dép vào tủ.'],
@@ -95,12 +95,9 @@ export const STAGE17_SECOND: readonly Passage[] = [
     pictures: ['🐶', '🌉'],
     questions: [
       { ask: 'Chó qua đâu?', right: 'cầu', wrong: ['bãi cỏ', 'sân trường'] },
-      { ask: 'Chó đá bóng thế nào?', right: 'vui vẻ', wrong: ['lặng lẽ', 'chậm rãi'] },
+      { ask: 'Chó đá bóng thế nào?', right: 'vui vẻ', wrong: ['buồn bã', 'sợ hãi'] },
     ],
-    idea: {
-      right: 'Chó đá bóng với mèo.',
-      wrong: ['Chó đá bóng với thỏ.', 'Mèo đá bóng với chó.'],
-    },
+    idea: { right: 'Chó đá bóng với mèo.', wrong: ['Chó đá bóng với thỏ.', 'Chó đá cầu với mèo.'] },
     events: ['qua cầu', 'chạy ra cỏ', 'đá bóng'],
   },
   {

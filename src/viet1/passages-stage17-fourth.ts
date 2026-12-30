@@ -3,61 +3,57 @@ import type { Passage } from './passage';
 
 export const STAGE17_FOURTH: readonly Passage[] = [
   {
-    sentences: ['Heo tắm mát dưới vòi nước.', 'Tắm xong, nó ra cỏ lăn tròn vui vẻ.'],
+    sentences: ['Lợn nghịch bùn, bẩn hết chân tay.', 'Nó tắm sạch rồi mới ăn cơm.'],
     questions: [
-      { ask: 'Heo tắm dưới gì?', right: 'vòi nước', wrong: ['cỏ', 'chuồng'] },
-      { ask: 'Heo lăn tròn thế nào?', right: 'vui vẻ', wrong: ['lặng lẽ', 'chậm rãi'] },
+      { ask: 'Lợn nghịch gì?', right: 'bùn', wrong: ['cơm', 'cát'] },
+      { ask: 'Vì sao lợn đi tắm?', right: 'chân tay bẩn', wrong: ['trời nóng', 'trời mưa'] },
     ],
     idea: {
-      right: 'Heo tắm mát rồi lăn cỏ.',
-      wrong: ['Heo tắm mát rồi ngủ sân.', 'Chó tắm mát rồi lăn cỏ.'],
+      right: 'Lợn tắm sạch rồi ăn cơm.',
+      wrong: ['Lợn tắm sạch rồi đi ngủ.', 'Chó tắm sạch rồi ăn cơm.'],
     },
-    events: ['tắm mát', 'ra cỏ', 'lăn tròn'],
+    events: ['nghịch bùn', 'tắm sạch', 'ăn cơm'],
   },
   {
-    sentences: ['Sóc hái chuối trong vườn.', 'Nó chia chuối, bạn khỉ ăn ngon.'],
+    sentences: ['Sóc hái chuối trong vườn.', 'Nó mang chuối sang mời khỉ.'],
     pictures: ['🐿️', '🍌'],
     questions: [
-      { ask: 'Sóc hái gì?', right: 'chuối', wrong: ['vườn', 'khỉ'] },
-      { ask: 'Sóc chia chuối cho ai?', right: 'bạn khỉ', wrong: ['bạn chim', 'bạn thỏ'] },
+      { ask: 'Sóc hái gì?', right: 'chuối', wrong: ['vườn', 'táo'] },
+      { ask: 'Sóc mời ai ăn chuối?', right: 'khỉ', wrong: ['sóc', 'chim'] },
     ],
     idea: {
-      right: 'Sóc chia chuối cho khỉ.',
-      wrong: ['Sóc chia táo cho khỉ.', 'Khỉ chia chuối cho sóc.'],
+      right: 'Sóc hái chuối mời khỉ.',
+      wrong: ['Sóc hái táo mời khỉ.', 'Sóc hái chuối mời thỏ.'],
     },
-    events: ['hái chuối', 'chia chuối', 'khỉ ăn ngon'],
+    events: ['hái chuối', 'mang chuối', 'mời khỉ'],
   },
   {
-    sentences: ['Thỏ nhặt táo xanh, bạn mèo nhặt lá.', 'Nó rửa táo rồi mời bạn cáo.'],
+    sentences: ['Thỏ nhặt táo xanh, mèo nhặt lá.', 'Thỏ rửa táo rồi mời bạn cáo.'],
     pictures: ['🐰', '🍏'],
     questions: [
       { ask: 'Thỏ nhặt gì?', right: 'táo xanh', wrong: ['lá', 'quả cam'] },
-      { ask: 'Thỏ mời ai ăn táo?', right: 'bạn cáo', wrong: ['bạn mèo', 'bạn chim'] },
+      { ask: 'Thỏ mời ai ăn táo?', right: 'cáo', wrong: ['mèo', 'chim'] },
     ],
-    idea: { right: 'Thỏ mời cáo ăn táo.', wrong: ['Thỏ mời mèo ăn táo.', 'Cáo mời thỏ ăn táo.'] },
+    idea: { right: 'Thỏ mời cáo ăn táo.', wrong: ['Thỏ mời mèo ăn táo.', 'Thỏ mời cáo ăn chuối.'] },
     events: ['nhặt táo', 'rửa táo', 'mời bạn cáo'],
   },
   {
-    sentences: ['Hươu uống nước bên bờ suối.', 'Uống xong, nó vào rừng ngắm hoa.'],
+    sentences: ['Hươu uống nước bên bờ suối.', 'Nó ngắm hoa trong rừng rồi về nhà.'],
     questions: [
-      { ask: 'Hươu uống gì?', right: 'nước', wrong: ['suối', 'hoa'] },
-      {
-        ask: 'Vì sao hươu vào rừng?',
-        right: 'ngắm hoa rừng',
-        wrong: ['tìm nước uống', 'trốn mưa to'],
-      },
+      { ask: 'Hươu uống gì?', right: 'nước', wrong: ['suối', 'sữa'] },
+      { ask: 'Hươu ngắm hoa ở đâu?', right: 'trong rừng', wrong: ['bên bờ suối', 'ngoài sân'] },
     ],
     idea: {
       right: 'Hươu ngắm hoa trong rừng.',
-      wrong: ['Hươu ngắm lá trong rừng.', 'Nai ngắm hoa trong rừng.'],
+      wrong: ['Hươu ngắm cá trong rừng.', 'Thỏ ngắm hoa trong rừng.'],
     },
-    events: ['uống nước', 'vào rừng', 'ngắm hoa'],
+    events: ['uống nước', 'ngắm hoa', 'về nhà'],
   },
   {
     sentences: ['Nai nhặt hoa trên bãi cỏ.', 'Gặp bạn thỏ, nó tặng hoa chào bạn.'],
     questions: [
       { ask: 'Nai nhặt gì?', right: 'hoa', wrong: ['bãi cỏ', 'lá khô'] },
-      { ask: 'Nai tặng hoa cho ai?', right: 'bạn thỏ', wrong: ['bạn sóc', 'bạn mèo'] },
+      { ask: 'Nai tặng hoa cho ai?', right: 'bạn thỏ', wrong: ['nai', 'bạn mèo'] },
     ],
     idea: {
       right: 'Nai tặng hoa cho thỏ.',
@@ -94,22 +90,22 @@ export const STAGE17_FOURTH: readonly Passage[] = [
     events: ['bay quanh hoa', 'chiều mát', 'đậu trên lá'],
   },
   {
-    sentences: ['Chim hót trên cành cây cao.', 'Bé nghe, cười vui vẻ, vẫy tay chào.'],
+    sentences: ['Chim đậu cành cây, hót líu lo.', 'Bé nghe, vẫy tay chào chim.'],
     questions: [
-      { ask: 'Chim hót trên gì?', right: 'cành cây', wrong: ['tay', 'bé'] },
-      { ask: 'Bé cười thế nào?', right: 'vui vẻ', wrong: ['lặng lẽ', 'chậm rãi'] },
+      { ask: 'Chim đậu trên gì?', right: 'cành cây', wrong: ['mái nhà', 'tay bé'] },
+      { ask: 'Chim hót thế nào?', right: 'líu lo', wrong: ['ầm ầm', 'thì thầm'] },
     ],
     idea: {
-      right: 'Chim hót, bé vẫy tay chào.',
-      wrong: ['Chim ngủ, bé vẫy tay chào.', 'Ong hót, bé vẫy tay chào.'],
+      right: 'Bé nghe chim hót, chào chim.',
+      wrong: ['Bé nghe chim hót, bịt tai.', 'Bé nghe mưa rơi, chào chim.'],
     },
-    events: ['chim hót', 'bé cười', 'vẫy tay'],
+    events: ['chim hót', 'bé nghe', 'bé vẫy tay'],
   },
   {
     sentences: ['Mèo câu cá bên bờ ao.', 'Câu được cá, nó mang về biếu mẹ.'],
     questions: [
       { ask: 'Mèo câu gì?', right: 'cá', wrong: ['ao', 'mẹ'] },
-      { ask: 'Mèo biếu cá cho ai?', right: 'mẹ', wrong: ['bà', 'ông'] },
+      { ask: 'Mèo biếu cá cho ai?', right: 'mẹ', wrong: ['mèo', 'ông'] },
     ],
     idea: { right: 'Mèo câu cá biếu mẹ.', wrong: ['Mèo câu tôm biếu mẹ.', 'Chó câu cá biếu mẹ.'] },
     events: ['câu cá', 'mang cá về', 'biếu mẹ'],

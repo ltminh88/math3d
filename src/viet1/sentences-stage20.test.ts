@@ -77,11 +77,24 @@ describe('the stage 20 sentences', () => {
     }
   });
 
-  it('at least 18 jobs, each place once, no syllable shared', () => {
-    expect(JOB_PLACES.length).toBeGreaterThanOrEqual(18);
+  it('25 jobs, each place once, no syllable shared', () => {
+    expect(JOB_PLACES).toHaveLength(25);
     const places = JOB_PLACES.map((one) => one.place);
     expect(new Set(places).size).toBe(places.length);
     for (const one of JOB_PLACES) {
+      expect(one.job.length, one.job).toBeLessThanOrEqual(15);
+      expect(one.place.length, one.place).toBeLessThanOrEqual(16);
+      // Another job can share its card when neither works at the other's place.
+      expect(
+        JOB_PLACES.filter(
+          (other) =>
+            other !== one &&
+            one.place !== other.place &&
+            !(one.alsoAt ?? []).includes(other.place) &&
+            !(other.alsoAt ?? []).includes(one.place),
+        ).length,
+        one.job,
+      ).toBeGreaterThanOrEqual(2);
       checkSyllables(one.job);
       checkSyllables(one.place);
       const jobSyllables = new Set(one.job.split(' '));

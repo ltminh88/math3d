@@ -3,95 +3,94 @@ import type { Passage } from './passage';
 
 export const STAGE19_THIRD: readonly Passage[] = [
   {
-    sentences: ['Xe đạp chạy trên đường làng.', 'Trâu đi chậm bên ruộng lúa.'],
-    pictures: ['🐃', '🌾'],
+    sentences: ['Thu về, lá vàng rơi đầy sân.', 'Lan nhặt lá ép vào vở.'],
     questions: [
-      { ask: 'Cái gì chạy trên đường làng?', right: 'xe đạp', wrong: ['trâu', 'ngựa'] },
+      { ask: 'Lan nhặt cái gì?', right: 'lá vàng', wrong: ['vở', 'hoa đỏ'] },
+      { ask: 'Lan ép lá vào đâu?', right: 'vở', wrong: ['sân', 'túi'] },
+    ],
+    says: { right: 'Mùa thu, sân đầy lá vàng.', wrong: 'Mùa thu, sân không có lá.' },
+  },
+  {
+    sentences: ['Cầu vồng bắc ngang qua núi.', 'Bé đếm được đủ bảy màu.'],
+    pictures: ['🌈', '⛰️'],
+    questions: [
+      { ask: 'Cái gì bắc qua núi?', right: 'cầu vồng', wrong: ['cầu tre', 'đám mây'] },
+      { ask: 'Cầu vồng có mấy màu?', right: 'bảy màu', wrong: ['một màu', 'ba màu'] },
+    ],
+    says: { right: 'Cầu vồng có rất nhiều màu.', wrong: 'Cầu vồng chỉ có một màu.' },
+  },
+  {
+    sentences: ['Rổ xoài chín vàng để giữa sân.', 'Đàn chim rủ nhau đến mổ.'],
+    pictures: ['🐦', '🥭'],
+    questions: [
+      { ask: 'Cái gì để giữa sân?', right: 'rổ xoài', wrong: ['đàn chim', 'ghế đá'] },
       {
-        ask: 'Trâu đi ở đâu?',
-        right: 'bên ruộng lúa',
-        wrong: ['trên đường làng', 'trong sân nhà'],
+        ask: 'Vì sao chim rủ nhau đến?',
+        right: 'xoài chín vàng',
+        wrong: ['xoài còn xanh', 'sân có mèo'],
       },
     ],
-    says: { right: 'Xe đạp chạy, trâu đi chậm.', wrong: 'Xe đạp chạy, trâu đi nhanh.' },
+    says: { right: 'Chim thích ăn xoài chín.', wrong: 'Chim thích ăn xoài xanh.' },
   },
   {
-    sentences: ['Trâu ăn cỏ bên đường.', 'Bò ăn cỏ trong chuồng.'],
-    pictures: ['🐃', '🛣️'],
+    sentences: ['Nắng sớm, chim hót trên mái nhà.', 'Bé tỉnh giấc, mở cửa ngắm chim.'],
+    pictures: ['🐦', '🏠'],
     questions: [
-      { ask: 'Ai ăn cỏ bên đường?', right: 'trâu', wrong: ['bò', 'dê'] },
-      { ask: 'Bò ăn cỏ ở đâu?', right: 'trong chuồng', wrong: ['bên đường', 'ngoài sân'] },
+      { ask: 'Chim hót ở đâu?', right: 'trên mái nhà', wrong: ['bên cửa sổ', 'trên cành cây'] },
+      { ask: 'Bé mở cửa làm gì?', right: 'ngắm chim', wrong: ['đuổi chim', 'quét nhà'] },
     ],
-    says: { right: 'Trâu, bò cùng ăn cỏ.', wrong: 'Trâu, dê cùng ăn cỏ.' },
+    says: { right: 'Bé dậy lúc trời vừa sáng.', wrong: 'Bé dậy lúc trời đã tối.' },
   },
   {
-    sentences: ['Lúa vàng chín bên đường.', 'Ngô xanh cao trong vườn.'],
+    sentences: ['Chim tha cỏ khô lên cành cây.', 'Nó làm tổ cho đàn con.'],
+    pictures: ['🐦', '🌳'],
     questions: [
-      { ask: 'Cái gì chín bên đường?', right: 'lúa vàng', wrong: ['ngô xanh', 'hoa đỏ'] },
-      { ask: 'Ngô xanh cao ở đâu?', right: 'trong vườn', wrong: ['bên đường', 'ngoài sân'] },
+      { ask: 'Chim tha gì lên cây?', right: 'cỏ khô', wrong: ['đàn con', 'hạt thóc'] },
+      { ask: 'Chim làm tổ cho ai?', right: 'đàn con', wrong: ['đàn gà', 'đàn ong'] },
     ],
-    says: { right: 'Lúa chín, ngô cao trong vườn.', wrong: 'Lúa chín, ngô cao trong sân.' },
+    says: { right: 'Tổ chim làm bằng cỏ khô.', wrong: 'Tổ chim làm bằng đất.' },
   },
   {
-    sentences: ['Nắng vàng trên ruộng lúc chiều.', 'Mây hồng trên đồi lúc sáng.'],
+    sentences: ['Ong làm tổ trên cây cao.', 'Bé đứng xa, sợ ong đốt.'],
+    pictures: ['🐝', '🌳'],
     questions: [
-      { ask: 'Cái gì trên ruộng lúc chiều?', right: 'nắng vàng', wrong: ['mây hồng', 'mưa nhẹ'] },
-      { ask: 'Mây hồng trên đồi lúc nào?', right: 'lúc sáng', wrong: ['lúc chiều', 'lúc trưa'] },
+      { ask: 'Con gì làm tổ trên cây?', right: 'ong', wrong: ['chim', 'kiến'] },
+      { ask: 'Vì sao bé đứng xa?', right: 'sợ ong đốt', wrong: ['sợ cây đổ', 'sợ trời mưa'] },
     ],
-    says: { right: 'Nắng trên ruộng, mây trên đồi.', wrong: 'Nắng trên đồi, mây trên đồi.' },
+    says: { right: 'Tổ ong ở trên cây.', wrong: 'Tổ ong ở dưới đất.' },
   },
   {
-    sentences: ['Vịt trắng bơi trên hồ nước.', 'Cá vàng bơi dưới lá sen.'],
-    pictures: ['🦆', '🍃'],
+    sentences: ['Nghe tiếng xe, cún chạy ra cổng.', 'Bố về, cún vẫy đuôi mừng.'],
     questions: [
-      { ask: 'Ai bơi trên hồ nước?', right: 'vịt trắng', wrong: ['cá vàng', 'gà con'] },
-      { ask: 'Cá vàng bơi ở đâu?', right: 'dưới lá sen', wrong: ['trên hồ nước', 'bên bờ ao'] },
+      { ask: 'Ai về đến cổng?', right: 'bố', wrong: ['cún', 'bà'] },
+      { ask: 'Vì sao cún vẫy đuôi?', right: 'bố về', wrong: ['bố đi', 'cún đói'] },
     ],
-    says: { right: 'Vịt bơi trên hồ, cá dưới sen.', wrong: 'Vịt bơi trên hồ, cá trên sen.' },
+    says: { right: 'Cún mừng vì bố về.', wrong: 'Cún buồn vì bố đi.' },
   },
   {
-    sentences: ['Chó nằm trước cửa nhà.', 'Mèo nằm sau vườn rau.'],
+    sentences: ['Đêm hè, đom đóm bay quanh ao.', 'Đuôi nó sáng như đèn nhỏ.'],
     questions: [
-      { ask: 'Ai nằm trước cửa nhà?', right: 'chó', wrong: ['mèo', 'gà'] },
-      { ask: 'Mèo nằm ở đâu?', right: 'sau vườn rau', wrong: ['trước cửa nhà', 'trong sân nhà'] },
+      { ask: 'Đuôi đóm sáng như gì?', right: 'đèn nhỏ', wrong: ['ao', 'mặt trời'] },
+      { ask: 'Đom đóm bay khi nào?', right: 'đêm hè', wrong: ['trưa hè', 'sáng sớm'] },
     ],
-    says: { right: 'Chó trước cửa, mèo sau vườn.', wrong: 'Chó trước cửa, mèo trước vườn.' },
+    says: { right: 'Đom đóm sáng trong đêm.', wrong: 'Đom đóm sáng giữa trưa.' },
   },
   {
-    sentences: ['Gà con chạy trong sân nhà.', 'Vịt con bơi trong ao nhỏ.'],
-    pictures: ['🐤', '🦆'],
+    sentences: ['Tàu hoả chạy qua cánh đồng.', 'Bé đứng xa vẫy tay chào.'],
+    pictures: ['🚂', '👶'],
     questions: [
-      { ask: 'Ai chạy trong sân nhà?', right: 'gà con', wrong: ['vịt con', 'chó con'] },
-      {
-        ask: 'Vịt con bơi ở đâu?',
-        right: 'trong ao nhỏ',
-        wrong: ['trong sân nhà', 'ngoài vườn rau'],
-      },
+      { ask: 'Bé vẫy tay chào cái gì?', right: 'tàu hoả', wrong: ['cánh đồng', 'đàn cò'] },
+      { ask: 'Bé chào thế nào?', right: 'vẫy tay', wrong: ['cúi đầu', 'hô to'] },
     ],
-    says: { right: 'Gà con chạy, vịt con bơi.', wrong: 'Gà con bơi, vịt con bơi.' },
+    says: { right: 'Bé đứng xa nhìn tàu chạy.', wrong: 'Bé ngồi trên tàu hoả.' },
   },
   {
-    sentences: ['Giỏ táo xanh để trong nhà.', 'Giỏ táo đỏ để ngoài sân.'],
+    sentences: ['Sóng biển xô bờ, xoá dấu chân.', 'Bé lại chạy in dấu mới.'],
+    pictures: ['🌊', '👶'],
     questions: [
-      { ask: 'Cái gì để trong nhà?', right: 'giỏ táo xanh', wrong: ['giỏ táo đỏ', 'giỏ cam vàng'] },
-      { ask: 'Giỏ táo đỏ để ở đâu?', right: 'ngoài sân', wrong: ['trong nhà', 'trên bàn'] },
+      { ask: 'Cái gì xoá dấu chân?', right: 'sóng biển', wrong: ['bờ', 'gió'] },
+      { ask: 'Dấu chân mất, bé làm gì?', right: 'in dấu mới', wrong: ['ngồi khóc', 'đi về nhà'] },
     ],
-    says: { right: 'Táo xanh trong, táo đỏ ngoài.', wrong: 'Táo xanh ngoài, táo đỏ ngoài.' },
-  },
-  {
-    sentences: ['Bé mặc áo ấm vì trời lạnh.', 'Bạn đội mũ vì nắng gắt.'],
-    questions: [
-      { ask: 'Ai mặc áo ấm?', right: 'bé', wrong: ['bạn', 'mẹ'] },
-      { ask: 'Bạn đội mũ vì sao?', right: 'nắng gắt', wrong: ['trời lạnh', 'mưa to'] },
-    ],
-    says: { right: 'Bé mặc ấm, bạn đội mũ.', wrong: 'Bé mặc ấm, bạn đội khăn.' },
-  },
-  {
-    sentences: ['Bình ngắm trăng trên đồi.', 'Tú ngắm sao bên hồ.'],
-    questions: [
-      { ask: 'Ai ngắm trăng trên đồi?', right: 'Bình', wrong: ['Tú', 'Nam'] },
-      { ask: 'Tú ngắm sao ở đâu?', right: 'bên hồ', wrong: ['trên đồi', 'trong sân'] },
-    ],
-    says: { right: 'Bình ngắm trăng, Tú ngắm sao.', wrong: 'Bình ngắm sao, Tú ngắm sao.' },
+    says: { right: 'Bé chơi ở nơi có sóng.', wrong: 'Bé chơi ở nơi có núi.' },
   },
 ];

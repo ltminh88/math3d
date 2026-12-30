@@ -7,7 +7,7 @@ export const STAGE17_FIRST: readonly Passage[] = [
     pictures: ['🐰', '🍅'],
     questions: [
       { ask: 'Thỏ tưới gì?', right: 'hoa', wrong: ['cà chua', 'rau'] },
-      { ask: 'Thỏ biếu cà chua cho ai?', right: 'bà', wrong: ['mẹ', 'ông'] },
+      { ask: 'Thỏ biếu cà chua cho ai?', right: 'bà', wrong: ['thỏ', 'ông'] },
     ],
     idea: {
       right: 'Thỏ hái cà chua biếu bà.',
@@ -82,7 +82,7 @@ export const STAGE17_FIRST: readonly Passage[] = [
     sentences: ['Sóc nhặt hạt dẻ dưới gốc cây.', 'Nó gọi chim đến rồi chia đôi.'],
     pictures: ['🐿️', '🌳'],
     questions: [
-      { ask: 'Sóc nhặt gì?', right: 'hạt dẻ', wrong: ['quả táo', 'lá khô'] },
+      { ask: 'Sóc gọi ai đến?', right: 'chim', wrong: ['sóc', 'thỏ'] },
       {
         ask: 'Sóc nhặt hạt dẻ ở đâu?',
         right: 'dưới gốc cây',

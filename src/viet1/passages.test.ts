@@ -101,12 +101,13 @@ const checkPassages = (passages: readonly Passage[], story: boolean): void => {
     expect(scenes).toHaveLength(24);
     for (const scene of scenes)
       expect(
-        scenes.filter(
-          (other) =>
-            other !== scene &&
-            (scene.pictures ?? []).filter((picture) => other.pictures?.includes(picture)).length ===
-              1,
-        ).length,
+        scenes.filter((other) => {
+          if (other === scene) return false;
+          const samePlace = (scene.pictures ?? []).filter(
+            (picture, index) => other.pictures?.[index] === picture,
+          ).length;
+          return samePlace === 1;
+        }).length,
         scene.sentences.join(' '),
       ).toBeGreaterThanOrEqual(2);
   }
@@ -144,5 +145,16 @@ describe('the passages', () => {
       for (const event of passage.events ?? [])
         for (const syllable of syllables(event)) expect(text.has(syllable), event).toBe(true);
     }
+  });
+
+  it('stage 19 second questions spread over the six kinds', () => {
+    const kinds = [['đâu'], ['khi nào'], ['vì sao'], [' ai'], ['thế nào'], ['gì']];
+    for (const words of kinds)
+      expect(
+        STAGE19_PASSAGES.filter((one) =>
+          words.some((word) => one.questions[1].ask.toLowerCase().includes(word)),
+        ).length,
+        words[0],
+      ).toBeGreaterThanOrEqual(5);
   });
 });
