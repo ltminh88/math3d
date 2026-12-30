@@ -108,7 +108,7 @@ function measure(
             ): {
               kind: string;
               index?: number;
-              answer?: boolean;
+              answer?: boolean | number[];
             }[];
           };
         }
@@ -199,7 +199,7 @@ function measure(
         });
       };
       const steps = sweep.present(skill, seed, tier);
-      const step = steps[0] as { kind: string; index?: number; answer?: boolean };
+      const step = steps[0] as { kind: string; index?: number; answer?: boolean | number[] };
       await settle();
       const before = look('asked');
       const hint = document.querySelector('.numberfort-hint-button') as HTMLElement;
