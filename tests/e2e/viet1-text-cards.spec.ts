@@ -649,13 +649,56 @@ function measurePassage(
 }
 
 for (const language of ['vi', 'en'] as const)
-  test(`real passage cards fit, ${language}`, async ({ page }) => {
-    await open(page, language);
-    for (const [width, height] of PASSAGE_FRAMES) {
-      await page.setViewportSize({ width, height });
-      for (const kind of PASSAGE_KINDS) {
-        const faults = await measurePassage(page, width, height, kind, passageKind(kind));
-        expect.soft(faults, `${language} ${width}x${height} ${kind}`).toEqual([]);
+  for (const [part, frames] of [
+    [1, PASSAGE_FRAMES.slice(0, 5)],
+    [2, PASSAGE_FRAMES.slice(5)],
+  ] as const)
+    test(`real passage cards fit, ${language}, part ${part}`, async ({ page }) => {
+      await open(page, language);
+      for (const [width, height] of frames) {
+        await page.setViewportSize({ width, height });
+        for (const kind of PASSAGE_KINDS) {
+          const faults = await measurePassage(page, width, height, kind, passageKind(kind));
+          expect.soft(faults, `${language} ${width}x${height} ${kind}`).toEqual([]);
+        }
       }
-    }
-  });
+    });
+
+test('passage-pair speaker reads the open question', async ({ page }) => {
+  await open(page, 'vi');
+  await page.setViewportSize({ width: 1194, height: 834 });
+  const item = passageKind('passage-pair');
+  const questions = item.steps.map(
+    (step) => (step.prompt as { params?: { word?: string } }).params?.word ?? '',
+  );
+  const right =
+    (item.steps[0] as unknown as { options: { correct?: boolean }[] }).options.findIndex(
+      (option) => option.correct,
+    ) ?? 0;
+  const heard = await page.evaluate(
+    async ({ one, rightAt }) => {
+      const settle = () =>
+        new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+      (window as unknown as { __viet1: { show(x: unknown): void } }).__viet1.show(one);
+      await settle();
+      const speaker = () => document.querySelector<HTMLElement>('.kit-question-speaker')?.click();
+      speaker();
+      await settle();
+      const first = [...(globalThis.__heard ?? [])];
+      [...document.querySelectorAll<HTMLElement>('.kit-choices button')][rightAt]?.click();
+      await settle();
+      const afterRight = [...(globalThis.__heard ?? [])];
+      speaker();
+      await settle();
+      return { first, afterRight, again: [...(globalThis.__heard ?? [])] };
+    },
+    { one: item, rightAt: right },
+  );
+  const [firstQuestion, secondQuestion] = questions;
+  expect(heard.first.join(' ')).toContain(firstQuestion);
+  expect(heard.first.join(' ')).not.toContain(secondQuestion);
+  expect(heard.afterRight.join(' ')).toContain(secondQuestion);
+  expect(heard.again.slice(heard.afterRight.length).join(' ')).toContain(secondQuestion);
+});

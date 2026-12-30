@@ -29,7 +29,7 @@ export function mountDailySpeaker(
   if (!dailyItemSpoken(skillId)) return null;
   const viet = isVietSkill(skillId);
   return mountQuestionSpeaker(card, {
-    question: () => (viet ? vietQuestionAloud(item) : questionAloud(item, currentStep())),
+    question: () => (viet ? vietQuestionAloud : questionAloud)(item, currentStep()),
     signal,
   });
 }
