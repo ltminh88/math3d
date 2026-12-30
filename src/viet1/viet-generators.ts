@@ -151,6 +151,22 @@ function listenPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
 type Generator = (rng: Rng, stage: number, tier: SkillTier) => VietItem;
 
 function kindsFor(stage: number, tier: SkillTier, voice: boolean): Generator[] {
+  if (stage === 8) {
+    const table = wordsUpTo(8);
+    if (tier === 1) return [trueFalse, trueFalse, pictureWord, wordPicture];
+    if (tier === 2)
+      return [
+        (rng, s, t) => fillRhyme(rng, s, t, table),
+        (rng, s, t) => fillRhyme(rng, s, t, table),
+        build,
+      ];
+    return [
+      trueFalse,
+      (rng, s, t) => fillRhyme(rng, s, t, table),
+      split,
+      (rng, s, t) => find(rng, s, t, 'find-rhyme'),
+    ];
+  }
   if (stage === 7) {
     const table = wordsUpTo(7);
     const rhymes = [...learnedBy(7).rhymes];
