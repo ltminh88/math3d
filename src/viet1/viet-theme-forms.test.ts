@@ -4,14 +4,14 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { DeedSentence, ThemeSentence } from './theme-sentence';
+import { deedTrueFalse } from './viet-deed-true-false';
 import { fillWord } from './viet-fill-word';
 import { order } from './viet-find-forms';
 import { kindsFor13To16 } from './viet-kinds-13-16';
-import { deedTrueFalse } from './viet-deed-true-false';
 import { listenSentence } from './viet-listen-sentence';
 import { matchHalves } from './viet-match-halves';
-import { rightDeed } from './viet-right-deed';
 import { pictureSentence } from './viet-picture-sentence';
+import { rightDeed } from './viet-right-deed';
 import { sentencePicture } from './viet-sentence-picture';
 import { sentenceTrueFalse } from './viet-sentence-true-false';
 import { renderVietPrompt } from './viet-strings';
@@ -181,7 +181,12 @@ describe('theme sentence forms of stages 13–14', () => {
       'sentence-true-false',
       'sentence-picture',
     ]);
-    expect(kindsOf(14, 3, true)).toEqual(['sentence-true-false', 'picture-sentence', 'order']);
+    expect(kindsOf(14, 3, true)).toEqual([
+      'sentence-true-false',
+      'picture-sentence',
+      'order',
+      'fill-word',
+    ]);
     expect(kindsOf(13, 1, true, [])).toEqual([]);
   });
 

@@ -10,11 +10,11 @@ import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import {
   type AnySentence,
-  type SceneSentence,
   buttonSentences,
   canDealWrongScenes,
   pickSentence,
   printedSentence,
+  type SceneSentence,
   sentencesReadAlike,
   sentenceText,
   wrongSentences,
@@ -39,7 +39,7 @@ export function listenSentence(
 ): VietItem {
   const alike = (one: AnySentence, other: AnySentence): boolean => sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
+    canDealWrongScenes(one, table, { key: 'read-alike', test: (other) => alike(one, other) }),
   );
   const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
   const scenes = [sentence, ...wrong];

@@ -6,7 +6,7 @@
 // carry an svg: drawing; the matching card takes only single-emoji pictures, because
 // its right side prints words.
 import type { Rng } from '../learning/seeded-rng';
-import type { PromptRef } from '../reasoning/reasoning-types';
+import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
 import { headOf, pick, shuffled, soundAlike } from './viet-pick';
 import { rhymesReadAlike } from './viet-rhyme-groups';
 
@@ -26,9 +26,16 @@ export interface AnySentence extends SceneSentence {
 export const sentenceText = (sentence: SceneSentence): string => sentence.cards.join(' ');
 
 /** The same sentence as the child sees it whole: printed as in a book, not as cards. */
-export const printedSentence = (sentence: AnySentence): PromptRef => ({
+export const printedSentence = (sentence: SceneSentence): PromptRef => ({
   key: 'sentence',
   params: { sentence: sentenceText(sentence) },
+});
+
+/** A button carrying a whole sentence, printed as in a book. */
+export const sentenceOption = (sentence: SceneSentence, correct: boolean): ChoiceOption => ({
+  id: sentenceText(sentence),
+  label: printedSentence(sentence),
+  correct,
 });
 
 /** The sentence with its asked card replaced, by a blank or by a wrong word. */
@@ -93,13 +100,15 @@ const DEAL_CACHE = new WeakMap<
 /** Two other sentences each share exactly one of this one's pictures, so the two
  * wrong scenes can be dealt and the child must read the whole sentence. Remembered
  * per table and target: the whole table is held against every sentence otherwise.
- * `excludeKey` names the exclusion, since each call builds a fresh closure. */
+ * An exclusion carries its name with it, since each call builds a fresh closure and
+ * the name is what the memory is kept under. */
 export function canDealWrongScenes<S extends SceneSentence>(
   target: S,
   table: readonly S[],
-  exclude: Exclude<S> = () => false,
-  excludeKey = '',
+  excluded?: { readonly key: string; readonly test: Exclude<S> },
 ): boolean {
+  const exclude = excluded?.test ?? (() => false);
+  const excludeKey = excluded?.key ?? '';
   let byTarget = DEAL_CACHE.get(table);
   if (!byTarget) {
     byTarget = new WeakMap();
