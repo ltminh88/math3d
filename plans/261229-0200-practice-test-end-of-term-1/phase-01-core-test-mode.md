@@ -6,7 +6,7 @@
 `src/learning/last-run-items.ts`
 
 ## Overview
-Ưu tiên cao. Trạng thái: pending. Thêm một chế độ "kiểm tra" vào hộp luyện tập dùng chung
+Ưu tiên cao. Trạng thái: done. Thêm một chế độ "kiểm tra" vào hộp luyện tập dùng chung
 (`startPracticeRun`), để phase 2 và 3 chỉ còn bảng ô, nút vào và nút ôn lại. Chưa có nút vào nào
 ở phase này; bé chưa thấy gì mới.
 
