@@ -1,0 +1,150 @@
+// The speaker table, written by hand: every kind of question, both
+// languages. The word to read and the word buttons are never read.
+import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../../i18n/i18n';
+import type { ReasoningItem } from '../../reasoning/reasoning-types';
+import { vietQuestionAloud } from './viet1-aloud';
+
+const item = (kind: string, key: string, extra: object = {}): ReasoningItem =>
+  ({
+    skillId: 'viet1-stage1',
+    tier: 1,
+    kind,
+    word: 'lá',
+    story: { key, params: { word: 'lá', initial: 'b', rhyme: 'a', tone: 'sắc', blank: '…a' } },
+    steps: [
+      {
+        kind: 'choice',
+        prompt: { key: '' },
+        options: [
+          { id: 'lá', label: { key: 'word', params: { word: 'lá' } }, correct: true },
+          { id: 'ba', label: { key: 'word', params: { word: 'ba' } }, correct: false },
+        ],
+      },
+    ],
+    work: [],
+    ...extra,
+  }) as ReasoningItem;
+
+const TABLE: readonly [string, string, string, string][] = [
+  [
+    'picture-word',
+    'pictureWord',
+    'Nhìn tranh, chọn từ đúng.',
+    'Look at the picture and choose the right word.',
+  ],
+  [
+    'picture-word-tone',
+    'pictureWordTone',
+    'Nhìn tranh, chọn từ đúng dấu.',
+    'Look at the picture and choose the word with the right tone.',
+  ],
+  [
+    'word-picture',
+    'wordPicture',
+    'Đọc từ này, chọn tranh đúng.',
+    'Read this word and choose the right picture.',
+  ],
+  [
+    'build',
+    'build',
+    'Nhìn tranh, ghép tiếng đúng.',
+    'Look at the picture and build the right syllable.',
+  ],
+  ['split', 'split', 'Tách tiếng này.', 'Split this syllable.'],
+  [
+    'fill-initial',
+    'fillInitial',
+    'Nhìn tranh, chọn âm đầu còn thiếu.',
+    'Look at the picture and choose the missing first sound.',
+  ],
+  [
+    'fix-spelling',
+    'fixSpelling',
+    'Nhìn tranh, chọn cách viết đúng.',
+    'Look at the picture and choose the right spelling.',
+  ],
+  [
+    'find-initial',
+    'findInitial',
+    'Tiếng nào bắt đầu bằng âm bờ?',
+    'Which syllable begins with this sound?',
+  ],
+  ['find-rhyme', 'findRhyme', 'Tiếng nào có vần a?', 'Which syllable has this rhyme?'],
+  ['find-tone', 'findTone', 'Tiếng nào có dấu sắc?', 'Which syllable has this tone?'],
+  [
+    'true-false',
+    'trueFalse',
+    'Từ này có đúng với tranh không?',
+    'Does this word match the picture?',
+  ],
+  ['match', 'matchWordPicture', 'Nối tiếng với tranh đúng.', 'Match each word to its picture.'],
+  [
+    'order',
+    'order',
+    'Nhìn tranh, xếp các thẻ thành câu đúng.',
+    'Look at the picture and put the cards into the right sentence.',
+  ],
+  [
+    'listen-word',
+    'listenWord',
+    'Nghe từ được đọc, chọn tiếng đúng.',
+    'Listen to the word and choose the right syllable.',
+  ],
+  [
+    'fill-rhyme',
+    'fillRhyme',
+    'Nhìn tranh, chọn vần còn thiếu.',
+    'Look at the picture and choose the missing rhyme.',
+  ],
+  [
+    'order-word',
+    'orderWord',
+    'Nhìn tranh, xếp hai tiếng thành từ đúng.',
+    'Look at the picture and put the two syllables in order.',
+  ],
+  ['match', 'matchRhymePicture', 'Nối vần với tranh đúng.', 'Match each rhyme to its picture.'],
+  [
+    'fill-last',
+    'fillLast',
+    'Nhìn tranh, chọn tiếng cuối còn thiếu.',
+    'Look at the picture and choose the missing last syllable.',
+  ],
+  [
+    'fix-final',
+    'fixFinal',
+    'Nhìn tranh, chọn từ viết đúng.',
+    'Look at the picture and choose the word written right.',
+  ],
+];
+
+describe('what the speaker reads', () => {
+  it('the command alone, every kind, both languages', () => {
+    for (const [kind, key, vi, en] of TABLE) {
+      setLanguage('vi');
+      expect(vietQuestionAloud(item(kind, key)), kind).toBe(vi);
+      setLanguage('en');
+      expect(vietQuestionAloud(item(kind, key)), kind).toBe(en);
+    }
+    setLanguage('vi');
+  });
+
+  it('a listening question reads its word after the command, in Vietnamese only', () => {
+    const listening = item('listen-picture', 'listenPicture', { spoken: 'lá' });
+    setLanguage('vi');
+    expect(vietQuestionAloud(listening)).toBe('Nghe từ được đọc, chọn tranh đúng. lá.');
+    setLanguage('en');
+    expect(vietQuestionAloud(listening)).toBe('Listen to the word and choose the right picture.');
+    const word = item('listen-word', 'listenWord', { spoken: 'lá' });
+    setLanguage('vi');
+    expect(vietQuestionAloud(word)).toBe('Nghe từ được đọc, chọn tiếng đúng. lá.');
+    setLanguage('en');
+    expect(vietQuestionAloud(word)).toBe('Listen to the word and choose the right syllable.');
+    setLanguage('vi');
+  });
+
+  it('never reads the word buttons', () => {
+    setLanguage('vi');
+    for (const [kind, key] of TABLE) expect(vietQuestionAloud(item(kind, key))).not.toContain('ba');
+  });
+});

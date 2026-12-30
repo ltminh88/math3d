@@ -8,8 +8,9 @@ import { blockOfStage } from './grade1-stages';
 export function stageBefore(
   stage: number,
   ready: (stage: number) => boolean = grade1StageReady,
+  blockFrom?: number,
 ): number | null {
-  const from = blockOfStage(stage)?.from ?? stage;
+  const from = blockFrom ?? blockOfStage(stage)?.from ?? stage;
   for (let before = stage - 1; before >= from; before--) if (ready(before)) return before;
   return null;
 }
@@ -19,9 +20,10 @@ export function grade1StageOpen(
   /** Best stars per stage; index 0 is stage 1. */
   stageStars: readonly number[],
   ready: (stage: number) => boolean = grade1StageReady,
+  blockFrom?: number,
 ): boolean {
   const hasStar = (played: number): boolean => (stageStars[played - 1] ?? 0) >= 1;
   if (!ready(stage)) return false;
-  const before = stageBefore(stage, ready);
+  const before = stageBefore(stage, ready, blockFrom);
   return before === null || hasStar(before) || hasStar(stage);
 }

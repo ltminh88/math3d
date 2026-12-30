@@ -11,6 +11,7 @@ import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
 import { rememberSeen } from './recent-items';
 import { type RewardPolicy, runBonusOf } from './reward-policy';
 import { levelOfRun, questionReward, starsFor } from './scoring';
+import { vietReadingMs } from './viet1-reading-time';
 
 /** One wrong pick inside a question, in the order given. A number wrong carries
  * its value (kept in the error bank). */
@@ -121,7 +122,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           usedHint: o.usedHint,
           ms: perAttemptMs,
           steps,
-          countingMs: o.item && countingMs(o.item),
+          countingMs: o.item && countingMs(o.item) + vietReadingMs(o.item),
           wrongAnswer: wrong?.wrongAnswer,
           sessionNo: opts.sessionNo,
           at,

@@ -15,6 +15,7 @@ import { numbersToTenWords } from './numbers-to-ten/numbers-to-ten-strings';
 import { shapesAndPlaceWords } from './shapes-and-place/shapes-and-place-strings';
 import { solidsAndPlaceWords } from './shapes-and-place/solids-and-place-strings';
 import { toOneHundredWords } from './to-one-hundred/to-one-hundred-strings';
+import { twoSignsAndGreatestWords } from './two-signs-and-greatest/two-signs-and-greatest-strings';
 import { groupsAndStoriesWords } from './within-ten/groups-and-stories-strings';
 import { withinTenWords } from './within-ten/within-ten-strings';
 
@@ -29,6 +30,7 @@ export const GRADE1_WORD_TABLES = [
   addSubtract100Words,
   daysAndHoursWords,
   lengthsWords,
+  twoSignsAndGreatestWords,
 ] as const;
 
 export const hasGrade1Words = (key: string): boolean =>

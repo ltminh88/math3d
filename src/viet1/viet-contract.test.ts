@@ -17,6 +17,7 @@ import { type VietItem, vietItemForStage } from './viet-generators';
 import { isVietSkill, vietItemForSkill } from './viet-item-for-skill';
 import { VIET1_ENTRIES } from './viet-skill-entries';
 import { renderVietPrompt } from './viet-strings';
+import { VIET1_WRITTEN_STAGES } from './viet1-readiness';
 
 const TIERS: readonly SkillTier[] = [1, 2, 3];
 const items = (stage: number, tier: SkillTier, seeds = 400): VietItem[] =>
@@ -116,12 +117,9 @@ describe('a Vietnamese item is a grade-1 item', () => {
 
 describe('the shared lookup knows the Vietnamese skills', () => {
   it('entries stand beside grade 1, never in the grade-3 catalog', () => {
-    expect(VIET1_ENTRIES.map((entry) => entry.id)).toEqual([
-      'viet1-stage1',
-      'viet1-stage2',
-      'viet1-stage3',
-      'viet1-stage4',
-    ]);
+    expect(VIET1_ENTRIES.map((entry) => entry.id)).toEqual(
+      VIET1_WRITTEN_STAGES.map((stage) => `viet1-stage${stage}`),
+    );
     for (const entry of VIET1_ENTRIES) {
       expect(SKILL_CATALOG.some((one) => one.id === entry.id)).toBe(false);
       expect(skillEntry(entry.id)).toBe(entry);

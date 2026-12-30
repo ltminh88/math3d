@@ -7,6 +7,7 @@ import { LENGTH_AND_TIME_GENERATORS } from './length-and-time/length-and-time-ge
 import { NUMBERS_TO_TEN_GENERATORS } from './numbers-to-ten/numbers-to-ten-generators';
 import { SHAPES_AND_PLACE_GENERATORS } from './shapes-and-place/shapes-and-place-generators';
 import { TO_ONE_HUNDRED_GENERATORS } from './to-one-hundred/to-one-hundred-generators';
+import { TWO_SIGNS_AND_GREATEST_GENERATORS } from './two-signs-and-greatest/two-signs-and-greatest-generators';
 import { WITHIN_TEN_GENERATORS } from './within-ten/within-ten-generators';
 
 const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
@@ -16,6 +17,7 @@ const GENERATORS: Readonly<Record<string, Grade1Generator>> = {
   ...TO_ONE_HUNDRED_GENERATORS,
   ...ADD_SUBTRACT_100_GENERATORS,
   ...LENGTH_AND_TIME_GENERATORS,
+  ...TWO_SIGNS_AND_GREATEST_GENERATORS,
 };
 
 export const isGrade1Skill = (id: string): boolean => Object.hasOwn(GENERATORS, id);
