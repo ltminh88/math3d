@@ -5,6 +5,7 @@ import { setLanguage } from '../i18n/i18n';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ShortSentence } from './short-sentence';
 import { fillWord } from './viet-fill-word';
+import { fixSentence } from './viet-fix-sentence';
 import { listenSentence } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
 import { renderVietPrompt } from './viet-strings';
@@ -75,6 +76,19 @@ describe('sentence forms of stages 9–12', () => {
         expect(item.needsVoice).toBe(true);
         expect(item.spoken).toBe(item.word);
         expect(solve(item, [], HAND_SENTENCES)).toBe('listen-sentence');
+      }
+    }
+    setLanguage('vi');
+  });
+
+  it('fix-sentence: the printed sentence carries the first wrong word, pictures on the card', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      setLanguage(lang);
+      for (let seed = 0; seed < 200; seed++) {
+        const item = fixSentence(mulberry32(seed), 11, 2, HAND_SENTENCES);
+        expect(item.kind).toBe('fix-sentence');
+        expect(solve(item, [], HAND_SENTENCES)).toBe('fix-sentence');
+        expect(item.scene?.kind).toBe('g1-word-picture');
       }
     }
     setLanguage('vi');

@@ -256,7 +256,8 @@ export type Form =
   | 'fix-final'
   | 'fill-word'
   | 'match-sentence'
-  | 'listen-sentence';
+  | 'listen-sentence'
+  | 'fix-sentence';
 
 /** The form of a question and what it asks about, read off the story as drawn in words. */
 function readStory(story: string): { form: Form; asked: string } {
@@ -309,6 +310,8 @@ function readStory(story: string): { form: Form; asked: string } {
     [/^Which syllable begins with the sound (.+)\?$/, 'find-initial'],
     [/^Tiếng nào có vần (.+)\?$/, 'find-rhyme'],
     [/^Which syllable has the rhyme (.+)\?$/, 'find-rhyme'],
+    [/^Câu này sai một từ, chọn từ đúng: (.+)$/, 'fix-sentence'],
+    [/^One word in this sentence is wrong\. Choose the right one: (.+)$/, 'fix-sentence'],
     [/^Nhìn tranh, chọn từ còn thiếu: (.+)$/, 'fill-word'],
     [/^Look at the picture and choose the missing word: (.+)$/, 'fill-word'],
     [/^Tiếng nào có dấu (.+)\?$/, 'find-tone'],
@@ -493,6 +496,28 @@ export function solve(
             `${where}: button ${button.text} ends in c/t/p with tone ${parts.tone}`,
           );
         if (!matches[at]) check(!blockedByHand(button.text), `${where}: wrong button blocked`);
+      });
+    } else if (form === 'fix-sentence') {
+      check(pictures.length === 2, `${where}: expected two pictures`);
+      const fitting = sentences.filter(
+        (sentence) =>
+          JSON.stringify(sentence.pictures) === JSON.stringify(pictures) &&
+          sentence.cards
+            .map((card, at) =>
+              at === sentence.cards.indexOf(sentence.asked) ? sentence.wrong[0] : card,
+            )
+            .join(' ') === asked,
+      );
+      check(fitting.length === 1, `${where}: ${fitting.length} sentences fit the printed one`);
+      const sentence = fitting[0] as SolverSentence;
+      shown.forEach((button, at) => {
+        checkShownClean(button.text, where);
+        matches[at] = button.text === sentence.asked;
+        if (!matches[at])
+          check(
+            sentence.wrong.includes(button.text),
+            `${where}: button ${button.text} is no wrong word of the sentence`,
+          );
       });
     } else if (form === 'listen-sentence') {
       const heard = item.spoken ?? '';

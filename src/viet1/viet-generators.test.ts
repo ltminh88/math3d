@@ -60,6 +60,11 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'fix-sentence':
+      return [
+        'Đọc chậm từng tiếng, rồi nhìn tranh nhé!',
+        'Từ nào không hợp với tranh thì thay từ ấy nhé!',
+      ];
     case 'listen-sentence':
       return ['Bấm loa để nghe lại nhé!', 'Nghe xem có ai và có gì, rồi tìm tranh nhé!'];
     case 'match-sentence':
