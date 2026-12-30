@@ -76,6 +76,10 @@ function expectedHints(item: VietItem): [string, string] {
         'Đọc cả câu, nhìn tranh xem thiếu gì nhé!',
         'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!',
       ];
+    case 'sentence-true-false':
+      return [LOOK_PICTURE, 'Xem câu nói về ai và về gì, rồi nhìn tranh nhé!'];
+    case 'picture-sentence':
+      return [LOOK_PICTURE, 'Xem câu nói về ai và về gì nhé!'];
     case 'match':
       return item.story.key === 'matchRhymePicture'
         ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]

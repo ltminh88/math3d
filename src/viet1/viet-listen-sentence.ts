@@ -6,7 +6,6 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
-import type { ShortSentence } from './short-sentence';
 import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import {
@@ -35,10 +34,9 @@ export function listenSentence(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly ShortSentence[],
+  table: readonly AnySentence[],
 ): VietItem {
-  const alike = (one: ShortSentence, other: ShortSentence): boolean =>
-    sentencesReadAlike(one, other);
+  const alike = (one: AnySentence, other: AnySentence): boolean => sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
     canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
   );
