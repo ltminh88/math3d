@@ -8,9 +8,11 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { PromptRef } from '../reasoning/reasoning-types';
+import { STAGE_SOUNDS } from './stage-sounds';
+import { joinSyllable } from './syllable';
 import { pictured, single } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
-import { liesInside, nearWords, shuffled, soundAlike } from './viet-pick';
+import { headOf, liesInside, nearWords, shuffled, soundAlike } from './viet-pick';
 import { type VietWord, wordsUpTo } from './words';
 
 const hint = (key: string): PromptRef => ({ key });
@@ -28,6 +30,7 @@ function pickThree(
   rng: Rng,
   pool: readonly VietWord[],
   cardOf: (entry: VietWord) => string,
+  cardFits: (card: string, entry: VietWord) => boolean = fits,
 ): VietWord[] {
   for (let tries = 0; tries < 200; tries++) {
     const chosen: VietWord[] = [];
@@ -39,7 +42,8 @@ function pickThree(
       const entries = [...chosen, entry];
       const eachFitsOne = entries.every(
         (one, at) =>
-          cards.filter((card) => fits(card, one)).length === 1 && fits(cards[at] as string, one),
+          cards.filter((card) => cardFits(card, one)).length === 1 &&
+          cardFits(cards[at] as string, one),
       );
       if (eachFitsOne) chosen.push(entry);
     }
@@ -60,8 +64,9 @@ function matchItem(
   pool: readonly VietWord[],
   cardOf: (entry: VietWord) => string,
   storyKey: string,
+  cardFits?: (card: string, entry: VietWord) => boolean,
 ): VietItem {
-  const chosen = pickThree(rng, pool, cardOf);
+  const chosen = pickThree(rng, pool, cardOf, cardFits);
   const cards = chosen.map(cardOf);
   let right = shuffled(rng, chosen);
   for (let tries = 0; tries < 10 && right.every((entry, at) => entry === chosen[at]); tries++)
@@ -94,4 +99,28 @@ export function matchWordPicture(rng: Rng, stage: number, tier: SkillTier): Viet
     (entry) => !entry.picture?.startsWith('svg:'),
   );
   return matchItem(rng, stage, tier, pool, (entry) => entry.word, 'matchWordPicture');
+}
+
+/** Stage 6, tiers 1 and 3: join each rhyme (with its tone) to a picture whose word
+ * carries it. Mostly the stage's new rhymes; only emoji pictures stand on the right. */
+export function matchRhymePicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
+  const pool = pictured(single(wordsUpTo(stage))).filter(
+    (entry) => !entry.picture?.startsWith('svg:'),
+  );
+  const freshRhymes = new Set(STAGE_SOUNDS[stage - 1]?.rhymes ?? []);
+  const fresh = pool.filter((entry) => freshRhymes.has(headOf(entry.word)?.rhyme ?? ''));
+  const from = fresh.length >= 3 && rng() < 0.8 ? fresh : pool;
+  const cardOf = (entry: VietWord): string => {
+    const head = headOf(entry.word) as NonNullable<ReturnType<typeof headOf>>;
+    return joinSyllable('', head.rhyme, head.tone);
+  };
+  // A rhyme card fits a picture when a name of it carries exactly that rhyme and tone.
+  const rhymeFits = (card: string, entry: VietWord): boolean =>
+    [entry.word, ...(entry.alsoCalled ?? [])].some((name) =>
+      name.split(' ').some((syllable) => {
+        const head = headOf(syllable);
+        return head !== undefined && joinSyllable('', head.rhyme, head.tone) === card;
+      }),
+    );
+  return matchItem(rng, stage, tier, from, cardOf, 'matchRhymePicture', rhymeFits);
 }

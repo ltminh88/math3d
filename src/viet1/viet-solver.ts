@@ -196,7 +196,11 @@ function vowelGroup(rhyme: string): string {
 function check(holds: boolean, what: string): void {
   if (!holds) throw new Error(what);
 }
+const TABLE_WORDS = new Set(wordsUpTo(8).map((entry) => entry.word));
+
 function checkShownClean(text: string, where: string): void {
+  // A whole word of the table may stand even when one syllable reads like a blocked one.
+  if (TABLE_WORDS.has(text)) return;
   for (const syllable of text.split(' ').filter(Boolean))
     check(!blockedByHand(syllable), `${where}: blocked syllable shown: ${syllable}`);
 }
@@ -241,6 +245,8 @@ function readStory(story: string): { form: Form; asked: string } {
     ['Look at the picture and put the cards into the right sentence.', 'order'],
     ['Nối tiếng với tranh đúng.', 'match'],
     ['Match each word to its picture.', 'match'],
+    ['Nối vần với tranh đúng.', 'match'],
+    ['Match each rhyme to its picture.', 'match'],
     ['Nghe từ được đọc, chọn tiếng đúng.', 'listen-word'],
     ['Listen to the word and choose the right syllable.', 'listen-word'],
     ['Nhìn tranh, xếp hai tiếng thành từ đúng.', 'order-word'],
@@ -602,7 +608,8 @@ export function solve(
     check(left.length === 3 && right.length === 3, `${where}: not three pairs`);
     check(new Set(left).size === 3, `${where}: a word stands twice on the left`);
     check(new Set(right).size === 3, `${where}: a picture stands twice on the right`);
-    for (const word of left) checkShownClean(word, where);
+    const rhymeCards = item.story.key === 'matchRhymePicture';
+    if (!rhymeCards) for (const word of left) checkShownClean(word, where);
     // A card lies whole inside a name, syllable by syllable, or holds one.
     const inside = (one: string, other: string): boolean => {
       const part = one.split(' ');
@@ -617,10 +624,14 @@ export function solve(
       );
     };
     const fits = (word: string, names: ReadonlySet<string>): boolean =>
-      [...names].some(
-        (name) =>
-          name === word || soundAlike(name, word) || inside(word, name) || inside(name, word),
-      );
+      [...names].some((name) => {
+        // A rhyme card fits a name whose syllable carries exactly that rhyme and tone.
+        if (rhymeCards) {
+          const parts = name.split(' ').map((syllable) => splitByHand(syllable));
+          return parts.some((part) => part && joinByHand('', part.rhyme, part.tone) === word);
+        }
+        return name === word || soundAlike(name, word) || inside(word, name) || inside(name, word);
+      });
     const nearPair = left.some((word, at) =>
       left.some((other, i) => {
         if (i <= at) return false;
@@ -635,7 +646,7 @@ export function solve(
       const names = namesHere(picture);
       check(names.size > 0, `${where}: picture ${picture} names nothing in the table`);
       check(
-        names.has(word),
+        rhymeCards ? fits(word, names) : names.has(word),
         `${where}: ${word} does not name ${picture} (${[...names].join('/')})`,
       );
       for (const other of left)

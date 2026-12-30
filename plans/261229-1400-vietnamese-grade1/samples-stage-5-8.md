@@ -729,3 +729,643 @@ Số câu theo dạng (có giọng): listen-word 975, picture-word 521, word-pic
 Mỗi vần mới làm đáp án đúng ít nhất 50 lần trong lượt quét;
 nhiễu gần: mọi vần mới đều xuất hiện trừ "un" (0 lần ở nút chọn — ba từ vần "um" trong bảng
 không có tranh nên không làm đích điền vần được).
+
+## Chặng 6
+
+### Bậc 1
+
+#### Đọc từ chọn tranh (20 câu)
+
+- Đề: Đọc từ này, chọn tranh đúng: kẹo
+  Nút: 🪡 / 🍬 / 🐱 — đúng: 🍬
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: cửa
+  Nút: 🦀 / 🌳 / 🚪 — đúng: 🚪
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: cây
+  Nút: svg:eraser / 🐊 / 🌳 — đúng: 🌳
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: tàu
+  Nút: 🛀 / ❤️ / 🚢 — đúng: 🚢
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: xe tải
+  Nút: 👩👶 / 🪣 / 🚚 — đúng: 🚚
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: bơi
+  Nút: svg:table / 🏊 / 7️⃣ — đúng: 🏊
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: tai
+  Nút: 👂 / 👜 / 2️⃣ — đúng: 👂
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: câu cá
+  Nút: 🌉 / 🎣 / 🍅 — đúng: 🎣
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: chổi
+  Nút: 🔤 / 🔑 / 🧹 — đúng: 🧹
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: cừu
+  Nút: 🐑 / 👩‍🏫 / 🐋 — đúng: 🐑
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: mây
+  Nút: 👨‍🏫 / ✈️ / ☁️ — đúng: ☁️
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: mèo
+  Nút: 🐱 / 👃 / ✈️ — đúng: 🐱
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: máy bay
+  Nút: ✈️ / 7️⃣ / 🍜 — đúng: ✈️
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: gà con
+  Nút: 🍂 / 🐊 / 🐥 — đúng: 🐥
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: lều
+  Nút: 🍂 / 🍃 / ⛺ — đúng: ⛺
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: xe máy
+  Nút: 👶 / 🎫 / 🛵 — đúng: 🛵
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: kéo
+  Nút: 🍦 / ✂️ / 🎺 — đúng: ✂️
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: cá kho
+  Nút: 🧑‍🎤 / 🐟🍲 / 🐥 — đúng: 🐟🍲
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: hai
+  Nút: 2️⃣ / 🏞️ / 🦛 — đúng: 2️⃣
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Đọc từ này, chọn tranh đúng: tẩy
+  Nút: 👨‍🏫 / 👂 / svg:eraser — đúng: svg:eraser
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+
+#### Nối (20 câu)
+
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ai / ũi / ổi
+  Tranh phải: 👂 / 🧹 / 👃 — đúng: ai = 👂, ũi = 👃, ổi = 🧹
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ây / úi / ấu
+  Tranh phải: 🐻 / ☁️ / ⛰️ — đúng: ây = ☁️, úi = ⛰️, ấu = 🐻
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ay / ai / ừu
+  Tranh phải: 🐑 / 2️⃣ / ✋ — đúng: ay = ✋, ai = 2️⃣, ừu = 🐑
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ẹo / âu / ày
+  Tranh phải: 🐃 / 👟 / 🍬 — đúng: ẹo = 🍬, âu = 🐃, ày = 👟
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ưa / ơ / ơm
+  Tranh phải: 🪚 / 🍚 / 🥑 — đúng: ưa = 🪚, ơ = 🥑, ơm = 🍚
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ào / ảy / ũi
+  Tranh phải: 7️⃣ / 🍑 / 👃 — đúng: ào = 🍑, ảy = 7️⃣, ũi = 👃
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: âu / áo / ao
+  Tranh phải: 📰 / 🟤 / ⭐ — đúng: âu = 🟤, áo = 📰, ao = ⭐
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: âu / ều / ừu
+  Tranh phải: ⛺ / 🐑 / 🐃 — đúng: âu = 🐃, ều = ⛺, ừu = 🐑
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: áo / ơi / ấu
+  Tranh phải: 🏊 / 🐻 / 📰 — đúng: áo = 📰, ơi = 🏊, ấu = 🐻
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ẹo / ế / í
+  Tranh phải: 🪑 / 🍬 / 🎃 — đúng: ẹo = 🍬, ế = 🪑, í = 🎃
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ều / ay / áo
+  Tranh phải: ✋ / ⛺ / 👕 — đúng: ều = ⛺, ay = ✋, áo = 👕
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ào / âu / ói
+  Tranh phải: 🐺 / 🍓 / 🍑 — đúng: ào = 🍑, âu = 🍓, ói = 🐺
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ó / ắm / ữ
+  Tranh phải: 🔤 / 🛀 / 🐶 — đúng: ó = 🐶, ắm = 🛀, ữ = 🔤
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ĩa / ủ / ổ
+  Tranh phải: 🗄️ / 🐯 / 🍽️ — đúng: ĩa = 🍽️, ủ = 🗄️, ổ = 🐯
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ay / ừu / áo
+  Tranh phải: ✋ / 👕 / 🐑 — đúng: ay = ✋, ừu = 🐑, áo = 👕
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ừu / úi / èo
+  Tranh phải: 👜 / 🐱 / 🐑 — đúng: ừu = 🐑, úi = 👜, èo = 🐱
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ói / oi / ảy
+  Tranh phải: 🐘 / 🐺 / 7️⃣ — đúng: ói = 🐺, oi = 🐘, ảy = 7️⃣
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: àu / ấu / oi
+  Tranh phải: 🚢 / 🐘 / 🐻 — đúng: àu = 🚢, ấu = 🐻, oi = 🐘
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ày / ổi / áo
+  Tranh phải: 🧹 / 👕 / 👟 — đúng: ày = 👟, ổi = 🧹, áo = 👕
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ảy / ều / ây
+  Tranh phải: ⛺ / 7️⃣ / ☁️ — đúng: ảy = 7️⃣, ều = ⛺, ây = ☁️
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+
+#### Chọn từ theo tranh (20 câu)
+
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🚪
+  Nút: dừa / cửa / cân — đúng: cửa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🏊
+  Nút: bể / bò / bơi — đúng: bơi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 👜
+  Nút: túi / tôm / tàu — đúng: túi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🏃
+  Nút: chỗ / chua / chạy — đúng: chạy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🐢
+  Nút: chua / mùa / rùa — đúng: rùa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 👕
+  Nút: sao / báo / áo — đúng: áo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🟤
+  Nút: nơ / né / nâu — đúng: nâu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🐘
+  Nút: voi / váy / vở — đúng: voi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: ✋
+  Nút: túi / tay / may — đúng: tay
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: ⛺
+  Nút: lều / lê / lùm — đúng: lều
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 👨
+  Nút: sổ / bố / bộ — đúng: bố
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🌉
+  Nút: cứu / cưa / cầu — đúng: cầu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 👂
+  Nút: tím / tai / tô — đúng: tai
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🍬
+  Nút: kem / kim / kẹo — đúng: kẹo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🦀
+  Nút: cua / chua / mua — đúng: cua
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 6️⃣
+  Nút: sáu / sữa / rau — đúng: sáu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🐑
+  Nút: củ / cừu / cá — đúng: cừu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 🏞️
+  Nút: nhô / hồ / lỗ — đúng: hồ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 7️⃣
+  Nút: bò / bảy / bơi — đúng: bảy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng.
+  Tranh: 2️⃣
+  Nút: hũ / hai / hẹn — đúng: hai
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đánh vần: âm đầu, rồi vần, rồi dấu nhé!
+
+### Bậc 2
+
+#### Chọn từ đúng dấu (20 câu)
+
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🌳
+  Nút: cây / cẫy / cầy — đúng: cây
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🍎
+  Nút: táo / tao / tảo — đúng: táo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🍓
+  Nút: dấu / dâu / dầu — đúng: dâu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🍑
+  Nút: đảo / đão / đào — đúng: đào
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🐱
+  Nút: mèo / mẽo / mẻo — đúng: mèo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 👗
+  Nút: váy / vày / vạy — đúng: váy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🚶
+  Nút: đi / đị / đì — đúng: đi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🐻
+  Nút: gâu / gấu / gẩu — đúng: gấu
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 👕
+  Nút: áo / ạo / ão — đúng: áo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 2️⃣
+  Nút: hải / hai / hại — đúng: hai
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: ⛺
+  Nút: lều / lểu / lêu — đúng: lều
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🍚
+  Nút: cờm / cơm / cớm — đúng: cơm
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🪵
+  Nút: gổ / gỗ / gộ — đúng: gỗ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 👟
+  Nút: giạy / giáy / giày — đúng: giày
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: ✂️
+  Nút: kéo / kẹo / kẻo — đúng: kéo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🏃
+  Nút: chạy / chay / chãy — đúng: chạy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 👛
+  Nút: vĩ / ví / vị — đúng: ví
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🏞️
+  Nút: hố / hô / hồ — đúng: hồ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: 🍬
+  Nút: kẹo / kéo / kẽo — đúng: kẹo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+- Đề: Nhìn tranh, chọn từ đúng dấu.
+  Tranh: ☁️
+  Nút: mây / mẩy / mậy — đúng: mây
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Các tiếng chỉ khác nhau ở dấu: đọc từng dấu nhé!
+
+#### Xếp từ hai tiếng (20 câu)
+
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧗
+  Thẻ: núi / leo / bốn — đúng: leo núi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🚚
+  Thẻ: mì / xe / tải — đúng: xe tải
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🪴
+  Thẻ: cây / sả / chậu — đúng: chậu cây
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🎣
+  Thẻ: thư / câu / cá — đúng: câu cá
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🛵
+  Thẻ: máy / tủ / xe — đúng: xe máy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🌴
+  Thẻ: chân / cây / dừa — đúng: cây dừa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🐋
+  Thẻ: dê / cá / voi — đúng: cá voi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: ✈️
+  Thẻ: dưa / máy / bay — đúng: máy bay
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🦽
+  Thẻ: lăn / xe / đũa — đúng: xe lăn
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🚙
+  Thẻ: tô / ô / làm — đúng: ô tô
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧋
+  Thẻ: giun / trà / sữa — đúng: trà sữa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🍂
+  Thẻ: khô / lá / bờ — đúng: lá khô
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 👨‍🏫
+  Thẻ: tắm / giáo / thầy — đúng: thầy giáo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🐚
+  Thẻ: vua / vỏ / sò — đúng: vỏ sò
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 👩‍⚕️
+  Thẻ: tá / chìa / y — đúng: y tá
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🎃
+  Thẻ: đỏ / bí / lùi — đúng: bí đỏ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🦛
+  Thẻ: mã / dê / hà — đúng: hà mã
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧑‍🎤
+  Thẻ: sĩ / lá / ca — đúng: ca sĩ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🦶
+  Thẻ: cao / chân / bàn — đúng: bàn chân
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🤡
+  Thẻ: chú / câu / hề — đúng: chú hề
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+
+### Bậc 3
+
+#### Nối (20 câu)
+
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: on / ủ / é
+  Tranh phải: 🎫 / 💄 / 🗄️ — đúng: on = 💄, ủ = 🗄️, é = 🎫
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: áo / ấu / ũi
+  Tranh phải: 👃 / 🐻 / 📰 — đúng: áo = 📰, ấu = 🐻, ũi = 👃
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ao / oi / ày
+  Tranh phải: 🐘 / ⭐ / 👟 — đúng: ao = ⭐, oi = 🐘, ày = 👟
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ảy / úi / ây
+  Tranh phải: 7️⃣ / 🌳 / 👜 — đúng: ảy = 7️⃣, úi = 👜, ây = 🌳
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ảy / ầu / éo
+  Tranh phải: 7️⃣ / ✂️ / 🌉 — đúng: ảy = 7️⃣, ầu = 🌉, éo = ✂️
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: áo / úi / ói
+  Tranh phải: 🐺 / 🍎 / ⛰️ — đúng: áo = 🍎, úi = ⛰️, ói = 🐺
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ày / áo / ều
+  Tranh phải: ⛺ / 👟 / 📰 — đúng: ày = 👟, áo = 📰, ều = ⛺
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: âu / ầu / úi
+  Tranh phải: 👜 / 🌉 / 🐃 — đúng: âu = 🐃, ầu = 🌉, úi = 👜
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ừu / ầu / ào
+  Tranh phải: 🌉 / 🐑 / 🍑 — đúng: ừu = 🐑, ầu = 🌉, ào = 🍑
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ây / ao / ơi
+  Tranh phải: ⭐ / 🌳 / 🏊 — đúng: ây = 🌳, ao = ⭐, ơi = 🏊
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ao / úi / ày
+  Tranh phải: 👟 / ⭐ / 👜 — đúng: ao = ⭐, úi = 👜, ày = 👟
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ai / ảy / ũi
+  Tranh phải: 👃 / 2️⃣ / 7️⃣ — đúng: ai = 2️⃣, ảy = 7️⃣, ũi = 👃
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ày / ai / ây
+  Tranh phải: ☁️ / 2️⃣ / 👟 — đúng: ày = 👟, ai = 2️⃣, ây = ☁️
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ều / oi / àu
+  Tranh phải: ⛺ / 🚢 / 🐘 — đúng: ều = ⛺, oi = 🐘, àu = 🚢
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ò / un / ai
+  Tranh phải: 👂 / 🪱 / 🐄 — đúng: ò = 🐄, un = 🪱, ai = 👂
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: áo / áu / âu
+  Tranh phải: 🟤 / 🍎 / 6️⃣ — đúng: áo = 🍎, áu = 6️⃣, âu = 🟤
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ao / ơi / ày
+  Tranh phải: 🏊 / ⭐ / 👟 — đúng: ao = ⭐, ơi = 🏊, ày = 👟
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: âu / ũi / ao
+  Tranh phải: 👃 / ⭐ / 🍓 — đúng: âu = 🍓, ũi = 👃, ao = ⭐
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: úi / áo / âu
+  Tranh phải: 👕 / ⛰️ / 🍓 — đúng: úi = ⛰️, áo = 👕, âu = 🍓
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+- Đề: Nối vần với tranh đúng.
+  Thẻ trái: ây / ay / ũi
+  Tranh phải: 👃 / ☁️ / ✋ — đúng: ây = ☁️, ay = ✋, ũi = 👃
+  Gợi ý 1: Đọc từng tiếng, tìm tranh của nó nhé! Gợi ý 2: Nhìn tranh thật kĩ nhé!
+
+#### Xếp từ hai tiếng (20 câu)
+
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧗
+  Thẻ: xóm / núi / cà / leo — đúng: leo núi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🎣
+  Thẻ: gấu / má / câu / cá — đúng: câu cá
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🐋
+  Thẻ: voi / cá / lá / xa — đúng: cá voi
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🐥
+  Thẻ: gà / chân / kệ / con — đúng: gà con
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🌴
+  Thẻ: cứu / ca / cây / dừa — đúng: cây dừa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 👨‍🏫
+  Thẻ: giáo / đều / cây / thầy — đúng: thầy giáo
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧑‍🎤
+  Thẻ: mây / sĩ / lá / ca — đúng: ca sĩ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🛵
+  Thẻ: máy / phá / xe / dứa — đúng: xe máy
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: ✈️
+  Thẻ: máy / gửi / chè / bay — đúng: máy bay
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🍅
+  Thẻ: chua / xua / cà / lựu — đúng: cà chua
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🪴
+  Thẻ: xa / chậu / trốn / cây — đúng: chậu cây
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🐚
+  Thẻ: ca / vỏ / sò / tìm — đúng: vỏ sò
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🚚
+  Thẻ: nhớ / xe / cho / tải — đúng: xe tải
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🦛
+  Thẻ: nổ / vỏ / hà / mã — đúng: hà mã
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🦶
+  Thẻ: chân / vỏ / tư / bàn — đúng: bàn chân
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🎒
+  Thẻ: lô / ba / vua / thơ — đúng: ba lô
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 👩‍⚕️
+  Thẻ: y / xóm / tá / tím — đúng: y tá
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🪟
+  Thẻ: sổ / xóm / cửa / tay — đúng: cửa sổ
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🍂
+  Thẻ: lùm / lá / khô / thầy — đúng: lá khô
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+- Đề: Nhìn tranh, xếp hai tiếng thành từ đúng.
+  Tranh: 🧋
+  Thẻ: sữa / hai / lê / trà — đúng: trà sữa
+  Gợi ý 1: Nhìn tranh thật kĩ nhé! Gợi ý 2: Đọc hai tiếng, tiếng nào đứng trước nhé!
+
+#### Tìm tiếng chứa vần (20 câu)
+
+- Đề: Tiếng nào có vần ơi?
+  Nút: run / rổ / rơi — đúng: rơi
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ay?
+  Nút: may / múa / mùa — đúng: may
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần êu?
+  Nút: kêu / kèn / kim — đúng: kêu
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ua?
+  Nút: múa / mỏ / mèo — đúng: múa
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần eo?
+  Nút: trời / trèo / trả — đúng: trèo
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ưu?
+  Nút: cừu / cân / cần — đúng: cừu
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ây?
+  Nút: lò / lấy / lạ — đúng: lấy
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần oi?
+  Nút: vào / vá / voi — đúng: voi
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần on?
+  Nút: cứu / cua / còn — đúng: còn
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần âu?
+  Nút: dâu / dài / dịu — đúng: dâu
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ay?
+  Nút: váy / vá / voi — đúng: váy
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ai?
+  Nút: tai / tím / tàu — đúng: tai
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ui?
+  Nút: vá / vở / vui — đúng: vui
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần en?
+  Nút: kim / kéo / kèn — đúng: kèn
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ưu?
+  Nút: lựu / lợn / làm — đúng: lựu
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ao?
+  Nút: cừu / cam / cao — đúng: cao
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ao?
+  Nút: vé / vào / vẽ — đúng: vào
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ui?
+  Nút: chim / chui / chín — đúng: chui
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ôn?
+  Nút: khôn / khăn / khỉ — đúng: khôn
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+- Đề: Tiếng nào có vần ơi?
+  Nút: chơi / chó / chổi — đúng: chơi
+  Gợi ý 1: Đọc chậm từng tiếng một nhé! Gợi ý 2: Bỏ âm đầu đi, đọc phần còn lại nhé!
+
+### Bảng đếm chặng 6 (quét 2 000 hạt mỗi bậc)
+
+Câu khác nhau bậc 1: 1135; bậc 2–3: 917 (không dạng nghe nên có giọng hay không như nhau).
+Tỉ lệ câu hỏi vần mới của chặng: 87.1%.
+Số câu theo dạng: word-picture 500, match 1614, picture-word 528, picture-word-tone 670, order-word 2006, find-rhyme 682.
+Mỗi vần mới làm đáp án đúng ít nhất 15 lần trong lượt quét;
+nhiễu gần ở nút chọn: vần "oi" 0 lần (nó chỉ đứng ở thẻ nối/xếp, không ở nút chọn).

@@ -11,9 +11,9 @@ import { items, TIERS } from './viet-test-sweep';
 afterAll(() => setLanguage('vi'));
 
 describe('solving every Vietnamese question from what the child sees', () => {
-  it('stages 1–5, every tier, in Vietnamese and in English', () => {
+  it('stages 1–6, every tier, in Vietnamese and in English', () => {
     const drawn: VietItem[] = [];
-    for (const stage of [1, 2, 3, 4, 5])
+    for (const stage of [1, 2, 3, 4, 5, 6])
       for (const tier of TIERS) drawn.push(...items(stage, tier, true));
     const forms = new Set<Form>();
     for (const lang of ['vi', 'en'] as const) {
@@ -21,8 +21,8 @@ describe('solving every Vietnamese question from what the child sees', () => {
       for (const item of drawn) forms.add(solve(item));
     }
     setLanguage('vi');
-    expect(forms.size).toBe(16);
-  });
+    expect(forms.size).toBe(17);
+  }, 60_000);
 
   it('blocked by sound, by the hand table of syllables already named', () => {
     // hỏi = ngã, first sounds read the same in some region, and y read as i.

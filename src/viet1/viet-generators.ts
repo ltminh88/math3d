@@ -22,7 +22,8 @@ import {
 } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import { listenWord } from './viet-listen-word';
-import { matchWordPicture } from './viet-match-form';
+import { matchRhymePicture, matchWordPicture } from './viet-match-form';
+import { orderWord } from './viet-order-word';
 import { headOf, pick, pickTarget, shuffled, wrongWords } from './viet-pick';
 import { fixSpelling } from './viet-spelling-form';
 import { type VietWord, WORDS_BY_STAGE, wordsUpTo } from './words';
@@ -147,6 +148,21 @@ function listenPicture(rng: Rng, stage: number, tier: SkillTier): VietItem {
 type Generator = (rng: Rng, stage: number, tier: SkillTier) => VietItem;
 
 function kindsFor(stage: number, tier: SkillTier, voice: boolean): Generator[] {
+  if (stage === 6) {
+    const table = wordsUpTo(6);
+    if (tier === 1) return [matchRhymePicture, matchRhymePicture, pictureWord, wordPicture];
+    if (tier === 2)
+      return [
+        (rng, s, t) => orderWord(rng, s, t, table),
+        (rng, s, t) => orderWord(rng, s, t, table),
+        pictureWordTone,
+      ];
+    return [
+      matchRhymePicture,
+      (rng, s, t) => orderWord(rng, s, t, table),
+      (rng, s, t) => find(rng, s, t, 'find-rhyme'),
+    ];
+  }
   if (stage === 5) {
     // The stage's own forms stand at least half the time; the rest review known ways.
     const table = wordsUpTo(5);
