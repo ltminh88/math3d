@@ -17,6 +17,8 @@
     padding-block: 2px;
     font-size: 56px;
     line-height: 1.1;
+    /* A scene card carries two pictures: they never part onto two lines. */
+    white-space: nowrap;
   }
   & .kit-match__done {
     min-height: 56px;
@@ -24,6 +26,12 @@
 }
 @media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    /* A word of two syllables stands on two lines rather than wider than its card. */
+    & .kit-match__left {
+      padding-inline: 6px;
+      line-height: 1.2;
+      white-space: normal;
+    }
     & .kit-match__right {
       font-size: 40px;
     }

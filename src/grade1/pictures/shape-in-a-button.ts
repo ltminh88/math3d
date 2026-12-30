@@ -15,7 +15,21 @@ import { graphemes, wordPictureAt } from './word-picture-picture';
 export function shapeInAButton(drawing: string, place = 0): SVGSVGElement {
   if (drawing.startsWith('picture:')) {
     const picture = drawing.slice('picture:'.length);
-    // Two things side by side get a wide face, each as large as a thing standing alone.
+    // Two pictures of a scene stand apart, each drawn on its own: `picture:A|B`, where a
+    // part is one emoji or `svg:<name>`. One part is the face it always was.
+    const parts = picture.split('|');
+    if (parts.length > 1) {
+      const face = svgEl('svg', {
+        viewBox: '-6 -6 232 132',
+        class: 'g1-shape-face g1-shape-face--two',
+        'aria-hidden': 'true',
+      });
+      parts.forEach((part, at) => {
+        face.append(wordPictureAt(part, 55 + at * 110, 60, 110));
+      });
+      return face;
+    }
+    // Two things of one word side by side get a wide face, each as large as a thing alone.
     const two = graphemes(picture).length > 1;
     const face = svgEl('svg', {
       viewBox: two ? '-6 -6 232 132' : '-6 -6 132 132',

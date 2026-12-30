@@ -1,0 +1,136 @@
+/* A card that holds a sentence: its letters are smaller than those of a single word, and it may
+   take two lines, broken between syllables only. Words on buttons of phones may do the same. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
+  --viet-sentence: 40px;
+
+  & :is(.viet1-word-line, .kit-step__statement) {
+    font-size: var(--viet-sentence);
+    text-wrap: balance;
+    white-space: normal;
+  }
+  & .kit-match__columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  & .kit-match__left {
+    padding-inline: 8px;
+    font-size: 28px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+/* The iPad held sideways: the sentences to match need the whole width of the card. */
+@media (min-width: 701px) and (min-height: 721px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
+      .kit-match
+    ) {
+    --g1-question: story;
+
+    grid-template:
+      "title title title" min-content
+      "story story story" min-content
+      "answers answers answers" min-content
+      "hint ask said" minmax(106px, auto)
+      "next next next" min-content / minmax(0, 1.9fr) auto minmax(0, 1fr);
+
+    /* No picture here: its empty place would stand as a column of its own beside the board. */
+    & > .numberfort-scene {
+      display: none;
+    }
+  }
+}
+/* Lower windows: a sentence under its picture stands on one line, the board is wider than its question. */
+@media (min-width: 701px) and (min-height: 560px) and (max-height: 760px) and (
+    min-aspect-ratio: 43 / 50
+  ) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
+      > .numberfort-scene > svg
+    ) {
+    --viet-sentence: 30px;
+    --viet-answer: 28px;
+  }
+}
+@media (min-width: 701px) and (min-height: 560px) and (max-height: 720px) and (
+    min-aspect-ratio: 43 / 50
+  ) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
+      .kit-match
+    ) {
+    grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.5fr);
+
+    & .kit-match__left {
+      font-size: 26px;
+    }
+  }
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & .kit-choices button {
+      padding-inline: 4px;
+      line-height: 1.15;
+      white-space: normal;
+    }
+    &:has([data-sentence]) {
+      --viet-sentence: 24px;
+
+      & .kit-match__left {
+        padding-inline: 6px;
+        font-size: 20px;
+        line-height: 1.2;
+      }
+      & .kit-match__right {
+        padding-inline: 2px;
+      }
+    }
+  }
+}
+/* Narrow but high, an iPad's window beside another app: the command keeps its large letters there,
+   so the sentence needs larger ones than on a phone. */
+@media (max-width: 700px) and (min-height: 1001px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
+    --viet-sentence: 32px;
+  }
+}
+/* Phones held sideways: one line of the sentence under the picture, the board wider than its question. */
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
+    --viet-sentence: 20px;
+    --viet-answer: 20px;
+
+    &:has(.kit-match) {
+      grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.5fr);
+    }
+    & .kit-match__left {
+      padding-block: 2px;
+      font-size: 18px;
+    }
+  }
+}
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
+    --viet-sentence: 18px;
+    --viet-answer: 18px;
+  }
+}
+/* The narrowest sideways windows: the picture stands beside the command and the
+   sentence, and the buttons in one row under them. Beside the buttons the story is
+   too narrow and stands in line after line. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
+      .viet1-word-line
+    ):has(.kit-choices) {
+    grid-template:
+      "picture story story" minmax(58px, auto)
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" min-content / 104px auto minmax(0, 1fr);
+
+    & .kit-choices {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+  }
+}

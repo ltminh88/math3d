@@ -81,6 +81,18 @@
   }
 }
 
+/* Upright phones wide enough for four cards in a row: the cards to put in order stand
+   in one row, so a hint opening under the picture does not push them out of the card. */
+@media (min-width: 360px) and (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & .kit-order__tile:not(.viet1-build-card) {
+      flex-basis: 22%;
+      padding-inline: 2px;
+      font-size: 20px;
+    }
+  }
+}
+
 /* Held sideways: a question in words alone stands where the picture would, the answers beside it. */
 @media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20),
   (max-height: 559px) and (min-width: 701px) and (max-width: 1100px) {
@@ -122,6 +134,15 @@
     --viet-word: 30px;
     --viet-gap: 4px;
 
+    row-gap: 2px;
+    padding-block: 2px;
+
+    & .kit-choices {
+      gap: 6px;
+    }
+    & .kit-choices button {
+      min-height: 44px;
+    }
     & .viet1-word-line {
       line-height: 1.2;
     }
@@ -133,6 +154,13 @@
     }
     & :is(.kit-order, .kit-order__bank) {
       gap: 4px;
+    }
+    & .kit-order__tile:not(.viet1-build-card) {
+      padding-inline: 4px;
+      font-size: 18px;
+    }
+    & .viet1-tone-name {
+      font-size: 11px;
     }
     &:has(> .numberfort-scene > svg) .kit-step-card__story.kit-step-card__story {
       font-size: 15px;

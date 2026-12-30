@@ -208,6 +208,25 @@ test('the progress dialog counts the Vietnamese stars, not the maths ones', asyn
   await expect(vietRow).toContainText('Đã qua 3/4 chặng');
 });
 
+test('Vietnamese open but no star yet: the progress dialog is still the maths one', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'tablet-portrait', 'one touch screen is enough');
+  await openGrade1(page, { maths: true, viet: true });
+  // Maths has a star, Vietnamese none: no Vietnamese part and no heading over either
+  // subject, the dialog keeps its maths name until the child has met Vietnamese.
+  await page.evaluate(() => window.__game?.seedStageProgress('math1', [2]));
+
+  await page.locator('#settings').tap();
+  await waitDialogSettled(page);
+  await page.locator('#grade1-maths-progress').tap();
+  await waitDialogSettled(page);
+  await expect(page.locator('#dialog-title')).toHaveText('Toán lớp 1');
+  await expect(page.locator('.g1-progress-section__title')).toHaveCount(0);
+  await expect(page.locator('.g1-progress-row[data-subject="viet1"]')).toHaveCount(0);
+  await expect(page.locator('#dialog-content')).not.toContainText('Tiếng Việt');
+});
+
 test('while Vietnamese is closed, no Vietnamese question joins the sitting', async ({
   page,
 }, info) => {

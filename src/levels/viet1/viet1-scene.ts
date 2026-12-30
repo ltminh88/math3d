@@ -7,10 +7,12 @@ import { installStageTestHook } from '../math1/math1-test-hook';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { vietQuestionAloud, vietStepAloud } from './viet1-aloud';
 import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
-import { putWordOnItsOwnLine } from './viet1-word-line';
+import { showWordsToRead } from './viet1-word-line';
 import './viet1-panel.css';
 import './viet1-panel-phones.css';
+import './viet1-order-phones.css';
 import './viet1-match.css';
+import './viet1-sentence.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
@@ -33,7 +35,7 @@ function start(ctx: LevelContext): LevelSession {
         : undefined,
     onRoundShown(card) {
       card.toggleAttribute('data-words', true);
-      putWordOnItsOwnLine(card);
+      showWordsToRead(card);
     },
   });
 }

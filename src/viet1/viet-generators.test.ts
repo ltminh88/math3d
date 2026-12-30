@@ -60,6 +60,22 @@ function expectedHints(item: VietItem): [string, string] {
       return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
       return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+    case 'sentence-picture':
+      return [LOOK_READ, 'Xem câu nói về ai và về gì nhé!'];
+    case 'fix-sentence':
+      return [
+        'Đọc chậm từng tiếng, rồi nhìn tranh nhé!',
+        'Từ nào không hợp với tranh thì thay từ ấy nhé!',
+      ];
+    case 'listen-sentence':
+      return ['Bấm loa để nghe lại nhé!', 'Nghe xem có ai và có gì, rồi tìm tranh nhé!'];
+    case 'match-sentence':
+      return ['Đọc từng câu, tìm tranh của nó nhé!', 'Xem trong câu có ai và có gì nhé!'];
+    case 'fill-word':
+      return [
+        'Đọc cả câu, nhìn tranh xem thiếu gì nhé!',
+        'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!',
+      ];
     case 'match':
       return item.story.key === 'matchRhymePicture'
         ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]

@@ -42,6 +42,18 @@
   & .kit-order__done {
     min-height: 56px;
   }
+  /* A card to put in order holds a word, not a digit: it stands in the letters of a
+     word button and takes a row of its own before it is squeezed narrower than its word. */
+  & .kit-order__tile:not(.viet1-build-card) {
+    flex: 1 1 76px;
+    min-width: min-content;
+    padding-inline: 4px;
+    font-size: var(--viet-answer);
+    line-height: 1.2;
+  }
+  & .kit-order__slot .kit-order__tile:not(.viet1-build-card) {
+    padding-inline: 2px;
+  }
 
   /* The syllable as it grows and Done above three rows of three: first sound, rhyme, tone. */
   & .viet1-build {
@@ -100,6 +112,17 @@
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel .viet1-build {
     grid-template: "shown bank" 1fr "check bank" auto / minmax(0, 1fr) minmax(0, 2fr);
     column-gap: 20px;
+  }
+}
+
+/* Four cards to put in order need a wider column: in a narrower one the last card stands squeezed
+   or, on a row of its own, moves the board just as the child sets it down. */
+@media (min-width: 701px) and (min-height: 560px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      .kit-order__slot:nth-child(4)
+    ) {
+    grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1.3fr);
   }
 }
 
