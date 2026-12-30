@@ -12,6 +12,8 @@ export const VIET1_BLOCKS = [
   { block: 2, from: 5, to: 8 },
   { block: 3, from: 9, to: 12 },
   { block: 4, from: 13, to: 16 },
+  { block: 5, from: 17, to: 20 },
+  { block: 6, from: 21, to: 24 },
 ] as const;
 
 export const VIET1_STAGES: readonly VietStage[] = [
@@ -35,6 +37,10 @@ export const VIET1_STAGES: readonly VietStage[] = [
   { stage: 18, skills: ['viet1-stage18'] },
   { stage: 19, skills: ['viet1-stage19'] },
   { stage: 20, skills: ['viet1-stage20'] },
+  { stage: 21, skills: ['viet1-stage21'] },
+  { stage: 22, skills: ['viet1-stage22'] },
+  { stage: 23, skills: ['viet1-stage23'] },
+  { stage: 24, skills: ['viet1-stage24'] },
 ];
 
 const words = defineBlockWords('viet1Stages', {
@@ -81,9 +87,18 @@ const words = defineBlockWords('viet1Stages', {
     stage18: 'Thiên nhiên quanh em',
     guide18: 'Đọc kĩ, nhìn xem có gì quanh em nhé.',
     stage19: 'Mắt em nhìn',
-    guide19: 'Nhìn kĩ tranh rồi đọc câu nhé.',
+    guide19: 'Đọc chậm từng câu, nhớ kĩ nhé.',
     stage20: 'Quê hương em',
-    guide20: 'Đọc chậm đoạn văn về quê hương nhé.',
+    guide20: 'Đọc kĩ từng câu về quê hương nhé.',
+    block6: 'Đọc hiểu',
+    stage21: 'Đoạn văn nhà và trường',
+    guide21: 'Đọc cả bài rồi mới chọn nhé.',
+    stage22: 'Đoạn văn thiên nhiên',
+    guide22: 'Đọc kĩ, xem bài tả gì nhé.',
+    stage23: 'Kể lại bằng thẻ',
+    guide23: 'Đọc rồi nhớ xem việc gì trước nhé.',
+    stage24: 'Ôn cả năm',
+    guide24: 'Mỗi câu một kiểu, cứ đọc chậm nhé.',
   },
   en: {
     block1: 'Sounds and tones',
@@ -128,9 +143,18 @@ const words = defineBlockWords('viet1Stages', {
     stage18: 'Nature around me',
     guide18: 'Read carefully and look at what is around you.',
     stage19: 'What my eyes see',
-    guide19: 'Look at the picture carefully, then read the sentence.',
+    guide19: 'Read each sentence slowly and remember it.',
     stage20: 'My home town',
-    guide20: 'Read the text about your home town slowly.',
+    guide20: 'Read each sentence about your home town carefully.',
+    block6: 'Reading',
+    stage21: 'Home and school texts',
+    guide21: 'Read the whole text, then choose.',
+    stage22: 'Nature texts',
+    guide22: 'Read carefully: what does the text describe?',
+    stage23: 'Tell it with cards',
+    guide23: 'Read and remember what comes first.',
+    stage24: 'The whole year again',
+    guide24: 'A new kind of question each time: read slowly.',
   },
 });
 

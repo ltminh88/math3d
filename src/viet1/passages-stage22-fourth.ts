@@ -38,7 +38,7 @@ export const STAGE22_FOURTH: readonly LongPassage[] = [
       'Đầu hè, sen hồng nở đầy ao.',
       'Tám con ếch ngồi quanh bờ ao.',
       'Ếch kêu vang lúc chập tối.',
-      'Trăng lên, ao sen lặng yên.',
+      'Trăng lên, đàn ếch lặng yên.',
     ],
     about: { right: 'ếch quanh ao sen', wrong: ['sen hồng đầu hè', 'cá trong ao sen'] },
     says: { right: 'Tám con ếch ngồi quanh bờ.', wrong: 'Bảy con ếch ngồi quanh bờ.' },
