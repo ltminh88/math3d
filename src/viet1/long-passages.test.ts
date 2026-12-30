@@ -4,8 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { isBlockedSyllable } from './blocked-syllables';
 import type { LongPassage } from './long-passage';
 import { STAGE21_PASSAGES } from './passages-stage21';
+import { STAGE22_PASSAGES } from './passages-stage22';
 import { SCENE_PICTURES } from './scene-pictures';
-import { PICTURE_NAMES, TABLE_PICTURES } from './sentence-checks';
+import { PICTURE_NAMES, readsAlike, TABLE_PICTURES } from './sentence-checks';
 import { STAGE_SOUNDS } from './stage-sounds';
 import { isSoundSyllable, splitSyllable } from './syllable';
 
@@ -154,5 +155,67 @@ describe('the long passages', () => {
     for (const [wrong, count] of wrongCounts) expect(count, wrong).toBeLessThanOrEqual(3);
     expect(withTextWrong * 3).toBeGreaterThanOrEqual(questions * 2);
     for (const count of kindCounts) expect(count).toBeGreaterThanOrEqual(10);
+  });
+  it('stage 22 passages follow the common rules with about, says and gap', () => {
+    checkCommon(STAGE22_PASSAGES);
+    expect(STAGE22_PASSAGES.filter((one) => one.sentences.length === 3)).toHaveLength(16);
+    expect(STAGE22_PASSAGES.filter((one) => one.sentences.length === 4)).toHaveLength(16);
+    const gapWrongCounts = new Map<string, number>();
+    for (const passage of STAGE22_PASSAGES) {
+      const text = lowerText(passage);
+      expect(passage.about, text).toBeDefined();
+      expect(passage.says, text).toBeDefined();
+      expect(passage.gap, text).toBeDefined();
+      const about = passage.about;
+      if (about) {
+        for (const phrase of [about.right, ...about.wrong]) {
+          expect(syllables(phrase).length, phrase).toBeGreaterThanOrEqual(2);
+          expect(syllables(phrase).length, phrase).toBeLessThanOrEqual(5);
+          expect(phrase.length, phrase).toBeLessThanOrEqual(22);
+          expect(phrase, phrase).toBe(phrase.toLowerCase());
+          expect(phrase, phrase).not.toContain('.');
+          checkSyllables(phrase);
+        }
+        for (const wrong of about.wrong) {
+          expect(text, wrong).toContain(wrong);
+          expect(
+            passage.sentences.filter((sentence) => sentence.toLowerCase().includes(wrong)),
+            wrong,
+          ).toHaveLength(1);
+        }
+      }
+      const says = passage.says;
+      if (says) {
+        for (const said of [says.right, says.wrong]) {
+          expect(syllables(said).length, said).toBeGreaterThanOrEqual(3);
+          expect(syllables(said).length, said).toBeLessThanOrEqual(8);
+          expect(said.length, said).toBeLessThanOrEqual(32);
+          expect(passage.sentences, said).not.toContain(said);
+          checkSyllables(said);
+        }
+        expect(says.right).not.toBe(says.wrong);
+      }
+      const gap = passage.gap;
+      if (gap) {
+        const words = syllables(text);
+        const piece = syllables(gap.word);
+        expect(piece.length, gap.word).toBeGreaterThanOrEqual(1);
+        expect(piece.length, gap.word).toBeLessThanOrEqual(2);
+        const starts = words
+          .map((_, start) => start)
+          .filter((start) => piece.every((syllable, offset) => words[start + offset] === syllable));
+        expect(starts, gap.word).toHaveLength(1);
+        for (const sentence of passage.sentences)
+          expect(syllables(sentence.toLowerCase())[0], gap.word).not.toBe(piece[0]);
+        for (const wrong of gap.wrong) {
+          expect(syllables(wrong), wrong).toHaveLength(piece.length);
+          expect(text, wrong).not.toContain(wrong);
+          expect(readsAlike(gap.word, wrong), wrong).toBe(false);
+          checkSyllables(wrong);
+          gapWrongCounts.set(wrong, (gapWrongCounts.get(wrong) ?? 0) + 1);
+        }
+      }
+    }
+    for (const [wrong, count] of gapWrongCounts) expect(count, wrong).toBeLessThanOrEqual(2);
   });
 });
