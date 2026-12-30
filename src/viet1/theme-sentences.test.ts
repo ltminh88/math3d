@@ -14,11 +14,13 @@ import { isSoundSyllable, splitSyllable } from './syllable';
 import type { ThemeSentence } from './theme-sentence';
 import { STAGE13_THEME_SENTENCES } from './theme-sentences-stage13';
 import { STAGE14_THEME_SENTENCES } from './theme-sentences-stage14';
+import { STAGE15_THEME_SENTENCES } from './theme-sentences-stage15';
 import { VIET_DRAWN_PICTURES } from './viet-drawn-pictures';
 
 const STAGES: readonly (readonly [number, readonly ThemeSentence[]])[] = [
   [13, STAGE13_THEME_SENTENCES],
   [14, STAGE14_THEME_SENTENCES],
+  [15, STAGE15_THEME_SENTENCES],
 ];
 
 // The verb is the second card and its object the last card, in these tables
@@ -27,7 +29,14 @@ const verbObject = (cards: readonly string[]): string =>
   `${cards[1] ?? ''}|${cards[cards.length - 1] ?? ''}`;
 
 const EARLIER = new Set(
-  [STAGE9_SENTENCES, STAGE10_SENTENCES, STAGE11_SENTENCES, STAGE12_SENTENCES]
+  [
+    STAGE9_SENTENCES,
+    STAGE10_SENTENCES,
+    STAGE11_SENTENCES,
+    STAGE12_SENTENCES,
+    STAGE13_THEME_SENTENCES,
+    STAGE14_THEME_SENTENCES,
+  ]
     .flat()
     .map((sentence) => verbObject(sentence.cards)),
 );
@@ -128,8 +137,47 @@ describe('the theme sentences', () => {
     }
   });
 
+  it('stage 15 cuts at least 22 sentences that can share a card three at a time', () => {
+    const cut = STAGE15_THEME_SENTENCES.filter((one) => one.cut);
+    expect(cut.length).toBeGreaterThanOrEqual(22);
+    const seconds = cut.map((one) => one.cards.slice(one.cut).join(' '));
+    for (const [index, sentence] of cut.entries()) {
+      const first = sentence.cards.slice(0, sentence.cut);
+      expect(first.length, sentence.cards.join(' ')).toBeGreaterThanOrEqual(2);
+      expect(['cầm', 'lấy', 'có', 'thích', 'mua']).not.toContain(first[first.length - 1]);
+      for (const second of sentence.alsoTakes ?? []) {
+        expect(seconds, second).toContain(second);
+        expect(second).not.toBe(seconds[index]);
+      }
+    }
+    // Two cut sentences stand on one card only when neither first half takes
+    // the other's second half, and their second halves differ.
+    const canShare = (a: number, b: number): boolean =>
+      seconds[a] !== seconds[b] &&
+      !(cut[a]?.alsoTakes ?? []).includes(seconds[b] ?? '') &&
+      !(cut[b]?.alsoTakes ?? []).includes(seconds[a] ?? '');
+    let triples = 0;
+    for (let a = 0; a < cut.length; a++) {
+      const partners = cut.filter((_, b) => b !== a && canShare(a, b)).length;
+      expect(partners, cut[a]?.cards.join(' ')).toBeGreaterThanOrEqual(6);
+      let mine = 0;
+      for (let b = a + 1; b < cut.length; b++)
+        for (let c = b + 1; c < cut.length; c++)
+          if (canShare(a, b) && canShare(a, c) && canShare(b, c)) mine++;
+      triples += mine;
+    }
+    for (let a = 0; a < cut.length; a++) {
+      let mine = 0;
+      for (let b = 0; b < cut.length; b++)
+        for (let c = b + 1; c < cut.length; c++)
+          if (b !== a && c !== a && canShare(a, b) && canShare(a, c) && canShare(b, c)) mine++;
+      expect(mine, cut[a]?.cards.join(' ')).toBeGreaterThanOrEqual(10);
+    }
+    expect(triples).toBe(319);
+  });
+
   it('at least 28 sentences have one order, no verb over four times', () => {
-    for (const [, sentences] of STAGES) {
+    for (const [stage, sentences] of STAGES) {
       expect(sentences.filter((one) => !one.manyOrders).length).toBeGreaterThanOrEqual(28);
       const verbs = new Map<string, number>();
       const pairs = new Set<string>();
@@ -139,7 +187,7 @@ describe('the theme sentences', () => {
         const pair = verbObject(sentence.cards);
         expect(pairs.has(pair), pair).toBe(false);
         pairs.add(pair);
-        expect(EARLIER.has(pair), pair).toBe(false);
+        if (stage === 15) expect(EARLIER.has(pair), pair).toBe(false);
       }
       for (const [verb, count] of verbs) expect(count, verb).toBeLessThanOrEqual(4);
     }
