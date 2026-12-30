@@ -68,6 +68,18 @@ export function grade1MathsProgressHtml(
   return maths + viet;
 }
 
+/** The Vietnamese blocks this child has met. While there is none, the dialog and its name are
+    the maths ones: no Vietnamese part, no headings over the subjects. */
+function vietRowsMet(): Viet1ProgressRow[] {
+  if (!viet1Allowed(activeLearner()) || !anyVietStageReady()) return [];
+  const snapshot = connectedStore()?.getSnapshot();
+  return viet1Progress({
+    stageStars: snapshot?.levelProgress[VIET1_LEVEL]?.stageStars ?? [],
+    factStats: snapshot?.factStats ?? {},
+    readyStages: VIET1_STAGES.map(({ stage }) => stage).filter((stage) => vietStageReady(stage)),
+  });
+}
+
 function openGrade1MathsProgress(): void {
   const snapshot = connectedStore()?.getSnapshot();
   const rows = grade1MathsProgress({
@@ -75,21 +87,11 @@ function openGrade1MathsProgress(): void {
     factStats: snapshot?.factStats ?? {},
     readyStages: GRADE1_STAGES.map(({ stage }) => stage).filter((stage) => grade1StageReady(stage)),
   });
-  // The Vietnamese part and the two subject headings stand only once a Vietnamese stage
-  // is open for this child; until then the dialog and its name are the maths ones.
-  const vietOpen = viet1Allowed(activeLearner()) && anyVietStageReady();
-  const vietRows = vietOpen
-    ? viet1Progress({
-        stageStars: snapshot?.levelProgress[VIET1_LEVEL]?.stageStars ?? [],
-        factStats: snapshot?.factStats ?? {},
-        readyStages: VIET1_STAGES.map(({ stage }) => stage).filter((stage) =>
-          vietStageReady(stage),
-        ),
-      })
-    : null;
+  const vietRows = vietRowsMet();
+  const both = vietRows.length > 0;
   openDialog(
-    tg(vietOpen ? 'titleBoth' : 'title'),
-    grade1MathsProgressHtml(rows, vietRows),
+    tg(both ? 'titleBoth' : 'title'),
+    grade1MathsProgressHtml(rows, both ? vietRows : null),
     'grade1-progress',
   );
 }

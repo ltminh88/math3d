@@ -25,6 +25,7 @@ const FRAMES = [
   [1024, 694],
   [810, 1080],
   [744, 1133],
+  [639, 1366],
   [981, 950],
   [795, 760],
   [782, 796],
@@ -88,10 +89,16 @@ interface Question {
   step: string;
 }
 
-/** The longest real question of each kind, found among the ones the game deals. */
+/**
+ * The longest real question of each kind, found among the ones the game deals. The cards
+ * to put in order are measured three ways: the widest sentence of all, the longest single
+ * card, and the four cards whose lengths differ the most — each squeezes the board in
+ * its own way, and a card in its slot above is measured as well as in the bank below.
+ */
 function widestQuestions(language: 'vi' | 'en'): Question[] {
   setLanguage(language);
   const widest = new Map<string, { letters: number; question: Question }>();
+  const orderBy = new Map<string, { score: number; letters: number; question: Question }>();
   for (const stage of VIET1_WRITTEN_STAGES)
     for (const tier of [1, 2, 3] as const)
       for (let seed = 1; seed <= 400; seed++) {
@@ -106,17 +113,36 @@ function widestQuestions(language: 'vi' | 'en'): Question[] {
                 ? step.tiles
                 : [];
         const letters = [item.story, ...labels].map(renderVietPrompt).join('').length;
+        const question = { skill: `viet1-stage${stage}`, seed, tier, step: step.kind };
         if (letters > (widest.get(item.kind)?.letters ?? 0))
-          widest.set(item.kind, {
-            letters,
-            question: { skill: `viet1-stage${stage}`, seed, tier, step: step.kind },
-          });
+          widest.set(item.kind, { letters, question });
+        if (item.kind === 'order' && step.kind === 'order') {
+          const lengths = step.tiles.map((tile) => renderVietPrompt(tile).length);
+          const scores: [string, number][] = [['longest card', Math.max(...lengths)]];
+          if (lengths.length === 4)
+            scores.push(['four cards apart', Math.max(...lengths) - Math.min(...lengths)]);
+          for (const [name, score] of scores) {
+            const held = orderBy.get(name);
+            if (!held || score > held.score || (score === held.score && letters > held.letters))
+              orderBy.set(name, { score, letters, question });
+          }
+        }
       }
   setLanguage('vi');
   expect([...widest.keys()].sort()).toEqual(
     KINDS.filter((kind) => language === 'vi' || !kind.startsWith('listen-')),
   );
-  return [...widest.values()].map((one) => one.question);
+  expect([...orderBy.keys()].sort()).toEqual(['four cards apart', 'longest card']);
+  const questions = [...widest.values()].map((one) => one.question);
+  for (const { question } of orderBy.values())
+    if (
+      !questions.some(
+        (one) =>
+          one.skill === question.skill && one.seed === question.seed && one.tier === question.tier,
+      )
+    )
+      questions.push(question);
+  return questions;
 }
 
 async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
@@ -200,6 +226,37 @@ function measure(page: Page, width: number, height: number, question: Question) 
           );
           if (middle !== button && !button.contains(middle))
             faults.push(`${at}"${button.textContent}" covered at its middle`);
+        }
+        // A card to put in order, in the bank or already in its slot above, is wide
+        // enough for a finger: 56px on an iPad window, 44px on a phone. On an iPad
+        // held sideways four slots stand in one row, full as well as empty, and the
+        // board of sentences to match leaves the same room on its left as on its right.
+        const leastTile = Math.min(w, h) >= 500 ? 56 : 44;
+        for (const tile of panel.querySelectorAll<HTMLElement>(
+          '.kit-order__tile:not(.viet1-build-card)',
+        )) {
+          if (tile.offsetParent === null) continue;
+          const box = tile.getBoundingClientRect();
+          if (box.width < leastTile - 0.5)
+            faults.push(`${at}card "${tile.textContent}" ${Math.round(box.width)} px wide`);
+        }
+        const slots = [...panel.querySelectorAll<HTMLElement>('.kit-order__slot')];
+        if (slots.length === 4 && w > 700 && h >= 560 && w > h) {
+          const tops = slots.map((slot) => slot.getBoundingClientRect().top);
+          if (Math.max(...tops) - Math.min(...tops) > 1)
+            faults.push(`${at}four slots not in one row`);
+        }
+        const match = panel.querySelector('[data-sentence]')
+          ? panel.querySelector<HTMLElement>('.kit-match')
+          : null;
+        if (match && w > 700 && h >= 721 && w > h) {
+          const box = match.getBoundingClientRect();
+          const left = box.left - panelBox.left;
+          const right = panelBox.right - box.right;
+          if (Math.abs(left - right) > 2)
+            faults.push(
+              `${at}matching board ${Math.round(left)} px from the left, ${Math.round(right)} from the right`,
+            );
         }
         // Every line of letters stands inside its own button, or inside the card where
         // it belongs to no button: a word wider than its button is cut for the child.
@@ -286,6 +343,11 @@ function measure(page: Page, width: number, height: number, question: Question) 
         ].filter((line) => (line.textContent ?? '').trim().split(/\s+/).length > 2);
         for (const line of sentences)
           if (sizeOf(line) < leastSentence - 0.5) faults.push(`${at}sentence ${sizeOf(line)}px`);
+        // The sentence to read is never in smaller letters than the command above it.
+        const command = sizeOf(panel.querySelector('.kit-step-card__story'));
+        for (const line of sentences)
+          if (command && sizeOf(line) < command - 0.5)
+            faults.push(`${at}sentence ${sizeOf(line)}px under the command ${command}px`);
         const matchLeft = panel.querySelector<HTMLElement>('.kit-match__left');
         const sentenceSize = Math.max(
           0,
@@ -396,11 +458,11 @@ function measure(page: Page, width: number, height: number, question: Question) 
 }
 
 for (const language of ['vi', 'en'] as const)
-  for (let group = 0; group < 8; group++)
+  for (let group = 0; group < 9; group++)
     test(`the Vietnamese card fits, ${language}, group ${group + 1}`, async ({ page }) => {
       const questions = widestQuestions(language);
       await open(page, language);
-      for (const [width, height] of FRAMES.filter((_, at) => at % 8 === group)) {
+      for (const [width, height] of FRAMES.filter((_, at) => at % 9 === group)) {
         await page.setViewportSize({ width, height });
         for (const question of questions) {
           const faults = await measure(page, width, height, question);

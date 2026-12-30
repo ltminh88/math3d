@@ -1,0 +1,80 @@
+/* The younger child's page with three subjects: what the tab bar does differently from two.
+   Loaded right after home-subject-tabs.css. */
+
+/* Three subjects: the greeting keeps its line and the tabs share a row of their own, so no
+   title is squeezed into a column and every tab stays a finger tall. */
+.english-home[data-subjects="3"] .home-subject-bar {
+  grid-template-columns: 1fr;
+}
+.english-home[data-subjects="3"] .home-subject-tabs {
+  grid-area: auto;
+  order: 3;
+}
+.english-home[data-subjects="3"] .home-subject-tab {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* Three subjects on a narrow phone: the longest tab name still fits its third of the bar,
+   and nothing slides sideways. */
+@media (max-width: 420px) {
+  .english-home[data-subjects="3"] .home-subject-tabs {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    padding-inline: 2px;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Three subjects on a phone held sideways: one row, at most 60px tall. The pressed tab
+   already says the subject's name, so the greeting and the title stand down here. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .english-home[data-subjects="3"] {
+    --air: 4px;
+    scroll-padding-top: 60px;
+  }
+  .english-home[data-subjects="3"] .home-subject-bar {
+    margin-bottom: 4px;
+    padding-block: var(--air);
+  }
+  .english-home[data-subjects="3"] .english-home-hello {
+    display: none;
+  }
+  /* Out of sight, but still the page's heading for a screen reader. */
+  .english-home[data-subjects="3"] .english-home-title {
+    position: absolute;
+    inset: 1px auto auto 50%;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    min-height: 44px;
+  }
+}
+
+/* Three subjects on a tablet held sideways: the wide card has room for the greeting beside the
+   tabs, one row as with two subjects, so the stages keep the height they had. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1279px) and (
+    min-height: 600px
+  ),
+  (orientation: landscape) and (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .english-home[data-subjects="3"] .home-subject-bar {
+    grid-template-columns: 1fr auto;
+  }
+  .english-home[data-subjects="3"] .home-subject-tabs {
+    grid-area: 1 / 2 / span 2;
+    order: 0;
+  }
+  .english-home[data-subjects="3"] .home-subject-tab {
+    flex: none;
+    width: clamp(110px, 15vw, 150px);
+  }
+}

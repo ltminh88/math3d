@@ -32,6 +32,11 @@
       "answers answers answers" min-content
       "hint ask said" minmax(106px, auto)
       "next next next" min-content / minmax(0, 1.9fr) auto minmax(0, 1fr);
+
+    /* No picture here: its empty place would stand as a column of its own beside the board. */
+    & > .numberfort-scene {
+      display: none;
+    }
   }
 }
 /* Lower windows: a sentence under its picture stands on one line, the board is wider than its question. */
@@ -81,6 +86,13 @@
     }
   }
 }
+/* Narrow but high, an iPad's window beside another app: the command keeps its large letters there,
+   so the sentence needs larger ones than on a phone. */
+@media (max-width: 700px) and (min-height: 1001px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
+    --viet-sentence: 32px;
+  }
+}
 /* Phones held sideways: one line of the sentence under the picture, the board wider than its question. */
 @media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
   .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]) {
@@ -91,6 +103,7 @@
       grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.5fr);
     }
     & .kit-match__left {
+      padding-block: 2px;
       font-size: 18px;
     }
   }
