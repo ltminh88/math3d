@@ -1,13 +1,22 @@
-/* The matching board: three word cards to join to three pictures. */
+/* The matching board: three word cards to join to three pictures, each word and picture in rows of
+   one height. Pictures are as large as the card allows, never under 40 px. */
 .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+  & :is(.kit-match, .kit-match__columns, .kit-match__column) {
+    gap: 8px;
+  }
+  & .kit-match__column {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
   & .kit-match__left {
     font-size: var(--viet-answer);
     line-height: 1.35;
     white-space: nowrap;
   }
   & .kit-match__right {
+    padding-block: 2px;
     font-size: 56px;
-    line-height: 1.2;
+    line-height: 1.1;
   }
   & .kit-match__done {
     min-height: 56px;
@@ -20,6 +29,28 @@
     }
     & .kit-match__done {
       min-height: 44px;
+    }
+  }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & .kit-match__right {
+      padding-block: 0;
+      line-height: 1;
+    }
+  }
+}
+@media (max-height: 430px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & :is(.kit-match, .kit-match__columns, .kit-match__column) {
+      gap: 6px;
+    }
+  }
+}
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    & :is(.kit-match, .kit-match__columns, .kit-match__column) {
+      gap: 4px;
     }
   }
 }

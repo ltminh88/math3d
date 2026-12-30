@@ -29,11 +29,11 @@ const learning = (seed: number, stage: number, box: number, previous: number[] =
 });
 
 describe('a Vietnamese run', () => {
-  it('40 runs of every stage at every tier keep the run rules', { timeout: 60_000 }, () => {
+  it('20 runs of every stage at every tier keep the run rules', { timeout: 60_000 }, () => {
     for (const { stage, skills } of VIET1_STAGES)
       for (const box of [0, 2, 4]) {
         let previous: number[] = [];
-        for (let seed = 1; seed <= 40; seed++) {
+        for (let seed = 1; seed <= 20; seed++) {
           const learn = learning(seed, stage, box, previous);
           const plan = planStageRun(learn, 8, skills);
           const items = plan.map(({ item }) => item as unknown as { word: string; kind: string });

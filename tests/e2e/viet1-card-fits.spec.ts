@@ -1,8 +1,13 @@
-// The card of grade-1 Vietnamese at every window size: the widest real
-// question of each of the thirteen kinds, asked, hinted, answered wrong and
-// right, with a voice, in both languages. No scroll, nothing covered, the
-// speaker in sight, pictures and word buttons large.
+// The card of grade-1 Vietnamese at every window size: the longest real
+// question of every kind, asked, hinted, answered wrong and right, with a
+// voice, in both languages. No scroll, nothing covered, the speaker in
+// sight, pictures and word buttons large.
 import { type Page, test } from '@playwright/test';
+import { setLanguage } from '../../src/i18n/i18n';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { type VietItem, vietItemForStage } from '../../src/viet1/viet-generators';
+import { renderVietPrompt } from '../../src/viet1/viet-strings';
+import { VIET1_WRITTEN_STAGES } from '../../src/viet1/viet1-readiness';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
@@ -48,22 +53,66 @@ const FRAMES = [
   [430, 932],
 ] as const;
 
-const QUESTIONS: readonly [string, number, number][] = [
-  ['viet1-stage4', 79, 1],
-  ['viet1-stage2', 353, 1],
-  ['viet1-stage1', 1, 2],
-  ['viet1-stage2', 154, 2],
-  ['viet1-stage2', 7, 2],
-  ['viet1-stage2', 10, 3],
-  ['viet1-stage3', 309, 3],
-  ['viet1-stage2', 205, 3],
-  ['viet1-stage2', 2, 1],
-  ['viet1-stage2', 373, 2],
-  ['viet1-stage3', 109, 2],
-  ['viet1-stage4', 1, 1],
-  ['viet1-stage4', 2, 2],
-  ['viet1-stage2', 1, 1],
+/** Every kind of question the written stages deal; without a Vietnamese voice none is by ear. */
+const KINDS = [
+  'build',
+  'fill-initial',
+  'fill-last',
+  'fill-rhyme',
+  'find-initial',
+  'find-rhyme',
+  'find-tone',
+  'fix-final',
+  'fix-spelling',
+  'listen-picture',
+  'listen-word',
+  'match',
+  'order',
+  'order-word',
+  'picture-word',
+  'picture-word-tone',
+  'split',
+  'true-false',
+  'word-picture',
 ];
+interface Question {
+  skill: string;
+  seed: number;
+  tier: 1 | 2 | 3;
+  /** How it is answered: the kind of its one step. */
+  step: string;
+}
+
+/** The longest real question of each kind, found among the ones the game deals. */
+function widestQuestions(language: 'vi' | 'en'): Question[] {
+  setLanguage(language);
+  const widest = new Map<string, { letters: number; question: Question }>();
+  for (const stage of VIET1_WRITTEN_STAGES)
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 400; seed++) {
+        const item = vietItemForStage(stage, mulberry32(seed), tier, { voice: language === 'vi' });
+        const step = item.steps[0] as VietItem['steps'][number];
+        const labels =
+          step.kind === 'choice'
+            ? step.options.filter((option) => !option.drawing).map((option) => option.label)
+            : step.kind === 'match'
+              ? step.left
+              : step.kind === 'order'
+                ? step.tiles
+                : [];
+        const letters = [item.story, ...labels].map(renderVietPrompt).join('').length;
+        if (letters > (widest.get(item.kind)?.letters ?? 0))
+          widest.set(item.kind, {
+            letters,
+            question: { skill: `viet1-stage${stage}`, seed, tier, step: step.kind },
+          });
+      }
+  setLanguage('vi');
+  expect([...widest.keys()].sort()).toEqual(
+    KINDS.filter((kind) => language === 'vi' || !kind.startsWith('listen-')),
+  );
+  return [...widest.values()].map((one) => one.question);
+}
 
 async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await page.addInitScript((lang) => {
@@ -86,14 +135,9 @@ async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await expect(page.locator('.viet1-panel .kit-step')).toBeVisible();
 }
 
-function measure(
-  page: Page,
-  width: number,
-  height: number,
-  question: readonly [string, number, number],
-) {
+function measure(page: Page, width: number, height: number, question: Question) {
   return page.evaluate(
-    async ({ w, h, skill, seed, tier }) => {
+    async ({ w, h, skill, seed, tier, step: kind }) => {
       const settle = () =>
         new Promise<void>((done) =>
           requestAnimationFrame(() => requestAnimationFrame(() => done())),
@@ -109,6 +153,7 @@ function measure(
               kind: string;
               index?: number;
               answer?: boolean | number[];
+              pairs?: number[];
             }[];
           };
         }
@@ -160,6 +205,19 @@ function measure(
             else if (Math.max(dx, dy) < apart - 0.5 && dx > -apart && dy > -apart)
               faults.push(`${at}buttons ${Math.round(Math.max(dx, dy))} px apart`);
           }
+        // The hint button, the remark and the hint lie clear of the answers.
+        for (const name of ['.numberfort-hint-button', '.feedback', '.numberfort-hint']) {
+          const line = panel.querySelector<HTMLElement>(name);
+          if (!line || line.offsetParent === null || !line.textContent?.trim()) continue;
+          const box = line.getBoundingClientRect();
+          for (const button of buttons) {
+            const other = button.getBoundingClientRect();
+            const inside =
+              Math.min(box.right, other.right) - Math.max(box.left, other.left) > 1 &&
+              Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 1;
+            if (inside) faults.push(`${at}"${button.textContent}" lies on "${line.textContent}"`);
+          }
+        }
         const scene = panel.querySelector('.numberfort-scene');
         if (scene) {
           const things = [...scene.querySelectorAll('text, image')];
@@ -200,6 +258,7 @@ function measure(
       };
       const steps = sweep.present(skill, seed, tier);
       const step = steps[0] as { kind: string; index?: number; answer?: boolean | number[] };
+      if (step.kind !== kind) faults.push(`a ${step.kind} question, not ${kind}`);
       await settle();
       const before = look('asked');
       const hint = document.querySelector('.numberfort-hint-button') as HTMLElement;
@@ -239,38 +298,56 @@ function measure(
         await settle();
         look('right');
       }
-      if (step.kind === 'order' && Array.isArray(step.answer)) {
-        const tiles = [...document.querySelectorAll<HTMLElement>('.viet1-panel .kit-order__tile')];
-        const done = document.querySelector<HTMLElement>(
-          '.viet1-panel .kit-order__done, .viet1-panel .viet1-build-check',
-        );
-        const answer = step.answer;
-        const wrongOrder = [...answer].reverse();
-        if (wrongOrder.every((tile, at) => tile === answer[at])) wrongOrder.reverse();
-        for (const tile of wrongOrder) tiles[tile]?.click();
-        done?.click();
-        await settle();
-        look('order wrong in full');
-        for (const tile of answer) tiles[tile]?.click();
-        done?.click();
-        await settle();
-        look('order right');
+      // Cards to put in order, to build from and to match: all of it wrong, then all of it right.
+      if (step.kind === 'order' || step.kind === 'match') {
+        for (const right of [false, true]) {
+          const again = sweep.present(skill, seed, tier)[0];
+          await settle();
+          const panel = document.querySelector('.viet1-panel') as HTMLElement;
+          const tap = (selector: string) => panel.querySelector<HTMLElement>(selector)?.click();
+          if (again?.pairs) {
+            const pairs = again.pairs;
+            const pictures = [...panel.querySelectorAll<HTMLElement>('.kit-match__right')];
+            [...panel.querySelectorAll<HTMLElement>('.kit-match__left')].forEach((card, at) => {
+              card.click();
+              pictures[pairs[right ? at : (at + 1) % pairs.length] as number]?.click();
+            });
+            tap('.kit-match__done');
+          } else {
+            const answer = again?.answer as number[];
+            const built = panel.querySelector('.viet1-build') !== null;
+            // The next card of each row, or the sentence the wrong way round.
+            const wrongCards = built
+              ? answer.map((card, row) => row * 3 + ((card + 1) % 3))
+              : [...answer].reverse();
+            for (const card of right ? answer : wrongCards)
+              tap(`.kit-order__tile[data-tile="${card}"]`);
+            tap('.kit-order__done');
+          }
+          await settle();
+          const solved = panel.querySelector('.kit-step--done') !== null;
+          if (solved !== right) faults.push(`all ${right ? 'right' : 'wrong'}: solved ${solved}`);
+          look(right ? 'all right' : 'all wrong');
+        }
       }
       return faults;
     },
-    { w: width, h: height, skill: question[0], seed: question[1], tier: question[2] },
+    { w: width, h: height, ...question },
   );
 }
 
 for (const language of ['vi', 'en'] as const)
-  for (let group = 0; group < 4; group++)
+  for (let group = 0; group < 8; group++)
     test(`the Vietnamese card fits, ${language}, group ${group + 1}`, async ({ page }) => {
+      const questions = widestQuestions(language);
       await open(page, language);
-      for (const [width, height] of FRAMES.filter((_, at) => at % 4 === group)) {
+      for (const [width, height] of FRAMES.filter((_, at) => at % 8 === group)) {
         await page.setViewportSize({ width, height });
-        for (const question of QUESTIONS) {
+        for (const question of questions) {
           const faults = await measure(page, width, height, question);
-          expect.soft(faults, `${language} ${width}x${height} ${question.join('/')}`).toEqual([]);
+          expect
+            .soft(faults, `${language} ${width}x${height} ${JSON.stringify(question)}`)
+            .toEqual([]);
         }
       }
     });

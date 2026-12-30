@@ -24,6 +24,8 @@ export function vietReadingMs(item: ReasoningItem): number {
   if (!viet.kind) return 0;
   let count = 0;
   if (viet.word && WORD_IN_LETTERS.has(viet.kind)) count += syllables(viet.word);
+  // The first syllable stands in letters beside the blank.
+  if (viet.kind === 'fill-last') count += 1;
   for (const step of playableSteps(item)) {
     if (step.kind === 'choice')
       for (const option of step.options) {

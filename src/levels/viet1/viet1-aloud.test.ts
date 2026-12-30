@@ -78,17 +78,43 @@ const TABLE: readonly [string, string, string, string][] = [
     'Từ này có đúng với tranh không?',
     'Does this word match the picture?',
   ],
-  [
-    'match',
-    'matchWordPicture',
-    'Nối tiếng với tranh đúng.',
-    'Match each word to its picture.',
-  ],
+  ['match', 'matchWordPicture', 'Nối tiếng với tranh đúng.', 'Match each word to its picture.'],
   [
     'order',
     'order',
     'Nhìn tranh, xếp các thẻ thành câu đúng.',
     'Look at the picture and put the cards into the right sentence.',
+  ],
+  [
+    'listen-word',
+    'listenWord',
+    'Nghe từ được đọc, chọn tiếng đúng.',
+    'Listen to the word and choose the right syllable.',
+  ],
+  [
+    'fill-rhyme',
+    'fillRhyme',
+    'Nhìn tranh, chọn vần còn thiếu.',
+    'Look at the picture and choose the missing rhyme.',
+  ],
+  [
+    'order-word',
+    'orderWord',
+    'Nhìn tranh, xếp hai tiếng thành từ đúng.',
+    'Look at the picture and put the two syllables in order.',
+  ],
+  ['match', 'matchRhymePicture', 'Nối vần với tranh đúng.', 'Match each rhyme to its picture.'],
+  [
+    'fill-last',
+    'fillLast',
+    'Nhìn tranh, chọn tiếng cuối còn thiếu.',
+    'Look at the picture and choose the missing last syllable.',
+  ],
+  [
+    'fix-final',
+    'fixFinal',
+    'Nhìn tranh, chọn từ viết đúng.',
+    'Look at the picture and choose the word written right.',
   ],
 ];
 
@@ -109,6 +135,11 @@ describe('what the speaker reads', () => {
     expect(vietQuestionAloud(listening)).toBe('Nghe từ được đọc, chọn tranh đúng. lá.');
     setLanguage('en');
     expect(vietQuestionAloud(listening)).toBe('Listen to the word and choose the right picture.');
+    const word = item('listen-word', 'listenWord', { spoken: 'lá' });
+    setLanguage('vi');
+    expect(vietQuestionAloud(word)).toBe('Nghe từ được đọc, chọn tiếng đúng. lá.');
+    setLanguage('en');
+    expect(vietQuestionAloud(word)).toBe('Listen to the word and choose the right syllable.');
     setLanguage('vi');
   });
 
