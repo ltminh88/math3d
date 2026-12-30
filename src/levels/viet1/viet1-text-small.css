@@ -132,3 +132,9 @@
     }
   }
 }
+
+@media (max-height: 345px) and (max-width: 1000px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 16px;
+  }
+}

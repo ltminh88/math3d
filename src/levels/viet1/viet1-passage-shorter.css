@@ -1,0 +1,89 @@
+/* Passage cards on the shortest windows, after viet1-passage-short.css. */
+/* The shortest upright phones, the event cards: the passage lines tighten
+   there, where the card has no line to spare. */
+@media (max-width: 700px) and (max-height: 620px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ):has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.05;
+    }
+    & .viet1-word-line {
+      line-height: 1.05;
+    }
+  }
+}
+
+/* Upright phones, choosing the picture: the hint's room is kept from the
+   start, as on an upright iPad, so the buttons stay under the finger. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
+      min-content;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.15;
+    }
+    & .viet1-word-line {
+      line-height: 1.35;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    row-gap: 1px;
+    padding-block: 2px;
+
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+}
+
+/* The narrowest upright phones, choosing the picture: the pictures give way
+   before the passage does, so its row is never squeezed under the buttons. */
+@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 72px;
+    }
+  }
+}
+
+@media (max-width: 700px) and (min-height: 621px) and (max-height: 700px) and (
+    max-aspect-ratio: 21 / 20
+  ) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-order__tile:not(.viet1-build-card) {
+      padding-block: 3px;
+      line-height: 1.1;
+    }
+  }
+}
+@media (max-width: 340px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-events"]
+    ) {
+    & .viet1-word-line {
+      line-height: 1.35;
+    }
+    & .kit-order__tile:not(.viet1-build-card) {
+      padding-block: 3px;
+      line-height: 1.1;
+    }
+  }
+}

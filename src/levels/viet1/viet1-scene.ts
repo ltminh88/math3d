@@ -19,6 +19,7 @@ import './viet1-passage.css';
 import './viet1-passage-sideways.css';
 import './viet1-passage-phones.css';
 import './viet1-passage-short.css';
+import './viet1-passage-shorter.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];

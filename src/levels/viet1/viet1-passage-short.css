@@ -21,7 +21,7 @@
       line-height: 1.2;
     }
     & .viet1-word-line {
-      line-height: 1.2;
+      line-height: 1.35;
     }
     & .kit-order {
       display: grid;
@@ -43,7 +43,7 @@
       gap: 4px;
     }
     & :is(.kit-order__slot, .kit-order__tile) {
-      min-height: 44px;
+      min-height: 56px;
     }
     & .kit-order__tile:not(.viet1-build-card) {
       font-size: 24px;
@@ -66,8 +66,8 @@
     ) {
     --g1-answer: 56px;
 
-    grid-template-columns: minmax(0, 2.2fr) 72px minmax(0, 1.2fr);
-    grid-template-rows: min-content auto minmax(56px, auto) minmax(84px, auto);
+    grid-template-columns: minmax(0, 2.8fr) 88px minmax(0, 1fr);
+    grid-template-rows: 28px auto minmax(56px, auto) minmax(84px, auto);
     row-gap: 3px;
     padding-block: 6px 8px;
 
@@ -75,7 +75,7 @@
       line-height: 1.2;
     }
     & .viet1-word-line {
-      line-height: 1.2;
+      line-height: 1.35;
     }
     & :is(.kit-step--done, .kit-step__prompt) {
       line-height: 1.15;
@@ -90,8 +90,8 @@
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
       :is([data-kind^="passage-"], [data-kind="find-in-passage"])
     ) {
-    row-gap: 2px;
-    padding-block: 4px;
+    row-gap: 1px;
+    padding-block: 2px;
 
     & :is(.kit-choices, .kit-verdict) button {
       min-height: 44px;
@@ -104,8 +104,8 @@
     }
     & .kit-order__tile:not(.viet1-build-card) {
       padding-block: 2px;
-      font-size: 18px;
-      line-height: 1.15;
+      font-size: 20px;
+      line-height: 1.05;
     }
     & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
       gap: 3px;
@@ -114,16 +114,16 @@
       line-height: 1.15;
     }
     & .kit-step-card__steps {
-      gap: 3px;
+      gap: 2px;
     }
     & .kit-choices {
-      gap: 4px;
+      gap: 2px;
     }
     & .kit-step-card__story {
       line-height: 1.15;
     }
     & .viet1-word-line {
-      line-height: 1.15;
+      line-height: 1.35;
     }
     & > .numberfort-hint-button {
       min-height: 44px;
@@ -133,62 +133,24 @@
       padding-block: 2px;
 
       & .kit-step-card__story {
-        line-height: 1.05;
+        line-height: 1.15;
       }
       & .viet1-word-line {
-        line-height: 1.05;
+        line-height: 1.35;
       }
       & .kit-order__tile:not(.viet1-build-card) {
         padding-block: 0;
-        line-height: 1.05;
+        line-height: 1;
       }
       & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
-        gap: 2px;
+        gap: 1px;
       }
-    }
-  }
-}
-
-/* Upright phones, choosing the picture: the hint's room is kept from the
-   start, as on an upright iPad, so the buttons stay under the finger. */
-@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      [data-kind="passage-picture"]
-    ) {
-    grid-template-rows:
-      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
-      min-content;
-  }
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
-    & .kit-step-card__story {
-      line-height: 1.1;
-    }
-  }
-}
-
-@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
-    row-gap: 1px;
-    padding-block: 2px;
-
-    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
-      gap: 4px;
-    }
-  }
-}
-
-/* The narrowest upright phones, choosing the picture: the pictures give way
-   before the passage does, so its row is never squeezed under the buttons. */
-@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      [data-kind="passage-picture"]
-    ) {
-    & .kit-choices button svg {
-      max-height: 72px;
+      & .kit-step__prompt {
+        line-height: 1.05;
+      }
+      & > .numberfort-hint {
+        padding-block: 2px;
+      }
     }
   }
 }

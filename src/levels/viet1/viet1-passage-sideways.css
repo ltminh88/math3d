@@ -37,7 +37,7 @@
           [data-kind="passage-picture"]
         ):not([data-kind="passage-events"])
     ) {
-    grid-template-columns: minmax(0, 2.2fr) 66px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2.2fr) 88px minmax(0, 1fr);
   }
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
@@ -116,8 +116,8 @@
           [data-kind="passage-picture"]
         ):not([data-kind="passage-events"])
     ) {
-    grid-template-columns: minmax(0, 2.6fr) 88px minmax(0, 1.2fr);
-    grid-template-rows: min-content auto minmax(56px, auto) minmax(76px, auto);
+    grid-template-columns: minmax(0, 3.6fr) 88px minmax(0, 0.9fr);
+    grid-template-rows: 28px auto minmax(56px, auto) minmax(76px, auto);
     row-gap: 2px;
     padding-block: 4px 6px;
 
@@ -125,7 +125,7 @@
       line-height: 1.2;
     }
     & .viet1-word-line {
-      line-height: 1.2;
+      line-height: 1.35;
     }
     & :is(.kit-step--done, .kit-step__prompt) {
       line-height: 1.15;
@@ -142,14 +142,14 @@
       "ask said said" minmax(56px, auto)
       "hint hint hint" minmax(56px, auto)
       "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 3px;
-    padding-block: 6px 8px;
+    row-gap: 2px;
+    padding-block: 4px 6px;
 
     & .kit-step-card__story {
       line-height: 1.2;
     }
     & .viet1-word-line {
-      line-height: 1.2;
+      line-height: 1.35;
     }
     & .kit-order {
       display: grid;
@@ -176,5 +176,16 @@
     & .kit-order__done {
       align-self: start;
     }
+  }
+}
+
+/* Two questions on the lowest of these windows: the answers keep their
+   width, so the second question's prompt stands on one line. */
+@media (min-height: 560px) and (max-height: 650px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-pair"]
+    ) {
+    grid-template-columns: minmax(0, 2.6fr) 88px minmax(0, 1.2fr);
   }
 }
