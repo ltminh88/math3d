@@ -1,0 +1,79 @@
+/* The answers stay under the finger. In upright and near-square windows the question panel is
+   docked at the bottom and grows upwards: a remark under the answers pushed them up by 21 to 49 px
+   the moment a wrong one was tapped, while the finger was on its way to the next one. Here the
+   remark opens above them, after the picture. The rules weigh nothing (:where), so a panel with a
+   grid of its own keeps it. The valley, docked in more windows, has its own (valley-responsive.css). */
+@media (max-aspect-ratio: 21 / 20) and (max-width: 1100px) {
+  :where(
+    .field-panel,
+    .forest-panel,
+    .city-panel,
+    .tower-panel,
+    .garden-panel,
+    .workshop-panel,
+    .cave-panel,
+    .market-panel,
+    .numberfort-panel
+  ) {
+    display: flex;
+    flex-direction: column;
+    & > :where(*) {
+      flex: none;
+    }
+    /* What stands before the first part a child can tap: title, words, picture. */
+    & > :where(:has(~ :is(.field-tools, .forest-actions, .city-choices, .tower-answers))),
+    & > :where(:has(~ :is(.garden-card, .workshop-card-host))),
+    & > :where(:has(~ :is(.cave-card, .market-card, .numberfort-card))) {
+      order: -2;
+    }
+    & > :where(.feedback) {
+      order: -1;
+    }
+  }
+  /* As a line of its own in a wide sheet the remark needs air towards the question under it. */
+  @media (min-width: 701px), (min-height: 1101px) {
+    :where(.field-panel, .forest-panel, .city-panel, .tower-panel, .garden-panel) > .feedback,
+    :where(.workshop-panel, .cave-panel, .market-panel, .numberfort-panel) > .feedback {
+      margin-block: 4px 8px;
+    }
+    :where(.tower-panel, .garden-panel, .cave-panel, .market-panel, .numberfort-panel)
+      > :where(.text-button) {
+      align-self: flex-start;
+    }
+  }
+}
+/* In the tallest narrow windows the market's panel hangs from the top and grows downwards. The
+   scenes have room to spare there: the two tallest cards take some of it instead of scrolling. */
+@media (min-height: 1101px) and (max-width: 700px) {
+  :where(.market-panel) > :where(.feedback) {
+    order: 0;
+  }
+  .level-layer :is(.workshop-panel, .numberfort-panel) {
+    max-height: 70%;
+  }
+}
+/* The panels of the times tables are docked at the bottom of low, wide windows too
+   (math-panel-compact.css): most computers, and an iPad with another app at its side. */
+@media (max-height: 799px), (max-height: 829px) and (max-width: 999px) {
+  :where(.forest-panel, .city-panel, .tower-panel) {
+    display: flex;
+    flex-direction: column;
+    & > :where(*) {
+      flex: none;
+    }
+    & > :where(:has(~ :is(.forest-actions, .city-choices, .tower-answers))) {
+      order: -2;
+    }
+    & > :where(.feedback) {
+      order: -1;
+    }
+  }
+  @media (min-width: 701px) {
+    :where(.forest-panel, .city-panel, .tower-panel) > .feedback {
+      margin-block: 4px 8px;
+    }
+    :where(.tower-panel) > :where(.text-button) {
+      align-self: flex-start;
+    }
+  }
+}

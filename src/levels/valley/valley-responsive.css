@@ -78,6 +78,43 @@
     padding: 16px 18px;
   }
 }
+/* Docked at the bottom the panel grows upwards: the hint and the remark open above the answers,
+   which stay under the finger. Under them they pushed the answers up by 21 to 60 px. The rules
+   weigh nothing (:where), so the grid of a phone held sideways keeps its places. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px),
+  (max-width: 999px) and (min-height: 560px) and (max-height: 829px),
+  (min-width: 1000px) and (min-height: 560px) and (max-height: 599px) {
+  :where(.valley-panel) {
+    display: flex;
+    flex-direction: column;
+    & > :where(*) {
+      flex: none;
+    }
+    & > :where(.valley-prompt, .valley-story) {
+      order: -2;
+    }
+    & > :where(.valley-hint, .feedback) {
+      order: -1;
+    }
+  }
+}
+/* Beside the board the panel hangs from the top and grows downwards: what opens comes under the row
+   with the hint button and the two arrows that turn the board, so that row stays too. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px) {
+  :where(.valley-panel) {
+    display: flex;
+    flex-direction: column;
+    & > :where(*) {
+      flex: none;
+    }
+    & > :where(.valley-hint, .feedback) {
+      order: 1;
+    }
+    & > :where(.valley-next) {
+      order: 2;
+    }
+  }
+}
 @media (pointer: coarse) {
   .valley-keys {
     display: none;
