@@ -1,0 +1,248 @@
+// The question cards of the six skill levels in the small window ranges where they
+// once had to scroll or hid words under another part: a near-square tablet window,
+// a low sideways phone, a low upright phone, and a low computer window. Every
+// question form at every tier, in every state (asking each step, hints 1-3, wrong
+// with the hints open, done), must fit without scrolling, with no letter under
+// another part, buttons and (in the near-square and computer ranges) tiling cells
+// at least 44 px, letters at least 13 px, and the answer buttons standing still
+// while the hints open. The card is measured with letter-spacing 0.012em over the
+// whole card, the room another platform's font metrics can take.
+import { type Page, test } from '@playwright/test';
+import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
+import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
+
+test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
+test.describe.configure({ timeout: SLOW_TEST_MS });
+test.beforeEach(({ page: _page }, info) => {
+  test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
+});
+
+const LEVELS = ['workshop', 'valley', 'cave', 'garden', 'market', 'numberfort'] as const;
+const ALL_LEVELS = [
+  'field',
+  'forest',
+  'city',
+  'tower',
+  'garden',
+  'valley',
+  'workshop',
+  'cave',
+  'market',
+  'numberfort',
+];
+
+// Each range at two edge sizes and one between them, the between size in the
+// layout the range's measured faults sat in.
+const BANDS = {
+  // 700-800 x 730-830: a tablet window beside another app, near square.
+  a: [
+    [700, 730],
+    [800, 830],
+    [780, 780],
+    // Just over 700 the upright picture layout ends; the measured faults sat here.
+    [704, 735],
+  ],
+  // 640-750 x 350-380: a phone sideways under the browser's bars.
+  b: [
+    [640, 350],
+    [750, 380],
+    [740, 360],
+  ],
+  // 360-375 x 590-650: a phone upright under the browser's bars.
+  c: [
+    [360, 590],
+    [375, 650],
+    [368, 620],
+  ],
+  // 1000-1040 x 560-600: a low computer window.
+  d: [
+    [1000, 560],
+    [1040, 600],
+    [1020, 580],
+  ],
+} as const;
+type Band = keyof typeof BANDS;
+
+// The questions measured longest in a range, at the seed they were measured at;
+// the sweep below otherwise asks every form at every tier with seed 2.
+const EXTRA: Record<string, { band: Band; skill: string; tier: number; seed: number }[]> = {
+  workshop: [
+    { band: 'a', skill: 'meas-len-add-sub', tier: 2, seed: 5 },
+    { band: 'c', skill: 'meas-len-order', tier: 1, seed: 9 },
+  ],
+  valley: [{ band: 'b', skill: 'geo-midpoint', tier: 3, seed: 5 }],
+  cave: [
+    { band: 'b', skill: 'choose-all-correct', tier: 1, seed: 1 },
+    { band: 'd', skill: 'choose-all-correct', tier: 1, seed: 1 },
+  ],
+};
+
+// The panel measure, with where the answer buttons stand (they must not jump
+// when a hint opens), the smallest tiling cell, and how far the panel and its
+// buttons reach past the window's edges.
+const measureSource = `(level) => {
+  const measure = (${measurePanelInPage.toString()})(level);
+  const panel = document.querySelector('.' + level + '-panel');
+  if (!panel) return { ...measure, buttons: 0, tile: 0, pastEdge: 0 };
+  const p = panel.getBoundingClientRect();
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r : null;
+  };
+  let buttons = 0;
+  for (const b of panel.querySelectorAll(
+    '.kit-step button, .workshop-board button, [class*="-scene"] button',
+  )) {
+    const r = shown(b);
+    if (!r) continue;
+    buttons =
+      (buttons * 31 + Math.round(r.left) * 4096 + Math.round(r.top)) % 1000000007;
+  }
+  let tile = 0;
+  for (const cell of panel.querySelectorAll('.ws-cell')) {
+    const r = shown(cell);
+    if (r) tile = tile === 0 ? Math.min(r.width, r.height) : Math.min(tile, r.width, r.height);
+  }
+  let pastEdge = Math.max(p.bottom - innerHeight, -p.top, p.right - innerWidth, -p.left);
+  for (const b of panel.querySelectorAll('button')) {
+    const r = shown(b);
+    if (r) pastEdge = Math.max(pastEdge, r.bottom - innerHeight, -r.top);
+  }
+  return { ...measure, buttons, tile: Math.round(tile * 10) / 10, pastEdge: Math.round(pastEdge) };
+}`;
+
+interface Record_ {
+  label: string;
+  state: string;
+  scrollY: number;
+  scrollX: number;
+  smallButtons: number;
+  smallText: number;
+  minText: number;
+  clipped: number;
+  covered: number;
+  hintInSight: boolean | null;
+  nextInSight: boolean | null;
+  sample: string;
+  overlaps: number;
+  escapedPictureParts: number;
+  buttons: number;
+  tile: number;
+  pastEdge: number;
+}
+
+async function boot(page: Page, lang: string): Promise<void> {
+  await page.addInitScript((l) => {
+    localStorage.setItem('math3d.settings', JSON.stringify({ lang: l }));
+  }, lang);
+  await page.goto('/');
+  await waitForStoreBoot(page, { timeout: 120_000 });
+  await page.waitForFunction(() => '__game' in window);
+  await page.locator('#play').click();
+  await expect(page.locator('body')).toHaveClass(/playing/);
+  await page.evaluate(
+    (done) => window.__game?.seedProgress({ bridgeComplete: true, completedLevels: done }),
+    ALL_LEVELS,
+  );
+  // The 3D scene behind the card is not measured; hiding it keeps the sweep
+  // of every form in every state inside the test's time.
+  await page.addStyleTag({ content: 'canvas { display: none !important; }' });
+}
+
+async function enter(page: Page, level: string): Promise<void> {
+  expect(await page.evaluate((r) => window.__game?.enterLevel(r), level)).toBe('entered');
+  await expect(page.locator(`.${level}-panel`)).toBeVisible();
+  await page.addStyleTag({
+    content: `.${level}-panel, .${level}-panel * { letter-spacing: 0.012em !important; }`,
+  });
+  await page.waitForTimeout(150);
+}
+
+async function leave(page: Page): Promise<void> {
+  await page.locator('.level-leave').click();
+  await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
+}
+
+function faultsOf(band: Band, level: string, size: string, records: Record_[]): string[] {
+  const faults: { weight: number; text: string }[] = [];
+  const asking = new Map<string, number>();
+  for (const r of records) {
+    const at = `${level} ${size} ${r.label} ${r.state}`;
+    const add = (weight: number, what: string) =>
+      faults.push({ weight, text: `${at}: ${what} ${r.sample}`.trim() });
+    if (r.state.startsWith('present-error')) add(999, r.state);
+    if (r.scrollY > 1) add(r.scrollY, `scrolls ${r.scrollY}px`);
+    if (r.scrollX > 1) add(r.scrollX, `scrolls sideways ${r.scrollX}px`);
+    if (r.overlaps > 0) add(50 + r.overlaps, `${r.overlaps} parts over one another`);
+    if (r.covered > 0) add(50 + r.covered, `${r.covered} buttons covered`);
+    if (r.clipped > 0) add(50 + r.clipped, `${r.clipped} clipped`);
+    if (r.escapedPictureParts > 0)
+      add(50 + r.escapedPictureParts, `${r.escapedPictureParts} parts out of their picture`);
+    if (r.pastEdge > 1) add(r.pastEdge, `reaches ${r.pastEdge}px past the window edge`);
+    if (r.smallButtons > 0) add(40, `${r.smallButtons} buttons under 44px`);
+    if ((band === 'a' || band === 'd') && r.tile > 0 && r.tile < 43.5)
+      add(40, `tiling cells ${r.tile}px`);
+    if (r.smallText > 0 || (r.minText > 0 && r.minText < 12.9))
+      add(40, `letters down to ${r.minText}px`);
+    if (r.hintInSight === false) add(45, 'hint button out of sight');
+    if (r.nextInSight === false) add(45, 'next button out of sight');
+    const step = /step(\d+)$/.exec(r.state)?.[1];
+    if (step && r.state.startsWith('asking')) asking.set(`${r.label} step${step}`, r.buttons);
+    if (step && r.state.startsWith('hint')) {
+      const before = asking.get(`${r.label} step${step}`);
+      if (before !== undefined && before !== r.buttons) add(30, 'buttons jump when the hint opens');
+    }
+  }
+  return faults.sort((x, y) => y.weight - x.weight).map((f) => f.text);
+}
+
+for (const lang of ['vi', 'en'])
+  for (const band of Object.keys(BANDS) as Band[])
+    test(`level cards fit the small window range ${band} (${lang})`, async ({ page }) => {
+      await boot(page, lang);
+      const faults: string[] = [];
+      let states = 0;
+      for (const level of LEVELS) {
+        await enter(page, level);
+        for (const [width, height] of BANDS[band]) {
+          await page.setViewportSize({ width, height });
+          await page.waitForTimeout(100);
+          const records = (await page.evaluate(sweepSkillLevelInPage, {
+            level,
+            tiers: [1, 2, 3],
+            seeds: [2],
+            measureSource,
+          })) as unknown as Record_[];
+          states += records.length;
+          const found = faultsOf(band, level, `${width}x${height}`, records);
+          console.log(
+            `${lang} ${band} ${level} ${width}x${height}: ${records.length} states, ${found.length} faults`,
+          );
+          faults.push(...found);
+          for (const extra of EXTRA[level] ?? []) {
+            if (extra.band !== band) continue;
+            const more = (await page.evaluate(sweepSkillLevelInPage, {
+              level,
+              skills: [extra.skill],
+              tiers: [extra.tier],
+              seeds: [extra.seed],
+              measureSource,
+            })) as unknown as Record_[];
+            states += more.length;
+            faults.push(...faultsOf(band, level, `${width}x${height}`, more));
+          }
+        }
+        await leave(page);
+      }
+      if (process.env.LEVEL_CARDS_OUT) {
+        const { appendFile } = await import('node:fs/promises');
+        await appendFile(
+          process.env.LEVEL_CARDS_OUT,
+          `${faults.map((f) => `${lang} ${band} ${f}`).join('\n')}\n`,
+        );
+      }
+      expect(
+        faults.slice(0, 80),
+        `${faults.length} faults in ${states} states (range ${band}, ${lang})`,
+      ).toEqual([]);
+    });
