@@ -11,7 +11,7 @@ import type { PracticeItem } from './practice-scene';
 import { explainChance } from './wrong-answer-chance';
 import type { WrongAnswerContext, WrongAnswerExplanation } from './wrong-answer-explanation';
 
-// dataFallback is the table-read sentence (find the row, read across); the
+// dataFallback is the table-read sentence (find the box, a table may have one row only); the
 // sums/fill/chance forms each return their own fallback below.
 const FALLBACK: WrongAnswerExplanation = { key: 'dataFallback' };
 const SUMS_FALLBACK: WrongAnswerExplanation = { key: 'dataSumsFallback' };
