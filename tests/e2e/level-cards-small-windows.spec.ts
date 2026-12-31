@@ -1,13 +1,15 @@
 // The question cards of the six skill levels in the small window ranges where they
 // once had to scroll or hid words under another part: a near-square tablet window,
-// a low sideways phone, a low upright phone, and a low computer window. Every
-// question form at every tier, in every state (asking each step, hints 1-3, wrong
-// with the hints open, done), must fit without scrolling, with no letter under
-// another part, buttons and (in the near-square and computer ranges) tiling cells
-// at least 44 px, letters at least 13 px, and the answer buttons standing still
-// while the hints open (the upright phone range excepted: there the
-// buttons move on every phone). The card is measured with letter-spacing 0.012em over the
-// whole card, the room another platform's font metrics can take.
+// a low sideways phone, a low upright phone, and a low computer window. The
+// questions that need the most room in each range, in every state (asking each
+// step, hints 1-3, wrong with the hints open, done), must fit without scrolling,
+// with no letter under another part, buttons and (in the near-square and computer
+// ranges) tiling cells at least 44 px, letters at least 13 px, and the answer
+// buttons standing still while the hints open (the upright phone range excepted:
+// there the buttons move on every phone).
+// LEVEL_SWEEP=1 asks every question form at every tier as well, one test a level.
+// That is some 25 minutes of work for one browser: run it after a change to a sheet
+// of these levels, not on every pull request.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitForStoreBoot } from './legacy-live-save-fixtures';
 import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
@@ -71,18 +73,45 @@ const BANDS = {
 } as const;
 type Band = keyof typeof BANDS;
 
-// The questions measured longest in a range, at the seed they were measured at;
-// the sweep below otherwise asks every form at every tier with seed 2.
-const EXTRA: Record<string, { band: Band; skill: string; tier: number; seed: number }[]> = {
-  workshop: [
-    { band: 'a', skill: 'meas-len-add-sub', tier: 2, seed: 5 },
-    { band: 'c', skill: 'meas-len-order', tier: 1, seed: 9 },
-  ],
-  valley: [{ band: 'b', skill: 'geo-midpoint', tier: 3, seed: 5 }],
-  cave: [
-    { band: 'b', skill: 'choose-all-correct', tier: 1, seed: 1 },
-    { band: 'd', skill: 'choose-all-correct', tier: 1, seed: 1 },
-  ],
+type Level = (typeof LEVELS)[number];
+
+const EVERY_FORM = Boolean(process.env.LEVEL_SWEEP);
+
+// The questions that need the most room in each range, as skill:tier:seed. Where a
+// level always had room, its longest card stands guard over the sheets beside it.
+const TIGHTEST: Record<Band, Record<Level, readonly string[]>> = {
+  a: {
+    workshop: ['meas-len-add-sub:2:5', 'meas-area-count:3:2', 'meas-area-equal:3:2'],
+    valley: ['geo-midpoint:3:2'],
+    cave: ['wp-times-then-add:1:2'],
+    garden: ['add-sub-number-line:3:2'],
+    market: ['clock-read-hour-half:1:2'],
+    numberfort: ['add-4digit:1:2', 'num-sequence-1000:3:2'],
+  },
+  b: {
+    workshop: ['meas-area-equal:2:2', 'meas-area-rect:3:2', 'meas-perimeter-rect:1:2'],
+    valley: ['geo-midpoint:3:5'],
+    cave: ['choose-all-correct:1:1', 'choose-all-correct:1:2'],
+    garden: ['add-sub-bar-model-wp:1:2'],
+    market: ['times-order-digital:2:2', 'clock-read-5min:2:2'],
+    numberfort: ['sub-4digit:1:2'],
+  },
+  c: {
+    workshop: ['meas-len-order:1:9', 'meas-ruler-read:2:2', 'meas-area-count:3:2'],
+    valley: ['geo-midpoint:3:5'],
+    cave: ['choose-all-correct:1:3', 'choose-all-correct:1:16', 'choose-all-correct:2:2'],
+    garden: ['pattern-add:2:2', 'add-sub-number-line:3:2', 'add-sub-bar-model-wp:1:2'],
+    market: ['time-set-clock:1:2'],
+    numberfort: ['num-sequence-1000:3:2'],
+  },
+  d: {
+    workshop: ['meas-len-add-sub:2:5'],
+    valley: ['geo-midpoint:3:2'],
+    cave: ['choose-all-correct:1:1'],
+    garden: ['add-sub-number-line:3:2'],
+    market: ['times-order-digital:2:2'],
+    numberfort: ['sub-4digit:1:2', 'sub-5digit:1:2'],
+  },
 };
 
 // The panel measure, with where the answer buttons stand (they must not jump
@@ -142,6 +171,8 @@ const measureSource = `(level) => {
         const hit = document.elementFromPoint(x, y);
         if (!hit || el.contains(hit) || hit.contains(el)) continue;
         if (hit.closest('.ws-side__hit')) continue; // the clear strip a finger may tap
+        const over = getComputedStyle(hit); // an empty part without a colour paints nothing
+        if (!hit.hasChildNodes() && over.backgroundColor === 'rgba(0, 0, 0, 0)' && over.backgroundImage === 'none') continue;
         hidden++; by = say(hit);
       }
       if (hidden) { const key = say(el) + ' under ' + by; coveredLines[key] = Math.max(coveredLines[key] || 0, Math.round((100 * hidden) / asked)); }
@@ -191,12 +222,15 @@ async function boot(page: Page, lang: string): Promise<void> {
   await page.addStyleTag({ content: 'canvas { display: none !important; }' });
 }
 
-async function enter(page: Page, level: string): Promise<void> {
+async function enter(page: Page, level: Level): Promise<void> {
   expect(await page.evaluate((r) => window.__game?.enterLevel(r), level)).toBe('entered');
   await expect(page.locator(`.${level}-panel`)).toBeVisible();
-  await page.addStyleTag({
-    content: `.${level}-panel, .${level}-panel * { letter-spacing: 0.012em !important; }`,
-  });
+  // Linux and Android draw these letters 2-4 % wider than a Mac does. A Mac takes the
+  // same room here; anywhere else the letters are that wide already.
+  if (process.platform === 'darwin')
+    await page.addStyleTag({
+      content: `.${level}-panel, .${level}-panel * { letter-spacing: 0.012em !important; }`,
+    });
   await page.waitForTimeout(150);
 }
 
@@ -205,7 +239,7 @@ async function leave(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.__game?.levelRunning())).toBe(false);
 }
 
-function faultsOf(band: Band, level: string, size: string, records: Record_[]): string[] {
+function faultsOf(band: Band, level: Level, size: string, records: Record_[]): string[] {
   const faults: { weight: number; text: string }[] = [];
   const asking = new Map<string, number>();
   for (const r of records) {
@@ -247,39 +281,31 @@ async function runBand(
   page: Page,
   lang: string,
   band: Band,
-  levels: readonly string[],
+  levels: readonly Level[],
 ): Promise<void> {
   await boot(page, lang);
   const faults: string[] = [];
   let states = 0;
   for (const level of levels) {
     await enter(page, level);
+    const asked = TIGHTEST[band][level].map((named) => {
+      const [skill = '', tier, seed] = named.split(':');
+      return { skills: [skill], tiers: [Number(tier)], seeds: [Number(seed)] };
+    });
+    const sweeps = EVERY_FORM ? [{ tiers: [1, 2, 3], seeds: [2] }, ...asked] : asked;
     for (const [width, height] of BANDS[band]) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(100);
-      const records = (await page.evaluate(sweepSkillLevelInPage, {
-        level,
-        tiers: [1, 2, 3],
-        seeds: [2],
-        measureSource,
-      })) as unknown as Record_[];
-      states += records.length;
-      const found = faultsOf(band, level, `${width}x${height}`, records);
-      console.log(
-        `${lang} ${band} ${level} ${width}x${height}: ${records.length} states, ${found.length} faults`,
-      );
-      faults.push(...found);
-      for (const extra of EXTRA[level] ?? []) {
-        if (extra.band !== band) continue;
-        const more = (await page.evaluate(sweepSkillLevelInPage, {
+      for (const questions of sweeps) {
+        const records = (await page.evaluate(sweepSkillLevelInPage, {
           level,
-          skills: [extra.skill],
-          tiers: [extra.tier],
-          seeds: [extra.seed],
+          ...questions,
           measureSource,
         })) as unknown as Record_[];
-        states += more.length;
-        faults.push(...faultsOf(band, level, `${width}x${height}`, more));
+        // A question that is never shown would pass without being looked at.
+        expect(records.length, `${level} ${JSON.stringify(questions)}`).toBeGreaterThan(3);
+        states += records.length;
+        faults.push(...faultsOf(band, level, `${width}x${height}`, records));
       }
     }
     await leave(page);
@@ -297,13 +323,16 @@ async function runBand(
   ).toEqual([]);
 }
 
-// Every form at every size of a range is more than one test's time with
-// the covered-words measure; one test a level.
 for (const lang of ['vi', 'en'])
   for (const band of Object.keys(BANDS) as Band[])
-    for (const level of LEVELS)
-      test(`level cards fit the small window range ${band} ${level} (${lang})`, async ({
-        page,
-      }) => {
-        await runBand(page, lang, band, [level]);
+    if (EVERY_FORM)
+      for (const level of LEVELS)
+        test(`every question form fits the small window range ${band} in ${level} (${lang})`, async ({
+          page,
+        }) => {
+          await runBand(page, lang, band, [level]);
+        });
+    else
+      test(`level cards fit the small window range ${band} (${lang})`, async ({ page }) => {
+        await runBand(page, lang, band, LEVELS);
       });
