@@ -290,15 +290,12 @@ async function runBand(
 }
 
 for (const lang of ['vi', 'en'])
+  // Every form at every size of a range is more than one test's time with
+  // the covered-words measure; one test a level.
   for (const band of Object.keys(BANDS) as Band[])
-    if (band === 'c') {
-      // Seven sizes of every form is more than one test's time; one test a level.
-      for (const level of LEVELS)
-        test(`level cards fit the small window range c ${level} (${lang})`, async ({ page }) => {
-          await runBand(page, lang, band, [level]);
-        });
-    } else {
-      test(`level cards fit the small window range ${band} (${lang})`, async ({ page }) => {
-        await runBand(page, lang, band, LEVELS);
+    for (const level of LEVELS)
+      test(`level cards fit the small window range ${band} ${level} (${lang})`, async ({
+        page,
+      }) => {
+        await runBand(page, lang, band, [level]);
       });
-    }
