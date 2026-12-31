@@ -1,6 +1,6 @@
 // The shared dialog stands in the middle of the window, so whatever opened in it (the remark after
 // a wrong tap, a hint) lifted the answers by half its own height, just as the next tap came down:
-// 14-127 px in a practice question, 45-112 px in one of the tables, whose hint opens at once.
+// 6-46 px in a practice question, 45-112 px in one of the tables, whose hint opens at once.
 // From the first touch on, the box of a question keeps its top edge and grows downwards; it rises
 // only by what the window has no room for below. Until then it may still take its final size.
 

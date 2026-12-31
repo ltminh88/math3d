@@ -1,6 +1,6 @@
 // The box of a question stands in the middle of the window. A wrong answer opens a remark in it (a
 // question of the tables opens its hint too), and the box grew both ways: every answer went up by
-// 14 to 112 px while the finger was already on its way to the next one. Here questions of every
+// 6 to 112 px while the finger was already on its way to the next one. Here questions of every
 // kind are answered wrong with real taps, in windows of every shape: no answer may move, and the
 // whole remark has to be in sight. The next question and every other dialog stand in the middle.
 import { type Locator, type Page, test } from '@playwright/test';
