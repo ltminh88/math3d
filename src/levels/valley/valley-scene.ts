@@ -26,6 +26,7 @@ import './valley-responsive.css';
 import './valley-phone-landscape.css';
 import './valley-phone-landscape-low.css';
 import './valley-low-landscape.css';
+import './valley-small-windows.css';
 
 const TEST_BUILD = import.meta.env.MODE === 'test';
 
