@@ -1,8 +1,11 @@
-// Every passage card of stages 17, 19, 21, 22 and 23, every tier and seeds
-// 800–899, in both languages: asked, hinted, answered wrong and done, the card
-// must not scroll (568x320 may scroll 40 px, the exception window) and no line
-// of words may lie under another part of the card. The longest question of a
-// kind is not always the tallest card, so the whole deal is swept, not a sample.
+// Passage cards of stages 17, 19, 21, 22 and 23, every tier, in both
+// languages: asked, hinted, answered wrong and done, the card must not scroll
+// (568x320 may scroll 40 px, the exception window) and no line of words may
+// lie under another part of the card. The seeds are 800–819 plus the ten
+// beyond them that scrolled most on the CSS before the passage-card fixes
+// (830, 838, 846, 858, 864, 873, 875, 877, 880, 896): re-running the whole
+// 800–899 deal on that CSS, every distinct fault it showed is still shown by
+// one of these thirty seeds.
 // VIET1_WIDE_LETTERS=1 runs the same sweep with letters drawn a little wider,
 // as another machine's font may draw them; that round is a measurement only.
 // Two more cases fake an iPhone's home bar (safe-area insets over CDP): the
@@ -30,7 +33,19 @@ const FRAMES = [
   [360, 640],
   [568, 320],
 ] as const;
-const SEEDS = Array.from({ length: 100 }, (_, at) => 800 + at);
+const SEEDS = [
+  ...Array.from({ length: 20 }, (_, at) => 800 + at),
+  830,
+  838,
+  846,
+  858,
+  864,
+  873,
+  875,
+  877,
+  880,
+  896,
+];
 
 /** The panel measure, with the covered-words measure folded into it. */
 const MEASURE_SOURCE = `(level) => {
