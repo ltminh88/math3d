@@ -1,5 +1,41 @@
 # Project changelog
 
+## 2026-12-31 — Grade-1 Vietnamese is complete: sentences, stories and reading
+
+- Blocks 4 to 6 are open on the younger child's page: sentences (stages 13 to 16), stories and texts
+  (17 to 20) and reading (21 to 24). The first stage of each block is open from the start, one star
+  opens the next. Stage 24 reviews the whole year.
+- Eighteen new kinds of questions. A child reads a sentence, a story of two sentences or a text of
+  three or four, and chooses the picture, the answer, the idea or the ending; puts what happens in
+  order; joins two halves of a sentence, or a person and a place of work; finds a syllable by its
+  rhyme; chooses the missing word, the good deed or the name written right; says right or wrong.
+- Every sentence is our own, uses only syllables taught by its stage and has one right answer. A
+  second reader went through all of them.
+- The daily practice deals the new kinds too, once their stage has been tried.
+- A new browser check looks for words covered by anything else on the card, in every state of a
+  question.
+
+## 2026-12-30 — Grade-1 Vietnamese opens: sounds and rhymes
+
+- The younger child's page has a third button, Vietnamese, beside English and maths. Twelve stages
+  are open: 1 to 4 sounds and tones, 5 to 8 rhymes, 9 to 12 hard rhymes and the first short
+  sentences.
+- A stage deals eight questions: match pictures and words, put a syllable together from its first
+  sound, rhyme and tone, split one, find or mend a sound, put words in order, choose the missing
+  word, right or wrong, and listening questions when the device has a Vietnamese voice.
+- Only syllables learned by that stage appear, in the wrong answers too, and never two that sound the
+  same somewhere in the country. A rhyme that stands alone on a card passes the same word check as a
+  whole syllable. A picture a child cannot name alone stands only beside its word.
+- The daily practice deals Vietnamese once a stage has been tried: at most five of the fifteen
+  questions, maths at most seven, English the rest.
+- The progress box in Settings counts maths and Vietnamese under one another. Save codes are now
+  version 12; older codes still work.
+
+## 2026-12-30 — The browser tests share their machines evenly
+
+- The 20 test jobs on GitHub are cut by measured times: a full run takes about 80 minutes instead of
+  104, the longest job 53 instead of 88.
+
 ## 2026-12-30 — English mode writes numbers and division the English way
 
 - Grade-3 questions about reading and writing numbers use English number words, up to 100,000.

@@ -89,10 +89,18 @@ for each child, no hints, no coins. On main since 2026-12-29.
 
 ## Vietnamese for the grade-1 child
 
-Approved by the author on 2026-12-29: 24 stages behind a third tab, opened block by block. The level
-and stages 1–4 (sounds and tones) are on main and still closed (#490); stages 5–16 are being written
-on their branches; nothing of it can be played yet. The daily practice will deal at most seven maths
-and five Vietnamese questions out of fifteen, the rest English.
+Plan: `plans/261229-1400-vietnamese-grade1/`, approved by the author on 2026-12-29: 24 stages behind
+a third tab, opened block by block. All of them are open on main: stages 1–12 since 2026-12-30
+(#490, #492–#495, #497, #499), stages 13–24 since 2026-12-31 (#502). The daily practice deals at most
+seven maths and five Vietnamese questions out of fifteen, the rest English. Open: a look on the real
+iPad (does a Vietnamese voice speak in the installed app?), and a practice test for the end of
+term 1, approved by the author on 2026-12-31 and now being built
+(`plans/261230-2230-vietnamese-practice-test-term-1/`).
+
+## Vietnamese for the grade-3 child
+
+Chosen by the author on 2026-12-31 as the next big piece. Its plan is being written; nothing is built
+before the author approves it.
 
 ## Toán 3 KNTT: đủ dạng bài (math)
 
