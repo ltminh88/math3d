@@ -1,0 +1,89 @@
+/* The window ranges where the grade-1 maths card still had to scroll: a phone upright under
+   the browser's bars, a tablet window beside another app, a low computer window. The room
+   comes from the gaps, the card's own padding, the picture's floor and the empty strip under
+   the answers: the letters of the question and the hint, and the answers a finger presses,
+   keep their size. Vietnamese has sheets of its own for its card, so these rules leave its
+   panel alone. */
+
+/* Upright, 345-480 wide and 600-740 high. Two common phones in this range already fit and
+   must not move, so the ranges step around 390x664 and 375x667. */
+@media (min-width: 345px) and (max-width: 480px) and (min-height: 600px) and (max-height: 663px),
+  (min-width: 345px) and (max-width: 374px) and (min-height: 664px) and (max-height: 690px),
+  (min-width: 375px) and (max-width: 375px) and (min-height: 664px) and (max-height: 666px),
+  (min-width: 375px) and (max-width: 375px) and (min-height: 668px) and (max-height: 690px),
+  (min-width: 376px) and (max-width: 389px) and (min-height: 664px) and (max-height: 690px),
+  (min-width: 390px) and (max-width: 390px) and (min-height: 665px) and (max-height: 690px),
+  (min-width: 391px) and (max-width: 480px) and (min-height: 664px) and (max-height: 690px),
+  (min-width: 345px) and (max-width: 480px) and (min-height: 691px) and (max-height: 740px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & > .numberfort-scene:has(> svg) {
+      min-height: 88px;
+    }
+    & > .numberfort-hint {
+      padding-block: 4px;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 8px;
+    }
+  }
+}
+
+/* Just above the small-phone step (620 high) the card loses the stage's name and the keys
+   go to a finger's 44 px, as they already do below it, and the picture's floor gives more. */
+@media (min-width: 345px) and (max-width: 480px) and (min-height: 600px) and (max-height: 663px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    --g1-answer: 56px;
+    --g1-key: 44px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & > .numberfort-scene:has(> svg) {
+      min-height: 72px;
+    }
+  }
+}
+
+/* Sideways, 701-999 wide and 560-690 high, and the wider 1000-1024 at 560-569 and 641-655:
+   the strip kept empty under the answers for the hint and the way on gives back part of its
+   height, still enough that the answers keep their place when a hint comes. */
+@media (min-width: 701px) and (max-width: 999px) and (min-height: 560px) and (max-height: 690px),
+  (min-width: 1000px) and (max-width: 1024px) and (min-height: 560px) and (max-height: 569px),
+  (min-width: 1000px) and (max-width: 1024px) and (min-height: 641px) and (max-height: 655px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    row-gap: 2px;
+    column-gap: 16px;
+    padding-block: 6px;
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content minmax(64px, auto);
+
+    & > .numberfort-hint {
+      padding-block: 6px;
+    }
+    & .kit-step-card__steps {
+      gap: 8px;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 8px;
+    }
+  }
+}
+
+/* The lowest of those sideways windows: a clock to set is the tallest card there, so the
+   strip under the answers and the card's padding give a little more. */
+@media (min-width: 701px) and (max-width: 999px) and (min-height: 560px) and (max-height: 579px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    --g1-face: 328px;
+    padding-block: 4px;
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content minmax(56px, auto);
+
+    & > .numberfort-hint {
+      padding-block: 2px;
+    }
+    & .kit-step-card__steps {
+      gap: 4px;
+    }
+  }
+}
