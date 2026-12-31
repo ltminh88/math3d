@@ -5,7 +5,6 @@
 // run's exit shows this page again with fresh stars. A child who never sees the village has
 // maths here too, on a second tab.
 
-import { grade1StageReady } from '../../grade1/grade1-readiness';
 import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
@@ -16,8 +15,6 @@ import { restDoubleTaps } from '../kit/next-step-rests';
 import { mathAllowed } from '../learner-landing';
 import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
-import { startGrade1TermTest } from '../term-test-grade1';
-import { tt } from '../term-test-strings';
 import './english-home.css';
 import './english-home-landscape.css';
 import './english-home-clear-of-the-top-bar.css';
@@ -26,6 +23,7 @@ import { renderEnglishHomeBlock } from './english-home-stage-block';
 import { th } from './english-home-strings';
 import { type HomeSubjectPage, homeSubjectPage } from './home-subject-pages';
 import { type HomeSubject, renderHomeSubjectTabs, twoSubjects } from './home-subject-tabs';
+import { renderTermTestEntry, wireTermTestEntry } from './term-test-entry';
 
 let home: HTMLElement | undefined;
 let unsubscribe: (() => void) | undefined;
@@ -74,9 +72,7 @@ function renderHome(section: HTMLElement): void {
       }),
     ),
   );
-  const termTest = section.querySelector('.english-home-term-test') as HTMLElement;
-  termTest.hidden = open !== 'maths' || !grade1StageReady(25);
-  termTest.innerHTML = `<span class="term-test-entry__title">${tt('title')}</span><span class="term-test-entry__rules">${tt('rulesLine')}</span>`;
+  renderTermTestEntry(section.querySelector('.english-home-term-test') as HTMLElement, open);
 }
 
 /** Brings the current block into view after the home opens (no smooth scroll). */
@@ -113,11 +109,11 @@ function ensureHome(): HTMLElement {
     'click',
     leaveEnglishMode,
   );
-  (section.querySelector('.english-home-term-test') as HTMLElement).addEventListener('click', () =>
-    startGrade1TermTest(
-      (stage) => void enterStage(homeSubjectPage('maths'), stage),
-      showEnglishHome,
-    ),
+  wireTermTestEntry(
+    section.querySelector('.english-home-term-test') as HTMLElement,
+    () => subject,
+    (open, stage) => void enterStage(homeSubjectPage(open), stage),
+    showEnglishHome,
   );
   // The button that ends a run gives way to the stages: an eager finger must not open one.
   restDoubleTaps(section);
