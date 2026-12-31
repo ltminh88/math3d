@@ -38,9 +38,9 @@ export const STORY_SLIP_EN: Record<keyof typeof STORY_SLIP_VI, string> = {
   slipTellTheStory: 'Read the story again: does that calculation tell the same story?',
   slipTimesIsNotMore: '“{n} times as many” is not the same as {n} more. Read it again.',
   slipBoxesPlusThings:
-    'You added the number of boxes to the things inside. Those are different: do not add them.',
+    'You added boxes to the things inside them. We cannot add two different kinds of things.',
   slipBagsPlusThings:
-    'You added the number of bags to the things inside. Those are different: do not add them.',
+    'You added bags to the things inside them. We cannot add two different kinds of things.',
   slipSharingIsNotLess: 'Sharing equally is not the same as taking away. Read it again.',
   slipDividedIsNotFewer: '“Divided by {n}” is not the same as {n} fewer. Read it again.',
   slipTimesSmaller: '“{b} times smaller” is not the same as {b} less. Read it again.',
@@ -56,7 +56,7 @@ export const STORY_SLIP_EN: Record<keyof typeof STORY_SLIP_VI, string> = {
   slipGivenAwayIsLess: 'Giving away leaves less. That calculation makes it more.',
   slipSharedIsLess: 'Sharing gives each part less. That calculation makes it more.',
   slipPartIsSmaller: 'The missing part is smaller than the total. Adding makes a bigger number.',
-  slipTotalIsBigger: 'The total is more than each part. Taking away makes a smaller number.',
+  slipTotalIsBigger: 'The total is bigger than each part. Taking away makes a smaller number.',
   slipDividendCheck: 'Divide your number by {b}: do you get {a}?',
   slipShouldShrink:
     'Taking away or making it smaller gives a smaller number. Yours is bigger than {a}.',

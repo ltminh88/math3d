@@ -5,7 +5,8 @@ export const NUMBER_SLIP_VI = {
   slipNotEqual: 'Dấu = chỉ dùng khi hai số bằng nhau. Bạn so lại từng chữ số nhé.',
   slipSignOpens: 'Dấu < và > luôn mở về phía số lớn hơn. Số nào lớn hơn nhỉ?',
   slipEachTeam: 'Bạn tính riêng mỗi tổ có tất cả bao nhiêu trước, rồi mới so nhé.',
-  slipTimesFirstSide: 'Bên không có ngoặc thì nhân, chia làm trước nhé. Bạn tính lại từng bên xem.',
+  slipTimesFirstSide:
+    'Ở bên không có ngoặc, bạn làm nhân, chia trước rồi mới cộng, trừ. Tính lại từng bên nhé.',
   slipTimesFirst: 'Có cả nhân, chia lẫn cộng, trừ thì làm nhân, chia trước nhé.',
   slipReadEachDigit:
     'Gần giống rồi, nhưng có chỗ chưa khớp. Bạn đọc lại từng chữ số, từ trái sang phải nhé.',
@@ -18,8 +19,9 @@ export const NUMBER_SLIP_VI = {
   slipNoteRead: 'Không phải tờ đó. Bạn đọc số in trên tờ tiền từ trái sang phải nhé.',
   slipNoteExchange: 'Bạn đếm thêm từng tờ {small} đồng cho tới khi đủ {big} đồng nhé.',
   slipFracUnderLine: 'Bạn xem lại số nằm dưới dấu gạch: đó là số phần bằng nhau đấy.',
-  slipFracWords: 'Chữ “một phần mấy” cho biết số nằm dưới dấu gạch. Bạn đọc lại nhé.',
-  slipFracCountPicked: 'Bạn đếm xem hình mình chọn được chia thành mấy phần nhé.',
+  slipFracWords: 'Chữ đứng sau chữ “phần” cho biết số nằm dưới dấu gạch. Bạn đọc lại nhé.',
+  slipFracCountPicked:
+    'Bạn đếm xem hình mình chọn được chia thành mấy phần bằng nhau, rồi so với đề nhé.',
   slipFracCountShaded: 'Bạn đếm lại xem hình được chia thành mấy phần bằng nhau nhé.',
   slipFracSwapped: 'Bạn đổi chỗ hai số rồi. Số phần chia ra phải nằm dưới dấu gạch nhé.',
   slipFracTwoParts: 'Hình đó tô màu hai phần rồi. Đề chỉ hỏi một phần thôi nhé.',
@@ -31,14 +33,13 @@ export const NUMBER_SLIP_VI = {
 export const NUMBER_SLIP_EN: Record<keyof typeof NUMBER_SLIP_VI, string> = {
   slipUnitsFirst: 'The units are different. Change both to the same unit, then compare.',
   slipNotEqual: 'Use = only when both numbers are the same. Compare the digits again.',
-  slipSignOpens: '< and > always open towards the bigger number. Which number is bigger?',
+  slipSignOpens: 'The open side of < or > faces the bigger number. Which number is bigger?',
   slipEachTeam: 'Work out how many each team has in all first, then compare.',
   slipTimesFirstSide: 'On the side with no brackets, do × and ÷ first. Work out each side again.',
   slipTimesFirst: 'With × or ÷ and + or − together, do × and ÷ first.',
   slipReadEachDigit:
     'Close, but not every digit matches. Read again, digit by digit from the left.',
-  slipDigitsSwapped:
-    'All the digits are there, but two have changed places. Read from left to right.',
+  slipDigitsSwapped: 'The digits are right, but two have changed places. Read from left to right.',
   slipZeroLeftOut: 'You left out a zero. How many digits does this number have?',
   slipExpandAddUp: 'Add those numbers up: do you get {n}?',
   slipRiddleCheck: 'Check your number digit by digit: is each one in the place the riddle says?',
@@ -49,7 +50,8 @@ export const NUMBER_SLIP_EN: Record<keyof typeof NUMBER_SLIP_VI, string> = {
   slipFracUnderLine:
     'Look at the number under the line again: it says how many equal parts there are.',
   slipFracWords: 'The words tell you the number under the line. Read them again.',
-  slipFracCountPicked: 'Count how many parts the picture you chose is split into.',
+  slipFracCountPicked:
+    'Count the equal parts in the picture you chose, then read the fraction again.',
   slipFracCountShaded: 'Count again: how many equal parts is the shape split into?',
   slipFracSwapped:
     'The two numbers have changed places. The number of equal parts goes under the line.',
