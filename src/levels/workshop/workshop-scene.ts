@@ -28,7 +28,6 @@ import './workshop-tile-picture-upright.css';
 import './workshop-phone-landscape.css';
 import './workshop-low-upright.css';
 import './workshop-small-windows.css';
-import './workshop-low-windows.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

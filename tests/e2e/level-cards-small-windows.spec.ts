@@ -91,21 +91,22 @@ const EXTRA: Record<string, { band: Band; skill: string; tier: number; seed: num
 const measureSource = `(level) => {
   const measure = (${measurePanelInPage.toString()})(level);
   const panel = document.querySelector('.' + level + '-panel');
-  if (!panel) return { ...measure, buttons: 0, tile: 0, pastEdge: 0 };
+  if (!panel) return { ...measure, answers: 0, buttons: 0, tile: 0, pastEdge: 0 };
   const p = panel.getBoundingClientRect();
   const shown = (el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0 ? r : null;
   };
-  let buttons = 0;
-  for (const b of panel.querySelectorAll(
-    '.kit-step button, .workshop-board button, [class*="-scene"] button',
-  )) {
-    const r = shown(b);
-    if (!r) continue;
-    buttons =
-      (buttons * 31 + Math.round(r.left) * 4096 + Math.round(r.top)) % 1000000007;
-  }
+  const places = (selector) => {
+    let sum = 0;
+    for (const b of panel.querySelectorAll(selector)) {
+      const r = shown(b);
+      if (r) sum = (sum * 31 + Math.round(r.left) * 4096 + Math.round(r.top)) % 1000000007;
+    }
+    return sum;
+  };
+  const answers = places('.kit-step button');
+  const buttons = places('.kit-step button, .workshop-board button, [class*="-scene"] button');
   let tile = 0;
   for (const cell of panel.querySelectorAll('.ws-cell')) {
     const r = shown(cell);
@@ -125,6 +126,8 @@ const measureSource = `(level) => {
     const el = node.parentElement;
     if (el.closest('svg, .kit-clock-setter')) continue;
     const st = getComputedStyle(el);
+    // A part that lets taps through is never what a point on it finds.
+    if (st.pointerEvents === 'none') continue;
     if (st.visibility === 'hidden' || Number(st.opacity) < 0.05 || (st.position === 'absolute' && el.getBoundingClientRect().width <= 2)) continue;
     const range = document.createRange(); range.selectNodeContents(node);
     let c = null;
@@ -138,13 +141,14 @@ const measureSource = `(level) => {
         asked++;
         const hit = document.elementFromPoint(x, y);
         if (!hit || el.contains(hit) || hit.contains(el)) continue;
+        if (hit.closest('.ws-side__hit')) continue; // the clear strip a finger may tap
         hidden++; by = say(hit);
       }
       if (hidden) { const key = say(el) + ' under ' + by; coveredLines[key] = Math.max(coveredLines[key] || 0, Math.round((100 * hidden) / asked)); }
     }
   }
   const linesCovered = Object.entries(coveredLines).map(([k, v]) => k + ' ' + v + '%').join('; ');
-  return { ...measure, buttons, tile: Math.round(tile * 10) / 10, pastEdge: Math.round(pastEdge), linesCovered };
+  return { ...measure, answers, buttons, tile: Math.round(tile * 10) / 10, pastEdge: Math.round(pastEdge), linesCovered };
 }`;
 
 interface Record_ {
@@ -162,6 +166,7 @@ interface Record_ {
   sample: string;
   overlaps: number;
   escapedPictureParts: number;
+  answers: number;
   buttons: number;
   tile: number;
   pastEdge: number;
@@ -224,11 +229,14 @@ function faultsOf(band: Band, level: string, size: string, records: Record_[]): 
       add(40, `letters down to ${r.minText}px`);
     if (r.hintInSight === false) add(45, 'hint button out of sight');
     if (r.nextInSight === false) add(45, 'next button out of sight');
+    // In the low computer window the workshop's own drawing board gives way to the
+    // hint under it, as it does on every tablet; the answers beside it stand still.
+    const place = band === 'd' ? r.answers : r.buttons;
     const step = /step(\d+)$/.exec(r.state)?.[1];
-    if (step && r.state.startsWith('asking')) asking.set(`${r.label} step${step}`, r.buttons);
+    if (step && r.state.startsWith('asking')) asking.set(`${r.label} step${step}`, place);
     if (step && r.state.startsWith('hint')) {
       const before = asking.get(`${r.label} step${step}`);
-      if (band !== 'c' && before !== undefined && before !== r.buttons)
+      if (band !== 'c' && before !== undefined && before !== place)
         add(30, 'buttons jump when the hint opens');
     }
   }
@@ -289,9 +297,9 @@ async function runBand(
   ).toEqual([]);
 }
 
+// Every form at every size of a range is more than one test's time with
+// the covered-words measure; one test a level.
 for (const lang of ['vi', 'en'])
-  // Every form at every size of a range is more than one test's time with
-  // the covered-words measure; one test a level.
   for (const band of Object.keys(BANDS) as Band[])
     for (const level of LEVELS)
       test(`level cards fit the small window range ${band} ${level} (${lang})`, async ({

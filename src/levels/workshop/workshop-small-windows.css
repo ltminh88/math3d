@@ -140,3 +140,29 @@
     }
   }
 }
+
+/* 360-375 x 590-650, a low upright phone. After a wrong typed answer the
+   question line stood under the number display, and with two hints open the
+   area round and the three measures to put in order scrolled. The keys stand
+   clear of the question; the three measures stand side by side like the places
+   they go to; while a hint is open the "well done" of the step before gives its
+   line back, and the hint and its button stand closer. No room is held empty:
+   on every upright phone the answers move when a hint opens. */
+@media (min-width: 360px) and (max-width: 375px) and (min-height: 590px) and (max-height: 650px) {
+  .level-layer .workshop-panel .kit-pad {
+    margin-top: 4px;
+  }
+  .level-layer .workshop-panel .kit-order__bank {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .level-layer .workshop-panel:has(> .workshop-hint:not([hidden])) > .feedback.success {
+    display: none;
+  }
+  .level-layer .workshop-panel .workshop-hint {
+    line-height: 1.2;
+  }
+  .level-layer .workshop-panel .workshop-actions {
+    margin-top: 0;
+  }
+}
