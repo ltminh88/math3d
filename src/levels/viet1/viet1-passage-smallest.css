@@ -106,3 +106,22 @@
     padding: 2px 6px;
   }
 }
+
+/* Ordering a passage's events on a low sideways window: the cards stand in
+   the button letters of a sideways phone (18 px), not the passage's own, and
+   the card takes the window's height but for 6 px above and below. A card
+   of three lines ("ngựa uống nước") and a passage of five left the hint
+   line 15 px under the card's edge at 640x360. */
+@media (max-height: 430px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-events"]
+    ) {
+    height: calc(100% - 12px);
+    bottom: 6px;
+
+    & .kit-order__tile {
+      font-size: 18px;
+    }
+  }
+}
