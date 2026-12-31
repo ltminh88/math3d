@@ -43,6 +43,12 @@
   }
 }
 
+/* A long word ("chuông", "giường") never leaves its card to order: beside a picture three
+   equal cards were narrower than it in a tablet window next to another app. */
+#dialog-content#dialog-content:has(> .daily-steps--viet1) .kit-order__bank .kit-order__tile {
+  min-width: min-content;
+}
+
 /* Four cards to order stand in one row on the lowest phone held sideways:
    wrapped, the fourth card drops to a row of its own and the box scrolls. */
 @media (max-height: 359px) and (min-aspect-ratio: 1 / 1) {
@@ -72,7 +78,7 @@
 
 /* The narrowest upright phone: three matching sentences wrap to three lines
    each, so the board's gaps and padding step back or the box scrolls. */
-@media (max-width: 360px) {
+@media (max-width: 359px) {
   #dialog-content#dialog-content:has(> .daily-steps--viet1) {
     & [data-sentence] .kit-match,
     & [data-sentence] .kit-match__columns,
@@ -85,16 +91,21 @@
     & [data-sentence] .kit-match__left {
       padding-inline: 10px 22px;
     }
-    /* A pair of pictures stays on one line: wrapped, it stretches every
-       row of the board with it. */
+    /* A pair of pictures stays on one line, clear of the number it gets when
+       tied: wrapped, it stretches every row of the board with it. */
     & [data-sentence] .kit-match__right {
-      padding-inline: 6px;
+      padding-inline: 6px 22px;
       white-space: nowrap;
     }
     /* Rows sized by the questions as they stand, not by a picture squeezed
        to one glyph a line: 1fr rows made every button 104 px tall. */
     & [data-sentence] .kit-match__column {
       grid-auto-rows: auto;
+    }
+    /* With a title on two lines (the practice test) and a command on four (English) the
+       picture over the cards to order gives way further. */
+    &:has(.kit-order__bank) {
+      --picture-least: 64px;
     }
   }
 }

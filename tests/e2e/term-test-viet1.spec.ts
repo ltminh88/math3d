@@ -3,7 +3,8 @@
 // scores nothing for that question, the result names the missed area and
 // its review button opens the stepped-back stage. The wallet never moves.
 // The question box is also measured at the plan's window sizes, both
-// languages, asked / wrong / done, and once more with wider letters.
+// languages, asked / wrong / done; VIET1_WIDE_LETTERS=1 measures it once more
+// with wider letters, the way another machine may draw them.
 import { type Page, test } from '@playwright/test';
 import type { LessonPlannedStep } from '../../src/ui/lesson-test-hook';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
@@ -64,6 +65,7 @@ const SIZES = [
   [320, 568],
   [412, 839],
   [748, 670],
+  [704, 702],
   [782, 796],
   [795, 760],
   [795, 810],
@@ -76,7 +78,20 @@ const SIZES = [
   [1024, 694],
 ] as const;
 
-async function openVietHome(page: Page, language: 'vi' | 'en'): Promise<void> {
+/** The same practice test each time a test runs: the ids the page makes come from a counter,
+ * and every test counts from a place of its own. */
+async function pinIds(page: Page, from: number): Promise<void> {
+  await page.addInitScript((start) => {
+    let next = start;
+    Object.defineProperty(Crypto.prototype, 'randomUUID', {
+      value: () => `00000000-0000-4000-8000-${String(++next).padStart(12, '0')}`,
+      configurable: true,
+    });
+  }, from);
+}
+
+async function openVietHome(page: Page, language: 'vi' | 'en', from: number): Promise<void> {
+  await pinIds(page, from);
   await page.addInitScript((lang) => {
     Object.assign(globalThis, { __VIET1_READY__: true });
     localStorage.setItem('math3d.settings', JSON.stringify({ lang }));
@@ -135,7 +150,7 @@ test('the younger child takes the Vietnamese term test under the Vietnamese bloc
     'desktop and tablet portrait carry this walk',
   );
   const press: Press = presser(info);
-  await openVietHome(page, 'vi');
+  await openVietHome(page, 'vi', 0);
   const entry = page.locator('.english-home-term-test');
   await expect(entry).toContainText('Thi thử cuối học kì 1');
   await expect(entry).toContainText('10 câu · đúng ngay lần đầu được 1 điểm · không gợi ý');
@@ -349,15 +364,18 @@ function measureTest(page: Page, width: number, height: number, areas: readonly 
   );
 }
 
+const LETTERS = process.env.VIET1_WIDE_LETTERS === '1' ? [false, true] : [false];
+const PAGES = 4;
+
+// Every size takes a practice test of its own, dealt by the button for another test.
 for (const language of ['vi', 'en'] as const)
-  for (const [width, height] of SIZES)
-    for (const wide of [false, true])
-      test(`vietnamese term test fits ${language} ${width}x${height}${wide ? ' wide letters' : ''}`, async ({
+  for (let part = 0; part < PAGES; part++)
+    for (const wide of LETTERS)
+      test(`vietnamese term test fits ${language}, sizes ${part + 1} of ${PAGES}${wide ? ', wide letters' : ''}`, async ({
         page,
       }, info) => {
         test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
-        await page.setViewportSize({ width, height });
-        await openVietHome(page, language);
+        await openVietHome(page, language, (part + 1) * 1000 + (language === 'en' ? 500 : 0));
         if (wide)
           await page.addStyleTag({
             content:
@@ -366,9 +384,59 @@ for (const language of ['vi', 'en'] as const)
         const entry = page.locator('.english-home-term-test');
         await entry.scrollIntoViewIfNeeded();
         await entry.click();
-        await waitDialogSettled(page);
-        await page.waitForFunction(() => '__lesson' in window);
-        const faults = await measureTest(page, width, height, AREAS[language]);
-        expect(faults, `${language} ${width}x${height}${wide ? ' wide' : ''}`).toEqual([]);
-        await expect(page.locator('.term-test-area')).toHaveCount(10);
+        const faults: string[] = [];
+        for (const [at, [width, height]] of SIZES.filter((_, n) => n % PAGES === part).entries()) {
+          if (at > 0) await page.locator('#term-test-again').click();
+          await page.setViewportSize({ width, height });
+          await waitDialogSettled(page);
+          await page.waitForFunction(() => '__lesson' in window);
+          for (const fault of await measureTest(page, width, height, AREAS[language]))
+            faults.push(`${width}x${height} ${fault}`);
+          await expect(page.locator('.term-test-area')).toHaveCount(10);
+        }
+        expect(faults).toEqual([]);
       });
+
+// One long word to a card: three equal cards beside a picture were narrower than these words in
+// a tablet window next to another app.
+const LONG_WORDS = [
+  ['viet1-stage10', 2, 19, 'chuông'],
+  ['viet1-stage10', 2, 24, 'giường'],
+  ['viet1-stage12', 3, 474, 'ngoạm'],
+  ['viet1-stage12', 3, 875, 'ngoạm'],
+] as const;
+
+for (const language of ['vi', 'en'] as const)
+  test(`a long word stays inside its card to order (${language})`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
+    await openVietHome(page, language, 0);
+    const outside: string[] = [];
+    for (const [width, height] of [
+      [748, 670],
+      [704, 702],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      for (const [skill, tier, seed, word] of LONG_WORDS) {
+        await page.evaluate((q) => window.__game?.openPracticeItem(q.skill, q.seed, q.tier), {
+          skill,
+          seed,
+          tier,
+        });
+        await waitDialogSettled(page);
+        const cards = page.locator('#dialog-content .kit-order__bank .kit-order__tile');
+        await expect(cards.filter({ hasText: word })).toHaveCount(1);
+        const over = await cards.evaluateAll((all) =>
+          all.map((card) => {
+            const range = document.createRange();
+            range.selectNodeContents(card);
+            const letters = range.getBoundingClientRect();
+            const box = card.getBoundingClientRect();
+            return Math.max(box.left - letters.left, letters.right - box.right);
+          }),
+        );
+        if (Math.max(...over) > 0.5)
+          outside.push(`${width}x${height} ${word}: ${Math.max(...over).toFixed(1)} px`);
+      }
+    }
+    expect(outside).toEqual([]);
+  });
