@@ -14,10 +14,9 @@ grade-1 maths run planner with Vietnamese skills `viet1-stage<n>`).
   `stage-sounds.ts`, `learning-order.ts`), the word and sentence tables
   (`words-stage<n>.ts`, `sentences-stage<n>.ts`, gathered by `words.ts` and
   `sentences.ts`), one file per question form (`viet-*.ts`), the form tables
-  (`viet-kinds.ts`, `viet-kinds-9-12.ts`, `viet-kinds-13-16.ts`;
-  `viet-kinds-17-20.ts` and `viet-kinds-21-24.ts` arrive with their stages),
-  the strings (`viet-strings.ts`; `viet-strings-17-20.ts` and
-  `viet-strings-21-24.ts` arrive with their stages), and
+  (`viet-kinds.ts`, `viet-kinds-9-12.ts`, `viet-kinds-13-16.ts`,
+  `viet-kinds-17-20.ts`, `viet-kinds-21-24.ts`), the strings
+  (`viet-strings.ts`, `viet-strings-17-20.ts`, `viet-strings-21-24.ts`), and
   `viet1-readiness.ts`, which lists the stages a child may
   play (`VIET1_READY_STAGES`) apart from the stages written so far
   (`VIET1_WRITTEN_STAGES`).
@@ -30,8 +29,15 @@ grade-1 maths run planner with Vietnamese skills `viet1-stage<n>`).
   and the daily planner's cap (`DAILY_VIET1_MAX = 5` in
   `daily-planner-types.ts`).
 - `src/ui/` — the home-page cards and subject tabs, the practice-box sheets
-  `practice-dialog-viet1.css` and `practice-dialog-viet1-sentences.css`
-  (sentence cards, stages 9–12 only; stages 1–8 keep their sizes).
+  `practice-dialog-viet1.css`, `practice-dialog-viet1-sentences.css` (short
+  sentences) and `practice-dialog-viet1-texts.css` with
+  `practice-dialog-viet1-texts-phones.css` (long sentences and passages).
+
+A card says what it holds: `showWordsToRead` in `viet1-word-line.ts` marks it
+with `data-kind`, with `data-sentence` when a line to read has more than two
+syllables and with `data-text` when one is longer than 24 characters. The
+sheets choose letters and frames by these marks, so the short cards of stages
+1–12 never take a rule made for a passage.
 
 ## The 24 stages and their forms, by tier
 
@@ -102,11 +108,13 @@ one picture with another sentence, so the two wrong scenes can each share one
 picture with the right scene (`sentences-stage-9-12.test.ts`).
 
 **Later tables** follow the same shape: theme sentences and deed sentences
-of 13–16 (`theme-sentence.ts`); the files of stages 17–24 arrive with their
-stages — passages of 17 and 19 (`passage.ts`), nature sentences of 18
-(`nature-sentence.ts`), job places of 20 (`job-place.ts`), long passages of
-21–23 (`long-passage.ts`: three or four printed sentences, each part filled
-only where its questions need it).
+of 13–16 (`theme-sentence.ts`), passages of 17 and 19 (`passage.ts`), nature
+sentences of 18 (`nature-sentence.ts`), job places of 20 (`job-place.ts`) and
+long passages of 21–23 (`long-passage.ts`: three or four printed sentences,
+each part filled only where its questions need it). A passage with a picture
+names both things of its own picture and none of the others
+(`passage-scene-names.test.ts`), and the wrong statements of a stage do not
+all change the same kind of detail (`long-passage-variety.test.ts`).
 `sentences.ts` gathers every table; an empty table means the stage deals
 only the forms that need no table, or nothing.
 
@@ -165,11 +173,15 @@ the speaker reads it. Daily practice holds at most 5 Vietnamese items
 ## Which test holds which rule
 
 - `viet1-ready-stages.test.ts` — whole blocks, from stage 1, only written
-  stages open, at least the first three blocks, a full run of 8 at every
+  stages open, at least the first six blocks, a full run of 8 at every
   tier of every open stage. `viet1-readiness.test.ts` — the test-build flag.
 - `words*.test.ts`, `words-pictures.test.ts` — the word tables above.
 - `sentences-stage-9-12.test.ts`, `order-sentences.test.ts` — the sentence
   tables; `viet-sentence-forms.test.ts` — the sentence forms deal and solve.
+- `theme-sentences.test.ts`, `deed-sentences.test.ts`, `nature-sentences.test.ts`,
+  `passages.test.ts`, `long-passages.test.ts` — the tables of stages 13–23;
+  `viet-theme-forms.test.ts`, `viet-stories-17-20.test.ts`,
+  `viet-long-passage-forms.test.ts` — their forms.
 - `viet-generators.test.ts`, `viet-forms-clean.test.ts`,
   `viet-contract.test.ts`, `viet-kinds.test.ts` — every form of every stage
   deals clean questions in both languages, hints included.
@@ -186,4 +198,7 @@ the speaker reads it. Daily practice holds at most 5 Vietnamese items
   page, both languages), `viet1-practice-dialog-size.spec.ts` (the practice
   box at every frame size), `viet1-home-three-subjects.spec.ts`,
   `viet1-play-a-run.spec.ts`, `viet1-daily-and-progress.spec.ts`,
-  `viet1-card-fits.spec.ts`.
+  `viet1-card-fits.spec.ts` and `viet1-text-cards.spec.ts` (every kind of card
+  in every state), `viet1-practice-dialog-texts.spec.ts` (long texts in the
+  practice box). `text-covered-on-card.ts` finds words that lie under
+  anything else on the card.
