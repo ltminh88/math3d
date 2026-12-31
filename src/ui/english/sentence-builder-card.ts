@@ -5,6 +5,7 @@
 // one last checked, so a double tap or a help move cannot spend a try on its own. A built
 // sentence is read aloud. Each hint places one card where it belongs.
 import type { SentenceBuilderItem } from '../../english/english-types';
+import { cardBank } from '../kit/cards-keep-their-place';
 import { createUiButton } from '../kit/ui-button';
 import { pictureEl } from './english-picture';
 import { tei } from './english-strings';
@@ -58,6 +59,7 @@ export function mountSentenceBuilderCard(
   const bank = doc.createElement('div');
   bank.className = 'english-bank';
   bank.setAttribute('role', 'group');
+  const kept = cardBank(bank, slots, doc);
 
   let state: 'open' | 'solved' | 'revealed' = 'open';
   let lastChecked: string | null = null;
@@ -96,14 +98,15 @@ export function mountSentenceBuilderCard(
     if (state !== 'open') return;
     const tile = tiles[id] as HTMLButtonElement;
     for (const t of tiles) t.classList.remove('wrong');
-    if (tile.parentElement === bank)
-      slotEls.find((s) => s.childElementCount === 0)?.appendChild(tile);
-    else bank.appendChild(tile);
+    const empty = slotEls.find((s) => s.childElementCount === 0);
+    if (tile.parentElement !== bank) kept.takeBack(tile);
+    else if (empty) kept.lend(tile, empty);
     refresh();
   }
 
   const finish = (next: 'solved' | 'revealed') => {
     state = next;
+    kept.closeUp();
     picture.hidden = false;
     for (const tile of tiles) {
       tile.classList.remove('wrong');
@@ -155,9 +158,9 @@ export function mountSentenceBuilderCard(
       const step = helpPlacement(item.cards, texts, slotIds());
       if (!step) return false;
       const slot = slotEls[step.slot] as HTMLElement;
-      const occupant = slot.querySelector('.english-tile');
-      if (occupant) bank.appendChild(occupant);
-      slot.appendChild(tiles[step.tile] as HTMLButtonElement);
+      const occupant = slot.querySelector<HTMLElement>('.english-tile');
+      if (occupant) kept.takeBack(occupant);
+      kept.lend(tiles[step.tile] as HTMLButtonElement, slot);
       for (const t of tiles) t.classList.remove('wrong');
       refresh();
       return true;

@@ -4,6 +4,7 @@
 // for the child to rearrange. A spelling item (LOOK workbook) shows the word's
 // picture and lays letter tiles, maybe with one extra letter that fits no slot.
 import type { OrderWordsItem } from '../../english/english-types';
+import { cardBank } from '../kit/cards-keep-their-place';
 import { createUiButton } from '../kit/ui-button';
 import { pictureEl } from './english-picture';
 import { tei } from './english-strings';
@@ -55,6 +56,7 @@ export function mountWordTileOrder(
   const bank = doc.createElement('div');
   bank.className = 'english-bank';
   bank.setAttribute('role', 'group');
+  const kept = cardBank(bank, slots, doc);
 
   let done = false;
   const tiles: HTMLButtonElement[] = [];
@@ -80,14 +82,14 @@ export function mountWordTileOrder(
     const move = helpPlacement(item.words, texts, slotTileIds());
     if (!move) return false;
     const slot = slotEls()[move.slot] as HTMLElement;
-    const occupant = slot.querySelector('.english-tile');
+    const occupant = slot.querySelector<HTMLElement>('.english-tile');
     if (occupant) {
       occupant.classList.remove('wrong');
-      bank.appendChild(occupant);
+      kept.takeBack(occupant);
     }
     const tile = tiles[move.tile] as HTMLButtonElement;
     tile.classList.remove('wrong');
-    slot.appendChild(tile);
+    kept.lend(tile, slot);
     return true;
   };
 
@@ -105,6 +107,7 @@ export function mountWordTileOrder(
         const verdict = hooks.onAttempt({ kind: 'order-words', words: slotWords() });
         if (verdict.correct) {
           done = true;
+          kept.closeUp();
           for (const tile of tiles) {
             if (tile.parentElement !== bank) tile.classList.add('correct');
             tile.disabled = true;
@@ -125,16 +128,16 @@ export function mountWordTileOrder(
   check.classList.add('english-check');
   check.disabled = true;
 
-  /** One tap moves the tile: bank -> first empty slot, slot -> back to the bank. */
+  /** One tap moves the tile: bank -> first empty slot, slot -> back to its place in the bank. */
   const toggleTile = (tile: HTMLButtonElement) => {
     if (done) return;
     tile.classList.remove('wrong');
     const inSlot = tile.parentElement?.classList.contains('english-slot') ?? false;
     if (inSlot) {
-      bank.appendChild(tile);
+      kept.takeBack(tile);
     } else {
       const empty = slotEls().find((s) => s.childElementCount === 0);
-      if (empty) empty.appendChild(tile);
+      if (empty) kept.lend(tile, empty);
     }
     refreshCheck();
   };
@@ -163,6 +166,7 @@ export function mountWordTileOrder(
     element: root,
     revealAnswer() {
       done = true;
+      kept.closeUp();
       for (const tile of tiles) bank.appendChild(tile);
       for (const [index, id] of revealPlacement(item.words, texts).entries()) {
         const tile = tiles[id] as HTMLButtonElement;
