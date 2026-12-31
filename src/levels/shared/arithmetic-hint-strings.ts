@@ -16,8 +16,9 @@ export const ARITHMETIC_HINT_STRINGS = {
     planBorrow: 'So số đầu với tất cả phần phải trừ: bé hơn thì vay, còn lại thì thôi nhé.',
     lookColumnDigitAdd: 'Chỉ tính ở hàng này. Nếu có ba số, số 1 ở cuối là 1 nhớ từ hàng bên phải.',
     lookOnesDigitAdd: 'Chỉ tính ở hàng này: cộng hai chữ số của hàng đơn vị, chưa có số nhớ nào.',
-    lookTwoDigitsAdd: 'Chỉ tính ở hàng này: cộng hai chữ số ở đây, không có số nhớ nào.',
-    lookTwoDigitsSub: 'Chỉ tính ở hàng này. Hàng này không cho vay, nên chỉ trừ một lần thôi.',
+    lookTwoDigitsAdd:
+      'Chỉ tính ở hàng này. Hàng bên phải không nhớ sang, chỉ cộng hai chữ số thôi.',
+    lookTwoDigitsSub: 'Chỉ tính ở hàng này. Hàng bên phải không vay, nên chỉ trừ một lần thôi.',
     planColumnDigitAdd: 'Tổng từ 10 trở lên thì viết chữ số cuối của tổng, còn 1 nhớ sang trái.',
     lookColumnDigitSub:
       'Chỉ tính ở hàng này. Nếu có ba số, số 1 ở giữa là 1 đã cho hàng bên phải vay.',
@@ -106,8 +107,8 @@ export const ARITHMETIC_HINT_STRINGS = {
     lookColumnDigitAdd:
       'Only this column. With three numbers, the last 1 is the carry from the right.',
     lookOnesDigitAdd: 'Only this column: add the two ones digits. Nothing has been carried yet.',
-    lookTwoDigitsAdd: 'Only this column: add these two digits. Nothing was carried here.',
-    lookTwoDigitsSub: 'Only this column. It lent nothing, so take away just once.',
+    lookTwoDigitsAdd: 'Only this column. Nothing was carried from the right: just add two digits.',
+    lookTwoDigitsSub: 'Only this column. The right one borrowed nothing, so take away just once.',
     planColumnDigitAdd: 'If the total is 10 or more, write its last digit and carry 1 left.',
     lookColumnDigitSub: 'Only this column. With three numbers, the middle 1 was lent to the right.',
     lookOnesDigitSub: 'Only this column. If you borrowed, the top number already has ten more.',
