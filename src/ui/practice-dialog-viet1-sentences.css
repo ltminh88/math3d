@@ -69,3 +69,31 @@
     }
   }
 }
+
+/* The narrowest upright phone: three matching sentences wrap to three lines
+   each, so the board's gaps and padding step back or the box scrolls. */
+@media (max-width: 360px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet1) {
+    & [data-sentence] .kit-match,
+    & [data-sentence] .kit-match__columns,
+    & [data-sentence] .kit-match__column {
+      gap: 6px;
+    }
+    & [data-sentence] :is(.kit-match__left, .kit-match__right) {
+      padding-block: 6px;
+    }
+    & [data-sentence] .kit-match__left {
+      padding-inline: 10px 22px;
+    }
+    /* Rows sized by the questions as they stand, not by a picture squeezed
+       to one glyph a line: 1fr rows made every button 104 px tall. */
+    & [data-sentence] .kit-match__column {
+      grid-auto-rows: auto;
+    }
+    /* A pair of pictures at 40 px wraps to two lines in this column and
+       stretches every row with it. */
+    & [data-sentence] .kit-match__right {
+      font-size: 32px;
+    }
+  }
+}
