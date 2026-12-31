@@ -5,9 +5,15 @@
 // kind is not always the tallest card, so the whole deal is swept, not a sample.
 // VIET1_WIDE_LETTERS=1 runs the same sweep with letters drawn a little wider,
 // as another machine's font may draw them; that round is a measurement only.
+// Two more cases fake an iPhone's home bar (safe-area insets over CDP): the
+// card's bottom edge must stay at least the inset clear of the window's foot.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { measurePanelInPage, sweepSkillLevelInPage } from './level-states-sweep-drive';
+import {
+  measurePanelInPage,
+  type SweepRecord,
+  sweepSkillLevelInPage,
+} from './level-states-sweep-drive';
 import { giveTheDeviceAVoice } from './spoken-questions';
 import { textCoveredOnCard } from './text-covered-on-card';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
@@ -32,9 +38,15 @@ const MEASURE_SOURCE = `(level) => {
   const covered = (${textCoveredOnCard})();
   const pixels = Object.values(covered).reduce((sum, one) => sum + one, 0);
   const words = Object.entries(covered).map(([what, px]) => what + ' ' + px + 'px');
-  return { ...found, covered: found.covered + pixels,
+  const panel = document.querySelector('.math1-panel');
+  const bottomGap = panel
+    ? Math.round((window.innerHeight - panel.getBoundingClientRect().bottom) * 10) / 10
+    : -1;
+  return { ...found, bottomGap, covered: found.covered + pixels,
     sample: [found.sample, ...words].filter(Boolean).join(' ') };
 }`;
+
+type RecordWithGap = SweepRecord & { bottomGap: number };
 
 async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
   await page.addInitScript((lang) => {
@@ -99,3 +111,51 @@ for (const language of ['vi', 'en'] as const)
           });
         expect(faults, `${records.length} states`).toEqual([]);
       });
+
+const HOME_BAR_CASES = [
+  {
+    width: 812,
+    height: 375,
+    insets: { left: 50, right: 50, bottom: 21 },
+    stage: 23,
+    tier: 2,
+    seed: 803,
+  },
+  { width: 375, height: 812, insets: { bottom: 34 }, stage: 22, tier: 1, seed: 812 },
+] as const;
+
+for (const homeBar of HOME_BAR_CASES)
+  test(`passage card keeps clear of the home bar, ${homeBar.width}x${homeBar.height}, stage ${homeBar.stage}`, async ({
+    page,
+  }) => {
+    await open(page, 'vi');
+    await page.setViewportSize({ width: homeBar.width, height: homeBar.height });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: homeBar.insets });
+    const records = (await page.evaluate(sweepSkillLevelInPage, {
+      level: 'math1',
+      tiers: [homeBar.tier],
+      seeds: [homeBar.seed],
+      measureSource: MEASURE_SOURCE,
+      skills: [`viet1-stage${homeBar.stage}`],
+    })) as RecordWithGap[];
+    expect(
+      records.some((one) => one.state.startsWith('hint3')),
+      'the third hint opened',
+    ).toBe(true);
+    const faults = records
+      .filter(
+        (one) =>
+          one.scrollY > 1 ||
+          one.scrollX > 1 ||
+          one.covered > 0 ||
+          one.bottomGap < homeBar.insets.bottom - 1 ||
+          one.state.startsWith('present-error'),
+      )
+      .map(
+        (one) =>
+          `${one.label} ${one.state} scroll ${one.scrollY}/${one.scrollX}px ` +
+          `covered ${one.covered} bottom gap ${one.bottomGap}px ${one.sample}`,
+      );
+    expect(faults, `${records.length} states`).toEqual([]);
+  });
