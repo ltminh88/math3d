@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from './seeded-rng';
 import { planTermTest } from './term-test-plan';
-import { VIET1_TERM_TEST_SLOTS } from './term-test-viet1-slots';
+import { reviewStageOfViet, VIET1_TERM_TEST_SLOTS } from './term-test-viet1-slots';
 
 const AGREED = [
   {
@@ -86,5 +86,24 @@ describe('grade-1 Vietnamese term-test slots', () => {
       expect(new Set(keys).size, `seed ${seed}`).toBe(10);
       expect(tiers, `seed ${seed}`).toEqual([1, 1, 1, 1, 1, 2, 2, 2, 3, 3]);
     }
+  });
+});
+
+describe('reviewStageOfViet', () => {
+  it('steps back to the first open stage of the block with no stars', () => {
+    expect(reviewStageOfViet('viet1-stage4', [])).toBe(1);
+    expect(reviewStageOfViet('viet1-stage8', [])).toBe(5);
+    expect(reviewStageOfViet('viet1-stage12', [])).toBe(9);
+    expect(reviewStageOfViet('viet1-stage17', [])).toBe(17);
+  });
+
+  it('opens the target itself once the stage before it has a star', () => {
+    expect(reviewStageOfViet('viet1-stage4', [1, 1, 1])).toBe(4);
+    expect(reviewStageOfViet('viet1-stage12', [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1])).toBe(12);
+  });
+
+  it('throws for a skill that is not a Vietnamese stage', () => {
+    expect(() => reviewStageOfViet('viet1-stage99', [])).toThrow();
+    expect(() => reviewStageOfViet('g1-count-to-5', [])).toThrow();
   });
 });

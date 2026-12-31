@@ -5,6 +5,9 @@
 // draws several question kinds, so each slot also names the kinds it
 // accepts — the run redraws a question whose kind is not listed. Pure data;
 // display words live with the test strings.
+import { grade1StageOpen } from '../grade1/grade1-stage-rule';
+import { VIET1_BLOCKS } from '../levels/viet1/viet1-stages';
+import { vietStageReady } from '../viet1/viet1-readiness';
 import type { TermTestSlot } from './term-test-plan';
 
 /** One Vietnamese term-test slot: a term-test slot plus the question kinds
@@ -70,3 +73,21 @@ export const VIET1_TERM_TEST_SLOTS: readonly Viet1TermTestSlot[] = Object.freeze
     kinds: ['sentence-picture', 'split', 'find-rhyme', 'order'],
   },
 ]);
+
+/**
+ * The stage a missed Vietnamese skill reviews in: the stage in its own
+ * code, stepping back to the nearest open stage before it in the same
+ * block while it is still locked for this child. The first stage of a
+ * block is always open, so there is always a target, and the returned
+ * number is the stage the button really opens. Throws for a skill that
+ * is not a Vietnamese stage, which no pooled skill is.
+ */
+export function reviewStageOfViet(skillId: string, stageStars: readonly number[]): number {
+  const match = /^viet1-stage(\d+)$/.exec(skillId);
+  const target = match ? Number(match[1]) : Number.NaN;
+  const block = VIET1_BLOCKS.find(({ from, to }) => target >= from && target <= to);
+  if (!block) throw new Error(`reviewStageOfViet: no stage teaches ${skillId}`);
+  for (let stage = target; stage > block.from; stage--)
+    if (grade1StageOpen(stage, stageStars, vietStageReady, block.from)) return stage;
+  return block.from;
+}
