@@ -41,6 +41,7 @@
   }
   .level-layer .cave-panel[data-format="choose-all"] .kit-multi__option {
     padding-block: 4px;
+    font-size: 14px;
     line-height: 1.2;
   }
   .level-layer .cave-panel :is(.hint-area, .feedback) {
@@ -50,7 +51,22 @@
   }
   @media (max-width: 700px) {
     .level-layer .cave-panel[data-format="choose-all"] {
-      grid-template-rows: 40px minmax(0, auto) minmax(0, auto) minmax(0, 1fr) auto;
+      grid-template-rows: 46px minmax(0, auto) minmax(0, auto) minmax(0, 1fr) auto;
+    }
+    .level-layer
+      .cave-panel.cave-panel[data-format="choose-all"]:not(.answered):has(
+        > .hint-area:not([hidden])
+      ) {
+      grid-template-areas: "hint hint hintbtn" "feedback feedback feedback" "steps steps steps" ". . ." "next next next";
+      & :is(.cave-format, .kit-step-card__story) {
+        display: none;
+      }
+      & .feedback {
+        grid-area: feedback;
+      }
+      & .hint-area {
+        margin-top: 0;
+      }
     }
   }
 }
