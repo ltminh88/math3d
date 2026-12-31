@@ -1,5 +1,25 @@
 # Project changelog
 
+## 2026-12-31 — A practice test for grade-1 Vietnamese
+
+- The Vietnamese page has a button for a practice test of the first term, for every child of that
+  page, however many stages are open. Ten questions, one point each only when the whole question is
+  right at the first try; at the end the score, the ten areas and at most three questions to review.
+  No hints, no coins.
+
+## 2026-12-31 — Cards fit small windows and phones
+
+- Grade-1 maths cards no longer scroll in small windows: an iPad beside another app, a phone under a
+  browser's bars, a phone held sideways.
+- Vietnamese cards with a text no longer scroll on phones of the usual sizes and keep clear of the
+  iPhone's home bar. In the smallest windows a long text may still scroll a little.
+- The close button of the practice box no longer lies on the words of a maths question on low phones.
+
+## 2026-12-31 — Grade-1 subjects are tested in Safari
+
+- Whole runs by touch, and the cards of grade-1 maths and Vietnamese at the sizes of an app installed
+  on iPads and iPhones.
+
 ## 2026-12-31 — Grade-1 Vietnamese is complete: sentences, stories and reading
 
 - Blocks 4 to 6 are open on the younger child's page: sentences (stages 13 to 16), stories and texts
