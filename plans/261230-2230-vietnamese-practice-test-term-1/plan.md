@@ -1,7 +1,7 @@
 ---
 title: "Thi thử Tiếng Việt cuối học kì 1, lớp 1 (Vietnamese term 1 practice test)"
 description: "Một đề 10 câu chặng 1–12 và một câu đọc hiểu chặng 17 dưới các khối Tiếng Việt: 1 điểm cho câu đúng ngay lần đầu, không gợi ý, không xu/XP. Dùng lại hộp luyện tập và chế độ thi của Toán; không dạng câu mới, không tranh mới. Game không kiểm được đọc thành tiếng và viết chính tả tay, nói thẳng trong kế hoạch."
-status: pending
+status: in-progress
 priority: P1
 effort: "1 PR"
 branch: muse-min/plan-vietnamese-practice-test

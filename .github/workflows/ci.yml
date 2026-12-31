@@ -68,8 +68,10 @@ jobs:
       # got one more. Then one tablet-landscape shard took 88 minutes, holding most of the
       # grade-1 Vietnamese specs, and one desktop shard 71 while others were done in 21: these
       # two projects got one more, tablet-portrait and mobile gave one each, and the weights
-      # were worked out anew. This account runs 20 jobs at once; with parity and Safari four
-      # wait some five minutes for the first of those to end.
+      # were worked out anew. Then the specs of the last Vietnamese stages and of their practice
+      # test all fell to one tablet-landscape shard, 85 minutes beside 32: the same twenty jobs
+      # with new weights take 40-48 minutes each. This account runs 20 jobs at once; with parity
+      # and Safari four wait some five minutes for the first of those to end.
       matrix:
         include:
           - { project: desktop-chromium, shard: 1, of: 5 }
@@ -101,7 +103,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # How many tests each shard takes, in file order, worked out from the e2e-timing files
-      # uploaded below: the mean of five runs, because one machine is up to a quarter slower
+      # uploaded below: the mean of four runs, because one machine is up to a quarter slower
       # than the next. Playwright reads them as shares, so they stay about right while tests
       # are added; work them out again when a shard passes 80 minutes.
       # The 3D picture is drawn on the processor here: with half a dot for each pixel of the page
@@ -112,10 +114,10 @@ jobs:
           VITE_PIXEL_RATIO_CAP: '0.5'
           PWTEST_SHARD_WEIGHTS: >-
             ${{ fromJSON('{
-            "desktop-chromium": "233:199:303:547:396",
-            "tablet-portrait": "233:389:90:187:437:342",
-            "mobile-pixel": "325:555:210:408",
-            "tablet-landscape": "288:188:420:461:141"
+            "desktop-chromium": "284:387:242:438:428",
+            "tablet-portrait": "250:397:79:187:458:408",
+            "mobile-pixel": "315:524:258:502",
+            "tablet-landscape": "355:448:456:158:182"
             }')[matrix.project] }}
       # On failure keep the evidence: test-results/ holds the per-test trace.zip,
       # error-context.md and failure screenshots (trace is 'retain-on-failure' in

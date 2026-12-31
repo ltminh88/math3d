@@ -178,6 +178,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceBagCertain:
       'Bạn thấy màu đó có trong túi, nhưng trong túi còn màu khác nữa. Mình xem lại trong túi có những màu nào nhé.',
     dataChanceBagIsThere: 'Màu đó có trong túi đó. Mình xem lại trong túi có những màu nào nhé.',
+    dataChanceBagAnyOther: 'Màu đó có trong túi. Nhưng còn màu nào khác không? Xem lại nhé.',
     dataChanceBagNotThere:
       'Màu đó không có trong túi đâu. Mình xem lại trong túi có những màu nào nhé.',
     dataChanceDiceCertain:
@@ -189,7 +190,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceDiceAll:
       'Mình xem lại các mặt của xúc xắc nhé: có mặt nào ít hơn 1 chấm hay nhiều hơn 6 chấm không?',
     dataChanceBagCheck: 'Xem lại màu đề hỏi có bao nhiêu trong túi, và cần lấy ra mấy nhé.',
-    dataFallback: 'Tìm đúng hàng đề hỏi, rồi đọc sang cột đề hỏi nhé.',
+    dataFallback: 'Nhìn lại bảng: tìm đúng ô đề hỏi, rồi đọc số trong ô đó nhé.',
     // Nhóm 9 — cộng/trừ có nhớ (add-sub-1000 + wp/chain, add/sub 4–5 chữ số, find-error, missing-digit)
     carryWrongOpAdd: 'Đề hỏi cộng mà bạn trừ rồi. Mình tính lại {a} cộng {b} nhé.',
     carryWrongOpSub: 'Đề hỏi trừ mà bạn cộng rồi. Mình tính lại {a} trừ {b} nhé.',
@@ -208,7 +209,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     carryFallbackPlain: 'Bạn đặt tính lại rồi tính từng hàng từ phải sang trái nhé.',
     // Nhóm 10 — chia có dư (div-*-remainder, div-rem-floor / div-rem-ceil)
     remQuotientOneMore:
-      'Bạn cộng thêm một rồi. {a} chia {b} chưa đủ một lần nữa đâu, mình thử lại nhé.',
+      'Số đó hơi lớn rồi. Bạn thử nhân lại với {b} xem có vượt quá {a} không nhé.',
     remQuotientOneLess:
       'Bạn dừng sớm một lần chia rồi. Mình xem {a} còn chia {b} được nữa không nhé.',
     remQuotientRemainder:
@@ -244,9 +245,8 @@ const twaRaw = defineStrings('wrongAnswer', {
       'Bạn điền số thừa vào ô xe đầy rồi. Xe đầy là xe chở đủ {per} bạn, bạn thử lại nhé.',
     remCeilNeedRoundedDown:
       'Đó mới là số xe chở đủ bạn. Bạn nào còn thừa cũng cần có chỗ ngồi nhé.',
-    remCeilNeedRemainder:
-      'Bạn điền số thừa vào ô số xe rồi. Số xe là số chuyến cần đi, bạn thử lại nhé.',
-    remCeilFallback: 'Bạn thử lại nhé: còn thừa thì cần thêm một xe nữa đó.',
+    remCeilNeedRemainder: 'Đó là số bạn còn thừa, chưa phải số xe. Bạn nào cũng cần chỗ ngồi nhé.',
+    remCeilFallback: 'Đếm số xe chở đầy trước. Sau đó xem còn bạn nào chưa có chỗ ngồi không nhé.',
     remCeilFullFallback:
       'Bạn thử lại nhé: mỗi xe chở {per} bạn thì {total} bạn ngồi đầy được mấy xe?',
     // Nhóm 11 — thang đo độ dài (meas-len-*, meas-mm-convert, meas-ruler-read)
@@ -473,6 +473,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceBagCertain:
       'That colour is in the bag, but there are other colours too. Look again at which colours are in the bag.',
     dataChanceBagIsThere: 'That colour is in the bag. Look again at which colours are in the bag.',
+    dataChanceBagAnyOther: 'That colour is in the bag. Is there any other colour in it?',
     dataChanceBagNotThere:
       'That colour is not in the bag. Look again at which colours are in the bag.',
     dataChanceDiceCertain:
@@ -483,8 +484,7 @@ const twaRaw = defineStrings('wrongAnswer', {
     dataChanceDiceAll:
       'Look again at the faces of the die: is there a face with no dots, or with more than 6 dots?',
     dataChanceBagCheck: 'Check each colour asked about and how many to draw.',
-    dataFallback:
-      'Find the row the question asks about, then read across to the column it asks about.',
+    dataFallback: 'Look at the table again: find the box the question asks about and read it.',
     carryWrongOpAdd:
       'The question asks you to add, but you subtracted. Work out {a} plus {b} again.',
     carryWrongOpSub:
@@ -503,7 +503,7 @@ const twaRaw = defineStrings('wrongAnswer', {
       'You wrote the same number you just saw, but that number is wrong. Work out {a} {op} {b} again.',
     carryFallback: 'Set out {a} {op} {b} again, working column by column from right to left.',
     carryFallbackPlain: 'Set it out again and work column by column from right to left.',
-    remQuotientOneMore: 'You added one extra. {a} shared by {b} does not make one more full time.',
+    remQuotientOneMore: 'That is a little too big. Multiply it back by {b}: does it go over {a}?',
     remQuotientOneLess:
       'You stopped one share too early. Check whether {a} can still be shared by {b}.',
     remQuotientRemainder:
@@ -541,9 +541,8 @@ const twaRaw = defineStrings('wrongAnswer', {
     remCeilFullRemainder:
       'You put the leftover in the full-cars box. A full car carries {per} children.',
     remCeilNeedRoundedDown: 'That counts only the full cars. Anyone left over needs a seat too.',
-    remCeilNeedRemainder:
-      'You put the leftover in the cars box. The cars are the trips you need to make.',
-    remCeilFallback: 'Try again: if anything is left over, one more car is needed.',
+    remCeilNeedRemainder: 'That is the number left over. How many cars will seat everyone?',
+    remCeilFallback: 'Count the full cars first. Then see if anyone still has no seat.',
     remCeilFullFallback:
       'Try again: if each car carries {per} children, how many cars will {total} children fill?',
     // Group 11 — the length ladder (meas-len-*, meas-mm-convert, meas-ruler-read)

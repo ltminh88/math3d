@@ -26,6 +26,7 @@ export function explainChance(ctx: WrongAnswerContext): WrongAnswerExplanation |
   if (bag) {
     if (chosen === 'certain' && right === 'possible') return { key: 'dataChanceBagCertain' };
     if (right === 'impossible') return { key: 'dataChanceBagNotThere' };
+    if (chosen === 'possible') return { key: 'dataChanceBagAnyOther' };
     return { key: 'dataChanceBagIsThere' };
   }
   if (chosen === 'certain' && right === 'possible') {

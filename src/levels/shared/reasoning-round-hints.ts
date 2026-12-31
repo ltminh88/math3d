@@ -54,6 +54,20 @@ const ONES_COLUMN: Readonly<Record<string, ArithmeticHintKey>> = {
   lookColumnDigitSub: 'lookOnesDigitSub',
 };
 
+/** A later column with only two numbers in it: nothing was carried to it and it lent nothing. */
+const TWO_NUMBERS_COLUMN: Readonly<Record<string, ArithmeticHintKey>> = {
+  lookColumnDigitAdd: 'lookTwoDigitsAdd',
+  lookColumnDigitSub: 'lookTwoDigitsSub',
+};
+
+function twoNumbersInColumn(item: PracticeItem, stepIndex: number): boolean {
+  const prompt = playableSteps(item)[stepIndex]?.prompt;
+  return (
+    (prompt?.key ?? '').startsWith('columnDigit') &&
+    String(prompt?.params?.text ?? '').split(/[+−]/).length === 2
+  );
+}
+
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The expression with its first worked part replaced by that part's value ("49 × 2").
@@ -119,6 +133,7 @@ export function reasoningHint(item: PracticeItem, rung: number, stepIndex: numbe
     // Only the box story packs into boxes; groups, rope and cars take the part wording.
     if (look === 'lookDiv' && item.story.key !== 'divRemFloor') return rungText('lookDivPart');
     if (stepKey === 'columnDigitOnes') return rungText(ONES_COLUMN[look] ?? look);
+    if (twoNumbersInColumn(item, stepIndex)) return rungText(TWO_NUMBERS_COLUMN[look] ?? look);
     return rungText(compare && stepKey.startsWith('askMore') ? 'lookCompare' : look);
   }
   const planKey = compare
