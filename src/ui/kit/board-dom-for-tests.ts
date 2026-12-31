@@ -1,0 +1,39 @@
+// Test-only: the small page's element, with the moves that a card, its copy and its room make on a
+// board with cards to put in order. Imported only by *.test.ts.
+import { SmallElement } from './small-dom-for-tests';
+
+export class BoardElement extends SmallElement {
+  private swap(put: SmallElement[], around: 0 | 1): void {
+    const home = this.parentElement as SmallElement;
+    for (const one of put) one.remove();
+    home.childNodes.splice(home.childNodes.indexOf(this), around, ...put);
+    for (const one of put) one.parentElement = home;
+    if (around) this.parentElement = null;
+  }
+  /** The finger is on it. */
+  pressed = false;
+  override querySelector(selector: string): SmallElement | null {
+    if (selector !== ':active') return super.querySelector(selector);
+    const pressed = (el: SmallElement): boolean =>
+      (el instanceof BoardElement && el.pressed) || el.children.some(pressed);
+    return this.children.find(pressed) ?? null;
+  }
+  get childElementCount(): number {
+    return this.children.length;
+  }
+  before(...put: SmallElement[]): void {
+    this.swap(put, 0);
+  }
+  replaceWith(...put: SmallElement[]): void {
+    this.swap(put, 1);
+  }
+  cloneNode(): BoardElement {
+    const copy = new BoardElement(this.tagName);
+    copy.textContent = this.textContent;
+    return copy;
+  }
+}
+
+/** What lies in a bank from left to right: a card's name, or "·" for the room of one. */
+export const lyingIn = (bank: SmallElement): string =>
+  bank.children.map((el) => (el.tagName === 'button' ? el.textContent : '·')).join(' ');
