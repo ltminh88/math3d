@@ -205,11 +205,14 @@ interface Chosen {
   kind: string;
   letters: number;
 }
-const chosenCache = new Map<Subject, Chosen[]>();
+// The same seed deals another question in English (no Vietnamese voice): one list per language.
+const chosenCache = new Map<string, Chosen[]>();
+// Forms counted per stage and skill: 178 Vietnamese (170 in English mode), 48 of maths.
+const LEAST_KINDS: Record<Subject, number> = { viet1: 160, math1: 40 };
 
 /** The longest question of every kind of card of every stage, of the first 200 seeds. */
-async function longest(page: Page, subject: Subject): Promise<Chosen[]> {
-  const kept = chosenCache.get(subject);
+async function longest(page: Page, subject: Subject, lang: 'vi' | 'en'): Promise<Chosen[]> {
+  const kept = chosenCache.get(`${subject}-${lang}`);
   if (kept) return kept;
   const found = await page.evaluate((stages) => {
     const hook = (
@@ -226,8 +229,9 @@ async function longest(page: Page, subject: Subject): Promise<Chosen[]> {
           for (let seed = 1; seed <= 200; seed++) {
             const steps = hook.present(skill, seed, tier);
             const panel = document.querySelector('.math1-panel') as HTMLElement;
+            // Vietnamese writes the form of its question on the card; maths is told by its steps.
             const kind =
-              panel.dataset.kind ??
+              panel.querySelector<HTMLElement>('[data-kind]')?.dataset.kind ??
               steps.map((s) => (s.kind === 'choice' ? `choice${s.count}` : s.kind)).join('+') +
                 (panel.querySelector('.kit-step-card__story') ? '+story' : '');
             const letters = (panel.textContent ?? '').replace(/\s+/g, ' ').length;
@@ -237,7 +241,7 @@ async function longest(page: Page, subject: Subject): Promise<Chosen[]> {
           }
     return [...best.values()];
   }, STAGES[subject]);
-  chosenCache.set(subject, found);
+  chosenCache.set(`${subject}-${lang}`, found);
   return found;
 }
 
@@ -253,8 +257,8 @@ for (const subject of ['viet1', 'math1'] as const)
   for (const lang of ['vi', 'en'] as const)
     test(`every kind of ${subject} card fits in Safari (${lang})`, async ({ page }) => {
       await openSubject(page, subject, lang);
-      const items = await longest(page, subject);
-      expect(items.length, 'kinds of card').toBeGreaterThan(20);
+      const items = await longest(page, subject, lang);
+      expect(items.length, 'kinds of card').toBeGreaterThan(LEAST_KINDS[subject]);
       const faults: string[] = [];
       for (const [width, height] of WINDOWS) {
         await page.setViewportSize({ width, height });
@@ -282,7 +286,7 @@ for (const subject of ['viet1', 'math1'] as const)
   test(`the longest ${subject} questions in the practice dialog`, async ({ page }, info) => {
     const press = presser(info);
     await openSubject(page, subject, 'vi');
-    const items = [...(await longest(page, subject))]
+    const items = [...(await longest(page, subject, 'vi'))]
       .sort((a, b) => b.letters - a.letters)
       .slice(0, 3);
     expect(items).toHaveLength(3);
