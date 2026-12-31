@@ -131,7 +131,7 @@ const en: Record<keyof typeof vi, string> = {
   least_likes: 'Which activity do the fewest children like',
   askRowSum: 'Add up the numbers in the "{row}" row.',
   askColSum: 'What is the total of the {header} column?',
-  askTableSum: 'What is the total of all the numbers in the table?',
+  askTableSum: 'What is the total of the whole table?',
   askFill: 'What number goes in the empty cell?',
   bagStory:
     'There are some marbles in the bag. Say whether the sentence below is certain, possible or impossible.',
