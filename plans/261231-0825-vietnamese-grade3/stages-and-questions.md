@@ -1,6 +1,6 @@
 # Tiếng Việt lớp 3 — từng chặng
 
-Khung 18 chặng, 5 khối theo R1409, đối chiếu báo cáo nguồn
+Khung 18 chặng, 5 khối, đối chiếu báo cáo nguồn
 `plans/reports/vietnamese-grade3-sources.md`. Không dòng nào lệch chương trình
 phải sửa; hai chỗ ghi rõ: chặng 1 truyện 120–150 chữ ngắn hơn mức chương trình
 200–250 (bước đệm đầu năm, chặng 17 mới đủ mức), chặng 5 miêu tả 150–180 ngắn
@@ -15,7 +15,7 @@ bài, mỗi bài bốn câu hỏi nối nhau; bảng 18 bài, mỗi bài 6 câu 
 | Khối | Chặng | Tên (Việt / Anh) | Học gì | Bậc 1 | Bậc 2–3 | Bảng | Câu khác nhau | Chương trình |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 1 | Truyện ngắn / Short stories | Đọc truyện 120–150 chữ: chi tiết, nhân vật, trình tự | Chi tiết, nhân vật | Trình tự, điều suy ra | 18 bài | 54 + 54 | Đọc hiểu văn học |
-| 1 | 2 | Từ quanh em / Words around me | Từ chỉ sự vật, hoạt động, đặc điểm | Chia từ vào nhóm, chạm từ trong câu | Câu có hai loại từ, từ dùng hai nghĩa | 64 từ | 48 + 48 | Từ và câu, tuần 1–5 |
+| 1 | 2 | Từ quanh em / Words around me | Từ chỉ sự vật, hoạt động, đặc điểm | Chia từ vào nhóm, chạm từ trong câu | Chạm hai từ cùng loại trong một câu, từ nào không cùng nhóm | 64 từ | 48 + 48 | Từ và câu, tuần 1–5 |
 | 1 | 3 | Ba kiểu câu đầu / Three kinds of sentences | Câu giới thiệu, nêu hoạt động, nêu đặc điểm; dấu chấm, chấm hỏi, chấm than | Nhận ra kiểu câu, chọn dấu cuối | Xếp thẻ thành câu, sửa dấu sai | 48 câu | 48 + 48 | Kiểu câu, tuần 1–8 |
 | 1 | 4 | Chữ dễ lẫn 1 / Tricky letters 1 | Chính tả c/k, g/gh, ng/ngh, tr/ch, s/x | Chọn chữ đúng trên thẻ | Điền chữ vào từ trong câu | 64 từ | 48 + 48 | Chính tả học kì 1 |
 | 2 | 5 | Bài miêu tả / Describing things | Đọc miêu tả 150–180 chữ: ý chính từng đoạn | Chi tiết, từ tả | Ý chính đoạn, so sánh trong bài | 18 bài | 54 + 54 | Đọc hiểu, tuần 10–17 |
@@ -40,19 +40,31 @@ một đoạn; chặng đọc lớp 3 mở rộng thành bốn bước trên m�
 lượt. Cần thêm: trạng thái "đang ở bài nào, câu mấy" trong lượt, và luật bốc
 bài không lặp lượt trước (kho bài thay cho kho câu). Thoát giữa bài: lượt bỏ
 dở như mọi chặng, không sao, không xu phần dở, vào lại bốc hai bài khác.
-Luyện hằng ngày chỉ lấy câu ngắn, tối đa một câu đọc hiểu, và câu đọc hiểu
-trong hộp hằng ngày dùng bài ngắn nhất của chặng 1/9 kèm một câu hỏi.
+Sao và ô nhớ tính theo từng câu (8 câu), sai câu 1 không làm mất ba câu sau.
+Gợi ý bậc 2 tô đoạn hai, ba câu có chứa ý cần tìm, không nói ra đáp án. Thời
+gian đọc lớp 3 là 0,8 giây một tiếng (70–80 tiếng một phút; lớp 1 đang tính
+1,5): cả bài tính một lần vào câu đầu, ba câu sau chỉ tính câu hỏi và nút.
+Nút gợi ý tự nhấp nháy sau 10 giây không chạm (`IDLE_OFFER_MS` trong
+`src/learning/hint-ladder.ts`): với bài dài phải đợi hết thời gian đọc. Giữ màn
+hình sáng khi đang ở bài đọc bằng Screen Wake Lock, nhả ra khi rời bài; máy
+không có thì bỏ qua, không báo lỗi. Chưa kiểm trên iPad thật cho bản cài ra
+màn hình chính.
+Luyện hằng ngày chỉ lấy câu ngắn từ các chặng từ, câu, dấu câu và chính tả;
+chặng đọc không góp câu vào lượt 15 câu.
 
 ## Cách trả lời mới
 
 | Cách | Cần thật không | Chặng dùng | Ghép từ kit sẵn có |
 |---|---|---|---|
-| Chạm một từ trong câu | Có, đề thi hỏi "tìm từ chỉ…" | 2, 6, 10, 14 | Mới: nút từ trong dòng chữ, dựa trên `choice-buttons.ts` |
-| Chia từ vào 2–3 nhóm | Có, dạng xếp nhóm trong đề | 2, 6, 14 | Mới: mở rộng `tap-match-step.ts` thành nhiều nhóm |
+| Chạm một từ trong câu | Có, đề thi hỏi "tìm từ chỉ…" | 2, 6, 10, 14 | `choice`/`multi` có cờ tuỳ chọn hiện nút ngay trong dòng chữ |
+| Chia từ vào 2–3 nhóm | Có, dạng xếp nhóm trong đề | 2, 6, 14 | `match` cho nhiều thẻ trái về một thẻ phải |
 | Đặt dấu câu vào chỗ trống | Có | 3, 8, 12 | Không mới: chỗ trống + nút chọn dấu sẵn có |
 | Bài dài cạnh câu hỏi | Có | 1, 5, 9, 13, 17 | Mới: bố cục thẻ bài dài, số đo ở coverage.md |
 
-Chỉ làm mới ba thứ đầu bảng và bố cục bài dài; mỗi thứ từ hai chặng trở lên dùng.
+Không thêm loại bước mới vào `ReasoningStep`
+(`src/reasoning/reasoning-types.ts`): thêm một loại làm đỏ 11 file test cũ của
+phần chung. Hai cách trả lời mới dùng trường tuỳ chọn như bảng trên. Chỉ làm
+mới những thứ từ hai chặng trở lên dùng, cùng bố cục bài dài.
 
 ## Luật nội dung
 

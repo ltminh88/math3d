@@ -44,39 +44,70 @@ không ảnh hưởng.
 
 Chưa đối chiếu bản đề có dấu của trường, chưa kiểm.
 
-## Số đo bài dài (trang HTML thử, không đưa vào PR)
+## Số đo bài dài (trong khung thẻ thật của game)
 
-Bày: máy ngang bài một bên (58% bề ngang), câu hỏi + ba nút một bên; máy đứng
-bài trên, câu hỏi dưới. Nút cao 56 px. Chữ bài: máy bảng 24, điện thoại 19;
-không vừa thì hạ từng nấc 21/18 (bảng), 17/15 (điện thoại). "Vừa" là bài và
-cả ba nút cùng thấy, trang không cuộn.
+Cách đo: mở chặng thật trên bản dựng thử, lấy khung thẻ, tiêu đề, nút gợi ý;
+đo chiều cao bài bằng phông của game, dòng cao 1,4; câu hỏi hai dòng, ba nút
+60 px (điện thoại 48). Bài "250" trong bảng có 236 chữ, 4,46 kí tự một chữ kể
+cả dấu cách. Máy nằm ngang, thẻ rộng cả cửa sổ, bài 58% bề ngang; máy đứng,
+bài trên và câu hỏi dưới. Cỡ ghi trong ba cột giữa là chữ lớn nhất mà cả bài
+vừa khung (đo tới 28).
 
-| Cửa sổ | 120 chữ | 180 chữ | 250 chữ |
-|---|---|---|---|
-| 1194×810 | 24 px, 10 dòng, vừa | 24 px, 15 dòng, vừa | 24 px, 21 dòng, vừa |
-| 834×1170 | 24 px, 9 dòng, vừa | 24 px, 13 dòng, vừa | 24 px, 17 dòng, vừa |
-| 1024×744 | 24 px, 12 dòng, vừa | 24 px, 18 dòng, vừa | 21 px, 21 dòng, vừa |
-| 704×786 | 24 px, 10 dòng, vừa | 21 px, 13 dòng, vừa | 18 px, 15 dòng, vừa |
-| 844×390 | 17 px, 10 dòng, vừa | 15 px, 14 dòng, vừa | 15 px, 19 dòng, **không vừa** |
-| 412×839 | 19 px, 15 dòng, vừa | 17 px, 19 dòng, vừa | 15 px, 23 dòng, vừa |
+| Cửa sổ | Khung bài | 120 chữ | 180 chữ | 250 chữ | 250 chữ ở cỡ tối thiểu |
+|---|---|---|---|---|---|
+| 1366×1000 | 751×678 | 28 px | 28 px | 25 px | thấy hết |
+| 1194×810 | 651×636 | 28 px | 26 px | 23 px | thấy hết |
+| 1080×786 | 585×618 | 28 px | 24 px | 22 px | thấy hết |
+| 1024×744 | 552×598 | 28 px | 23 px | 20 px | thấy hết ở 20 px |
+| 834×1170 | 756×610 | 28 px | 28 px | 24 px | thấy hết |
+| 744×1109 | 666×549 | 28 px | 24 px | 21 px | 22 px thiếu khoảng một dòng: cuộn |
+| 704×786 (chia đôi) | 626×244 | 19 px | 15 px | 14 px | 22 px thấy 42% |
+| 844×390 | 448×342 | 20 px | 16 px | 14 px | 18 px thấy 62% |
+| 740×360 | 387×312 | 17 px | 14 px | 12 px | 18 px thấy 50% |
+| 412×839 | 358×407 | 19 px | 15 px | 13 px | 18 px thấy 60% |
+| 390×844 | 336×412 | 18 px | 15 px | 13 px | 18 px thấy 56% |
+| 375×667 | 321×235 | 13 px | dưới 12 | dưới 12 | 18 px thấy 31% |
+| 360×640 | 306×208 | 12 px | dưới 12 | dưới 12 | 18 px thấy 26% |
 
-Kết luận: bày hai cột/xếp dọc như trên, chữ hạ nấc theo cửa sổ. Chỉ điện
-thoại nằm ngang với bài 250 chữ (chặng 17) không vừa kể cả chữ 15: ở cỡ đó
-hoặc cuộn riêng phần bài, hoặc chia bài hai trang — câu hỏi 1 trong plan.md.
-Bài 120–180 chữ vừa mọi cỡ với chữ từ 15 px trở lên.
+Luật bày bài:
+
+- Máy nằm ngang: chặng đọc dùng thẻ rộng cả cửa sổ, không chừa chỗ cho cảnh
+  3D, bài 58% bề ngang.
+- Chữ bài đọc không dưới 22 px trên máy bảng (riêng cửa sổ thấp hơn 760 px:
+  20 px), không dưới 18 px trên điện thoại. Không hạ chữ thêm để ép cho vừa.
+- Không vừa thì theo câu hỏi 2 trong plan.md: chỉ khung bài cuộn, hoặc chia
+  bài hai trang.
+- Với thẻ như hiện nay (chừa cảnh 3D bên trái): ở 1194×810 cột bài chỉ còn
+  416×636 px, bài 250 chữ chỉ vừa ở 18 px; ở 1024×744 chỉ vừa ở 16 px.
+- Nếu bài đứng riêng một trang ở cỡ chữ tối thiểu: iPad một trang; điện thoại
+  và 704×786 cần hai trang cho bài 250 chữ.
 
 ## Phần chung
 
-- Vào môn: hàng nút môn trên trang tiếng Anh của người chơi lớp 3
-  (`src/ui/english/home-subject-tabs.ts` đã có hàng nút cho lớp 1; mở cho lớp 3
-  với hai nút Tiếng Anh/Tiếng Việt). Cách còn lại là cửa thứ ba ở màn hình đầu
-  (`src/ui/learner-landing.ts`, `src/ui/menu-language-start.ts`); không chọn vì
-  đổi màn hình đầu của cả hai người chơi.
+- Vào môn: câu hỏi 1 trong plan.md. Cách khuyên là màn hình đầu của người
+  chơi lớp 3 có hai nút chung một hàng dưới nút "Bắt đầu phiêu lưu":
+  "Tiếng Anh lớp 1" và "Tiếng Việt lớp 3"; bấm là vào thẳng, trong trang vẫn
+  có hàng nút đổi môn (`src/ui/english/home-subject-tabs.ts`). Hai nút phải
+  chung một hàng vì ở 740×360 nút `#play-english` đã sát đáy (341 trên
+  360 px); mỗi nút khi đó rộng khoảng 162 px như hai nút chọn nhân vật. Cách
+  còn lại giữ màn hình đầu nguyên, phải bấm "Tiếng Anh lớp 1" rồi mới thấy nút
+  "Tiếng Việt". Người chơi lớp 1 không thấy thêm gì, tiến bộ và xu đang có
+  không đổi ở cả hai cách.
 - Luyện hằng ngày: hiện `DAILY_LENGTH = 15`, tiếng Anh tối đa 3
   (`DAILY_ENGLISH_MAX`), lớp 1 Tiếng Việt tối đa 5 (`DAILY_VIET1_MAX`), Toán
   lớp 1 tối đa 7. Lớp 3 hiện Toán lấp phần còn lại (ít nhất 12). Hai phương
   án: Tiếng Việt tối đa 4 (Toán ít nhất 8, khuyên chọn) hoặc tối đa 5 (Toán
-  ít nhất 7). Chỉ câu ngắn, tối đa một câu đọc hiểu.
+  ít nhất 7). Chỉ câu ngắn từ các chặng từ, câu, dấu câu và chính tả; chặng đọc không góp câu vào lượt 15 câu.
+- Lượt đọc hai bài × bốn câu: sao và ô nhớ tính theo từng câu (8 câu), sai
+  câu 1 không làm mất ba câu sau. Gợi ý bậc 2 tô đoạn hai, ba câu có chứa ý
+  cần tìm, không nói ra đáp án. Thời gian đọc lớp 3 là 0,8 giây một tiếng
+  (70–80 tiếng một phút; lớp 1 đang tính 1,5): cả bài tính một lần vào câu
+  đầu, ba câu sau chỉ tính câu hỏi và nút. Nút gợi ý tự nhấp nháy sau 10 giây
+  không chạm (`IDLE_OFFER_MS` trong `src/learning/hint-ladder.ts`): với bài
+  dài phải đợi hết thời gian đọc.
+- Bài 250 chữ đọc hơn ba phút: giữ màn hình sáng khi đang ở bài đọc bằng
+  Screen Wake Lock, nhả ra khi rời bài; máy không có thì bỏ qua, không báo
+  lỗi. Chưa kiểm trên iPad thật cho bản cài ra màn hình chính.
 - Xu và sao như Tiếng Việt lớp 1, qua `src/learning/reward-policy.ts` sẵn có.
 - Tiến bộ phụ huynh: thêm mục Tiếng Việt lớp 3 cạnh mục lớp 1, sáu khối
   thành năm khối mười tám chặng.
@@ -88,4 +119,4 @@ Bài 120–180 chữ vừa mọi cỡ với chữ từ 15 px trở lên.
 - Bài đọc tự viết: 5 chặng đọc × 18 bài = 90 bài (120–250 chữ).
 - Bảng thường: 12 chặng × 48–64 mục; chặng 16: 32 bộ câu.
 - Câu khác nhau: 17 chặng × khoảng 96–108, cộng ôn tập, khoảng 1 700 câu.
-- Sáu đợt làm (phase-01 đến phase-06), khối 1 mở đầu tiên.
+- Sáu đợt làm (phase-01 đến phase-06), mở từng khối khi soát xong, khối 1 trước.
