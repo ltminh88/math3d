@@ -134,7 +134,8 @@
    Both keep 44 px clear on the right instead; a finished first step needs no
    spacer on top of that. Grade-1 maths already keeps the whole steps column
    clear, a scene item's steps start below the button, and the English and
-   Vietnamese cards have their own sheets. */
+   Vietnamese cards have their own sheets. A choose-all or matching card's
+   prompt already keeps 52 px clear (practice-dialog-math-long.css). */
 @media (max-height: 430px) and (orientation: landscape) {
   #dialog-content:not(
       :has(
@@ -153,7 +154,9 @@
         > .daily-steps--grade1,
         > .daily-steps--viet1,
         .english-widget,
-        .daily-scene > .dialog-scene
+        .daily-scene > .dialog-scene,
+        .kit-multi,
+        .kit-match
       )
     )
     .kit-step-card__steps
