@@ -1,10 +1,12 @@
 // A wrong answer opens a remark ("Chưa đúng rồi…"). In a panel docked at the bottom of the window it
 // stood under the answers and pushed all of them up by 21 to 49 px, while the finger was already on
-// its way to the next one. Here every level of the older child's map asks one question in the
-// windows where its panel is docked, and it is answered wrong with real taps: no button may move,
-// and the whole remark has to be in sight. The valley, and the forest on a phone held sideways, open
-// their hint without moving a button as well. (Column sums, tile boards and iPads held sideways:
-// ipad-answers-stay-under-the-finger.spec.ts.)
+// its way to the next one. Here each level of the older child's map asks one question in windows of
+// every kind that docks its panel, and in some where the panel hangs from the top and grows the
+// other way. It is answered wrong with real taps: no button may move, and the whole remark has to
+// be in sight. The valley, and the forest on a phone held sideways, open their hint without moving
+// a button as well. (Column sums, tile boards and iPads held sideways:
+// ipad-answers-stay-under-the-finger.spec.ts; the question that ends a run:
+// answers-stay-in-the-extra-question.spec.ts.)
 import { type Page, test } from '@playwright/test';
 import { startPlaying } from './island-run-play-helpers';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -40,8 +42,23 @@ const WINDOWS: Record<string, (readonly [Size, Level[]])[]> = {
     [[390, 797], EVERY_LEVEL],
     [[360, 616], TIMES_TABLES],
   ],
-  'near-square windows': [[[704, 786], EVERY_LEVEL]],
-  'upright iPads': [[[834, 1170], EVERY_LEVEL]],
+  'near-square windows': [
+    [[704, 786], EVERY_LEVEL],
+    // Higher than that, and wider than high: these panels hang from the top.
+    [
+      [981, 950],
+      ['forest', 'city', 'valley'],
+    ],
+  ],
+  'upright iPads': [
+    [[834, 1170], EVERY_LEVEL],
+    // Beside another app.
+    [
+      [504, 1087],
+      ['field', 'market', 'workshop', 'numberfort'],
+    ],
+    [[504, 1194], ['market']],
+  ],
   'wide windows and phones held sideways': [
     [[1280, 720], TIMES_TABLES],
     [[844, 390], ['forest']],
@@ -100,26 +117,32 @@ function askInPage({ level, question }: { level: string; question: Question | nu
   return taps.filter(Boolean).length;
 }
 
-/** Every button of the panel with its top edge, in the order of the page. */
-function buttonTopsInPage(level: string): [name: string, top: number][] {
+/** Every button of the panel with its left, top, right and bottom edge, in the order of the page. */
+function buttonsInPage(level: string): [name: string, edges: number[]][] {
   return [...document.querySelectorAll<HTMLElement>(`.${level}-panel button`)]
     .filter((button) => button.getClientRects().length > 0)
-    .map((button) => [button.textContent?.trim() ?? '', button.getBoundingClientRect().top]);
+    .map((button) => {
+      const { left, top, right, bottom } = button.getBoundingClientRect();
+      return [button.textContent?.trim() ?? '', [left, top, right, bottom]];
+    });
 }
 
 /** The button that went farthest from its place, if any did. */
 async function moved(
   page: Page,
   level: Level,
-  before: [string, number][],
+  before: [string, number[]][],
   why: string,
 ): Promise<string[]> {
   // A tapped button stays pressed, two pixels lower, for half a second.
   await expect.poll(() => page.evaluate(() => !document.querySelector('button:active'))).toBe(true);
-  const after = await page.evaluate(buttonTopsInPage, level);
+  const after = await page.evaluate(buttonsInPage, level);
   expect(after.length, `${level}: buttons after ${why}`).toBe(before.length);
-  const by = before.map(([, top], i) => Math.round((after[i]?.[1] ?? 0) - top));
-  const most = by.reduce((far, one) => (Math.abs(one) > Math.abs(far) ? one : far), 0);
+  const farthest = (far: number, one: number) => (Math.abs(one) > Math.abs(far) ? one : far);
+  const by = before.map(([, edges], i) =>
+    Math.round(edges.map((edge, k) => (after[i]?.[1][k] ?? 0) - edge).reduce(farthest, 0)),
+  );
+  const most = by.reduce(farthest, 0);
   const count = by.filter((one) => Math.abs(one) > A_HAIR).length;
   return count
     ? [`${why} moved ${count} buttons, "${before[by.indexOf(most)]?.[0]}" by ${most} px`]
@@ -130,8 +153,9 @@ async function faultsIn(page: Page, level: Level, size: Size): Promise<string[]>
   const panel = page.locator(`.${level}-panel`);
   const taps = await page.evaluate(askInPage, { level, question: QUESTION[level] });
   expect(taps, `${level}: a wrong answer to tap`).toBeGreaterThan(0);
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(200);
-  const before = await page.evaluate(buttonTopsInPage, level);
+  const before = await page.evaluate(buttonsInPage, level);
   expect(before.length, `${level}: buttons`).toBeGreaterThan(3);
   const faults: string[] = [];
   if (hintStaysToo(level, size)) {
@@ -160,8 +184,9 @@ for (const [kind, windows] of Object.entries(WINDOWS))
       (levels) => window.__game?.seedProgress({ bridgeComplete: true, completedLevels: levels }),
       EVERY_LEVEL,
     );
-    // The scenes behind the panels are not looked at.
-    await page.addStyleTag({ content: 'canvas { display: none !important; }' });
+    // The scenes behind the panels are not looked at. Linux draws letters a little wider than a Mac.
+    const wider = process.platform === 'darwin' ? '* { letter-spacing: 0.012em !important; }' : '';
+    await page.addStyleTag({ content: `canvas { display: none !important; } ${wider}` });
     const faults: string[] = [];
     for (const [size, levels] of windows)
       for (const level of levels) {

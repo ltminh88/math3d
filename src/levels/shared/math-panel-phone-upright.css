@@ -45,6 +45,16 @@
       ) {
       display: none;
     }
+    /* The valley's row stays for its two arrows: without the bulb they jumped aside. The lamp
+       is drawn taller than they are, so the button takes their height: the row never grows. */
+    &.valley-panel .valley-hint-button {
+      height: 44px;
+      padding-block: 0;
+    }
+    &.valley-panel .valley-hint-button:disabled {
+      display: flex;
+      visibility: hidden;
+    }
     /* Touch floor for every button in the sheet. */
     & button {
       min-height: 44px;

@@ -97,10 +97,17 @@
       order: -1;
     }
   }
+  /* The hint's air belongs below it now, between its box and the question. */
+  @media (min-width: 701px) and (min-height: 560px) {
+    .level-layer .valley-hint {
+      margin-block: 2px 6px;
+    }
+  }
 }
 /* Beside the board the panel hangs from the top and grows downwards: what opens comes under the row
    with the hint button and the two arrows that turn the board, so that row stays too. */
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px),
+  (orientation: landscape) and (min-height: 830px) {
   :where(.valley-panel) {
     display: flex;
     flex-direction: column;

@@ -156,7 +156,7 @@ const en: Record<keyof typeof vi, string> = {
   askNeed: 'How many cars are needed to take everyone?',
   askUnknown: 'What is the missing number?',
   askPart: 'Work out first: {text} = ?',
-  askTerm: 'What goes in place {pos}?',
+  askTerm: 'What is the {posth} number?',
   askValue: 'What is the final result?',
   askLeftOver: 'How many {item} are left?',
   askEach: 'How many {item} does each group get?',
