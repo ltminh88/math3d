@@ -77,23 +77,24 @@
     & [data-sentence] .kit-match,
     & [data-sentence] .kit-match__columns,
     & [data-sentence] .kit-match__column {
-      gap: 6px;
+      gap: 8px;
     }
     & [data-sentence] :is(.kit-match__left, .kit-match__right) {
-      padding-block: 6px;
+      padding-block: 2px;
     }
     & [data-sentence] .kit-match__left {
       padding-inline: 10px 22px;
+    }
+    /* A pair of pictures stays on one line: wrapped, it stretches every
+       row of the board with it. */
+    & [data-sentence] .kit-match__right {
+      padding-inline: 6px;
+      white-space: nowrap;
     }
     /* Rows sized by the questions as they stand, not by a picture squeezed
        to one glyph a line: 1fr rows made every button 104 px tall. */
     & [data-sentence] .kit-match__column {
       grid-auto-rows: auto;
-    }
-    /* A pair of pictures at 40 px wraps to two lines in this column and
-       stretches every row with it. */
-    & [data-sentence] .kit-match__right {
-      font-size: 32px;
     }
   }
 }
