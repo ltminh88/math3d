@@ -56,9 +56,9 @@ export const END_START_EN = {
   startFootball:
     'In the afternoon, the children finish playing football at the time on the clock. They played for {n} minutes. What time did they start?',
   endNap:
-    'Around noon, the baby falls asleep at the time on the clock. The baby sleeps for {n} minutes. What time does the baby wake up?',
+    'After lunch, the baby falls asleep at the time on the clock. The baby sleeps for {n} minutes. What time does the baby wake up?',
   startNap:
-    'Around noon, the baby wakes up at the time on the clock. The baby slept for {n} minutes. What time did the baby fall asleep?',
+    'After lunch, the baby wakes up at the time on the clock. The baby slept for {n} minutes. What time did the baby fall asleep?',
   endCooking:
     'In the afternoon, Mum starts cooking dinner at the time on the clock. It takes her {n} minutes. What time does she finish?',
   startCooking:

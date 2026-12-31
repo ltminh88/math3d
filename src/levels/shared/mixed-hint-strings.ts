@@ -161,7 +161,7 @@ export const mixedHintTable = {
     planWpSharedAtFirst: 'Multiply what each child gets by the number of children.',
     lookGapTimes: '"Times as big" means multiply.',
     planGapTimes: 'Multiply the number you have by the number of times.',
-    lookGiamTimes: '"Times smaller" means: divide into equal parts.',
+    lookGiamTimes: '"Times smaller" means divide by that number.',
     planGiamTimes: 'Divide the number you have by the number of times.',
     lookThemUnits: 'More units means add that many to the number.',
     planThemUnits: 'Add the units to the number you have.',

@@ -1,6 +1,7 @@
 // Texts of time items for 7-9 year olds (vi source, KNTT terms; en mirror). Generators
 // only name keys. Digital times are one key (`digital` = "8:15"); weekdays are one key
 // per weekday (`wd_1` = "thứ Hai"); Roman numerals are one key (`roman` = "VIII").
+import { englishOrdinal } from '../i18n/english-ordinal';
 import { defineStrings } from '../i18n/i18n';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import { END_START_EN, END_START_VI } from './time-end-start-strings';
@@ -120,12 +121,6 @@ export function renderPromptWith(tr: Translator, prompt: PromptRef): string {
   return tr(prompt.key, params);
 }
 
-/** 1st, 2nd, 3rd, 4th, 11th, 21st: a day of the month as English says it. */
-function ordinal(day: number): string {
-  const ending = ['th', 'st', 'nd', 'rd'][day % 10] ?? 'th';
-  return `${day}${day > 10 && day < 14 ? 'th' : ending}`;
-}
-
 /** Every day param (d, d1, d2) also comes as an English ordinal: {dth}, {d1th}, {d2th}. */
 const MONTHS = [
   'January',
@@ -146,7 +141,7 @@ function withOrdinals(prompt: PromptRef): PromptRef {
   const params = { ...prompt.params };
   for (const name of ['d', 'd1', 'd2']) {
     const day = params[name];
-    if (typeof day === 'number') params[`${name}th`] = ordinal(day);
+    if (typeof day === 'number') params[`${name}th`] = englishOrdinal(day);
   }
   // English says the month's name: {mName} rides beside the month number.
   if (typeof params.m === 'number') params.mName = MONTHS[params.m - 1] ?? params.m;
