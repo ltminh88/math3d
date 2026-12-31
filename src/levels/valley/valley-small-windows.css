@@ -55,31 +55,3 @@
     display: none;
   }
 }
-
-/* 360-375 x 590-650, a low upright phone: the card stands on the window's
-   foot, so a hint opening under the answers lifted every button by the
-   hint's height. Its room stands empty at the foot from the start. */
-@media (min-width: 360px) and (max-width: 375px) and (min-height: 590px) and (max-height: 650px) {
-  .level-layer .valley-hint {
-    min-height: 44px;
-    margin-top: 0;
-    padding-block: 4px;
-    font-size: 13px;
-    line-height: 1.3;
-  }
-  .level-layer .valley-panel:has(> .valley-hint[hidden]) {
-    padding-bottom: 46px;
-  }
-  .level-layer .valley-panel.valley-panel .valley-hint-button:disabled {
-    display: flex;
-    visibility: hidden;
-  }
-  @media (min-height: 601px) {
-    .level-layer .valley-panel:has(> .valley-hint[hidden]) {
-      padding-bottom: 50px;
-    }
-  }
-  .level-layer .valley-panel.valley-panel.valley-panel > * {
-    flex-shrink: 0;
-  }
-}
