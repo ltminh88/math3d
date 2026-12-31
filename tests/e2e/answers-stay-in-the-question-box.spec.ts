@@ -108,6 +108,36 @@ test('no answer moves when a practice question is answered wrong', async ({ page
   expect(faults).toEqual([]);
 });
 
+test('the answers stand still at once, not only when the next frame is drawn', async ({ page }) => {
+  await startPlaying(page);
+  const faults: string[] = [];
+  // Where the box stands upright: beside a picture the remark has room without it growing.
+  for (const size of WINDOWS.slice(0, 4)) {
+    await page.setViewportSize(size);
+    const asked = await page.evaluate(
+      () => window.__game?.openPracticeItem('geo-circle-parts', 1, 1).steps[0],
+    );
+    if (asked?.kind !== 'choice') throw new Error('no buttons to choose from');
+    await waitDialogSettled(page);
+    await framesDrawn(page);
+    const moved = await page.evaluate((right) => {
+      const all = [...document.querySelectorAll<HTMLElement>('.daily-steps .kit-choices button')];
+      const wrong = all.find(
+        (b) => (b.getAttribute('aria-label') ?? b.textContent?.trim()) !== right,
+      );
+      const box = document.querySelector('#dialog') as HTMLElement;
+      const before = { top: wrong?.getBoundingClientRect().top ?? 0, height: box.offsetHeight };
+      wrong?.click();
+      const after = { top: wrong?.getBoundingClientRect().top ?? 0, height: box.offsetHeight };
+      return { grown: after.height - before.height, far: Math.abs(after.top - before.top) };
+    }, asked.label);
+    const what = `${size.width}x${size.height}`;
+    expect(moved.grown, `${what}: the remark opened below`).toBeGreaterThan(20);
+    if (moved.far > A_HAIR) faults.push(`${what}: an answer moved by ${Math.round(moved.far)} px`);
+  }
+  expect(faults).toEqual([]);
+});
+
 test('no answer moves when a question of the tables is answered wrong', async ({ page }) => {
   await startPlaying(page);
   await page.evaluate(() => window.__game?.teleport(-3, 3.6));

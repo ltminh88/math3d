@@ -22,12 +22,9 @@ let steps = 1;
 let resized: (() => void)[] = [];
 let page = new EventTarget();
 
-/** The dialog as the code sees it: the layout always puts it in the middle. */
+/** The dialog as the code sees it. */
 class Box extends EventTarget {
   readonly style = { translate: '' };
-  get offsetTop(): number {
-    return (WINDOW - height) / 2;
-  }
   querySelectorAll(): { length: number } {
     return { length: steps };
   }
@@ -36,13 +33,23 @@ let box = new Box();
 
 const ask = (body: string): void => holdQuestionBox(box as unknown as HTMLElement, body);
 const touch = (): boolean => box.dispatchEvent(new Event('pointerdown'));
-/** The box takes this height: the layout centres it, then the observer speaks. */
+/** The box takes this height, then the observer speaks. */
 function grow(to: number): void {
   height = to;
   for (const tell of resized) tell();
 }
-const topEdge = (): number =>
-  box.offsetTop + Number.parseFloat(box.style.translate.split(' ')[1] ?? '0');
+/** `22px - 50dvh + 50%` as the browser works it out: `100%` is the height the box has now. */
+const inPixels = (sum: string): number =>
+  [...sum.matchAll(/(^|[+-]) ?([\d.]+)(px|dvh|%)/g)].reduce((total, [, sign, n, unit]) => {
+    const whole = unit === 'px' ? 100 : unit === '%' ? height : WINDOW;
+    return total + ((sign === '-' ? -1 : 1) * Number(n) * whole) / 100;
+  }, 0);
+/** Where the box stands: the layout centres it, `translate` moves it from there. */
+function topEdge(): number {
+  const written = /^0 max\((.+), min\((.+), (.+)\)\)$/.exec(box.style.translate);
+  const [highest = 0, wanted = 0, lowest = 0] = (written ?? []).slice(1).map(inPixels);
+  return (WINDOW - height) / 2 + Math.max(highest, Math.min(wanted, lowest));
+}
 const roomBelow = (): number => WINDOW - MARGIN - height - topEdge();
 
 beforeEach(() => {
@@ -52,7 +59,10 @@ beforeEach(() => {
   page = new EventTarget();
   vi.stubGlobal('innerHeight', WINDOW);
   vi.stubGlobal('innerWidth', 1194);
-  vi.stubGlobal('getComputedStyle', () => ({ maxHeight: `${TALLEST}px` }));
+  vi.stubGlobal('getComputedStyle', () => ({
+    height: `${height}px`,
+    maxHeight: `${TALLEST}px`,
+  }));
   vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
   vi.stubGlobal(
     'ResizeObserver',
@@ -93,6 +103,26 @@ describe('the box of a question', () => {
       grow(300);
       expect(topEdge(), type).toBe(162);
     }
+  });
+
+  it('stands still in the very layout in which it grows, before the observer speaks', () => {
+    ask(PRACTICE);
+    grow(400);
+    touch();
+    height = 458;
+    expect(topEdge()).toBe(200);
+    height = 620;
+    expect(topEdge()).toBe(162);
+  });
+
+  it('keeps an edge between two pixels', () => {
+    ask(PRACTICE);
+    grow(528.21875);
+    const before = topEdge();
+    expect(before).toBe(135.890625);
+    touch();
+    height = 561.21875;
+    expect(topEdge()).toBe(before);
   });
 
   it('starts higher where the remark of a wrong answer would not fit below', () => {
