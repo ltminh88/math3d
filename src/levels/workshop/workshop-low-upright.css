@@ -40,6 +40,9 @@
     & :is(.feedback, .hint-area, .workshop-actions) {
       margin-block: 0;
     }
+    & .feedback {
+      margin-bottom: 4px;
+    }
     & .workshop-board {
       padding-block: 0;
     }

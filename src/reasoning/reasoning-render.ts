@@ -1,4 +1,5 @@
 // Renders a reasoning prompt in the current language.
+import { englishOrdinal } from '../i18n/english-ordinal';
 import { reasoningStrings } from './reasoning-string-table';
 import type { PromptRef } from './reasoning-types';
 
@@ -12,6 +13,8 @@ export function renderPrompt(prompt: PromptRef): string {
       typeof value === 'string' && value.startsWith('i:')
         ? reasoningStrings(`item_${value.slice(2)}` as Key)
         : value;
+  // English says a place in a row as an ordinal: "the 5th number".
+  if (typeof params.pos === 'number') params.posth = englishOrdinal(params.pos);
   // The contrast second question starts again from the same number.
   const againKey =
     prompt.params?.again === 1

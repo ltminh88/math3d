@@ -56,9 +56,9 @@ export const END_START_EN = {
   startFootball:
     'In the afternoon, the children finish playing football at the time on the clock. They played for {n} minutes. What time did they start?',
   endNap:
-    'At noon, the baby falls asleep at the time on the clock. The baby sleeps for {n} minutes. What time does the baby wake up?',
+    'After lunch, the baby falls asleep at the time on the clock. The baby sleeps for {n} minutes. What time does the baby wake up?',
   startNap:
-    'At noon, the baby wakes up at the time on the clock. The baby slept for {n} minutes. What time did the baby fall asleep?',
+    'After lunch, the baby wakes up at the time on the clock. The baby slept for {n} minutes. What time did the baby fall asleep?',
   endCooking:
     'In the afternoon, Mum starts cooking dinner at the time on the clock. It takes her {n} minutes. What time does she finish?',
   startCooking:
@@ -68,9 +68,9 @@ export const END_START_EN = {
   startCarTrip:
     "In the morning, Nam's family arrives at their home village by car at the time on the clock. The drive took {n} minutes. What time did they leave?",
   endLunch:
-    'At noon, the class starts lunch at the time on the clock. Lunch lasts {n} minutes. What time does lunch end?',
+    'Around noon, the class starts lunch at the time on the clock. Lunch lasts {n} minutes. What time does lunch end?',
   startLunch:
-    'At noon, the class finishes lunch at the time on the clock. Lunch lasted {n} minutes. What time did lunch start?',
+    'Around noon, the class finishes lunch at the time on the clock. Lunch lasted {n} minutes. What time did lunch start?',
   askEndTime: 'The end time is:',
   askStartTime: 'The start time is:',
 };
