@@ -1,0 +1,48 @@
+/* Numberfort card in the small window ranges (level-cards-small-windows.spec.ts):
+   a near-square tablet window, a low sideways phone, a low upright phone and a
+   low computer window. Each range is fenced by width and height together, so
+   no other frame changes. Buttons stay at least 44 px, letters at least
+   13 px, and the hint's room is reserved so the buttons stand still while
+   it opens. */
+
+/* 700-800 x 730-830, near square: a column sum's sheet grew over the zoom
+   buttons as steps and hints piled up, and the answers climbed with it. The
+   sheet stops below the zoom buttons, as the garden's does, the sum picture
+   shrinks instead, and the hint's room stands empty from the start. */
+@media (min-width: 700px) and (max-width: 800px) and (min-height: 730px) and (max-height: 830px) {
+  .level-layer .numberfort-panel:has(> .numberfort-scene[data-keeps-answers]) {
+    max-height: calc(100% - 164px);
+  }
+  .level-layer .numberfort-hint {
+    min-height: 44px;
+    margin-top: 4px;
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .level-layer .numberfort-panel .feedback {
+    margin-top: 4px;
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .level-layer .numberfort-panel:has(> .numberfort-hint[hidden]) {
+    padding-bottom: 60px;
+  }
+  .level-layer .numberfort-panel .kit-pad__display {
+    min-height: 36px;
+    line-height: 36px;
+  }
+  .level-layer .numberfort-scene svg {
+    max-height: 140px;
+  }
+  @media (max-width: 700px) {
+    .level-layer .numberfort-panel:has(> .numberfort-hint[hidden]) {
+      padding-bottom: 50px;
+    }
+    .level-layer .numberfort-panel.numberfort-panel .numberfort-hint-button:disabled {
+      display: flex;
+      visibility: hidden;
+    }
+  }
+}

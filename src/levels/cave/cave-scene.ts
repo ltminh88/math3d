@@ -22,6 +22,7 @@ import { installCaveTestHook } from './cave-test-hook';
 import './cave-level.css';
 import './cave-celebration-and-responsive.css';
 import './cave-phone-landscape.css';
+import './cave-small-windows.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

@@ -28,6 +28,7 @@ import './garden-level.css';
 import '../shared/level-column-sums.css';
 import '../shared/level-column-sums-small.css';
 import './garden-celebration-and-responsive.css';
+import './garden-small-windows.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 
