@@ -127,16 +127,18 @@
   }
 }
 
-/* Low sideways frames: the round close button hangs over the steps column's first
-   two lines, and the floated spacer in practice-dialog-math.css keeps only the
-   first line of the first step clear of it. A finished step's tick line and the
-   open step's prompt ran under the button on the second line (12 px at 568x320).
-   Both keep 44 px clear on the right instead; a finished first step needs no
-   spacer on top of that. Grade-1 maths already keeps the whole steps column
-   clear, a scene item's steps start below the button, and the English and
-   Vietnamese cards have their own sheets. A choose-all or matching card's
-   prompt already keeps 52 px clear (practice-dialog-math-long.css). */
+/* Low sideways phones: the round close button hangs over the top of the steps column and
+   reaches 33 px into it (39 px on frames under 360 px high). The floated spacer in
+   practice-dialog-math.css keeps only the first line of the first step clear of it, so once the
+   steps scrolled, another line (a finished step's number, the next question) stood half under
+   the button. Finished steps and the open question keep that corner clear on every line
+   instead, and the spacer goes. Left alone: grade-1 maths and Vietnamese (their own sheets), a
+   question with a drawing (its steps start below the button), and the prompts of statements to
+   pick and matching cards (practice-dialog-math-long.css keeps 52 px clear for them). */
 @media (max-height: 430px) and (orientation: landscape) {
+  #dialog-content {
+    --clear-of-close: 36px;
+  }
   #dialog-content:not(
       :has(
         > .daily-steps--grade1,
@@ -145,9 +147,8 @@
         .daily-scene > .dialog-scene
       )
     )
-    .kit-step-card__steps
     .kit-step--done {
-    padding-right: 44px;
+    padding-right: var(--clear-of-close);
   }
   #dialog-content:not(
       :has(
@@ -159,15 +160,26 @@
         .kit-match
       )
     )
-    .kit-step-card__steps
     .kit-step:not(.kit-step--done)
     .kit-step__prompt {
-    padding-right: 44px;
+    padding-right: var(--clear-of-close);
   }
-  #dialog-content
+  #dialog-content:not(
+      :has(
+        > .daily-steps--grade1,
+        > .daily-steps--viet1,
+        .english-widget,
+        .daily-scene > .dialog-scene
+      )
+    )
     .kit-step-card__steps
-    .kit-step:first-child.kit-step--done
+    .kit-step:first-child
     .kit-step__prompt::before {
     content: none;
+  }
+}
+@media (max-height: 359px) and (orientation: landscape) {
+  #dialog-content {
+    --clear-of-close: 42px;
   }
 }
