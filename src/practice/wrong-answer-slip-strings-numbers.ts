@@ -36,7 +36,7 @@ export const NUMBER_SLIP_EN: Record<keyof typeof NUMBER_SLIP_VI, string> = {
   slipTimesFirstSide: 'On the side with no brackets, do × and ÷ first. Work out each side again.',
   slipTimesFirst: 'With × or ÷ and + or − together, do × and ÷ first.',
   slipReadEachDigit:
-    'That is close, but not every digit matches. Read again, digit by digit from the left.',
+    'Close, but not every digit matches. Read again, digit by digit from the left.',
   slipDigitsSwapped:
     'All the digits are there, but two have changed places. Read from left to right.',
   slipZeroLeftOut: 'You left out a zero. How many digits does this number have?',
@@ -45,7 +45,7 @@ export const NUMBER_SLIP_EN: Record<keyof typeof NUMBER_SLIP_VI, string> = {
   slipNoteZeroMore: 'You read one zero too many. Count the zeros printed on the note again.',
   slipNoteZeroLess: 'You read one zero too few. Count the zeros printed on the note again.',
   slipNoteRead: 'Not that one. Read the number printed on the note from left to right.',
-  slipNoteExchange: 'Count up in {small} đồng notes until you reach {big} đồng.',
+  slipNoteExchange: 'Count up in {small} dong notes until you reach {big} dong.',
   slipFracUnderLine:
     'Look at the number under the line again: it says how many equal parts there are.',
   slipFracWords: 'The words tell you the number under the line. Read them again.',

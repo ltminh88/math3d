@@ -15,7 +15,7 @@ export const PERIMETER_AREA_SLIP_VI = {
   slipCutPerimeter: 'Bạn trừ chu vi của hình vuông nhỏ rồi. Phải trừ diện tích của nó cơ mà.',
   slipThatIsArea: 'Đó là diện tích, số ô vuông bên trong. Chu vi là độ dài một vòng quanh hình cơ.',
   slipSideFromAreaByFour:
-    'Bạn chia diện tích cho 4 rồi. Số nào nhân với chính nó thì ra diện tích hình vuông nhỉ?',
+    'Bạn chia diện tích cho 4 rồi. Số nào nhân với chính nó thì ra diện tích nhỉ?',
   slipHalfWay: 'Bạn mới cộng một cạnh dài với một cạnh ngắn. Hình có đủ 4 cạnh cơ mà.',
   slipLengthOnce: 'Bạn mới bớt chiều dài một lần. Trong chu vi có tới hai chiều dài cơ mà.',
   slipTwoSidesOnly: 'Bạn mới cộng hai cạnh. Nhìn hình đếm lại xem còn cạnh nào nữa không nhé.',
