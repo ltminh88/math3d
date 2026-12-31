@@ -67,4 +67,8 @@
     min-height: 36px;
     line-height: 36px;
   }
+  .level-layer .numberfort-panel :is(.kit-step-card__story, .kit-step__prompt) {
+    font-size: 14px;
+    line-height: 1.2;
+  }
 }

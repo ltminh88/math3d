@@ -60,6 +60,9 @@
   .level-layer .workshop-station {
     display: none;
   }
+  .level-layer .workshop-guide {
+    display: none;
+  }
   .level-layer .workshop-board {
     padding-block: 4px;
   }
