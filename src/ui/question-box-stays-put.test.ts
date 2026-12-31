@@ -1,14 +1,14 @@
-// The box of a question keeps its top edge while remarks and hints open in it.
+// The box of a question stands where the question put it while remarks and hints open in it.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Question } from '../quiz/question-types';
 import { skillItemHtml } from './daily-skill-item-html';
 import { holdQuestionBox, letQuestionBoxGo } from './question-box-stays-put';
 import { quizBodyHtml } from './quiz-dialog-templates';
 
-const WINDOW = 800;
-/** The sheet leaves 18 px above and below the tallest box. */
-const MARGIN = 18;
-const TALLEST = WINDOW - 2 * MARGIN;
+let WINDOW = 800;
+/** The sheet leaves this many px above and below the tallest box. */
+let MARGIN = 18;
+const tallest = (): number => WINDOW - 2 * MARGIN;
 
 const PRACTICE = skillItemHtml(0, 15, null);
 const EXAM = skillItemHtml(0, 10, null, '1', { exam: true });
@@ -17,62 +17,95 @@ const TABLES = quizBodyHtml(
   { bridgeMode: true, bridge: 0, segments: 6 },
 );
 
-let height = 0;
-let steps = 1;
-let resized: (() => void)[] = [];
-let page = new EventTarget();
-
-/** The dialog as the code sees it. */
+class Part {
+  readonly style = { display: '' };
+  constructor(public height = 0) {}
+}
+/** The dialog as the code sees it: a question, and what has opened below it. */
 class Box extends EventTarget {
   readonly style = { translate: '' };
-  querySelectorAll(): { length: number } {
-    return { length: steps };
+  /** The question by itself; the remark and the hint come on top of it. */
+  asking = 0;
+  steps = 1;
+  done = 0;
+  readonly remark = new Part();
+  readonly hint = new Part();
+  readonly list = { scrollTop: 0 };
+  shown(): Part[] {
+    return [this.remark, this.hint].filter(({ style }) => style.display !== 'none');
+  }
+  /** A list has less to scroll while parts of it are hidden: a layout pulls it back. */
+  layout(): { height: string; maxHeight: string } {
+    this.list.scrollTop = Math.min(this.list.scrollTop, this.shown().length === 2 ? 40 : 0);
+    return { height: `${this.height}px`, maxHeight: `${tallest()}px` };
+  }
+  get height(): number {
+    const opened = this.shown().reduce((sum, part) => sum + part.height, 0);
+    return Math.min(this.asking + opened, tallest());
+  }
+  querySelectorAll(parts: string): unknown[] {
+    if (parts.includes('.feedback')) return [this.remark, this.hint];
+    if (parts.includes('.daily-steps')) return [this.list];
+    expect(parts).toMatch(/^\.kit-step(--done)?$/);
+    return new Array(parts === '.kit-step' ? this.steps : this.done).fill(null);
   }
 }
 let box = new Box();
+let page = new EventTarget();
+let observers: (() => void)[] = [];
 
-const ask = (body: string): void => holdQuestionBox(box as unknown as HTMLElement, body);
-const touch = (): boolean => box.dispatchEvent(new Event('pointerdown'));
-/** The box takes this height, then the observer speaks. */
-function grow(to: number): void {
-  height = to;
-  for (const tell of resized) tell();
+function ask(body: string, asking: number): void {
+  Object.assign(box, { asking, steps: 1, done: 0 });
+  box.remark.height = 0;
+  box.hint.height = 0;
+  holdQuestionBox(box as unknown as HTMLElement, body);
 }
-/** `22px - 50dvh + 50%` as the browser works it out: `100%` is the height the box has now. */
-const inPixels = (sum: string): number =>
-  [...sum.matchAll(/(^|[+-]) ?([\d.]+)(px|dvh|%)/g)].reduce((total, [, sign, n, unit]) => {
-    const whole = unit === 'px' ? 100 : unit === '%' ? height : WINDOW;
-    return total + ((sign === '-' ? -1 : 1) * Number(n) * whole) / 100;
-  }, 0);
+const touch = (type = 'pointerdown'): boolean => box.dispatchEvent(new Event(type));
+/** The page has changed: the observer speaks. */
+const changed = (): void => {
+  for (const tell of observers) tell();
+};
+function turnTo(height: number, margin: number): void {
+  WINDOW = height;
+  MARGIN = margin;
+  vi.stubGlobal('innerHeight', WINDOW);
+}
+const told = (): boolean => page.dispatchEvent(new Event('resize'));
+
+/** `max(0px, 50dvh - 50% - 18px)` as the browser works it out: `100%` is the box's height now. */
+function inPixels(sum: string): number {
+  const plain = sum
+    .replace(/([\d.]+)px/g, '$1')
+    .replace(/([\d.]+)dvh/g, (_, n) => String((Number(n) * WINDOW) / 100))
+    .replace(/([\d.]+)%/g, (_, n) => String((Number(n) * box.height) / 100))
+    .replace(/\b(max|min)\(/g, 'Math.$1(');
+  expect(plain).toMatch(/^(Math\.(max|min)|[\d.\s+\-*(),])+$/);
+  return Number(new Function(`return ${plain}`)());
+}
 /** Where the box stands: the layout centres it, `translate` moves it from there. */
 function topEdge(): number {
-  const written = /^0 max\((.+), min\((.+), (.+)\)\)$/.exec(box.style.translate);
-  const [highest = 0, wanted = 0, lowest = 0] = (written ?? []).slice(1).map(inPixels);
-  return (WINDOW - height) / 2 + Math.max(highest, Math.min(wanted, lowest));
+  const [, down = '0'] = /^0 (.+)$/.exec(box.style.translate) ?? [];
+  return (WINDOW - box.height) / 2 + inPixels(down);
 }
-const roomBelow = (): number => WINDOW - MARGIN - height - topEdge();
+const roomBelow = (): number => WINDOW - MARGIN - box.height - topEdge();
 
 beforeEach(() => {
-  steps = 1;
-  resized = [];
   box = new Box();
   page = new EventTarget();
-  vi.stubGlobal('innerHeight', WINDOW);
+  observers = [];
+  turnTo(800, 18);
   vi.stubGlobal('innerWidth', 1194);
-  vi.stubGlobal('getComputedStyle', () => ({
-    height: `${height}px`,
-    maxHeight: `${TALLEST}px`,
-  }));
+  vi.stubGlobal('getComputedStyle', () => box.layout());
   vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
   vi.stubGlobal(
-    'ResizeObserver',
+    'MutationObserver',
     class {
       constructor(private readonly tell: () => void) {}
       observe() {
-        resized.push(this.tell);
+        observers.push(this.tell);
       }
       disconnect() {
-        resized = resized.filter((one) => one !== this.tell);
+        observers = observers.filter((one) => one !== this.tell);
       }
     },
   );
@@ -84,124 +117,178 @@ afterEach(() => {
 
 describe('the box of a question', () => {
   it('stands in the middle until it is touched, however late a picture arrives', () => {
-    ask(PRACTICE);
-    grow(300);
+    ask(PRACTICE, 300);
     expect(topEdge()).toBe(250);
-    grow(500);
+    box.asking = 500;
     expect(topEdge()).toBe(150);
   });
 
   it('keeps its top edge from the first touch on and rises only by what does not fit', () => {
     for (const type of ['pointerdown', 'click', 'keydown']) {
-      ask(PRACTICE);
-      grow(400);
-      box.dispatchEvent(new Event(type));
-      grow(458);
+      ask(PRACTICE, 400);
+      touch(type);
+      box.remark.height = 58;
       expect(topEdge(), type).toBe(200);
-      grow(620);
-      expect(topEdge(), type).toBe(162);
-      grow(300);
-      expect(topEdge(), type).toBe(162);
+      box.hint.height = 162;
+      expect([topEdge(), roomBelow()], type).toEqual([162, 0]);
     }
   });
 
-  it('stands still in the very layout in which it grows, before the observer speaks', () => {
-    ask(PRACTICE);
-    grow(400);
-    touch();
-    height = 458;
-    expect(topEdge()).toBe(200);
-    height = 620;
-    expect(topEdge()).toBe(162);
-  });
-
   it('keeps an edge between two pixels', () => {
-    ask(PRACTICE);
-    grow(528.21875);
+    ask(PRACTICE, 528.21875);
     const before = topEdge();
     expect(before).toBe(135.890625);
     touch();
-    height = 561.21875;
+    box.remark.height = 33;
     expect(topEdge()).toBe(before);
   });
 
   it('starts higher where the remark of a wrong answer would not fit below', () => {
-    ask(PRACTICE);
-    grow(700);
+    ask(PRACTICE, 700);
     expect([topEdge(), roomBelow()]).toEqual([22, 60]);
     touch();
-    grow(758);
+    box.remark.height = 58;
     expect(topEdge()).toBe(22);
-    grow(TALLEST);
+    box.hint.height = 100;
     expect(topEdge()).toBe(MARGIN);
   });
 
   it('leaves more room in a question of the tables: its stones open at once', () => {
-    ask(TABLES);
-    grow(528);
+    ask(TABLES, 528);
     expect([topEdge(), roomBelow()]).toEqual([64, 190]);
     vi.stubGlobal('innerWidth', 390);
-    ask(TABLES);
-    grow(491);
+    ask(TABLES, 491);
     expect([topEdge(), roomBelow()]).toEqual([66, 225]);
   });
 
-  it('gives the next step of a question the same room, and never comes down for it', () => {
-    ask(PRACTICE);
-    grow(500);
+  it('gives each step the place it would have had from the start', () => {
+    for (const news of [() => touch('click'), changed]) {
+      ask(PRACTICE, 400);
+      touch();
+      box.remark.height = 33;
+      changed();
+      expect(topEdge()).toBe(200);
+      // "Right!" stays on show while the next step opens.
+      Object.assign(box, { steps: 2, done: 1, asking: 500 });
+      news();
+      expect(topEdge()).toBe(150);
+      box.remark.height = 58;
+      changed();
+      expect(topEdge()).toBe(150);
+      Object.assign(box, { done: 2, asking: 440 });
+      news();
+      expect(topEdge()).toBe(180);
+    }
+  });
+
+  it('stays while the page changes in the middle of a step', () => {
+    ask(PRACTICE, 400);
     touch();
-    steps = 2;
-    grow(640);
-    expect([topEdge(), roomBelow()]).toEqual([82, 60]);
-    grow(690);
-    expect(topEdge()).toBe(82);
-    steps = 3;
-    grow(400);
-    expect(topEdge()).toBe(82);
+    for (const [steps, asking, top] of [
+      [1, 400, 200],
+      [2, 480, 160],
+      [3, 500, 150],
+    ]) {
+      Object.assign(box, { steps, asking });
+      changed();
+      box.asking += 20;
+      touch('click');
+      changed();
+      expect(topEdge(), `step ${steps}`).toBe(top);
+    }
+  });
+
+  it('stays when a question without steps is over: its answers are still on show', () => {
+    for (const body of [PRACTICE, TABLES]) {
+      ask(body, 400);
+      box.steps = 0;
+      const before = topEdge();
+      touch();
+      box.remark.height = 33;
+      box.asking = 440;
+      touch('click');
+      changed();
+      expect(topEdge()).toBe(before);
+    }
+  });
+
+  it('leaves everything on show as it was once it has measured the question', () => {
+    ask(PRACTICE, 400);
+    touch();
+    box.remark.height = 33;
+    box.hint.height = 80;
+    box.list.scrollTop = 25;
+    told();
+    expect([box.remark.style.display, box.hint.style.display]).toEqual(['', '']);
+    expect([box.height, box.list.scrollTop]).toEqual([513, 25]);
   });
 
   it('never leaves the margin of the tallest box', () => {
     for (const body of [PRACTICE, TABLES])
-      for (let asked = 200; asked <= TALLEST; asked += 7)
-        for (let later = 200; later <= TALLEST; later += 11) {
-          ask(body);
-          grow(asked);
+      for (let asked = 200; asked <= tallest(); asked += 7)
+        for (let opened = 0; opened <= 300; opened += 11) {
+          ask(body, asked);
           const before = topEdge();
           touch();
-          grow(later);
+          expect(topEdge()).toBe(before);
+          box.remark.height = opened;
           expect(topEdge()).toBeGreaterThanOrEqual(MARGIN);
           expect(roomBelow()).toBeGreaterThanOrEqual(0);
-          const needed = Math.max(0, before + later - (WINDOW - MARGIN));
+          const needed = Math.max(0, before + box.height - (WINDOW - MARGIN));
           expect(before - topEdge()).toBe(needed);
         }
   });
 
-  it('is centred again when the device turns, and let go for another dialog', () => {
-    ask(PRACTICE);
-    grow(400);
+  it('finds the place of its question again after a turn, and the old one after a turn back', () => {
+    ask(PRACTICE, 400);
     touch();
-    grow(500);
+    box.remark.height = 58;
+    box.hint.height = 60;
     expect(topEdge()).toBe(200);
-    page.dispatchEvent(new Event('resize'));
-    expect(topEdge()).toBe(150);
+    turnTo(1100, 18);
+    told();
+    expect(topEdge()).toBe(350);
+    turnTo(800, 18);
+    told();
+    expect(topEdge()).toBe(200);
+  });
+
+  it('is inside a lower window at once, before the page has heard of the turn', () => {
+    ask(PRACTICE, 700);
     touch();
-    grow(560);
-    expect(topEdge()).toBe(150);
-    ask('<p class="dialog-copy">Chào bạn!</p>');
+    box.remark.height = 58;
+    turnTo(390, 6);
+    expect([box.height, topEdge()]).toEqual([378, 6]);
+  });
+
+  it('is centred again before the first touch when the device turns', () => {
+    ask(PRACTICE, 400);
+    turnTo(500, 6);
+    told();
+    expect(topEdge()).toBe(34);
+    box.asking = 300;
+    expect(topEdge()).toBe(100);
+  });
+
+  it('is let go for another dialog', () => {
+    ask(PRACTICE, 400);
+    touch();
+    expect(box.style.translate).not.toBe('');
+    ask('<p class="dialog-copy">Chào bạn!</p>', 300);
     expect(box.style.translate).toBe('');
-    expect(resized).toEqual([]);
+    expect(observers).toEqual([]);
     touch();
-    page.dispatchEvent(new Event('resize'));
+    touch('click');
+    told();
     expect(box.style.translate).toBe('');
   });
 
   it('is held in a practice test too, and let go when the dialog closes', () => {
-    ask(EXAM);
-    grow(400);
+    ask(EXAM, 400);
     touch();
-    grow(500);
+    box.remark.height = 58;
     expect(topEdge()).toBe(200);
     letQuestionBoxGo();
-    expect([box.style.translate, resized]).toEqual(['', []]);
+    expect([box.style.translate, observers]).toEqual(['', []]);
   });
 });
