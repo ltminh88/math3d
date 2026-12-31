@@ -118,8 +118,7 @@
     min-height: 36px;
     line-height: 36px;
   }
-  .level-layer
-    .workshop-panel.workshop-panel:is(:has(.kit-step--done), :has(.kit-choices--long)) {
+  .level-layer .workshop-panel.workshop-panel:is(:has(.kit-step--done), :has(.kit-choices--long)) {
     grid-template-rows: auto 0 minmax(0, 1fr) auto 56px;
   }
   @media (max-width: 700px) {
