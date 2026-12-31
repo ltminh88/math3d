@@ -65,6 +65,7 @@
     }
   }
 }
+
 /* The very smallest phone: beside the keys the words had a column of 54 px, eleven lines of it, and
    the remark opened below the edge of the panel. The words and the sum stand over the keys. */
 @media (max-height: 520px) and (max-width: 600px) {
@@ -72,5 +73,9 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: repeat(5, auto);
     grid-template-areas: "hint hint" "feedback feedback" "prompt question" "pad pad" "actions actions";
+    /* Six keys a row, fewer where a finger would no longer fit one. */
+    & > .kit-pad {
+      grid-template-columns: repeat(auto-fit, minmax(max(44px, (100% - 30px) / 6), 1fr));
+    }
   }
 }
