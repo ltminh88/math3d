@@ -3,7 +3,10 @@
 // finished step's tick line, the speaker or the close button. Each line is shrunk by a
 // fifth of its height at the top and the bottom first, so lines that merely stand close
 // (a tall line box over the next) do not count; what is left must not overlap by over
-// 1 px either way. Words inside a picture (svg) are not lines of the card.
+// 1 px either way; a corner touch under 2 px (the close button is round) is let go.
+// Words inside a picture (svg) are not lines of the card.
+// Only what a child can see counts: in a low window the steps scroll inside the dialog, and a
+// row scrolled out of that area is cut at its edge, not lying on the hint frame below it.
 // The clicks run inside the page, as in practice-question-states.ts, so every state of
 // hundreds of questions is measured in seconds.
 import type { Page } from '@playwright/test';
@@ -71,9 +74,21 @@ export async function textCoveredFaults(
     const all = (selector: string, root: ParentNode = document): HTMLElement[] => [
       ...root.querySelectorAll<HTMLElement>(selector),
     ];
+    // One measure reads the same ancestors hundreds of times; their style and edge
+    // stand still while it runs, so each is read once per measure.
+    const styleCache = new Map<HTMLElement, CSSStyleDeclaration>();
+    const styleOf = (el: HTMLElement): CSSStyleDeclaration => {
+      let style = styleCache.get(el);
+      if (!style) {
+        style = getComputedStyle(el);
+        styleCache.set(el, style);
+      }
+      return style;
+    };
+    const edgeCache = new Map<HTMLElement, DOMRect>();
     const shown = (el: HTMLElement): boolean => {
       const box = el.getBoundingClientRect();
-      return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+      return box.width > 0 && box.height > 0 && styleOf(el).visibility !== 'hidden';
     };
 
     interface Line {
@@ -94,6 +109,36 @@ export async function textCoveredFaults(
       bottom: number;
     }
 
+    /** The part of a box in sight: every scrolling or clipping parent cuts it. */
+    const inSight = <T extends { left: number; right: number; top: number; bottom: number }>(
+      el: HTMLElement,
+      box: T,
+    ): T | null => {
+      const seenPart = { ...box };
+      for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+        const { overflowX, overflowY } = styleOf(up);
+        if (overflowX === 'visible' && overflowY === 'visible') continue;
+        let edge = edgeCache.get(up);
+        if (!edge) {
+          edge = up.getBoundingClientRect();
+          edgeCache.set(up, edge);
+        }
+        seenPart.left = Math.max(seenPart.left, edge.left);
+        seenPart.right = Math.min(seenPart.right, edge.right);
+        seenPart.top = Math.max(seenPart.top, edge.top);
+        seenPart.bottom = Math.min(seenPart.bottom, edge.bottom);
+      }
+      return seenPart.right > seenPart.left && seenPart.bottom > seenPart.top ? seenPart : null;
+    };
+    /** The dialog brings the open step back into sight one frame after a hint takes room. */
+    const settled = async (): Promise<void> => {
+      const steps = document.querySelector('.daily-steps');
+      if (!steps || steps.scrollHeight <= steps.clientHeight + 1) return;
+      await new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      );
+    };
+
     const partOf = (el: HTMLElement, steps: HTMLElement[]): string => {
       const step = el.closest('.kit-step');
       if (step) return `step ${steps.indexOf(step as HTMLElement) + 1}`;
@@ -106,7 +151,10 @@ export async function textCoveredFaults(
       return 'the heading';
     };
 
-    const measure = (where: string): void => {
+    const measure = async (where: string): Promise<void> => {
+      await settled();
+      styleCache.clear();
+      edgeCache.clear();
       const dialog = document.getElementById('dialog') as HTMLElement;
       const steps = all('#dialog-content .kit-step');
       const lines: Line[] = [];
@@ -122,7 +170,7 @@ export async function textCoveredFaults(
         for (const rect of range.getClientRects()) {
           if (rect.width <= 0 || rect.height <= 0) continue;
           const shrink = rect.height / 5;
-          lines.push({
+          const line = inSight(parent, {
             text: text.trim().replace(/\s+/g, ' ').slice(0, 40),
             part: partOf(parent, steps),
             el: parent,
@@ -131,20 +179,15 @@ export async function textCoveredFaults(
             top: rect.top + shrink,
             bottom: rect.bottom - shrink,
           });
+          if (line) lines.push(line);
         }
       }
       const obstacles: Obstacle[] = [];
       const add = (name: string, el: HTMLElement | null): void => {
         if (!el || !shown(el)) return;
-        const box = el.getBoundingClientRect();
-        obstacles.push({
-          name,
-          el,
-          left: box.left,
-          right: box.right,
-          top: box.top,
-          bottom: box.bottom,
-        });
+        const { left, right, top, bottom } = el.getBoundingClientRect();
+        const obstacle = inSight(el, { name, el, left, right, top, bottom });
+        if (obstacle) obstacles.push(obstacle);
       };
       for (const button of all('button', dialog)) {
         const name = button.classList.contains('kit-question-speaker')
@@ -164,7 +207,8 @@ export async function textCoveredFaults(
       ): number => {
         const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
         const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-        return across > 1 && down > 1 ? Math.round(Math.min(across, down)) : 0;
+        const depth = Math.min(across, down);
+        return across > 1 && down > 1 && depth >= 2 ? Math.round(depth) : 0;
       };
       const seen = new Set<string>();
       const report = (what: string, px: number): void => {
@@ -315,7 +359,7 @@ export async function textCoveredFaults(
         }
         if (done(i) || !next.hidden || rows().length !== i + 1)
           throw new Error(`${name}: asked state not reached`);
-        measure(`${name} asked`);
+        await measure(`${name} asked`);
         for (let rung = 1; rung <= 3; rung += 1) {
           if (hintButton.disabled) throw new Error(`${name}: hint ${rung} not offered`);
           hintButton.click();
@@ -323,20 +367,20 @@ export async function textCoveredFaults(
             throw new Error(`${name}: hint ${rung} did not open`);
           if (rung === 3 && !hintButton.disabled)
             throw new Error(`${name}: hint 3 did not spend the ladder`);
-          measure(`${name} hint ${rung}`);
+          await measure(`${name} hint ${rung}`);
         }
         answer(rows()[i] as HTMLElement, step, false);
         if (done(i)) throw new Error(`${name}: a wrong answer finished the step`);
         if (hintArea.hidden) throw new Error(`${name}: wrong answer closed the hint`);
-        measure(`${name} wrong with the hint open`);
+        await measure(`${name} wrong with the hint open`);
         answer(rows()[i] as HTMLElement, step, true);
         for (let tries = 0; tries < 6 && !done(i); tries += 1)
           answer(rows()[i] as HTMLElement, step, false);
         if (!done(i)) throw new Error(`${name}: no answer moved it on`);
-        measure(`${name} done`);
+        await measure(`${name} done`);
         if (i === opened.steps.length - 1) {
           if (next.hidden) throw new Error(`${at}: finished state not reached`);
-          measure(`${at} finished`);
+          await measure(`${at} finished`);
         }
       }
     }
