@@ -140,3 +140,28 @@
     }
   }
 }
+
+/* Low sideways windows and upright phones: the loudspeaker floats at the
+   passage's first lines instead of standing in a column beside the whole of
+   it. In its own column the passage stood in a narrow strip (137 px of a
+   215 px column at 640x360) and ran to ten lines; round the speaker it takes
+   the column's whole width below the first lines and the card need not
+   scroll. */
+@media (max-height: 430px) and (min-aspect-ratio: 21 / 20),
+  (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    & .kit-question-line {
+      display: block;
+    }
+    & .kit-question-speaker {
+      float: left;
+      margin: 0 10px 4px 0;
+    }
+    & :is(.kit-question-line > span, .viet1-word-line) {
+      display: inline;
+    }
+  }
+}

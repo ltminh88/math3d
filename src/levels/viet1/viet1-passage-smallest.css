@@ -106,3 +106,36 @@
     padding: 2px 6px;
   }
 }
+
+/* A passage card on a low sideways window takes the window's height but
+   for 6 px above and below: a wrong answer's words wrap to four lines in
+   their narrow column where the letters are drawn a little wider, and the
+   card scrolled 10 px at 640x360. Ordering the passage's events, its
+   cards also stand in the button letters of a sideways phone (18 px), not
+   the passage's own: a card of three lines ("ngựa uống nước") and a
+   passage of five left the hint line 15 px under the card's edge there.
+   Upright, the events card keeps 6 px under it instead of 12, for the
+   same wider letters (3 px at 360x640). Where the phone keeps a home bar
+   at its foot, both keep that much clear instead of the 6 px. */
+@media (max-height: 430px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    height: calc(100% - max(12px, env(safe-area-inset-bottom) + 3px));
+    bottom: max(6px, env(safe-area-inset-bottom));
+
+    & .kit-order__tile {
+      font-size: 18px;
+    }
+  }
+}
+
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-events"]
+    ) {
+    margin-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+}
