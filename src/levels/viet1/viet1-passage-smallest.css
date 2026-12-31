@@ -1,0 +1,108 @@
+/* Passage cards, and three long sentences to choose from, in the smallest windows: phones held
+   upright and the lowest sideways ones.
+   After viet1-passage-frames.css: of two equal rules the narrower range must stand last. */
+/* Upright phone, the event cards: tiles at a finger's height and tighter
+   gaps, so the hint opening over them need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & :is(.kit-order__slot, .kit-order__tile, .kit-order__done) {
+      min-height: 44px;
+    }
+  }
+}
+
+/* The lowest sideways windows: the passage takes the whole width and the
+   answers stand under it, in the exception letters. */
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --g1-question: story;
+
+    grid-template:
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(0, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 2px;
+    padding-block: 4px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & .kit-step-card__story {
+      grid-area: story;
+    }
+    & > .numberfort-hint {
+      grid-area: hint;
+    }
+    & > .numberfort-next {
+      grid-area: next;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 44px;
+    }
+    & .kit-step-card__story {
+      line-height: 1.15;
+    }
+  }
+}
+
+/* Upright phones, choosing the picture: the hint's room is kept from the
+   start, as on an upright iPad, so the buttons stay under the finger. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    grid-template-rows:
+      min-content minmax(58px, auto) min-content minmax(44px, auto) minmax(61px, auto)
+      min-content;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    & .kit-step-card__story {
+      line-height: 1.25;
+    }
+  }
+}
+
+@media (max-height: 345px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    row-gap: 1px;
+    padding-block: 2px;
+
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 4px;
+    }
+  }
+}
+
+/* The narrowest upright phones, choosing the picture: the pictures give way
+   before the passage does, so its row is never squeezed under the buttons. */
+@media (max-width: 380px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 72px;
+    }
+  }
+}
+
+/* The narrowest sideways window: a sentence that just fits in one line breaks in two where the
+   letters are drawn a little wider, and the card has no room for three such buttons. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel
+    :is([data-kind="picture-sentence"], [data-kind="right-deed"])
+    .kit-choices
+    button {
+    padding: 2px 6px;
+  }
+}

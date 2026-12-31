@@ -14,7 +14,7 @@ export const dailyItemSpoken = (skillId: string): boolean =>
 
 /** What the next step asks, in the subject's own words; empty when nothing is read. */
 export function dailyStepAloud(skillId: string, item: ReasoningItem, nextStep: number): string {
-  if (isVietSkill(skillId)) return vietStepAloud();
+  if (isVietSkill(skillId)) return vietStepAloud(item, nextStep);
   return isGrade1Skill(skillId) ? stepAloud(item, nextStep) : '';
 }
 
@@ -29,7 +29,7 @@ export function mountDailySpeaker(
   if (!dailyItemSpoken(skillId)) return null;
   const viet = isVietSkill(skillId);
   return mountQuestionSpeaker(card, {
-    question: () => (viet ? vietQuestionAloud(item) : questionAloud(item, currentStep())),
+    question: () => (viet ? vietQuestionAloud : questionAloud)(item, currentStep()),
     signal,
   });
 }

@@ -11,10 +11,11 @@ import { fixSentence } from './viet-fix-sentence';
 import { kindsFor9To12 } from './viet-kinds-9-12';
 import { listenSentence, pairOption } from './viet-listen-sentence';
 import { matchSentence } from './viet-match-sentence';
-import { canDealWrongScenes, singleEmoji, wrongSentences } from './viet-sentence-pick';
+import { singleEmoji } from './viet-sentence-pick';
 import { sentencePicture } from './viet-sentence-picture';
 import { renderVietPrompt } from './viet-strings';
 import { solve } from './viet-test-solver';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const s = (
   cards: string,
@@ -220,7 +221,9 @@ describe('sentence forms of stages 9–12', () => {
     const alike = s('bà|giữ|dỏ', '👵', '🍎', 'dỏ', ['rổ', 'thúng']);
     const second = s('bé|mua|giỏ', '👶', '🧺', 'giỏ', ['rổ', 'thúng']);
     const thin = [target, alike, second];
-    expect(canDealWrongScenes(target, thin, (one) => one === alike)).toBe(false);
+    expect(canDealWrongScenes(target, thin, { key: 'alike', test: (one) => one === alike })).toBe(
+      false,
+    );
     for (let seed = 0; seed < 50; seed++)
       expect(() => listenSentence(mulberry32(seed), 10, 1, thin)).toThrow();
     // With a third neighbour the question stands, and the alike scene is never dealt.

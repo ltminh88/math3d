@@ -1,0 +1,142 @@
+/* Where a passage and its answers stand: low sideways windows, wide ones, upright phones
+   and a card with two questions. After viet1-passage.css, whose rules it narrows. */
+/* Low sideways windows: the rows of a passage card give way before its
+   letters do, so the card need not scroll. The event cards take the whole
+   width under the passage, Done beside their bank. */
+@media (max-height: 559px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    row-gap: 3px;
+    padding-block: 6px 8px;
+
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 44px;
+    }
+    & :is(.kit-order, .kit-order__slots, .kit-order__bank) {
+      gap: 6px;
+    }
+    /* The command and the passage stand in one flow of lines, not a line of
+       command over the passage: a low card has no line to spare. */
+    & .viet1-word-line {
+      display: inline;
+    }
+    & .kit-step-card__story {
+      align-self: start;
+      line-height: 1.25;
+      padding-top: 6px;
+    }
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="passage-picture"]
+    ) {
+    & .kit-choices button svg {
+      max-height: 64px;
+    }
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-kind="passage-events"]) {
+    --g1-question: story;
+
+    grid-template:
+      "story story story" auto
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(44px, auto)
+      "next next next" min-content / auto minmax(0, 1fr) minmax(0, 1fr);
+
+    & .kit-order {
+      display: grid;
+      grid-template: "slots slots" auto "bank done" auto / minmax(0, 1fr) auto;
+    }
+    & .kit-order__slots {
+      grid-area: slots;
+    }
+    & .kit-order__bank {
+      grid-area: bank;
+    }
+    & .kit-order__done {
+      grid-area: done;
+      padding-inline: 18px;
+    }
+  }
+}
+
+/* Sideways, the passage stands where the picture would and the answers in
+   their column beside it, so a second question never moves the text. */
+@media (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]):not(
+          [data-kind="passage-picture"]
+        ):not([data-kind="passage-events"])
+    ) {
+    --g1-question: picture;
+
+    /* The hint button's column is fixed: a settled line joining the answers
+       must not widen it and squeeze the passage narrower. */
+    grid-template-columns: minmax(0, 1.9fr) 104px minmax(0, 1fr);
+
+    & .kit-step-card__story {
+      align-self: start;
+    }
+    & .kit-step-card__steps {
+      align-self: start;
+    }
+    & .kit-choices {
+      align-content: start;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 56px;
+    }
+  }
+}
+
+/* Upright phones: the passage in the smaller text letters, no stage name,
+   so the hint opening over it need not make the card scroll. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    --viet-text: 20px;
+
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & > .numberfort-stage {
+      display: none;
+    }
+    & :is(.kit-choices, .kit-verdict) button {
+      min-height: 48px;
+    }
+    & .kit-step-card__steps {
+      gap: 6px;
+    }
+  }
+}
+
+/* Two questions on a passage card: the settled line stands over the question
+   after it in the answers' column, not in the stage name's place as a typed
+   two-step sum does, and the passage does not move for it. */
+@media (min-width: 701px) and (min-height: 560px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"])
+    ) {
+    & > .numberfort-stage {
+      visibility: visible;
+    }
+    & .kit-step-card__steps {
+      display: flex;
+      grid-area: answers;
+      padding-top: 0;
+    }
+    & .kit-step--done {
+      position: static;
+      grid-area: auto;
+    }
+  }
+}

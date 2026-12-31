@@ -168,7 +168,7 @@ export function mountSkillItem(
     signal,
   );
   const story = card.element.querySelector<HTMLElement>('.kit-step-card__story');
-  if (vietnamese) showWordsToRead(card.element);
+  if (vietnamese) showWordsToRead(card.element, (plan.item as { kind?: string }).kind);
   if (story) picture.caption(story);
 
   const hint = () => {

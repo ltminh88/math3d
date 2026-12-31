@@ -1,0 +1,198 @@
+/* A text card (stages 13–20): a long sentence or a passage stands in letters a child
+   reads line by line, broken between syllables only, never between the two syllables
+   of a name. Sentence buttons each take a row of their own. The card is marked
+   data-text in viet1-scene.ts when a sentence on it is longer than 24 letters, and
+   data-kind names its form. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+  --viet-text: 28px;
+  --viet-text-button: 26px;
+  --viet-prompt: 24px;
+
+  & :is(.viet1-word-line, .kit-step__statement) {
+    font-size: var(--viet-text);
+    line-height: 1.35;
+    text-align: left;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  & :is(.kit-step-card__story, .kit-step__prompt) {
+    font-size: var(--viet-prompt);
+    line-height: 1.3;
+  }
+  /* Three sentence buttons, each on a row of its own, read from the left. */
+  &
+    :is(
+      [data-kind="picture-sentence"],
+      [data-kind="right-deed"],
+      [data-kind="passage-idea"],
+      [data-kind="passage-question"],
+      [data-kind="passage-pair"],
+      [data-kind="passage-about"],
+      [data-kind="passage-ending"]
+    )
+    .kit-choices {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .kit-choices button {
+    padding-inline: 12px;
+    font-size: var(--viet-text-button);
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+  }
+  & .kit-verdict button {
+    font-size: var(--viet-text-button);
+  }
+  /* A syllable to find, the word for a gap and Đúng/Sai under a passage stand in the
+     letters of the text itself, never a step under the sentence to read. */
+  &
+    :is(
+      :is([data-kind="find-in-sentence"], [data-kind="fill-word"]) .kit-choices,
+      [data-kind="passage-true-false"] .kit-verdict
+    )
+    button {
+    font-size: var(--viet-text);
+  }
+  /* Joining words to words: both columns are letters, neither is a picture. */
+  & :is([data-kind="match-halves"], [data-kind="match-job"]) {
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 10px;
+      font-size: var(--viet-text-button);
+      line-height: 1.25;
+      white-space: normal;
+    }
+    & .kit-match__columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+
+/* Lower iPad windows: the letters of the buttons step down, never under the floor; a single
+   sentence has the room to keep its own (a passage: viet1-passage-low-windows.css). */
+@media (min-width: 701px) and (max-height: 759px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text-button: 24px;
+  }
+}
+/* A gap in a long sentence: three lines beside the loudspeaker leave less for the words. */
+@media (min-width: 701px) and (min-height: 560px) and (max-height: 759px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-kind="fill-word"][data-text]
+    )
+    .kit-choices
+    button {
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text: 22px;
+    --viet-text-button: 20px;
+    --viet-prompt: 18px;
+
+    & .kit-choices button {
+      padding-inline: 10px;
+    }
+  }
+}
+
+/* Phones held sideways: the text stands in the smaller letters of a sentence card. */
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-text]) {
+    --viet-text: 20px;
+    --viet-text-button: 18px;
+  }
+}
+
+/* The narrowest sideways windows: the picture stands beside the command and the
+   sentence buttons in rows under them, each wide enough for its sentence. */
+@media (max-height: 345px) and (max-width: 620px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      :is(
+          [data-kind="picture-sentence"],
+          [data-kind="right-deed"],
+          [data-kind="sentence-true-false"],
+          [data-kind="deed-true-false"]
+        )
+    ) {
+    grid-template:
+      "title title title" min-content
+      "picture story story" minmax(68px, auto)
+      "answers answers answers" min-content
+      "ask said said" minmax(44px, auto)
+      "hint hint hint" minmax(44px, auto)
+      "next next next" min-content / 104px minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Joining words to words stands in text letters even when each card is short, and
+   three like things on one button stand at one size, never parted. */
+.level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+  --viet-join: 26px;
+  --viet-sentence-button: 26px;
+
+  /* A sentence on a button takes a row of its own even when it is not long
+     enough to make the whole card a text card. */
+  & :is([data-kind="picture-sentence"], [data-kind="right-deed"]) .kit-choices {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+
+    & button {
+      padding-inline: 12px;
+      font-size: var(--viet-sentence-button);
+      line-height: 1.25;
+      text-align: left;
+      white-space: normal;
+    }
+  }
+  & :is([data-kind="match-halves"], [data-kind="match-job"]) {
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 10px;
+      font-size: var(--viet-join);
+      line-height: 1.25;
+      white-space: normal;
+    }
+    & .kit-match__columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  & [data-kind="picture-count"] .kit-choices button {
+    min-width: 0;
+    overflow: hidden;
+    padding-inline: 2px;
+    font-size: 56px;
+    letter-spacing: -0.15em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 701px) and (max-height: 759px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-sentence-button: 24px;
+  }
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 20px;
+    --viet-sentence-button: 20px;
+
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 6px;
+    }
+
+    & [data-kind="picture-count"] .kit-choices button {
+      font-size: 28px;
+      letter-spacing: -0.25em;
+    }
+  }
+}
+@media (max-height: 520px) and (max-width: 1000px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel {
+    --viet-join: 18px;
+    --viet-sentence-button: 18px;
+  }
+}

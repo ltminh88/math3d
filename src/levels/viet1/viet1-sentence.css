@@ -58,7 +58,8 @@
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-sentence]):has(
       .kit-match
     ) {
-    grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.5fr);
+    /* The command's longest word ("sentences") keeps its room, or it ran under a card. */
+    grid-template-columns: minmax(min-content, 0.8fr) auto minmax(0, 1.5fr);
 
     & .kit-match__left {
       font-size: 26px;
@@ -100,7 +101,7 @@
     --viet-answer: 20px;
 
     &:has(.kit-match) {
-      grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.5fr);
+      grid-template-columns: minmax(min-content, 0.8fr) auto minmax(0, 1.5fr);
     }
     & .kit-match__left {
       padding-block: 2px;
@@ -131,6 +132,29 @@
     & .kit-choices {
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
+    }
+  }
+  /* Without a picture the question has the whole row: in the picture's place alone it stood
+     one word to a line, and its end ran under the answers. A card of the two-column frame
+     goes back to it once solved: the answer then stands beside the question. */
+  .level-layer
+  .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:is(
+    :has([data-kind="right-deed"], [data-kind="deed-true-false"], .kit-order),
+    :has(.viet1-word-line):has([data-sentence] .kit-choices)
+  ):not(
+    :has(
+      > .numberfort-scene > svg,
+      :is([data-kind^="passage-"], [data-kind="find-in-passage"]),
+      :is(.viet1-build, .kit-match)
+    )
+  ) {
+    --viet-text: 18px;
+
+    & .kit-step-card__story {
+      grid-column: 1 / -1;
+    }
+    & .viet1-word-line {
+      line-height: 1.25;
     }
   }
 }

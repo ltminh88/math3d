@@ -37,8 +37,8 @@ describe('the stages of grade-1 Vietnamese a child may play', () => {
     }
   });
 
-  it('open at least the first three blocks, and only stages already written', () => {
-    for (const { block, from, to } of VIET1_BLOCKS.slice(0, 3)) {
+  it('open at least the first six blocks, and only stages already written', () => {
+    for (const { block, from, to } of VIET1_BLOCKS.slice(0, 6)) {
       for (let stage = from; stage <= to; stage++) {
         expect(VIET1_READY_STAGES, `block ${block}, stage ${stage}`).toContain(stage);
       }

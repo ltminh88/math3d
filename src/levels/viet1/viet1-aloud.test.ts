@@ -2,8 +2,11 @@
 // languages. The word to read and the word buttons are never read.
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '../../i18n/i18n';
+import { mulberry32 } from '../../learning/seeded-rng';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
-import { vietQuestionAloud } from './viet1-aloud';
+import { vietItemForStage } from '../../viet1/viet-generators';
+import { renderVietPrompt } from '../../viet1/viet-strings';
+import { vietQuestionAloud, vietStepAloud } from './viet1-aloud';
 
 const item = (kind: string, key: string, extra: object = {}): ReasoningItem =>
   ({
@@ -146,6 +149,25 @@ const TABLE: readonly [string, string, string, string][] = [
     'Đọc câu này, chọn tranh đúng.',
     'Read this sentence and choose the right picture.',
   ],
+  [
+    'picture-sentence',
+    'pictureSentence',
+    'Nhìn tranh, chọn câu đúng.',
+    'Look at the picture and choose the right sentence.',
+  ],
+  [
+    'sentence-true-false',
+    'sentenceTrueFalse',
+    'Câu này có đúng với tranh không?',
+    'Does this sentence match the picture?',
+  ],
+  ['fill-word', 'fillWordNoPicture', 'Chọn từ còn thiếu.', 'Choose the missing word.'],
+  [
+    'order',
+    'orderNoPicture',
+    'Xếp các thẻ thành câu đúng.',
+    'Put the cards into the right sentence.',
+  ],
 ];
 
 describe('what the speaker reads', () => {
@@ -170,6 +192,80 @@ describe('what the speaker reads', () => {
     expect(vietQuestionAloud(word)).toBe('Nghe từ được đọc, chọn tiếng đúng. lá.');
     setLanguage('en');
     expect(vietQuestionAloud(word)).toBe('Listen to the word and choose the right syllable.');
+    setLanguage('vi');
+  });
+
+  it('a passage is never read: the command, then the step question', () => {
+    const passage = {
+      ...item('passage-question', 'pictureSentence'),
+      story: {
+        key: 'pictureSentence',
+        params: { passage: 'Bé đi học sớm.', question: 'Bé đi đâu?' },
+      },
+      steps: [
+        {
+          kind: 'choice',
+          prompt: { key: 'word', params: { word: 'Bé đi đâu?' } },
+          options: [],
+        },
+      ],
+    } as unknown as ReasoningItem;
+    setLanguage('vi');
+    expect(vietQuestionAloud(passage)).toBe('Nhìn tranh, chọn câu đúng. Bé đi đâu?');
+    expect(vietStepAloud(passage, 0)).toBe('Bé đi đâu?');
+    setLanguage('en');
+    expect(vietQuestionAloud(passage)).toBe('Look at the picture and choose the right sentence.');
+    expect(vietStepAloud(passage, 0)).toBe('');
+    const idea = {
+      ...passage,
+      kind: 'passage-idea',
+      steps: [{ kind: 'choice', prompt: { key: 'passageIdeaPrompt' }, options: [] }],
+    } as unknown as ReasoningItem;
+    expect(vietStepAloud(idea, 0)).toBe('Which sentence fits the story?');
+    setLanguage('vi');
+  });
+
+  it('real passage questions: the open step is read, the passage never is', () => {
+    for (const stage of [17, 19, 21, 22, 23]) {
+      for (const tier of [1, 2, 3] as const) {
+        for (let seed = 1; seed <= 200; seed++) {
+          const one = vietItemForStage(stage, mulberry32(seed * 31 + stage), tier, {
+            voice: true,
+          });
+          if (!one.kind?.startsWith('passage-') && one.kind !== 'find-in-passage') continue;
+          const passageText = String(one.story.params?.passage ?? '');
+          for (const language of ['vi', 'en'] as const) {
+            setLanguage(language);
+            one.steps.forEach((step, at) => {
+              const aloud = vietQuestionAloud(one as ReasoningItem, at);
+              const where = `stage ${stage} tier ${tier} seed ${seed} ${language} step ${at}`;
+              const prompt = step.prompt;
+              if (prompt?.key && !(language === 'en' && prompt.key === 'word')) {
+                expect(aloud, where).toContain(renderVietPrompt(prompt).trim());
+              }
+              for (const sentence of passageText.split(/(?<=[.!?])\s+/)) {
+                if (sentence.length > 12) expect(aloud, where).not.toContain(sentence);
+              }
+              const statement = (step as { statement?: { params?: { word?: string } } }).statement
+                ?.params?.word;
+              if (statement) expect(aloud, where).not.toContain(statement);
+              const right = (
+                step as { options?: { correct?: boolean; label: never }[] }
+              ).options?.find((option) => option.correct);
+              if (right) {
+                const label = renderVietPrompt(right.label);
+                if (label.length > 3 && !aloud.includes(renderVietPrompt(prompt ?? { key: '' }))) {
+                  expect(aloud, where).not.toContain(label);
+                } else if (label.length > 3) {
+                  const asked = renderVietPrompt(prompt ?? { key: '' });
+                  if (!asked.includes(label)) expect(aloud, where).not.toContain(label);
+                }
+              }
+            });
+          }
+        }
+      }
+    }
     setLanguage('vi');
   });
 

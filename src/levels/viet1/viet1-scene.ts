@@ -13,6 +13,12 @@ import './viet1-panel-phones.css';
 import './viet1-order-phones.css';
 import './viet1-match.css';
 import './viet1-sentence.css';
+import './viet1-text.css';
+import './viet1-passage.css';
+import './viet1-passage-frames.css';
+import './viet1-passage-smallest.css';
+import './viet1-passage-events.css';
+import './viet1-passage-low-windows.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
@@ -33,9 +39,9 @@ function start(ctx: LevelContext): LevelSession {
               skills: VIET1_STAGES.flatMap((row) => row.skills),
             })
         : undefined,
-    onRoundShown(card) {
+    onRoundShown(card, plan) {
       card.toggleAttribute('data-words', true);
-      showWordsToRead(card);
+      showWordsToRead(card, (plan.item as { kind?: string }).kind);
     },
   });
 }

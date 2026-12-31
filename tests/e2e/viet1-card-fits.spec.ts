@@ -10,6 +10,7 @@ import { renderVietPrompt } from '../../src/viet1/viet-strings';
 import { VIET1_WRITTEN_STAGES } from '../../src/viet1/viet1-readiness';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { giveTheDeviceAVoice } from './spoken-questions';
+import { textCoveredOnCard } from './text-covered-on-card';
 import { GRADE1_NAME, openAs } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
@@ -57,10 +58,13 @@ const FRAMES = [
 /** Every kind of question the written stages deal; without a Vietnamese voice none is by ear. */
 const KINDS = [
   'build',
+  'deed-true-false',
   'fill-initial',
   'fill-last',
   'fill-rhyme',
   'fill-word',
+  'find-in-passage',
+  'find-in-sentence',
   'find-initial',
   'find-rhyme',
   'find-tone',
@@ -71,12 +75,27 @@ const KINDS = [
   'listen-sentence',
   'listen-word',
   'match',
+  'match-halves',
+  'match-job',
   'match-sentence',
   'order',
   'order-word',
+  'passage-about',
+  'passage-ending',
+  'passage-events',
+  'passage-gap',
+  'passage-idea',
+  'passage-pair',
+  'passage-picture',
+  'passage-question',
+  'passage-true-false',
+  'picture-sentence',
   'picture-word',
   'picture-word-tone',
+  'proper-name',
+  'right-deed',
   'sentence-picture',
+  'sentence-true-false',
   'split',
   'true-false',
   'word-picture',
@@ -89,8 +108,17 @@ interface Question {
   step: string;
 }
 
+/** How the sheets mark a card by its longest line to read: words, a sentence, a long text. */
+const lengthOf = (lines: readonly string[]): string =>
+  lines.some((line) => line.length > 24)
+    ? 'long text'
+    : lines.some((line) => line.split(/\s+/).length > 2)
+      ? 'sentence'
+      : 'words';
+
 /**
- * The longest real question of each kind, found among the ones the game deals. The cards
+ * The longest real question of each kind, found among the ones the game deals; a kind that
+ * stands in larger letters with a short line than with a long one is measured with both. The cards
  * to put in order are measured three ways: the widest sentence of all, the longest single
  * card, and the four cards whose lengths differ the most — each squeezes the board in
  * its own way, and a card in its slot above is measured as well as in the bank below.
@@ -99,6 +127,7 @@ function widestQuestions(language: 'vi' | 'en'): Question[] {
   setLanguage(language);
   const widest = new Map<string, { letters: number; question: Question }>();
   const orderBy = new Map<string, { score: number; letters: number; question: Question }>();
+  const dealt = new Set<string>();
   for (const stage of VIET1_WRITTEN_STAGES)
     for (const tier of [1, 2, 3] as const)
       for (let seed = 1; seed <= 400; seed++) {
@@ -112,10 +141,16 @@ function widestQuestions(language: 'vi' | 'en'): Question[] {
               : step.kind === 'order'
                 ? step.tiles
                 : [];
-        const letters = [item.story, ...labels].map(renderVietPrompt).join('').length;
+        const story = renderVietPrompt(item.story);
+        const printed = labels.map(renderVietPrompt);
+        if (step.kind === 'verdict') printed.push(renderVietPrompt(step.statement));
+        const letters = [story, ...printed].join('').length;
         const question = { skill: `viet1-stage${stage}`, seed, tier, step: step.kind };
-        if (letters > (widest.get(item.kind)?.letters ?? 0))
-          widest.set(item.kind, { letters, question });
+        const word = story.includes(':') ? story.slice(story.lastIndexOf(':') + 1).trim() : '';
+        const measured = `${item.kind}, ${lengthOf([word, ...(step.kind === 'order' ? [] : printed)])}`;
+        dealt.add(item.kind);
+        if (letters > (widest.get(measured)?.letters ?? 0))
+          widest.set(measured, { letters, question });
         if (item.kind === 'order' && step.kind === 'order') {
           const lengths = step.tiles.map((tile) => renderVietPrompt(tile).length);
           const scores: [string, number][] = [['longest card', Math.max(...lengths)]];
@@ -129,7 +164,7 @@ function widestQuestions(language: 'vi' | 'en'): Question[] {
         }
       }
   setLanguage('vi');
-  expect([...widest.keys()].sort()).toEqual(
+  expect([...dealt].sort()).toEqual(
     KINDS.filter((kind) => language === 'vi' || !kind.startsWith('listen-')),
   );
   expect([...orderBy.keys()].sort()).toEqual(['four cards apart', 'longest card']);
@@ -161,6 +196,8 @@ async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
     const device = globalThis as unknown as { __testSpeech: { getVoices(): unknown[] } };
     device.__testSpeech.getVoices = () => [voice('vi-VN'), voice('en-US')];
   });
+  // The cards are measured inside the page, so what looks for covered text stands there too.
+  await page.addInitScript(`globalThis.textCoveredOnCard = ${textCoveredOnCard};`);
   await openAs(page, GRADE1_NAME);
   expect(await page.evaluate(() => window.__game?.enterHomeLevel('viet1', 1))).toBe('entered');
   await expect(page.locator('.viet1-panel .kit-step')).toBeVisible();
@@ -192,10 +229,16 @@ function measure(page: Page, width: number, height: number, question: Question) 
       const faults: string[] = [];
       const exception =
         (w === 320 && h === 568) || (w === 568 && h === 320) || (w === 693 && h === 320);
+      // Windows that only a browser's bars leave; the game opens from the home screen, without
+      // them. A long text may scroll there, as in the exception windows, and nothing else may.
+      const underBars =
+        (w === 375 && h === 553) || (w === 667 && h === 331) || (w === 812 && h === 325);
       const look = (state: string) => {
         const panel = document.querySelector('.viet1-panel') as HTMLElement;
         const at = `${state}: `;
-        if (!exception && panel.scrollHeight > panel.clientHeight + 1)
+        const longText = panel.querySelector('[data-text]') !== null;
+        const loose = exception || (underBars && longText);
+        if (!loose && panel.scrollHeight > panel.clientHeight + 1)
           faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px`);
         if (w === 568 && h === 320 && panel.scrollHeight - panel.clientHeight > 40)
           faults.push(`${at}scrolls ${panel.scrollHeight - panel.clientHeight} px over 40`);
@@ -213,7 +256,7 @@ function measure(page: Page, width: number, height: number, question: Question) 
               `${at}"${button.textContent}" ${Math.round(box.width)} x ${Math.round(box.height)}`,
             );
           if (
-            !exception &&
+            !loose &&
             (box.left < panelBox.left - 1 ||
               box.right > panelBox.right + 1 ||
               box.top < panelBox.top - 1 ||
@@ -224,7 +267,9 @@ function measure(page: Page, width: number, height: number, question: Question) 
             box.left + box.width / 2,
             box.top + box.height / 2,
           );
-          if (middle !== button && !button.contains(middle))
+          // Under a long text a button may wait below the edge of a card that scrolls.
+          const below = loose && longText && box.top + box.height / 2 > panelBox.bottom;
+          if (!below && middle !== button && !button.contains(middle))
             faults.push(`${at}"${button.textContent}" covered at its middle`);
         }
         // A card to put in order, in the bank or already in its slot above, is wide
@@ -277,8 +322,8 @@ function measure(page: Page, width: number, height: number, question: Question) 
             const over = Math.max(
               box.left - line.left,
               line.right - box.right,
-              button || !exception ? box.top - line.top : 0,
-              button || !exception ? line.bottom - box.bottom : 0,
+              button || !loose ? box.top - line.top : 0,
+              button || !loose ? line.bottom - box.bottom : 0,
             );
             if (over > 1)
               faults.push(
@@ -310,6 +355,12 @@ function measure(page: Page, width: number, height: number, question: Question) 
             if (inside) faults.push(`${at}"${button.textContent}" lies on "${line.textContent}"`);
           }
         }
+        // No line of text lies under another line, a card or an empty place.
+        const { textCoveredOnCard } = globalThis as unknown as {
+          textCoveredOnCard(): Record<string, number>;
+        };
+        for (const [what, pixels] of Object.entries(textCoveredOnCard()))
+          faults.push(`${at}${what} ${pixels} px`);
         const scene = panel.querySelector('.numberfort-scene');
         if (scene) {
           const things = [...scene.querySelectorAll('text, image')];
@@ -336,8 +387,27 @@ function measure(page: Page, width: number, height: number, question: Question) 
         // A sentence stands in smaller letters than a word, its matching cards smaller
         // still, and no button of such a card in letters larger than the sentence.
         const sentenceCard = panel.querySelector('[data-sentence]') !== null;
-        const leastSentence = h <= 345 ? 18 : big ? 28 : 20;
+        // A passage of several sentences gives way a step further in low windows.
+        const kind = panel.querySelector<HTMLElement>('[data-kind]')?.dataset.kind ?? '';
+        const passageCard = kind.startsWith('passage-') || kind === 'find-in-passage';
+        const lowest = h <= 345 || w <= 320;
+        const leastSentence = passageCard
+          ? lowest
+            ? 16
+            : big
+              ? h < 760
+                ? 24
+                : 28
+              : 20
+          : h <= 345
+            ? 18
+            : big
+              ? 28
+              : 20;
         const leastMatchSentence = h <= 345 ? 18 : big ? 26 : 18;
+        // Words joined to words stand in one size however short they are, both columns alike.
+        const joinsWords = kind === 'match-halves' || kind === 'match-job';
+        const leastJoined = big ? 26 : w < h ? 20 : 18;
         const sentences = [
           ...panel.querySelectorAll<HTMLElement>('.viet1-word-line, .kit-step__statement'),
         ].filter((line) => (line.textContent ?? '').trim().split(/\s+/).length > 2);
@@ -355,19 +425,38 @@ function measure(page: Page, width: number, height: number, question: Question) 
           sentenceCard && matchLeft ? sizeOf(matchLeft) : 0,
         );
         for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__left')) {
-          const least = sentenceCard ? leastMatchSentence : leastWord;
+          const least = joinsWords ? leastJoined : sentenceCard ? leastMatchSentence : leastWord;
           if (sizeOf(card) < least - 0.5) faults.push(`${at}match card ${sizeOf(card)}px`);
         }
         const leastThing = big ? 56 : 40;
-        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right'))
-          if (sizeOf(card) < leastThing - 0.5) faults.push(`${at}match picture ${sizeOf(card)}px`);
+        for (const card of panel.querySelectorAll<HTMLElement>('.kit-match__right')) {
+          // Joining words to words: the right card is letters, measured as the left.
+          const letters = /\p{L}/u.test(card.textContent ?? '');
+          const least = letters ? (joinsWords ? leastJoined : leastMatchSentence) : leastThing;
+          if (sizeOf(card) < least - 0.5)
+            faults.push(`${at}match ${letters ? 'card' : 'picture'} ${sizeOf(card)}px`);
+        }
         const answerButtons = sentenceCard
           ? '.kit-choices button, .kit-verdict button'
           : '.kit-choices button';
+        const textButton =
+          passageCard || ['picture-sentence', 'right-deed', 'proper-name'].includes(kind);
         for (const button of panel.querySelectorAll<HTMLElement>(answerButtons)) {
           if (button.querySelector('svg')) continue;
           const size = sizeOf(button);
-          const least = sentenceCard ? leastSentence : leastWord;
+          // A whole sentence on a button stands in text letters, a step under the
+          // sentence to read: 24px on an iPad, 20 on a phone, 18 held sideways.
+          const least = textButton
+            ? passageCard && lowest
+              ? 16
+              : big
+                ? 24
+                : h <= 520
+                  ? 18
+                  : 20
+            : sentenceCard
+              ? leastSentence
+              : leastWord;
           if (size < least - 0.5) faults.push(`${at}word button ${size}px`);
           const limit = sentenceCard ? sentenceSize : reading;
           if (limit && size > limit + 0.5) faults.push(`${at}word button larger than the word`);
@@ -388,7 +477,8 @@ function measure(page: Page, width: number, height: number, question: Question) 
       hint.click();
       await settle();
       const after = look('hinted');
-      if (!exception)
+      const longText = document.querySelector('.viet1-panel [data-text]') !== null;
+      if (!exception && !(underBars && longText))
         for (let i = 0; i < Math.min(before.length, after.length); i++) {
           const moved = Math.hypot(
             (after[i]?.[0] ?? 0) - (before[i]?.[0] ?? 0),

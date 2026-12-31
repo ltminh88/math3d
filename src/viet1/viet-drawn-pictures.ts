@@ -1,9 +1,11 @@
-// Seven pictures drawn for the Vietnamese word table, for things no emoji
+// Eight pictures drawn for the Vietnamese word table, for things no emoji
 // names plainly: a glass cup with a handle, a rice bowl, a standing fan with
 // its cage, a two-burner gas stove with blue flames, a two-leaf gate between
 // two posts, a two-door fridge with handles, and a four-blade pinwheel on a
 // stick. Same encoding as the English drawn pictures: 64×64 viewBox, `<`/`>`
 // as %3C/%3E, `#` as %23, single quotes inside.
+import { SVG_FRIEND } from '../english/content/look/look-friend-picture';
+
 const svg = (inner: string): string =>
   `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E${inner}%3C/svg%3E`;
 
@@ -95,4 +97,5 @@ export const VIET_DRAWN_PICTURES: Readonly<Record<string, string>> = {
   gate: GATE,
   fridge: FRIDGE,
   pinwheel: PINWHEEL,
+  friend: SVG_FRIEND,
 };

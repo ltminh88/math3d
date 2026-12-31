@@ -270,7 +270,7 @@ describe('the word table of stages 5 to 8', () => {
         if (VIET_DRAWN_PICTURES[name]) expect(found).toContain("viewBox='0 0 64 64'");
       }
     expect(Object.keys(VIET_DRAWN_PICTURES).sort()).toEqual(
-      ['bowl', 'cup', 'fan', 'fridge', 'gate', 'pinwheel', 'stove'].sort(),
+      ['bowl', 'cup', 'fan', 'fridge', 'friend', 'gate', 'pinwheel', 'stove'].sort(),
     );
   });
 

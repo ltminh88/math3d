@@ -1,7 +1,8 @@
 // The generators of stages 1–4 over 2 000 seeds each stage and tier: every question can be
 // answered from what the child sees or hears, nothing blocked or empty reaches the page,
 // pictures in one question differ, hints fit the kind, and there are enough different
-// questions counted by kind, word, what is asked and the word on the card.
+// questions counted by kind, word, what is asked and the word on the card. The hints of the
+// later stages are compared with the same table.
 import { describe, expect, it } from 'vitest';
 import { isBlockedSyllable } from './blocked-syllables';
 import { learnedBy } from './learning-order';
@@ -9,6 +10,7 @@ import { isSoundSyllable, joinSyllable, splitSyllable, TONE_NAMES, type Tone } f
 import type { VietItem } from './viet-generators';
 import { renderVietPrompt } from './viet-strings';
 import { choiceOf, items, questionKey, TIERS } from './viet-test-sweep';
+import { VIET1_WRITTEN_STAGES } from './viet1-readiness';
 import { wordsUpTo } from './words';
 
 const LOOK_PICTURE = 'Nhìn tranh thật kĩ nhé!';
@@ -47,7 +49,12 @@ function expectedHints(item: VietItem): [string, string] {
     case 'find-initial':
       return [LOOK_READ, 'Đọc to từng tiếng, nghe âm đầu nhé!'];
     case 'find-rhyme':
-      return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];
+      return [
+        LOOK_READ,
+        item.story.key === 'findRhymeWord'
+          ? 'Đọc từng tiếng, bỏ âm đầu rồi đọc phần còn lại nhé!'
+          : 'Bỏ âm đầu đi, đọc phần còn lại nhé!',
+      ];
     case 'find-tone':
       return [LOOK_READ, 'Nhìn dấu trên mỗi tiếng nhé!'];
     case 'true-false':
@@ -59,7 +66,7 @@ function expectedHints(item: VietItem): [string, string] {
     case 'fix-final':
       return [LOOK_PICTURE, 'Đọc kĩ âm cuối và dấu của tiếng cuối nhé!'];
     case 'order':
-      return [LOOK_PICTURE, 'Ai đứng trước, làm gì đứng sau nhé!'];
+      return [item.scene ? LOOK_PICTURE : LOOK_READ, 'Ai đứng trước, làm gì đứng sau nhé!'];
     case 'sentence-picture':
       return [LOOK_READ, 'Xem câu nói về ai và về gì nhé!'];
     case 'fix-sentence':
@@ -73,9 +80,68 @@ function expectedHints(item: VietItem): [string, string] {
       return ['Đọc từng câu, tìm tranh của nó nhé!', 'Xem trong câu có ai và có gì nhé!'];
     case 'fill-word':
       return [
-        'Đọc cả câu, nhìn tranh xem thiếu gì nhé!',
+        item.scene ? 'Đọc cả câu, nhìn tranh xem thiếu gì nhé!' : 'Đọc cả câu, xem từ nào hợp nhé!',
         'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!',
       ];
+    case 'sentence-true-false':
+      return [LOOK_PICTURE, 'Xem câu nói về ai và về gì, rồi nhìn tranh nhé!'];
+    case 'picture-sentence':
+      return [LOOK_PICTURE, 'Xem câu nói về ai và về gì nhé!'];
+    case 'match-halves':
+      return [
+        'Đọc nửa đầu rồi thử từng nửa sau nhé!',
+        'Đọc lại cả câu, nghe xuôi tai là đúng nhé!',
+      ];
+    case 'right-deed':
+    case 'deed-true-false':
+      return [
+        'Đọc thật kĩ, đừng bỏ sót tiếng nào nhé!',
+        'Thử nghĩ xem: làm vậy thì chuyện gì xảy ra?',
+      ];
+    case 'passage-picture':
+      return [
+        'Đọc từng câu một, xem bài nói về ai, về gì nhé!',
+        'Tìm tranh có đủ hai thứ trong bài nhé!',
+      ];
+    case 'passage-question':
+      return [
+        'Đọc câu hỏi, rồi tìm chỗ nói điều ấy trong bài nhé!',
+        'Đọc lại từng câu, so với từng nút nhé!',
+      ];
+    case 'passage-idea':
+      return ['Đọc cả bài, xem ai làm gì nhé!', 'Câu nào chỉ đúng một nửa thì bỏ đi nhé!'];
+    case 'passage-true-false':
+      return ['Tìm chỗ nói điều ấy trong bài nhé!', 'So từng từ của câu này với bài nhé!'];
+    case 'passage-events':
+      return [
+        'Đọc từng thẻ, tìm chỗ của nó trong bài nhé!',
+        'Việc nào kể trước thì xếp trước nhé!',
+      ];
+    case 'find-in-sentence':
+      return [LOOK_READ, 'Bỏ âm đầu đi, đọc phần còn lại nhé!'];
+    case 'match-job':
+      return ['Nghĩ xem mỗi người làm việc gì nhé!', 'Nghĩ xem việc ấy làm ở đâu nhé!'];
+    case 'proper-name':
+      return [
+        'Tên người, tên nơi chốn thì viết hoa nhé!',
+        'Xem chữ đầu của từng tiếng trong tên nhé!',
+      ];
+    case 'passage-pair':
+      return [
+        'Đọc câu hỏi, rồi tìm chỗ nói điều ấy trong bài nhé!',
+        'Đọc lại từng câu, so với từng nút nhé!',
+      ];
+    case 'find-in-passage':
+      return [LOOK_READ, 'Đọc từng tiếng, bỏ âm đầu rồi đọc phần còn lại nhé!'];
+    case 'passage-gap':
+      return ['Đọc cả câu, xem từ nào hợp nhé!', 'Thử từng nút vào chỗ trống, đọc lại cả câu nhé!'];
+    case 'passage-about':
+      return [
+        'Đọc cả bài, xem các câu cùng nói về gì nhé!',
+        'Điều nào chỉ có trong một câu thì bỏ đi nhé!',
+      ];
+    case 'passage-ending':
+      return ['Đọc lại bài, nghĩ xem sau đó thế nào nhé!', 'Câu nào trái với bài thì bỏ đi nhé!'];
     case 'match':
       return item.story.key === 'matchRhymePicture'
         ? ['Gọi tên từng tranh, nghe xem có vần nào nhé!', LOOK_PICTURE]
@@ -193,4 +259,21 @@ describe('stages 1 to 4 generators', () => {
         expect(seen.size, `stage ${stage} tier ${tier} voice ${voice}`).toBeGreaterThanOrEqual(48);
       }
   });
+});
+
+describe('the hints of the later stages', () => {
+  it.each(VIET1_WRITTEN_STAGES.filter((stage) => stage > 4))(
+    'stage %i: every step carries the two hints written for its kind',
+    (stage) => {
+      for (const tier of TIERS)
+        for (const item of items(stage, tier, true, 400)) {
+          expect(item.hints).toHaveLength(item.steps.length);
+          for (const pair of item.hints)
+            expect(
+              pair.map((hint) => renderVietPrompt(hint)),
+              `${item.kind} tier ${tier}`,
+            ).toEqual(expectedHints(item));
+        }
+    },
+  );
 });

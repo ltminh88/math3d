@@ -148,11 +148,12 @@ export function vietItemForStage(
 ): VietItem {
   return pick(
     rng,
-    kindsFor(stage, tier, options.voice, {
-      pictureWord,
-      pictureWordTone,
-      wordPicture,
-      listenPicture,
-    }),
+    kindsFor(
+      stage,
+      tier,
+      options.voice,
+      { pictureWord, pictureWordTone, wordPicture, listenPicture },
+      (earlier, rng2, tier2, voice) => vietItemForStage(earlier, rng2, tier2, { voice }),
+    ),
   )(rng, stage, tier);
 }

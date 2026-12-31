@@ -22,3 +22,9 @@ export function learnedBy(stageNumber: number): LearnedSounds {
   }
   return { initials, rhymes, tones: new Set(TONES) };
 }
+
+/** The rhymes stages `from` to `to` add, from the learning order, never a copied list. */
+export function rhymesOfStages(from: number, to: number): ReadonlySet<string> {
+  const before = learnedBy(from - 1).rhymes;
+  return new Set([...learnedBy(to).rhymes].filter((rhyme) => !before.has(rhyme)));
+}

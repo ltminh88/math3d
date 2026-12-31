@@ -6,25 +6,24 @@
 import type { Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import type { ChoiceOption, PromptRef } from '../reasoning/reasoning-types';
-import type { ShortSentence } from './short-sentence';
 import { choiceStep } from './viet-forms';
 import { makeVietItem, type VietItem } from './viet-item';
 import {
   type AnySentence,
   buttonSentences,
-  canDealWrongScenes,
   pickSentence,
   printedSentence,
+  type SceneSentence,
   sentencesReadAlike,
   sentenceText,
-  wrongSentences,
 } from './viet-sentence-pick';
+import { canDealWrongScenes, wrongSentences } from './viet-wrong-scenes';
 
 const hint = (key: string): PromptRef => ({ key });
 
 /** A two-picture button: the scene's sentence is its name, as a one-picture button
  * carries the name of its thing. */
-export const pairOption = (sentence: AnySentence, correct: boolean): ChoiceOption => ({
+export const pairOption = (sentence: SceneSentence, correct: boolean): ChoiceOption => ({
   id: sentenceText(sentence),
   label: { key: 'word', params: { word: sentenceText(sentence) } },
   drawing: `picture:${(sentence.pictures ?? []).join('|')}`,
@@ -35,12 +34,11 @@ export function listenSentence(
   rng: Rng,
   stage: number,
   tier: SkillTier,
-  table: readonly ShortSentence[],
+  table: readonly AnySentence[],
 ): VietItem {
-  const alike = (one: ShortSentence, other: ShortSentence): boolean =>
-    sentencesReadAlike(one, other);
+  const alike = (one: AnySentence, other: AnySentence): boolean => sentencesReadAlike(one, other);
   const sentence = pickSentence(rng, buttonSentences(table), (one) =>
-    canDealWrongScenes(one, table, (other) => alike(one, other), 'read-alike'),
+    canDealWrongScenes(one, table, { key: 'read-alike', test: (other) => alike(one, other) }),
   );
   const wrong = wrongSentences(rng, sentence, table, (other) => alike(sentence, other));
   const scenes = [sentence, ...wrong];

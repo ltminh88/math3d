@@ -56,6 +56,7 @@ const ENGLISH_FIND: Readonly<Record<string, string>> = {
   findInitial: 'Which syllable begins with this sound?',
   findRhyme: 'Which syllable has this rhyme?',
   findTone: 'Which syllable has this tone?',
+  findInSentence: 'Which syllable has this rhyme?',
 };
 
 /** The command with the word to read taken out of it: the story is built
@@ -69,6 +70,8 @@ function commandAloud(item: VietAloudItem): string {
     words: '',
     blank: '',
     sentence: '',
+    passage: '',
+    question: '',
   };
   if (typeof params.initial === 'string')
     params.initial = INITIAL_ALOUD[params.initial] ?? params.initial;
@@ -81,12 +84,19 @@ function commandAloud(item: VietAloudItem): string {
     .trim();
 }
 
-export function vietQuestionAloud(item: ReasoningItem): string {
-  const viet = item as VietAloudItem;
-  const command = commandAloud(viet);
-  if (getLanguage() === 'en') return command;
-  return viet.spoken ? `${command} ${viet.spoken}.` : command;
+/** What a step asks beside the command, as on the questions about a passage: empty on every
+ * card that asks nothing more. A question written in Vietnamese stays unread by an English
+ * voice; the passage, and the sentence to judge, are always the child's own to read. */
+export function vietStepAloud(item: ReasoningItem, stepIndex: number): string {
+  const prompt = item.steps[stepIndex]?.prompt;
+  if (!prompt?.key) return '';
+  if (getLanguage() === 'en' && prompt.key === 'word') return '';
+  return renderVietPrompt(prompt).replace(/\s+/g, ' ').trim();
 }
 
-/** The next step asks nothing the command has not: the speaker stays quiet. */
-export const vietStepAloud = (): string => '';
+/** The command, then what the open step asks, then the word of a listening question. */
+export function vietQuestionAloud(item: ReasoningItem, stepIndex = 0): string {
+  const viet = item as VietAloudItem;
+  const spoken = getLanguage() === 'vi' && viet.spoken ? `${viet.spoken}.` : '';
+  return [commandAloud(viet), vietStepAloud(item, stepIndex), spoken].filter(Boolean).join(' ');
+}

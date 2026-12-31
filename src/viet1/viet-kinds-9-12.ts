@@ -25,9 +25,15 @@ export function kindsFor9To12(
   const { pictureWord, wordPicture } = forms;
   const words = wordsUpTo(stage);
   const hasSentences = table.length > 0;
-  const sentence = (make: typeof fillWord): VietGenerator[] =>
+  type SentenceForm = (
+    rng: Parameters<VietGenerator>[0],
+    s: number,
+    t: SkillTier,
+    table: readonly ShortSentence[],
+  ) => ReturnType<VietGenerator>;
+  const sentence = (make: SentenceForm): VietGenerator[] =>
     hasSentences ? [(rng, s, t) => make(rng, s, t, table)] : [];
-  const twice = (make: typeof fillWord): VietGenerator[] => [...sentence(make), ...sentence(make)];
+  const twice = (make: SentenceForm): VietGenerator[] => [...sentence(make), ...sentence(make)];
   const findRhyme: VietGenerator = (rng, s, t) => find(rng, s, t, 'find-rhyme');
   const fillRhymeKind: VietGenerator = (rng, s, t) => fillRhyme(rng, s, t, words);
   const orderKind: VietGenerator = (rng, s, t) => order(rng, s, t, table);
