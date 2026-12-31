@@ -34,7 +34,7 @@
     line-height: 36px;
   }
   .level-layer .numberfort-scene svg {
-    max-height: 140px;
+    max-height: 100px;
   }
   @media (max-width: 700px) {
     .level-layer .numberfort-panel:has(> .numberfort-hint[hidden]) {
