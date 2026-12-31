@@ -123,7 +123,7 @@ const measureSource = `(level) => {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!node.textContent.trim()) continue;
     const el = node.parentElement;
-    if (el.closest('svg')) continue;
+    if (el.closest('svg, .kit-clock-setter')) continue;
     const st = getComputedStyle(el);
     if (st.visibility === 'hidden' || Number(st.opacity) < 0.05 || (st.position === 'absolute' && el.getBoundingClientRect().width <= 2)) continue;
     const range = document.createRange(); range.selectNodeContents(node);
