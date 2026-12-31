@@ -136,7 +136,8 @@ const HOME_BAR_CASES = [
     tier: 2,
     seed: 803,
   },
-  { width: 375, height: 812, insets: { bottom: 34 }, stage: 22, tier: 1, seed: 812 },
+  // Upright only the events card is moved down, so the question must be one of those.
+  { width: 375, height: 812, insets: { bottom: 34 }, stage: 23, tier: 2, seed: 803 },
 ] as const;
 
 for (const homeBar of HOME_BAR_CASES)
