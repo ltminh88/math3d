@@ -28,6 +28,7 @@ import './math1-four-answers.css';
 import './math1-two-step-and-pictures.css';
 import './math1-long-stories.css';
 import './math1-low-phones.css';
+import './math1-small-windows.css';
 
 export interface Grade1StageScene {
   readonly sceneName: string;

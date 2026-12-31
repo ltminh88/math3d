@@ -1,0 +1,40 @@
+/* Three small windows where the grade-1 maths card still had to scroll once a hint opened or a
+   long question stood on it. The room comes from the gaps, the card's own padding, the picture's
+   floor and the empty strip under the answers: the letters of the question and the hint, and the
+   answers a finger presses, keep their size. Vietnamese has sheets of its own for its card, so
+   these rules leave its panel alone. */
+
+/* A small phone upright: a hint under the picture pushed the answers past the card's foot. */
+@media (width: 360px) and (height: 640px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    row-gap: 4px;
+    padding-block: 8px;
+
+    & > .numberfort-scene:has(> svg) {
+      min-height: 72px;
+    }
+    & > .numberfort-hint {
+      padding-block: 6px;
+    }
+    & .kit-step-card__steps {
+      gap: 8px;
+    }
+    & :is(.kit-choices, .kit-verdict) {
+      gap: 6px;
+    }
+  }
+}
+
+/* A tablet window beside another app, and a low computer window: the strip kept empty under the
+   answers for the hint and the way on gives back part of its height. */
+@media (width: 834px) and (height: 600px), (width: 962px) and (height: 601px) {
+  .level-layer .math1-panel.math1-panel.math1-panel:not(.viet1-panel) {
+    row-gap: 4px;
+    padding-block: 8px;
+    grid-template-rows: min-content minmax(min-content, 1fr) min-content minmax(76px, auto);
+
+    & > .numberfort-hint {
+      padding-block: 8px;
+    }
+  }
+}
