@@ -58,7 +58,7 @@ export const TIME_EXTRA_EN = {
   readActBreak:
     'At school, break time starts at the time on the clock. What time does break time start?',
   readActLunch:
-    'At noon, the class starts lunch at the time on the clock. What time does the class start lunch?',
+    'Around midday, the class starts lunch at the time on the clock. What time does the class start lunch?',
   readActHome:
     'In the afternoon, Nam gets home from school at the time on the clock. What time does Nam get home?',
   readActDinner:

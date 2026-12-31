@@ -130,7 +130,7 @@ const en = {
   askQuotient: 'What is the quotient?',
   askRemainder: 'What is the remainder?',
   askEach: 'How many {item} does each friend get?',
-  askBoxes: 'How many boxes are needed at least to hold them all?',
+  askBoxes: 'What is the smallest number of boxes that can hold them all?',
   askFullBoxes: 'How many boxes are filled completely?',
   askLeftover: 'How many {item} are left over?',
   ...arithmeticWordProblemStrings.en,
