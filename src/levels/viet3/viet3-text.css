@@ -1,0 +1,66 @@
+/* The text of a reading stage: printed as on the page of a book, in letters as large as its room
+   allows (largest-letters.ts picks them between the two sizes given here). Only where even the
+   smallest do not fit does it scroll, by itself: the question and its answers stay where they
+   are. */
+.viet3-text {
+  --most: 28px;
+  --least: 22px;
+  grid-area: text;
+  /* The card gives the text its room; a long text asks for none. */
+  contain: size;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 18px;
+  border: 1.5px solid #eadfc3;
+  border-radius: 14px;
+  /* A shadow at the edge where the text goes on. White that moves with the text covers it at the
+     text's beginning and at its end. */
+  background:
+    linear-gradient(#fff 40%, rgb(255 255 255 / 0)) top / 100% 30px no-repeat local,
+    linear-gradient(rgb(255 255 255 / 0), #fff 60%) bottom / 100% 30px no-repeat local,
+    linear-gradient(rgb(70 55 20 / 0.2), rgb(70 55 20 / 0)) top / 100% 10px no-repeat,
+    linear-gradient(rgb(70 55 20 / 0), rgb(70 55 20 / 0.2)) bottom / 100% 10px no-repeat,
+    #fff;
+  color: var(--ink);
+  font-size: var(--letters, var(--least));
+  font-weight: 600;
+  line-height: 1.4;
+}
+.viet3-text h2 {
+  margin: 0 0 0.35em;
+  color: #3c4a6b;
+  font-family: var(--font-display);
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+.viet3-text p {
+  margin: 0;
+  text-indent: 1.4em;
+}
+/* An iPad's window beside another app, or one under the bars of a browser. */
+@media (max-height: 759.98px) {
+  .viet3-text {
+    --least: 20px;
+    padding: 8px 14px;
+  }
+}
+/* Phones, upright and held sideways. */
+@media (max-width: 500px) and (max-height: 960px), (max-height: 520px) {
+  .viet3-text {
+    --most: 24px;
+    --least: 18px;
+    padding: 6px 10px;
+    border-radius: 12px;
+  }
+}
+
+/* The sentences that tell the answer: from the second hint on, and once the question is over. They
+   take a ground and a line under them, and no room, so no word of the text moves. */
+.viet3-reading-card:is(.answered, :has(> .numberfort-hint:is([data-rung="2"], [data-rung="3"])))
+  .viet3-text
+  [data-told] {
+  background: #ffe9a3;
+  box-shadow: inset 0 -3px #f0b429;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

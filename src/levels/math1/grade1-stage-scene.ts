@@ -35,7 +35,9 @@ export interface Grade1StageScene {
   readonly title: string;
   readonly guide: string;
   readonly rounds: ReasoningRoundPlan[];
-  /** Extra class beside `math1-panel`, for the subject's own sheet. */
+  /** The class whose sheet lays the card out; absent: the card all grade-1 questions share. */
+  readonly cardClass?: string;
+  /** Extra class beside it, for the subject's own sheet. */
   readonly panelClass?: string;
   /** What is read to the child, and when the next step comes up. Absent: a child who reads alone. */
   readonly aloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
@@ -62,7 +64,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
     onNext: () => controller.current?.next(),
   });
   // Laid out by the grade-1 sheets: none of the castle's many sizes of the card fits.
-  panel.panel.classList.replace('numberfort-panel', 'math1-panel');
+  panel.panel.classList.replace('numberfort-panel', own.cardClass ?? 'math1-panel');
   if (own.panelClass) panel.panel.classList.add(own.panelClass);
   let size = { width: 1, height: 1 };
 

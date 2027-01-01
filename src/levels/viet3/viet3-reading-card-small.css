@@ -1,0 +1,64 @@
+/* The card of a reading stage in an iPad's window beside another app, and in low windows. */
+@media (max-width: 700px), (max-height: 799.98px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --pad: 14px;
+    --gap: 10px;
+    --asked: 23px;
+    --answer: 56px;
+    --answer-letters: 19px;
+    --between: 8px;
+    --said: 17px;
+    --remark-row: 22px;
+    --hint-row: 56px;
+  }
+}
+
+/* Side by side in a narrow window: a long question takes three lines, and the words of a hint the
+   whole width of their column. */
+@media (min-aspect-ratio: 4 / 5) and (min-width: 600px) and (max-width: 999.98px),
+  (min-aspect-ratio: 5 / 7) and (min-width: 540px) and (max-width: 600px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 22px;
+    --asked-lines: 3;
+    --text-width: 56%;
+  }
+}
+@media (min-aspect-ratio: 4 / 5) and (min-width: 600px) and (max-width: 759.98px),
+  (min-aspect-ratio: 5 / 7) and (min-width: 540px) and (max-width: 600px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 20px;
+    --answer-letters: 18px;
+    --said: 16px;
+  }
+}
+@media (min-aspect-ratio: 4 / 5) and (min-width: 600px) and (max-width: 899.98px),
+  (min-aspect-ratio: 5 / 7) and (min-width: 540px) and (max-width: 600px) {
+  .level-layer .viet3-reading-card {
+    grid-template:
+      "text asked asked" auto
+      "text answers answers" auto
+      "text hint said" 56px
+      "text below below" minmax(var(--hint-row), auto)
+      "text . ." minmax(0, 1fr) / var(--text-width) auto minmax(0, 1fr);
+    column-gap: 14px;
+    & > .feedback.feedback {
+      grid-row: said;
+    }
+    &.answered > .feedback.feedback {
+      grid-area: answers;
+    }
+  }
+}
+@media (min-aspect-ratio: 5 / 7) and (min-width: 540px) and (max-width: 600px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 19px;
+    --asked-lines: 4;
+  }
+}
+/* Low as well: two lines again, in smaller letters. */
+@media (min-height: 520.02px) and (max-height: 640px) and (max-width: 1020px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 19px;
+    --asked-lines: 2;
+  }
+}
