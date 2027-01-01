@@ -45,8 +45,9 @@ export class BoardElement extends SmallElement {
     const home = this.parentElement;
     return home instanceof BoardElement ? [...home.around, home] : [];
   }
-  dispatchEvent({ type }: Event): boolean {
-    for (const box of [...this.around, this].reverse()) box.tell(type, this, false);
+  dispatchEvent({ type, bubbles }: Event): boolean {
+    const heardBy = bubbles ? [this, ...this.around.reverse()] : [this];
+    for (const box of heardBy) box.tell(type, this, false);
     return true;
   }
   override click(): void {
