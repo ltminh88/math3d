@@ -13,6 +13,7 @@ import {
   isGrade1MathsKey,
   isPlayableEnglishKey,
   isTraceKey,
+  isViet3Key,
   isVietKey,
   keyAllowed,
 } from './daily-key-access';
@@ -25,6 +26,7 @@ import {
   DAILY_MASTERED_COUNT,
   DAILY_TRACE_MAX,
   DAILY_VIET1_MAX,
+  DAILY_VIET3_MAX,
   DAILY_WEAK_COUNT,
   type PlanDailyInput,
 } from './daily-planner-types';
@@ -44,6 +46,7 @@ export {
   DAILY_TRACE_MAX,
   DAILY_UNLOCK_LEVEL,
   DAILY_VIET1_MAX,
+  DAILY_VIET3_MAX,
   DAILY_WEAK_COUNT,
   dailySeed,
   dailyUnlocked,
@@ -89,6 +92,7 @@ export function pickDailyItems({
   access,
   grade1Maths = false,
   viet1 = false,
+  viet3 = false,
 }: PlanDailyInput): FactKey[] {
   const rng = mulberry32(seed);
   // English books (Phase 6 + two-modes Phase 4): a locked book contributes no
@@ -103,7 +107,7 @@ export function pickDailyItems({
     learnedPool(stats).filter(
       (k) =>
         !isWorkbookOnlyKey(k) &&
-        keyAllowed(k, access, grade1Maths, viet1) &&
+        keyAllowed(k, access, grade1Maths, viet1, viet3) &&
         bookGateOpen(k, islandUnlocked, lookUnlocked) &&
         isPlayableEnglishKey(k),
     ),
@@ -124,6 +128,7 @@ export function pickDailyItems({
   // stay, due ones first. With both caps the rest of the fifteen is English, at least three.
   capLists([due, notDue, mastered], isGrade1MathsKey, DAILY_GRADE1_MATHS_MAX);
   capLists([due, notDue, mastered], isVietKey, DAILY_VIET1_MAX);
+  capLists([due, notDue, mastered], isViet3Key, DAILY_VIET3_MAX);
   let picked: FactKey[];
   let spill: FactKey[];
   if (pool.filter(isFocusSkillKey).length >= FOCUS_MIN_POOL) {
@@ -171,8 +176,19 @@ export function planDailySet(input: PlanDailyInput): FactKey[] {
   const picked = pickDailyItems(input);
   const maths = picked.filter(isGrade1MathsKey);
   const others = picked.filter((k) => !isGrade1MathsKey(k));
-  return spreadEvenly(
+  const set = spreadEvenly(
     interleaveFacts(others, FLUENCY_ORDER),
     interleaveFacts(maths, FLUENCY_ORDER),
   );
+  // Two grade-3 Vietnamese questions never stand side by side while another order exists:
+  // the later of a neighbouring pair moves to the first place it fits.
+  for (let i = 1; i < set.length; i++) {
+    if (!isViet3Key(set[i] as FactKey) || !isViet3Key(set[i - 1] as FactKey)) continue;
+    const [moved] = set.splice(i, 1);
+    const at = set.findIndex(
+      (key, j) => !isViet3Key(key) && (j === 0 || !isViet3Key(set[j - 1] as FactKey)),
+    );
+    set.splice(at === -1 ? set.length : at, 0, moved as FactKey);
+  }
+  return set;
 }
