@@ -16,6 +16,13 @@ import { type Theme, WORD_KINDS, WORDS_BY_THEME, type WordKind } from './words-s
 
 const THEMES = Object.keys(WORDS_BY_THEME) as Theme[];
 const LABELS = { thing: 'kindThing', action: 'kindAction', quality: 'kindQuality' } as const;
+// On the sorting board the group names stand in narrow boxes, so English
+// keeps them to one short word each.
+const GROUP_LABELS = {
+  thing: 'groupThing',
+  action: 'groupAction',
+  quality: 'groupQuality',
+} as const;
 const FIND = { thing: 'findThing', action: 'findAction', quality: 'findQuality' } as const;
 const FIND_TWO = { thing: 'twoThings', action: 'twoActions', quality: 'twoQualities' } as const;
 const MEANS = { thing: 'hintThing', action: 'hintAction', quality: 'hintQuality' } as const;
@@ -93,7 +100,7 @@ export function sortWords(rng: Rng): Viet3Question {
       kind: 'match',
       prompt: NO_PROMPT,
       left: cards.map(({ text }) => word(text)),
-      right: WORD_KINDS.map((kind) => ({ label: { key: LABELS[kind] } })),
+      right: WORD_KINDS.map((kind) => ({ label: { key: GROUP_LABELS[kind] } })),
       pairs: cards.map(({ group }) => group),
       groups: true,
     },

@@ -1,198 +1,158 @@
 /* Sorting cards into groups (kit-sort.ts), in classes of its own: no sheet for
-   an ordinary match lays this board out, and nothing here is stacked to win over
-   one. Each group has exactly its share of places ready, and a card sorted in
-   leaves its room in the bank behind, so choosing, sorting and marking paint
-   only and no box changes size. Cards and group names are 20px, 22px over 700x559. */
-.kit-sort {
+   an ordinary match lays this board out. The selectors stand three deep to win
+   over the step card's own button size (.level-layer .kit-step-card button),
+   never over a match sheet. Each group has exactly its share of places ready,
+   every box is as high as a two-line card from the start, and a card sorted in
+   leaves its room in the bank behind, so sorting grows nothing and nothing
+   moves. Upright, the places stand one under the other and a narrow Xong
+   beside the bank; from 560px the two places of a group stand side by side,
+   the six bank cards in one row and Xong under them, and the board is some
+   60px lower. Names and cards are 20px, 18px on a low sideways phone, 22px
+   in a window over 700x559, where every target is at least 56px. */
+.kit-step-card .kit-sort {
   display: grid;
-  grid-template-areas: "groups" "bank" "done";
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "groups groups" "bank done";
+  grid-template-columns: minmax(0, 1fr) 56px;
   gap: 8px;
   width: 100%;
   box-sizing: border-box;
 }
-.kit-sort__groups {
+.kit-step-card
+  .kit-sort
+  :is(.kit-sort__groups, .kit-sort__group, .kit-sort__places, .kit-sort__bank) {
+  gap: 8px;
+}
+.kit-step-card .kit-sort .kit-sort__groups {
   grid-area: groups;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 8px;
 }
-.kit-sort__group {
+.kit-step-card .kit-sort .kit-sort__group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   min-width: 0;
-  padding: 6px;
+  padding: 2px;
   border: 2px dashed currentColor;
   border-radius: 12px;
   box-sizing: border-box;
 }
-.kit-sort__name,
-.kit-sort__card {
+.kit-step-card .kit-sort :is(.kit-sort__name, .kit-sort__card, .kit-sort__place) {
   box-sizing: border-box;
-  min-height: 44px;
-  padding: 4px;
+  /* Two lines of 1.1, 1px of air and a 2px border on each side: a place is
+     as high as the two-line card that will stand in it. */
+  min-height: calc(2.2em + 6px);
+  padding: 1px 2px;
   font-size: 20px;
-  line-height: 1.2;
+  line-height: 1.1;
   text-align: center;
   white-space: normal;
-  /* A long word with no space in it breaks rather than running over its card. */
-  overflow-wrap: anywhere;
+  /* A syllable never breaks: every box is wide enough for the widest one. */
+  overflow-wrap: normal;
 }
-.kit-sort .kit-sort__group .kit-sort__name {
+.kit-step-card .kit-sort .kit-sort__name {
   width: 100%;
-  /* Room for a group name on two lines, so every group's places start level. */
-  min-height: calc(2.4em + 8px);
   font-weight: 700;
 }
-
 /* A full group while a card is in hand: its name dims, and it takes nothing. */
-.kit-sort__name--full {
+.kit-step-card .kit-sort .kit-sort__name--full {
   opacity: 0.45;
 }
-.kit-sort__places {
+.kit-step-card .kit-sort .kit-sort__places {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
-.kit-sort__place {
+.kit-step-card .kit-sort .kit-sort__place {
   display: flex;
-  min-height: 44px;
+  padding: 0;
   /* Painted, not laid out: a border would make a filled place taller than an
      empty one and push everything under it down. */
   outline: 2px dashed rgb(127 127 127 / 55%);
   outline-offset: -2px;
   border-radius: 10px;
 }
-.kit-sort__place .kit-sort__card {
+.kit-step-card .kit-sort .kit-sort__place .kit-sort__card {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
 }
-.kit-sort__bank {
+.kit-step-card .kit-sort .kit-sort__bank {
   grid-area: bank;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.kit-sort__bank .kit-sort__card {
-  flex: 1 1 92px;
-  min-width: 0;
-}
-.kit-sort .kit-match__done {
+.kit-step-card .kit-sort .kit-match__done {
   grid-area: done;
-  width: 100%;
+  min-width: 0;
   min-height: 44px;
+  padding-inline: 2px;
 }
 
 /* The card in hand, and a card where it belongs: paint only. A placed card and
    its group's name share a tint by their pair number. */
-.kit-sort__card.selected,
-.kit-sort__name.selected {
+.kit-step-card .kit-sort :is(.kit-sort__card, .kit-sort__name).selected {
   outline: 3px dashed currentColor;
   outline-offset: -3px;
 }
-.kit-sort__card.paired {
+.kit-step-card .kit-sort .kit-sort__card.paired {
   outline: 3px solid currentColor;
   outline-offset: -3px;
   font-weight: 700;
 }
-.kit-sort [data-pair="1"] {
+.kit-step-card .kit-sort [data-pair="1"] {
   background: #e3f0ff;
 }
-.kit-sort [data-pair="2"] {
+.kit-step-card .kit-sort [data-pair="2"] {
   background: #e2f4e2;
 }
-.kit-sort [data-pair="3"] {
+.kit-step-card .kit-sort [data-pair="3"] {
   background: #fff3d6;
 }
 
-/* A narrow window: a card of two syllables wraps on two lines in its group, so
-   its place and its room in the bank are that high from the start and sorting
-   it in grows nothing; a group name may need three lines. */
-@media (max-width: 559px) {
-  .kit-sort {
-    grid-template-areas: "groups groups" "bank done";
-    grid-template-columns: minmax(0, 1fr) 92px;
-    gap: 4px;
+/* From 560px the two places of a group stand side by side, the six bank
+   cards in one row, and Xong under them. */
+@media (min-width: 560px) {
+  .kit-step-card .kit-sort {
+    grid-template-areas: "groups" "bank" "done";
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .kit-sort__groups {
-    gap: 6px;
+  .kit-step-card .kit-sort .kit-sort__bank {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-
-  .kit-sort__group {
-    padding: 2px;
+  .kit-step-card .kit-sort .kit-sort__places {
+    flex-direction: row;
   }
-
-  .kit-sort__name,
-  .kit-sort__card {
-    padding-block: 1px;
-    line-height: 1.1;
-  }
-
-  .kit-sort .kit-sort__group .kit-sort__name {
-    min-height: calc(2.2em + 2px);
-  }
-
-  .kit-sort .kit-sort__group .kit-sort__name:lang(en) {
-    min-height: calc(3.3em + 2px);
-  }
-
-  .kit-sort__places,
-  .kit-sort__bank {
-    gap: 4px;
-  }
-
-  .kit-sort__place,
-  .kit-sort .kit-sort__bank .kit-sort__card {
-    min-height: 46px;
-  }
-
-  .kit-sort__bank .kit-sort__card {
-    flex-basis: 62px;
+  .kit-step-card .kit-sort .kit-sort__place {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
-/* A low phone held sideways is short of height, not width: the bank stands
-   beside the groups with Xong under it. */
-@media (min-width: 560px) and (max-height: 430px) {
-  .kit-sort {
-    grid-template-areas: "groups bank" "groups done";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+/* A low phone held sideways: smaller letters, and the group frames stand
+   4px apart, so the cards in neighbouring frames keep their 8px. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .kit-step-card .kit-sort :is(.kit-sort__name, .kit-sort__card, .kit-sort__place) {
+    font-size: 18px;
+    padding-inline: 0;
   }
-
-  .kit-sort__bank {
-    align-content: flex-start;
+  .kit-step-card .kit-sort .kit-sort__groups {
+    gap: 4px;
   }
-
-  .kit-sort__bank .kit-sort__card {
-    flex-basis: 84px;
+  .kit-step-card .kit-sort .kit-sort__group {
+    padding: 0;
   }
-
-  .kit-sort__place,
-  .kit-sort .kit-sort__bank .kit-sort__card {
-    min-height: 52px;
+  .kit-step-card .kit-sort .kit-sort__name {
+    min-height: 44px;
   }
 }
 
-/* A window wider than 700 and taller than 559: 56px targets and larger
-   letters everywhere. */
 @media (min-width: 701px) and (min-height: 560px) {
-  .kit-sort__name,
-  .kit-sort__card {
+  .kit-step-card .kit-sort :is(.kit-sort__name, .kit-sort__card, .kit-sort__place) {
+    min-height: max(56px, calc(2.4em + 6px));
     font-size: 22px;
+    line-height: 1.2;
   }
-
-  .kit-sort .kit-sort__group .kit-sort__name,
-  .kit-sort .kit-sort__bank .kit-sort__card,
-  .kit-sort__place,
-  .kit-sort > button.kit-match__done {
+  .kit-step-card .kit-sort :is(.kit-sort__name, .kit-match__done) {
     min-height: 56px;
-  }
-
-  .kit-sort .kit-sort__group .kit-sort__name {
-    min-height: calc(2.4em + 8px);
   }
 }

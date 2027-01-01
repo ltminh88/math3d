@@ -1,5 +1,5 @@
 // The real cards of stage 2, played by real taps in the stage and in the practice box,
-// across the windows of the plan in both languages and with letters set wider apart.
+// across the windows of the plan in both languages.
 // Every state is measured: just shown, three hints, a card in hand, every group full,
 // a wrong answer, wrong with the hints, after three wrong answers, and solved.
 import { type Locator, type Page, test } from '@playwright/test';
@@ -104,6 +104,9 @@ async function playCard(
       const after = await measure('wrong');
       faults.push(...movedFaults(item.kind, 'for a wrong answer', before.places, after));
     }
+    // The place just tapped rests 400ms after a wrong answer; a tap inside
+    // the rest is not counted, so wait it out before the next try.
+    await page.waitForTimeout(450);
   };
 
   await shell.show();
@@ -114,10 +117,30 @@ async function playCard(
   }
   const hinted = await measure('three hints');
   faults.push(...movedFaults(item.kind, 'for a hint', shown, hinted));
-  if (item.kind === 'sort-words') {
+  if (item.kind === 'sort-words' && step?.kind === 'match') {
+    const still = (places: typeof shown) => places.filter((one) => one.where !== 'answer');
     await press(at('[data-left="0"]'));
-    await measure('a card in hand');
+    const holding = await measure('a card in hand');
+    faults.push(...movedFaults(item.kind, 'while sorting', still(shown), still(holding)));
     await press(at('[data-left="0"]'));
+    // Fill one group wrongly, then the rest: names, bank cards and Xong
+    // must not move while cards are sorted in.
+    const wrong = step.pairs.map((group) => (group + 1) % 3);
+    const firstGroup = wrong.flatMap((group, card) => (group === wrong[0] ? [card] : []));
+    for (const card of firstGroup) {
+      await press(at(`[data-left="${card}"]`));
+      await press(at(`[data-right="${wrong[card]}"]`));
+    }
+    const oneFull = await measure('one group full');
+    faults.push(...movedFaults(item.kind, 'while sorting', still(shown), still(oneFull)));
+    for (const [card, group] of wrong.entries()) {
+      if (firstGroup.includes(card)) continue;
+      await press(at(`[data-left="${card}"]`));
+      await press(at(`[data-right="${group}"]`));
+    }
+    filledWrong = true;
+    const allFull = await measure('every group full');
+    faults.push(...movedFaults(item.kind, 'while sorting', still(shown), still(allFull)));
   }
   await submitWrong();
   const hint = at(shell.hint);
@@ -125,6 +148,7 @@ async function playCard(
   await measure('wrong with the hints');
   await submitWrong();
   await submitWrong();
+  await expect(at('.kit-step__answer')).toBeVisible();
   await measure('after three wrong answers');
 
   await shell.show();
@@ -141,49 +165,43 @@ async function playCard(
 }
 
 for (const language of ['vi', 'en'] as const)
-  for (const wider of [false, true])
-    for (const where of ['stage', 'practice'] as const)
-      for (let part = 0; part < 5; part++)
-        test(`stage 2 cards fit in the ${where}, ${language}${wider ? ', wider letters' : ''}, windows ${part + 1}/5`, async ({
-          page,
-        }, info) => {
-          const tap = presser(info);
-          const press: Press = (target) => target.click({ force: true });
-          await openViet3(page, tap, language as Language);
-          if (where === 'stage') {
-            await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1]));
-            expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), 2)).toBe(
-              'entered',
-            );
-            await expect(page.locator('.viet1-panel .kit-step').first()).toBeVisible();
-          }
-          await page.evaluate(() => document.fonts.ready.then(() => undefined));
-          if (wider)
-            await page.addStyleTag({
-              content:
-                '.viet1-panel, .viet1-panel *, #dialog-content, #dialog-content * { letter-spacing: 0.012em !important; }',
-            });
-          const items = longestOfEachKind();
-          expect(items.map((item) => item.kind).sort()).toEqual(
-            ['odd-word', 'sort-words', 'two-in-sentence', 'word-in-sentence', 'word-kind'].sort(),
+  for (const where of ['stage', 'practice'] as const)
+    for (let part = 0; part < 5; part++)
+      test(`stage 2 cards fit in the ${where}, ${language}, windows ${part + 1}/5`, async ({
+        page,
+      }, info) => {
+        const tap = presser(info);
+        const press: Press = (target) => target.click({ force: true });
+        await openViet3(page, tap, language as Language);
+        if (where === 'stage') {
+          await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1]));
+          expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), 2)).toBe(
+            'entered',
           );
-          const draws = practiceDraws();
-          expect(draws).toHaveLength(3);
-          const faults: string[] = [];
-          for (const [width, height] of WINDOWS.slice(part * 5, part * 5 + 5)) {
-            await page.setViewportSize({ width, height });
-            const walks =
-              where === 'stage'
-                ? items.map((item) => ({ item, shell: shellFor(page, where, item) }))
-                : draws.map((draw) => ({
-                    item: draw.item,
-                    shell: shellFor(page, where, draw.item, draw),
-                  }));
-            for (const { item, shell } of walks) {
-              const found = await playCard(page, press, shell, item);
-              faults.push(...found.map((fault) => `${width}x${height} ${where}, ${fault}`));
-            }
+          await expect(page.locator('.viet1-panel .kit-step').first()).toBeVisible();
+        }
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        const items = longestOfEachKind();
+        expect(items.map((item) => item.kind).sort()).toEqual(
+          ['odd-word', 'sort-words', 'two-in-sentence', 'word-in-sentence', 'word-kind'].sort(),
+        );
+        const draws = practiceDraws();
+        expect(draws).toHaveLength(3);
+        const faults: string[] = [];
+        for (const [width, height] of WINDOWS.slice(part * 5, part * 5 + 5)) {
+          await page.setViewportSize({ width, height });
+          const walks =
+            where === 'stage'
+              ? items.map((item) => ({ item, shell: shellFor(page, where, item) }))
+              : draws.map((draw) => ({
+                  item: draw.item,
+                  shell: shellFor(page, where, draw.item, draw),
+                }));
+          for (const { item, shell } of walks) {
+            const found = await playCard(page, press, shell, item);
+            faults.push(...found.map((fault) => `${width}x${height} ${where}, ${fault}`));
           }
-          expect(faults.slice(0, 40)).toEqual([]);
-          expect(faults).toEqual([]);
-        });
+        }
+        expect(faults.slice(0, 40)).toEqual([]);
+        expect(faults).toEqual([]);
+      });

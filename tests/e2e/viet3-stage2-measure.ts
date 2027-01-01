@@ -4,10 +4,11 @@
 // enough with room around it. Returns the faults and where the buttons stand, so a
 // caller can say whether a hint or a wrong answer moved one.
 import type { Page } from '@playwright/test';
+import { outsideFaults } from './viet3-stage2-outside';
 
 export interface Measured {
   faults: string[];
-  places: { text: string; box: number[] }[];
+  places: { text: string; box: number[]; where: string }[];
 }
 
 export async function measureCard(
@@ -16,7 +17,7 @@ export async function measureCard(
   kind: string,
   about: string,
 ): Promise<Measured> {
-  return page.evaluate(
+  const measured = await page.evaluate(
     ({ root, kind, about }) => {
       const faults: string[] = [];
       const host = document.querySelector(root) as HTMLElement;
@@ -34,7 +35,12 @@ export async function measureCard(
         (one) => one.getClientRects().length > 0 && one.textContent?.trim(),
       );
       const story = host.querySelector<HTMLElement>('.kit-step-card__story');
-      const parts = story ? [...buttons, story] : buttons;
+      const hintArea = host.querySelector<HTMLElement>('.numberfort-hint, .daily-hint-area');
+      const parts = [
+        ...buttons,
+        ...(story ? [story] : []),
+        ...(hintArea?.textContent?.trim() ? [hintArea] : []),
+      ];
       for (const one of parts) {
         const r = one.getBoundingClientRect();
         if (
@@ -69,7 +75,7 @@ export async function measureCard(
         });
       });
       const wide = innerWidth > 700 && innerHeight > 559;
-      const least = wide ? 22 : 20;
+      const least = wide ? 22 : innerWidth >= 560 && innerHeight <= 520 ? 18 : 20;
       const fontOf = (one: Element) => Number.parseFloat(getComputedStyle(one).fontSize);
       const sentence = host.querySelector('.kit-in-text__sentence');
       if (sentence) {
@@ -119,6 +125,36 @@ export async function measureCard(
             `${kind}: "${one.textContent?.trim().slice(0, 24)}" is ${Math.round(r.width)}x${Math.round(r.height)}px`,
           );
       }
+      // Every syllable on a target stands on one line, and two targets keep
+      // at least 7.5px between them.
+      const targetList = [...targets];
+      for (const one of targetList) {
+        const walker = document.createTreeWalker(one, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const text = node.textContent ?? '';
+          for (const match of text.matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            if (range.getClientRects().length > 1)
+              faults.push(`${kind}: the syllable "${match[0]}" breaks over two lines`);
+          }
+        }
+      }
+      const spaced = targetList.filter((one) => !one.matches('.kit-choices button'));
+      spaced.forEach((one, i) => {
+        const a = one.getBoundingClientRect();
+        for (const other of spaced.slice(i + 1)) {
+          const b = other.getBoundingClientRect();
+          const dx = Math.max(b.left - a.right, a.left - b.right);
+          const dy = Math.max(b.top - a.bottom, a.top - b.bottom);
+          const gap = dx > 0 && dy > 0 ? Math.hypot(dx, dy) : Math.max(dx, dy);
+          if (gap > 0.5 && gap < 7.5)
+            faults.push(
+              `${kind}: "${one.textContent?.trim().slice(0, 16)}" stands ${gap.toFixed(1)}px from "${other.textContent?.trim().slice(0, 16)}"`,
+            );
+        }
+      });
       return {
         faults,
         places: buttons
@@ -129,12 +165,21 @@ export async function measureCard(
           )
           .map((one) => {
             const { left, top, right, bottom } = one.getBoundingClientRect();
-            return { text: one.textContent?.trim() ?? '', box: [left, top, right, bottom] };
+            const where = one.matches('.kit-sort__name')
+              ? 'name'
+              : one.matches('.kit-match__done')
+                ? 'done'
+                : one.closest('.kit-sort__bank')
+                  ? 'bank'
+                  : 'answer';
+            return { text: one.textContent?.trim() ?? '', box: [left, top, right, bottom], where };
           }),
       };
     },
     { root, kind, about },
   );
+  if (root === '.viet1-panel') measured.faults.push(...(await page.evaluate(outsideFaults, kind)));
+  return measured;
 }
 
 /** Faults for buttons that moved between two measures, matched by their words in order. */
