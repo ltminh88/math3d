@@ -10,7 +10,11 @@ export type Viet3Kind =
   | 'end-mark'
   | 'order-sentence'
   | 'which-sentence'
-  | 'wrong-mark';
+  | 'wrong-mark'
+  | 'right-spelling'
+  | 'wrong-spelling'
+  | 'fill-letters'
+  | 'right-sentence';
 
 export type Viet3Item = Grade1Item & { readonly kind: Viet3Kind };
 

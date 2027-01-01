@@ -3,6 +3,7 @@
 import { pick, type Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
 import { endMark, orderSentence, sentenceKind, whichSentence, wrongMark } from './sentence-forms';
+import { fillLetters, rightSentence, rightSpelling, wrongSpelling } from './spelling-forms';
 import { makeViet3Item, type Viet3Item, type Viet3Question } from './viet3-item';
 
 type Form = (rng: Rng) => Viet3Question;
@@ -12,6 +13,10 @@ const FORMS: Readonly<Record<number, readonly [first: readonly Form[], later: re
   3: [
     [sentenceKind, endMark],
     [orderSentence, whichSentence, wrongMark],
+  ],
+  4: [
+    [rightSpelling, wrongSpelling],
+    [fillLetters, rightSentence],
   ],
 };
 
