@@ -42,7 +42,7 @@
         grid-area: bank;
         justify-self: end;
       }
-      &:has(.kit-order__bank > *) .kit-order__done {
+      &:has(.kit-order__bank > .kit-order__tile) .kit-order__done {
         display: none;
       }
     }
@@ -118,7 +118,7 @@
       justify-self: end;
       min-width: 112px;
     }
-    & .kit-order:has(.kit-order__bank > *) .kit-order__done {
+    & .kit-order:has(.kit-order__bank > .kit-order__tile) .kit-order__done {
       display: none;
     }
     & > .numberfort-next {

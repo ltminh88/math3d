@@ -1,7 +1,10 @@
 // The remark after a wrong tap and the hints open inside the box of a question. This tells its
 // sheet how much has opened since the child first touched it (`--opened`), and the sheet keeps the
 // answers where they were (question-box-place.css). What counts is the question as it asks now, not
-// what happened before: after a turn of the device and back, it stands where it was.
+// what happened before, so that a device turned and turned back shows it where it was, give or take
+// a few pixels.
+
+import { whenPutRight } from './kit/put-right';
 
 const heightOf = (box: HTMLElement): number => Number.parseFloat(getComputedStyle(box).height);
 
@@ -19,12 +22,19 @@ function heightAsking(box: HTMLElement): number {
   return height;
 }
 
-let letGo: (() => void) | null = null;
+/** The box of the question that is asked now. */
+let held: { turned(): void; letGo(): void } | null = null;
+
+/** For a board that lies differently in another window: the box has measured itself there before
+ * the board was laid anew. */
+export function questionBoxAsksAnew(): void {
+  held?.turned();
+}
 
 /** Puts the box back in the middle: another dialog takes its place, or it closes. */
 export function letQuestionBoxGo(): void {
-  letGo?.();
-  letGo = null;
+  held?.letGo();
+  held = null;
 }
 
 /** Keeps the answers of `bodyHtml` where they are. A dialog that asks nothing stays centred. */
@@ -68,12 +78,14 @@ export function holdQuestionBox(box: HTMLElement, bodyHtml: string): void {
     box.addEventListener(type, touch, { capture: true, signal });
   // Mostly the tap itself opens something; a board that takes its time is seen to right after.
   box.addEventListener('click', settle, { signal });
+  whenPutRight(box, settle, signal);
   const changed = new MutationObserver(settle);
   changed.observe(box, { attributeFilter: ['class', 'hidden'], childList: true, subtree: true });
   addEventListener('resize', turned, { signal });
-  letGo = () => {
+  const letGo = (): void => {
     over.abort();
     changed.disconnect();
     box.style.removeProperty('--opened');
   };
+  held = { turned, letGo };
 }

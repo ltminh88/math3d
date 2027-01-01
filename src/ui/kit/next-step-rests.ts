@@ -7,6 +7,14 @@ const REST_MS = 400;
 /** Two taps closer together than this are one eager finger, not two choices. */
 const DOUBLE_TAP_MS = 150;
 
+/** The same on a board that is judged by a button of its own (`data-double-tap="board"`). "Done"
+ * comes up where the last card lay, and "next" where "Done" stood: neither was there to be chosen
+ * yet, and nobody types on a board, so nothing is lost when a second tap has to wait for longer. */
+function pauseOn(button: Element): number {
+  const marked = button.closest?.<HTMLElement>('[data-double-tap]');
+  return marked?.dataset?.doubleTap === 'board' ? REST_MS : DOUBLE_TAP_MS;
+}
+
 /** Long after the wait, also for a page that was busy meanwhile: nothing of a tap is kept longer. */
 const FORGET_MS = 1000;
 
@@ -52,7 +60,8 @@ export function restAfterStepChange(answers: HTMLElement, pressed: DOMRect | nul
  * what has just appeared under the finger in the new screen.
  */
 const screens = new Set<HTMLElement>();
-let last: Tap | null = null;
+/** The last tap that counted, and for how long what comes up in its place rests. */
+let last: (Tap & { readonly rests: number }) | null = null;
 const AWAKE = (): void => {};
 let wake = AWAKE;
 let forgetting: ReturnType<typeof setTimeout> | undefined;
@@ -147,7 +156,7 @@ export function restDoubleTaps(screen: HTMLElement): void {
         last = null;
       }
       const button = (event.target as Element).closest?.('button, a[href]') ?? null;
-      const twin = last && pauseAfter(last, at, cameDown) <= DOUBLE_TAP_MS ? last : null;
+      const twin = last && pauseAfter(last, at, cameDown) <= last.rests ? last : null;
       if (!button) {
         // The map takes taps on its picture. What is no button is never pressed twice on purpose.
         if (twin && onTheSpot(twin, x, y, screen !== twin.screen)) {
@@ -164,9 +173,9 @@ export function restDoubleTaps(screen: HTMLElement): void {
       }
       wake();
       const shown = () => liveScreens(screen);
-      last = tapOn(event, cameDown, screen, button, shown());
+      last = { ...tapOn(event, cameDown, screen, button, shown()), rests: pauseOn(button) };
       if (besideAnother) noteWhenDrawn(last);
-      wake = markWhatRests(shown, last, DOUBLE_TAP_MS);
+      wake = markWhatRests(shown, last, last.rests);
       clearTimeout(forgetting);
       // Counted from when the page is free again: leaving a level can keep it busy for that long.
       forgetting = setTimeout(forgetLater);
