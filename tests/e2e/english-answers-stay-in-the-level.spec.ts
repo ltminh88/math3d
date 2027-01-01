@@ -32,7 +32,7 @@ const FORMS: readonly (readonly [stage: number, slot: EnglishScriptSlot])[] = [
   [1, { skillId: 'en-letters-a-d', kind: 'letter-pick' }],
   [1, { skillId: 'en-listen-sentence', kind: 'listen-choose-sentence' }],
   [15, { skillId: 'en-look-read-answer', kind: 'read-and-answer' }],
-  [1, { skillId: 'en-look-initial-sound-match', kind: 'same-initial-sound' }],
+  [2, { skillId: 'en-look-initial-sound-match', kind: 'same-initial-sound' }],
   [1, { skillId: 'en-lwb-true-false', kind: 'true-false' }],
   [6, { skillId: 'en-lwb-picture-order', kind: 'number-pictures' }],
   [13, { skillId: 'en-lwb-word-search', kind: 'word-search' }],
@@ -77,10 +77,14 @@ const places = (page: Page): Promise<Places> =>
     };
   });
 
-function movesOf(what: string, before: Places, after: Places) {
-  return Object.entries(after.buttons).flatMap(([name, top]) => {
-    const moved = top - (before.buttons[name] ?? top);
-    return Math.abs(moved) > 2 ? [`${what}: ${name} by ${Math.round(moved)} px`] : [];
+/** The buttons that stand in none of the places they have had so far. */
+function movesOf(what: string, earlier: readonly Places[], now: Places) {
+  return Object.entries(now.buttons).flatMap(([name, top]) => {
+    const moves = earlier.flatMap(({ buttons }) =>
+      buttons[name] === undefined ? [] : [top - buttons[name]],
+    );
+    const [least = 0] = moves.sort((a, b) => Math.abs(a) - Math.abs(b));
+    return Math.abs(least) > 2 ? [`${what}: ${name} by ${Math.round(least)} px`] : [];
   });
 }
 
@@ -92,9 +96,9 @@ test('no answer moves when an English question in a level is answered wrong', as
   await enterLookLevel(page, press, 15);
   const faults: string[] = [];
   const nothingLeft = new Set<string>();
-  const compare = (what: string, before: Places, after: Places) => {
-    const moves = movesOf(what, before, after);
-    if (after.spare > 1) faults.push(...moves);
+  const compare = (what: string, earlier: readonly Places[], now: Places) => {
+    const moves = movesOf(what, earlier, now);
+    if (now.spare > 1) faults.push(...moves);
     else if (moves.length > 0) nothingLeft.add(what);
   };
   for (const size of WINDOWS) {
@@ -111,15 +115,46 @@ test('no answer moves when an English question in a level is answered wrong', as
       };
       expect(await answerBoardWrong(page, run, noting), what).toBe(true);
       await expect(run.locator('.english-feedback')).not.toBeEmpty();
+      // Once it is over a question takes the middle again.
+      await expect(run.locator('.english-next'), `${what} is over`).toBeHidden();
       const answered = await places(page);
-      compare(what, before, answered);
+      compare(what, [before], answered);
       const hint = run.locator('.english-hint');
       if (!(await hint.isVisible()) || !(await hint.isEnabled())) continue;
       await press(hint);
-      compare(`${what} with a hint`, answered, await places(page));
+      // A board that had to rise may come back once there is room again.
+      compare(`${what} with a hint`, [answered, before], await places(page));
     }
   }
   expect(faults).toEqual([]);
   // A board that grows by more than its room holds has to rise: a few do, on the smaller phones.
   expect([...nothingLeft].length, [...nothingLeft].join(', ')).toBeLessThanOrEqual(6);
+});
+
+test('a button beside the cards does not slide away as they go up', async ({ page }, info) => {
+  await pinDraws(page);
+  const press = presser(info);
+  await enterLookLevel(page, press, 15);
+  await page.setViewportSize({ width: 740, height: 360 });
+  const run = page.locator('#english-test-run .english-run');
+  for (const stage of [6, 11]) {
+    await askInLevelPanel(
+      page,
+      [{ skillId: 'en-lwb-sentence-builder', kind: 'sentence-builder' }],
+      stage,
+    );
+    const lefts: number[] = [];
+    const note = async () => {
+      await places(page);
+      lefts.push((await run.locator('.english-check').boundingBox())?.x ?? Number.NaN);
+    };
+    const noting: Press = async (target) => {
+      await note();
+      await press(target);
+    };
+    expect(await answerBoardWrong(page, run, noting), `stage ${stage}`).toBe(true);
+    await expect(run.locator('.english-feedback')).not.toBeEmpty();
+    await note();
+    expect(Math.max(...lefts) - Math.min(...lefts), `stage ${stage}`).toBeLessThanOrEqual(2);
+  }
 });

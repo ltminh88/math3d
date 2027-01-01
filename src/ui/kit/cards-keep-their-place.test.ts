@@ -86,6 +86,8 @@ function board(names: readonly string[], slotCount = names.length) {
   let tooHigh = -1000;
   /** The box that is too low: one that scrolls, or one that lets the board stick out. */
   let tooLow = panel;
+  /** A box that centres its content lets half of what is missing stick out above, unseen. */
+  let shown = 1;
   const isCard = (el: SmallElement) => el.tagName === 'button';
   const rooms = () => bank.children.filter((el) => !isCard(el));
   /** Two side by side, and a row is as high as what is highest in it. */
@@ -106,7 +108,7 @@ function board(names: readonly string[], slotCount = names.length) {
   for (const box of [panel, step]) {
     Object.defineProperty(box, 'clientHeight', { value: 400 });
     Object.defineProperty(box, 'scrollHeight', {
-      get: () => (box === tooLow ? Math.max(400, 400 + tooHigh + courtesies()) : 400),
+      get: () => 400 + (box === tooLow ? Math.max(0, shown * (tooHigh + courtesies())) : 0),
     });
   }
   const cards = names.map((name) => {
@@ -144,6 +146,9 @@ function board(names: readonly string[], slotCount = names.length) {
     },
     putButtonBeside: () => {
       buttonBeside = true;
+    },
+    centre: () => {
+      shown = 1 / 2;
     },
     ownMoves: () => ownMoves,
     lying: () => lyingIn(bank),
@@ -325,6 +330,18 @@ describe('both give way', () => {
       b.open(-ROW * Math.ceil(names.length / 2) + lacks);
       expect(b.heights()).toEqual(heights);
     }
+  });
+
+  it('by all that is missing in a box that centres the board and shows only half of it', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    b.centre();
+    for (const i of [0, 1, 2]) b.up(i);
+    b.open(-2 * ROW + 36);
+    const heights = b.heights().map((height) => Number.parseFloat(String(height)));
+    // Two rows of rooms are 36 px lower in all, give or take the pixel that is rounding.
+    expect(heights).toHaveLength(3);
+    for (const height of heights) expect(Math.abs(height - (ROW - 18))).toBeLessThanOrEqual(1);
   });
 
   it('by no more either while the button below them is still pressed', () => {

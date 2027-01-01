@@ -2,7 +2,7 @@
 // goes up leaves its room behind and finds a slot row that is high enough already: the cards still
 // lying in the bank neither slide together, nor stretch, nor sink under the finger that comes down
 // for the next one, and a card that comes back lies where it lay before. All this is a courtesy:
-// when a box around the board gets too low for it, in a low window or as a hint opens, it goes.
+// when a box around the board gets too low for it, in a low window or as a hint opens, it gives way.
 
 export interface CardBank {
   /** The card goes up into `slot`; its room in the bank stays as it is. */
@@ -61,19 +61,24 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     if (!view) return;
     const lacking = () => Math.max(0, ...boxesAround(bank, view).map(lackOf));
     if (slots.style.minHeight && lacking()) slots.style.minHeight = '';
-    const lack = rooms.size > 0 ? lacking() : 0;
+    let lack = rooms.size > 0 ? lacking() : 0;
     if (lack === 0) return;
     const all = [...rooms.values()];
     for (const { style } of all) style.display = 'none';
+    // Never for nothing: beside a button that is as high they cost no height, and without them it
+    // would slide away.
     const least = lacking();
     for (const { style } of all) style.display = '';
-    // As low as it takes and no lower: what lies below them hardly moves then.
     const rows = new Set(all.map((room) => room.offsetTop)).size;
-    for (const { style } of all)
-      style.height = `${Number.parseFloat(style.height) - (lack - least) / rows}px`;
-    // But never for nothing: beside a button that is as high they cost no height, and without them
-    // it would slide away.
-    if (lacking() > least + 1) closeUp();
+    // As low as it takes and no lower: what lies below them hardly moves then. A box that centres
+    // the board shows only half of what is missing, so it takes a few looks.
+    while (lack > least + 1) {
+      const before = lack;
+      for (const { style } of all)
+        style.height = `${Math.max(0, Number.parseFloat(style.height) - (lack - least) / rows)}px`;
+      lack = lacking();
+      if (lack >= before) return closeUp();
+    }
   };
 
   const makeRowHigh = () => {
