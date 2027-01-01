@@ -269,11 +269,15 @@ describe('reasoningHint', () => {
             : 'Vẽ hai đoạn cho hai số. Đoạn dài gồm mấy đoạn bằng đoạn ngắn?',
         );
       }
-    for (const skill of ['wp-times-then-add', 'wp-divide-then-add']) {
-      const hint = reasoningHint(reasoningItemForSkill(skill, mulberry32(1), 1), 2, 0);
-      expect(hint, skill).toBe(
+    const twoFriends = {
+      'wp-times-then-add':
         'Vẽ sơ đồ: mỗi bạn một đoạn; gấp mấy lần thì vẽ bấy nhiêu đoạn bằng nhau.',
-      );
+      'wp-divide-then-add':
+        'Vẽ sơ đồ: giảm mấy lần thì chia đoạn dài thành bấy nhiêu phần bằng nhau.',
+    };
+    for (const [skill, want] of Object.entries(twoFriends)) {
+      const hint = reasoningHint(reasoningItemForSkill(skill, mulberry32(1), 1), 2, 0);
+      expect(hint, skill).toBe(want);
       expect(hint, skill).not.toContain('rổ');
     }
   });

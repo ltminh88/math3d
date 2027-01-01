@@ -140,13 +140,15 @@ describe('everyday realism of measurement, money, fraction, number and geometry 
     expect(seen.get('gramTotalLeft') ?? 0).toBeGreaterThan(50);
   });
 
-  it('meas-ml: syrup is taken by the spoonful, 5/10/15 ml at a time', { timeout: 20000 }, () => {
+  it('meas-ml: honey is taken out by the spoonful, 5/10/15 ml at a time', {
+    timeout: 20000,
+  }, () => {
     const seen = sweep('meas-ml', renderMeasurementPrompt, (add, mark, story, _asks, text) => {
       mark(story.key);
       if (story.key === 'jugPour') {
         if (![5, 10, 15].includes(num(story, 'per'))) add(`spoon ${num(story, 'per')} ml`);
-        if (!text.includes('si-rô')) add(`pour story: ${text}`);
-        if (!text.includes('Mẹ cho bé uống')) add(`syrup story: ${text}`);
+        if (!text.includes('mật ong')) add(`pour story: ${text}`);
+        if (!text.includes('Mẹ múc ra')) add(`honey story: ${text}`);
         if (text.includes('cốc')) add(`pour story still pours cups: ${text}`);
       }
     });

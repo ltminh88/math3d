@@ -12,23 +12,13 @@ import {
 import type { ChoiceOption, Misconception, ReasoningStep } from '../reasoning/reasoning-types';
 import type { PracticeItem } from './practice-scene';
 import { ADD_SUB_BUG_EXPLAINERS } from './wrong-answer-add-sub-bug';
-import { explainArea } from './wrong-answer-area';
-import { explainCarry } from './wrong-answer-carry';
-import { explainClock } from './wrong-answer-clock';
-import { explainData } from './wrong-answer-data';
-import { explainFraction } from './wrong-answer-fraction';
-import { explainFullHour } from './wrong-answer-full-hour';
-import { explainKilogram } from './wrong-answer-kilogram';
+import { explainBySkill } from './wrong-answer-by-skill';
 import { LENGTH_BUG_EXPLAINERS } from './wrong-answer-length';
-import { explainMidpoint } from './wrong-answer-midpoint';
-import { explainMoney } from './wrong-answer-money';
-import { explainRemainder } from './wrong-answer-remainder';
 import { resolveAnswer } from './wrong-answer-resolve';
+import { explainSlip } from './wrong-answer-slips';
 import type { WrongAnswerKey } from './wrong-answer-strings';
 import { TABLE_FACT_EXPLAINERS } from './wrong-answer-table-facts';
-import { explainTimesReduceNumber, TIMES_SIGNS_EXPLAINERS } from './wrong-answer-times-signs';
-import { explainTwoStep } from './wrong-answer-two-step';
-import { explainUnknown } from './wrong-answer-unknown';
+import { TIMES_SIGNS_EXPLAINERS } from './wrong-answer-times-signs';
 
 export interface WrongAnswerInput {
   readonly skillId: string;
@@ -123,68 +113,5 @@ export function explainWrongAnswer(input: WrongAnswerInput): WrongAnswerExplanat
     const explain = bugExplainables.get(bug)?.(ctx);
     if (explain) return explain;
   }
-  if (input.skillId.startsWith('unknown-')) return explainUnknown(ctx);
-  if (input.skillId === 'times-more-vs-times') return explainTimesReduceNumber(ctx);
-  if (input.skillId === 'wp-times-then-sub' || input.skillId === 'wp-divide-then-sub')
-    return explainTwoStep(ctx);
-  if (input.skillId === 'geo-midpoint-length') return explainMidpoint(ctx);
-  if (input.skillId === 'meas-area-count' || input.skillId === 'meas-area-equal')
-    return explainArea(ctx);
-  if (input.skillId === 'meas-kg-read') return explainKilogram(ctx);
-  if (input.skillId === 'g1-hours-on-the-clock') return explainFullHour(ctx);
-  if (
-    input.skillId === 'fraction-wp' ||
-    input.skillId === 'fraction-of-set-number' ||
-    input.skillId === 'fraction-of-set-circle'
-  )
-    return explainFraction(ctx);
-  if (
-    input.skillId === 'roman-clock-hour' ||
-    input.skillId === 'clock-sang-chieu-24h' ||
-    input.skillId === 'clock-read-5min' ||
-    input.skillId === 'clock-read-minute'
-  )
-    return explainClock(ctx);
-  if (
-    input.skillId === 'money-change-back' ||
-    input.skillId === 'money-total-notes' ||
-    input.skillId === 'money-pick-notes' ||
-    input.skillId === 'money-wp'
-  )
-    return explainMoney(ctx);
-  if (
-    input.skillId === 'tally-count' ||
-    input.skillId === 'table-read' ||
-    input.skillId === 'table-max-min' ||
-    input.skillId === 'table-sums' ||
-    input.skillId === 'table-fill-missing' ||
-    input.skillId === 'chance-bag' ||
-    input.skillId === 'chance-dice'
-  )
-    return explainData(ctx);
-  if (
-    input.skillId === 'add-sub-1000' ||
-    input.skillId === 'add-sub-1000-wp' ||
-    input.skillId === 'add-sub-10000-wp' ||
-    input.skillId === 'add-sub-100000-wp' ||
-    input.skillId === 'add-sub-1000-chain' ||
-    input.skillId === 'add-4digit' ||
-    input.skillId === 'sub-4digit' ||
-    input.skillId === 'add-5digit' ||
-    input.skillId === 'sub-5digit' ||
-    input.skillId === 'add-sub-find-error' ||
-    input.skillId === 'add-missing-digit' ||
-    input.skillId === 'add-sub-column'
-  )
-    return explainCarry(ctx);
-  if (
-    input.skillId === 'div-2d-1d-remainder' ||
-    input.skillId === 'div-3d-1d-remainder' ||
-    input.skillId === 'div-4d-1d-remainder' ||
-    input.skillId === 'div-5d-1d-remainder' ||
-    input.skillId === 'div-rem-floor' ||
-    input.skillId === 'div-rem-ceil'
-  )
-    return explainRemainder(ctx);
-  return null;
+  return explainBySkill(ctx) ?? explainSlip(ctx);
 }

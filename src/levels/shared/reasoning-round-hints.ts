@@ -25,7 +25,7 @@ const rungText = (key: string): string => {
 
 const HINTS: Readonly<Record<string, readonly [look: Key, plan: Key]>> = {
   'wp-times-then-add': ['lookWp', 'planTimesAdd'],
-  'wp-divide-then-add': ['lookWp', 'planDivideAdd'],
+  'wp-divide-then-add': ['lookWpReduce', 'planDivideAdd'],
   'wp-more-less-then-total': ['lookCompare', 'planMoreLessTotal'],
   'wp-unit-then-times': ['lookUnit', 'planUnit'],
   'wp-times-compare': ['lookTimesCompare', 'planTimesCompare'],
