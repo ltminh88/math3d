@@ -8,10 +8,10 @@ import type { FactKey } from './fact-key';
 import { localStateOf } from './fact-local-state';
 import type { DeltaFact, FactLocalState, FactStat, SessionDelta } from './learning-types';
 import { applyAttempt, LEITNER, newFactStat } from './leitner-box';
+import { readingMs } from './reading-time';
 import { rememberSeen } from './recent-items';
 import { type RewardPolicy, runBonusOf } from './reward-policy';
 import { levelOfRun, questionReward, starsFor } from './scoring';
-import { vietReadingMs } from './viet1-reading-time';
 
 /** One wrong pick inside a question, in the order given. A number wrong carries
  * its value (kept in the error bank). */
@@ -122,7 +122,7 @@ export function createSessionRecorder(opts: RecorderOptions): SessionRecorder {
           usedHint: o.usedHint,
           ms: perAttemptMs,
           steps,
-          countingMs: o.item && countingMs(o.item) + vietReadingMs(o.item),
+          countingMs: o.item && countingMs(o.item) + readingMs(o.item),
           wrongAnswer: wrong?.wrongAnswer,
           sessionNo: opts.sessionNo,
           at,

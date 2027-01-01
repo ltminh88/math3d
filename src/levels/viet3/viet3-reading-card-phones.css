@@ -1,0 +1,142 @@
+/* The card of a reading stage on phones, upright and held sideways. */
+
+/* As narrow as an upright phone: a third of an iPad's screen. */
+@media (max-width: 500px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --right: 10px;
+    --left: 10px;
+    --pad: 10px;
+    --asked: 19px;
+    --answer-letters: 17px;
+    --said: 15px;
+    --remark-row: 20px;
+    --hint-row: 50px;
+  }
+  .level-layer .viet3-reading-card {
+    column-gap: 12px;
+    border-radius: 18px;
+    /* Two lines fit as well. */
+    & .kit-choices button {
+      padding: 2px 12px;
+      line-height: 1.15;
+    }
+    & > .numberfort-hint {
+      padding: 4px 12px;
+    }
+  }
+}
+/* Upright phones. */
+@media (max-width: 500px) and (max-height: 960px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --top: calc(max(12px, env(safe-area-inset-top)) + 52px);
+    --bottom: max(10px, env(safe-area-inset-bottom));
+    --gap: 8px;
+    --answer: 48px;
+  }
+  .level-layer .viet3-reading-card {
+    & > .numberfort-hint-button {
+      min-height: 48px;
+    }
+    & > .numberfort-next {
+      min-height: 50px;
+      font-size: 18px;
+    }
+  }
+}
+
+/* Small ones: every line of the text counts. */
+@media (max-width: 500px) and (max-height: 700px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --gap: 6px;
+    --asked: 18px;
+    --answer: 44px;
+    --answer-letters: 16px;
+    --between: 6px;
+    --said: 14px;
+    --remark-row: 18px;
+    --hint-row: 46px;
+  }
+  .level-layer .viet3-reading-card > .numberfort-hint-button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 359px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 16px;
+    --answer-letters: 15px;
+    --said: 13px;
+  }
+}
+
+/* Phones held sideways: the card takes the whole window, and what stands above it elsewhere stands
+   above its text. */
+@media (max-height: 520px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --top: 0px;
+    --right: 0px;
+    --bottom: 0px;
+    --left: 0px;
+    --strip: 46px;
+    --pad: 8px;
+    --gap: 6px;
+    --asked: 17px;
+    --asked-lines: 2;
+    --answer: 44px;
+    --answer-letters: 16px;
+    --between: 6px;
+    --said: 14px;
+    --remark-row: 18px;
+    --hint-row: 40px;
+    --text-width: 56%;
+  }
+  .level-layer .viet3-reading-card {
+    grid-template:
+      "text asked asked" auto
+      "text answers answers" auto
+      "text hint said" minmax(var(--remark-row), auto)
+      "text hint below" minmax(var(--hint-row), auto)
+      "text . ." minmax(0, 1fr) / var(--text-width) auto minmax(0, 1fr);
+    column-gap: 12px;
+    padding: var(--pad) max(12px, env(safe-area-inset-right))
+      max(var(--pad), env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    border-radius: 0;
+    & > .viet3-text {
+      margin-top: var(--strip);
+    }
+    & .kit-choices button {
+      padding-inline: 12px;
+    }
+    & > .numberfort-hint-button {
+      min-height: 44px;
+    }
+    & > .numberfort-hint {
+      padding: 2px 10px;
+    }
+    & > .numberfort-next {
+      min-height: 48px;
+      font-size: 17px;
+    }
+  }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 16px;
+    --answer-letters: 15px;
+    --said: 13px;
+  }
+}
+@media (max-width: 600px) and (max-height: 520px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 14px;
+    --answer-letters: 14px;
+  }
+}
+@media (min-width: 700.02px) and (min-height: 380px) and (max-height: 520px) {
+  .level-layer:has(> .viet3-reading-card) {
+    --asked: 19px;
+    --answer: 48px;
+    --answer-letters: 17px;
+    --said: 15px;
+    --hint-row: 44px;
+  }
+}

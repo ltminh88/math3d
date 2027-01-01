@@ -1,0 +1,189 @@
+// Stories of stage 1. At school, when the lessons are over.
+import type { ReadingText } from './reading-text';
+
+export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
+  {
+    title: 'Mưa giờ tan học',
+    paragraphs: [
+      [
+        'Chiều thứ Sáu, trời bỗng đổ mưa to.',
+        'Hà đứng ở cửa lớp, tay ôm cặp, mắt nhìn ra sân.',
+        'Sáng nay mẹ dặn mang ô nhưng Hà quên mất.',
+      ],
+      [
+        'Bình bước tới, đưa cho Hà chiếc ô màu xanh của mình.',
+        'Bình bảo nhà mình ở ngay sau trường, chạy một lát là tới.',
+        'Hà lắc đầu, vì như thế thì Bình sẽ ướt hết.',
+        'Hai bạn nghĩ một lúc rồi cùng cười.',
+      ],
+      ['Thế là hai bạn đi chung ô về nhà Bình trước.', 'Sau đó, Hà mới che ô đi tiếp về nhà mình.'],
+      [
+        'Sáng thứ Hai, chiếc ô đã khô và được gấp gọn trên bàn của Bình.',
+        'Bên cạnh ô là một tấm thiệp nhỏ ghi hai chữ "Cảm ơn".',
+      ],
+    ],
+    plain: [
+      {
+        ask: 'Sáng thứ Sáu, Hà quên mang gì?',
+        right: 'chiếc ô',
+        wrong: ['cái cặp', 'áo mưa'],
+        told: [2, 3],
+      },
+      {
+        ask: 'Nhà Bình ở đâu?',
+        right: 'ngay sau trường',
+        wrong: ['cạnh nhà Hà', 'xa trường lắm'],
+        told: [4, 5],
+      },
+      {
+        ask: 'Sáng thứ Hai, chiếc ô nằm ở đâu?',
+        right: 'trên bàn của Bình',
+        wrong: ['trong ngăn bàn Bình', 'trên ghế của Bình'],
+        told: [10, 11],
+      },
+    ],
+    deep: [
+      {
+        ask: 'Vì sao lúc đầu Hà không cầm ô về?',
+        right: 'Hà sợ Bình bị ướt.',
+        wrong: ['Hà chờ mẹ tới đón.', 'Hà thấy trời đã tạnh.'],
+        told: [5, 6],
+      },
+      {
+        ask: 'Tan học, hai bạn đi đâu trước?',
+        right: 'về nhà Bình',
+        wrong: ['về nhà Hà', 'ra bến xe'],
+        told: [8, 9],
+      },
+      { ask: 'Ai viết tấm thiệp?', right: 'Hà', wrong: ['Bình', 'cô giáo'], told: [10, 11] },
+    ],
+  },
+  {
+    title: 'Thủ môn dự bị',
+    paragraphs: [
+      [
+        'Lớp của Bình đá bóng với lớp bên cạnh.',
+        'Bình là thủ môn dự bị nên chỉ ngồi ghế xem.',
+        'Ngồi không cũng buồn, cậu ghi lại từng cú sút vào vở.',
+      ],
+      [
+        'Giữa trận, thủ môn Nam đau ngón tay, phải ra ngoài.',
+        'Bình đeo găng vào sân, tim đập thình thịch.',
+        'Hai đội đang hoà thì đội bạn được đá phạt đền.',
+      ],
+      [
+        'Bạn áo số bảy đặt bóng xuống, lùi lại lấy đà.',
+        'Bình chợt nhớ trong vở, cả ba lần bạn ấy đều sút sát đất.',
+        'Cậu hạ thấp người và ôm gọn quả bóng.',
+      ],
+      [
+        'Trận đấu kết thúc, hai đội vẫn hoà.',
+        'Nam giơ ngón tay băng trắng lên: "Cho tớ mượn quyển vở nhé!"',
+      ],
+    ],
+    plain: [
+      {
+        ask: 'Nam bị đau ở đâu?',
+        right: 'ở ngón tay',
+        wrong: ['ở đầu gối', 'ở bàn chân'],
+        told: [4, 5],
+      },
+      {
+        ask: 'Trước quả phạt đền, trận đấu ra sao?',
+        right: 'Hai lớp đang hoà.',
+        wrong: ['Lớp của Bình đang thua.', 'Lớp của Bình đang thắng.'],
+        told: [5, 6],
+      },
+      {
+        ask: 'Bạn nào đá quả phạt đền?',
+        right: 'bạn áo số bảy',
+        wrong: ['bạn áo số ba', 'bạn áo số mười'],
+        told: [6, 7],
+      },
+    ],
+    deep: [
+      {
+        ask: 'Bình vào sân lúc nào?',
+        right: 'giữa trận đấu',
+        wrong: ['lúc mới bắt đầu', 'gần hết trận'],
+        told: [4, 5],
+      },
+      {
+        ask: 'Lúc vào sân, Bình hồi hộp ra sao?',
+        right: 'Tim cậu đập thình thịch.',
+        wrong: ['Hai chân cậu run run.', 'Hai tay cậu ướt mồ hôi.'],
+        told: [4, 5],
+      },
+      {
+        ask: 'Nhờ đâu Bình biết phải hạ thấp người?',
+        right: 'Cậu nhớ các cú sút trước.',
+        wrong: ['Nam đứng ngoài nhắc cậu.', 'Cậu đoán bừa mà trúng.'],
+        told: [8, 9],
+      },
+    ],
+  },
+  {
+    title: 'Giọng nói sau tấm rèm',
+    paragraphs: [
+      [
+        'Tối thứ Sáu, lớp của Hải Yến diễn kịch ở sân trường.',
+        'Hải Yến đóng vai nàng mây, phải nói rất nhiều.',
+        'Sáng hôm đó, bạn ấy đau họng, nói không ra tiếng.',
+      ],
+      [
+        'Cả nhóm lo lắng, vì không ai khác mặc vừa bộ áo mây.',
+        'Thu Hà là người nhắc lời nên thuộc hết mọi vai.',
+        'Bạn ấy nảy ra một ý: Hải Yến cứ diễn, còn mình nói sau rèm.',
+      ],
+      [
+        'Tối đến, nàng mây bay lượn trên sân khấu.',
+        'Lời nói vang lên khớp với từng cử chỉ.',
+        'Khán giả vỗ tay rào rào, chẳng ai thấy có gì lạ.',
+      ],
+      [
+        'Lúc chào mọi người, Hải Yến kéo Thu Hà ra đứng cạnh mình.',
+        'Lần này ai cũng hiểu ra và vỗ tay to hơn nữa.',
+      ],
+    ],
+    plain: [
+      {
+        ask: 'Buổi diễn kịch vào lúc nào?',
+        right: 'tối thứ Sáu',
+        wrong: ['sáng thứ Sáu', 'tối thứ Bảy'],
+        told: [1, 2],
+      },
+      {
+        ask: 'Sáng hôm đó, Hải Yến bị làm sao?',
+        right: 'đau họng',
+        wrong: ['đau chân', 'quên lời'],
+        told: [2, 3],
+      },
+      {
+        ask: 'Ai thuộc lời của mọi vai?',
+        right: 'Thu Hà',
+        wrong: ['Hải Yến', 'cô giáo'],
+        told: [5, 6],
+      },
+    ],
+    deep: [
+      {
+        ask: 'Vì sao nhóm không đổi người đóng nàng mây?',
+        right: 'Không ai khác mặc vừa áo.',
+        wrong: ['Không ai khác biết múa.', 'Ai cũng đã có vai rồi.'],
+        told: [4, 5],
+      },
+      {
+        ask: 'Vì sao khán giả không thấy có gì lạ?',
+        right: 'Lời nói khớp với cử chỉ.',
+        wrong: ['Hai bạn đứng cạnh nhau.', 'Sân khấu ở xa khán giả.'],
+        told: [8, 9],
+      },
+      {
+        ask: 'Khi nào khán giả hiểu ra mọi chuyện?',
+        right: 'lúc hai bạn ra chào',
+        wrong: ['lúc cô giáo kể lại', 'lúc cả nhóm chụp ảnh'],
+        told: [10, 11],
+      },
+    ],
+  },
+];

@@ -48,8 +48,9 @@ export const keyAllowed = (
   viet1 = false,
 ): boolean => {
   // A skill only a newer version knows has no question here: the run would break on it.
-  if (isGrade1MathsKey(key)) return grade1Maths && isSkillKey(key);
-  if (isVietKey(key)) return viet1 && isSkillKey(key);
+  if (key.startsWith('sk:') && !isSkillKey(key)) return false;
+  if (isGrade1MathsKey(key)) return grade1Maths;
+  if (isVietKey(key)) return viet1;
   if (!access) return true;
   if (isLookKey(key)) return access.books.includes('look');
   if (isEnglishKey(key)) return access.books.includes('cec');

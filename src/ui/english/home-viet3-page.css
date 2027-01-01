@@ -1,0 +1,40 @@
+/* The page of grade-3 Vietnamese. Its stages have whole names, as those of maths do: the names wrap
+   inside their cards, and the cards of a row keep their numbers on one line and their stars on
+   another. */
+.english-home[data-subject="viet3"] .english-home-card {
+  justify-content: space-between;
+}
+.english-home[data-subject="viet3"] .english-home-card strong {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* Beside the count a long block name was cut short on phones. The count goes below the name where the
+   two do not fit side by side, and the arrow keeps the middle of the right end. */
+.english-home[data-subject="viet3"] .english-home-block-header {
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding-right: 34px;
+}
+.english-home[data-subject="viet3"] .english-home-block-title {
+  white-space: normal;
+}
+.english-home[data-subject="viet3"] .english-home-block-meta {
+  margin: 0;
+}
+.english-home[data-subject="viet3"] .english-home-block-chevron {
+  position: absolute;
+  inset-block: 0;
+  right: 12px;
+  height: fit-content;
+  margin-block: auto;
+}
+/* Four cards in half of a small phone held sideways broke "Chặng 1" in two. */
+@media (orientation: landscape) and (min-width: 640px) and (max-width: 799px) and (
+    max-height: 520px
+  ) {
+  .english-home[data-subject="viet3"] .english-home-block-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

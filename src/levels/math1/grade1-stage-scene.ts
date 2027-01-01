@@ -16,7 +16,7 @@ import { panelCover } from '../shared/panel-cover';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 import '../shared/level-zoom.css';
 import { buttonWithNumber } from './button-with-number';
-import { createRunVoice } from './math1-run-voice';
+import { createRunVoice, SILENT_RUN } from './math1-run-voice';
 import { math1Strings } from './math1-strings';
 import '../numberfort/numberfort-level.css';
 import '../numberfort/numberfort-small-upright.css';
@@ -35,12 +35,17 @@ export interface Grade1StageScene {
   readonly title: string;
   readonly guide: string;
   readonly rounds: ReasoningRoundPlan[];
-  /** Extra class beside `math1-panel`, for the subject's own sheet. */
+  /** The class whose sheet lays the card out; absent: the card all grade-1 questions share. */
+  readonly cardClass?: string;
+  /** Extra class beside it, for the subject's own sheet. */
   readonly panelClass?: string;
-  readonly aloud: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
-  readonly stepAloud: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
+  /** What is read to the child, and when the next step comes up. Absent: a child who reads alone. */
+  readonly aloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
+  readonly stepAloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
   readonly installHook?: (controller: NumberfortRoundController) => () => void;
   readonly onRoundShown?: (card: HTMLElement, plan: ReasoningRoundPlan) => void;
+  /** After the last question, when the card at the end takes the panel's place. */
+  readonly onRunDone?: () => void;
 }
 
 export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): LevelSession {
@@ -61,7 +66,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
     onNext: () => controller.current?.next(),
   });
   // Laid out by the grade-1 sheets: none of the castle's many sizes of the card fits.
-  panel.panel.classList.replace('numberfort-panel', 'math1-panel');
+  panel.panel.classList.replace('numberfort-panel', own.cardClass ?? 'math1-panel');
   if (own.panelClass) panel.panel.classList.add(own.panelClass);
   let size = { width: 1, height: 1 };
 
@@ -73,7 +78,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
     view.setArea({ ...size, ...panelCover(canvas, cover?.getBoundingClientRect()) });
   };
 
-  const voice = createRunVoice(ctx.disposer.signal, own.aloud);
+  const voice = own.aloud ? createRunVoice(ctx.disposer.signal, own.aloud) : SILENT_RUN;
   const readAloud = (text: string): void => {
     ctx.announce(text);
     voice.remark(text);
@@ -90,9 +95,10 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
         // Only what the card says of an answer it had to show; praise stays unread.
         voice.over(panel.panel.querySelector('.feedback.gentle')?.textContent ?? '');
       },
-      nextStepAloud: (stepIndex) => (c.plan ? own.stepAloud(c.plan.item, stepIndex) : ''),
+      nextStepAloud: (stepIndex) => (c.plan && own.stepAloud?.(c.plan.item, stepIndex)) || '',
       onLevelDone(earned, stars) {
         voice.end();
+        own.onRunDone?.();
         ctx.finished?.();
         // The zoom buttons would lie over the card, and nothing is left to look at closer.
         zoomHandle.dispose();

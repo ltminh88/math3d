@@ -1,0 +1,134 @@
+/* What stands around the card of a reading stage: the way out and the counter in a bar above it,
+   and between them, where there is room for one line, VLM's words. */
+.level-layer:has(> .viet3-reading-card) {
+  /* The castle is hidden by the card: nothing is left to look at closer. */
+  & .level-zoom {
+    display: none;
+  }
+  & .numberfort-guide.numberfort-guide {
+    display: none;
+  }
+  & .numberfort-progress.numberfort-progress {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+  }
+  /* The coins float up where the answers were. */
+  & .reward-pop {
+    top: auto;
+    right: calc(var(--right) + var(--pad) + 12px);
+    bottom: calc(
+      var(--bottom) +
+      var(--pad) +
+      var(--hint-row) +
+      var(--remark-row) +
+      2 *
+      var(--gap) +
+      2 *
+      var(--answer) +
+      2 *
+      var(--between) +
+      12px
+    );
+    left: auto;
+  }
+}
+@media (min-aspect-ratio: 4 / 5) and (min-width: 600px),
+  (min-aspect-ratio: 5 / 7) and (min-width: 540px) and (max-width: 600px) {
+  .level-layer:has(> .viet3-reading-card) .reward-pop {
+    top: calc(
+      var(--top) +
+      var(--pad) +
+      var(--asked-lines) *
+      1.3 *
+      var(--asked) +
+      var(--gap) +
+      12px
+    );
+    bottom: auto;
+  }
+}
+@media (min-width: 900px) and (min-height: 520.02px) {
+  .level-layer:has(> .viet3-reading-card) .numberfort-guide.numberfort-guide {
+    display: flex;
+    inset: max(16px, env(safe-area-inset-top)) auto auto 50%;
+    width: max-content;
+    min-height: 0;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+}
+
+/* Upright phones, and windows as narrow: the way out in two lines and a narrower counter stand side
+   by side. Phones held sideways have only the counter's words, above the text. */
+@media (max-width: 500px) {
+  .level-layer:has(> .viet3-reading-card) {
+    & .level-leave {
+      max-width: 108px;
+      min-height: 44px;
+      padding-block: 4px;
+      line-height: 1.15;
+      text-align: left;
+    }
+    & .numberfort-progress.numberfort-progress {
+      right: 12px;
+      gap: 8px;
+      padding: 6px 10px;
+    }
+    & .numberfort-rounds {
+      gap: 3px;
+    }
+    & .numberfort-rounds li {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}
+@media (max-width: 500px) and (max-height: 960px) {
+  .level-layer:has(> .viet3-reading-card) .numberfort-progress.numberfort-progress {
+    top: max(12px, env(safe-area-inset-top));
+  }
+}
+@media (max-height: 520px) {
+  .level-layer:has(> .viet3-reading-card) {
+    & .level-leave,
+    & .numberfort-progress.numberfort-progress {
+      top: 4px;
+      z-index: 1;
+    }
+    & .level-leave {
+      left: max(12px, env(safe-area-inset-left));
+    }
+    & .numberfort-progress.numberfort-progress {
+      right: auto;
+      left: calc(max(12px, env(safe-area-inset-left)) + 152px);
+      width: auto;
+      max-width: none;
+    }
+    & .numberfort-rounds {
+      display: none;
+    }
+  }
+}
+
+/* A notice takes the place of VLM's words; where they are not shown it lies over the title of the
+   text, never over the question. */
+.game-shell.in-level:has(.viet3-reading-card) .toast {
+  top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+  left: max(12px, env(safe-area-inset-left));
+  max-width: min(420px, 54vw);
+  padding: 8px 14px;
+  font-size: 14px;
+}
+@media (min-width: 900px) and (min-height: 520.02px) {
+  .game-shell.in-level:has(.viet3-reading-card) .toast {
+    top: max(16px, env(safe-area-inset-top));
+    left: 50%;
+    max-width: calc(100vw - 460px);
+    transform: translateX(-50%);
+  }
+  body:has(#toast:not([hidden])) .level-layer:has(> .viet3-reading-card) .numberfort-guide {
+    visibility: hidden;
+  }
+}

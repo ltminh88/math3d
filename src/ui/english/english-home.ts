@@ -8,6 +8,7 @@
 import { setLevelExitTarget } from '../../levels/shared/level-exit-target';
 import { isLevelRunning } from '../../levels/shared/level-gates';
 import { appSettings } from '../../store/app-settings';
+import type { PlayMode } from '../../store/settings-store';
 import { activeProfile } from '../active-learner';
 import { gameState } from '../game-state';
 import { byId } from '../icons';
@@ -22,7 +23,7 @@ import { renderEnglishHomeLearnerTools } from './english-home-learner-tools';
 import { renderEnglishHomeBlock } from './english-home-stage-block';
 import { th } from './english-home-strings';
 import { type HomeSubjectPage, homeSubjectPage } from './home-subject-pages';
-import { type HomeSubject, renderHomeSubjectTabs, twoSubjects } from './home-subject-tabs';
+import { type HomeSubject, homeSubjects, renderHomeSubjectTabs } from './home-subject-tabs';
 import { renderTermTestEntry, wireTermTestEntry } from './term-test-entry';
 
 let home: HTMLElement | undefined;
@@ -34,11 +35,12 @@ const expandedBlocksOf: Record<HomeSubject, Map<number, boolean>> = {
   english: new Map(),
   maths: new Map(),
   vietnamese: new Map(),
+  viet3: new Map(),
 };
 
 function renderHome(section: HTMLElement): void {
-  // Another tab of the browser may have handed this page to the child who has only English here.
-  const open = twoSubjects() ? subject : 'english';
+  // Another tab of the browser may have handed this page to the other child.
+  const open = homeSubjects().includes(subject) ? subject : 'english';
   const page = homeSubjectPage(open);
   const expandedBlocks = expandedBlocksOf[open];
   renderHomeSubjectTabs(section, open, chooseSubject);
@@ -181,10 +183,11 @@ export function showEnglishHome(): void {
   }
 }
 
-/** Opens English mode from the welcome: remembers the choice, never activates the world. */
-export function startEnglishHome(): void {
-  subject = 'english';
-  if (mathAllowed()) appSettings.update({ playMode: 'english' });
+/** Opens the page from the welcome on the subject of the door: remembers the choice, never
+ * activates the world. */
+export function startEnglishHome(door: Exclude<PlayMode, 'game'> = 'english'): void {
+  subject = door;
+  if (mathAllowed()) appSettings.update({ playMode: door });
   setLevelExitTarget('english-home', showEnglishHome);
   // A level may have begun while this file was on its way: then the page comes at its end.
   if (!isLevelRunning()) showEnglishHome();

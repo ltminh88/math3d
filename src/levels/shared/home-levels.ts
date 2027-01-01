@@ -4,8 +4,10 @@ import type { LevelGate } from '../../config/level-gate-config';
 import { grade1MathsAllowed } from '../../learning/grade1-maths-access';
 import { viet1Allowed } from '../../learning/viet1-access';
 import type { LearnerKind } from '../../store/save-schema';
+import { viet3Allowed } from '../../viet3/viet3-access';
 import math1Level from '../math1/math1-level';
 import viet1Level from '../viet1/viet1-level';
+import viet3Level from '../viet3/viet3-level';
 import { gateNameOf, tl } from './level-host-strings';
 import type { PlayableLevel } from './level-types';
 
@@ -18,6 +20,7 @@ export interface HomeLevel {
 const HOME_LEVELS: readonly HomeLevel[] = [
   { definition: math1Level, name: () => tl('homeMath1'), allowed: grade1MathsAllowed },
   { definition: viet1Level, name: () => tl('homeViet1'), allowed: viet1Allowed },
+  { definition: viet3Level, name: () => tl('homeViet3'), allowed: viet3Allowed },
 ];
 
 export const homeLevel = (levelId: string): HomeLevel | undefined =>

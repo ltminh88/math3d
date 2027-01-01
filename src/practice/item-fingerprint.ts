@@ -60,7 +60,7 @@ const stepSig = (step: ReasoningStep, viet: boolean): string => {
 
 /** The visible prompt of one generated item, as a string. */
 export function itemSignature(item: ReasoningItem): string {
-  const viet = item.skillId.startsWith('viet1-');
+  const viet = /^viet[13]-/.test(item.skillId);
   const base = `${item.skillId}|t${item.tier}|${refSig(item.story)}|${item.steps
     .map((step) => stepSig(step, viet))
     .join(';')}`;

@@ -3,6 +3,9 @@
 import type { Grade1Item } from '../../grade1/grade1-item';
 import { GRADE1_ENTRIES } from '../../grade1/grade1-skill-entries';
 import { skillKey } from '../../learning/fact-key';
+import type { Rng } from '../../learning/seeded-rng';
+import type { SkillTier } from '../../learning/skill-tiers';
+import type { PracticeItem } from '../../practice/practice-scene';
 import type { NumberfortRoundController } from '../numberfort/numberfort-round-controller';
 import {
   installLevelSweepHook,
@@ -36,13 +39,16 @@ declare global {
   interface Window {
     __math1?: Math1TestHook;
     __viet1?: Math1TestHook;
+    __viet3?: Math1TestHook;
   }
 }
 
 export interface StageTestHookOptions {
-  readonly windowKey: '__math1' | '__viet1';
+  readonly windowKey: '__math1' | '__viet1' | '__viet3';
   readonly level: string;
   readonly skills: readonly string[];
+  /** Draws a question of a skill that otherwise only a whole run can draw. */
+  readonly draw?: (skillId: string, rng: Rng, tier: SkillTier) => PracticeItem | undefined;
 }
 
 export function installStageTestHook(
@@ -75,7 +81,9 @@ export function installStageTestHook(
     skills: options.skills,
     present(skillId, seed, tier) {
       const stats = sweepStats(skillId, tier);
-      const item = levelSkillItem(skillId, sweepRng(seed), tier, stats, new Set());
+      const item =
+        options.draw?.(skillId, sweepRng(seed), tier) ??
+        levelSkillItem(skillId, sweepRng(seed), tier, stats, new Set());
       put({ skillId, tier, factKey: skillKey(skillId), item });
       return sweepSteps(item);
     },

@@ -5,6 +5,7 @@ import { VIET1_LEVEL } from '../../learning/viet1-access';
 import { enterHomeLevel } from '../../levels/shared/level-entry';
 import { enterLevelFromMap } from '../../levels/shared/level-gates';
 import type { EnterOutcome } from '../../levels/shared/level-host';
+import { VIET3_LEVEL } from '../../viet3/viet3-access';
 import { activeLearner } from '../active-learner';
 import { unlockQuestionVoice } from '../kit/question-voice';
 import { connectedStore } from '../progress-sync';
@@ -12,6 +13,7 @@ import type { EnglishHomeBlockView } from './english-home-stage-block';
 import { type EnglishHomeBlock, englishHomeBlocks } from './english-home-stage-cards';
 import { th } from './english-home-strings';
 import type { HomeSubject } from './home-subject-tabs';
+import { viet3HomePage } from './home-viet3-page';
 import {
   mathBlockName,
   mathHomeBlocks,
@@ -78,6 +80,7 @@ const PAGES: Readonly<Record<HomeSubject, () => HomeSubjectPage>> = {
     nameOf: ({ name }) => name,
     enter: enterVietStage,
   }),
+  viet3: () => viet3HomePage(starsOf(VIET3_LEVEL)),
 };
 
 export const homeSubjectPage = (subject: HomeSubject): HomeSubjectPage => PAGES[subject]();
