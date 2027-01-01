@@ -28,6 +28,24 @@ export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => 
   }
   if (step.kind === 'order')
     return step.answer.map((i) => renderPrompt(step.tiles[i] as PromptRef)).join(', ');
+  // A word chosen in its sentence settles on the sentence itself, read whole.
+  if ((step.kind === 'choice' || step.kind === 'multi') && step.inText)
+    return step.inText
+      .map((piece) =>
+        typeof piece === 'number' ? renderPrompt(step.options[piece]?.label as PromptRef) : piece,
+      )
+      .join('');
+  // Cards sorted into groups are read group by group, each with its cards.
+  if (step.kind === 'match' && step.groups)
+    return step.right
+      .map((group, j) => {
+        const cards = step.left
+          .filter((_, i) => step.pairs[i] === j)
+          .map((card) => renderPrompt(card))
+          .join(', ');
+        return `${renderPrompt(group.label)}: ${cards}`;
+      })
+      .join('; ');
   if (step.kind === 'match')
     return step.pairs
       .map(
