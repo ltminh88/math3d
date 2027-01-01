@@ -50,6 +50,7 @@ test('a reading run keeps its text, then opens the next', async ({ page }, info)
   await openViet3(page, press, 'vi');
   await enterStage(page, press, 1);
   const titles: string[] = [];
+  let scrollBeforeNext = 0;
   for (let round = 0; round < 8; round++) {
     const now = await seen(page);
     titles.push(now.title);
@@ -62,15 +63,16 @@ test('a reading run keeps its text, then opens the next', async ({ page }, info)
     }
     if (round > 0 && round < 4) {
       expect(now.title).toBe(titles[0]);
-      const before = await seen(page);
-      expect(before.scroll).toBeGreaterThan(0);
+      // The place scrolled to is the very place the last question was left at.
+      expect(Math.abs(now.scroll - scrollBeforeNext)).toBeLessThanOrEqual(1);
+      expect(now.scroll).toBeGreaterThan(0);
     }
     if (round === 4) {
       expect(now.title).not.toBe(titles[0]);
       expect(now.scroll).toBe(0);
     }
     if (round === 2) {
-      // A wrong answer and both hints move no button and cover no words.
+      // A wrong answer and both hints move no button.
       const wrong = ((await rightAt(page)) + 1) % 3;
       await press(page.locator('.viet3-reading-card .kit-choices button').nth(wrong));
       await press(page.locator('.viet3-reading-card .numberfort-hint-button'));
@@ -88,6 +90,7 @@ test('a reading run keeps its text, then opens the next', async ({ page }, info)
     }
     await press(page.locator('.viet3-reading-card .kit-choices button').nth(await rightAt(page)));
     await expect(page.locator('.viet3-reading-card .numberfort-next')).toBeVisible();
+    scrollBeforeNext = (await seen(page)).scroll;
     await press(page.locator('.viet3-reading-card .numberfort-next'));
   }
   expect(new Set(titles.slice(0, 4)).size).toBe(1);

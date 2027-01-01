@@ -150,12 +150,24 @@
   }
 }
 
-/* Sideways and low, four phrase answers in one column stood on the hint button: two to a row. */
+/* Sideways and low, four phrase answers in one column stood on the hint button: two to a row.
+   Three answers keep one column: side by side, the third stood alone and long ones broke in two. */
 @media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
     [data-answers="phrases"]
-    .kit-choices {
+    .kit-choices:has(> .kit-choices__pair) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The word asked about ran past its column at 640x360, over the answers: a little smaller,
+     and its story tighter. */
+  .level-layer
+  .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    --viet-word: 28px;
+
+    & .kit-step-card__story {
+      font-size: 17px;
+      line-height: 1.15;
+    }
   }
 }

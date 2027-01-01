@@ -2,7 +2,7 @@
 // sees anything new; with it, the older child goes in by the door and finds four stages.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
+import { GRADE1_NAME, GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -10,10 +10,29 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
 });
 
-test('without the flag there is no door', async ({ page }) => {
+test('without the flag there is no door', async ({ page }, info) => {
+  const press = presser(info);
   await openAs(page, GRADE3_NAME);
   await expect(page.locator('#play-viet3')).toHaveCount(0);
+  // The English page of this child carries no row of subjects without the flag.
+  await press(page.locator('#play-english'));
+  await expect(page.locator('#english-home')).toBeVisible();
+  await expect(page.locator('.home-subject-tab')).toHaveCount(0);
 });
+
+for (const flag of [false, true])
+  test(`the younger child sees nothing new, flag ${flag ? 'on' : 'off'}`, async ({ page }) => {
+    if (flag)
+      await page.addInitScript(() => {
+        Object.assign(globalThis, { __VIET3_READY__: true });
+      });
+    await openAs(page, GRADE1_NAME);
+    await expect(page.locator('#play-viet3')).toHaveCount(0);
+    // This child lands on the English page itself.
+    await expect(page.locator('#english-home')).toBeVisible();
+    // The row of subjects is the three it has always been.
+    await expect(page.locator('.home-subject-tab')).toHaveText(['Tiếng Anh', 'Toán', 'Tiếng Việt']);
+  });
 
 for (const [width, height] of [
   [1366, 1000],

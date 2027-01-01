@@ -4,6 +4,8 @@
 import { getLegacyLanguage, setLegacyLanguage } from '../i18n/legacy-translator';
 import type { Avatar } from '../save/save-types';
 import { appSettings } from '../store/app-settings';
+import { viet3Allowed } from '../viet3/viet3-access';
+import { activeLearner } from './active-learner';
 import { whenStoreReady } from './boot-window-action-gate';
 import { closeDialog } from './dialog';
 import { th } from './english/english-home-strings';
@@ -23,7 +25,7 @@ import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
 import { openSaveCodeImport } from './save-code-dialog';
 import { showToast } from './toast-and-persist';
-import { addViet3Door, doorWords } from './viet3-door';
+import { doorWords, syncViet3Door } from './viet3-door';
 import { updateCurrentArea } from './world-labels';
 
 /** Leaves the menu: starts music, activates the world and shows the HUD. */
@@ -108,7 +110,7 @@ export function wireMenu(): void {
   byId('play').onclick = () => whenStoreReady('play', startAdventure);
   // English mode is its own lazy chunk (openEnglishHome): the world is never activated here.
   byId('play-english').onclick = () => whenStoreReady('play-english', openEnglishHome);
-  addViet3Door(() => whenStoreReady('play-viet3', openViet3Home));
+  syncViet3Door(() => whenStoreReady('play-viet3', openViet3Home), viet3Allowed(activeLearner()));
   refreshModeButtons();
   for (const avatar of ['boy', 'girl'] as const satisfies readonly Avatar[]) {
     byId(avatar).onclick = () =>
