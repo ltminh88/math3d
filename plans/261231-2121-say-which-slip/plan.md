@@ -1,12 +1,12 @@
 ---
 title: "Bé nhầm kiểu gì, máy nói đúng kiểu đó (Toán lớp 3)"
 description: "Bấm sai nút nào thì nghe lời đúng với chỗ nhầm đó, thay cho câu chung \"Chưa đúng rồi\""
-status: pending
+status: done
 priority: P2
 branch: reviewer/say-the-slip
 tags: [math3, wrong-answers]
 created: 2026-12-31
-updated: "2026-12-31T21:23:22+07:00"
+updated: "2027-01-02T03:14:47+07:00"
 ---
 # Bé nhầm kiểu gì, máy nói đúng kiểu đó
 
@@ -38,7 +38,7 @@ nhầm thế nào, nên giữ câu chung thay vì đoán.
 | Bình 100 ml có 4 vạch, nước tới vạch 3 (75 ml) | 3 ml | Bạn đếm số vạch rồi. Mỗi vạch ứng với bao nhiêu mi-li-lít nhỉ? |
 | Làm 8 cái bánh, bạn kia giảm đi 2 lần | 8 − 2 + 8 | "Giảm đi 2 lần" khác với bớt đi 2. Bạn đọc lại đề nhé. |
 
-Tất cả 171 lời, có bản tiếng Anh. Lời dùng ở các màn Toán lớp 3 có nút chọn,
+Tất cả 173 lời, có bản tiếng Anh. Lời dùng ở các màn Toán lớp 3 có nút chọn,
 trong hộp luyện tập và luyện hằng ngày.
 
 ## Luật cho mỗi lời
@@ -49,7 +49,7 @@ trong hộp luyện tập và luyện hằng ngày.
 - Không chắc thì giữ câu chung.
 - Lời cũ đang có trong game giữ nguyên và được ưu tiên.
 
-## Test cũ cần sửa (chờ duyệt)
+## Test cũ cần sửa (đã duyệt ngày 01/01/2027)
 
 Chạy cả bộ test đơn vị: sáu test cũ đỏ, vì chúng bắt máy phải nói câu chung ở đúng những nút nay có lời
 riêng. Nội dung sửa từng dòng ở [old-test-changes.md](old-test-changes.md).
@@ -69,11 +69,11 @@ Không hạ ngưỡng, không bỏ kiểm tra nào.
 
 | Bước | Tình trạng |
 |---|---|
-| 1. Viết 171 lời và bảng chọn lời | xong |
+| 1. Viết 173 lời và bảng chọn lời | xong |
 | 2. Test tính lại từng lời trên câu hỏi thật; 19 lần cố ý làm sai đều bị bắt | xong |
-| 3. Hai Muse đọc như người lạ, sửa chỗ khó hiểu | đang làm |
-| 4. Anh duyệt, sửa sáu chỗ test cũ | chờ |
-| 5. Người khác soát code; đo thẻ ở cửa sổ nhỏ, vì lời dài hơn câu chung có thể làm thẻ phải cuộn | chờ |
-| 6. Mở PR, chạy đủ test trên GitHub, đưa vào nhánh chính | chờ |
+| 3. Người khác đọc như người lạ, sửa chỗ khó hiểu | xong |
+| 4. Duyệt, sửa sáu chỗ test cũ | xong |
+| 5. Người khác soát code; đo thẻ ở cửa sổ nhỏ, vì lời dài hơn câu chung có thể làm thẻ phải cuộn | xong |
+| 6. Mở PR, chạy đủ test trên GitHub, đưa vào nhánh chính | xong |
 
 Chưa làm trong lần này: câu bé phải gõ số (không có nút để biết bé nhầm kiểu gì), Toán lớp 1.

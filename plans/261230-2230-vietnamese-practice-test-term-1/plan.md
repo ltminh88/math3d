@@ -1,13 +1,13 @@
 ---
 title: "Thi thử Tiếng Việt cuối học kì 1, lớp 1 (Vietnamese term 1 practice test)"
 description: "Một đề 10 câu chặng 1–12 và một câu đọc hiểu chặng 17 dưới các khối Tiếng Việt: 1 điểm cho câu đúng ngay lần đầu, không gợi ý, không xu/XP. Dùng lại hộp luyện tập và chế độ thi của Toán; không dạng câu mới, không tranh mới. Game không kiểm được đọc thành tiếng và viết chính tả tay, nói thẳng trong kế hoạch."
-status: in-progress
+status: done
 priority: P1
 effort: "1 PR"
 branch: muse-min/plan-vietnamese-practice-test
 tags: [vietnamese, grade1, practice-test]
 created: 2026-12-30
-updated: "2026-12-30"
+updated: "2027-01-02T03:14:47+07:00"
 ---
 
 # Thi thử Tiếng Việt cuối học kì 1, lớp 1
@@ -42,7 +42,7 @@ Chưa viết mã. Chủ dự án đọc và duyệt kế hoạch này xong mới
 
 | Phase | Name | Status |
 |---|---|---|
-| 01 | [Bảng ô chặng 1–12 và 17, nút dưới các khối Tiếng Việt, ôn lại mở chặng](phase-01-vietnamese-slots-entry-result.md) | pending |
+| 01 | [Bảng ô chặng 1–12 và 17, nút dưới các khối Tiếng Việt, ôn lại mở chặng](phase-01-vietnamese-slots-entry-result.md) | done |
 
 Một PR là đủ: chế độ thi, hộp luyện và màn kết quả đã có từ thi thử Toán, việc mới chỉ là bảng ô Tiếng Việt, một file khởi động, mười tên phần và nút trên trang nhà.
 
