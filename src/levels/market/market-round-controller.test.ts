@@ -106,8 +106,8 @@ describe('market round controller — wrong-answer explanations (R42)', () => {
     expect(panel.feedback[1]).not.toBe(cs('wrong'));
   });
 
-  it('keeps the generic sentence for money-recognize', () => {
-    const { controller, panel, plan } = runMarket('money-recognize');
+  it('keeps the generic sentence for time-set-clock', () => {
+    const { controller, panel, plan } = runMarket('time-set-clock');
     answerWrong(controller, plan);
     expect(panel.feedback).toEqual([cs('wrong')]);
   });

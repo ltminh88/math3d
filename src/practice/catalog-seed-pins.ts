@@ -47,6 +47,8 @@
 // fraction-wp, money-wp, meas-len-ladder, meas-len-convert,
 // meas-len-compare, meas-len-order, meas-len-choose-unit, meas-len-mixed
 // and meas-len-add-sub; nothing else moves.
+// Re-pinned for one day per table: the places of one temperature table are equally warm for
+// where they lie, so meas-temperature and meas-temperature-compare draw other degrees.
 // Re-pinned for word-problem realism: the reasoning stories name no live animal and draw
 // each noun within what one child holds of it (cakes and balls 10, big fruit 20), give
 // classes, shops, desks and baskets their own ranges, move 30+ big fruit and a 40+
@@ -100,7 +102,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-mm-convert': '3d1ff3e1',
   'meas-gram': '335e6c68',
   'meas-ml': '24cd8ba3',
-  'meas-temperature': 'c16f4de2',
+  'meas-temperature': 'eea96364',
   'meas-perimeter-polygon': 'ed3c1269',
   'meas-perimeter-rect': '82a9528a',
   'meas-perimeter-square': '990f4673',
@@ -115,7 +117,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-divide-then-sub': '21f0580b', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': 'f6a8f7fe',
-  'meas-temperature-compare': '9bfb921e',
+  'meas-temperature-compare': '60862728',
   'meas-area-equal': '6c2906d0',
   'meas-kg-read': '1e3376e5', // new skill: whole kilograms on a dial scale
   'num-read-write-1000': 'f319fda4',

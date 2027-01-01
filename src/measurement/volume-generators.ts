@@ -1,4 +1,4 @@
-// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, syrup by the spoonful),
+// KNTT T1 B31 Gam (balance with weights), B32 Mi-li-lít (jug with marks, honey by the spoonful),
 // B33 Nhiệt độ (read, compare places, how much colder). Every amount <= 100 (no kg / l).
 
 import type { GeoGenerator } from '../geometry/geo-scene-types';
@@ -49,7 +49,7 @@ export const measMl: GeoGenerator = (rng, tier) => {
       level * per,
     ]);
   }
-  // Tier 3: spoonfuls of syrup out of the bottle, then what is left. A
+  // Tier 3: spoonfuls of honey out of the jar, then what is left. A
   // spoon holds 5, 10 or 15 ml; a cup of water would be about 200 ml.
   const level = randInt(rng, 3, marks);
   const total = level * per;

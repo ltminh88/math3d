@@ -12,13 +12,14 @@ import { createLevelRunTally } from '../shared/level-run-tally';
 import type { LevelContext } from '../shared/level-types';
 import { LAST_REASONING_RUNG, type ReasoningRoundFlow } from '../shared/reasoning-round-flow';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
+import { HintWait } from './hint-wait';
 import type { NumberfortPanel, StageWords } from './numberfort-panel';
 import type { NumberfortRoundHooks } from './numberfort-round-hooks';
 import { numberfortWrongText, openNumberfortRound } from './numberfort-round-presentation';
 import type { NumberfortStrings } from './numberfort-strings';
 
 export class NumberfortRoundController {
-  private idle = 0;
+  private readonly hintWait = new HintWait();
   private card: StepCard | null = null;
   private picture: ItemPicture | undefined;
   private flow: ReasoningRoundFlow | null = null;
@@ -89,7 +90,7 @@ export class NumberfortRoundController {
     this.flow = opened.flow;
     this.card = opened.card;
     this.picture = opened.picture;
-    this.idle = 0;
+    this.hintWait.stepOpens(plan.item, 0);
     this.ctx.announce(opened.announcement);
     this.hooks.onRoundShown?.(opened.card.element, plan);
   }
@@ -99,7 +100,7 @@ export class NumberfortRoundController {
     if (!flow) return;
     const result = flow.answer(event);
     if (result.verdict === 'ignored') return;
-    this.idle = 0;
+    this.hintWait.childIsBusy();
     if (result.verdict === 'wrong') {
       // R42: a per-skill explanation when the mistake is recognised (R35);
       // otherwise the generic sentence. flow.answer already counted this
@@ -125,6 +126,7 @@ export class NumberfortRoundController {
       // A new step: its own hints from rung 1 (the last step's hint no longer applies).
       const text = this.cs(revealed ? 'revealed' : 'correctStep');
       const next = this.hooks.nextStepAloud?.(event.stepIndex + 1) ?? '';
+      this.hintWait.stepOpens(flow.plan.item, event.stepIndex + 1);
       this.panel.clearHint();
       this.panel.hint.disabled = false;
       this.panel.setFeedback(text, revealed ? 'gentle' : 'success');
@@ -165,7 +167,7 @@ export class NumberfortRoundController {
     this.panel.hint.disabled = flow.hint.rung >= LAST_REASONING_RUNG;
     this.ctx.audio.hint();
     this.ctx.announce(text);
-    this.idle = 0;
+    this.hintWait.childIsBusy();
   }
 
   next(): void {
@@ -181,16 +183,14 @@ export class NumberfortRoundController {
 
   /** The child is at work without answering yet: the hint waits before it offers itself. */
   stillBusy(): void {
-    this.idle = 0;
+    this.hintWait.childIsBusy();
   }
 
   update(dt: number): void {
     const flow = this.flow;
     if (!flow || flow.done) return;
-    this.idle += dt * 1000;
-    if (!this.panel.hint.classList.contains('offer') && shouldOfferHint(flow.hint, this.idle)) {
-      this.panel.offerHint(true);
-    }
+    const isOver = this.hintWait.isOverAfter(dt, flow.hint);
+    if (isOver && !this.panel.hint.classList.contains('offer')) this.panel.offerHint(true);
   }
 
   destroy(): void {
