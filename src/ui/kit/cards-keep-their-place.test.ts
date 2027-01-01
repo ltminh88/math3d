@@ -505,12 +505,24 @@ describe('both give way', () => {
     expect(b.heights()).toEqual([36, 36, 0]);
   });
 
-  it('but into its own, lowered as it is, when none stands beside a card: others give way then', () => {
+  it('so that two that come back share a row, and the other one stays as low as it is', () => {
     const b = board(['A', 'B', 'C']);
     b.drawn();
     for (const i of [0, 1, 2]) b.up(i);
     b.placeFor(1);
     expect(b.heights()).toEqual([ROW, ROW, 0]);
+    b.back(2);
+    expect([b.lying(), b.heights()]).toEqual(['C · ·', [ROW, 0]]);
+    b.back(1);
+    expect([b.lying(), b.heights()]).toEqual(['C B ·', [0]]);
+  });
+
+  it('but into its own, lowered as it is, when none stands any more: others give way for it', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    for (const i of [0, 1, 2]) b.up(i);
+    b.placeFor(1 / 2);
+    expect(b.heights()).toEqual([ROW / 2, ROW / 2, 0]);
     b.back(2);
     expect([b.lying(), b.heights()]).toEqual(['· · C', [0, 0]]);
   });
