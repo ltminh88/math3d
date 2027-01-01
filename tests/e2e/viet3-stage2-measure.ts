@@ -83,9 +83,15 @@ export async function measureCard(
         if (story?.textContent?.includes(about))
           faults.push(`${kind}: the sentence is printed twice`);
         const size = fontOf(sentence);
-        const wanted = Number.parseFloat(
-          getComputedStyle(host).getPropertyValue('--viet-sentence-button'),
-        );
+        // In the stage the sentence takes the card's size, in the practice box
+        // the letter size of the other grade-3 questions there.
+        const wanted =
+          Number.parseFloat(getComputedStyle(host).getPropertyValue('--viet-sentence-button')) ||
+          Number.parseFloat(
+            getComputedStyle(
+              document.querySelector('#dialog-content') as HTMLElement,
+            ).getPropertyValue('--v3-letter'),
+          );
         if (wanted && Math.abs(size - wanted) > 0.5)
           faults.push(`${kind}: the sentence is ${size}px, not the card's ${wanted}px`);
         if (!wanted && size < 20) faults.push(`${kind}: the sentence is ${size}px, under 20px`);
@@ -184,19 +190,4 @@ export async function measureCard(
   return measured;
 }
 
-/** Faults for buttons that moved between two measures, matched by their words in order. */
-export function movedFaults(
-  kind: string,
-  when: string,
-  before: Measured['places'],
-  after: Measured['places'],
-): string[] {
-  const faults: string[] = [];
-  after.forEach((one, i) => {
-    const was = before[i];
-    if (!was || was.text !== one.text) return;
-    if (one.box.some((place, j) => Math.abs(place - (was.box[j] as number)) > 1.5))
-      faults.push(`${kind}: "${one.text.slice(0, 24)}" moved ${when}`);
-  });
-  return faults;
-}
+export { movedFaults } from './viet3-stage2-outside';
