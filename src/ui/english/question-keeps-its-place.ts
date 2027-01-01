@@ -18,10 +18,18 @@ interface Held {
   readonly question: HTMLElement;
   /** Where its answers stood on the screen before anything had opened, in px. */
   readonly stood: number;
-  /** The window they stood there in. */
+  /** The window they stood there in, and what the line of remarks said: that the sound is off. */
   readonly window: string;
+  readonly words: readonly Node[];
   /** How far it is drawn below its place in the layout, in px. */
   below: number;
+}
+
+/** Where `part` begins on the screen. One without a box of its own, as the answers are where the
+ * button that checks them stands beside the listen button, begins with the highest part in it. */
+function topOf(part: Element): number {
+  const { top, height } = part.getBoundingClientRect();
+  return height > 0 ? top : Math.min(...[...part.children].map(topOf));
 }
 
 export function keepQuestionsInPlace(run: Run, doc: Document): void {
@@ -34,28 +42,35 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
   const boxOf = (part: Element) => part.getBoundingClientRect();
   const windowNow = () => `${view.innerWidth} ${view.innerHeight}`;
   // Not the question's own top: a hint may take away lines above the answers.
-  const answersOf = (question: HTMLElement) =>
-    boxOf(question.querySelector('.english-widget__body') ?? question).top + root.scrollTop;
-  const heldNow = (question: HTMLElement): Held => ({
+  const answersOf = (question: HTMLElement) => {
+    const top = topOf(question.querySelector('.english-widget__body') ?? question);
+    return (Number.isFinite(top) ? top : boxOf(question).top) + root.scrollTop;
+  };
+  const heldNow = (question: HTMLElement, words: readonly Node[]): Held => ({
     question,
     stood: answersOf(question),
     window: windowNow(),
+    words,
     below: 0,
   });
 
   const hold = () => {
     const question = itemArea.querySelector<HTMLElement>('.english-widget');
-    if (question && question !== held?.question) held = heldNow(question);
+    if (!question || question === held?.question) return;
+    held = heldNow(
+      question,
+      [...feedback.childNodes].map((node) => node.cloneNode(true)),
+    );
   };
   for (const type of ['pointerdown', 'click', 'keydown'])
     root.addEventListener(type, hold, { capture: true });
 
   /** The same question in another window, measured with nothing said about it yet. */
-  const turned = ({ question }: Held): Held => {
+  const turned = ({ question, words }: Held): Held => {
     const [said, scrolled] = [[...feedback.childNodes], root.scrollTop];
-    feedback.replaceChildren();
+    feedback.replaceChildren(...words);
     question.style.translate = '';
-    const now = heldNow(question);
+    const now = heldNow(question, words);
     feedback.replaceChildren(...said);
     root.scrollTop = scrolled;
     return now;

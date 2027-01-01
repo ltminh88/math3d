@@ -6,6 +6,7 @@ import { keepQuestionsInPlace } from './question-keeps-its-place';
     the words under the room take `remark` px of it. */
 const layout = { room: 100, roomHeight: 400, remark: 0, height: 200, overAnswers: 50, scrolled: 0 };
 const AS_ASKED = { ...layout };
+const SOUND_IS_OFF = 'Sound is off';
 /** 100 + (400 - 200) / 2, and the lines above the answers. */
 const ANSWERS_AS_ASKED = 250;
 
@@ -14,11 +15,21 @@ let inTheRun: (() => void)[] = [];
 let ofTheRoom: (() => void)[] = [];
 let writes = 0;
 let view = { innerWidth: 390, innerHeight: 797 };
-let words: string[] = [];
+/** A piece of text in the line of remarks; a copy of it says the same. */
+interface Words {
+  readonly text: string;
+  cloneNode(): Words;
+}
+const saying = (text: string): Words => ({ text, cloneNode: () => saying(text) });
+let words: Words[] = [];
 let nextButton = { hidden: true };
 
 const rect = (top: number, height: number) => ({ top, height, bottom: top + height });
-const roomNow = (): number => layout.roomHeight - (words.length > 0 ? layout.remark : 0);
+/** A line that the sound is off takes as much room as half a remark. */
+const roomNow = (): number => {
+  const taken = words.length === 0 ? 0 : words[0]?.text === SOUND_IS_OFF ? 0.5 : 1;
+  return layout.roomHeight - taken * layout.remark;
+};
 
 class Style {
   private to = '';
@@ -34,7 +45,9 @@ class Style {
 class Question {
   isConnected = true;
   readonly style = new Style();
-  constructor(private readonly hasLinesAbove = true) {}
+  /** How its answers lie in the page: in a box below other lines, as they do most of the time,
+   * in none at all, or in one that is dissolved so that a button can stand among those lines. */
+  constructor(private readonly answersLie: 'in a box' | 'bare' | 'dissolved' = 'in a box') {}
   private top(): number {
     const moved = Number(/^0 (-?[\d.]+)px$/.exec(this.style.translate)?.[1] ?? 0);
     return layout.room + (roomNow() - layout.height) / 2 + moved - layout.scrolled;
@@ -42,9 +55,22 @@ class Question {
   getBoundingClientRect = () => rect(this.top(), layout.height);
   answers = {
     getBoundingClientRect: () => rect(this.top() + layout.overAnswers, 100),
+    children: [] as object[],
   };
-  querySelector = (what: string) =>
-    what === '.english-widget__body' && this.hasLinesAbove ? this.answers : null;
+  /** A dissolved box has no size, nor has a part that is hidden; here the cards lie in a second
+   * dissolved box, and the button under them comes first in the page. */
+  private dissolved = {
+    getBoundingClientRect: () => rect(0, 0),
+    children: [
+      { getBoundingClientRect: () => rect(0, 0), children: [] },
+      { getBoundingClientRect: () => rect(this.top() + layout.overAnswers + 60, 40), children: [] },
+      { getBoundingClientRect: () => rect(0, 0), children: [this.answers] },
+    ],
+  };
+  querySelector = (what: string) => {
+    if (what !== '.english-widget__body' || this.answersLie === 'bare') return null;
+    return this.answersLie === 'dissolved' ? this.dissolved : this.answers;
+  };
 }
 
 let asked: Question | null = null;
@@ -62,11 +88,11 @@ const itemArea = {
   querySelector: (what: string) => (what === '.english-widget' ? asked : null),
 };
 const feedback = {
-  get childNodes(): string[] {
+  get childNodes(): Words[] {
     return words;
   },
   /** With fewer words there is less to scroll, as on a page. */
-  replaceChildren(...to: string[]): void {
+  replaceChildren(...to: Words[]): void {
     words = to;
     if (to.length === 0) layout.scrolled = 0;
   },
@@ -79,7 +105,7 @@ function change(to: Partial<typeof layout>, observers = inTheRun): void {
   for (const tell of observers) tell();
 }
 function say(remark: number): void {
-  words = ['Not quite. ', 'Try again!'];
+  words = [saying('Not quite. '), saying('Try again!')];
   change({ remark });
 }
 /** The device is turned: only the size of the room tells. */
@@ -250,13 +276,30 @@ describe('an English question in a level', () => {
       expect(answersAt()).toBe(ANSWERS_AS_ASKED);
     });
 
+  it('stands after two turns under the line that the sound is off, as it did when touched', () => {
+    const upright = { ...view };
+    words = [saying(SOUND_IS_OFF)];
+    layout.remark = 24;
+    // 100 + (400 - 12 - 200) / 2, and the lines above the answers.
+    const underTheLine = 244;
+    start();
+    expect(answersAt()).toBe(underTheLine);
+    touch();
+    say(24);
+    expect(answersAt()).toBe(underTheLine);
+    turn({ innerWidth: 797 }, { room: 40, roomHeight: 300 });
+    turn(upright, { room: 100, roomHeight: 400 });
+    expect(answersAt()).toBe(underTheLine);
+    expect(words.map(({ text }) => text)).toEqual(['Not quite. ', 'Try again!']);
+  });
+
   it('gives the remark and the scrolled way back after a turn', () => {
     start();
     touch();
     say(24);
     change({ scrolled: 30 });
     turn({ innerWidth: 797 }, { room: 40, roomHeight: 300 });
-    expect(words).toEqual(['Not quite. ', 'Try again!']);
+    expect(words.map(({ text }) => text)).toEqual(['Not quite. ', 'Try again!']);
     expect(layout.scrolled).toBe(30);
     expect(answersAt()).toBe(140 - 30);
   });
@@ -271,7 +314,26 @@ describe('an English question in a level', () => {
   });
 
   it('is held by its own top when it has no lines above its answers', () => {
-    asked = new Question(false);
+    asked = new Question('bare');
+    start();
+    touch();
+    say(24);
+    expect(asked.getBoundingClientRect().top).toBe(200);
+  });
+
+  it('is held by the highest of its answers when they have no box of their own', () => {
+    asked = new Question('dissolved');
+    start();
+    touch();
+    say(24);
+    expect(answersAt()).toBe(ANSWERS_AS_ASKED);
+    change({ height: 150, overAnswers: 0 });
+    expect(answersAt()).toBe(ANSWERS_AS_ASKED);
+  });
+
+  it('is held by its own top while none of its answers can be seen', () => {
+    asked = new Question('dissolved');
+    asked.answers.getBoundingClientRect = () => rect(0, 0);
     start();
     touch();
     say(24);

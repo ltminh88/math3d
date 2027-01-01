@@ -2,36 +2,25 @@
 // goes up leaves its room behind and finds a slot row that is high enough already: the cards still
 // lying in the bank neither slide together, nor stretch, nor sink under the finger that comes down
 // for the next one, and a card that comes back lies where it lay before. All this is a courtesy:
-// when a box around the board gets too low for it, in a low window or as a hint opens, it gives way.
+// where there is no place for it, in a low window or as a hint opens, it gives way
+// (rooms-give-way.ts).
+import { questionBoxAsksAnew } from '../question-box-stays-put';
+import {
+  boxesAround,
+  giveWay,
+  type Room,
+  roomThatStands,
+  type Stand,
+  standOf,
+} from './rooms-give-way';
 
 export interface CardBank {
   /** The card goes up into `slot`; its room in the bank stays as it is. */
   lend(card: HTMLElement, slot: HTMLElement): void;
-  /** The card comes back into its own room, or to the end when that is gone. */
+  /** The card comes back into its own room, or into another or to the end when that is gone. */
   takeBack(card: HTMLElement): void;
   /** Nothing is left to choose: the rooms go. */
   closeUp(): void;
-}
-
-/** A pressed button is drawn this much lower, so the last one in a box sticks out for a moment. */
-const PRESSED = 2;
-
-/** How many px too low it is: it has to scroll, or what is in it sticks out over the next words. */
-function lackOf(box: HTMLElement): number {
-  const pressed = box.querySelector(':active') ? PRESSED : 0;
-  const lack = box.scrollHeight - box.clientHeight - pressed;
-  return lack > 1 ? lack : 0;
-}
-
-/** The boxes around `part`, the innermost first, up to the last one that can scroll. */
-function boxesAround(part: HTMLElement, view: Window): HTMLElement[] {
-  const boxes: HTMLElement[] = [];
-  let upTo = 0;
-  for (let box = part.parentElement; box; box = box.parentElement) {
-    boxes.push(box);
-    if (/auto|scroll/.test(view.getComputedStyle(box).overflowY)) upTo = boxes.length;
-  }
-  return boxes.slice(0, upTo);
 }
 
 const textLength = (card: Element): number => card.textContent?.length ?? 0;
@@ -42,49 +31,79 @@ function heightWhenFull(slots: HTMLElement, bank: HTMLElement, view: Window): st
   cards.sort((a, b) => textLength(b) - textLength(a));
   const empty = [...slots.children].filter((slot) => slot.children.length === 0);
   const copies = cards.slice(0, empty.length).map((card) => card.cloneNode(true) as HTMLElement);
+  slots.style.minHeight = '';
   for (const [i, copy] of copies.entries()) empty[i]?.appendChild(copy);
   const { height } = view.getComputedStyle(slots);
   for (const copy of copies) copy.remove();
   return height;
 }
 
+/** A length as the page lays it out, in 64ths of a px. A page tells only six digits of it: cut like
+ * that, a room was a hair narrower than its card, which then no longer fitted into a full row. */
+const exact = (length: string): string => `${Math.round(Number.parseFloat(length) * 64) / 64}px`;
+
+/** The size a card is laid out with: one that is pressed or popping up is drawn elsewhere. */
+function sizeOf(card: HTMLElement, view: Window): { width: string; height: string } {
+  const { width, height } = view.getComputedStyle(card);
+  return { width: exact(width), height: exact(height) };
+}
+
 export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): CardBank {
   const view = doc.defaultView;
-  const rooms = new Map<HTMLElement, HTMLElement>();
+  /** The rooms of the cards that are up. */
+  const rooms = new Map<HTMLElement, Room>();
+  let rowHeight = '';
+  let stood: Stand | null = null;
 
   const closeUp = () => {
-    for (const room of rooms.values()) room.remove();
+    for (const { element } of rooms.values()) element.remove();
     rooms.clear();
   };
 
-  const giveWay = () => {
+  const look = () => {
     if (!view) return;
-    const lacking = () => Math.max(0, ...boxesAround(bank, view).map(lackOf));
-    if (slots.style.minHeight && lacking()) slots.style.minHeight = '';
-    let lack = rooms.size > 0 ? lacking() : 0;
-    if (lack === 0) return;
-    const all = [...rooms.values()];
-    for (const { style } of all) style.display = 'none';
-    // Never for nothing: beside a button that is as high they cost no height, and without them it
-    // would slide away.
-    const least = lacking();
-    for (const { style } of all) style.display = '';
-    const rows = new Set(all.map((room) => room.offsetTop)).size;
-    // As low as it takes and no lower: what lies below them hardly moves then. A box that centres
-    // the board shows only half of what is missing, so it takes a few looks.
-    while (lack > least + 1) {
-      const before = lack;
-      for (const { style } of all)
-        style.height = `${Math.max(0, Number.parseFloat(style.height) - (lack - least) / rows)}px`;
-      lack = lacking();
-      if (lack >= before) return closeUp();
-    }
+    if (giveWay({ slots, bank, rooms: [...rooms.values()], rowHeight, stood }, view)) closeUp();
   };
 
-  const makeRowHigh = () => {
-    slots.style.minHeight = '';
-    if (view) slots.style.minHeight = heightWhenFull(slots, bank, view);
-    giveWay();
+  const roomLike = (card: HTMLElement, element: HTMLElement, page: Window): Room => {
+    const { width, height } = sizeOf(card, page);
+    Object.assign(element.style, { flex: 'none', width, height });
+    return { element, height };
+  };
+
+  const leaveRoom = (card: HTMLElement, page: Window) => {
+    const element = doc.createElement('span');
+    element.className = 'card-room';
+    element.setAttribute('aria-hidden', 'true');
+    rooms.set(card, roomLike(card, element, page));
+    card.before(element);
+  };
+
+  /** The card that is up gets `room`, as large as the one it had. */
+  const leaveTo = (card: HTMLElement, room: Room, had: Room) => {
+    room.element.style.width = had.element.style.width;
+    rooms.set(card, { element: room.element, height: had.height });
+  };
+
+  /** In another window the cards lie anew, those that are up as well: a copy of each comes back
+   * into its room to show how large that is now. */
+  const layAnew = (page: Window) => {
+    const copies = [...rooms].map(([card, { element }]) => {
+      const copy = card.cloneNode(true) as HTMLElement;
+      element.replaceWith(copy);
+      return { card, element, copy };
+    });
+    for (const { card, element, copy } of copies) rooms.set(card, roomLike(copy, element, page));
+    for (const { element, copy } of copies) copy.replaceWith(element);
+    rowHeight = heightWhenFull(slots, bank, page);
+    slots.style.minHeight = rowHeight;
+  };
+
+  /** All is measured anew: where the board stands now is where the child finds it. */
+  const settle = () => {
+    stood = null;
+    look();
+    if (rooms.size > 0) stood = standOf({ slots, bank });
   };
 
   /** Hints and remarks open around the board, and the device is turned, until the board goes. */
@@ -92,55 +111,49 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     const gone = new AbortController();
     const { signal } = gone;
     const whileItStands = (then: () => void) => () => (bank.isConnected ? then() : gone.abort());
-    // In another window the cards lie anew: rooms and row were measured for the last one.
     const turned = () => {
-      closeUp();
-      makeRowHigh();
+      layAnew(page);
+      questionBoxAsksAnew();
+      settle();
     };
     page.addEventListener('resize', whileItStands(turned), { signal });
     const outermost = boxesAround(bank, page).at(-1);
     if (!outermost || typeof MutationObserver === 'undefined') return;
-    const opened = new MutationObserver(
-      whileItStands(() => {
-        giveWay();
-        // What it has moved itself is no news: it would look at the page for ever.
-        opened.takeRecords();
-      }),
-    );
-    const everything = { attributes: true, characterData: true, childList: true, subtree: true };
-    opened.observe(outermost, everything);
+    const opened = new MutationObserver(whileItStands(look));
+    // No `style`: that is what giving way changes itself, and it would look at the page for ever.
+    opened.observe(outermost, {
+      attributeFilter: ['class', 'hidden'],
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
     signal.addEventListener('abort', () => opened.disconnect());
   };
 
   // By the first frame the board has its place in the page and can be measured.
   view?.requestAnimationFrame(() => {
     if (!bank.isConnected) return;
-    makeRowHigh();
+    rowHeight = heightWhenFull(slots, bank, view);
+    settle();
     watch(view);
   });
 
-  const leaveRoom = (card: HTMLElement, page: Window) => {
-    // The size it is laid out with: a card that is pressed or popping up is drawn elsewhere.
-    const { width, height } = page.getComputedStyle(card);
-    const room = doc.createElement('span');
-    room.className = 'card-room';
-    room.setAttribute('aria-hidden', 'true');
-    Object.assign(room.style, { flex: 'none', width, height });
-    card.before(room);
-    rooms.set(card, room);
-  };
-
   return {
     lend(card, slot) {
+      if (view && rooms.size === 0) stood = standOf({ slots, bank });
       if (view && card.parentElement === bank) leaveRoom(card, view);
       slot.appendChild(card);
-      giveWay();
+      look();
     },
     takeBack(card) {
-      const room = rooms.get(card);
-      rooms.delete(card);
-      if (room?.parentElement === bank) room.replaceWith(card);
-      else bank.appendChild(card);
+      const own = rooms.get(card);
+      if (own) {
+        const room = roomThatStands(own, { bank, rooms: [...rooms.values()] });
+        for (const [other, its] of rooms) if (its === room) leaveTo(other, own, room);
+        rooms.delete(card);
+        room.element.replaceWith(card);
+      } else bank.appendChild(card);
+      look();
     },
     closeUp,
   };

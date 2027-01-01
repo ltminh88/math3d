@@ -40,6 +40,7 @@ export function mountWordTileOrder(
   const spelling = item.picture !== undefined;
   const cue = spelling ? tei('cueSpell') : tei('cueOrder');
   const { root, body, gloss } = widgetRoot(item, cue, doc, options);
+  root.dataset.doubleTap = 'board';
   if (spelling) {
     root.classList.add('english-spell');
     const picture = doc.createElement('p');

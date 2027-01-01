@@ -15,6 +15,7 @@ export class BoardElement extends SmallElement {
   }
   /** The finger is on it. */
   pressed = false;
+  scrollTop = 0;
   override querySelector(selector: string): SmallElement | null {
     if (selector !== ':active') return super.querySelector(selector);
     const pressed = (el: SmallElement): boolean =>

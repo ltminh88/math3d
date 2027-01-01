@@ -39,6 +39,7 @@ export function mountSentenceBuilderCard(
 ): EnglishWidget {
   const doc = options.doc ?? document;
   const { root, body, gloss } = widgetRoot(item, tei('cueSentenceBuilder'), doc, options);
+  root.dataset.doubleTap = 'board';
   const picture = doc.createElement('p');
   picture.className = 'english-prompt english-prompt--picture english-sb-picture';
   picture.appendChild(pictureEl(item.picture, doc));

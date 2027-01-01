@@ -70,6 +70,16 @@ function onThePage(mount: (doc: Document) => Board) {
     show: () => board.revealAnswer?.(),
     check: () => part('.english-check').click(),
     lying: () => lyingIn(bank),
+    /** What the buttons are called that lie on no board, for whoever asks the page. */
+    beside: () =>
+      body
+        .querySelectorAll('button')
+        .filter((button) => {
+          let around: SmallElement | null = button;
+          while (around && around.dataset.doubleTap !== 'board') around = around.parentElement;
+          return !around;
+        })
+        .map((button) => button.textContent),
     up: () => slots.children.map((slot) => slot.textContent || '_').join(' '),
   };
 }
@@ -97,6 +107,10 @@ describe.each([
     expect(board.lying()).toBe(`· · ${three} ${four}`);
     board.tap(two);
     expect(board.lying()).toBe(`· ${two} ${three} ${four}`);
+  });
+
+  it('says that it is a board, its cards and its button: a second tap rests longer there', () => {
+    expect(onThePage(mount).beside()).toEqual([]);
   });
 });
 

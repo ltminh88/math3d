@@ -1,6 +1,6 @@
 /* Where the box of a question stands. The layout puts the shared dialog in the middle of the window,
    so whatever opened in it (the remark after a wrong tap, a hint) lifted every answer by half its
-   own height, just as the next tap came down: 6-46 px in a practice question, 45-112 px in one of
+   own height, just as the next tap came down: 6-46 px in a practice question, 22-112 px in one of
    the tables, whose hint opens at once. `--opened`, the height of all that has opened since the
    child first touched the question (question-box-stays-put.ts), takes that back: the box stands
    where it asked and grows downwards. A window that changes puts the box in its place at once. */

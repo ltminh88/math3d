@@ -32,6 +32,7 @@ export function createTapOrderStep(
   element.className = 'kit-order';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tkm('orderCue'));
+  element.dataset.doubleTap = 'board';
   const slots = doc.createElement('div');
   slots.className = 'kit-order__slots';
   slots.setAttribute('role', 'group');
