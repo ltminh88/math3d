@@ -19,10 +19,10 @@
 // M3D9 (written when the child has a real-reward log): M3D8's fields plus the log (`rl`,
 // save-code-v9-payload.ts); with no log to carry export still writes the identical M3D8 code.
 // M3D10 (written when look-ex has stars): M3D9's fields with its own level set (M3D10_LEVELS,
-// save-code-v10-payload.ts). M3D11 (written when grade-1 maths has stars): the same with one more
-// level slot, math1 (save-code-v11-payload.ts). M3D12 (written when grade-1 Vietnamese has
-// stars): the same with one more level slot, viet1 (save-code-v12-payload.ts). Without those
-// stars export writes the older code.
+// save-code-v10-payload.ts). M3D11, M3D12 and M3D13: the same with one more level slot each,
+// math1 (written when grade-1 maths has stars), viet1 (grade-1 Vietnamese) and viet3 (grade-3
+// Vietnamese); see save-code-v11-payload.ts, -v12- and -v13-. Without those stars export writes
+// the older code.
 // The checksum catches typos and truncation. A code is progress, not a credential: it
 // holds no secret, and every decoded field is validated.
 import { mulKey } from '../learning/fact-key';
@@ -176,7 +176,7 @@ export function decodeSaveCode(input: string): DecodedSaveCode {
   const match = CODE_PATTERN.exec(code);
   if (!match) throw new SaveCodeError('format');
   const [, version, payload = '', crc] = match;
-  if (!/^(?:[1-9]|1[0-2])$/.test(version ?? '')) throw new SaveCodeError('version');
+  if (!/^(?:[1-9]|1[0-3])$/.test(version ?? '')) throw new SaveCodeError('version');
   if (crc32Hex(payload) !== crc) throw new SaveCodeError('checksum');
   let compact: unknown;
   try {

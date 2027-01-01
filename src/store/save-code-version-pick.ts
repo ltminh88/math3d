@@ -28,11 +28,16 @@ import {
   compactV12ToImport,
   snapshotToCompactV12,
 } from './save-code-v12-payload';
+import {
+  compactHasViet3Stars,
+  compactV13ToImport,
+  snapshotToCompactV13,
+} from './save-code-v13-payload';
 
 /** A decoded code of a version that carries the whole snapshot (M3D2 and later). */
 export type ImportedSaveCode =
   | { version: 2 | 3 | 4 | 5 | 6 | 7; data: SaveCodeImport }
-  | { version: 8 | 9 | 10 | 11 | 12; data: SaveCodeImport; owner: SaveCodeOwner };
+  | { version: 8 | 9 | 10 | 11 | 12 | 13; data: SaveCodeImport; owner: SaveCodeOwner };
 
 const IMPORTERS: Record<string, (compact: unknown) => SaveCodeImport | null> = {
   '2': compactV2ToImport,
@@ -44,6 +49,18 @@ const IMPORTERS: Record<string, (compact: unknown) => SaveCodeImport | null> = {
 };
 
 /**
+ * The versions that exist for the stars of one level slot. A claimed one without those stars stays
+ * a version error: that rule is what keeps the shipped "version 10 is rejected" tests green, since
+ * those hand-written codes carry no look-ex stars.
+ */
+const SLOT_IMPORTERS = {
+  10: { hasStars: compactHasLookExStars, toImport: compactV10ToImport },
+  11: { hasStars: compactHasMath1Stars, toImport: compactV11ToImport },
+  12: { hasStars: compactHasViet1Stars, toImport: compactV12ToImport },
+  13: { hasStars: compactHasViet3Stars, toImport: compactV13ToImport },
+} as const;
+
+/**
  * Compact payload -> import for its version: null for a malformed payload, undefined
  * for a version this table does not carry (the legacy M3D1 shape).
  */
@@ -51,21 +68,10 @@ export function importCompactVersion(
   version: number,
   compact: unknown,
 ): ImportedSaveCode | null | undefined | 'version' {
-  if (version === 10 || version === 11 || version === 12) {
-    // A claimed M3D10 with no look-ex stars stays a version error: that rule
-    // is what keeps the shipped "version 10 is rejected" tests green, since
-    // those hand-written codes carry no look-ex stars. The same holds for a
-    // claimed M3D11 with no math1 stars and a claimed M3D12 with no viet1 stars.
-    const hasStars =
-      version === 10
-        ? compactHasLookExStars
-        : version === 11
-          ? compactHasMath1Stars
-          : compactHasViet1Stars;
+  if (version === 10 || version === 11 || version === 12 || version === 13) {
+    const { hasStars, toImport } = SLOT_IMPORTERS[version];
     if (!hasStars(compact)) return 'version';
-    const decoded = (
-      version === 10 ? compactV10ToImport : version === 11 ? compactV11ToImport : compactV12ToImport
-    )(compact);
+    const decoded = toImport(compact);
     return decoded ? { version, ...decoded } : null;
   }
   if (version === 8 || version === 9) {
@@ -79,17 +85,20 @@ export function importCompactVersion(
 }
 
 /**
- * What export writes: M3D12 when grade-1 Vietnamese has stars, else M3D11
- * when grade-1 maths has stars, else M3D10 when look-ex has stars, else
- * M3D9 when there is a reward log to carry (stored entries or an old-style
- * pending purchase), else the exact M3D8.
+ * What export writes: M3D13 when grade-3 Vietnamese has stars, else M3D12
+ * when grade-1 Vietnamese has stars, else M3D11 when grade-1 maths has
+ * stars, else M3D10 when look-ex has stars, else M3D9 when there is a
+ * reward log to carry (stored entries or an old-style pending purchase),
+ * else the exact M3D8.
  */
 export function currentSaveCodePayload(
   snapshot: GameSnapshot,
   audio: SaveCodeAudio,
-): { version: 8 | 9 | 10 | 11 | 12; compact: unknown } {
+): { version: 8 | 9 | 10 | 11 | 12 | 13; compact: unknown } {
   // Decide on the compact actually written, with the same check import
   // applies, so export can never write a code its own decoder refuses.
+  const withViet3 = snapshotToCompactV13(snapshot, audio);
+  if (compactHasViet3Stars(withViet3)) return { version: 13, compact: withViet3 };
   const withViet1 = snapshotToCompactV12(snapshot, audio);
   if (compactHasViet1Stars(withViet1)) return { version: 12, compact: withViet1 };
   const withMath1 = snapshotToCompactV11(snapshot, audio);
