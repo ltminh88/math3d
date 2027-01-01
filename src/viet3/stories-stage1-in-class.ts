@@ -8,21 +8,21 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       [
         'Đầu tháng Ba, mỗi bạn trong lớp gieo một hạt đậu vào cốc đất.',
         'Ba hôm sau, hạt của Nam nảy mầm sớm nhất lớp.',
-        'Nam vui lắm, giờ ra chơi nào cũng chạy tới tưới thêm nước.',
+        'Nam vui lắm, giờ ra chơi nào cũng tưới thêm nước.',
       ],
       [
         'Được một tuần, lá đậu của Nam bỗng ngả vàng.',
         'Nam lo quá, định tưới nhiều hơn nữa.',
-        'Chi ngồi bên cạnh chạm tay vào cốc rồi bảo: "Đất ướt sũng rồi này!"',
+        'Chi ngồi bên cạnh sờ vào đất rồi bảo: "Ướt sũng rồi này!"',
         'Hai bạn đem cốc đậu tới hỏi cô giáo.',
       ],
       [
-        'Cô chỉ cho Nam thấy rễ cây ngập trong nước nên không thở được.',
+        'Cô giảng rằng rễ cây ngập trong nước thì không thở được.',
         'Từ hôm đó, Nam chờ đất khô mới tưới, mỗi lần vài thìa nhỏ.',
         'Cậu còn đặt cốc cạnh cửa sổ cho cây có nắng.',
       ],
       [
-        'Cuối tháng, cây đậu xanh trở lại và ra thêm mấy chiếc lá mới.',
+        'Cuối tháng, cây đậu lại xanh tốt và ra thêm mấy chiếc lá mới.',
         'Nam gọi Chi ra xem đầu tiên.',
       ],
     ],
@@ -34,7 +34,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
         told: [1, 2],
       },
       {
-        ask: 'Chi chạm tay vào cốc và thấy gì?',
+        ask: 'Chi sờ vào đất và thấy gì?',
         right: 'Đất ướt sũng.',
         wrong: ['Đất khô cong.', 'Rễ cây bị đứt.'],
         told: [5, 6],
@@ -50,7 +50,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       {
         ask: 'Việc nào xảy ra trước tiên?',
         right: 'Lá đậu ngả vàng.',
-        wrong: ['Hai bạn hỏi cô giáo.', 'Nam đặt cốc cạnh cửa sổ.'],
+        wrong: ['Hai bạn hỏi cô giáo.', 'Nam gọi Chi ra xem cây.'],
         told: [4, 5],
       },
       {
@@ -77,13 +77,13 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       ],
       [
         'Nước loang ra giữa cánh đồng thành một vệt xanh nhạt.',
-        'Bảo An cuống lên xin lỗi, còn Chi suýt khóc.',
+        'Bảo An cuống quýt xin lỗi, còn Chi suýt khóc.',
         'Chỉ còn mười phút, vẽ lại thì không kịp nữa.',
       ],
       [
         'Chi nhìn vệt nước một lúc, thấy nó giống một cái hồ.',
         'Thế là Chi vẽ thêm bờ cỏ, hoa sen và một chiếc thuyền.',
-        'Bảo An xin được tô đàn vịt đang bơi.',
+        'Bảo An xin vẽ thêm đàn vịt đang bơi.',
       ],
       [
         'Cuối giờ, cô giáo treo tranh lên bảng và khen cái hồ đẹp.',
@@ -99,7 +99,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
         told: [5, 6],
       },
       {
-        ask: 'Bảo An tô phần nào của bức tranh?',
+        ask: 'Bảo An vẽ thêm gì vào tranh?',
         right: 'đàn vịt',
         wrong: ['hoa sen', 'chiếc thuyền'],
         told: [8, 9],
@@ -108,8 +108,8 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
     deep: [
       {
         ask: 'Vì sao Chi không vẽ tranh mới?',
-        right: 'Vì sắp hết giờ.',
-        wrong: ['Vì hết giấy vẽ.', 'Vì cô không cho.'],
+        right: 'Sắp hết giờ.',
+        wrong: ['Hết giấy vẽ.', 'Cô không cho.'],
         told: [5, 6],
       },
       {
@@ -132,11 +132,11 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       [
         'Góc lớp có một tủ sách nhỏ do phụ huynh tặng.',
         'Tuần đầu, sách đứng thẳng hàng, gọn gàng lắm.',
-        'Tới tuần thứ ba, muốn tìm một quyển phải bới cả chồng.',
+        'Đến tuần thứ ba, muốn tìm một quyển phải bới cả chồng.',
       ],
       [
-        'Hà bảo ai lấy quyển nào thì cất đúng chỗ quyển ấy.',
-        'Nhưng đọc xong, chẳng ai nhớ nổi chỗ cũ ở đâu.',
+        'Hà bảo ai lấy quyển nào thì cất lại đúng chỗ cũ.',
+        'Nhưng đọc xong, chẳng ai nhớ chỗ cũ ở đâu.',
         'Tú liền nghĩ ra cách dán giấy màu lên gáy sách.',
       ],
       [
@@ -145,7 +145,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
         'Hai bạn làm suốt hai giờ ra chơi mới xong.',
       ],
       [
-        'Từ hôm đó, nhìn màu là biết cất sách vào ngăn nào.',
+        'Giờ đây, nhìn màu là biết cất sách vào ngăn nào.',
         'Cô thư viện ghé xem rồi cũng mua giấy màu về dán.',
       ],
     ],
@@ -171,15 +171,15 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
     ],
     deep: [
       {
-        ask: 'Vì sao lời nhắc của Hà chưa giúp được?',
+        ask: 'Vì sao lời nhắc của Hà chưa có ích?',
         right: 'Không ai nhớ chỗ cũ.',
         wrong: ['Không ai nghe Hà nói.', 'Tủ không đủ ngăn.'],
         told: [4, 5],
       },
       {
-        ask: 'Nhìn vào đâu thì biết ngăn để cất sách?',
-        right: 'màu giấy trên gáy sách',
-        wrong: ['tên in trên bìa sách', 'chỗ còn trống trong tủ'],
+        ask: 'Ngăn tủ cũng dán giấy màu để làm gì?',
+        right: 'để biết sách nào cất vào đó',
+        wrong: ['để tủ sách trông đẹp hơn', 'để che những chỗ bị xước'],
         told: [8, 10],
       },
       {

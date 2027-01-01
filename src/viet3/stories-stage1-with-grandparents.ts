@@ -13,11 +13,11 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
       [
         'Lan Anh viết từng bước ra một tờ giấy cho bà.',
         'Bà đưa tờ giấy ra xa, rồi đưa lại gần, vẫn không đọc được.',
-        'Thì ra chữ nhỏ quá so với mắt bà.',
+        'Thì ra chữ nhỏ quá, bà nhìn không rõ.',
       ],
       [
         'Lan Anh lấy bút màu, vẽ hai hình thật to thay cho chữ.',
-        'Hình đầu là ống nghe màu xanh, hình sau là khuôn mặt anh trai.',
+        'Hình đầu là nút gọi màu xanh, hình thứ hai là khuôn mặt anh trai.',
       ],
       [
         'Tối ấy, bà tự bấm máy một mình.',
@@ -27,10 +27,10 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
     ],
     plain: [
       {
-        ask: 'Ai đi học xa nhà?',
-        right: 'anh trai của Lan Anh',
-        wrong: ['bố của Lan Anh', 'bạn của Lan Anh'],
-        told: [1, 2],
+        ask: 'Bà quên cách bấm khi nào?',
+        right: 'ngay hôm sau',
+        wrong: ['ngay tối ấy', 'một tuần sau'],
+        told: [2, 3],
       },
       {
         ask: 'Lan Anh vẽ hình bằng gì?',
@@ -39,9 +39,9 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
         told: [7, 8],
       },
       {
-        ask: 'Hình sau vẽ gì?',
+        ask: 'Hình thứ hai vẽ gì?',
         right: 'khuôn mặt anh trai',
-        wrong: ['ống nghe màu xanh', 'tờ giấy của bà'],
+        wrong: ['nút gọi màu xanh', 'chiếc điện thoại'],
         told: [7, 8],
       },
     ],
@@ -55,14 +55,14 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
       {
         ask: 'Vì sao bà đưa tờ giấy ra xa rồi lại gần?',
         right: 'Bà cố nhìn cho rõ chữ.',
-        wrong: ['Bà tìm chỗ cất tờ giấy.', 'Bà khoe giấy với anh trai.'],
+        wrong: ['Bà tìm chỗ cất tờ giấy.', 'Bà muốn khoe tờ giấy.'],
         told: [5, 6],
       },
       {
-        ask: 'Vì sao nhìn hình thì bà làm được?',
-        right: 'Hình to, bà thấy rõ.',
-        wrong: ['Bà thích bút màu.', 'Hình do anh trai vẽ.'],
-        told: [6, 7],
+        ask: 'Vì sao tối ấy bà tự bấm máy được?',
+        right: 'Hình vẽ to, bà nhìn rõ.',
+        wrong: ['Bà đã thuộc các bước.', 'Lan Anh ngồi cạnh nhắc.'],
+        told: [7, 9],
       },
     ],
   },
@@ -86,8 +86,8 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
       ],
       [
         'Tuần sau, ông gọi điện khoe luống cải đã ra lá mới.',
-        'Lan hỏi ngay: "Còn lỗ thủng nào không ông?"',
-        'Ông cười: "Chỉ còn một lỗ thôi, bé bằng hạt đậu!"',
+        'Lan hỏi ngay: "Lá mới có bị thủng không ông?"',
+        'Ông cười: "Chỉ có một lỗ thôi, bé bằng hạt đậu!"',
       ],
     ],
     plain: [
@@ -98,22 +98,22 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
         told: [1, 2],
       },
       {
-        ask: 'Hai ông cháu ra vườn bắt ốc sên lúc nào?',
-        right: 'tối hôm đó',
-        wrong: ['trưa hôm đó', 'sáng hôm sau'],
-        told: [4, 5],
+        ask: 'Trên lá cải có bao nhiêu con ốc sên?',
+        right: 'mấy chục con',
+        wrong: ['vài ba con', 'mấy trăm con'],
+        told: [5, 6],
       },
       {
         ask: 'Ông thả ốc sên ở đâu?',
         right: 'ở bãi cỏ xa vườn',
-        wrong: ['ở đống gạch vỡ', 'ở dưới ao sen'],
+        wrong: ['ở bờ ao cuối làng', 'ở ruộng lúa xa nhà'],
         told: [7, 8],
       },
     ],
     deep: [
       {
         ask: 'Vì sao buổi sáng Lan không thấy ốc sên?',
-        right: 'Ban ngày chúng trốn đi.',
+        right: 'Chúng chỉ ra ngoài ban đêm.',
         wrong: ['Ông đã bắt hết chúng.', 'Chúng ở vườn nhà khác.'],
         told: [3, 4],
       },
@@ -145,7 +145,7 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
         'Em bé cười toe, Bảo An làm trò cho em cười mãi.',
       ],
       [
-        'Tới lúc nhìn ra cửa kính, công viên đã ở phía sau.',
+        'Đến lúc nhìn ra cửa kính, công viên đã ở phía sau.',
         'Bà không trách, chỉ bảo xuống bến kế tiếp rồi đi bộ quay lại.',
         'Hai bà cháu đi qua một phố bán toàn đèn giấy và chong chóng.',
       ],
@@ -178,11 +178,11 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
       {
         ask: 'Bảo An gập ngón tay để làm gì?',
         right: 'để đếm số bến đã qua',
-        wrong: ['để chơi với em bé', 'để nắm chặt tay vịn'],
+        wrong: ['để đếm người lên xe', 'để đếm số ghế trống'],
         told: [2, 3],
       },
       {
-        ask: 'Vì sao Bảo An quên đếm bến?',
+        ask: 'Vì sao Bảo An quên gập ngón tay?',
         right: 'Bạn ấy mải chơi với em bé.',
         wrong: ['Bạn ấy ngủ quên trên ghế.', 'Bạn ấy mải nhìn công viên.'],
         told: [6, 7],

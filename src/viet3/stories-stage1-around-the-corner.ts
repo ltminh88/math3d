@@ -13,7 +13,7 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
       [
         'Cô trả lại tiền rồi vội quay sang người khác.',
         'Đi được mấy bước, Bình đếm lại thì thấy hai tờ mười nghìn.',
-        'Hai tờ tiền mới dính chặt vào nhau nên cô không biết.',
+        'Hai tờ tiền còn mới, dính vào nhau nên cô không biết.',
       ],
       [
         'Bình nhìn sang quầy kem một lát, rồi quay lại hàng rau.',
@@ -24,9 +24,9 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
     ],
     plain: [
       {
-        ask: 'Mẹ nhờ Bình mua gì?',
-        right: 'một mớ rau muống',
-        wrong: ['một quả ổi', 'một que kem'],
+        ask: 'Mẹ nhờ Bình mua rau gì?',
+        right: 'rau muống',
+        wrong: ['rau cải', 'rau ngót'],
         told: [1, 2],
       },
       {
@@ -58,7 +58,7 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
       {
         ask: 'Việc Bình quay lại hàng rau cho thấy điều gì?',
         right: 'Bình rất thật thà.',
-        wrong: ['Bình rất vội vàng.', 'Bình rất thích ổi.'],
+        wrong: ['Bình rất khéo tay.', 'Bình rất chăm học.'],
         told: [7, 8],
       },
     ],
@@ -72,7 +72,7 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
         'Nam gọi tên, nó vẫy đuôi nhưng không chịu đi đâu.',
       ],
       [
-        'Nam mang cho nó bát nước rồi vào gọi bố.',
+        'Nam đặt bát nước cách nó mấy bước rồi vào gọi bố.',
         'Hai bố con hỏi mấy nhà bên cạnh, chẳng ai biết chú chó ấy.',
         'Bố chụp ảnh nó, in ra rồi dán ở đầu ngõ.',
       ],
@@ -83,7 +83,7 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
       ],
       [
         'Thì ra chú chó chưa quen đường nên đi lạc.',
-        'Từ hôm ấy, chiều nào Nam và Thu Hà cũng dắt nó đi dạo.',
+        'Giờ thì chiều nào Nam và Thu Hà cũng dắt nó đi dạo.',
       ],
     ],
     plain: [
@@ -100,16 +100,16 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
         told: [5, 6],
       },
       {
-        ask: 'Chú chó là của ai?',
-        right: 'của Thu Hà',
-        wrong: ['của Nam', 'của nhà bên cạnh'],
+        ask: 'Chủ của chú chó tên là gì?',
+        right: 'Thu Hà',
+        wrong: ['Hải Yến', 'Lan Anh'],
         told: [8, 9],
       },
     ],
     deep: [
       {
         ask: 'Nam làm gì trước khi gọi bố?',
-        right: 'mang nước cho chú chó',
+        right: 'lấy nước cho chú chó',
         wrong: ['hỏi mấy nhà bên cạnh', 'chụp ảnh chú chó'],
         told: [4, 5],
       },
@@ -142,7 +142,7 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
       ],
       [
         'Cô hỏi tên hai mẹ con rồi nhờ loa gọi giúp.',
-        'Cô còn cho Chi đứng lên một chiếc bục gỗ thấp.',
+        'Cô còn cho Chi đứng lên bục gỗ để mẹ dễ tìm.',
       ],
       [
         'Lát sau, một chiếc áo vàng rẽ đám đông chạy tới.',
@@ -178,14 +178,14 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
         told: [3, 4],
       },
       {
-        ask: 'Nhớ lời mẹ dặn, Chi đã không làm gì?',
-        right: 'không chạy đi tìm mẹ',
-        wrong: ['không nói với ai', 'không đứng gần quầy rối'],
+        ask: 'Nhớ lời mẹ dặn, Chi đã làm gì?',
+        right: 'đứng yên một chỗ',
+        wrong: ['gọi mẹ thật to', 'chạy ra cổng hội chợ'],
         told: [5, 6],
       },
       {
         ask: 'Cô cho Chi đứng cao lên để làm gì?',
-        right: 'để mẹ dễ thấy áo của Chi',
+        right: 'để mẹ dễ nhìn thấy Chi',
         wrong: ['để Chi xem rối cho rõ', 'để Chi nói vào loa'],
         told: [8, 9],
       },

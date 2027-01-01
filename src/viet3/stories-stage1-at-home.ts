@@ -8,7 +8,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       [
         'Chiều rằm, Lan lấy chiếc đèn ông sao trên nóc tủ xuống.',
         'Con mèo nhảy theo, móng vuốt cào rách một cánh giấy đỏ.',
-        'Lan buồn thiu vì sắp tới giờ rước đèn.',
+        'Sắp tới giờ rước đèn rồi, Lan buồn thiu.',
       ],
       [
         'Anh Tú mở ngăn kéo tìm giấy đỏ để dán lại.',
@@ -20,13 +20,13 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
         'Tối hôm đó, sân đình có mấy chục chiếc đèn đỏ giống hệt nhau.',
         'Mẹ đứng ở xa vẫn nhận ra Lan nhờ cánh sao màu vàng.',
       ],
-      ['Mấy bạn nhỏ chạy tới hỏi Lan mua đèn ở đâu.', 'Lan chỉ vào anh Tú rồi cười tít mắt.'],
+      ['Mấy bạn nhỏ xúm lại hỏi Lan mua đèn ở đâu.', 'Lan chỉ vào anh Tú rồi cười tít mắt.'],
     ],
     plain: [
       {
         ask: 'Con mèo cào rách cái gì?',
         right: 'cánh của chiếc đèn',
-        wrong: ['tờ giấy gói quà', 'tay áo của Lan'],
+        wrong: ['tấm rèm cửa', 'tay áo của Lan'],
         told: [1, 2],
       },
       {
@@ -46,17 +46,17 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       {
         ask: 'Tú làm việc gì trước tiên?',
         right: 'tìm giấy đỏ',
-        wrong: ['cắt giấy vàng', 'dán chỗ rách'],
+        wrong: ['cắt giấy vàng', 'mua giấy mới'],
         told: [4, 5],
       },
       {
         ask: 'Vì sao Lan ngại dán giấy vàng?',
         right: 'Sợ đèn hai màu trông lạ.',
-        wrong: ['Sợ mèo lại cào rách.', 'Sợ giấy gói quà bị bẩn.'],
+        wrong: ['Sợ mèo lại cào rách.', 'Sợ giấy vàng quá mỏng.'],
         told: [5, 6],
       },
       {
-        ask: 'Vì sao mẹ nhận ra Lan giữa sân đình?',
+        ask: 'Nhờ đâu mẹ nhận ra Lan?',
         right: 'Chỉ đèn của Lan có cánh vàng.',
         wrong: ['Đèn của Lan to nhất sân.', 'Lan đứng ngay cạnh mẹ.'],
         told: [8, 9],
@@ -100,7 +100,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
         told: [2, 3],
       },
       {
-        ask: 'Chùm chìa khoá nằm ở đâu?',
+        ask: 'Bảo An tìm thấy chìa khoá ở đâu?',
         right: 'dưới đáy túi cam',
         wrong: ['trong túi áo khoác', 'trên chiếc móc gỗ'],
         told: [7, 8],
@@ -108,7 +108,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
     ],
     deep: [
       {
-        ask: 'Nhờ đâu Bảo An đoán ra chỗ có chìa khoá?',
+        ask: 'Nhờ đâu Bảo An tìm ra chìa khoá?',
         right: 'Bạn ấy nhớ lại việc tối qua.',
         wrong: ['Bạn ấy lục hết các túi áo.', 'Bạn ấy hỏi mẹ từng chỗ một.'],
         told: [4, 6],
@@ -122,7 +122,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       {
         ask: 'Bố đóng chiếc móc gỗ để làm gì?',
         right: 'để khỏi quên chỗ cất chìa khoá',
-        wrong: ['để treo áo khoác cho gọn', 'để treo túi cam cho mát'],
+        wrong: ['để treo áo khoác cho gọn', 'để treo bức tranh cho đẹp'],
         told: [10, 11],
       },
     ],
@@ -133,7 +133,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       [
         'Cả nhà Thu Hà đang ăn tối thì mất điện.',
         'Em bé giật mình, khóc ré lên vì sợ tối.',
-        'Bố bật đèn pin, dựng nó lên giữa bàn cho sáng.',
+        'Bố bật đèn pin, đặt lên bàn, chiếu vào tường.',
       ],
       [
         'Bóng mẹ in trên tường, to gấp mấy lần người thật.',
@@ -146,13 +146,13 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
         'Cả nhà thay nhau kể chuyện về chim, cua và thỏ.',
       ],
       [
-        'Đúng lúc câu chuyện hay nhất thì đèn trong nhà sáng trở lại.',
-        'Thu Hà chạy ra tắt đèn để nghe nốt đoạn cuối.',
+        'Chuyện đang đến đoạn hay nhất thì đèn trong nhà sáng lại.',
+        'Thu Hà chạy ra tắt đèn để nghe nốt phần cuối.',
       ],
     ],
     plain: [
       {
-        ask: 'Mất điện khi cả nhà đang làm gì?',
+        ask: 'Cả nhà đang làm gì thì mất điện?',
         right: 'ăn tối',
         wrong: ['kể chuyện', 'xem ti vi'],
         told: [1, 2],
@@ -169,12 +169,12 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       {
         ask: 'Việc nào xảy ra trước tiên?',
         right: 'Bố bật đèn pin.',
-        wrong: ['Em bé nín khóc.', 'Mẹ làm con thỏ.'],
+        wrong: ['Em bé nín khóc.', 'Cả nhà kể chuyện.'],
         told: [3, 4],
       },
       {
         ask: 'Vì sao em bé hết khóc?',
-        right: 'Em mải nhìn con chim.',
+        right: 'Em mải nhìn bóng trên tường.',
         wrong: ['Em được mẹ bế ra sân.', 'Nhà đã có điện trở lại.'],
         told: [6, 7],
       },

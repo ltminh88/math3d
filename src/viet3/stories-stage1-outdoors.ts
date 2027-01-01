@@ -8,21 +8,21 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
       [
         'Chiều nào Tú cũng ra sân chung cư tập xe đạp.',
         'Hôm thứ Bảy, bố đã tháo hai bánh phụ ra rồi.',
-        'Thế mà cứ đi được một đoạn, xe lại nghiêng sang một bên.',
+        'Thế là cứ đi được một đoạn, xe lại nghiêng sang một bên.',
       ],
       [
-        'Lan ngồi trên ghế đá xem một lúc rồi chạy tới.',
-        'Lan bảo: "Bạn toàn nhìn xuống bánh xe thôi!"',
+        'Hà ngồi trên ghế đá xem một lúc rồi bước lại gần.',
+        'Hà bảo: "Bạn toàn nhìn xuống bánh xe thôi!"',
         'Tú ngẩn người, vì đúng là mắt cậu cứ dán vào bánh trước.',
       ],
       [
         'Lần này, Tú nhìn thẳng tới gốc bàng cuối sân rồi đạp đều chân.',
-        'Bố chạy theo giữ yên xe, tới giữa sân thì buông tay.',
+        'Bố chạy theo vịn yên xe, tới giữa sân thì buông tay.',
         'Tú không hay biết, cứ thế đạp tới tận gốc bàng.',
       ],
       [
         'Quay lại thấy bố đứng tít đằng xa, cậu reo ầm lên.',
-        'Hôm sau, Tú ra sân từ sớm để chỉ cho em của Lan tập xe.',
+        'Hôm sau, Tú ra sân từ sớm để chỉ cho em của Hà tập xe.',
       ],
     ],
     plain: [
@@ -34,8 +34,8 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
       },
       {
         ask: 'Ai chỉ ra chỗ Tú làm chưa đúng?',
-        right: 'Lan',
-        wrong: ['bố của Tú', 'em của Lan'],
+        right: 'bạn Hà',
+        wrong: ['bố của Tú', 'em của Hà'],
         told: [4, 5],
       },
       {
@@ -49,18 +49,18 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
       {
         ask: 'Vì sao lúc đầu xe của Tú hay bị nghiêng?',
         right: 'Tú cứ nhìn bánh trước.',
-        wrong: ['Hai bánh phụ bị lỏng.', 'Bố giữ yên xe quá chặt.'],
+        wrong: ['Hai bánh phụ bị lỏng.', 'Bố vịn yên xe quá chặt.'],
         told: [5, 6],
       },
       {
         ask: 'Bố buông tay, vì sao Tú vẫn đạp tiếp?',
         right: 'Tú không biết bố đã buông.',
-        wrong: ['Tú muốn đuổi kịp Lan.', 'Bố bảo Tú cứ đạp tiếp.'],
+        wrong: ['Tú muốn đuổi kịp Hà.', 'Bố bảo Tú cứ đạp tiếp.'],
         told: [8, 9],
       },
       {
         ask: 'Việc nào xảy ra sau cùng?',
-        right: 'Tú chỉ cho em của Lan tập.',
+        right: 'Tú chỉ cho em của Hà tập.',
         wrong: ['Bố tháo hai bánh phụ.', 'Tú đạp tới gốc bàng.'],
         told: [10, 11],
       },
@@ -104,10 +104,10 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
         told: [7, 8],
       },
       {
-        ask: 'Gió thổi tới từ phía nào?',
-        right: 'từ phía sông',
-        wrong: ['từ phía đê', 'từ phía làng'],
-        told: [10, 11],
+        ask: 'Hải Yến làm gì khi diều vút lên?',
+        right: 'nắm lấy sợi dây',
+        wrong: ['vỗ tay reo ầm ĩ', 'chạy theo con diều'],
+        told: [11, 12],
       },
     ],
     deep: [
@@ -149,7 +149,7 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
         'Nhờ thế, cả mùa đông sóc vẫn no bụng.',
       ],
       [
-        'Mùa xuân tới, sườn đồi mọc lên mấy chục cây con.',
+        'Mùa xuân đến, sườn đồi mọc lên mấy chục cây con.',
         'Sóc chạy quanh, nhận ra những chiếc lá dẻ non.',
         'Nó gọi hai bạn: "Mai này, đồi của mình sẽ đầy hạt dẻ!"',
       ],
@@ -177,9 +177,9 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
     deep: [
       {
         ask: 'Việc nào xảy ra trước trận gió lớn?',
-        right: 'Sóc đặt lá lên các hố.',
+        right: 'Sóc đào hố giấu hạt dẻ.',
         wrong: ['Sóc đào tìm lại hạt dẻ.', 'Các bạn mang củ quả sang.'],
-        told: [3, 4],
+        told: [2, 4],
       },
       {
         ask: 'Vì sao sóc không tìm lại được hết hạt dẻ?',
@@ -190,7 +190,7 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
       {
         ask: 'Những cây con mọc lên từ đâu?',
         right: 'từ hạt dẻ sóc đã giấu',
-        wrong: ['từ củ quả các bạn mang sang', 'từ những chiếc lá vàng'],
+        wrong: ['từ củ quả các bạn mang sang', 'từ những cành cây gãy'],
         told: [9, 10],
       },
     ],

@@ -12,7 +12,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       ],
       [
         'Bình bước tới, đưa cho Hà chiếc ô màu xanh của mình.',
-        'Bình bảo nhà bạn ấy ở ngay sau trường, chạy một lát là tới.',
+        'Bình bảo nhà mình ở ngay sau trường, chạy một lát là tới.',
         'Hà lắc đầu, vì như thế thì Bình sẽ ướt hết.',
         'Hai bạn nghĩ một lúc rồi cùng cười.',
       ],
@@ -55,7 +55,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
         wrong: ['Hai bạn cùng về nhà Bình.', 'Bình đưa ô cho Hà.'],
         told: [8, 9],
       },
-      { ask: 'Ai viết tấm thiệp?', right: 'Hà', wrong: ['Bình', 'mẹ của Hà'], told: [10, 11] },
+      { ask: 'Ai viết tấm thiệp?', right: 'Hà', wrong: ['Bình', 'cô giáo'], told: [10, 11] },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
         'Ngồi không cũng buồn, cậu ghi lại từng cú sút vào vở.',
       ],
       [
-        'Giữa trận, Nam bắt bóng bị đau ngón tay, phải ra ngoài.',
+        'Giữa trận, thủ môn Nam đau ngón tay, phải ra ngoài.',
         'Bình đeo găng vào sân, tim đập thình thịch.',
         'Hai đội đang hoà thì đội bạn được đá phạt đền.',
       ],
@@ -83,16 +83,16 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
     ],
     plain: [
       {
-        ask: 'Ngồi trên ghế, Bình làm gì?',
-        right: 'ghi lại các cú sút',
-        wrong: ['hò reo cho đội nhà', 'vẽ các bạn đá bóng'],
-        told: [2, 3],
-      },
-      {
         ask: 'Nam bị đau ở đâu?',
         right: 'ở ngón tay',
         wrong: ['ở đầu gối', 'ở bàn chân'],
         told: [4, 5],
+      },
+      {
+        ask: 'Trước quả phạt đền, trận đấu ra sao?',
+        right: 'Hai lớp đang hoà.',
+        wrong: ['Lớp của Bình đang thua.', 'Lớp của Bình đang thắng.'],
+        told: [5, 6],
       },
       {
         ask: 'Bạn nào đá quả phạt đền?',
@@ -109,16 +109,16 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
         told: [4, 5],
       },
       {
-        ask: 'Nhờ đâu Bình biết phải hạ thấp người?',
-        right: 'Cậu nhớ các cú sút trước.',
-        wrong: ['Nam đứng ngoài nhắc cậu.', 'Bạn áo số bảy nhìn xuống.'],
-        told: [8, 9],
+        ask: 'Lúc vào sân, Bình thấy thế nào?',
+        right: 'rất hồi hộp',
+        wrong: ['rất tự tin', 'rất thoải mái'],
+        told: [4, 5],
       },
       {
-        ask: 'Nếu Bình để lọt bóng thì trận đấu ra sao?',
-        right: 'Lớp của Bình thua.',
-        wrong: ['Hai lớp vẫn hoà.', 'Hai lớp đá lại từ đầu.'],
-        told: [9, 10],
+        ask: 'Nhờ đâu Bình biết phải hạ thấp người?',
+        right: 'Cậu nhớ các cú sút trước.',
+        wrong: ['Nam đứng ngoài nhắc cậu.', 'Cậu đoán bừa mà trúng.'],
+        told: [8, 9],
       },
     ],
   },
@@ -132,7 +132,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       ],
       [
         'Cả nhóm lo lắng, vì không ai khác mặc vừa bộ áo mây.',
-        'Thu Hà là người nhắc vở nên thuộc hết lời của mọi vai.',
+        'Thu Hà là người nhắc lời nên thuộc hết mọi vai.',
         'Bạn ấy nảy ra một ý: Hải Yến cứ diễn, còn mình nói sau rèm.',
       ],
       [
@@ -175,11 +175,11 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       {
         ask: 'Vì sao khán giả không thấy có gì lạ?',
         right: 'Lời nói khớp với cử chỉ.',
-        wrong: ['Hai bạn đứng cạnh nhau.', 'Hải Yến đã hết đau họng.'],
+        wrong: ['Hai bạn đứng cạnh nhau.', 'Sân khấu ở xa khán giả.'],
         told: [8, 9],
       },
       {
-        ask: 'Khi nào khán giả biết có hai người cùng diễn?',
+        ask: 'Khi nào khán giả hiểu ra mọi chuyện?',
         right: 'lúc hai bạn ra chào',
         wrong: ['lúc nàng mây bay lượn', 'trước lúc mở màn'],
         told: [10, 11],
