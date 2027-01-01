@@ -1,0 +1,13 @@
+/* Empty room above or below a touched question keeps its answers where they stood
+   (question-keeps-its-place.ts). It only ever takes what heading, remark and question leave free: in
+   a lower window, or under a longer remark, it is gone before anything has to scroll. Its height is
+   a limit and no size of its own, or the run would grow with it. */
+.english-run__item::before,
+.english-run__item::after {
+  content: "";
+  flex: 1 1 0px;
+  max-height: var(--room-above, 0px);
+}
+.english-run__item::after {
+  max-height: var(--room-below, 0px);
+}

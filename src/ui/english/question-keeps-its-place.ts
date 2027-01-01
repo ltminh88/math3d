@@ -1,9 +1,10 @@
 // In a level an English question stands in the middle of the room that heading, remark and buttons
 // leave it. A remark of two lines takes some of that room, a line that opens under a board makes the
 // board taller, and either way every answer moved, 4-53 px on an upright phone, just as the finger
-// came down for the next one. From the first touch until it is over a question is drawn where it
-// stood then, as far as its room allows: it never lies over the remark and never makes the run
-// scroll. A device turned in between shows it where it would have stood in the new window.
+// came down for the next one. From the first touch until it is over a question stands where it
+// stood then, as far as its room allows: empty room above it or below it pushes it there, and gives
+// way by itself where there is none to spare (question-keeps-its-place.css). A device turned in
+// between shows it where it would have stood in the new window.
 
 /** The parts of the run that its place depends on. */
 interface Run {
@@ -21,8 +22,6 @@ interface Held {
   /** The window they stood there in, and what the line of remarks said: that the sound is off. */
   readonly window: string;
   readonly words: readonly Node[];
-  /** How far it is drawn below its place in the layout, in px. */
-  below: number;
 }
 
 /** Where `part` begins on the screen. One without a box of its own, as the answers are where the
@@ -39,19 +38,27 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
     return;
   let held: Held | null = null;
 
-  const boxOf = (part: Element) => part.getBoundingClientRect();
   const windowNow = () => `${view.innerWidth} ${view.innerHeight}`;
   // Not the question's own top: a hint may take away lines above the answers.
   const answersOf = (question: HTMLElement) => {
     const top = topOf(question.querySelector('.english-widget__body') ?? question);
-    return (Number.isFinite(top) ? top : boxOf(question).top) + root.scrollTop;
+    return (Number.isFinite(top) ? top : question.getBoundingClientRect().top) + root.scrollTop;
   };
+
+  /** Moves the question by so many px, upwards with less than none. */
+  const push = (down: number) => {
+    // One that stands in the middle goes down by half of what opens above it.
+    const middle = view.getComputedStyle(itemArea).justifyContent.includes('center');
+    const room = middle ? 2 * down : down;
+    itemArea.style.setProperty('--room-above', `${Math.max(0, room)}px`);
+    itemArea.style.setProperty('--room-below', `${Math.max(0, -room)}px`);
+  };
+
   const heldNow = (question: HTMLElement, words: readonly Node[]): Held => ({
     question,
     stood: answersOf(question),
     window: windowNow(),
     words,
-    below: 0,
   });
 
   const hold = () => {
@@ -69,7 +76,7 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
   const turned = ({ question, words }: Held): Held => {
     const [said, scrolled] = [[...feedback.childNodes], root.scrollTop];
     feedback.replaceChildren(...words);
-    question.style.translate = '';
+    push(0);
     const now = heldNow(question, words);
     feedback.replaceChildren(...said);
     root.scrollTop = scrolled;
@@ -77,23 +84,20 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
   };
 
   const settle = () => {
-    if (!held?.question.isConnected) return;
-    if (held.window !== windowNow()) held = turned(held);
-    const { question, stood, below } = held;
-    const [own, around] = [boxOf(question), boxOf(itemArea)];
-    const highest = around.top - own.top + below;
-    const lowest = Math.max(0, around.bottom - own.bottom + below);
+    if (!held) return;
     // Once it is over no tap is on its way to an answer: it takes the middle again.
-    const wanted = nextButton.hidden ? stood - answersOf(question) + below : 0;
-    const next = Math.min(Math.max(wanted, highest), lowest);
+    const over = !held.question.isConnected || !nextButton.hidden;
+    if (!over && held.window !== windowNow()) held = turned(held);
     // Less than half a pixel is a rounded number, no movement.
-    if (Math.abs(next - below) < 0.5) return;
-    held.below = next;
-    question.style.translate = `0 ${next}px`;
+    if (!over && Math.abs(held.stood - answersOf(held.question)) < 0.5) return;
+    push(0);
+    if (!over) push(held.stood - answersOf(held.question));
+    inTheRun.takeRecords();
   };
   // Remarks, hints and meanings open anywhere in the run, and this runs before they are drawn. The
   // room also changes from outside, when the whole panel grows for a taller board.
   const everything = { attributes: true, characterData: true, childList: true, subtree: true };
-  new MutationObserver(settle).observe(root, everything);
+  const inTheRun = new MutationObserver(settle);
+  inTheRun.observe(root, everything);
   new ResizeObserver(settle).observe(itemArea);
 }

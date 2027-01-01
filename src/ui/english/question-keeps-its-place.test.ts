@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { keepQuestionsInPlace } from './question-keeps-its-place';
 
-/** What the layout does, in px of the screen: the question stands in the middle of its room, and
-    the words under the room take `remark` px of it. */
+/** What the layout does, in px of the screen: the question stands in the middle of its room, on an
+    iPad at the top of it, and the words under the room take `remark` px of it. */
 const layout = {
   room: 100,
   roomHeight: 400,
@@ -12,17 +12,29 @@ const layout = {
   overAnswers: 50,
   answersHigh: 60,
   scrolled: 0,
+  stands: 'safe center',
 };
 const AS_ASKED = { ...layout };
 const SOUND_IS_OFF = 'Sound is off';
 /** 100 + (400 - 200) / 2, and the lines above the answers. */
 const ANSWERS_AS_ASKED = 250;
 
-/** The two observers: what changes in the run itself, and the size of the room. */
+/** The two observers: what changes in the run itself, and the size of the room. The first one hears
+    of every change, those of its own making too. */
 let inTheRun: (() => void)[] = [];
 let ofTheRoom: (() => void)[] = [];
-let writes = 0;
-let view = { innerWidth: 390, innerHeight: 797 };
+let unheard = 0;
+function hear(): void {
+  for (let rounds = 0; unheard > 0; rounds += 1) {
+    if (rounds === 5) throw new Error('the observer of the run never comes to rest');
+    unheard = 0;
+    for (const tell of inTheRun) tell();
+  }
+}
+const getComputedStyle = (part: unknown) => ({
+  justifyContent: part === itemArea ? layout.stands : 'normal',
+});
+let view = { innerWidth: 390, innerHeight: 797, getComputedStyle };
 /** A piece of text in the line of remarks; a copy of it says the same. */
 interface Words {
   readonly text: string;
@@ -39,26 +51,34 @@ const roomNow = (): number => {
   return layout.roomHeight - taken * layout.remark;
 };
 
-class Style {
-  private to = '';
-  get translate(): string {
-    return this.to;
-  }
-  set translate(to: string) {
-    this.to = to;
+/** The empty room that is asked for above the question and below it; the sheet gives no more of it
+    than is free. */
+let asksFor = new Map<string, string>();
+let writes = 0;
+const style = {
+  setProperty(name: string, to: string): void {
+    if (asksFor.get(name) === to) return;
+    asksFor.set(name, to);
     writes += 1;
-  }
-}
+    unheard += 1;
+  },
+};
+const givenTo = (side: 'above' | 'below'): number =>
+  Math.min(
+    Math.max(0, roomNow() - layout.height),
+    Number.parseFloat(asksFor.get(`--room-${side}`) ?? '0'),
+  );
 
 class Question {
   isConnected = true;
-  readonly style = new Style();
   /** How its answers lie in the page: in a box below other lines, as they do most of the time,
    * in none at all, or in one that is dissolved so that a button can stand among those lines. */
   constructor(private readonly answersLie: 'in a box' | 'bare' | 'dissolved' = 'in a box') {}
   private top(): number {
-    const moved = Number(/^0 (-?[\d.]+)px$/.exec(this.style.translate)?.[1] ?? 0);
-    return layout.room + (roomNow() - layout.height) / 2 + moved - layout.scrolled;
+    const [above, below] = [givenTo('above'), givenTo('below')];
+    const over = roomNow() - layout.height - above - below;
+    const middle = layout.stands.includes('center') ? over / 2 : 0;
+    return layout.room + above + middle - layout.scrolled;
   }
   getBoundingClientRect = () => rect(this.top(), layout.height);
   answers = {
@@ -100,7 +120,7 @@ class Run extends EventTarget {
 }
 let root = new Run();
 const itemArea = {
-  getBoundingClientRect: () => rect(layout.room - layout.scrolled, roomNow()),
+  style,
   querySelector: (what: string) => (what === '.english-widget' ? asked : null),
 };
 const feedback = {
@@ -110,15 +130,23 @@ const feedback = {
   /** With fewer words there is less to scroll, as on a page. */
   replaceChildren(...to: Words[]): void {
     words = to;
+    unheard += 1;
     if (to.length === 0) layout.scrolled = 0;
   },
 };
 
 const touch = (how = 'pointerdown'): boolean => root.dispatchEvent(new Event(how));
 /** Something opens or closes in the run, and its observer speaks before anything is drawn. */
-function change(to: Partial<typeof layout>, observers = inTheRun): void {
+function change(to: Partial<typeof layout>): void {
   Object.assign(layout, to);
-  for (const tell of observers) tell();
+  unheard += 1;
+  hear();
+}
+/** The room gets another size from outside, which only its own observer tells. */
+function resize(to: Partial<typeof layout>): void {
+  Object.assign(layout, to);
+  for (const tell of ofTheRoom) tell();
+  hear();
 }
 function say(remark: number): void {
   words = [saying('Not quite. '), saying('Try again!')];
@@ -127,7 +155,7 @@ function say(remark: number): void {
 /** The device is turned: only the size of the room tells. */
 function turn(to: Partial<typeof view>, room: Partial<typeof layout>): void {
   Object.assign(view, to);
-  change(room, ofTheRoom);
+  resize(room);
 }
 const answersAt = (): number => (asked as Question).answers.getBoundingClientRect().top;
 const start = (doc: unknown = { defaultView: view }): void =>
@@ -142,8 +170,10 @@ beforeEach(() => {
   Object.assign(layout, AS_ASKED);
   inTheRun = [];
   ofTheRoom = [];
+  unheard = 0;
+  asksFor = new Map();
   writes = 0;
-  view = { innerWidth: 390, innerHeight: 797 };
+  view = { innerWidth: 390, innerHeight: 797, getComputedStyle };
   words = [];
   nextButton = { hidden: true };
   root = new Run();
@@ -153,6 +183,9 @@ beforeEach(() => {
       constructor(private readonly tell: () => void) {}
       observe() {
         joins(this.tell);
+      }
+      takeRecords() {
+        unheard = 0;
       }
     };
   vi.stubGlobal(
@@ -198,7 +231,7 @@ describe('an English question in a level', () => {
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
     change({ height: 200 });
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
-    expect(asked?.style.translate).toBe('0 0px');
+    expect([...asksFor.values()]).toEqual(['0px', '0px']);
   });
 
   it('keeps its answers when the lines above them go', () => {
@@ -211,7 +244,7 @@ describe('an English question in a level', () => {
   it('stays when the whole panel grows upwards for a taller board', () => {
     start();
     touch();
-    change({ room: 20, roomHeight: 480, height: 300 }, ofTheRoom);
+    resize({ room: 20, roomHeight: 480, height: 300 });
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
   });
 
@@ -222,8 +255,9 @@ describe('an English question in a level', () => {
     change({ height: 320 });
     // The room ends at 476 px now, so the question can start at 156 px at the lowest.
     expect(answersAt()).toBe(156 + 50);
+    // Too high for its room, it sticks out above and below as it does without a remark.
     change({ height: 460 });
-    expect(asked?.style.translate).toBe('0 0px');
+    expect(answersAt()).toBe(100 + (376 - 460) / 2 + 50);
   });
 
   it('sinks by what its room lacks above, never over the heading', () => {
@@ -259,13 +293,15 @@ describe('an English question in a level', () => {
     const solved = asked as Question;
     solved.isConnected = false;
     asked = new Question();
-    writes = 0;
     change({ height: 300 });
     expect(answersAt()).toBe(200);
+    writes = 0;
+    change({ height: 320 });
+    expect(answersAt()).toBe(190);
     expect(writes).toBe(0);
     touch();
     change({ height: 340 });
-    expect(answersAt()).toBe(200);
+    expect(answersAt()).toBe(190);
   });
 
   it('keeps the place of the first touch, not of the last one', () => {
@@ -320,13 +356,22 @@ describe('an English question in a level', () => {
     expect(answersAt()).toBe(140 - 30);
   });
 
-  it('is written once per change, so that the observers come to rest', () => {
+  it('is written only when something moves it, and not for less than half a pixel', () => {
     start();
     touch();
     say(24);
+    writes = 0;
     change({});
     change({ remark: 23.6 });
-    expect(writes).toBe(1);
+    expect(writes).toBe(0);
+  });
+
+  it('stays where it stood at the top of its room too, as on an iPad', () => {
+    layout.stands = 'flex-start';
+    start();
+    touch();
+    change({ height: 170, overAnswers: 20 });
+    expect(answersAt()).toBe(150);
   });
 
   it('is held by its own top when it has no lines above its answers', () => {

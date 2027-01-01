@@ -4,6 +4,7 @@
 // The widget CSS lives here (not only in the daily adapter) — else the
 // island run renders the bank/slots unstyled, sentence tiles one per row.
 import './english-widgets.css';
+import './question-keeps-its-place.css';
 import './english-run-phone-landscape.css';
 import './english-low-portrait.css';
 import './english-run-short-upright.css';
