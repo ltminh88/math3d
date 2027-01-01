@@ -25,8 +25,8 @@ interface Held {
   readonly words: readonly Node[];
 }
 
-/** What stays free under a question that is pushed down, in px: an emoji is higher than its line, and
- * sticks out there by so much or less, in one window and not in another. */
+/** What stays free under a question that is pushed down, in px, where that costs it nothing: an emoji
+ * is higher than its line, and sticks out there by so much or less, in one window and not in another. */
 const AIR = 8;
 
 /** Where `part` begins on the screen. One without a box of its own, as the answers are where the
@@ -50,14 +50,26 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
     return (Number.isFinite(top) ? top : question.getBoundingClientRect().top) + root.scrollTop;
   };
 
-  /** Moves the question by so many px, upwards with less than none. */
-  const push = (down: number) => {
+  /** Moves the question by so many px, upwards with less than none, and keeps `air` px under it. */
+  const push = (down: number, air = 0) => {
     // One that stands in the middle goes down by half of what opens above it.
     const middle = view.getComputedStyle(itemArea).justifyContent.includes('center');
     const room = middle ? 2 * down : down;
-    const air = down > 0 ? AIR : 0;
     itemArea.style.setProperty('--room-above', `${Math.max(0, room) + (middle ? air : 0)}px`);
     itemArea.style.setProperty('--room-below', `${Math.max(0, -room) + air}px`);
+  };
+
+  /** By how much its room is too low for the question and what sticks out under it. */
+  const sticksOut = () => itemArea.scrollHeight - itemArea.clientHeight;
+
+  const putBack = ({ question, stood }: Held) => {
+    const down = stood - answersOf(question);
+    if (down <= 0) return push(down);
+    push(down, AIR);
+    const air = Math.max(0, AIR - Math.max(0, stood - answersOf(question)));
+    if (air < AIR) push(down, air);
+    const more = sticksOut();
+    if (more > 0) push(down, air + more);
   };
 
   const heldNow = (question: HTMLElement, words: readonly Node[]): Held => ({
@@ -95,9 +107,9 @@ export function keepQuestionsInPlace(run: Run, doc: Document): void {
     const over = !held.question.isConnected || !nextButton.hidden;
     if (!over && held.window !== windowNow()) held = turned(held);
     // Less than half a pixel is a rounded number, no movement.
-    if (!over && Math.abs(held.stood - answersOf(held.question)) < 0.5) return;
+    if (!over && Math.abs(held.stood - answersOf(held.question)) < 0.5 && sticksOut() <= 0) return;
     push(0);
-    if (!over) push(held.stood - answersOf(held.question));
+    if (!over) putBack(held);
     inTheRun.takeRecords();
   };
   // Remarks, hints and meanings open anywhere in the run, and this runs before they are drawn. The

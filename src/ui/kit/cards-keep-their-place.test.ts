@@ -146,9 +146,11 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
   window.append(page);
   /** Somebody holds the question in its place, whatever has pushed it. */
   let held = false;
+  /** So many px the panel is too low for only until they have done so. */
+  let tooHighTillThen = 0;
   whenPutRight(html(window), () => {
     untold = false;
-    if (held) pushed = 0;
+    if (held) pushed = tooHighTillThen = 0;
   });
   Object.defineProperty(window, 'clientHeight', { value: 400 });
   Object.defineProperty(window, 'scrollHeight', { value: 900 });
@@ -183,7 +185,7 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
   for (const box of [panel, step]) {
     Object.defineProperty(box, 'clientHeight', { value: 400 });
     Object.defineProperty(box, 'scrollHeight', {
-      get: () => 400 + (box === tooLow ? Math.max(0, shown * tooMuch()) : 0),
+      get: () => 400 + (box === tooLow ? Math.max(tooHighTillThen, shown * tooMuch()) : 0),
     });
   }
   /** What opens in the box takes so much from the picture above the board, which goes up by all
@@ -266,6 +268,9 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
     },
     hold: () => {
       held = true;
+    },
+    tooHighUntilPutRight: (px: number) => {
+      tooHighTillThen = px;
     },
     /** In a card of fixed rows something begins `px` below the top of the board, whatever the board
      * does: a button in the panel or wherever `where` says. */
@@ -864,6 +869,16 @@ describe('the cards in the slots stay under the finger', () => {
     b.pushUnheard(30);
     b.hintPuts(1, 1);
     expect([b.risen(), b.heights()]).toEqual([0, [ROW, ROW]]);
+  });
+
+  it('and only then its boxes are looked at: one may have been too low just for that', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    b.up(0);
+    b.hold();
+    b.tooHighUntilPutRight(40);
+    b.hintPuts(1, 1);
+    expect([b.row(), b.heights()]).toEqual(['56px', [ROW, ROW]]);
   });
 
   it('where a tap on a card has found them, not where a hint is halfway through with its work', () => {

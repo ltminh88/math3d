@@ -14,6 +14,8 @@ const layout = {
   answersHigh: 60,
   scrolled: 0,
   stands: 'safe center',
+  /** By so much an emoji is higher than its line, and sticks out under the question. */
+  sticksOut: 0,
 };
 const AS_ASKED = { ...layout };
 const SOUND_IS_OFF = 'Sound is off';
@@ -125,6 +127,15 @@ let root = new Run();
 const itemArea = {
   style,
   querySelector: (what: string) => (what === '.english-widget' ? asked : null),
+  get clientHeight(): number {
+    return roomNow();
+  },
+  /** What sticks out at the lower end makes the room scroll, what does so at the upper end never. */
+  get scrollHeight(): number {
+    const { bottom } = (asked as Question).getBoundingClientRect();
+    const lowest = bottom + layout.scrolled + layout.sticksOut - layout.room;
+    return Math.round(Math.max(roomNow(), lowest));
+  },
 };
 const feedback = {
   get childNodes(): Words[] {
@@ -256,14 +267,76 @@ describe('an English question in a level', () => {
     touch();
     say(24);
     change({ height: 320 });
-    // The room ends at 476 px now, and 8 px of it stay free: an emoji is higher than its line and
-    // sticks out under the question. So that can start at 148 px at the lowest.
-    expect(answersAt()).toBe(148 + 50);
+    // The room ends at 476 px now.
+    expect(answersAt()).toBe(476 - 320 + 50);
     change({ height: 373 });
-    expect(answersAt()).toBe(100 + 50);
+    expect(answersAt()).toBe(476 - 373 + 50);
     // Too high for its room, it sticks out above and below as it does without a remark.
     change({ height: 460 });
     expect(answersAt()).toBe(100 + (376 - 460) / 2 + 50);
+  });
+
+  for (const height of [262, 270, 276])
+    it(`goes before the room that is kept free under it, ${height} px high`, () => {
+      start();
+      touch();
+      say(24);
+      change({ height });
+      // The room ends at 476 px now: the highest one just fits where it stood.
+      expect(answersAt()).toBe(ANSWERS_AS_ASKED);
+      expect(asksFor.get('--room-below')).toBe(`${Math.min(8, 476 - 200 - height)}px`);
+    });
+
+  it('keeps room free under it where there is enough, for another window', () => {
+    start();
+    touch();
+    say(24);
+    expect(asksFor.get('--room-below')).toBe('8px');
+    // Nothing tells of the new size yet, and the question is as high as before.
+    layout.sticksOut = 6;
+    layout.roomHeight = 200 + 24 + 8;
+    expect(itemArea.scrollHeight).toBe(itemArea.clientHeight);
+  });
+
+  it('makes its room no longer than that is, whatever sticks out under it', () => {
+    start();
+    touch();
+    say(24);
+    for (const height of [276, 270])
+      for (const sticksOut of [7, 8, 13]) {
+        change({ height, sticksOut });
+        expect(itemArea.scrollHeight).toBe(itemArea.clientHeight);
+        expect(answersAt()).toBe(ANSWERS_AS_ASKED - (height + sticksOut - 276));
+        change({ height: 200 });
+        expect(answersAt()).toBe(ANSWERS_AS_ASKED);
+      }
+  });
+
+  it('hears that something sticks out under it although it has not moved', () => {
+    start();
+    touch();
+    say(24);
+    change({ height: 276 });
+    change({ sticksOut: 6 });
+    expect(itemArea.scrollHeight).toBe(itemArea.clientHeight);
+  });
+
+  it('lets a room that is too low anyway scroll as it does without being held', () => {
+    start();
+    touch();
+    say(24);
+    change({ height: 400, sticksOut: 6 });
+    // (376 - 400) / 2 px over the upper end, and as many under the lower one.
+    expect(answersAt()).toBe(100 - 12 + 50);
+    expect(itemArea.scrollHeight - itemArea.clientHeight).toBe(12 + 6);
+  });
+
+  it('needs no room under it when it is pushed up', () => {
+    start();
+    touch();
+    // Its answers sink as lines come above them; 44 px are free, and 40 of them lift it.
+    change({ height: 356, overAnswers: 148 });
+    expect(answersAt()).toBe(ANSWERS_AS_ASKED);
   });
 
   it('is put right at once for a board in it that is about to measure where it stands', () => {

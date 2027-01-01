@@ -1,8 +1,8 @@
 // An English question in a level stands in the middle of what heading, remark and buttons leave it.
 // On upright phones a remark of two lines took some of that room, and a line under a board made the
 // board taller: every answer moved while the finger was already on its way to the next one. Here a
-// question of every kind is answered wrong with real taps, then hinted at: no button may move as
-// long as anything is left of the room below the question.
+// question of every kind is answered wrong with real taps, then hinted at: no button may rise as
+// long as anything is left of the room below the question, nor sink as long as there is room above.
 import { type Page, test } from '@playwright/test';
 import type { EnglishScriptSlot } from '../../src/english/english-types';
 import { answerBoardWrong } from './english-board-answered-wrong';
@@ -16,11 +16,14 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'mobile-pixel', 'sets its own window sizes');
 });
 
+/** The last two leave a question next to no room to spare. */
 const WINDOWS = [
   { width: 390, height: 797 },
   { width: 430, height: 932 },
   { width: 438, height: 1024 },
   { width: 375, height: 647 },
+  { width: 375, height: 553 },
+  { width: 360, height: 640 },
 ];
 
 /** One question of every kind that can be answered wrong with taps, with a stage that asks it. */
@@ -43,13 +46,11 @@ const FORMS: readonly (readonly [stage: number, slot: EnglishScriptSlot])[] = [
   [9, { skillId: 'en-lwb-spell', kind: 'order-words' }],
 ];
 
-/** A question never comes nearer to the remark below than this, in px. */
-const AIR = 8;
-
 interface Places {
   readonly buttons: Readonly<Record<string, number>>;
-  /** What is left of the room for questions below this one, in px. */
-  readonly spare: number;
+  /** What is left of the room for questions above this one and below it, in px. */
+  readonly above: number;
+  readonly below: number;
 }
 
 /** Where every button of the question stands. Each keeps the number it is given when first seen, and
@@ -72,22 +73,24 @@ const places = (page: Page): Promise<Places> =>
     };
     const nameOf = (button: HTMLElement) =>
       `${numberOf(button.parentElement as HTMLElement)}/${numberOf(button)} "${button.textContent?.trim().slice(0, 12)}"`;
+    const [around, asked] = [room.getBoundingClientRect(), question.getBoundingClientRect()];
     return {
       buttons: Object.fromEntries(
         buttons.map((button) => [nameOf(button), button.getBoundingClientRect().top]),
       ),
-      spare: room.getBoundingClientRect().bottom - question.getBoundingClientRect().bottom,
+      above: asked.top - around.top,
+      below: around.bottom - asked.bottom,
     };
   });
 
-/** The buttons that stand in none of the places they have had so far. */
-function movesOf(what: string, earlier: readonly Places[], now: Places) {
+/** The buttons that stand in none of the places they have had so far, and how far from the nearest. */
+function movesOf(earlier: readonly Places[], now: Places) {
   return Object.entries(now.buttons).flatMap(([name, top]) => {
     const moves = earlier.flatMap(({ buttons }) =>
       buttons[name] === undefined ? [] : [top - buttons[name]],
     );
-    const [least = 0] = moves.sort((a, b) => Math.abs(a) - Math.abs(b));
-    return Math.abs(least) > 2 ? [`${what}: ${name} by ${Math.round(least)} px`] : [];
+    const [by = 0] = moves.sort((a, b) => Math.abs(a) - Math.abs(b));
+    return Math.abs(by) > 2 ? [{ name, by: Math.round(by) }] : [];
   });
 }
 
@@ -100,9 +103,11 @@ test('no answer moves when an English question in a level is answered wrong', as
   const faults: string[] = [];
   const nothingLeft = new Set<string>();
   const compare = (what: string, earlier: readonly Places[], now: Places) => {
-    const moves = movesOf(what, earlier, now);
-    if (now.spare > AIR + 1) faults.push(...moves);
-    else if (moves.length > 0) nothingLeft.add(what);
+    for (const { name, by } of movesOf(earlier, now)) {
+      const left = by < 0 ? now.below : now.above;
+      if (left > 2) faults.push(`${what}: ${name} by ${by} px, ${Math.round(left)} px are left`);
+      else nothingLeft.add(what);
+    }
   };
   for (const size of WINDOWS) {
     await page.setViewportSize(size);
@@ -131,7 +136,7 @@ test('no answer moves when an English question in a level is answered wrong', as
   }
   expect(faults).toEqual([]);
   // A board that grows by more than its room holds has to rise: a few do, on the smaller phones.
-  expect([...nothingLeft].length, [...nothingLeft].join(', ')).toBeLessThanOrEqual(6);
+  expect([...nothingLeft].length, [...nothingLeft].join(', ')).toBeLessThanOrEqual(12);
 });
 
 test('a button beside the cards does not slide away as they go up', async ({ page }, info) => {
