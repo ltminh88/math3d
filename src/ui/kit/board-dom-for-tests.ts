@@ -2,6 +2,9 @@
 // board with cards to put in order. Imported only by *.test.ts.
 import { SmallElement } from './small-dom-for-tests';
 
+/** How high a card is. */
+export const ROW = 56;
+
 export class BoardElement extends SmallElement {
   private swap(put: SmallElement[], around: 0 | 1): void {
     const home = this.parentElement as SmallElement;
@@ -20,6 +23,11 @@ export class BoardElement extends SmallElement {
   }
   get childElementCount(): number {
     return this.children.length;
+  }
+  /** In a bank two cards lie side by side. */
+  get offsetTop(): number {
+    const home = this.parentElement as SmallElement | null;
+    return home ? ROW * Math.floor(home.children.indexOf(this) / 2) : 0;
   }
   before(...put: SmallElement[]): void {
     this.swap(put, 0);

@@ -16,9 +16,12 @@ export interface CardBank {
 /** A pressed button is drawn this much lower, so the last one in a box sticks out for a moment. */
 const PRESSED = 2;
 
-/** Has to scroll, or lets what is in it stick out over the words that follow. */
-const isTooLow = (box: HTMLElement): boolean =>
-  box.scrollHeight - box.clientHeight > 1 + (box.querySelector(':active') ? PRESSED : 0);
+/** How many px too low it is: it has to scroll, or what is in it sticks out over the next words. */
+function lackOf(box: HTMLElement): number {
+  const pressed = box.querySelector(':active') ? PRESSED : 0;
+  const lack = box.scrollHeight - box.clientHeight - pressed;
+  return lack > 1 ? lack : 0;
+}
 
 /** The boxes around `part`, the innermost first, up to the last one that can scroll. */
 function boxesAround(part: HTMLElement, view: Window): HTMLElement[] {
@@ -54,11 +57,27 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     rooms.clear();
   };
 
+  const lowerRooms = (by: number) => {
+    const all = [...rooms.values()];
+    const rows = new Set(all.map((room) => room.offsetTop)).size;
+    for (const { style } of all)
+      style.height = `${Math.max(0, Number.parseFloat(style.height) - by / rows)}px`;
+  };
+
   const giveWay = () => {
     if (!view) return;
-    const lacksRoom = () => boxesAround(bank, view).some(isTooLow);
-    if (slots.style.minHeight && lacksRoom()) slots.style.minHeight = '';
-    if (rooms.size > 0 && lacksRoom()) closeUp();
+    const lacking = () => Math.max(0, ...boxesAround(bank, view).map(lackOf));
+    if (slots.style.minHeight && lacking()) slots.style.minHeight = '';
+    const lack = rooms.size > 0 ? lacking() : 0;
+    if (lack === 0) return;
+    for (const room of rooms.values()) room.style.display = 'none';
+    const least = lacking();
+    for (const room of rooms.values()) room.style.display = '';
+    // Beside a button that is as high they cost nothing, and without them it would slide away.
+    if (lack - least < 2) return;
+    // With every card up they can be as low as it takes: a button below them hardly moves then.
+    if (!bank.querySelector('button')) lowerRooms(lack - least);
+    if (lacking() > least) closeUp();
   };
 
   const makeRowHigh = () => {
@@ -80,7 +99,13 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     page.addEventListener('resize', whileItStands(turned), { signal });
     const outermost = boxesAround(bank, page).at(-1);
     if (!outermost || typeof MutationObserver === 'undefined') return;
-    const opened = new MutationObserver(whileItStands(giveWay));
+    const opened = new MutationObserver(
+      whileItStands(() => {
+        giveWay();
+        // What it has moved itself is no news: it would look at the page for ever.
+        opened.takeRecords();
+      }),
+    );
     const everything = { attributes: true, characterData: true, childList: true, subtree: true };
     opened.observe(outermost, everything);
     signal.addEventListener('abort', () => opened.disconnect());
