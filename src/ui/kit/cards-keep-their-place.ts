@@ -57,27 +57,23 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     rooms.clear();
   };
 
-  const lowerRooms = (by: number) => {
-    const all = [...rooms.values()];
-    const rows = new Set(all.map((room) => room.offsetTop)).size;
-    for (const { style } of all)
-      style.height = `${Math.max(0, Number.parseFloat(style.height) - by / rows)}px`;
-  };
-
   const giveWay = () => {
     if (!view) return;
     const lacking = () => Math.max(0, ...boxesAround(bank, view).map(lackOf));
     if (slots.style.minHeight && lacking()) slots.style.minHeight = '';
     const lack = rooms.size > 0 ? lacking() : 0;
     if (lack === 0) return;
-    for (const room of rooms.values()) room.style.display = 'none';
+    const all = [...rooms.values()];
+    for (const { style } of all) style.display = 'none';
     const least = lacking();
-    for (const room of rooms.values()) room.style.display = '';
-    // Beside a button that is as high they cost nothing, and without them it would slide away.
-    if (lack - least < 2) return;
-    // With every card up they can be as low as it takes: a button below them hardly moves then.
-    if (!bank.querySelector('button')) lowerRooms(lack - least);
-    if (lacking() > least) closeUp();
+    for (const { style } of all) style.display = '';
+    // As low as it takes and no lower: what lies below them hardly moves then.
+    const rows = new Set(all.map((room) => room.offsetTop)).size;
+    for (const { style } of all)
+      style.height = `${Number.parseFloat(style.height) - (lack - least) / rows}px`;
+    // But never for nothing: beside a button that is as high they cost no height, and without them
+    // it would slide away.
+    if (lacking() > least + 1) closeUp();
   };
 
   const makeRowHigh = () => {

@@ -148,6 +148,7 @@ function board(names: readonly string[], slotCount = names.length) {
     ownMoves: () => ownMoves,
     lying: () => lyingIn(bank),
     rooms,
+    heights: () => rooms().map(({ style }) => style.height),
     row: () => slots.style.minHeight ?? '',
     inSlots: () => slots.children.map((slot) => slot.textContent).join('|'),
   };
@@ -265,19 +266,17 @@ describe('both give way', () => {
   it('to a box that does not scroll, before the board sticks out over what follows it', () => {
     const { drawn, up, tooHighBy, rooms, row } = board(['a', 'b', 'c']);
     drawn();
-    up(0);
     tooHighBy(-5, 'step');
-    up(1);
+    up(0);
     expect([rooms().length, row()]).toEqual([0, '']);
   });
 
   it('at once when a card goes up', () => {
     const b = board(['A', 'B', 'C']);
     b.drawn();
-    b.up(0);
     b.tooHighBy(-15);
-    b.up(1);
-    expect(b.lying()).toBe('C');
+    b.up(0);
+    expect(b.lying()).toBe('B C');
   });
 
   it('but not to the button that is pressed, two pixels lower for a moment', () => {
@@ -315,34 +314,45 @@ describe('both give way', () => {
     expect(b.rooms()[0]?.style.width).toBe('103.5px');
   });
 
-  it('with every card up by no more than is missing, or the button below would jump', () => {
-    for (const [names, lacks, high] of [
-      [['A', 'B'], 14, 42],
-      [['A', 'B', 'C'], 20, 46],
+  it('by no more than is missing where no card lies beside them, or all below would jump', () => {
+    for (const [names, lacks, heights] of [
+      [['A', 'B'], 14, ['42px', '42px']],
+      [['A', 'B', 'C'], 20, ['46px', '46px', '46px']],
     ] as const) {
       const b = board(names);
       b.drawn();
       for (const i of names.keys()) b.up(i);
       b.open(-ROW * Math.ceil(names.length / 2) + lacks);
-      expect(b.rooms().map(({ style }) => style.height)).toEqual(names.map(() => `${high}px`));
+      expect(b.heights()).toEqual(heights);
     }
   });
 
-  it('with every card up and the button below still pressed by no more either', () => {
+  it('by no more either while the button below them is still pressed', () => {
     const b = board(['A', 'B']);
     b.drawn();
     for (const i of [0, 1]) b.up(i);
     b.press();
     b.open(-ROW + 16);
-    expect(b.rooms().map(({ style }) => style.height)).toEqual(['42px', '42px']);
+    expect(b.heights()).toEqual(['42px', '42px']);
   });
 
-  it('with every card up down to nothing when all their height is not enough', () => {
+  it('a little more, when a card comes back to the row below them', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    for (const i of [0, 1, 2]) b.up(i);
+    b.open(-2 * ROW + 20);
+    b.back(2);
+    // What is in the panel is a row higher now that the card lies there.
+    b.open(-ROW + 20);
+    expect([b.lying(), b.heights()]).toEqual(['· · C', ['36px', '36px']]);
+  });
+
+  it('down to nothing when all their height is not enough', () => {
     const b = board(['A', 'B', 'C']);
     b.drawn();
     for (const i of [0, 1, 2]) b.up(i);
     b.open(40);
-    expect(b.rooms().map(({ style }) => style.height)).toEqual(['0px', '0px', '0px']);
+    expect(b.heights()).toEqual(['0px', '0px', '0px']);
   });
 
   it('but never for nothing: beside a button as high as they are, they cost no height', () => {
@@ -352,9 +362,8 @@ describe('both give way', () => {
       b.putButtonBeside();
       for (const i of up) b.up(i);
       b.open(40);
-      expect(b.rooms().map(({ style }) => [style.height, style.display ?? ''])).toEqual(
-        up.map(() => [`${ROW}px`, '']),
-      );
+      expect(b.heights()).toEqual(up.map(() => `${ROW}px`));
+      expect(b.rooms().map(({ style }) => style.display ?? '')).toEqual(up.map(() => ''));
     }
   });
 
@@ -365,18 +374,6 @@ describe('both give way', () => {
     b.up(0);
     b.open(40);
     expect(b.ownMoves()).toBe(0);
-  });
-
-  it('altogether once a card is back in the row below them', () => {
-    const b = board(['A', 'B', 'C']);
-    b.drawn();
-    for (const i of [0, 1, 2]) b.up(i);
-    b.open(-2 * ROW + 20);
-    b.back(2);
-    expect(b.lying()).toBe('· · C');
-    // What is in the panel is a row higher now that the card lies there.
-    b.open(-ROW + 20);
-    expect(b.lying()).toBe('C');
   });
 
   it('but not while a card lies beside them: its row is as high without them', () => {
