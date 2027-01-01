@@ -6,6 +6,7 @@ import { announce } from '../kit/aria-announcer';
 import { createUiButton } from '../kit/ui-button';
 import { tei } from './english-strings';
 import { revealNextButton } from './next-button-reveal';
+import { keepQuestionsInPlace } from './question-keeps-its-place';
 
 export interface EnglishRunShell {
   readonly root: HTMLDivElement;
@@ -60,6 +61,7 @@ export function buildEnglishRunShell(
   nextButton.hidden = true;
   footer.append(hintButton, nextButton);
   root.append(header, itemArea, feedback, footer);
+  keepQuestionsInPlace({ root, itemArea, feedback, nextButton }, doc);
 
   const say = (text: string) => {
     feedback.textContent = text;
