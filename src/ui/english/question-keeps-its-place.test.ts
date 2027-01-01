@@ -4,7 +4,15 @@ import { keepQuestionsInPlace } from './question-keeps-its-place';
 
 /** What the layout does, in px of the screen: the question stands in the middle of its room, and
     the words under the room take `remark` px of it. */
-const layout = { room: 100, roomHeight: 400, remark: 0, height: 200, overAnswers: 50, scrolled: 0 };
+const layout = {
+  room: 100,
+  roomHeight: 400,
+  remark: 0,
+  height: 200,
+  overAnswers: 50,
+  answersHigh: 60,
+  scrolled: 0,
+};
 const AS_ASKED = { ...layout };
 const SOUND_IS_OFF = 'Sound is off';
 /** 100 + (400 - 200) / 2, and the lines above the answers. */
@@ -54,16 +62,24 @@ class Question {
   }
   getBoundingClientRect = () => rect(this.top(), layout.height);
   answers = {
-    getBoundingClientRect: () => rect(this.top() + layout.overAnswers, 100),
+    getBoundingClientRect: () =>
+      this.nothingSeen ? rect(0, 0) : rect(this.top() + layout.overAnswers, 100),
     children: [] as object[],
   };
+  nothingSeen = false;
   /** A dissolved box has no size, nor has a part that is hidden; here the cards lie in a second
    * dissolved box, and the button under them comes first in the page. */
   private dissolved = {
     getBoundingClientRect: () => rect(0, 0),
     children: [
       { getBoundingClientRect: () => rect(0, 0), children: [] },
-      { getBoundingClientRect: () => rect(this.top() + layout.overAnswers + 60, 40), children: [] },
+      {
+        getBoundingClientRect: () =>
+          this.nothingSeen
+            ? rect(0, 0)
+            : rect(this.top() + layout.overAnswers + layout.answersHigh, 40),
+        children: [],
+      },
       { getBoundingClientRect: () => rect(0, 0), children: [this.answers] },
     ],
   };
@@ -329,11 +345,14 @@ describe('an English question in a level', () => {
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
     change({ height: 150, overAnswers: 0 });
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
+    // The button under them sinks as they get higher, and does not count.
+    change({ height: 190, answersHigh: 100 });
+    expect(answersAt()).toBe(ANSWERS_AS_ASKED);
   });
 
   it('is held by its own top while none of its answers can be seen', () => {
     asked = new Question('dissolved');
-    asked.answers.getBoundingClientRect = () => rect(0, 0);
+    asked.nothingSeen = true;
     start();
     touch();
     say(24);

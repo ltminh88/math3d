@@ -77,15 +77,13 @@ function emptyRows({ bank, rooms }: Pick<RoomyBoard, 'bank' | 'rooms'>): (readon
 }
 
 /**
- * Where a card comes back to without making the board higher, when its `own` room has given way: a
- * room that still stands, beside another card if there is one.
+ * Where a card comes back to without making the board higher: when its `own` room has given way, a
+ * room beside another card, which never does, if there is one.
  */
 export function roomThatStands(own: Room, board: Pick<RoomyBoard, 'bank' | 'rooms'>): Room {
-  const stands = ({ element, height }: Room) => element.style.height === height;
-  if (stands(own)) return own;
+  if (own.element.style.height === own.height) return own;
   const alone = new Set(emptyRows(board).flat());
-  const standing = board.rooms.filter(stands);
-  return standing.find((room) => !alone.has(room)) ?? standing[0] ?? own;
+  return board.rooms.find((room) => !alone.has(room)) ?? own;
 }
 
 /**

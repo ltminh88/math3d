@@ -140,7 +140,7 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
 
   return {
     lend(card, slot) {
-      if (view && rooms.size === 0) stood = standOf({ slots, bank });
+      if (view) stood = standOf({ slots, bank });
       if (view && card.parentElement === bank) leaveRoom(card, view);
       slot.appendChild(card);
       look();

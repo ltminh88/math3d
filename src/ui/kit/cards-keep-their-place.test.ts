@@ -19,7 +19,13 @@ afterEach(() => {
 
 const html = (el: SmallElement) => el as unknown as HTMLElement;
 const LINE = 22;
-type Watch = { attributes?: boolean; attributeFilter?: string[] };
+type Watch = { attributes?: boolean; attributeFilter?: string[]; childList?: boolean };
+/** A hint is shown by taking a mark off its area, a remark is words in a line that was empty. */
+const HEARS = {
+  'a hint': ({ attributes, attributeFilter }: Watch) =>
+    attributeFilter?.includes('hidden') ?? attributes === true,
+  'a remark': ({ childList }: Watch) => childList === true,
+};
 
 /** A board in a panel that scrolls when what is in it gets higher than the panel, in a page that
  * would scroll as well. */
@@ -102,6 +108,8 @@ function board(names: readonly string[], slotCount = names.length) {
   Object.defineProperty(window, 'scrollHeight', { value: 900 });
   /** What is in the panel is so much higher than the panel, courtesies aside. */
   let tooHigh = -1000;
+  /** Or the panel has place for a board of this height, whatever makes it that high. */
+  let place: number | null = null;
   /** The box that is too low: one that scrolls, or one that lets the board stick out. */
   let tooLow = panel;
   /** A box that centres its content lets half of what is missing stick out above, unseen. */
@@ -122,10 +130,12 @@ function board(names: readonly string[], slotCount = names.length) {
   let buttonBeside = false;
   const roomsHigh = () => bankHigh() - rowsHigh(bank.children.filter(isCard));
   const courtesies = () => rowHeight() - cardsHigh() + (buttonBeside ? 0 : roomsHigh());
+  const tooMuch = () =>
+    place === null ? tooHigh + courtesies() : rowHeight() + bankHigh() - place;
   for (const box of [panel, step]) {
     Object.defineProperty(box, 'clientHeight', { value: 400 });
     Object.defineProperty(box, 'scrollHeight', {
-      get: () => 400 + (box === tooLow ? Math.max(0, shown * (tooHigh + courtesies())) : 0),
+      get: () => 400 + (box === tooLow ? Math.max(0, shown * tooMuch()) : 0),
     });
   }
   /** What opens in the box takes so much from the picture above the board, which goes up by all
@@ -148,8 +158,9 @@ function board(names: readonly string[], slotCount = names.length) {
   });
   for (let i = 0; i < slotCount; i++) slots.append(new BoardElement('div'));
   const kept = cardBank(html(bank), html(slots), doc);
-  const tellAll = (around: SmallElement) => {
-    for (const [seen, { tell }] of [...watching]) if (seen.contains(around)) tell();
+  const opens = (what: keyof typeof HEARS, around: SmallElement) => {
+    for (const [seen, { tell, to }] of [...watching])
+      if (seen.contains(around) && HEARS[what](to)) tell();
   };
   return {
     drawn: () => nextFrame.splice(0).forEach((then) => void then()),
@@ -163,19 +174,24 @@ function board(names: readonly string[], slotCount = names.length) {
     },
     leave: () => step.remove(),
     listeners: () => onResize.size + watching.size,
-    /** A hint or a remark opens: the panel is `px` too high now, and the page has changed. */
+    /** A hint opens: the panel is `px` too high now, and the page has changed. */
     open: (px: number, where: 'in the panel' | 'beside it' = 'in the panel') => {
       tooHigh = px;
-      tellAll(where === 'beside it' ? page : panel);
+      opens('a hint', where === 'beside it' ? page : panel);
     },
-    /** A hint or a remark opens where the picture above the board can still get smaller. */
+    /** A remark opens where the picture above the board can still get smaller. */
     push: (px: number) => {
       pushed = px;
-      tellAll(panel);
+      opens('a remark', panel);
     },
     slotsGrow: (px: number) => {
       uncounted = px;
-      tellAll(panel);
+      opens('a remark', panel);
+    },
+    /** From now on there is place for so many rows of the bank under the row of slots. */
+    placeFor: (rows: number) => {
+      place = rowHeight() + rows * ROW;
+      opens('a hint', panel);
     },
     scroll: (px: number) => {
       panel.scrollTop = px;
@@ -252,6 +268,14 @@ describe('the bank of an ordering board', () => {
     b.up(1);
     b.close();
     expect(b.lying()).toBe('C');
+  });
+
+  it('puts a card that comes back after that at the end', () => {
+    const b = board(['A', 'B', 'C']);
+    for (const i of [0, 1]) b.up(i);
+    b.close();
+    b.back(0);
+    expect([b.lying(), b.inSlots()]).toEqual(['C A', '|B|']);
   });
 });
 
@@ -481,13 +505,25 @@ describe('both give way', () => {
     expect(b.heights()).toEqual([36, 36, 0]);
   });
 
-  it('but into its own, lowered as it is, when none stands any more', () => {
+  it('but into its own, lowered as it is, when none stands beside a card: others give way then', () => {
     const b = board(['A', 'B', 'C']);
     b.drawn();
     for (const i of [0, 1, 2]) b.up(i);
-    b.open(40);
+    b.placeFor(1);
+    expect(b.heights()).toEqual([ROW, ROW, 0]);
     b.back(2);
-    expect(b.lying()).toBe('· · C');
+    expect([b.lying(), b.heights()]).toEqual(['· · C', [0, 0]]);
+  });
+
+  it('and never into the one of a card that lies in the bank again', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    b.up(1);
+    b.back(1);
+    b.up(2);
+    b.placeFor(1);
+    b.back(2);
+    expect([b.lying(), b.inSlots()]).toEqual(['A B C', '||']);
   });
 
   it('but nobody watches a board that has gone', () => {
@@ -537,11 +573,24 @@ describe('the cards in the slots stay under the finger', () => {
     expect([b.risen(), b.heights()]).toEqual([30, [ROW, ROW, ROW - 15]]);
   });
 
+  it('nor does a push count once the next card has gone up: nothing moves at that tap', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    b.up(0);
+    b.push(30);
+    for (const i of [1, 2]) b.up(i);
+    expect([b.risen(), b.heights()]).toEqual([30, [ROW, ROW, ROW]]);
+    b.push(40);
+    expect([b.risen(), b.heights()]).toEqual([30, [ROW, ROW, ROW - 10]]);
+  });
+
   it('wherever the panel is scrolled to: that is no push', () => {
     const b = allUp();
     b.scroll(25);
     b.open(-1000);
     expect(b.heights()).toEqual([ROW, ROW, ROW]);
+    b.push(10);
+    expect([b.risen(), b.heights()]).toEqual([0, [ROW, ROW, ROW - 10]]);
   });
 
   it('and the button below them, when they take more height than anybody has counted on', () => {
