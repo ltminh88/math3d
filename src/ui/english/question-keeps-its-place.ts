@@ -1,6 +1,6 @@
 // In a level an English question stands in the middle of the room that heading, remark and buttons
 // leave it. A remark of two lines takes some of that room, a line that opens under a board makes the
-// board taller, and either way every answer moved, 6-53 px on an upright phone, just as the finger
+// board taller, and either way every answer moved, 4-53 px on an upright phone, just as the finger
 // came down for the next one. From the first touch until it is over a question is drawn where it
 // stood then, as far as its room allows: it never lies over the remark and never makes the run
 // scroll. A device turned in between shows it where it would have stood in the new window.
