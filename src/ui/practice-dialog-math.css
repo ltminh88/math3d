@@ -27,6 +27,13 @@
   #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) .kit-step-card__steps {
     grid-column: 1;
   }
+  /* Xong stands beside the bank, as on an upright phone: under it, the board
+     and an open hint together stood past the dialog and the hint lay over
+     Xong. */
+  #dialog-content .kit-sort {
+    grid-template-areas: "groups groups" "bank done";
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
   /* The words stay in sight while the steps beside them scroll. */
   #dialog-content .kit-step-card__story {
     position: sticky;
