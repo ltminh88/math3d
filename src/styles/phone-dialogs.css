@@ -8,7 +8,7 @@
   #dialog {
     /* Beside a notch nothing is left free but the notch: practice questions need the width. */
     max-width: calc(100vw - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right)));
-    max-height: calc(100dvh - 2 * max(18px, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+    --edge: max(18px, env(safe-area-inset-top), env(safe-area-inset-bottom));
   }
   /* Rows scroll by underneath the close button: a switch in them must not take a tap on it. */
   #dialog .dialog-close {
