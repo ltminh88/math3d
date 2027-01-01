@@ -53,6 +53,8 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
           steps: (
             | { kind: 'choice'; index: number; count: number }
             | { kind: 'order'; answer: number[] }
+            | { kind: 'multi'; ids: string[]; all: string[] }
+            | { kind: 'match'; pairs: number[] }
           )[];
           hintRung: number;
         };

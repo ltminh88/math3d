@@ -19,9 +19,9 @@ function widestWord(item: Viet3Item): number {
   const step = item.steps[0];
   const words =
     step?.kind === 'choice' || step?.kind === 'multi'
-      ? step.options.map((one) => one.label.params?.sentence ?? one.label.text ?? one.id)
+      ? step.options.map((one) => String(one.label.params?.sentence ?? one.id))
       : step?.kind === 'match'
-        ? step.left.map((one) => one.params?.sentence ?? one.text ?? '')
+        ? step.left.map((one) => String(one.params?.sentence ?? ''))
         : [];
   const width = (word: string) =>
     [...word].reduce(
