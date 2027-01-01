@@ -36,6 +36,15 @@ async function boot(page: Page): Promise<void> {
 for (const level of LEVELS)
   test(`${level}: a hint is announced once`, async ({ page }) => {
     await boot(page);
+    // The same questions every time: a run of the field may open with a plot to plant, and there
+    // the hint stays locked.
+    await page.evaluate(() => {
+      let state = 1;
+      Math.random = () => {
+        state = (state * 16807) % 2147483647;
+        return state / 2147483647;
+      };
+    });
     await page.evaluate((l) => window.__game?.enterLevel(l as never), level);
     await expect(page.locator(`.${level}-panel, .reasoning-round`).first()).toBeVisible();
     const hintButton = page
