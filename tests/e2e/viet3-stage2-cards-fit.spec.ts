@@ -165,7 +165,7 @@ for (const language of ['vi', 'en'] as const)
         const draws = practiceDraws();
         expect(draws).toHaveLength(3);
         const faults: string[] = [];
-        for (const [width, height] of WINDOWS.slice(part * 5, part * 5 + 5)) {
+        for (const [width, height] of WINDOWS.slice(part * 6, part * 6 + 6)) {
           await page.setViewportSize({ width, height });
           const walks =
             where === 'stage'

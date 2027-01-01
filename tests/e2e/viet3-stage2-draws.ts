@@ -93,4 +93,7 @@ export const WINDOWS: readonly (readonly [number, number])[] = [
   [360, 616],
   [694, 748],
   [748, 720],
+  [667, 375],
+  [740, 360],
+  [812, 375],
 ];

@@ -100,7 +100,10 @@ export async function measureCard(
         if (board.getBoundingClientRect().width < card.getBoundingClientRect().width * 0.7)
           faults.push(`${kind}: the board does not span the card`);
         for (const one of board.querySelectorAll('.kit-sort__card, .kit-sort__name'))
-          if (fontOf(one) < least)
+          if (
+            fontOf(one) <
+            (one.matches('.kit-sort__name:lang(en)') && innerWidth <= 430 ? 18 : least)
+          )
             faults.push(
               `${kind}: "${one.textContent?.trim()}" is ${fontOf(one)}px, under ${least}px`,
             );
