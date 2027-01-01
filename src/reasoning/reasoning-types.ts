@@ -44,12 +44,20 @@ export type ReasoningStep =
       /** The whole word or sentence the right button completes, for the tick line: a
        * missing-first-sound question settles on the whole word, not the sound alone. */
       readonly solved?: PromptRef;
+      /** The sentence the child reads, in pieces joined exactly as written: a string piece is
+       * plain text (spaces and punctuation included, nothing added between pieces), a number
+       * piece is the index in `options` of a word the child can tap where it stands. */
+      readonly inText?: readonly (string | number)[];
     }
   /** Choose all correct options, then "Xong". */
   | {
       readonly kind: 'multi';
       readonly prompt: PromptRef;
       readonly options: readonly ChoiceOption[];
+      /** The sentence the child reads, in pieces joined exactly as written: a string piece is
+       * plain text (spaces and punctuation included, nothing added between pieces), a number
+       * piece is the index in `options` of a word the child can tap where it stands. */
+      readonly inText?: readonly (string | number)[];
     }
   /** Đúng / Sai about `statement`; when false and `fix` is set, a number step asks the right value. */
   | {
@@ -91,13 +99,18 @@ export type ReasoningStep =
    * the index into `right` matched with `left[i]`. A wrong pair records the
    * right option's `misconception` when it is tagged. `left` and `right`
    * have equal lengths (2–4 pairs); the kit widget throws otherwise, so a
-   * generator (3A's add-sub-match) must emit equal sides. */
+   * generator (3A's add-sub-match) must emit equal sides.
+   *
+   * With `groups`, `right` names 2–3 groups and `left` holds 4–6 cards to sort
+   * into them: `pairs[i]` is the group of card `i`, and a group takes as many
+   * cards as belong in it, so a group index may repeat. */
   | {
       readonly kind: 'match';
       readonly prompt: PromptRef;
       readonly left: readonly PromptRef[];
       readonly right: readonly MatchOption[];
       readonly pairs: readonly number[];
+      readonly groups?: true;
     };
 
 /** One side of a `match` step: the label plus the bug it names when picked wrong. */
