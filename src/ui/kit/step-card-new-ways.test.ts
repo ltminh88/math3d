@@ -92,6 +92,10 @@ describe('the new ways inside a step card', () => {
       'mèo',
     ]);
     expect(done?.getAttribute('aria-label')).toBeNull();
+    // What is seen is hidden from the screen reader, which hears the sr-only word.
+    const seen = done?.querySelector('[aria-hidden="true"]');
+    expect(seen?.textContent).toContain('Con mèo ngủ cạnh bàn, con chó chạy.');
+    expect(done?.querySelector('.kit-sr-only')?.getAttribute('aria-hidden')).toBeNull();
     expect(done?.querySelector('.kit-sr-only')?.textContent).toContain('mèo');
     expect(done?.querySelector('.kit-sr-only')?.textContent).not.toContain('bàn');
   });

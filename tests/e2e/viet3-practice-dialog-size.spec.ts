@@ -3,7 +3,7 @@
 // open, answered wrong with the hints open, and done, in both languages. The letters a
 // child reads keep the plan's floor, buttons keep theirs and stand apart, nothing
 // scrolls and no words lie over a button. Every state is proved reached before it is
-// measured. The "tap two words of a kind" form is left out: it is still being made.
+// measured.
 import { type Page, test } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
@@ -37,7 +37,6 @@ function questions(): [string, number, number][] {
     for (const tier of [1, 2] as const)
       for (let seed = 1; seed <= 400; seed++) {
         const item = viet3ItemForStage(stage, mulberry32(seed), tier);
-        if (item.kind === 'two-in-sentence') continue;
         const length = JSON.stringify(item).length;
         const held = byKind.get(item.kind);
         if (!held || length > held.length)
@@ -86,7 +85,7 @@ function measure(
         if (content.scrollWidth > content.clientWidth + 1) faults.push(`${at}scrolls sideways`);
         const sizeOf = (el: Element): number => Number.parseFloat(getComputedStyle(el).fontSize);
         for (const one of all(
-          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback',
+          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback, .kit-in-text__sentence, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
           content,
         )) {
           if (one.getClientRects().length === 0 || !one.textContent?.trim()) continue;
@@ -96,9 +95,16 @@ function measure(
             );
         }
         const buttons = all(
-          '.kit-choices button, .kit-order__tile, .kit-order__done',
+          '.kit-choices button, .kit-order__tile, .kit-order__done, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
           content,
         ).filter((button) => button.getClientRects().length > 0);
+        // The words around a tapped word and the word in its box are one size.
+        for (const sentence of all('.kit-in-text__sentence', content))
+          for (const word of all('.kit-in-text__word', sentence))
+            if (Math.abs(sizeOf(word) - sizeOf(sentence)) > 0.01)
+              faults.push(
+                `${at}"${word.textContent?.trim()}" is ${sizeOf(word)} px in a ${sizeOf(sentence)} px sentence`,
+              );
         for (const button of buttons) {
           const rect = button.getBoundingClientRect();
           if (rect.height < buttonFloor - 0.5)
@@ -143,9 +149,31 @@ function measure(
           const named = (button: HTMLElement) =>
             button.textContent?.trim() === step.label.trim() ||
             button.getAttribute('aria-label')?.trim() === step.label.trim();
-          all('.kit-choices button', row)
+          all('.kit-choices button, .kit-in-text__word', row)
             .find((button) => named(button) === right)
             ?.click();
+        } else if (step.kind === 'multi') {
+          const words = all('.kit-in-text__word', row);
+          const wanted = [...step.ids];
+          const rightAt = words.flatMap((word, i) => {
+            const at = wanted.indexOf(word.textContent?.trim() ?? '');
+            if (at < 0) return [];
+            wanted.splice(at, 1);
+            return [i];
+          });
+          const wrongAt = words.findIndex((_, i) => !rightAt.includes(i));
+          for (const i of right ? rightAt : [wrongAt]) words[i]?.click();
+          all('.kit-multi__done', row)[0]?.click();
+        } else if (step.kind === 'match') {
+          for (const placed of all('.kit-sort__place [data-left]', row)) placed.click();
+          for (const [card, group] of step.pairs.entries()) {
+            all(`[data-left="${card}"]`, row)[0]?.click();
+            all(
+              `[data-right="${right ? group : (group + 1) % step.right.length}"]`,
+              row,
+            )[0]?.click();
+          }
+          all('.kit-match__done', row)[0]?.click();
         } else if (step.kind === 'order') {
           for (const tile of all('.kit-order__slots .kit-order__tile', row)) tile.click();
           const order = right ? step.answer : [...step.answer].reverse();
@@ -179,6 +207,8 @@ function measure(
         if (!done(0) && !feedback?.textContent?.trim())
           faults.push(`${at}wrong answer left no mark`);
         look(`${at}wrong: `);
+        // The place just tapped rests 400ms after a wrong answer.
+        await new Promise((resolve) => setTimeout(resolve, 450));
         if (!done(0)) answer(rows()[0] as HTMLElement, step, true);
         await settle();
         if (!done(0)) faults.push(`${at}never finished`);

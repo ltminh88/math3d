@@ -129,7 +129,7 @@ describe('sorting words into the three groups', () => {
       expect(cards).toHaveLength(6);
       expect(new Set(cards).size).toBe(cards.length);
       // A run asks about a set of cards once, in whatever order they lie.
-      expect(about.split(' | ').sort()).toEqual([...cards].sort());
+      expect(about).toBe([...cards].sort().join(' | '));
       cards.forEach((card, at) => {
         expect(table.get(card)?.kind, card).toBe(WORD_KINDS[step.pairs[at] as number]);
       });

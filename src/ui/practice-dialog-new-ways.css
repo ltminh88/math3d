@@ -29,3 +29,40 @@
     min-height: 56px;
   }
 }
+
+/* The whole sentence, punctuation and all, in one size and one weight, both
+   kinds of tapped sentence alike, at the letter size of the other grade-3
+   questions in the box; Xong at that size too, as theirs is. The dialog id
+   stands twice to win over the sheets that sized the word in its box and
+   the words around it apart. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-in-text
+  .kit-in-text__sentence {
+  font-size: var(--v3-letter);
+  font-weight: 700;
+}
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-in-text
+  .kit-in-text__word {
+  font-size: inherit;
+  font-weight: inherit;
+}
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  :is(.kit-multi__done, .kit-match__done) {
+  font-size: var(--v3-letter);
+  font-weight: 800;
+}
+
+/* On a tablet or a computer the bank stands three cards to a row, so a word
+   of two syllables stands whole on one line in its card. */
+@media (min-width: 701px) and (min-height: 560px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet3)
+    .kit-step-card
+    .kit-sort
+    .kit-sort__bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
