@@ -19,6 +19,7 @@ import { marketStrings } from './market-strings';
 import { installMarketTestHook } from './market-test-hook';
 import './market-level.css';
 import './market-notes-ipad.css';
+import './market-small-windows.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

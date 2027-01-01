@@ -59,6 +59,7 @@ import './level-panels-lowest-wide.css';
 import './level-panels-ipad-full.css';
 import './level-panels-ipad-side.css';
 import './level-panels-ipad-answers.css';
+import './remark-above-the-answers.css';
 import './ipad-hint-above-the-keys.css';
 import './fact-level-panels-ipad.css';
 import './fact-level-panels-ipad-portrait.css';

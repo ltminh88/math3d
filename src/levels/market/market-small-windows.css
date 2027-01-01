@@ -1,0 +1,69 @@
+/* Market card in the small window ranges (level-cards-small-windows.spec.ts):
+   a near-square tablet window, a low sideways phone, a low upright phone and a
+   low computer window. Each range is fenced by width and height together, so
+   no other frame changes. Buttons stay at least 44 px, letters at least
+   13 px, and the hint's room is reserved so the buttons stand still while
+   it opens. */
+
+/* 700-800 x 730-830, near square: the hint opened under its button and the
+   whole card, answers included, climbed by the hint's height. Its room
+   stands empty at the sheet's foot from the start. */
+@media (min-width: 700px) and (max-width: 800px) and (min-height: 730px) and (max-height: 830px) {
+  .level-layer .market-hint {
+    min-height: 44px;
+    margin-top: 4px;
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .level-layer .market-panel:has(> .market-hint[hidden]) {
+    padding-bottom: 60px;
+  }
+  /* Pick-notes: the hint stands in its own grid row under the notes, so the
+     row keeps its height instead of the sheet's foot. */
+  @media (max-height: 799px) {
+    .level-layer .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done) {
+      grid-template-rows: auto auto auto auto 48px;
+    }
+    .level-layer
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done):has(
+        > .market-hint[hidden]
+      ) {
+      padding-bottom: 12px;
+    }
+  }
+  @media (max-width: 700px) {
+    .level-layer .market-panel:has(> .market-hint[hidden]) {
+      padding-bottom: 50px;
+    }
+    .level-layer
+      .market-panel:has(.kit-multi--short, .kit-step--multi.kit-step--done):has(
+        > .market-hint[hidden]
+      ) {
+      padding-bottom: 6px;
+    }
+    .level-layer .market-panel.market-panel .market-hint-button:disabled {
+      display: flex;
+      visibility: hidden;
+    }
+  }
+}
+
+/* 640-750 x 350-380, a phone sideways: a clock round's remark and hint
+   together scrolled in English. Both tighten. */
+@media (min-width: 640px) and (max-width: 750px) and (min-height: 350px) and (max-height: 380px) {
+  .level-layer .market-panel :is(.hint-area, .feedback) {
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+}
+
+/* 360-375 x 590-650, a low upright phone: the English names of the four buttons
+   that set a clock take two rows, and a hint under them scrolled. The face gives
+   up that much. */
+@media (min-width: 360px) and (max-width: 375px) and (min-height: 590px) and (max-height: 650px) {
+  .level-layer .market-panel:lang(en) .kit-clock-setter__face {
+    width: min(138px, 100%);
+  }
+}

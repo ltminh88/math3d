@@ -21,6 +21,7 @@ import './numberfort-level.css';
 import './numberfort-small-upright.css';
 import '../shared/level-column-sums.css';
 import '../shared/level-column-sums-small.css';
+import './numberfort-small-windows.css';
 
 const TRACK_DRAW_CALLS = import.meta.env.MODE === 'test';
 

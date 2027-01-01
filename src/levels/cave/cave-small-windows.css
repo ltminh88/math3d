@@ -1,0 +1,102 @@
+/* Cave card in the small window ranges (level-cards-small-windows.spec.ts):
+   a near-square tablet window, a low sideways phone, a low upright phone and a
+   low computer window. Each range is fenced by width and height together, so
+   no other frame changes. Buttons stay at least 44 px, letters at least
+   13 px, and the hint's room is reserved so the buttons stand still while
+   it opens. */
+
+/* 700-800 x 730-830, near square: the hint opened under its button and the
+   whole card, answers included, climbed by the hint's height. Its room
+   stands empty at the sheet's foot from the start. */
+@media (min-width: 700px) and (max-width: 800px) and (min-height: 730px) and (max-height: 830px) {
+  .level-layer .cave-hint {
+    min-height: 44px;
+    margin-top: 4px;
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .level-layer .cave-panel:has(> .cave-hint[hidden]) {
+    padding-bottom: 60px;
+  }
+  @media (max-width: 700px) {
+    .level-layer .cave-panel:has(> .cave-hint[hidden]) {
+      padding-bottom: 50px;
+    }
+    .level-layer .cave-panel.cave-panel .cave-hint-button:disabled {
+      display: flex;
+      visibility: hidden;
+    }
+  }
+}
+
+/* 640-750 x 350-380, a phone sideways: four sentences to judge, with the
+   line telling the child to read them standing over three lines of its own,
+   scrolled once a hint opened; on the narrower frames the answers also
+   moved as the hint took the title's row. The reading line goes, the
+   options tighten, and the hint's row keeps its height. */
+@media (min-width: 640px) and (max-width: 750px) and (min-height: 350px) and (max-height: 380px) {
+  .level-layer .cave-panel[data-format="choose-all"] .kit-step-card__story {
+    display: none;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .kit-multi__option {
+    padding-block: 4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .level-layer .cave-panel :is(.hint-area, .feedback) {
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  @media (max-width: 700px) {
+    .level-layer .cave-panel[data-format="choose-all"] {
+      grid-template-rows: 46px minmax(0, auto) minmax(0, auto) minmax(0, 1fr) auto;
+    }
+    .level-layer
+      .cave-panel.cave-panel[data-format="choose-all"]:not(.answered):has(
+        > .hint-area:not([hidden])
+      ) {
+      grid-template-areas: "hint hint hintbtn" "feedback feedback feedback" "steps steps steps" ". . ." "next next next";
+      & :is(.cave-format, .kit-step-card__story) {
+        display: none;
+      }
+      & .feedback {
+        grid-area: feedback;
+      }
+      & .hint-area {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+/* 1000-1040 x 560-600, a low computer window: four sentences to judge
+   scrolled once a hint opened, the Done button below the sheet's foot. The
+   reading line goes and the options and hint tighten. */
+@media (min-width: 1000px) and (max-width: 1040px) and (min-height: 560px) and (max-height: 600px) {
+  .level-layer .cave-panel[data-format="choose-all"] .kit-step-card__story {
+    display: none;
+  }
+  .level-layer .cave-panel[data-format="choose-all"] .kit-multi__option {
+    padding-block: 4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .level-layer .cave-panel :is(.hint-area, .feedback) {
+    padding-block: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+}
+
+/* 360-375 x 590-650, a low upright phone: four English sentences to choose from
+   ran to four lines each and scrolled. They take the size they have on lower
+   phones (math-panel-phone-upright-low.css); the Vietnamese ones are shorter. */
+@media (min-width: 360px) and (max-width: 375px) and (min-height: 590px) and (max-height: 650px) {
+  .level-layer .cave-panel:lang(en) .kit-multi:not(.kit-multi--short) .kit-multi__option {
+    padding: 2px 8px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}

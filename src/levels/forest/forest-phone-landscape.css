@@ -7,10 +7,11 @@
   .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]) {
     top: auto;
     max-height: calc(100% - max(12px, env(safe-area-inset-bottom)) - 6px);
-    /* The sum stands beside the buttons. The hint and the remark take the whole width under both:
-       beside the buttons they needed three lines each, and nothing of the clearing was left. */
+    /* The sum stands beside the buttons. The hint and the remark take the whole width above both:
+       beside the buttons they needed three lines each, and nothing of the clearing was left; under
+       them they pushed the keys up, away from the finger. */
     grid-template-rows: repeat(4, auto);
-    grid-template-areas: "prompt pad" "question actions" "hint hint" "feedback feedback";
+    grid-template-areas: "hint hint" "feedback feedback" "prompt pad" "question actions";
 
     /* One row of buttons: the longest label takes two lines instead of pushing the hint down. */
     & .forest-actions {
@@ -34,15 +35,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto;
     grid-template-areas: "prompt feedback" "question next";
-  }
-}
-
-/* A small tablet has the height to keep a place for the hint before it opens, so the keys stay under
-   the child's finger. On a phone that line would come off the clearing. */
-@media (min-height: 521px) and (max-height: 559px) and (min-width: 701px) and (max-width: 1100px),
-  (max-height: 520px) and (min-width: 1001px) and (max-width: 1100px) {
-  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]):not(.answered) {
-    grid-template-rows: auto auto minmax(35px, auto) auto;
   }
 }
 
@@ -70,6 +62,20 @@
     padding-inline: 8px;
     & .forest-equation {
       font-size: 24px;
+    }
+  }
+}
+
+/* The very smallest phone: beside the keys the words had a column of 54 px, eleven lines of it, and
+   the remark opened below the edge of the panel. The words and the sum stand over the keys. */
+@media (max-height: 520px) and (max-width: 600px) {
+  .level-layer .forest-panel:is([data-kind="share"], [data-kind="pack"]):not(.answered) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas: "hint hint" "feedback feedback" "prompt question" "pad pad" "actions actions";
+    /* Six keys a row, fewer where a finger would no longer fit one. */
+    & > .kit-pad {
+      grid-template-columns: repeat(auto-fit, minmax(max(44px, (100% - 30px) / 6), 1fr));
     }
   }
 }

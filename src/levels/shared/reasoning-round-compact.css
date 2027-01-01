@@ -25,6 +25,16 @@
     width: auto;
     max-height: 72%;
     padding: 12px 14px;
+    /* It grows upwards: under the answers the remark pushed them away from the finger. */
+    & > .feedback {
+      margin-block: 0 8px;
+    }
+    & > .reasoning-round__body {
+      order: 1;
+    }
+    & > .reasoning-round__next {
+      order: 2;
+    }
   }
 }
 
@@ -81,7 +91,7 @@
     flex: 1 1 auto;
   }
   .level-layer .reasoning-round .feedback {
-    margin-top: 6px;
+    margin-bottom: 6px;
     line-height: 1.35;
   }
 }
