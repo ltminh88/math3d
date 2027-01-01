@@ -8,6 +8,7 @@ import { viet3SkillId } from './viet3-stages';
 export type Viet3Kind =
   | 'word-kind'
   | 'word-in-sentence'
+  | 'sort-words'
   | 'odd-word'
   | 'two-in-sentence'
   | 'sentence-kind'

@@ -97,11 +97,17 @@ describe('the time to read a question of grade 3', () => {
     const words = two.steps[0];
     if (words?.kind !== 'multi') throw new Error('no words');
     const count = (line: unknown) => String(line).split(' ').length;
-    const onButtons = words.options
-      .map(({ label }) => count(label.params?.sentence))
-      .reduce((a, b) => a + b, 0);
     const command = { twoThings: 6, twoActions: 6, twoQualities: 6 }[two.story.key] as number;
-    expect(readingMs(two)).toBe((command + count(two.story.params?.sentence) + onButtons) * MS);
+    // The whole sentence once, the words that cannot be tapped included, and no buttons beside it.
+    expect(readingMs(two)).toBe((command + count((two as { numbers?: string }).numbers)) * MS);
+  });
+
+  it('has the cards to sort and the names of their groups', () => {
+    const item = ofKind(2, 'sort-words');
+    const step = item.steps[0];
+    if (step?.kind !== 'match') throw new Error('no cards to sort');
+    // "Xếp mỗi từ vào đúng nhóm nhé!", two syllables a card, and the three group names of two each.
+    expect(readingMs(item)).toBe((7 + step.left.length * 2 + 6) * MS);
   });
 
   it('counts what the page prints, in the language it prints it in', () => {

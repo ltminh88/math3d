@@ -50,6 +50,8 @@ describe('a word tapped in its sentence', () => {
     const unit = words()[2]?.parentElement;
     expect(unit?.classList.contains('kit-in-text__unit')).toBe(true);
     expect(unit?.textContent).toBe('bàn.');
+    // The mark stands in a span of its own, so the sheet can pull it against the word's box.
+    expect(unit?.querySelector('.kit-in-text__mark')?.textContent).toBe('.');
   });
 
   it('chooses on one tap and says which word is chosen', () => {

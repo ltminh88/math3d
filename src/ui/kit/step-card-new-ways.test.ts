@@ -85,9 +85,14 @@ describe('the new ways inside a step card', () => {
     expect(byAttr('data-choice', 'table').classList.contains('wrong')).toBe(true);
     byAttr('data-choice', 'cat').click();
     expect(answers.at(-1)?.correct).toBe(true);
-    expect(root.querySelector('.kit-step__answer')?.textContent).toContain(
-      'Con mèo ngủ cạnh bàn, con chó chạy.',
-    );
+    const done = root.querySelector('.kit-step__answer');
+    expect(done?.textContent).toContain('Con mèo ngủ cạnh bàn, con chó chạy.');
+    // The whole sentence stands, the right word picked out; a screen reader hears that word alone.
+    expect(done?.querySelectorAll('.kit-step__answer-word').map((one) => one.textContent)).toEqual([
+      'mèo',
+    ]);
+    expect(done?.getAttribute('aria-label')).toContain('mèo');
+    expect(done?.getAttribute('aria-label')).not.toContain('bàn');
   });
 
   it('several words in the sentence answer together at Xong', () => {
@@ -96,9 +101,15 @@ describe('the new ways inside a step card', () => {
     byAttr('data-choice', 'dog').click();
     root.querySelector('.kit-multi__done')?.click();
     expect(answers).toEqual([{ stepIndex: 0, correct: true, answer: ['cat', 'dog'] }]);
-    expect(root.querySelector('.kit-step__answer')?.textContent).toContain(
-      'Con mèo, cái bàn và con chó.',
-    );
+    const done = root.querySelector('.kit-step__answer');
+    expect(done?.textContent).toContain('Con mèo, cái bàn và con chó.');
+    expect(done?.querySelectorAll('.kit-step__answer-word').map((one) => one.textContent)).toEqual([
+      'mèo',
+      'chó',
+    ]);
+    expect(done?.getAttribute('aria-label')).toContain('mèo');
+    expect(done?.getAttribute('aria-label')).toContain('chó');
+    expect(done?.getAttribute('aria-label')).not.toContain('bàn');
   });
 
   it('cards sorted into groups answer the step', () => {

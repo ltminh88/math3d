@@ -77,3 +77,21 @@ export const markedWords = (marked: string): MarkedWord[] =>
         ? { text: action, kind: 'action' }
         : { text: quality as string, kind: 'quality' },
   );
+
+/** The sentence in pieces for tapping in place: plain text as written, and the place of each
+ * marked word among the marked words where it stands. Joined with those words, it is the
+ * sentence exactly. */
+export function sentencePieces(marked: string): readonly (string | number)[] {
+  const pieces: (string | number)[] = [];
+  let at = 0;
+  let place = 0;
+  for (const match of marked.matchAll(MARKS)) {
+    const start = match.index as number;
+    if (start > at) pieces.push(marked.slice(at, start));
+    pieces.push(place);
+    place += 1;
+    at = start + match[0].length;
+  }
+  if (at < marked.length) pieces.push(marked.slice(at));
+  return pieces;
+}

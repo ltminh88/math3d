@@ -1,6 +1,6 @@
 // The plain cards of stages 2, 3 and 4: no card scrolls and no words are covered, across the
-// windows of the plan. The "tap two words of a kind" form of stage 2 is left out on purpose:
-// muse-88 is making it a new way to answer, and it still scrolls on an iPad.
+// windows of the plan, the words tapped in their sentence and the cards sorted into groups
+// of stage 2 included.
 import { type Page, test } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
@@ -35,7 +35,6 @@ function longestOfEachKind(stage: number): Viet3Item[] {
   for (const tier of [1, 2] as const)
     for (let seed = 1; seed <= 400; seed++) {
       const item = viet3ItemForStage(stage, mulberry32(seed * 31 + tier), tier);
-      if (item.kind === 'two-in-sentence') continue;
       const held = byKind.get(item.kind);
       if (!held || JSON.stringify(item).length > JSON.stringify(held).length)
         byKind.set(item.kind, item);

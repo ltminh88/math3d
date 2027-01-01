@@ -106,13 +106,21 @@ export function createInlineWordChoice(
   // Walk the pieces, keeping closing punctuation in the word's own unbreakable
   // unit and opening punctuation with the word it opens, so a line never
   // starts with a full stop or ends with an opening quote.
+  const mark = (text: string, openingMark = false): HTMLElement => {
+    const span = doc.createElement('span');
+    span.className = openingMark
+      ? 'kit-in-text__mark kit-in-text__mark--opening'
+      : 'kit-in-text__mark';
+    span.textContent = text;
+    return span;
+  };
   let unit: HTMLElement | null = null;
   let opening = '';
   for (const [index, piece] of pieces.entries()) {
     if (typeof piece === 'number') {
       unit = doc.createElement('span');
       unit.className = 'kit-in-text__unit';
-      if (opening) unit.appendChild(doc.createTextNode(opening));
+      if (opening) unit.appendChild(mark(opening, true));
       opening = '';
       unit.appendChild(wordButton(choices[piece] as Choice));
       sentence.appendChild(unit);
@@ -122,7 +130,7 @@ export function createInlineWordChoice(
     if (unit) {
       const closing = text.match(CLOSING)?.[0] ?? '';
       if (closing) {
-        unit.appendChild(doc.createTextNode(closing));
+        unit.appendChild(mark(closing));
         text = text.slice(closing.length);
       }
       unit = null;

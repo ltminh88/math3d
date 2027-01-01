@@ -12,14 +12,25 @@
   display: block;
 }
 
+/* Every word of the sentence one size: 20px, and 22px on a whole iPad. */
 .kit-step-card .kit-in-text__sentence {
   margin: 0;
+  font-size: 20px;
   line-height: 52px;
 }
 
 /* The word and the punctuation that belongs to it wrap together or not at all. */
 .kit-step-card .kit-in-text__unit {
   white-space: nowrap;
+}
+
+/* Punctuation pulled against the word's box, over the margin that keeps targets apart. */
+.kit-step-card .kit-in-text__mark {
+  margin-left: -4px;
+}
+.kit-step-card .kit-in-text__mark--opening {
+  margin-left: 0;
+  margin-right: -4px;
 }
 
 .kit-step-card .kit-in-text .kit-in-text__word,
@@ -64,6 +75,7 @@
    which still leaves every word a full target. */
 @media (min-width: 744px) and (min-height: 694px) {
   .kit-step-card .kit-in-text__sentence {
+    font-size: 22px;
     line-height: 64px;
   }
 

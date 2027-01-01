@@ -49,6 +49,19 @@ describe('the card of a question without a text', () => {
     });
   });
 
+  it('gives a sentence tapped in, and a board of cards, the whole width of stage 2', () => {
+    const marks = new Map<string, Set<string | undefined>>();
+    for (const tier of TIERS)
+      for (const seed of SEEDS) {
+        const item = viet3ItemForStage(2, mulberry32(seed), tier);
+        const mark = shown(item).dataset.answers;
+        marks.set(item.kind, (marks.get(item.kind) ?? new Set()).add(mark));
+      }
+    expect(marks.get('word-in-sentence')).toEqual(new Set(['sentences']));
+    expect(marks.get('two-in-sentence')).toEqual(new Set(['sentences']));
+    expect(marks.get('sort-words')).toEqual(new Set(['sentences']));
+  });
+
   it('lets short words stand side by side, and goes by the longest answer', () => {
     expect(choiceOf(['ngủ', 'nghỉ ngơi', 'ghế']).dataset.answers).toBe('words');
     expect(choiceOf(['ngủ', 'nghiêng về', 'ghế']).dataset.answers).toBe('phrases');

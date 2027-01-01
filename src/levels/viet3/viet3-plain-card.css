@@ -29,6 +29,24 @@
     font-size: var(--viet-join);
     line-height: 1.25;
   }
+  /* Every word of a sentence tapped in one size, the word in its box and the words around
+     it, and the settled sentence alike: 20px, and 22px on a whole iPad below. */
+  & .kit-in-text__sentence,
+  & .kit-in-text .kit-in-text__word,
+  & .kit-step--done .kit-step__answer:has(.kit-step__answer-word) {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 744px) and (min-height: 694px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    & .kit-in-text__sentence,
+    & .kit-in-text .kit-in-text__word,
+    & .kit-step--done .kit-step__answer:has(.kit-step__answer-word) {
+      font-size: 22px;
+    }
+  }
 }
 
 /* Upright phones: two cards to a row, and the places over them alike. */

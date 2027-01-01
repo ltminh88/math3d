@@ -13,6 +13,9 @@ const ANSWERS = '.kit-choices button, .kit-order__tile';
 const SIDE_BY_SIDE = 9;
 
 function answersAre(card: HTMLElement): AnswersAre {
+  // A sentence tapped in place, and a board of cards to sort, take the whole width under
+  // the command, as a sentence to read does.
+  if (card.querySelector('.kit-in-text, .kit-match--groups')) return 'sentences';
   const answers = [...card.querySelectorAll(ANSWERS)].map((one) => (one.textContent ?? '').trim());
   if (answers.some((text) => /[.?!]$/.test(text))) return 'sentences';
   return answers.some((text) => text.length > SIDE_BY_SIDE) ? 'phrases' : 'words';

@@ -1,9 +1,16 @@
-// The four ways stage 2 asks what a word stands for: one word by itself, the word of a kind in a
-// sentence, the word of another kind among four, and the two words of a kind in a sentence.
+// The ways stage 2 asks what a word stands for: one word by itself, the word of a kind tapped
+// where it stands in its sentence, cards sorted into the three groups, the word of another kind
+// among four, and the two words of a kind tapped in their sentence.
 import { NO_PROMPT } from '../grade1/grade1-item';
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { markedWords, ONE_OF_EACH, plainSentence, TWO_OF_A_KIND } from './sentences-stage2';
+import {
+  markedWords,
+  ONE_OF_EACH,
+  plainSentence,
+  sentencePieces,
+  TWO_OF_A_KIND,
+} from './sentences-stage2';
 import type { Viet3Question } from './viet3-item';
 import { type Theme, WORD_KINDS, WORDS_BY_THEME, type WordKind } from './words-stage2';
 
@@ -55,9 +62,54 @@ export function wordInSentence(rng: Rng): Viet3Question {
   return {
     kind: 'word-in-sentence',
     about: text,
-    story: { key: FIND[asked], params: { sentence: text } },
-    step: { kind: 'choice', prompt: NO_PROMPT, options: optionsOf(marked, asked) },
+    story: { key: FIND[asked] },
+    step: {
+      kind: 'choice',
+      prompt: NO_PROMPT,
+      options: optionsOf(marked, asked),
+      inText: sentencePieces(marked),
+    },
     hints: [hint(MEANS[asked]), hint(ASKS[asked])],
+  };
+}
+
+/** How many cards of each kind, in the order of WORD_KINDS: every group gets at least one, and
+ * none gets more than the two places standing ready for it. */
+const SORT_COUNTS: readonly (readonly number[])[] = [
+  [2, 1, 1],
+  [1, 2, 1],
+  [1, 1, 2],
+  [2, 2, 1],
+  [2, 1, 2],
+  [1, 2, 2],
+  [2, 2, 2],
+];
+
+export function sortWords(rng: Rng): Viet3Question {
+  const words = WORDS_BY_THEME[pick(rng, THEMES)];
+  const counts = pick(rng, SORT_COUNTS);
+  const dealt = WORD_KINDS.flatMap((kind, group) =>
+    shuffle(rng, words[kind])
+      .slice(0, counts[group])
+      .map((text) => ({ text, group })),
+  );
+  const cards = shuffle(rng, dealt);
+  return {
+    kind: 'sort-words',
+    about: cards
+      .map(({ text }) => text)
+      .sort()
+      .join(' | '),
+    story: { key: 'sortWords' },
+    step: {
+      kind: 'match',
+      prompt: NO_PROMPT,
+      left: cards.map(({ text }) => word(text)),
+      right: WORD_KINDS.map((kind) => ({ label: { key: LABELS[kind] } })),
+      pairs: cards.map(({ group }) => group),
+      groups: true,
+    },
+    hints: [hint('hintEachWord'), hint('hintThreeKinds')],
   };
 }
 
@@ -95,8 +147,13 @@ export function twoInSentence(rng: Rng): Viet3Question {
   return {
     kind: 'two-in-sentence',
     about: text,
-    story: { key: FIND_TWO[asked], params: { sentence: text } },
-    step: { kind: 'multi', prompt: NO_PROMPT, options: optionsOf(marked, asked) },
+    story: { key: FIND_TWO[asked] },
+    step: {
+      kind: 'multi',
+      prompt: NO_PROMPT,
+      options: optionsOf(marked, asked),
+      inText: sentencePieces(marked),
+    },
     hints: [hint(MEANS[asked]), hint('hintTheOther')],
   };
 }

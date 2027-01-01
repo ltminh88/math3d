@@ -58,3 +58,16 @@ export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => 
     .map((o) => renderPrompt(o.label))
     .join(', ');
 };
+
+/** The answer as a screen reader hears it: a word chosen in its sentence is heard alone,
+ * though the tick line shows the whole sentence with that word picked out. */
+export const spokenAnswerText = (
+  step: ReasoningStep,
+  renderPrompt: (p: PromptRef) => string,
+): string =>
+  (step.kind === 'choice' || step.kind === 'multi') && step.inText
+    ? step.options
+        .filter((o) => o.correct)
+        .map((o) => renderPrompt(o.label))
+        .join(', ')
+    : answerText(step, renderPrompt);
