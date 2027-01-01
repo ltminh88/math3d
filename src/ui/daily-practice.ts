@@ -25,6 +25,8 @@ import { VIET1_LEVEL, viet1Allowed } from '../learning/viet1-access';
 import { isLevelRunning } from '../levels/shared/level-gates';
 import type { DailyRunCommit, GameStore } from '../store/game-store-api';
 import { anyVietStageReady } from '../viet1/viet1-readiness';
+import { viet3Allowed } from '../viet3/viet3-access';
+import { anyViet3StageReady } from '../viet3/viet3-readiness';
 import { activeLearner } from './active-learner';
 import { finishScreenHtml } from './daily-finish-screen';
 import { td } from './daily-practice-strings';
@@ -89,6 +91,7 @@ export function openDailyPractice(): void {
   // A child without the big map's math opens it with English or with grade-1 maths.
   const grade1Maths = grade1MathsAllowed(learner) && anyGrade1StageReady();
   const viet1 = viet1Allowed(learner) && anyVietStageReady();
+  const viet3 = viet3Allowed(learner) && anyViet3StageReady();
   const openers = access.math ? [DAILY_UNLOCK_LEVEL] : ['island'];
   if (grade1Maths) openers.push(GRADE1_MATHS_LEVEL);
   if (viet1) openers.push(VIET1_LEVEL);
@@ -112,6 +115,7 @@ export function openDailyPractice(): void {
     access,
     grade1Maths,
     viet1,
+    viet3,
   });
   if (keys.length === 0) {
     openDialog(td('title'), `<p class="dialog-copy">${td(lockedLine(access))}</p>`, 'daily');

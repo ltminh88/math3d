@@ -16,6 +16,8 @@ export const DAILY_TRACE_MAX = 1;
 export const DAILY_GRADE1_MATHS_MAX = 7;
 /** Grade-1 Vietnamese: at most 5 items in one daily run; English fills what is left. */
 export const DAILY_VIET1_MAX = 5;
+/** Grade-3 Vietnamese: at most 4 items in one daily run; maths keeps at least eight. */
+export const DAILY_VIET3_MAX = 4;
 
 /** Deterministic seed for (today, profile): the same day replays the same set. */
 export function dailySeed(today: number, profileId: string): number {
@@ -47,6 +49,9 @@ export interface PlanDailyInput {
   /** The child plays grade-1 Vietnamese (viet1-access.ts). Without it no such key is drawn,
    * whatever `access` says: the other child's stats may have come with a save code. */
   viet1?: boolean;
+  /** The child plays grade-3 Vietnamese. Without it no such key is drawn, whatever
+   * `access` says: the other child's stats may have come with a save code. */
+  viet3?: boolean;
 }
 
 export interface LevelStarsView {

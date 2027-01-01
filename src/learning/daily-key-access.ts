@@ -3,6 +3,7 @@
 import { isEnglishSkillPlannable, kindsForSkill } from '../english/engine/item-planner';
 import type { EnglishSkillId } from '../english/english-types';
 import { LOOK_SKILL_IDS } from '../english/look-skill-ids';
+import { isReadingSkill } from '../viet3/reading-stages';
 import type { ContentAccess } from './content-access';
 import type { FactKey } from './fact-key';
 import { isSkillKey, parseKey } from './fact-key';
@@ -29,6 +30,9 @@ export const isGrade1MathsKey = (key: FactKey): boolean => key.startsWith('sk:g1
 /** True for a grade-1 Vietnamese skill, matched on the raw key like grade-1 maths. */
 export const isVietKey = (key: FactKey): boolean => key.startsWith('sk:viet1-');
 
+/** True for a grade-3 Vietnamese skill, matched on the raw key like grade-1 Vietnamese. */
+export const isViet3Key = (key: FactKey): boolean => key.startsWith('sk:viet3-');
+
 /** True when the key's book gate is open: CEC keys need the island, Look keys need Look. */
 export const bookGateOpen = (
   key: FactKey,
@@ -46,11 +50,14 @@ export const keyAllowed = (
   access: ContentAccess | undefined,
   grade1Maths: boolean,
   viet1 = false,
+  viet3 = false,
 ): boolean => {
   // A skill only a newer version knows has no question here: the run would break on it.
   if (key.startsWith('sk:') && !isSkillKey(key)) return false;
   if (isGrade1MathsKey(key)) return grade1Maths;
   if (isVietKey(key)) return viet1;
+  // A reading stage stands beside its text: it never stands in the daily set.
+  if (isViet3Key(key)) return viet3 && !isReadingSkill(key.slice(3));
   if (!access) return true;
   if (isLookKey(key)) return access.books.includes('look');
   if (isEnglishKey(key)) return access.books.includes('cec');
