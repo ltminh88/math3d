@@ -105,6 +105,18 @@ function measure(
             faults.push(
               `${at}"${button.textContent?.trim().slice(0, 24)}" is ${Math.round(rect.height)} px tall, under ${buttonFloor} px`,
             );
+          const range = document.createRange();
+          range.selectNodeContents(button);
+          for (const line of range.getClientRects())
+            if (
+              line.left < rect.left - 0.5 ||
+              line.right > rect.right + 0.5 ||
+              line.top < rect.top - 0.5 ||
+              line.bottom > rect.bottom + 0.5
+            )
+              faults.push(
+                `${at}"${button.textContent?.trim().slice(0, 24)}" has words outside its button`,
+              );
         }
         for (let i = 0; i < buttons.length; i++)
           for (let j = i + 1; j < buttons.length; j++) {

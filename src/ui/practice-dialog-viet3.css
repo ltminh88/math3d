@@ -58,6 +58,16 @@
     --v3-button: 56px;
   }
 }
+/* Upright phones: sentence cards two to a row, as on the stage card, so no card is
+   narrower than its words. */
+@media (max-width: 700px) and (max-aspect-ratio: 21 / 20) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet3)
+    [data-answers="sentences"]
+    :is(.kit-order__slots, .kit-order__bank) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 /* Phones held sideways: the 18 px floor, tighter lines, four phrases two to a row. */
 @media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
   #dialog-content#dialog-content:has(> .daily-steps--viet3) {
