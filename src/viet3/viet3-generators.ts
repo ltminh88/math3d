@@ -1,9 +1,23 @@
-// One question of a grade-3 Vietnamese stage.
-import type { Rng } from '../learning/seeded-rng';
+// One question of a grade-3 Vietnamese stage that asks about words and sentences. A reading stage
+// has none: its questions belong to a text (reading-run.ts).
+import { pick, type Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
-import type { PracticeItem } from '../practice/practice-scene';
+import { endMark, orderSentence, sentenceKind, whichSentence, wrongMark } from './sentence-forms';
+import { makeViet3Item, type Viet3Item, type Viet3Question } from './viet3-item';
 
-/** Pure and deterministic for a seeded `rng`; throws for a stage that is not written. */
-export function viet3ItemForStage(stage: number, _rng: Rng, _tier: SkillTier): PracticeItem {
-  throw new Error(`viet 3: stage ${stage} has no questions`);
+type Form = (rng: Rng) => Viet3Question;
+
+/** The ways a stage asks: first those of the first step, then those of the two after it. */
+const FORMS: Readonly<Record<number, readonly [first: readonly Form[], later: readonly Form[]]>> = {
+  3: [
+    [sentenceKind, endMark],
+    [orderSentence, whichSentence, wrongMark],
+  ],
+};
+
+/** Pure and deterministic for a seeded `rng`; throws for a stage without such questions. */
+export function viet3ItemForStage(stage: number, rng: Rng, tier: SkillTier): Viet3Item {
+  const forms = FORMS[stage]?.[tier === 1 ? 0 : 1];
+  if (!forms) throw new Error(`viet 3: stage ${stage} has no questions of its own`);
+  return makeViet3Item(stage, tier, pick(rng, forms)(rng));
 }

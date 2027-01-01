@@ -6,6 +6,7 @@ import { VIET3_STAGES, viet3StageGuide, viet3StageName } from '../../viet3/viet3
 import { startGrade1Stage } from '../math1/grade1-stage-scene';
 import { planStageRun } from '../math1/math1-run-plan';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
+import { PLAIN_CARD } from './plain-card';
 import { readingStage } from './reading-stage';
 import { installViet3TestHook } from './viet3-test-hook';
 
@@ -17,9 +18,8 @@ function start(ctx: LevelContext): LevelSession {
     title: viet3StageName(ctx.stage),
     guide: viet3StageGuide(ctx.stage),
     ...(texts
-      ? readingStage(ctx, texts)
-      : { rounds: planStageRun(ctx.learning, ctx.definition.rounds, skills) }),
-    panelClass: 'viet3-panel',
+      ? { panelClass: 'viet3-panel', ...readingStage(ctx, texts) }
+      : { ...PLAIN_CARD, rounds: planStageRun(ctx.learning, ctx.definition.rounds, skills) }),
     installHook: import.meta.env.MODE === 'test' ? installViet3TestHook : undefined,
   });
 }

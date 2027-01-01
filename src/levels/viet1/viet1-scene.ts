@@ -6,19 +6,8 @@ import { planStageRun } from '../math1/math1-run-plan';
 import { installStageTestHook } from '../math1/math1-test-hook';
 import type { LevelContext, LevelModule, LevelSession } from '../shared/level-types';
 import { vietQuestionAloud, vietStepAloud } from './viet1-aloud';
+import { VIET_CARD } from './viet1-card';
 import { VIET1_STAGES, vietStageGuide, vietStageName } from './viet1-stages';
-import { showWordsToRead } from './viet1-word-line';
-import './viet1-panel.css';
-import './viet1-panel-phones.css';
-import './viet1-order-phones.css';
-import './viet1-match.css';
-import './viet1-sentence.css';
-import './viet1-text.css';
-import './viet1-passage.css';
-import './viet1-passage-frames.css';
-import './viet1-passage-smallest.css';
-import './viet1-passage-events.css';
-import './viet1-passage-low-windows.css';
 
 function start(ctx: LevelContext): LevelSession {
   const skills = VIET1_STAGES.find((row) => row.stage === ctx.stage)?.skills ?? [];
@@ -27,7 +16,7 @@ function start(ctx: LevelContext): LevelSession {
     title: vietStageName(ctx.stage),
     guide: vietStageGuide(ctx.stage),
     rounds: planStageRun(ctx.learning, ctx.definition.rounds, skills),
-    panelClass: 'viet1-panel',
+    ...VIET_CARD,
     aloud: vietQuestionAloud,
     stepAloud: vietStepAloud,
     installHook:
@@ -39,10 +28,6 @@ function start(ctx: LevelContext): LevelSession {
               skills: VIET1_STAGES.flatMap((row) => row.skills),
             })
         : undefined,
-    onRoundShown(card, plan) {
-      card.toggleAttribute('data-words', true);
-      showWordsToRead(card, (plan.item as { kind?: string }).kind);
-    },
   });
 }
 

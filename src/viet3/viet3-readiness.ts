@@ -3,7 +3,7 @@
 // like grade-1 Vietnamese.
 
 /** Stages written so far. */
-export const VIET3_WRITTEN_STAGES: readonly number[] = [1];
+export const VIET3_WRITTEN_STAGES: readonly number[] = [1, 3];
 
 /** Stages a child may play. */
 export const VIET3_READY_STAGES: readonly number[] = [];

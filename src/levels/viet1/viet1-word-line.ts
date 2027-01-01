@@ -1,16 +1,18 @@
-/** The word to read, what stands after the colon of a question, gets a line of its own and is
-    never broken across lines. Only once the loudspeaker is in place: that wraps the words. */
+/** What is there to read, after the line break of a question or else after its colon, gets a line of
+    its own; a single word is never broken across lines. Only once the loudspeaker is in place: that
+    wraps the words. */
 function putWordOnItsOwnLine(card: Element): void {
   const story = card.querySelector('.kit-step-card__story');
   const words = story?.querySelector('.kit-question-line > span') ?? story;
   const text = words?.textContent ?? '';
-  const colon = text.lastIndexOf(':');
-  const read = text.slice(colon + 1).trim();
-  if (!words || colon < 0 || !read) return;
+  const lineBreak = text.indexOf('\n');
+  const command = text.slice(0, lineBreak < 0 ? text.lastIndexOf(':') + 1 : lineBreak);
+  const read = text.slice(command.length).trim();
+  if (!words || !command || !read) return;
   const word = document.createElement('span');
   word.className = 'viet1-word-line';
   word.textContent = read;
-  words.textContent = `${text.slice(0, colon + 1)} `;
+  words.textContent = `${command} `;
   words.append(word);
 }
 
