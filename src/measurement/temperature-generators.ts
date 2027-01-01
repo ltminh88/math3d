@@ -15,15 +15,20 @@ import { PLACE_TEMP, PLACES } from './measurement-ranges';
 const multipleOf5In = (rng: Rng, lo: number, hi: number) =>
   5 * randInt(rng, Math.ceil(lo / 5), Math.floor(hi / 5));
 
-/** One value per place, each inside its own range, all distinct (R254). The
- * +1 nudge is deterministic and always terminates: every range holds ≥ 15
- * values and at most 2 are taken. */
+/** The degrees of a place on a day that is as warm for it (0 to 1 up its own range) as for every
+ * other place of the table, give or take 2: Sa Pa at 5 °C never stands beside Lào Cai at 38 °C. */
+const onOneDay = (rng: Rng, warmth: number, lo: number, hi: number): number =>
+  Math.min(hi, Math.max(lo, Math.round(lo + warmth * (hi - lo)) + randInt(rng, -2, 2)));
+
+/** One value per place on one and the same day, each inside its own range, all distinct. Two equal
+ * values move apart by a degree, up on a cold day and down on a warm one: never out of the range. */
 const distinctPerPlace = (rng: Rng, places: readonly string[]): number[] => {
+  const warmth = rng();
   const values: number[] = [];
   for (const place of places) {
     const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
-    let v = randInt(rng, lo, hi);
-    while (values.includes(v)) v = v >= hi ? lo : v + 1;
+    let v = onOneDay(rng, warmth, lo, hi);
+    while (values.includes(v)) v += warmth < 0.5 ? 1 : -1;
     values.push(v);
   }
   return values;
@@ -147,12 +152,13 @@ export const measTemperatureCompare: GeoGenerator = (rng, tier) => {
   // range, high enough that the evening stays in range too.
   const [x, y] = twoNouns(rng, PLACES);
   const dropPair = (): [number, number, number, number] => {
+    const warmth = rng();
     const dx = randInt(rng, 3, 12);
     const dy = randInt(rng, 3, 12);
     const [xLo, xHi] = PLACE_TEMP[x] ?? [5, 40];
     const [yLo, yHi] = PLACE_TEMP[y] ?? [5, 40];
-    const a = randInt(rng, xLo + dx, xHi);
-    const c = randInt(rng, yLo + dy, yHi);
+    const a = onOneDay(rng, warmth, xLo + dx, xHi);
+    const c = onOneDay(rng, warmth, yLo + dy, yHi);
     return [a, a - dx, c, c - dy];
   };
   let [a, b, c, d] = dropPair();
