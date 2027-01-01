@@ -1,5 +1,62 @@
 # Project changelog
 
+## 2027-01-02 — A wrong answer in grade-3 maths is told which slip it is
+
+- A wrong button of a maths question now says what went wrong, such as "with both kinds of signs,
+  multiply and divide first", where it used to say "not quite". 173 remarks in both languages cover
+  70 % of the wrong buttons (34 % before). A number that is merely close to the right one keeps the
+  general sentence on purpose. No remark gives the answer away.
+- In grade-1 Vietnamese the hint offers itself only once a beginner can have read the question: 1.5
+  seconds for each syllable, then ten quiet seconds. The hint button works at any moment.
+- The places in one table of temperatures fit one and the same day, and no two are closer than 2 °C.
+
+## 2027-01-01 — Cards and English answers stand still under the finger
+
+- Ordering boards in maths, Vietnamese and English: a card that goes up leaves its room empty, so the
+  other cards stay where they are, and a card that comes back finds its old place. In a low window
+  the empty rooms give way first, so nothing scrolls or overlaps because of them.
+- English questions in a level keep their answers in place when a remark or the next part opens.
+- On boards with a button of their own to check, what has just appeared under the finger rests for
+  0.4 seconds, so a double tap no longer checks the board.
+
+## 2027-01-01 — The answers in the question box stand still
+
+- The box of a practice question, of the tables and of the bridge quiz stood in the middle of the
+  window, so the remark after a wrong tap lifted every answer by half its own height: 6–46 px in a
+  practice question, 45–112 px in one of the tables. It now keeps its upper edge from the first
+  touch on and grows downwards.
+- The place is worked out by the style sheet alone (`question-box-place.css`) from the window, the
+  height of the box and what has opened in it. The sheets set the free margin (`--edge`); one rule
+  limits the height of every dialog, with the same heights as before.
+
+## 2027-01-01 — The answers stand still when the remark appears
+
+- In the ten levels of grade 3 a wrong answer opened its remark under the buttons, and in upright,
+  near-square and low windows all of them jumped up by a line or more just as the next tap came
+  down. The remark now opens above the answers, or below them where the panel hangs from the top.
+  The same holds for the extra question at the end of a run.
+- The tallest questions no longer scroll in the narrow upright windows of an iPad beside another app.
+- Sixteen English sentences of the maths questions are plainer: "How many boxes can be filled?",
+  "What is the 5th number?".
+
+## 2026-12-31 — Grade-3 question cards fit small windows
+
+- The cards of the six skill levels no longer scroll or hide words in near-square tablet windows, on
+  low phones held upright or sideways, and in low computer windows.
+- A new browser check walks the tightest questions of each level through every state; the full sweep
+  over every kind of question runs on demand.
+
+## 2026-12-31 — Maths hints and remarks hold for the answer just given
+
+- A few hints and remarks led a child on to a wrong answer or spoke of things that are not on the
+  card: "one more car" when there was one too many already, a carried 1 where nothing is carried, a
+  row to look for in a table of one row. They now fit the step and the answer in front of the child.
+
+## 2026-12-31 — The browser tests share their machines evenly again
+
+- The 20 test jobs on GitHub are cut anew by measured times after the many new tests of the week: a
+  full run is about 20 minutes shorter.
+
 ## 2026-12-31 — A practice test for grade-1 Vietnamese
 
 - The Vietnamese page has a button for a practice test of the first term, for every child of that
