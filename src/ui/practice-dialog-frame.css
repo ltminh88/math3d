@@ -14,7 +14,7 @@
       880px,
       calc(100vw - 2 * max(8px, env(safe-area-inset-left), env(safe-area-inset-right)))
     );
-    max-height: calc(100dvh - 12px);
+    --edge: 6px;
     padding: 10px 16px;
     border-radius: 20px;
   }

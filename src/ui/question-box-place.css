@@ -1,0 +1,31 @@
+/* Where the box of a question stands. The layout puts the shared dialog in the middle of the window,
+   so whatever opened in it (the remark after a wrong tap, a hint) lifted every answer by half its
+   own height, just as the next tap came down: 6-46 px in a practice question, 45-112 px in one of
+   the tables, whose hint opens at once. `--opened`, the height of all that has opened since the
+   child first touched the question (question-box-stays-put.ts), takes that back: the box stands
+   where it asked and grows downwards. A window that changes puts the box in its place at once. */
+dialog {
+  /* What stays free above and below the tallest box. Sheets that need more or less of the window
+     set this, not the height: the place of a question is worked out from it. */
+  --edge: 18px;
+}
+#dialog:has(> #dialog-content > :is(.daily-steps, .answers)) {
+  --opened: 0px;
+  /* What a wrong answer opens below the buttons, margins and all: a remark of two lines. */
+  --opens: 60px;
+  /* So far the box can go from the middle, up or down; percentages are of its own height. */
+  --room: max(0px, 50dvh - 50% - var(--edge));
+  /* Half of what has opened; higher where the window has no room below for that and what may still
+     open. */
+  --wanted: min(var(--opened) / 2, 50dvh - 50% - var(--edge) + var(--opened) - var(--opens));
+  translate: 0 clamp(-1 * var(--room), var(--wanted), var(--room));
+}
+/* With a question of the tables the stones to count as well, in more rows on a narrow screen. */
+#dialog:has(> #dialog-content > .answers) {
+  --opens: 190px;
+}
+@media (max-width: 599.98px) {
+  #dialog:has(> #dialog-content > .answers) {
+    --opens: 225px;
+  }
+}

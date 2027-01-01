@@ -106,7 +106,7 @@
 @media (min-width: 701px) and (min-height: 521px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-scene > .dialog-scene) {
     width: min(1080px, calc(100vw - 32px));
-    max-height: calc(100dvh - 24px);
+    --edge: 12px;
     padding: 14px 20px;
   }
   #dialog-content:has(.daily-scene > .dialog-scene) {

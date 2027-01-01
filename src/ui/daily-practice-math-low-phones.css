@@ -6,7 +6,7 @@
    below the question serve the English questions too. */
 @media (max-height: 359px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps) {
-    max-height: calc(100dvh - 8px);
+    --edge: 4px;
     padding: 4px 12px;
   }
   #dialog-content:has(> .daily-steps) > #dialog-title {
