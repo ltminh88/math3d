@@ -172,8 +172,28 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
         if (!step || !row) return;
         if (step.kind === 'choice') {
           const index = right ? step.index : step.index === 0 ? 1 : 0;
-          click(row.querySelectorAll('.kit-choices button')[index]);
-        } else {
+          click(row.querySelectorAll('.kit-choices button, .kit-in-text__word')[index]);
+        } else if (step.kind === 'multi') {
+          const words = row.querySelectorAll('.kit-in-text__word');
+          const wanted = [...step.ids];
+          const rightAt = step.all.flatMap((id, i) => {
+            const at = wanted.indexOf(id);
+            if (at < 0) return [];
+            wanted.splice(at, 1);
+            return [i];
+          });
+          const wrongAt = step.all.findIndex((_, i) => !rightAt.includes(i));
+          for (const i of right ? rightAt : [wrongAt]) click(words[i]);
+          click(row.querySelector('.kit-multi__done'));
+        } else if (step.kind === 'match') {
+          for (const [card, group] of step.pairs.entries()) {
+            const placed = row.querySelector(`.kit-sort__place [data-left="${card}"]`);
+            if (placed) click(placed);
+            click(row.querySelector(`[data-left="${card}"]`));
+            click(row.querySelector(`[data-right="${right ? group : (group + 1) % 3}"]`));
+          }
+          click(row.querySelector('.kit-match__done'));
+        } else if (step.kind === 'order') {
           for (const tile of row.querySelectorAll('.kit-order__slot .kit-order__tile')) click(tile);
           const order = right ? step.answer : [...step.answer].reverse();
           for (const tile of order) click(row.querySelector(`[data-tile="${tile}"]`));

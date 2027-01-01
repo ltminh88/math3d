@@ -31,7 +31,7 @@ export const wordKindWords = {
   },
   en: {
     wordKind: 'What kind of word is this?\n{word}',
-    kindThing: 'someone or something',
+    kindThing: 'a thing',
     kindAction: 'an action',
     kindQuality: 'a quality',
     hintAskTheWord: 'Which question does it answer: who or what, doing what, or what like?',

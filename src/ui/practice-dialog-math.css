@@ -204,3 +204,19 @@
     min-height: 56px;
   }
 }
+
+/* A sentence tapped in or a board of cards in a tall enough window: the hint
+   and the remark keep their room from the start, so the centred dialog does
+   not grow and carry the words away from the finger when they arrive. */
+@media (min-width: 560px) and (min-height: 600px) {
+  #dialog-content:has(.kit-sort, .kit-in-text) > .daily-hint-area {
+    display: block;
+    min-height: 44px;
+  }
+  #dialog-content:has(.kit-sort, .kit-in-text) > .daily-hint-area[hidden] {
+    visibility: hidden;
+  }
+  #dialog-content:has(.kit-sort, .kit-in-text) > .feedback {
+    min-height: 44px;
+  }
+}
