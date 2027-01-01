@@ -19,6 +19,11 @@
     gap: 6px 14px;
     font-size: 16px;
   }
+  /* A sentence tapped in and a board of cards span the dialog under the
+     command: in the right-hand column a group's cards were 35px wide. */
+  #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   /* The words stay in sight while the steps beside them scroll. */
   #dialog-content .kit-step-card__story {
     position: sticky;

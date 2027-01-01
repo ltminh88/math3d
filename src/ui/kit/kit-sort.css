@@ -188,7 +188,7 @@
   .kit-sort .kit-sort__group .kit-sort__name,
   .kit-sort .kit-sort__bank .kit-sort__card,
   .kit-sort__place,
-  .kit-sort .kit-match__done {
+  .kit-sort > button.kit-match__done {
     min-height: 56px;
   }
 

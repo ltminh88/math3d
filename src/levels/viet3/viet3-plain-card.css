@@ -195,5 +195,6 @@
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
     top: 16px;
     height: calc(100% - 32px);
+    max-height: none;
   }
 }
