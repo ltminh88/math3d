@@ -3,11 +3,14 @@
 // brings that child to the English home instead.
 import { contentAccessFor } from '../learning/content-access';
 import type { LearnerKind } from '../store/save-schema';
+import { viet3Allowed } from '../viet3/viet3-access';
 import { activeLearner } from './active-learner';
+import { whenStoreReady } from './boot-window-action-gate';
 import { th } from './english/english-home-strings';
 import { gameState } from './game-state';
 import { closeMap } from './map-overlay';
 import { showToast } from './toast-and-persist';
+import { syncViet3Door } from './viet3-door';
 
 export const mathAllowed = (): boolean => contentAccessFor(activeLearner()).math;
 
@@ -52,6 +55,7 @@ export function landOnEnglishHome(): void {
  * replaced it. `before` is the child the tab held until then.
  */
 export async function landAfterPick(before: LearnerKind): Promise<void> {
+  syncViet3Door(() => whenStoreReady('play-viet3', openViet3Home), viet3Allowed(activeLearner()));
   if (!mathAllowed()) {
     landOnEnglishHome();
     return;

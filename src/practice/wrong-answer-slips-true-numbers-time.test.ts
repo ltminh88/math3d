@@ -72,7 +72,10 @@ const NUMBERS: Readonly<Record<string, Truth>> = {
   slipTimesFirstSide: (c) =>
     [c.told.left, c.told.right].some((side) => mixed(String(side)) && !String(side).includes('(')),
   slipTimesFirst: (c) => mixed(String(c.told.text)) && !String(c.told.text).includes('('),
-  slipReadEachDigit: (c) => chosenNumber(c) !== number(c) && !swapped(chosenNumber(c), number(c)),
+  slipReadEachDigit: (c) =>
+    chosenNumber(c) !== number(c) &&
+    !swapped(chosenNumber(c), number(c)) &&
+    !withoutAZero(number(c)).includes(chosenNumber(c)),
   slipDigitsSwapped: (c) => swapped(chosenNumber(c), number(c)),
   slipZeroLeftOut: (c) => withoutAZero(number(c)).includes(chosenNumber(c)),
   slipExpandAddUp: (c) => evalExpr(calculation(c.wrong)) !== n(c, 'n'),

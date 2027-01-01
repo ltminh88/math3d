@@ -11,7 +11,7 @@ let english: FakeElement;
 vi.mock('./icons', () => ({ byId: () => english, icon: () => '<svg></svg>' }));
 stubPage();
 afterAll(() => vi.unstubAllGlobals());
-const { addViet3Door, doorWords } = await import('./viet3-door');
+const { doorWords, syncViet3Door } = await import('./viet3-door');
 
 beforeEach(() => {
   welcome = element('welcome', 'section');
@@ -38,14 +38,14 @@ describe('what a door says', () => {
 describe('the door to grade-3 Vietnamese', () => {
   it('is not there at all while no stage is open', () => {
     stage.ready = false;
-    addViet3Door(vi.fn());
+    syncViet3Door(vi.fn(), true);
     expect(order()).toEqual(['play', 'primary play-button', 'learn']);
   });
 
   it('stands in one row with the door to English, which stays the same button', () => {
     stage.ready = true;
     const open = vi.fn();
-    addViet3Door(open);
+    syncViet3Door(open, true);
     expect(order()).toEqual(['play', 'start-doors', 'learn']);
     const [first, second, ...others] = welcome.children[1]?.children ?? [];
     expect(first).toBe(english);
@@ -54,5 +54,14 @@ describe('the door to grade-3 Vietnamese', () => {
     expect((second as unknown as HTMLElement).innerHTML).toContain('lớp 3</span>');
     second?.click();
     expect(open).toHaveBeenCalledOnce();
+  });
+
+  it('is taken away again for the younger child, the English door back in its place', () => {
+    stage.ready = true;
+    syncViet3Door(vi.fn(), true);
+    expect(order()).toEqual(['play', 'start-doors', 'learn']);
+    syncViet3Door(vi.fn(), false);
+    expect(order()).toEqual(['play', 'primary play-button', 'learn']);
+    expect(welcome.children[1]).toBe(english);
   });
 });

@@ -1,6 +1,7 @@
 // The plain cards of stages 2, 3 and 4: no card scrolls and no words are covered, across the
-// windows of the plan, the words tapped in their sentence and the cards sorted into groups
-// of stage 2 included.
+// windows of the plan, at four moments of each card: asking, every hint open, a wrong answer
+// with the hints open, and solved. The words tapped in their sentence and the cards sorted
+// into groups of stage 2 are included.
 import { type Page, test } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
@@ -24,6 +25,7 @@ const WINDOWS = [
   [704, 786],
   [844, 390],
   [740, 360],
+  [640, 360],
   [412, 839],
   [375, 667],
   [360, 640],
@@ -44,64 +46,145 @@ function longestOfEachKind(stage: number): Viet3Item[] {
 
 async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string[]> {
   return page.evaluate(async (items) => {
-    const world = window as unknown as { __viet3: { show(item: unknown): void } };
+    const world = window as unknown as {
+      __viet3: {
+        show(item: unknown): void;
+        state(): {
+          steps: (
+            | { kind: 'choice'; index: number; count: number }
+            | { kind: 'order'; answer: number[] }
+          )[];
+          hintRung: number;
+        };
+      };
+    };
     const frame = () =>
       new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done, 0)));
     const faults: string[] = [];
+    const click = (one: Element | null | undefined) => (one as HTMLElement | null)?.click();
     for (const item of items) {
       world.__viet3.show(item);
       await frame();
       const panel = document.querySelector('.viet1-panel') as HTMLElement;
       const card = panel.querySelector('.numberfort-card') as HTMLElement;
-      for (const [name, one] of [
-        ['panel', panel],
-        ['card', card],
-      ] as const) {
-        if (one.scrollHeight - one.clientHeight > 1)
-          faults.push(
-            `${item.kind}: the ${name} scrolls ${one.scrollHeight - one.clientHeight} px`,
-          );
-        if (one.scrollWidth - one.clientWidth > 1)
-          faults.push(`${item.kind}: the ${name} scrolls sideways`);
-      }
-      const parts = [
-        ...panel.querySelectorAll<HTMLElement>('button, .kit-step-card__story'),
-      ].filter((one) => one.getClientRects().length > 0 && one.textContent?.trim());
-      for (const one of parts) {
-        const r = one.getBoundingClientRect();
-        if (
-          r.left < -0.5 ||
-          r.top < -0.5 ||
-          r.right > innerWidth + 0.5 ||
-          r.bottom > innerHeight + 0.5
-        )
-          faults.push(
-            `${item.kind}: "${one.textContent?.trim().slice(0, 24)}" is out of the window`,
-          );
-        const range = document.createRange();
-        range.selectNodeContents(one);
-        const ink = range.getBoundingClientRect();
-        if (
-          ink.left < r.left - 1 ||
-          ink.right > r.right + 1 ||
-          ink.top < r.top - 3 ||
-          ink.bottom > r.bottom + 3
-        )
-          faults.push(
-            `${item.kind}: "${one.textContent?.trim().slice(0, 24)}" is wider than its box`,
-          );
-      }
-      const boxes = parts.map((one) => one.getBoundingClientRect());
-      boxes.forEach((a, i) => {
-        boxes.slice(i + 1).forEach((b, j) => {
-          const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-          const high = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (wide > 1 && high > 1)
-            faults.push(
-              `${item.kind}: "${parts[i]?.textContent?.trim().slice(0, 24)}" lies on "${parts[i + j + 1]?.textContent?.trim().slice(0, 24)}"`,
-            );
+      const measure = (moment: string) => {
+        const at = `${item.kind} ${moment}`;
+        for (const [name, one] of [
+          ['panel', panel],
+          ['card', card],
+        ] as const) {
+          if (one.scrollHeight - one.clientHeight > 1)
+            faults.push(`${at}: the ${name} scrolls ${one.scrollHeight - one.clientHeight} px`);
+          if (one.scrollWidth - one.clientWidth > 1)
+            faults.push(`${at}: the ${name} scrolls sideways`);
+        }
+        const parts = [
+          ...panel.querySelectorAll<HTMLElement>(
+            'button, .kit-step-card__story, .hint-area, .feedback',
+          ),
+        ].filter((one) => one.getClientRects().length > 0 && one.textContent?.trim());
+        for (const one of parts) {
+          const r = one.getBoundingClientRect();
+          if (
+            r.left < -0.5 ||
+            r.top < -0.5 ||
+            r.right > innerWidth + 0.5 ||
+            r.bottom > innerHeight + 0.5
+          )
+            faults.push(`${at}: "${one.textContent?.trim().slice(0, 24)}" is out of the window`);
+          const range = document.createRange();
+          range.selectNodeContents(one);
+          const ink = range.getBoundingClientRect();
+          if (
+            ink.left < r.left - 1 ||
+            ink.right > r.right + 1 ||
+            ink.top < r.top - 3 ||
+            ink.bottom > r.bottom + 3
+          )
+            faults.push(`${at}: "${one.textContent?.trim().slice(0, 24)}" is wider than its box`);
+        }
+        const boxes = parts.map((one) => one.getBoundingClientRect());
+        boxes.forEach((a, i) => {
+          boxes.slice(i + 1).forEach((b, j) => {
+            const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            const high = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            if (wide > 1 && high > 1)
+              faults.push(
+                `${at}: "${parts[i]?.textContent?.trim().slice(0, 24)}" lies on "${parts[i + j + 1]?.textContent?.trim().slice(0, 24)}"`,
+              );
+          });
         });
-      });
+      };
+      // Sideways and low, three phrase answers keep one left edge, a line each; four stand two
+      // to a row.
+      const phraseLayout = () => {
+        if (
+          !(
+            (innerWidth === 740 && innerHeight === 360) ||
+            (innerWidth === 844 && innerHeight === 390)
+          )
+        )
+          return;
+        if (panel.querySelector('[data-answers]')?.getAttribute('data-answers') !== 'phrases')
+          return;
+        const buttons = [...card.querySelectorAll<HTMLElement>('.kit-choices button')];
+        const boxes = buttons.map((one) => one.getBoundingClientRect());
+        if (buttons.length === 3) {
+          const left = boxes[0]?.left ?? 0;
+          if (boxes.some((box) => Math.abs(box.left - left) > 1))
+            faults.push(`${item.kind}: three phrase answers do not share a left edge`);
+          for (const one of buttons) {
+            const range = document.createRange();
+            range.selectNodeContents(one);
+            const tops = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)));
+            if (tops.size > 1)
+              faults.push(
+                `${item.kind}: "${one.textContent?.trim().slice(0, 24)}" breaks in two lines`,
+              );
+          }
+        }
+        if (buttons.length === 4) {
+          const rows = new Map<number, number>();
+          for (const box of boxes) {
+            const top = Math.round(box.top);
+            rows.set(top, (rows.get(top) ?? 0) + 1);
+          }
+          if (rows.size !== 2 || [...rows.values()].some((count) => count !== 2))
+            faults.push(`${item.kind}: four phrase answers do not stand two to a row`);
+        }
+      };
+      const answer = (right: boolean) => {
+        const step = world.__viet3.state().steps[0];
+        const row = panel.querySelector('.kit-step:last-child') as HTMLElement;
+        if (!step || !row) return;
+        if (step.kind === 'choice') {
+          const index = right ? step.index : step.index === 0 ? 1 : 0;
+          click(row.querySelectorAll('.kit-choices button')[index]);
+        } else {
+          for (const tile of row.querySelectorAll('.kit-order__slot .kit-order__tile')) click(tile);
+          const order = right ? step.answer : [...step.answer].reverse();
+          for (const tile of order) click(row.querySelector(`[data-tile="${tile}"]`));
+          click(row.querySelector('.kit-order__done'));
+        }
+      };
+      measure('asking');
+      phraseLayout();
+      for (let rung = 0; rung < 4; rung++) {
+        const hint = panel.querySelector<HTMLButtonElement>('.numberfort-hint-button');
+        if (!hint || hint.disabled || hint.hidden || hint.getClientRects().length === 0) break;
+        hint.click();
+        await frame();
+      }
+      measure('hints open');
+      answer(false);
+      await frame();
+      measure('wrong, hints open');
+      answer(true);
+      await frame();
+      const next = panel.querySelector<HTMLElement>('.numberfort-next');
+      if (!next || next.getClientRects().length === 0)
+        faults.push(`${item.kind} solved: no way on is shown`);
+      measure('solved');
     }
     return faults;
   }, items);

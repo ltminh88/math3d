@@ -157,44 +157,24 @@
   }
 }
 
-/* Sideways and low, four phrase answers in one column stood on the hint button: two to a row. */
+/* Sideways and low, four phrase answers in one column stood on the hint button: two to a row.
+   Three answers keep one column: side by side, the third stood alone and long ones broke in two. */
 @media (max-height: 520px) and (min-aspect-ratio: 21 / 20) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
     [data-answers="phrases"]
-    .kit-choices {
+    .kit-choices:has(> .kit-choices__pair) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
+  /* The word asked about ran past its column at 640x360, over the answers: a little smaller,
+     and its story tighter. */
+  .level-layer
+  .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    --viet-word: 28px;
 
-/* A low sideways phone: a sentence tapped in and a board of cards need the whole
-   width of the window, not the column beside the picture, or a group's cards
-   stand in a column too narrow for their words. The word to read steps down so
-   it stands inside the card. */
-@media (max-height: 520px) and (max-width: 700px) and (min-aspect-ratio: 21 / 20) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
-      .kit-sort,
-      .kit-in-text
-    ) {
-    left: 12px;
-    right: 12px;
-    width: auto;
-  }
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
-    .viet1-word-line {
-    font-size: 28px;
-  }
-}
-
-/* A window over 700 wide and under 760 high: the card takes the height there
-   is, or a board of cards and its hint row stand past the foot of the card. */
-@media (min-width: 701px) and (max-height: 760px) and (min-aspect-ratio: 43 / 50) {
-  .level-layer
-    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
-    top: 16px;
-    height: calc(100% - 32px);
-    max-height: none;
+    & .kit-step-card__story {
+      font-size: 17px;
+      line-height: 1.15;
+    }
   }
 }

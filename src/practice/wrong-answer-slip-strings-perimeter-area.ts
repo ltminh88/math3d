@@ -36,7 +36,7 @@ export const PERIMETER_AREA_SLIP_VI = {
   slipFlowersOneFace: 'Đó mới là số bông ở một mặt. Khối lập phương có mấy mặt nhỉ?',
   slipFlowersOneEdge: 'Đó mới là số bông ở một cạnh. Khối lập phương có mấy cạnh nhỉ?',
   slipFlowersOneVertex: 'Đó mới là số bông ở một đỉnh. Khối lập phương có mấy đỉnh nhỉ?',
-  slipBeforeCutting: 'Đó là cả tấm lúc chưa cắt. Bạn trừ đi phần hình vuông đã cắt nhé.',
+  slipBeforeCutting: 'Đó là cả tấm lúc chưa cắt. Bạn trừ phần đã cắt đi nhé.',
   slipRedAreaOnly: 'Đó là diện tích hình đỏ. Tính diện tích hình vàng trước, rồi mới tìm cạnh nhé.',
   slipLengthAndWidth: 'Đó là cả chiều dài cộng chiều rộng. Bạn bớt chiều dài đi nữa nhé.',
   slipGapForgotten: 'Đó là cả một vòng kín. Nhớ bớt chỗ chừa ra nhé.',
