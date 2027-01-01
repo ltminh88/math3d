@@ -18,18 +18,10 @@ import { activeLearner } from './active-learner';
 import { openDialog } from './dialog';
 import { tg } from './grade1-maths-progress-strings';
 import { byId, icon } from './icons';
+import { progressBlockRowHtml } from './progress-block-row';
 import { connectedStore } from './progress-sync';
 
 const isShown = (): boolean => grade1MathsAllowed(activeLearner()) && anyGrade1StageReady();
-
-/** One block: its name, the stages passed, and the last questions when they were recorded. */
-function rowHtml(row: Grade1MathsProgressRow, name: string, subject?: string): string {
-  const recent = row.recent
-    ? `<p class="g1-progress-row__line">${tg('recent', { tried: row.recent.tried, correct: row.recent.correct })}</p>`
-    : '';
-  const ofSubject = subject ? ` data-subject="${subject}"` : '';
-  return `<article class="g1-progress-row"${ofSubject} data-block="${row.block}"><h3 class="g1-progress-row__title">${name}</h3><p class="g1-progress-row__line">${tg('passed', { passed: row.passed, stages: row.stages })}</p>${recent}</article>`;
-}
 
 /** One subject of the dialog: its heading, a row per block met, or its empty line. */
 function sectionHtml(heading: string, rowsHtml: string, empty: string, hasRows: boolean): string {
@@ -51,17 +43,17 @@ export function grade1MathsProgressHtml(
 ): string {
   if (vietRows === null) {
     if (rows.length === 0) return `<p class="g1-progress-empty">${tg('empty')}</p>`;
-    return `<div class="g1-progress-rows">${rows.map((row) => rowHtml(row, grade1BlockName(row.block))).join('')}</div>`;
+    return `<div class="g1-progress-rows">${rows.map((row) => progressBlockRowHtml(row, grade1BlockName(row.block))).join('')}</div>`;
   }
   const maths = sectionHtml(
     tg('mathsSection'),
-    rows.map((row) => rowHtml(row, grade1BlockName(row.block), 'maths')).join(''),
+    rows.map((row) => progressBlockRowHtml(row, grade1BlockName(row.block), 'maths')).join(''),
     tg('empty'),
     rows.length > 0,
   );
   const viet = sectionHtml(
     tg('vietSection'),
-    vietRows.map((row) => rowHtml(row, vietBlockName(row.block), 'viet1')).join(''),
+    vietRows.map((row) => progressBlockRowHtml(row, vietBlockName(row.block), 'viet1')).join(''),
     tg('vietEmpty'),
     vietRows.length > 0,
   );

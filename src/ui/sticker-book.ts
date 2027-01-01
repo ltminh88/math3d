@@ -21,6 +21,7 @@ import { ts as progressTs } from './progress-view-strings';
 import './sticker-book.css';
 import { stickerName, stickerNameInSentence, ts } from './sticker-book-strings';
 import { stickerEmoji } from './sticker-emoji';
+import { viet3ProgressPartHtml } from './viet3-progress';
 
 const TOPIC_TITLE: Record<StickerTopic, Parameters<typeof ts>[0]> = {
   tables: 'topicTables',
@@ -72,7 +73,7 @@ export function openStickerBook(topic: StickerTopic | 'progress' = 'tables'): vo
     : topicProgress(stickers, shown as StickerTopic);
   const tabsHtml = `<div class="sticker-tabs" role="group" aria-label="${ts('title')}">${topics.map((t) => `<button type="button" data-topic="${t}" aria-pressed="${t === shown}">${ts(TOPIC_TITLE[t])}</button>`).join('')}<button type="button" data-progress aria-pressed="${isProgress}">${progressTs('tab')}</button></div>`;
   const bodyHtml = isProgress
-    ? `<div class="dialog-eyebrow">${ts('eyebrow')}</div>${tabsHtml}<div class="progress-view">${progressViewHtml(progressRows(factStats))}</div>`
+    ? `<div class="dialog-eyebrow">${ts('eyebrow')}</div>${tabsHtml}<div class="progress-view">${progressViewHtml(progressRows(factStats))}${viet3ProgressPartHtml()}</div>`
     : `<div class="dialog-eyebrow">${ts('eyebrow')}</div>${tabsHtml}<p class="sticker-count" aria-label="${ts('countLabel', { earned, total })}">${earned}/${total}</p><div class="sticker-grid">${page.map(stickerButtonHtml).join('')}</div><p class="sticker-detail" aria-live="polite">${ts('bookNote')}</p><div class="sticker-nav"><button type="button" id="sticker-prev" class="secondary">← ${ts('prevPage')}</button><button type="button" id="sticker-next" class="secondary">${ts('nextPage')} →</button></div>`;
   openDialog(ts('title'), bodyHtml, 'sticker-book');
   // openDialog refuses while a level runs: nothing to wire then (the book stays closed).
