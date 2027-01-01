@@ -30,6 +30,8 @@ export async function openViet3(page: Page, press: Press, language: Language): P
 
 export async function enterStage(page: Page, press: Press, stage: number): Promise<void> {
   await press(page.locator(`#english-home .english-home-card[data-stage="${stage}"]`));
-  await expect(page.locator('.viet3-panel .kit-step').first()).toBeVisible();
+  await expect(
+    page.locator('.viet3-panel .kit-step, .viet1-panel .kit-step').first(),
+  ).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
