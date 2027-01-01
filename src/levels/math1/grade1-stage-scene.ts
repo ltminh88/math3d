@@ -44,6 +44,8 @@ export interface Grade1StageScene {
   readonly stepAloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
   readonly installHook?: (controller: NumberfortRoundController) => () => void;
   readonly onRoundShown?: (card: HTMLElement, plan: ReasoningRoundPlan) => void;
+  /** After the last question, when the card at the end takes the panel's place. */
+  readonly onRunDone?: () => void;
 }
 
 export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): LevelSession {
@@ -96,6 +98,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
       nextStepAloud: (stepIndex) => (c.plan && own.stepAloud?.(c.plan.item, stepIndex)) || '',
       onLevelDone(earned, stars) {
         voice.end();
+        own.onRunDone?.();
         ctx.finished?.();
         // The zoom buttons would lie over the card, and nothing is left to look at closer.
         zoomHandle.dispose();
