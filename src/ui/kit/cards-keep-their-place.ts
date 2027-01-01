@@ -2,7 +2,7 @@
 // goes up leaves its room behind and finds a slot row that is high enough already: the cards still
 // lying in the bank neither slide together, nor stretch, nor sink under the finger that comes down
 // for the next one, and a card that comes back lies where it lay before. All this is a courtesy:
-// when the box around the board has to scroll, because the window is low or a hint opens, it goes.
+// when a box around the board gets too low for it, in a low window or as a hint opens, it goes.
 
 export interface CardBank {
   /** The card goes up into `slot`; its room in the bank stays as it is. */
@@ -16,15 +16,19 @@ export interface CardBank {
 /** A pressed button is drawn this much lower, so the last one in a box sticks out for a moment. */
 const PRESSED = 2;
 
-const scrolls = (box: HTMLElement): boolean =>
+/** Has to scroll, or lets what is in it stick out over the words that follow. */
+const isTooLow = (box: HTMLElement): boolean =>
   box.scrollHeight - box.clientHeight > 1 + (box.querySelector(':active') ? PRESSED : 0);
 
-/** The boxes around `part` that scroll when what is in them gets too high, the innermost first. */
-function scrollBoxes(part: HTMLElement, view: Window): HTMLElement[] {
+/** The boxes around `part`, the innermost first, up to the last one that can scroll. */
+function boxesAround(part: HTMLElement, view: Window): HTMLElement[] {
   const boxes: HTMLElement[] = [];
-  for (let box = part.parentElement; box; box = box.parentElement)
-    if (/auto|scroll/.test(view.getComputedStyle(box).overflowY)) boxes.push(box);
-  return boxes;
+  let upTo = 0;
+  for (let box = part.parentElement; box; box = box.parentElement) {
+    boxes.push(box);
+    if (/auto|scroll/.test(view.getComputedStyle(box).overflowY)) upTo = boxes.length;
+  }
+  return boxes.slice(0, upTo);
 }
 
 const textLength = (card: Element): number => card.textContent?.length ?? 0;
@@ -52,9 +56,9 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
 
   const giveWay = () => {
     if (!view) return;
-    const tooHigh = () => scrollBoxes(bank, view).some(scrolls);
-    if (slots.style.minHeight && tooHigh()) slots.style.minHeight = '';
-    if (rooms.size > 0 && tooHigh()) closeUp();
+    const lacksRoom = () => boxesAround(bank, view).some(isTooLow);
+    if (slots.style.minHeight && lacksRoom()) slots.style.minHeight = '';
+    if (rooms.size > 0 && lacksRoom()) closeUp();
   };
 
   const makeRowHigh = () => {
@@ -74,7 +78,7 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
       makeRowHigh();
     };
     page.addEventListener('resize', whileItStands(turned), { signal });
-    const outermost = scrollBoxes(bank, page).at(-1);
+    const outermost = boxesAround(bank, page).at(-1);
     if (!outermost || typeof MutationObserver === 'undefined') return;
     const opened = new MutationObserver(whileItStands(giveWay));
     const everything = { attributes: true, characterData: true, childList: true, subtree: true };

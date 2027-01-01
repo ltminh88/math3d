@@ -63,14 +63,23 @@ function board(names: readonly string[], slotCount = names.length) {
   step.append(slots, bank);
   panel.append(step);
   page.append(panel);
+  // Around everything that scrolls, something may stick out as it likes.
+  const window = new BoardElement('html');
+  window.append(page);
+  Object.defineProperty(window, 'clientHeight', { value: 400 });
+  Object.defineProperty(window, 'scrollHeight', { value: 900 });
   /** What is in the panel is so much higher than the panel, courtesies aside. */
   let tooHigh = -1000;
+  /** The box that is too low: one that scrolls, or one that lets the board stick out. */
+  let tooLow = panel;
   const rooms = () => bank.children.filter((el) => el.tagName !== 'button');
   const courtesies = () => rowHeight() - cardsHigh() + 10 * rooms().length;
-  Object.defineProperty(panel, 'clientHeight', { value: 400 });
-  Object.defineProperty(panel, 'scrollHeight', {
-    get: () => Math.max(400, 400 + tooHigh + courtesies()),
-  });
+  for (const box of [panel, step]) {
+    Object.defineProperty(box, 'clientHeight', { value: 400 });
+    Object.defineProperty(box, 'scrollHeight', {
+      get: () => (box === tooLow ? Math.max(400, 400 + tooHigh + courtesies()) : 400),
+    });
+  }
   const cards = names.map((name) => {
     const card = new BoardElement('button');
     card.textContent = name;
@@ -97,8 +106,9 @@ function board(names: readonly string[], slotCount = names.length) {
       const around = where === 'beside it' ? page : panel;
       for (const [seen, tell] of [...watching]) if (seen.contains(around)) tell();
     },
-    tooHighBy: (px: number) => {
+    tooHighBy: (px: number, box: 'panel' | 'step' = 'panel') => {
       tooHigh = px;
+      tooLow = box === 'step' ? step : panel;
     },
     press: () => {
       step.pressed = true;
@@ -217,6 +227,15 @@ describe('both give way', () => {
     b.up(0);
     b.open(5, 'beside it');
     expect(b.lying()).toBe('B C');
+  });
+
+  it('to a box that does not scroll, before the board sticks out over what follows it', () => {
+    const { drawn, up, tooHighBy, rooms, row } = board(['a', 'b', 'c']);
+    drawn();
+    up(0);
+    tooHighBy(-5, 'step');
+    up(1);
+    expect([rooms().length, row()]).toEqual([0, '']);
   });
 
   it('at once when a card goes up', () => {
