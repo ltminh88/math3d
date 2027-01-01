@@ -73,24 +73,12 @@ export function wordInSentence(rng: Rng): Viet3Question {
   };
 }
 
-/** How many cards of each kind, in the order of WORD_KINDS: every group gets at least one, and
- * none gets more than the two places standing ready for it. */
-const SORT_COUNTS: readonly (readonly number[])[] = [
-  [2, 1, 1],
-  [1, 2, 1],
-  [1, 1, 2],
-  [2, 2, 1],
-  [2, 1, 2],
-  [1, 2, 2],
-  [2, 2, 2],
-];
-
 export function sortWords(rng: Rng): Viet3Question {
   const words = WORDS_BY_THEME[pick(rng, THEMES)];
-  const counts = pick(rng, SORT_COUNTS);
+  // Two cards for every group, as the command says: the board never grows.
   const dealt = WORD_KINDS.flatMap((kind, group) =>
     shuffle(rng, words[kind])
-      .slice(0, counts[group])
+      .slice(0, 2)
       .map((text) => ({ text, group })),
   );
   const cards = shuffle(rng, dealt);

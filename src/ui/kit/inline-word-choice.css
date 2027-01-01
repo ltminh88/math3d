@@ -12,7 +12,8 @@
   display: block;
 }
 
-/* Every word of the sentence one size: 20px, and 22px on a whole iPad. */
+/* Every word of the sentence one size. A stage card sets its own size over this
+   fallback (viet3-plain-card.css). */
 .kit-step-card .kit-in-text__sentence {
   margin: 0;
   font-size: 20px;
@@ -70,12 +71,10 @@
   margin-top: 8px;
 }
 
-/* An iPad window, whole: a taller target and lines spaced to match. A split
-   window on the same iPad is narrower than this and keeps the phone size,
-   which still leaves every word a full target. */
-@media (min-width: 744px) and (min-height: 694px) {
+/* A window wider than 700 and taller than 559: a taller target, 56px, and
+   lines spaced to match. */
+@media (min-width: 701px) and (min-height: 560px) {
   .kit-step-card .kit-in-text__sentence {
-    font-size: 22px;
     line-height: 64px;
   }
 

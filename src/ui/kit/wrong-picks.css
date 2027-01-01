@@ -3,6 +3,8 @@
 .kit-order__tile.wrong,
 .kit-match__left.wrong,
 .kit-match__right.wrong,
+.kit-sort__card.wrong,
+.kit-sort__name.wrong,
 .kit-choices.kit-choices button.wrong.wrong,
 .kit-verdict.kit-verdict button.wrong.wrong {
   border-color: #c05050;

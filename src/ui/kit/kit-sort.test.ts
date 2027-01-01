@@ -1,6 +1,6 @@
-// Sorting cards into groups: tap a card, then its group. A group takes every
-// card that belongs in it without pushing the ones already there out, and a
-// placed card tapped again comes back to the bank.
+// Sorting cards into groups: tap a card, then its group. Every group takes the
+// same number of cards, with exactly that many places standing ready, so the
+// board never grows; a placed card tapped again comes back to the bank.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { openSmallPage, type SmallElement } from './small-dom-for-tests';
 import { createTapMatchStep } from './tap-match-step';
@@ -46,15 +46,15 @@ function mount(cards = left, groups = right) {
 describe('sorting cards into groups', () => {
   it('stands the groups above a bank of cards, with room reserved in each group', () => {
     const { root } = mount();
-    expect(root.classList.contains('kit-match--groups')).toBe(true);
+    expect(root.classList.contains('kit-sort')).toBe(true);
     expect(root.getAttribute('data-double-tap')).toBe('board');
-    const groups = root.querySelector('.kit-match__groups');
-    const bank = root.querySelector('.kit-match__bank');
+    const groups = root.querySelector('.kit-sort__groups');
+    const bank = root.querySelector('.kit-sort__bank');
     expect(groups).not.toBeNull();
     expect(bank?.querySelectorAll('[data-left]')).toHaveLength(6);
     // Six cards over two groups: three places stand ready in each.
-    for (const box of groups?.querySelectorAll('.kit-match__group') ?? [])
-      expect(box.querySelectorAll('.kit-match__slot')).toHaveLength(3);
+    for (const box of groups?.querySelectorAll('.kit-sort__group') ?? [])
+      expect(box.querySelectorAll('.kit-sort__place')).toHaveLength(3);
     expect(root.querySelector('.kit-match__done')?.disabled).toBe(true);
   });
 
@@ -75,7 +75,7 @@ describe('sorting cards into groups', () => {
     const { card, sort, root } = mount();
     sort(1, 1);
     card(1).click();
-    expect(card(1).parentElement?.classList.contains('kit-match__bank')).toBe(true);
+    expect(card(1).parentElement?.classList.contains('kit-sort__bank')).toBe(true);
     expect(card(1).getAttribute('aria-pressed')).toBe('false');
     expect(root.querySelector('.kit-match__done')?.disabled).toBe(true);
   });
@@ -83,7 +83,7 @@ describe('sorting cards into groups', () => {
   it('a group with no card in hand does nothing, and a card tapped twice rests', () => {
     const { card, group } = mount();
     group(0).click();
-    expect(card(0).parentElement?.classList.contains('kit-match__bank')).toBe(true);
+    expect(card(0).parentElement?.classList.contains('kit-sort__bank')).toBe(true);
     card(0).click();
     expect(card(0).classList.contains('selected')).toBe(true);
     card(0).click();
@@ -121,6 +121,34 @@ describe('sorting cards into groups', () => {
     expect(card(0).classList.contains('wrong')).toBe(false);
   });
 
+  it('the whole frame of a group takes the card in hand, not only its name', () => {
+    const { root, card } = mount();
+    card(0).click();
+    root.querySelectorAll('.kit-sort__group')[1]?.click();
+    expect(card(0).getAttribute('data-pair')).toBe('2');
+    // A placed card tapped in its frame comes back; the frame does not put it straight in again.
+    card(0).click();
+    expect(card(0).parentElement?.classList.contains('kit-sort__bank')).toBe(true);
+  });
+
+  it('a full group, while a card is in hand, dims its name and takes nothing', () => {
+    const { root, card, group, sort } = mount(left.slice(0, 4), right);
+    sort(0, 0);
+    sort(2, 0);
+    card(1).click();
+    expect(group(0).classList.contains('kit-sort__name--full')).toBe(true);
+    expect(group(1).classList.contains('kit-sort__name--full')).toBe(false);
+    group(0).click();
+    // Nothing moved: the card is still in hand, and no third place appeared.
+    expect(card(1).classList.contains('selected')).toBe(true);
+    expect(card(1).parentElement?.classList.contains('kit-sort__bank')).toBe(true);
+    expect(
+      root.querySelectorAll('.kit-sort__group')[0]?.querySelectorAll('.kit-sort__place'),
+    ).toHaveLength(2);
+    group(1).click();
+    expect(card(1).getAttribute('data-pair')).toBe('2');
+  });
+
   it('refuses fewer than four cards, more than six, or other than two or three groups', () => {
     const page = openSmallPage();
     const make = (cards: string[], groups: string[]) => () =>
@@ -129,5 +157,16 @@ describe('sorting cards into groups', () => {
     expect(make([...left, 'vịt'], right)).toThrow(RangeError);
     expect(make(left, ['một'])).toThrow(RangeError);
     expect(make(left, ['a', 'b', 'c', 'd'])).toThrow(RangeError);
+  });
+
+  it('refuses cards that do not divide evenly over the groups', () => {
+    const page = openSmallPage();
+    const make = (cards: string[], groups: string[]) => () =>
+      createTapMatchStep(cards, groups, () => {}, page as unknown as Document, { groups: true });
+    expect(make(left.slice(0, 5), right)).toThrow(RangeError);
+    expect(make(left.slice(0, 4), ['a', 'b', 'c'])).toThrow(RangeError);
+    expect(make(left.slice(0, 5), ['a', 'b', 'c'])).toThrow(RangeError);
+    expect(make(left.slice(0, 4), right)).not.toThrow();
+    expect(make(left, ['a', 'b', 'c'])).not.toThrow();
   });
 });

@@ -1,9 +1,10 @@
-// Match step widget (boost, Phase 2B): tap a left tile, then a right tile, to pair them; pair
-// all, then "Xong". Tap a paired tile to undo that pair. Tap only — every tile is a real
-// <button>, so touch and keyboard play the same way. A wrong pair flashes after "Xong".
+// Match step widget (boost, Phase 2B): tap a left tile, then a right tile, to
+// pair them; pair all, then "Xong". Tap a paired tile to undo that pair. Tap
+// only — every tile is a real <button>, so touch and keyboard play the same
+// way. A wrong pair flashes after "Xong" and stays playable.
 import { announce } from './aria-announcer';
+import { createKitSort } from './kit-sort';
 import { tkm } from './step-kit-order-match-strings';
-import { createTapMatchGroups } from './tap-match-groups';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
 
@@ -19,7 +20,7 @@ export interface TapMatchStep {
  * and `right` must have equal lengths — the widget throws otherwise, so a
  * generator (3A's add-sub-match) must emit equal sides. With `groups`, `right`
  * names 2–3 groups and `left` holds 4–6 cards to sort into them instead
- * (tap-match-groups.ts); a group may take several cards. */
+ * (kit-sort.ts), the same number for every group. */
 export function createTapMatchStep(
   left: readonly string[],
   right: readonly string[],
@@ -27,7 +28,7 @@ export function createTapMatchStep(
   doc: Document = document,
   options?: { groups?: true },
 ): TapMatchStep {
-  if (options?.groups) return createTapMatchGroups(left, right, onDone, doc);
+  if (options?.groups) return createKitSort(left, right, onDone, doc);
   if (left.length < 2 || left.length > 4 || left.length !== right.length) {
     throw new RangeError(
       `createTapMatchStep needs 2-4 equal sides, got left ${left.length}, right ${right.length}`,

@@ -118,16 +118,15 @@ describe('two words of a kind', () => {
 });
 
 describe('sorting words into the three groups', () => {
-  it('deals four to six cards of the table, at least one for each group, each in its own', () => {
+  it('deals six cards of the table, two for each group, each in its own', () => {
     const dealtSets = new Set<string>();
     for (const { about, story, step } of dealt(sortWords)) {
-      expect(render(story)).not.toMatch(/[{}]|undefined/);
+      expect(render(story)).toBe('Xếp mỗi nhóm hai từ.');
       if (step.kind !== 'match') throw new Error('no groups to sort into');
       expect(step.groups).toBe(true);
       expect(step.right.map(({ label }) => render(label))).toEqual(Object.values(CALLED));
       const cards = step.left.map(render);
-      expect(cards.length).toBeGreaterThanOrEqual(4);
-      expect(cards.length).toBeLessThanOrEqual(6);
+      expect(cards).toHaveLength(6);
       expect(new Set(cards).size).toBe(cards.length);
       // A run asks about a set of cards once, in whatever order they lie.
       expect(about.split(' | ').sort()).toEqual([...cards].sort());
@@ -135,9 +134,7 @@ describe('sorting words into the three groups', () => {
         expect(table.get(card)?.kind, card).toBe(WORD_KINDS[step.pairs[at] as number]);
       });
       for (const kind of WORD_KINDS)
-        expect(step.pairs.filter((one) => WORD_KINDS[one] === kind).length).toBeGreaterThanOrEqual(
-          1,
-        );
+        expect(step.pairs.filter((one) => WORD_KINDS[one] === kind)).toHaveLength(2);
       dealtSets.add(about);
     }
     expect(dealtSets.size).toBeGreaterThanOrEqual(48);

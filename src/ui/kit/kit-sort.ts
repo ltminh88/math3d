@@ -1,11 +1,12 @@
 // Sorting cards into groups: tap a card in the bank, then the group it belongs
-// in. The groups stand above the bank with places ready in each, as the slots
-// of an ordering board do, and a card that goes up leaves its room in the bank
-// behind (cards-keep-their-place.ts), so the cards still lying there neither
-// slide together nor sink under the next tap. A group takes every card sorted
-// into it, one place after another, without pushing the earlier ones out; a
-// placed card tapped again comes back to its room.
-import './tap-match-groups.css';
+// in, by its name or anywhere in its frame. Every group takes the same number
+// of cards and exactly that many places stand ready in it, so the board never
+// grows; a card that goes up leaves its room in the bank behind
+// (cards-keep-their-place.ts), so the cards still lying there neither slide
+// together nor sink under the next tap. A placed card tapped again comes back
+// to its room. Its own classes (kit-sort.css): no sheet for an ordinary match
+// lays this board out.
+import './kit-sort.css';
 import { announce } from './aria-announcer';
 import { cardBank } from './cards-keep-their-place';
 import { tkm } from './step-kit-order-match-strings';
@@ -13,33 +14,41 @@ import type { TapMatchStep } from './tap-match-step';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
 
-/** 4–6 cards over 2–3 groups; anything else is a programming error. */
-export function createTapMatchGroups(
+/** 4–6 cards over 2–3 groups, the same number for every group; anything else
+ * is a programming error. */
+export function createKitSort(
   left: readonly string[],
   right: readonly string[],
   onDone: (pairs: number[]) => void,
   doc: Document = document,
 ): TapMatchStep {
-  if (left.length < 4 || left.length > 6 || right.length < 2 || right.length > 3) {
+  if (
+    left.length < 4 ||
+    left.length > 6 ||
+    right.length < 2 ||
+    right.length > 3 ||
+    left.length % right.length !== 0
+  ) {
     throw new RangeError(
-      `sorting into groups needs 4-6 cards and 2-3 groups, got ${left.length} cards, ${right.length} groups`,
+      `sorting into groups needs 4-6 cards divided evenly over 2-3 groups, got ${left.length} cards, ${right.length} groups`,
     );
   }
+  const each = left.length / right.length;
   let disabled = false;
   /** pairs[i] = the group card i is sorted into, or null while it lies in the bank. */
   const pairs: (number | null)[] = left.map(() => null);
   let inHand: number | null = null;
   const element = doc.createElement('div');
-  element.className = 'kit-match kit-match--groups';
+  element.className = 'kit-sort';
   element.dataset.doubleTap = 'board';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tkm('groupCue'));
   const groups = doc.createElement('div');
-  groups.className = 'kit-match__groups';
+  groups.className = 'kit-sort__groups';
   groups.setAttribute('role', 'group');
   groups.setAttribute('aria-label', tkm('groupNames'));
   const bank = doc.createElement('div');
-  bank.className = 'kit-match__bank';
+  bank.className = 'kit-sort__bank';
   bank.setAttribute('role', 'group');
   bank.setAttribute('aria-label', tkm('groupCards'));
   const kept = cardBank(bank, groups, doc);
@@ -50,10 +59,9 @@ export function createTapMatchGroups(
   done.classList.add('kit-match__done');
 
   const cards: HTMLButtonElement[] = [];
-  const headers: HTMLButtonElement[] = [];
+  const names: HTMLButtonElement[] = [];
   const places: HTMLElement[][] = right.map(() => []);
-  /** Places standing ready in each group: the share a fair sorting would give it. */
-  const ready = Math.ceil(left.length / right.length);
+  const full = (j: number): boolean => pairs.filter((p) => p === j).length >= each;
 
   const refresh = () => {
     done.disabled = disabled || pairs.some((p) => p === null);
@@ -66,13 +74,14 @@ export function createTapMatchGroups(
       else card.removeAttribute('data-pair');
       card.disabled = disabled;
     }
-    for (const header of headers) {
-      header.classList.toggle('selected', inHand !== null);
-      header.disabled = disabled;
+    for (const [j, name] of names.entries()) {
+      name.classList.toggle('selected', inHand !== null && !full(j));
+      name.classList.toggle('kit-sort__name--full', inHand !== null && full(j));
+      name.disabled = disabled;
     }
   };
   const clearWrong = () => {
-    for (const button of [...cards, ...headers]) button.classList.remove('wrong');
+    for (const button of [...cards, ...names]) button.classList.remove('wrong');
   };
 
   const takeBack = (i: number) => {
@@ -95,43 +104,50 @@ export function createTapMatchGroups(
 
   const tapGroup = (j: number) => {
     if (disabled || inHand === null) return;
+    if (full(j)) {
+      // Nothing moves; a screen reader is told why, and the card stays in hand.
+      announce(tkm('groupFull', { group: right[j] as string }), doc);
+      return;
+    }
     clearWrong();
     const i = inHand;
     inHand = null;
     pairs[i] = j;
-    const empty = (places[j] as HTMLElement[]).find((place) => place.childElementCount === 0);
-    kept.lend(cards[i] as HTMLButtonElement, empty ?? addPlace(j));
+    const empty = (places[j] as HTMLElement[]).find((place) => place.children.length === 0);
+    kept.lend(cards[i] as HTMLButtonElement, empty as HTMLElement);
     announce(tkm('sorted', { label: left[i] as string, group: right[j] as string }), doc);
     refresh();
   };
 
-  const addPlace = (j: number): HTMLElement => {
-    const place = doc.createElement('div');
-    place.className = 'kit-match__slot';
-    (places[j] as HTMLElement[]).push(place);
-    groupCards[j]?.appendChild(place);
-    return place;
-  };
-
-  const groupCards: HTMLElement[] = [];
   for (const [j, label] of right.entries()) {
     const box = doc.createElement('div');
-    box.className = 'kit-match__group';
-    const header = createUiButton({ label, variant: 'secondary', onClick: () => tapGroup(j) }, doc);
-    header.classList.add('kit-match__right');
-    header.dataset.right = String(j);
-    header.dataset.pair = String(j + 1);
-    headers.push(header);
+    box.className = 'kit-sort__group';
+    const name = createUiButton({ label, variant: 'secondary', onClick: () => tapGroup(j) }, doc);
+    name.classList.add('kit-sort__name');
+    name.dataset.right = String(j);
+    name.dataset.pair = String(j + 1);
+    names.push(name);
     const held = doc.createElement('div');
-    held.className = 'kit-match__group-cards';
-    groupCards.push(held);
-    box.append(header, held);
+    held.className = 'kit-sort__places';
+    for (let n = 0; n < each; n++) {
+      const place = doc.createElement('div');
+      place.className = 'kit-sort__place';
+      (places[j] as HTMLElement[]).push(place);
+      held.appendChild(place);
+    }
+    box.append(name, held);
+    // The whole frame takes the card in hand, except a card already in it,
+    // which comes back, and the name, which is a button of its own.
+    box.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest?.('[data-left], [data-right]')) return;
+      tapGroup(j);
+    });
     groups.appendChild(box);
-    for (let n = 0; n < ready; n++) addPlace(j);
   }
   for (const [i, label] of left.entries()) {
     const card = createUiButton({ label, variant: 'secondary', onClick: () => tapCard(i) }, doc);
-    card.classList.add('kit-match__left');
+    card.classList.add('kit-sort__card');
     card.dataset.left = String(i);
     cards.push(card);
     bank.appendChild(card);
@@ -144,7 +160,7 @@ export function createTapMatchGroups(
     markWrong(wrong) {
       for (const { left: i, right: j } of wrong) {
         cards[i]?.classList.add('wrong');
-        headers[j]?.classList.add('wrong');
+        names[j]?.classList.add('wrong');
       }
     },
     setDisabled: (value) => {

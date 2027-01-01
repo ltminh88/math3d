@@ -1,0 +1,67 @@
+// The cards the stage-2 fit spec plays: the longest of every kind in the stage, and
+// the first practice draw of each new way, with the shell each is shown in.
+import type { Page } from '@playwright/test';
+import { mulberry32 } from '../../src/learning/seeded-rng';
+import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
+import type { Viet3Item } from '../../src/viet3/viet3-item';
+
+export interface Shell {
+  root: string;
+  hint: string;
+  show(): Promise<void>;
+}
+
+/** One of every kind stage 2 asks, the longest of four hundred draws each. */
+export function longestOfEachKind(): Viet3Item[] {
+  const byKind = new Map<string, Viet3Item>();
+  for (const tier of [1, 2] as const)
+    for (let seed = 1; seed <= 400; seed++) {
+      const item = viet3ItemForStage(2, mulberry32(seed * 31 + tier), tier);
+      const held = byKind.get(item.kind);
+      if (!held || JSON.stringify(item).length > JSON.stringify(held).length)
+        byKind.set(item.kind, item);
+    }
+  return [...byKind.values()];
+}
+
+/** The first practice draw of each new way, as the practice box deals it. */
+export function practiceDraws(): { item: Viet3Item; seed: number; tier: 1 | 2 }[] {
+  const found = new Map<string, { item: Viet3Item; seed: number; tier: 1 | 2 }>();
+  for (const tier of [1, 2] as const)
+    for (let seed = 1; seed <= 200 && found.size < 3; seed++) {
+      const item = viet3ItemForStage(2, mulberry32(seed), tier);
+      if (['word-in-sentence', 'two-in-sentence', 'sort-words'].includes(item.kind))
+        if (!found.has(item.kind)) found.set(item.kind, { item, seed, tier });
+    }
+  return [...found.values()];
+}
+
+export function shellFor(
+  page: Page,
+  where: 'stage' | 'practice',
+  item: Viet3Item,
+  draw?: { seed: number; tier: 1 | 2 },
+): Shell {
+  return where === 'stage'
+    ? {
+        root: '.viet1-panel',
+        hint: '.numberfort-hint-button',
+        show: async () => {
+          await page.evaluate(
+            (given) =>
+              (window as unknown as { __viet3: { show(i: unknown): void } }).__viet3.show(given),
+            item,
+          );
+        },
+      }
+    : {
+        root: '#dialog-content',
+        hint: '.daily-hint',
+        show: async () => {
+          await page.evaluate(
+            (given) => window.__game?.openPracticeItem('viet3-stage2', given.seed, given.tier),
+            draw as { seed: number; tier: 1 | 2 },
+          );
+        },
+      };
+}

@@ -106,8 +106,8 @@ describe('the time to read a question of grade 3', () => {
     const item = ofKind(2, 'sort-words');
     const step = item.steps[0];
     if (step?.kind !== 'match') throw new Error('no cards to sort');
-    // "Xếp mỗi từ vào đúng nhóm nhé!", two syllables a card, and the three group names of two each.
-    expect(readingMs(item)).toBe((7 + step.left.length * 2 + 6) * MS);
+    // "Xếp mỗi nhóm hai từ.", two syllables a card, and the three group names of two each.
+    expect(readingMs(item)).toBe((5 + step.left.length * 2 + 6) * MS);
   });
 
   it('counts what the page prints, in the language it prints it in', () => {

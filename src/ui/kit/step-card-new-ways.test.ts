@@ -91,8 +91,9 @@ describe('the new ways inside a step card', () => {
     expect(done?.querySelectorAll('.kit-step__answer-word').map((one) => one.textContent)).toEqual([
       'mèo',
     ]);
-    expect(done?.getAttribute('aria-label')).toContain('mèo');
-    expect(done?.getAttribute('aria-label')).not.toContain('bàn');
+    expect(done?.getAttribute('aria-label')).toBeNull();
+    expect(done?.querySelector('.kit-sr-only')?.textContent).toContain('mèo');
+    expect(done?.querySelector('.kit-sr-only')?.textContent).not.toContain('bàn');
   });
 
   it('several words in the sentence answer together at Xong', () => {
@@ -107,9 +108,10 @@ describe('the new ways inside a step card', () => {
       'mèo',
       'chó',
     ]);
-    expect(done?.getAttribute('aria-label')).toContain('mèo');
-    expect(done?.getAttribute('aria-label')).toContain('chó');
-    expect(done?.getAttribute('aria-label')).not.toContain('bàn');
+    expect(done?.getAttribute('aria-label')).toBeNull();
+    expect(done?.querySelector('.kit-sr-only')?.textContent).toContain('mèo');
+    expect(done?.querySelector('.kit-sr-only')?.textContent).toContain('chó');
+    expect(done?.querySelector('.kit-sr-only')?.textContent).not.toContain('bàn');
   });
 
   it('cards sorted into groups answer the step', () => {

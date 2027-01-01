@@ -12,7 +12,7 @@ import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
 import { pressedPlace, restAfterStepChange } from './next-step-rests';
 import { fillNextBlank } from './pattern-story-blanks';
-import { answerText, spokenAnswerText } from './step-answer-text';
+import { drawAnswerLine, spokenAnswerText } from './step-answer-text';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -86,32 +86,7 @@ export function createStepCard(
     else widget?.destroy();
     widget = null;
     row.classList.add('kit-step--done');
-    const done = doc.createElement('span');
-    done.className = 'kit-step__answer';
-    if ((step.kind === 'choice' || step.kind === 'multi') && step.inText) {
-      // The whole sentence stands with the right word bold and underlined; a screen
-      // reader hears that word alone, here and in the announcement below.
-      done.setAttribute('aria-label', `✓ ${spokenAnswerText(step, renderPrompt)}`);
-      const seen = doc.createElement('span');
-      seen.setAttribute('aria-hidden', 'true');
-      seen.appendChild(doc.createTextNode('✓\u00a0'));
-      for (const piece of step.inText) {
-        if (typeof piece !== 'number') {
-          seen.appendChild(doc.createTextNode(piece));
-          continue;
-        }
-        const option = step.options[piece];
-        const text = renderPrompt(option?.label as PromptRef);
-        if (option?.correct) {
-          const word = doc.createElement('strong');
-          word.className = 'kit-step__answer-word';
-          word.textContent = text;
-          seen.appendChild(word);
-        } else seen.appendChild(doc.createTextNode(text));
-      }
-      done.appendChild(seen);
-    } else setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
-    row.appendChild(done);
+    row.appendChild(drawAnswerLine(step, renderPrompt, doc));
     if (item.skillId.startsWith('pattern-')) {
       storyText = fillNextBlank(storyText, step);
       setExpressionText(story, storyText, doc);

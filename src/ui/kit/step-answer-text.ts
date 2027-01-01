@@ -4,6 +4,7 @@ import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
 import { digitalText } from '../../time/time-ranges';
 import { renderTimePrompt } from '../../time/time-strings';
 import { joinSyllable, TONE_NAMES, type Tone } from '../../viet1/syllable';
+import { setExpressionText } from './expression-spans';
 import { tk } from './ui-kit-strings';
 
 export const answerText = (step: ReasoningStep, renderPrompt: (p: PromptRef) => string): string => {
@@ -71,3 +72,39 @@ export const spokenAnswerText = (
         .map((o) => renderPrompt(o.label))
         .join(', ')
     : answerText(step, renderPrompt);
+
+/** The tick line a settled step leaves behind. A word chosen in its sentence settles
+ * on the whole sentence with the right word bold and underlined; beside it, for a
+ * screen reader alone, that word by itself. */
+export function drawAnswerLine(
+  step: ReasoningStep,
+  renderPrompt: (p: PromptRef) => string,
+  doc: Document,
+): HTMLElement {
+  const done = doc.createElement('span');
+  done.className = 'kit-step__answer';
+  if ((step.kind === 'choice' || step.kind === 'multi') && step.inText) {
+    const seen = doc.createElement('span');
+    seen.setAttribute('aria-hidden', 'true');
+    seen.appendChild(doc.createTextNode('✓\u00a0'));
+    for (const piece of step.inText) {
+      if (typeof piece !== 'number') {
+        seen.appendChild(doc.createTextNode(piece));
+        continue;
+      }
+      const option = step.options[piece];
+      const text = renderPrompt(option?.label as PromptRef);
+      if (option?.correct) {
+        const word = doc.createElement('strong');
+        word.className = 'kit-step__answer-word';
+        word.textContent = text;
+        seen.appendChild(word);
+      } else seen.appendChild(doc.createTextNode(text));
+    }
+    const heard = doc.createElement('span');
+    heard.className = 'kit-sr-only';
+    heard.textContent = `✓ ${spokenAnswerText(step, renderPrompt)}`;
+    done.append(seen, heard);
+  } else setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
+  return done;
+}

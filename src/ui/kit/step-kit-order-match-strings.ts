@@ -19,6 +19,7 @@ export const tkm = defineStrings('stepKitOrderMatch', {
     groupNames: 'Các nhóm',
     sorted: 'Đã xếp {label} vào nhóm {group}',
     unsorted: 'Đã lấy {label} ra khỏi nhóm',
+    groupFull: 'Nhóm {group} đã đủ thẻ rồi',
   },
   en: {
     orderCue: 'Put the tiles in order',
@@ -36,5 +37,6 @@ export const tkm = defineStrings('stepKitOrderMatch', {
     groupNames: 'Groups',
     sorted: 'Sorted {label} into {group}',
     unsorted: 'Took {label} out of its group',
+    groupFull: 'The {group} group is full',
   },
 });

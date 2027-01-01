@@ -102,8 +102,8 @@ export type ReasoningStep =
    * generator (3A's add-sub-match) must emit equal sides.
    *
    * With `groups`, `right` names 2–3 groups and `left` holds 4–6 cards to sort
-   * into them: `pairs[i]` is the group of card `i`, and a group takes as many
-   * cards as belong in it, so a group index may repeat. */
+   * into them, the same number for every group: `pairs[i]` is the group of
+   * card `i`, so a group index repeats as often as its share of the cards. */
   | {
       readonly kind: 'match';
       readonly prompt: PromptRef;

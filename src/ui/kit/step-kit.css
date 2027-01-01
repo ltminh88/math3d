@@ -50,11 +50,6 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (min-width: 744px) and (min-height: 694px) {
-  .kit-step--done .kit-step__answer:has(.kit-step__answer-word) {
-    font-size: 22px;
-  }
-}
 
 .kit-step-card button {
   min-width: 48px;
