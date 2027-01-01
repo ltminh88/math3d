@@ -1,9 +1,11 @@
 // A board with cards to put in order keeps empty room for the sake of calmness: where its cards
 // lay, and for a second row of slots. When a box around it gets too low for that, as a hint or a
-// remark opens, or when something pushes the board away from where the child taps, the empty room
-// gives way, no more of it than is missing: first whole empty rows of the bank, the lowest first,
-// for only the button under them moves then; after them the room above the cards.
+// remark opens, when the board would lie on what stands under it, or when something pushes it away
+// from where the child taps, the empty room gives way, no more of it than is missing: first whole
+// empty rows of the bank, the lowest first, for only the button under them moves then; after them
+// the room above the cards.
 import { questionBoxLooksAgain } from '../question-box-stays-put';
+import { liesOnTheNext, sticksOutOf } from './sticks-out';
 
 /** Where a card of the bank lay, as high as the card was. */
 export interface Room {
@@ -27,15 +29,8 @@ export interface RoomyBoard {
   readonly stood: Stand | null;
 }
 
-/** A pressed button is drawn this much lower, so the last one in a box sticks out for a moment. */
-const PRESSED = 2;
-
-/** How many px too low it is: it has to scroll, or what is in it sticks out over the next words. */
-function lackOf(box: HTMLElement): number {
-  const pressed = box.querySelector(':active') ? PRESSED : 0;
-  const lack = box.scrollHeight - box.clientHeight - pressed;
-  return lack > 1 ? lack : 0;
-}
+/** What stays free, in px, between the board and a part it would lie on: both are there to tap. */
+const AIR = 8;
 
 /** The boxes around `part`, the innermost first, up to the last one that can scroll. */
 export function boxesAround(part: HTMLElement, view: Window): HTMLElement[] {
@@ -92,15 +87,18 @@ export function roomThatStands(own: Room, board: Pick<RoomyBoard, 'bank' | 'room
 /**
  * Makes the empty room of `board` as high as there is place for, in the present window and with
  * what has opened by now. True when that is not enough and the rooms have to go altogether: cards
- * lie beside them, and only when these close up does the box no longer scroll.
+ * lie beside them, and only when these close up is there place for the board.
  */
 export function giveWay(board: RoomyBoard, view: Window): boolean {
-  const { slots, rooms, rowHeight, stood } = board;
-  const boxes = boxesAround(board.bank, view);
-  const scrolls = () => Math.max(0, ...boxes.map(lackOf));
+  const { slots, bank, rooms, rowHeight, stood } = board;
+  const boxes = boxesAround(bank, view);
+  const liesOn = liesOnTheNext(bank.parentElement ?? bank, view);
+  const tooHigh = () => Math.max(liesOn(), ...boxes.map(sticksOutOf));
+  let air = 0;
   const lacking = () => {
     questionBoxLooksAgain();
-    return Math.max(scrolls(), stood ? movedFrom(stood, board) : 0);
+    if (liesOn() > 1) air = AIR;
+    return Math.max(tooHigh(), liesOn() + air, stood ? movedFrom(stood, board) : 0);
   };
 
   // All of it first: what a long hint has taken comes back with a short one.
@@ -132,12 +130,12 @@ export function giveWay(board: RoomyBoard, view: Window): boolean {
     slots.style.minHeight = height;
   });
 
-  if (rooms.length === 0 || scrolls() === 0) return false;
+  const before = tooHigh();
+  if (rooms.length === 0 || before <= 1) return false;
   const scrolled = boxes.map((box) => box.scrollTop);
   const all = rooms.map(({ element }) => element.style);
-  const before = scrolls();
   for (const style of all) style.display = 'none';
-  const closedUp = scrolls();
+  const closedUp = tooHigh();
   for (const style of all) style.display = '';
   for (const [i, box] of boxes.entries()) box.scrollTop = scrolled[i] ?? 0;
   return closedUp < before - 1;

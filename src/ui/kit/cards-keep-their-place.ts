@@ -119,6 +119,8 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     page.addEventListener('resize', whileItStands(turned), { signal });
     const outermost = boxesAround(bank, page).at(-1);
     if (!outermost || typeof MutationObserver === 'undefined') return;
+    // What a tap opens counts at once: a page that then scrolls it into sight asks where it is.
+    outermost.addEventListener('click', whileItStands(look), { signal });
     const opened = new MutationObserver(whileItStands(look));
     // No `style`: that is what giving way changes itself, and it would look at the page for ever.
     opened.observe(outermost, {
@@ -130,16 +132,22 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     signal.addEventListener('abort', () => opened.disconnect());
   };
 
-  // By the first frame the board has its place in the page and can be measured.
-  view?.requestAnimationFrame(() => {
-    if (!bank.isConnected) return;
+  let awake = false;
+  /** In the page a board can be measured. That is right after the script that makes it and puts it
+   * there: by the first frame its slots would rise before the eyes of the child. */
+  const wake = () => {
+    if (!view || awake || !bank.isConnected) return;
+    awake = true;
     rowHeight = heightWhenFull(slots, bank, view);
     settle();
     watch(view);
-  });
+  };
+  queueMicrotask(wake);
+  view?.requestAnimationFrame(wake);
 
   return {
     lend(card, slot) {
+      wake();
       if (view) stood = standOf({ slots, bank });
       if (view && card.parentElement === bank) leaveRoom(card, view);
       slot.appendChild(card);

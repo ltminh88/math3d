@@ -27,6 +27,17 @@ const HEARS = {
   'a remark': ({ childList }: Watch) => childList === true,
 };
 
+/** Where something stands that the board may lie on. */
+const PLACES = {
+  'in the panel': { left: 0, high: 44, home: 'panel' },
+  'in a dissolved box of the panel': { left: 0, high: 44, home: 'dissolved' },
+  'beside the board': { left: 200, high: 44, home: 'panel' },
+  'floating over the card': { left: 0, high: 44, home: 'panel' },
+  'an empty line': { left: 0, high: 0, home: 'panel' },
+  'among the cards of the board': { left: 0, high: 44, home: 'order' },
+  'beyond the panel': { left: 0, high: 44, home: 'page' },
+} as const;
+
 /** A board in a panel that scrolls when what is in it gets higher than the panel, in a page that
  * would scroll as well. */
 function board(names: readonly string[], slotCount = names.length) {
@@ -68,7 +79,10 @@ function board(names: readonly string[], slotCount = names.length) {
     });
   const page = new BoardElement('body');
   const panel = new BoardElement('div');
+  /** A box of no size between the two: the panel lays out what is in it as its own parts. */
+  const card = new BoardElement('div');
   const step = new BoardElement('div');
+  const order = new BoardElement('div');
   const slots = counted(new BoardElement('div'));
   const bank = new BoardElement('div');
   let turns = 0;
@@ -81,7 +95,11 @@ function board(names: readonly string[], slotCount = names.length) {
   const cardsHigh = () => highWith(slots.children.map((slot) => slot.textContent)) + uncounted;
   const rowHeight = () =>
     Math.max(cardsHigh(), Number.parseFloat(String(slots.style.minHeight)) || 0);
+  const floating = new Set<SmallElement>();
+  const dissolved = new Set<SmallElement>([card]);
   const styleOf = (el: SmallElement) => ({
+    display: dissolved.has(el) ? 'contents' : 'block',
+    position: floating.has(el) ? 'absolute' : 'static',
     overflowY: el === panel || el === page ? 'auto' : 'visible',
     // A page tells six digits of a width.
     width: `${100 + names.indexOf(el.textContent) + turns}.4531px`,
@@ -98,8 +116,10 @@ function board(names: readonly string[], slotCount = names.length) {
       },
     },
   } as unknown as Document;
-  step.append(slots, bank);
-  panel.append(step);
+  order.append(slots, bank);
+  step.append(order);
+  card.append(step);
+  panel.append(card);
   page.append(panel);
   // Around everything that scrolls, something may stick out as it likes.
   const window = new BoardElement('html');
@@ -146,10 +166,21 @@ function board(names: readonly string[], slotCount = names.length) {
     ROW * Math.ceil(bank.children.length / 2) -
     (rowHeight() + bankHigh());
   const top = () => 100 - panel.scrollTop - Math.max(0, pushed - given());
-  Object.assign(slots, { getBoundingClientRect: () => ({ top: top() }) });
-  Object.assign(bank, {
-    getBoundingClientRect: () => ({ bottom: top() + rowHeight() + bankHigh() }),
-  });
+  const bottom = () => top() + rowHeight() + bankHigh();
+  /** Something that takes up a place on the screen. */
+  const standing = (part: BoardElement, at: () => { top: number; left: number; high: number }) =>
+    Object.assign(part, {
+      getBoundingClientRect: () => {
+        const { top: begins, left, high } = at();
+        return { left, right: left + 200, top: begins, bottom: begins + high, height: high };
+      },
+    });
+  standing(slots, () => ({ top: top(), left: 0, high: rowHeight() }));
+  standing(bank, () => ({ top: top() + rowHeight(), left: 0, high: bankHigh() }));
+  for (const box of [order, step])
+    standing(box, () => ({ top: top(), left: 0, high: bottom() - top() }));
+  // The panel is as high as what is in it.
+  standing(panel, () => ({ top: 50, left: 0, high: bottom() - 50 }));
   const cards = names.map((name) => {
     const card = new BoardElement('button');
     card.textContent = name;
@@ -173,7 +204,8 @@ function board(names: readonly string[], slotCount = names.length) {
       for (const then of [...onResize]) then();
     },
     leave: () => step.remove(),
-    listeners: () => onResize.size + watching.size,
+    comeBack: () => card.append(step),
+    listeners: () => onResize.size + watching.size + page.listening,
     /** A hint opens: the panel is `px` too high now, and the page has changed. */
     open: (px: number, where: 'in the panel' | 'beside it' = 'in the panel') => {
       tooHigh = px;
@@ -183,6 +215,35 @@ function board(names: readonly string[], slotCount = names.length) {
     push: (px: number) => {
       pushed = px;
       opens('a remark', panel);
+    },
+    /** In a card of fixed rows something begins `px` below the top of the board, whatever the board
+     * does: a button in the panel or wherever `where` says. */
+    somethingAt: (px: number, where: keyof typeof PLACES = 'in the panel') => {
+      const { left, high, home } = PLACES[where];
+      const part = new BoardElement('button');
+      standing(part, () => ({ top: 100 + px - panel.scrollTop, left, high }));
+      if (where === 'floating over the card') floating.add(part);
+      const homes = { panel, page, order, dissolved: new BoardElement('div') };
+      dissolved.add(homes.dissolved);
+      if (home === 'dissolved') panel.append(homes.dissolved);
+      homes[home].append(part);
+    },
+    /** What follows the board moves with it, `air` px under its lower edge. */
+    wordsRightUnderIt: (air: number) => {
+      const words = new BoardElement('p');
+      standing(words, () => ({ top: bottom() + air, left: 0, high: 20 }));
+      panel.append(words);
+    },
+    /** From its top to the lower edge of the bank. */
+    high: () => bottom() - top(),
+    /** A tap on the hint button in the panel; what opens with it makes the panel `px` too high. */
+    tapForAHint: (px: number) => {
+      const button = new BoardElement('button');
+      button.onclick = () => {
+        tooHigh = px;
+      };
+      panel.append(button);
+      button.click();
     },
     slotsGrow: (px: number) => {
       uncounted = px;
@@ -282,12 +343,33 @@ describe('the bank of an ordering board', () => {
 describe('the row of slots above it', () => {
   const NAMES = ['A', 'a name on two lines', 'B', 'a much longer name that takes four lines'];
 
-  it('is as high from the first frame on as with every card in it', () => {
+  it('is as high as with every card in it before the page is drawn for the first time', async () => {
     const b = board(NAMES);
-    b.drawn();
+    expect(b.row()).toBe('');
+    await Promise.resolve();
     expect(b.row()).toBe(`${34 + 4 * LINE}px`);
     expect(b.inSlots()).toBe('|||');
     expect(b.lying()).toBe(NAMES.join(' '));
+  });
+
+  it('or by the first frame, on a board that comes into the page later', async () => {
+    const b = board(NAMES);
+    b.leave();
+    await Promise.resolve();
+    b.comeBack();
+    b.drawn();
+    expect(b.row()).toBe(`${34 + 4 * LINE}px`);
+  });
+
+  it('is measured once: the first frame finds it as the first taps have left it', async () => {
+    const b = board(['A', 'B', 'C']);
+    await Promise.resolve();
+    const listeners = b.listeners();
+    for (const i of [0, 1, 2]) b.up(i);
+    b.open(-2 * ROW + 20);
+    b.drawn();
+    expect(b.heights()).toEqual([ROW, ROW, ROW - 20]);
+    expect(b.listeners()).toBe(listeners);
   });
 
   it('counts on the longest cards where some of them stay in the bank', () => {
@@ -348,6 +430,77 @@ describe('both give way', () => {
     b.tooHighBy(-5, 'step');
     b.up(0);
     expect([b.rooms().length, b.rowHigh()]).toEqual([0, 34 + LINE]);
+  });
+
+  it('to words that open under the board in a card of fixed rows, where nothing scrolls, with air between', () => {
+    // 56 px of slots and two rows of the bank, or what is left of them.
+    for (const [px, heights] of [
+      [56 + 2 * ROW, [ROW, ROW, ROW]],
+      [56 + 2 * ROW - 10, [ROW, ROW, ROW - 18]],
+      [56 + ROW - 10, [ROW - 18, ROW - 18, 0]],
+    ] as const) {
+      const b = board(['A', 'B', 'C']);
+      b.drawn();
+      for (const i of [0, 1, 2]) b.up(i);
+      b.somethingAt(px);
+      b.open(-1000);
+      expect(b.heights()).toEqual(heights);
+    }
+  });
+
+  it('to a button that stands there from the start, by what the row above keeps free', () => {
+    // The buttons of the workshop stand in such a box on a phone held sideways.
+    for (const where of ['in the panel', 'in a dissolved box of the panel'] as const) {
+      const b = board(['A', 'a much longer name that takes four lines', 'C']);
+      b.somethingAt(56 + 2 * ROW + 30, where);
+      b.drawn();
+      expect(b.high(), where).toBe(56 + 2 * ROW + 30 - 8);
+      expect(b.lying()).toBe('A a much longer name that takes four lines C');
+    }
+  });
+
+  it('to such a button altogether, when cards lie beside the rooms', () => {
+    const b = board(['A', 'B', 'C']);
+    b.somethingAt(56 + ROW + 5);
+    b.drawn();
+    b.up(0);
+    expect(b.lying()).toBe('B C');
+  });
+
+  it('but not to what the board does not lie on, however near that is', () => {
+    const near = [
+      ['beside the board', 40],
+      ['floating over the card', 40],
+      ['an empty line', 40],
+      ['among the cards of the board', 70],
+      ['beyond the panel', 40],
+      // Above the board, like the question.
+      ['in the panel', -60],
+    ] as const;
+    for (const [where, px] of near) {
+      const b = board(['A', 'B', 'C']);
+      b.somethingAt(px, where);
+      b.drawn();
+      for (const i of [0, 1, 2]) b.up(i);
+      expect(b.heights(), where).toEqual([ROW, ROW, ROW]);
+    }
+  });
+
+  it('nor to words that follow the board closely and move with it', () => {
+    for (const air of [0, 2]) {
+      const b = board(['A', 'B', 'C']);
+      b.wordsRightUnderIt(air);
+      b.drawn();
+      for (const i of [0, 1, 2]) b.up(i);
+      expect(b.heights()).toEqual([ROW, ROW, ROW]);
+    }
+  });
+
+  it('within the very tap that opens a hint, however early the taps come', () => {
+    const b = board(['A', 'B', 'C']);
+    for (const i of [0, 1, 2]) b.up(i);
+    b.tapForAHint(-2 * ROW + 20);
+    expect(b.heights()).toEqual([ROW, ROW, ROW - 20]);
   });
 
   it('at once when a card goes up', () => {
@@ -542,7 +695,7 @@ describe('both give way', () => {
     for (const news of ['turn', 'open'] as const) {
       const b = board(['A', 'B']);
       b.drawn();
-      expect(b.listeners()).toBe(2);
+      expect(b.listeners()).toBe(3);
       b.leave();
       if (news === 'turn') b.turn();
       else b.open(0);
@@ -614,7 +767,7 @@ describe('the cards in the slots stay under the finger', () => {
 
 describe('in another window', () => {
   it('the row is measured again, and so are the rooms: the cards come back to them', () => {
-    const b = board(['A', 'a name on two lines', 'C']);
+    const b = board(['A', 'a name on two lines', 'another name']);
     b.drawn();
     b.up(1);
     b.up(0);
@@ -622,7 +775,7 @@ describe('in another window', () => {
     b.turn();
     expect([b.row(), b.widths()]).toEqual(['56px', ['101.453125px', '102.453125px']]);
     b.back(0);
-    expect([b.lying(), b.inSlots()]).toEqual(['A · C', 'a name on two lines||']);
+    expect([b.lying(), b.inSlots()]).toEqual(['A · another name', 'a name on two lines||']);
   });
 
   it('the box around them is told to measure itself with all the rooms in it, before they give way', () => {

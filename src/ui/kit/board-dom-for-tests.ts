@@ -16,6 +16,20 @@ export class BoardElement extends SmallElement {
   /** The finger is on it. */
   pressed = false;
   scrollTop = 0;
+  /** How many are told of what happens to it, until they no longer want to be. */
+  listening = 0;
+  override addEventListener(
+    type: string,
+    listener: Parameters<SmallElement['addEventListener']>[1],
+    { signal }: { signal?: AbortSignal } = {},
+  ): void {
+    super.addEventListener(type, listener);
+    this.listening += 1;
+    signal?.addEventListener('abort', () => {
+      super.removeEventListener(type, listener);
+      this.listening -= 1;
+    });
+  }
   override querySelector(selector: string): SmallElement | null {
     if (selector !== ':active') return super.querySelector(selector);
     const pressed = (el: SmallElement): boolean =>
