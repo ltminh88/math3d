@@ -38,14 +38,13 @@ function heightWhenFull(slots: HTMLElement, bank: HTMLElement, view: Window): st
   return height;
 }
 
-/** A length as the page lays it out, in 64ths of a px. A page tells only six digits of it: cut like
- * that, a room was a hair narrower than its card, which then no longer fitted into a full row. */
-const exact = (length: string): string => `${Math.round(Number.parseFloat(length) * 64) / 64}px`;
-
-/** The size a card is laid out with: one that is pressed or popping up is drawn elsewhere. */
+/** The size a card is laid out with: one that is pressed or popping up is drawn elsewhere. A page
+ * tells six digits of a width and cuts what it is given down to the units it lays out in, which are
+ * finer the more dots a screen has: a hair more than it tells comes out as the width of the card.
+ * Anything else breaks a full row, for a room is then too narrow for its card or too wide itself. */
 function sizeOf(card: HTMLElement, view: Window): { width: string; height: string } {
   const { width, height } = view.getComputedStyle(card);
-  return { width: exact(width), height: exact(height) };
+  return { width: `${Number.parseFloat(width) + 0.001}px`, height };
 }
 
 export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): CardBank {
@@ -119,7 +118,8 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
     page.addEventListener('resize', whileItStands(turned), { signal });
     const outermost = boxesAround(bank, page).at(-1);
     if (!outermost || typeof MutationObserver === 'undefined') return;
-    // What a tap opens counts at once: a page that then scrolls it into sight asks where it is.
+    // What a tap opens counts at once: a page that then scrolls it into sight asks where it is. By
+    // then all that watches the page has had its turn, but not after a `click()` of a script.
     outermost.addEventListener('click', whileItStands(look), { signal });
     const opened = new MutationObserver(whileItStands(look));
     // No `style`: that is what giving way changes itself, and it would look at the page for ever.

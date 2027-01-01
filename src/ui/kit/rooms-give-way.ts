@@ -7,7 +7,8 @@
 import { questionBoxLooksAgain } from '../question-box-stays-put';
 import { liesOnTheNext, sticksOutOf } from './sticks-out';
 
-/** Where a card of the bank lay, as high as the card was. */
+/** Where a card of the bank lay, as high as the card was: in the words of the page, which the room
+ * has again as long as it stands. */
 export interface Room {
   readonly element: HTMLElement;
   readonly height: string;

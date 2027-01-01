@@ -19,13 +19,25 @@ afterEach(() => {
 
 const html = (el: SmallElement) => el as unknown as HTMLElement;
 const LINE = 22;
-type Watch = { attributes?: boolean; attributeFilter?: string[]; childList?: boolean };
+type Watch = {
+  attributes?: boolean;
+  attributeFilter?: string[];
+  characterData?: boolean;
+  childList?: boolean;
+};
+const hearsOf = (name: string, { attributes, attributeFilter }: Watch) =>
+  attributeFilter?.includes(name) ?? attributes === true;
 /** A hint is shown by taking a mark off its area, a remark is words in a line that was empty. */
 const HEARS = {
-  'a hint': ({ attributes, attributeFilter }: Watch) =>
-    attributeFilter?.includes('hidden') ?? attributes === true,
+  'a hint': (to: Watch) => hearsOf('hidden', to),
   'a remark': ({ childList }: Watch) => childList === true,
+  'another look of the card': (to: Watch) => hearsOf('class', to),
+  'longer words in a line': ({ characterData }: Watch) => characterData === true,
 };
+
+/** A page tells six digits of a length, also of one that it has been given and lays out in full. */
+const told = (length: string): string =>
+  length.replace(/^[\d.]+(?=px$)/, (px) => `${Number(Number(px).toPrecision(6))}`);
 
 /** Where something stands that the board may lie on. */
 const PLACES = {
@@ -40,7 +52,9 @@ const PLACES = {
 
 /** A board in a panel that scrolls when what is in it gets higher than the panel, in a page that
  * would scroll as well. */
-function board(names: readonly string[], slotCount = names.length) {
+function board(names: readonly string[], slotCount = names.length, dots = 1) {
+  /** So many units are a px to the page that lays out the board: the more dots, the more. */
+  const units = 64 * dots;
   const nextFrame: (() => void)[] = [];
   const onResize = new Set<() => void>();
   const watching = new Map<SmallElement, { tell: () => void; to: Watch }>();
@@ -67,9 +81,16 @@ function board(names: readonly string[], slotCount = names.length) {
   );
   const hearsStyle = ({ attributes, attributeFilter }: Watch) =>
     attributeFilter ? attributeFilter.includes('style') : attributes === true;
-  const counted = (made: BoardElement) =>
-    Object.defineProperty(made, 'style', {
+  /** The sizes an element has been given, in full. */
+  const given = new Map<SmallElement, Record<string, string>>();
+  const counted = (made: BoardElement) => {
+    given.set(made, made.style as Record<string, string>);
+    return Object.defineProperty(made, 'style', {
       value: new Proxy(made.style, {
+        get: (style, name) => {
+          const value = Reflect.get(style, name);
+          return typeof value === 'string' ? told(value) : value;
+        },
         set: (style, name, value) => {
           if ([...watching.values()].some(({ to }) => hearsStyle(to))) heardOfItself += 1;
           if (name !== 'display') untold = true;
@@ -77,6 +98,7 @@ function board(names: readonly string[], slotCount = names.length) {
         },
       }),
     });
+  };
   const page = new BoardElement('body');
   const panel = new BoardElement('div');
   /** A box of no size between the two: the panel lays out what is in it as its own parts. */
@@ -86,6 +108,10 @@ function board(names: readonly string[], slotCount = names.length) {
   const slots = counted(new BoardElement('div'));
   const bank = new BoardElement('div');
   let turns = 0;
+  /** As wide as the page has laid out the card, in its units. */
+  const widthOf = (name: string) => (100 + names.indexOf(name) + turns) * units + 29;
+  const highs = new Map<string, number>();
+  const highOf = (name: string) => highs.get(name) ?? ROW;
   /** A slot is as high as its card, and that as its lines: ten letters fit into one, twenty once
    * the device is turned. */
   const highWith = (texts: readonly string[]) =>
@@ -101,9 +127,8 @@ function board(names: readonly string[], slotCount = names.length) {
     display: dissolved.has(el) ? 'contents' : 'block',
     position: floating.has(el) ? 'absolute' : 'static',
     overflowY: el === panel || el === page ? 'auto' : 'visible',
-    // A page tells six digits of a width.
-    width: `${100 + names.indexOf(el.textContent) + turns}.4531px`,
-    height: el === slots ? `${rowHeight()}px` : `${ROW}px`,
+    width: told(`${widthOf(el.textContent) / units}px`),
+    height: told(`${el === slots ? rowHeight() : highOf(el.textContent)}px`),
   });
   const doc = {
     createElement: (tag: string) => counted(new BoardElement(tag)),
@@ -143,7 +168,9 @@ function board(names: readonly string[], slotCount = names.length) {
       : Math.max(
           ...lying
             .slice(0, 2)
-            .map((el) => (isCard(el) ? ROW : Number.parseFloat(String(el.style.height)))),
+            .map((el) =>
+              isCard(el) ? highOf(el.textContent) : Number.parseFloat(String(el.style.height)),
+            ),
         ) + rowsHigh(lying.slice(2));
   const bankHigh = () => rowsHigh(bank.children.filter((el) => el.style.display !== 'none'));
   /** On a phone held sideways the button stands beside the bank, and is as high. */
@@ -161,11 +188,11 @@ function board(names: readonly string[], slotCount = names.length) {
   /** What opens in the box takes so much from the picture above the board, which goes up by all
    * that the board does not give itself. */
   let pushed = 0;
-  const given = () =>
+  const givesItself = () =>
     Math.max(cardsHigh(), highWith(names)) +
     ROW * Math.ceil(bank.children.length / 2) -
     (rowHeight() + bankHigh());
-  const top = () => 100 - panel.scrollTop - Math.max(0, pushed - given());
+  const top = () => 100 - panel.scrollTop - Math.max(0, pushed - givesItself());
   const bottom = () => top() + rowHeight() + bankHigh();
   /** Something that takes up a place on the screen. */
   const standing = (part: BoardElement, at: () => { top: number; left: number; high: number }) =>
@@ -207,10 +234,19 @@ function board(names: readonly string[], slotCount = names.length) {
     comeBack: () => card.append(step),
     listeners: () => onResize.size + watching.size + page.listening,
     /** A hint opens: the panel is `px` too high now, and the page has changed. */
-    open: (px: number, where: 'in the panel' | 'beside it' = 'in the panel') => {
+    open: (
+      px: number,
+      where: 'in the panel' | 'beside it' = 'in the panel',
+      what: keyof typeof HEARS = 'a hint',
+    ) => {
       tooHigh = px;
-      opens('a hint', where === 'beside it' ? page : panel);
+      opens(what, where === 'beside it' ? page : panel);
     },
+    /** The card of this name is `px` high. */
+    cardHigh: (name: string, px: number) => {
+      highs.set(name, px);
+    },
+    widthOf,
     /** A remark opens where the picture above the board can still get smaller. */
     push: (px: number) => {
       pushed = px;
@@ -275,7 +311,9 @@ function board(names: readonly string[], slotCount = names.length) {
     lying: () => lyingIn(bank),
     rooms,
     heights: () => rooms().map(({ style }) => Number.parseFloat(String(style.height))),
-    widths: () => rooms().map(({ style }) => style.width),
+    /** As wide as the page lays out the rooms: it cuts what it is given down to whole units. */
+    widths: () =>
+      rooms().map((room) => Math.floor(Number.parseFloat(given.get(room)?.width ?? '') * units)),
     row: () => slots.style.minHeight ?? '',
     rowHigh: rowHeight,
     /** How far the cards in the slots have gone up. */
@@ -290,9 +328,17 @@ describe('the bank of an ordering board', () => {
     b.up(1);
     expect(b.lying()).toBe('A · C');
     const [room] = b.rooms();
-    // To the 64th of a px: in a full row a room that is a hair too narrow has no place for it.
-    expect(room?.style).toMatchObject({ width: '101.453125px', height: '56px', flex: 'none' });
+    expect(room?.style).toMatchObject({ height: '56px', flex: 'none' });
+    expect(b.widths()).toEqual([b.widthOf('B')]);
     expect(room?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('to a hair on every screen: a room too wide or too narrow breaks a full row', () => {
+    for (const dots of [1, 1.25, 1.5, 2, 2.625, 3, 3.5]) {
+      const b = board(['A', 'B', 'C'], 3, dots);
+      for (const i of [0, 1, 2]) b.up(i);
+      expect(b.widths(), `${dots} dots a px`).toEqual(['A', 'B', 'C'].map(b.widthOf));
+    }
   });
 
   it('keeps every room until the last card has gone up', () => {
@@ -641,9 +687,18 @@ describe('both give way', () => {
     b.open(0);
     expect([b.lying(), b.heights()]).toEqual(['A · ·', [ROW, 0]]);
     b.back(2);
-    expect([b.lying(), b.heights(), b.widths()]).toEqual(['A C ·', [0], ['101.453125px']]);
+    expect([b.lying(), b.heights(), b.widths()]).toEqual(['A C ·', [0], [b.widthOf('B')]]);
     b.back(1);
     expect([b.lying(), b.inSlots()]).toEqual(['A C B', '||']);
+  });
+
+  it('but into its own as long as that stands, whatever part of a px the card is high', () => {
+    const b = board(['A', 'B', 'C']);
+    b.cardHigh('B', 64.78125);
+    b.drawn();
+    for (const i of [0, 1, 2]) b.up(i);
+    b.back(1);
+    expect(b.lying()).toBe('· B ·');
   });
 
   it('beside a card, if there is such a room: a row without cards can give way later', () => {
@@ -689,6 +744,16 @@ describe('both give way', () => {
     b.placeFor(1);
     b.back(2);
     expect([b.lying(), b.inSlots()]).toEqual(['A B C', '||']);
+  });
+
+  it('at whatever news there is: each may make the box too low', () => {
+    for (const what of Object.keys(HEARS) as (keyof typeof HEARS)[]) {
+      const b = board(['A', 'B', 'C']);
+      b.drawn();
+      for (const i of [0, 1, 2]) b.up(i);
+      b.open(-2 * ROW + 20, 'in the panel', what);
+      expect(b.heights(), what).toEqual([ROW, ROW, ROW - 20]);
+    }
   });
 
   it('but nobody watches a board that has gone', () => {
@@ -749,6 +814,16 @@ describe('the cards in the slots stay under the finger', () => {
     expect([b.risen(), b.heights()]).toEqual([30, [ROW, ROW, ROW - 10]]);
   });
 
+  it('even when that card needs the height which the row of slots had given for the push', () => {
+    const b = board(['A', 'a name on two lines', 'C']);
+    b.drawn();
+    b.up(0);
+    b.push(LINE);
+    expect([b.risen(), b.row(), b.heights()]).toEqual([0, '56px', [ROW]]);
+    b.up(1);
+    expect([b.risen(), b.row(), b.heights()]).toEqual([0, '78px', [ROW - LINE, ROW - LINE]]);
+  });
+
   it('wherever the panel is scrolled to: that is no push', () => {
     const b = allUp();
     b.scroll(25);
@@ -767,13 +842,16 @@ describe('the cards in the slots stay under the finger', () => {
 
 describe('in another window', () => {
   it('the row is measured again, and so are the rooms: the cards come back to them', () => {
-    const b = board(['A', 'a name on two lines', 'another name']);
+    const names = ['A', 'a name on two lines', 'another name'];
+    const b = board(names);
     b.drawn();
     b.up(1);
     b.up(0);
-    expect([b.row(), b.widths()]).toEqual(['78px', ['100.453125px', '101.453125px']]);
+    const before = b.widths();
+    expect([b.row(), before]).toEqual(['78px', names.slice(0, 2).map(b.widthOf)]);
     b.turn();
-    expect([b.row(), b.widths()]).toEqual(['56px', ['101.453125px', '102.453125px']]);
+    expect([b.row(), b.widths()]).toEqual(['56px', names.slice(0, 2).map(b.widthOf)]);
+    expect(b.widths()).not.toEqual(before);
     b.back(0);
     expect([b.lying(), b.inSlots()]).toEqual(['A · another name', 'a name on two lines||']);
   });
@@ -787,10 +865,7 @@ describe('in another window', () => {
     const found: unknown[] = [];
     box.asksAnew = () => found.push(b.heights(), b.widths());
     b.turn();
-    expect(found).toEqual([
-      [ROW, ROW],
-      ['101.453125px', '102.453125px'],
-    ]);
+    expect(found).toEqual([[ROW, ROW], ['A', 'B'].map(b.widthOf)]);
     expect(b.heights()).toEqual([40, 40]);
   });
 
