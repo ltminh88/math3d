@@ -111,8 +111,8 @@ function mountWords(multi: boolean) {
     {
       pieces: ['Chú thỏ ', 0, ' và ', 1, ' chạy.'],
       choices: [
-        { id: 'nhút nhát', label: 'nhút nhát', correct: true },
-        { id: 'nhanh nhẹn', label: 'nhanh nhẹn', correct: true },
+        { id: 'nhút nhát', label: 'nhút nhát' },
+        { id: 'nhanh nhẹn', label: 'nhanh nhẹn' },
       ],
       multi,
       onChoose: (choice) => chosen.push(choice.id),
