@@ -166,3 +166,24 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* A low sideways phone: a sentence tapped in and a board of cards need the whole
+   width of the window, not the column beside the picture, or a group's cards
+   stand in a column too narrow for their words. The word to read steps down so
+   it stands inside the card. */
+@media (max-height: 520px) and (max-width: 700px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      .kit-sort,
+      .kit-in-text
+    ) {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
+    .viet1-word-line {
+    font-size: 28px;
+  }
+}
