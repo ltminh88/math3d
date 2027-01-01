@@ -93,7 +93,7 @@ export function shellFor(
       };
 }
 
-/** The ranges of the plan at their ends and middles, and four more windows. */
+/** The window ranges at their ends and middles, and the windows that have caught a card out. */
 export const WINDOWS: readonly (readonly [number, number])[] = [
   [360, 592],
   [390, 700],

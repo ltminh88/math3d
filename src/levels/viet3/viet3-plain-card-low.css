@@ -36,11 +36,12 @@
 }
 /* English choice answers a step down in the same widths, so
    "exclamation mark (!)" stands inside its button. */
-@media (min-width: 701px) and (max-width: 1100px) {
+@media (min-width: 701px) and (max-width: 1140px) {
   .level-layer
     .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
       [data-answers]
     ):lang(en)
+    [data-answers="phrases"]
     .kit-choices
     button {
     font-size: var(--viet-sentence-button);
