@@ -166,15 +166,20 @@
     .kit-choices:has(> .kit-choices__pair) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* The word asked about ran past its column at 640x360, over the answers: a little smaller,
-     and its story tighter. */
+  /* The question keeps the plan's floor of 18 px on every sideways phone, only tighter. */
   .level-layer
   .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
-    --viet-word: 28px;
-
     & .kit-step-card__story {
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1.15;
     }
+  }
+}
+/* The word asked about ran past its column at 640x360, over the answers: a little smaller in
+   the narrowest windows, and back to its full size wider than that. */
+@media (max-height: 520px) and (max-width: 700px) and (min-aspect-ratio: 21 / 20) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    --viet-word: 28px;
   }
 }

@@ -78,6 +78,19 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
           if (one.scrollWidth - one.clientWidth > 1)
             faults.push(`${at}: the ${name} scrolls sideways`);
         }
+        // The letters a child reads never go under the plan's floor: 18 px on a phone, 20 px
+        // in a low wide window, 22 px in a tall one.
+        const floor = innerWidth > 700 && innerHeight > 559 ? (innerHeight < 760 ? 20 : 22) : 18;
+        for (const one of panel.querySelectorAll<HTMLElement>(
+          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile',
+        )) {
+          if (one.getClientRects().length === 0 || !one.textContent?.trim()) continue;
+          const size = Number.parseFloat(getComputedStyle(one).fontSize);
+          if (size < floor - 0.01)
+            faults.push(
+              `${at}: "${one.textContent.trim().slice(0, 24)}" is ${size} px, under ${floor} px`,
+            );
+        }
         const parts = [
           ...panel.querySelectorAll<HTMLElement>(
             'button, .kit-step-card__story, .hint-area, .feedback',

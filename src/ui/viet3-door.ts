@@ -28,8 +28,7 @@ export function syncViet3Door(open: () => void, allowed: boolean): void {
     return;
   }
   // The row of a page already gone does not count.
-  const parent = english.parentElement ?? (english as unknown as { parent?: HTMLElement }).parent;
-  if (doors && parent === doors) return;
+  if (doors && [...doors.children].includes(english)) return;
   doors = undefined;
   const door = document.createElement('button');
   door.id = 'play-viet3';
