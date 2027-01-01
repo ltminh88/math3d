@@ -237,7 +237,7 @@
 }
 dialog {
   width: min(560px, calc(100vw - 28px));
-  max-height: calc(100dvh - 36px);
+  max-height: calc(100dvh - 2 * var(--edge)); /* question-box-place.css */
   overflow: auto;
   padding: 34px;
   border: 1px solid #fff5d4;

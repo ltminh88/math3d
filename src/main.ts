@@ -4,6 +4,7 @@ import './styles/game/game-styles-index.css';
 import './ui/dialog-close-touch-floor.css';
 import './ui/guide-sign-moved-aside.css';
 import './ui/ipad-dialogs.css';
+import './ui/question-box-place.css';
 import './styles/phone-dialogs.css';
 import './styles/phone-sticker-book.css';
 import './styles/half-ipad-dialogs.css';
