@@ -90,6 +90,7 @@
 /* The bank's rows stand at the button height too: left to stretch, they
    shrank when the remark opened and Xong under them moved up. */
 #dialog-content#dialog-content:has(> .daily-steps--viet3) .kit-step-card .kit-sort .kit-sort__bank {
+  align-content: start;
   grid-auto-rows: minmax(var(--v3-button), max-content);
 }
 
