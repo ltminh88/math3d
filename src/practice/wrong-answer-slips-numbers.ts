@@ -16,7 +16,7 @@ const timesAndPlus = (text: string) => /[×:]/.test(text) && /[+−]/.test(text)
 function swappedRead(slip: Slip) {
   const digits = digitsOf(told(slip, 'n'));
   const moved = digits[0] === digits[1] || digits[1] !== 0;
-  return moved ? 'slipDigitsSwapped' : 'slipReadEachDigit';
+  return moved ? 'slipDigitsSwapped' : 'slipZeroLeftOut';
 }
 
 const vnd = (label: Slip['wrongLabel']) => Number(String(label.params?.s).replace(/\D/g, ''));
@@ -28,8 +28,8 @@ function noteZeros({ wrongLabel, rightLabel }: Slip) {
 }
 
 /** The parts of the picture are not equal: counting them again would lead nowhere. */
-const shaded = (says: 'slipFracCountShaded' | 'slipFracSwapped') => (slip: Slip) =>
-  slip.rightLabel.key === 'noEqualParts' ? 'slipFracSameSize' : says;
+const shaded = ({ rightLabel }: Slip) =>
+  rightLabel.key === 'noEqualParts' ? 'slipFracSameSize' : 'slipFracCountShaded';
 
 const picksPicture = (slip: Slip) => slip.story === 'pickStory';
 
@@ -56,13 +56,13 @@ export const NUMBER_SLIPS: SlipTable = {
   'swapped-digits': {
     askReading: swappedRead,
     askCm2Read: swappedRead,
-    askCm2Write: ({ wrong, right }) =>
-      String(wrong).length === String(right).length ? 'slipDigitsSwapped' : 'slipReadEachDigit',
+    askCm2Write: 'slipDigitsSwapped',
     askExpanded: saying('slipExpandAddUp', 'n'),
     askWhichNumber: 'slipRiddleCheck',
   },
   'dropped-zero': { askReading: 'slipZeroLeftOut' },
   'wrong-place': {
+    askReading: 'slipReadEachDigit',
     askExpanded: saying('slipExpandAddUp', 'n'),
     askWhichNumber: 'slipRiddleCheck',
   },
@@ -72,11 +72,11 @@ export const NUMBER_SLIPS: SlipTable = {
   'wrong-denominator': {
     frac: 'slipFracUnderLine',
     word: (slip) => (picksPicture(slip) ? 'slipFracCountPicked' : 'slipFracWords'),
-    askShaded: shaded('slipFracCountShaded'),
+    askShaded: shaded,
   },
   'not-unit': {
     word: (slip) => (picksPicture(slip) ? 'slipFracTwoParts' : 'slipFracSwapped'),
-    askShaded: shaded('slipFracSwapped'),
+    askShaded: 'slipFracSwapped',
   },
   'unequal-parts': {
     word: 'slipFracPartsDiffer',

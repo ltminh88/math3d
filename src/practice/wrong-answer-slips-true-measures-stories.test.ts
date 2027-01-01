@@ -94,6 +94,10 @@ const tells = (c: SlipCase, vi: RegExp, en: RegExp) =>
     return words.test(text);
   });
 const fewer = (c: SlipCase) => c.story.key.startsWith('wpLess');
+const addsBoxes = (c: SlipCase) => !wrongWay(c).includes('×') && wrongWay(c).includes('+');
+const sharesLater = (c: SlipCase) =>
+  rightWay(c).startsWith(`${c.told.total} : ${c.told.boxes}`) &&
+  !wrongWay(c).startsWith(`${c.told.total} : ${c.told.boxes}`);
 
 const STORIES: Readonly<Record<string, Truth>> = {
   slipPartOfTheStory: (c) =>
@@ -107,10 +111,9 @@ const STORIES: Readonly<Record<string, Truth>> = {
     wrongWay(c).includes(`+ ${c.told.n}`) &&
     rightWay(c).includes(`× ${c.told.n}`) &&
     tells(c, new RegExp(`gấp ${c.told.n} lần`), new RegExp(`${c.told.n} times as many`)),
-  slipBoxesPlusThings: (c) =>
-    !wrongWay(c).includes('×') && wrongWay(c).includes('+') && tells(c, /hộp/, /box/),
-  slipBagsPlusThings: (c) =>
-    !wrongWay(c).includes('×') && wrongWay(c).includes('+') && tells(c, /túi/, /bag/),
+  slipBoxesPlusThings: (c) => addsBoxes(c) && tells(c, /hộp/, /box/),
+  slipCratesPlusThings: (c) => addsBoxes(c) && tells(c, /thùng/, /crate/),
+  slipBagsPlusThings: (c) => addsBoxes(c) && tells(c, /túi/, /bag/),
   slipSharingIsNotLess: (c) =>
     wrongWay(c).endsWith(`− ${c.told.n}`) && tells(c, /chia đều/, /shared? .*equal/),
   slipDividedIsNotFewer: (c) =>
@@ -134,10 +137,8 @@ const STORIES: Readonly<Record<string, Truth>> = {
   slipFewerNotMore: (c) =>
     wrongWay(c).startsWith(`${c.told.a} × ${c.told.n}`) &&
     rightWay(c).startsWith(`${c.told.a} : ${c.told.n}`),
-  slipOneBoxFirst: (c) =>
-    rightWay(c).startsWith(`${c.told.total} : ${c.told.boxes}`) &&
-    !wrongWay(c).startsWith(`${c.told.total} : ${c.told.boxes}`) &&
-    tells(c, /hộp/, /box/),
+  slipOneBoxFirst: (c) => sharesLater(c) && tells(c, /hộp/, /box/),
+  slipOneCrateFirst: (c) => sharesLater(c) && tells(c, /thùng/, /crate/),
   slipGivenAwayIsLess: (c) => evalExpr(wrongWay(c)) > n(c, 'a'),
   slipSharedIsLess: (c) =>
     evalExpr(wrongWay(c)) > n(c, 'a') + n(c, 'b') && tells(c, /chia đều/, /shared? .*equal/),

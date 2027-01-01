@@ -30,6 +30,15 @@ export interface SlipCase {
 
 const SEEDS = 60;
 
+/** Questions that sixty seeds never meet, found by a long search: fruit in crates instead of boxes,
+ * three look-alike digits, and a second sign worked out from left to right. */
+const RARE: readonly (readonly [string, 1 | 2 | 3, number])[] = [
+  ['wp-unit-then-times', 3, 1175],
+  ['wp-unit-then-times', 3, 1532],
+  ['num-read-write-1000', 3, 9238],
+  ['expr-choose-sign', 3, 1844],
+];
+
 const MATHS = [...SKILL_CATALOG, ...GRADE1_ENTRIES]
   .map((entry) => entry.id as string)
   .filter((id) => !/^(viet1-|en-)/.test(id));
@@ -69,16 +78,24 @@ let all: readonly SlipCase[] | undefined;
 
 /** Every wrong button that names its slip, with or without a remark of its own. */
 export function slipCases(): readonly SlipCase[] {
-  all ??= MATHS.flatMap((id) =>
-    ([1, 2, 3] as const).flatMap((tier) =>
-      Array.from({ length: SEEDS }, (_, seed) => casesOf(id, tier, seed + 1)).flat(),
+  all ??= [
+    ...MATHS.flatMap((id) =>
+      ([1, 2, 3] as const).flatMap((tier) =>
+        Array.from({ length: SEEDS }, (_, seed) => casesOf(id, tier, seed + 1)).flat(),
+      ),
     ),
-  );
+    ...RARE.flatMap(([id, tier, seed]) => casesOf(id, tier, seed)),
+  ];
   return all;
 }
 
-/** A number of the story or the question; NaN when it has none of that name. */
-export const n = (c: SlipCase, name: string): number => Number(c.told[name]);
+/** A number of the story or the question. A name that is not there is a fault of the test itself:
+ * two missing numbers would be "not equal" and prove nothing. */
+export function n(c: SlipCase, name: string): number {
+  const value = Number(c.told[name]);
+  if (Number.isNaN(value)) throw new Error(`${c.at} ${c.form} tells no ${name}`);
+  return value;
+}
 export const wrongNumber = (c: SlipCase): number => Number(c.wrong.params?.n);
 export const rightNumber = (c: SlipCase): number => Number(c.right.params?.n);
 export const calculation = (label: PromptRef): string => String(label.params?.text ?? '');

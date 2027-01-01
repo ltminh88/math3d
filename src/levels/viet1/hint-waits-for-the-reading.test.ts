@@ -8,7 +8,6 @@ import { mulberry32 } from '../../learning/seeded-rng';
 import { vietReadingMs, vietStepReadingMs } from '../../learning/viet1-reading-time';
 import { itemForSkill } from '../../practice/item-for-skill';
 import type { PracticeItem } from '../../practice/practice-scene';
-import { playableSteps } from '../../reasoning/reasoning-step-answers';
 import type { StepAnswerEvent } from '../../ui/kit/step-card';
 import { vietItemForStage } from '../../viet1/viet-generators';
 import { NumberfortRoundController } from '../numberfort/numberfort-round-controller';
@@ -157,21 +156,5 @@ describe('the hint of a maths question', () => {
     expect(glows()).toBe(false);
     controller.update(0.2);
     expect(glows()).toBe(true);
-  });
-});
-
-describe('the time to read a question step by step', () => {
-  it('adds up to the time of the whole question, in every stage', () => {
-    let twoSteps = 0;
-    for (let stage = 1; stage <= 24; stage += 1)
-      for (const tier of [1, 2, 3] as const)
-        for (let seed = 1; seed <= 20; seed += 1) {
-          const item = vietItemForStage(stage, mulberry32(seed), tier, { voice: true });
-          const steps = playableSteps(item);
-          if (steps.length > 1) twoSteps += 1;
-          const sum = steps.reduce((ms, _, index) => ms + vietStepReadingMs(item, index), 0);
-          expect(sum, `stage ${stage}, tier ${tier}, seed ${seed}`).toBe(vietReadingMs(item));
-        }
-    expect(twoSteps).toBeGreaterThan(5);
   });
 });

@@ -5,6 +5,9 @@ import { each, type Slip, type SlipTable, saying, told } from './wrong-answer-sl
 const calculation = ({ wrongLabel }: Slip) => String(wrongLabel.params?.text ?? '');
 const timesOrDivide = (text: string) => /[×:]/.test(text);
 
+/** Some shops keep their fruit in crates instead of boxes. */
+const inCrates = ({ story }: Slip) => story.endsWith('Crates');
+
 /** "Has fewer", and the child adds the difference: that is no part of this story. */
 function partOfTheStory(slip: Slip) {
   const turnedRound = slip.story.startsWith('wpLess') && !calculation(slip).includes('−');
@@ -13,7 +16,8 @@ function partOfTheStory(slip: Slip) {
 
 function added(slip: Slip) {
   if (slip.story.startsWith('wpTimesThen')) return saying('slipTimesIsNotMore', 'n')(slip);
-  return slip.story === 'exprStoryEat' ? 'slipBagsPlusThings' : 'slipBoxesPlusThings';
+  if (slip.story === 'exprStoryEat') return 'slipBagsPlusThings';
+  return inCrates(slip) ? 'slipCratesPlusThings' : 'slipBoxesPlusThings';
 }
 
 function tookAway(slip: Slip) {
@@ -21,9 +25,11 @@ function tookAway(slip: Slip) {
   return 'slipSharingIsNotLess';
 }
 
-function turnedRound({ story }: Slip) {
+function turnedRound(slip: Slip) {
+  const { story } = slip;
   if (story.startsWith('wpDivideThen')) return 'slipFewerNotMore';
-  if (story.startsWith('wpUnitThenTimes')) return 'slipOneBoxFirst';
+  if (story.startsWith('wpUnitThenTimes'))
+    return inCrates(slip) ? 'slipOneCrateFirst' : 'slipOneBoxFirst';
   return story === 'exprBracketsStorySub' ? 'slipGivenAwayIsLess' : 'slipSharedIsLess';
 }
 

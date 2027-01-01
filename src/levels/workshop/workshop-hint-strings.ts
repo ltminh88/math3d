@@ -131,7 +131,7 @@ const en: Record<keyof typeof vi, string> = {
   h3PerMark: 'Work out {capacity} ÷ {marks}.',
   h3JugCount: 'Each mark is {capacity} ÷ {marks} millilitres. Count the marks of water.',
   h3Poured: 'Work out {per} × {cups}.',
-  h3LeftMl: 'Take the millilitres taken out away from {total} ml.',
+  h3LeftMl: 'Start with {total} ml, then take away the honey that was spooned out.',
   h3Temp: 'Each small mark is {step} degrees. Count on from the number below the top.',
   h3Sum: 'Add the sides: {expr}.',
   h3Missing: 'Take the known sides away from {p}: {expr}.',

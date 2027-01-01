@@ -1,8 +1,8 @@
 // What the slip behind a wrong button sounds like: paths of line segments, perimeter, area.
 export const PERIMETER_AREA_SLIP_VI = {
   slipSquarePlusFour: 'Bạn mới cộng thêm 4. Hình vuông có 4 cạnh dài bằng nhau cơ mà.',
-  slipWireMinusFour: 'Bạn bớt đi 4 rồi. Sợi dây phải chia đều cho 4 cạnh cơ mà.',
-  slipAreaSidesAdded: 'Bạn cộng hai cạnh rồi. Diện tích là số ô vuông phủ kín hình cơ mà.',
+  slipWireMinusFour: 'Bạn bớt đi 4 rồi. Sợi dây phải chia đều cho 4 cạnh nhé.',
+  slipAreaSidesAdded: 'Bạn cộng hai cạnh rồi. Diện tích là số ô vuông phủ kín hình nhé.',
   slipPathCountPlusLength: 'Bạn cộng số đoạn với độ dài rồi. Phải cộng độ dài của cả {n} đoạn cơ.',
   slipFlowersAddedFace:
     'Bạn cộng số mặt với số bông rồi. Mặt nào cũng có {per} bông, vậy phải làm phép gì nhỉ?',
@@ -11,8 +11,8 @@ export const PERIMETER_AREA_SLIP_VI = {
   slipFlowersAddedVertex:
     'Bạn cộng số đỉnh với số bông rồi. Đỉnh nào cũng có {per} bông, vậy phải làm phép gì nhỉ?',
   slipThatIsPerimeter:
-    'Đó là chu vi, đi một vòng quanh hình. Diện tích là số ô vuông bên trong cơ mà.',
-  slipCutPerimeter: 'Bạn trừ chu vi của hình vuông nhỏ rồi. Phải trừ diện tích của nó cơ mà.',
+    'Đó là chu vi, đi một vòng quanh hình. Diện tích là số ô vuông bên trong nhé.',
+  slipCutPerimeter: 'Bạn trừ chu vi của hình vuông nhỏ rồi. Phải trừ diện tích của nó nhé.',
   slipThatIsArea: 'Đó là diện tích, số ô vuông bên trong. Chu vi là độ dài một vòng quanh hình cơ.',
   slipSideFromAreaByFour:
     'Bạn chia diện tích cho 4 rồi. Số nào nhân với chính nó thì ra diện tích nhỉ?',
@@ -20,7 +20,7 @@ export const PERIMETER_AREA_SLIP_VI = {
   slipLengthOnce: 'Bạn mới bớt chiều dài một lần. Trong chu vi có tới hai chiều dài cơ mà.',
   slipTwoSidesOnly: 'Bạn mới cộng hai cạnh. Nhìn hình đếm lại xem còn cạnh nào nữa không nhé.',
   slipWallSideToo: 'Bạn tính cả bốn cạnh rồi. Cạnh sát tường thì không cần nữa mà.',
-  slipSquareTwoSides: 'Bạn mới cộng 2 cạnh. Hình vuông có 4 cạnh cơ mà.',
+  slipSquareTwoSides: 'Bạn mới cộng 2 cạnh. Hình vuông có đủ 4 cạnh nhé.',
   slipWireHalved: 'Bạn mới chia đôi sợi dây. Hình vuông có 4 cạnh bằng nhau cơ mà.',
   slipAreaTimesTwo: 'Bạn nhân cạnh với 2 rồi. Hình vuông có mấy hàng ô, mỗi hàng mấy ô nhỉ?',
   slipWidthByFour: 'Bạn chia đều cho 4 cạnh rồi. Nhưng chiều dài với chiều rộng có bằng nhau đâu.',
@@ -28,10 +28,10 @@ export const PERIMETER_AREA_SLIP_VI = {
   slipPieceMissed: 'Bạn còn sót một đoạn rồi. Cộng đủ tất cả các đoạn nhé.',
   slipPathsAddAgain: 'Bạn tính lại độ dài từng đường nhé: có đoạn nào bị bỏ sót không?',
   slipSideTwice: 'Có cạnh bạn cộng hai lần rồi. Mỗi cạnh chỉ cộng một lần thôi nhé.',
-  slipCutSide: 'Bạn trừ cạnh của hình vuông nhỏ rồi. Phải trừ diện tích của nó cơ mà.',
+  slipCutSide: 'Bạn trừ cạnh của hình vuông nhỏ rồi. Phải trừ diện tích của nó nhé.',
   slipGapAdded: 'Chỗ chừa ra thì không phải rào hay viền. Vậy phải thêm hay bớt nhỉ?',
-  slipWrongSideAtWall: 'Cạnh sát tường là cạnh dài. Bạn lại bớt cạnh ngắn mất rồi.',
-  slipLengthUnit: 'Đơn vị đó để đo độ dài. Diện tích thì đếm bằng ô vuông cơ mà.',
+  slipWrongSideAtWall: 'Cạnh sát tường là cạnh dài, mà bạn lại bớt cạnh ngắn.',
+  slipLengthUnit: 'Đơn vị đó để đo độ dài. Diện tích thì đếm bằng ô vuông nhé.',
   slipOnePiece: 'Đó mới là một đoạn. Đường gấp khúc có {n} đoạn cơ mà.',
   slipFlowersOneFace: 'Đó mới là số bông ở một mặt. Khối lập phương có mấy mặt nhỉ?',
   slipFlowersOneEdge: 'Đó mới là số bông ở một cạnh. Khối lập phương có mấy cạnh nhỉ?',

@@ -95,7 +95,8 @@ const SHAPES: Readonly<Record<string, Truth>> = {
       ({ vertices }) => rightAngles(vertices) > rightAngles(corners(c)),
     ),
   slipShapesMissed: (c) => wrongNumber(c) < rightNumber(c),
-  slipShapesFirst: (c) => n(c, 'target') - wrongNumber(c) !== n(c, 'target') - rightNumber(c),
+  // Too few are missing: this child counted too many. "You missed some" would lead it astray.
+  slipShapesFirst: (c) => wrongNumber(c) < rightNumber(c) && wrongNumber(c) < n(c, 'target'),
   slipRulerThrees: (c) => scene(c, 'point-path').points.length >= 3,
   slipMidpointHalf: (c) => wrongNumber(c) === n(c, 'half'),
   slipMidpointEqual: (c) =>

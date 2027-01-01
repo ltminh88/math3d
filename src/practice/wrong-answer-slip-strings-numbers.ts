@@ -1,19 +1,19 @@
 // What the slip behind a wrong button sounds like: signs, whole numbers, bank notes, fractions.
 // A remark never states the answer; it names the slip and the next thing to look at.
 export const NUMBER_SLIP_VI = {
-  slipUnitsFirst: 'Hai bên khác đơn vị. Bạn đổi về cùng một đơn vị rồi mới so nhé.',
+  slipUnitsFirst: 'Hai số đo khác đơn vị. Bạn đổi về cùng một đơn vị rồi mới so nhé.',
   slipNotEqual: 'Dấu = chỉ dùng khi hai số bằng nhau. Bạn so lại từng chữ số nhé.',
   slipSignOpens: 'Dấu < và > luôn mở về phía số lớn hơn. Số nào lớn hơn nhỉ?',
   slipEachTeam: 'Bạn tính riêng mỗi tổ có tất cả bao nhiêu trước, rồi mới so nhé.',
   slipTimesFirstSide:
-    'Ở bên không có ngoặc, bạn làm nhân, chia trước rồi mới cộng, trừ. Tính lại từng bên nhé.',
+    'Bên nào không có ngoặc thì làm nhân, chia trước rồi mới cộng, trừ. Tính lại từng bên nhé.',
   slipTimesFirst: 'Có cả nhân, chia lẫn cộng, trừ thì làm nhân, chia trước nhé.',
   slipReadEachDigit:
     'Gần giống rồi, nhưng có chỗ chưa khớp. Bạn đọc lại từng chữ số, từ trái sang phải nhé.',
   slipDigitsSwapped: 'Đủ chữ số rồi, nhưng có chỗ bị đổi cho nhau. Bạn đọc từ trái sang phải nhé.',
   slipZeroLeftOut: 'Bạn bỏ sót một chữ số 0 rồi. Số này có mấy chữ số nhỉ?',
   slipExpandAddUp: 'Bạn thử cộng các số đó lại xem có ra đúng {n} không nhé.',
-  slipRiddleCheck: 'Bạn soi lại từng chữ số của số mình chọn: có đúng hàng đề cho không nhé.',
+  slipRiddleCheck: 'Bạn soi lại từng chữ số của số mình chọn xem có đúng hàng đề cho không nhé.',
   slipNoteZeroMore: 'Bạn đọc thừa một chữ số 0 rồi. Đếm lại số 0 in trên tờ tiền nhé.',
   slipNoteZeroLess: 'Bạn đọc thiếu một chữ số 0 rồi. Đếm lại số 0 in trên tờ tiền nhé.',
   slipNoteRead: 'Không phải tờ đó. Bạn đọc số in trên tờ tiền từ trái sang phải nhé.',
@@ -35,7 +35,7 @@ export const NUMBER_SLIP_EN: Record<keyof typeof NUMBER_SLIP_VI, string> = {
   slipNotEqual: 'Use = only when both numbers are the same. Compare the digits again.',
   slipSignOpens: 'The open side of < or > faces the bigger number. Which number is bigger?',
   slipEachTeam: 'Work out how many each team has in all first, then compare.',
-  slipTimesFirstSide: 'On the side with no brackets, do × and ÷ first. Work out each side again.',
+  slipTimesFirstSide: 'Where there are no brackets, do × and ÷ first. Work out each side again.',
   slipTimesFirst: 'With × or ÷ and + or − together, do × and ÷ first.',
   slipReadEachDigit:
     'Close, but not every digit matches. Read again, digit by digit from the left.',

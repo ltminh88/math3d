@@ -100,7 +100,7 @@ export const trr = defineStrings('reasoningRound', {
     thisStep: 'This step: {op}',
     opDivRem: '{total} : {per} = ? (remainder ?)',
     lookWp: 'Draw a bar model: each person is a bar; “n times as many” is n equal bars.',
-    lookWpReduce: 'Draw a bar model: “n times fewer” splits the long bar into n equal parts.',
+    lookWpReduce: 'Draw a bar model: “divided by n” splits the long bar into n equal parts.',
     lookTimesCompare: 'Draw a bar model: how many small bars make the big bar?',
     lookCompare: 'Draw a bar model: the bigger number gets the longer bar.',
     planTimesAdd: 'Find the second amount, then add the first amount.',
