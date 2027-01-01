@@ -118,6 +118,16 @@ describe('the new ways inside a step card', () => {
     expect(done?.querySelector('.kit-sr-only')?.textContent).not.toContain('bàn');
   });
 
+  it('a wrong Xong lets the words of the sentence go', () => {
+    const { root, answers, byAttr } = mount([inTextMulti]);
+    byAttr('data-choice', 'cat').click();
+    byAttr('data-choice', 'table').click();
+    root.querySelector('.kit-multi__done')?.click();
+    expect(answers.at(-1)?.correct).toBe(false);
+    expect(byAttr('data-choice', 'cat').getAttribute('aria-pressed')).toBe('false');
+    expect(byAttr('data-choice', 'table').getAttribute('aria-pressed')).toBe('false');
+  });
+
   it('cards sorted into groups answer the step', () => {
     const { root, answers, byAttr, completed } = mount([groupsMatch]);
     for (const [card, group] of [

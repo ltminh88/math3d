@@ -1,6 +1,7 @@
 // Outside the card, in the stage: every button of the screen is reachable at
 // its middle and does not lie on the card, and the question count is not
-// covered. The flying "+10 XP" is let pass. Runs in the page.
+// covered. The flying "+10 XP" is let pass. Runs in the page. Below it, the
+// faults for a button that moved between two measures of the card.
 import type { Measured } from './viet3-stage2-measure';
 
 export function outsideFaults(kind: string): string[] {
