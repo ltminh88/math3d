@@ -68,7 +68,13 @@ describe('Math Phase 11 cm² forms of meas-area-count (M5)', () => {
     expect([...seen].sort()).toEqual(Object.keys(CM2_ORACLES).sort());
   });
 
-  it('a wrong unit is explained; any other wrong pick keeps the generic sentence', () => {
+  it('a wrong unit or a slip in the number is explained; a near miss keeps the generic sentence', () => {
+    const KEY_OF: Readonly<Record<string, string>> = {
+      'wrong-unit': 'areaWrongUnit',
+      'swapped-digits': 'slipDigitsSwapped',
+      'wrong-step': 'slipAreasTakenAway',
+      'add-instead-of-times': 'slipCardsPlusArea',
+    };
     const tagged = new Set<string>();
     for (let seed = 0; seed < 400; seed++) {
       const item = draw(seed, 2);
@@ -85,8 +91,8 @@ describe('Math Phase 11 cm² forms of meas-area-count (M5)', () => {
           missNumber: 1,
         });
         tagged.add(String(o.misconception));
-        expect(out, `${item.story.key} ${o.misconception}`).toEqual(
-          o.misconception === 'wrong-unit' ? { key: 'areaWrongUnit' } : null,
+        expect(out?.key ?? null, `${item.story.key} ${o.misconception}`).toBe(
+          KEY_OF[String(o.misconception)] ?? null,
         );
       }
     }

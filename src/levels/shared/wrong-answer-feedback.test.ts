@@ -265,8 +265,8 @@ describe('wrongAnswerFeedback — levels', () => {
     expect(hasNoSpecificFeedback('meas-area-rect', round.item, 1)).toBe(true);
   });
 
-  it('market money-recognize keeps the generic sentence', () => {
+  it('market money-recognize says how the note was misread', () => {
     const item = itemForSkill('money-recognize', mulberry32(7), 1);
-    expect(hasNoSpecificFeedback('money-recognize', item, 1)).toBe(true);
+    expect(hasNoSpecificFeedback('money-recognize', item, 1)).toBe(false);
   });
 });

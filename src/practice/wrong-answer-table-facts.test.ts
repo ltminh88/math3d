@@ -78,7 +78,7 @@ describe('table-fact explainers', () => {
         if (o.misconception === 'compare-factors') {
           expect(got?.key).toBe('tableCompareFactors');
           hits++;
-        } else expect(got).toBeNull();
+        } else expect(['bugCompareEstimate', 'slipEachTeam']).toContain(got?.key);
       }
     }
     expect(hits).toBeGreaterThan(30);

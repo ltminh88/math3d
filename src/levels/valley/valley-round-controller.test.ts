@@ -146,8 +146,8 @@ describe('valley round controller — wrong-answer explanations (R42)', () => {
     expect(panel.feedback).toEqual([vs('notThere')]);
   });
 
-  it('keeps the generic sentence for geo-shape-classify', () => {
-    const { controller, panel, round, flow } = runValley('geo-shape-classify');
+  it('keeps the generic sentence for geo-midpoint', () => {
+    const { controller, panel, round, flow } = runValley('geo-midpoint');
     reachSteps(controller, flow, round);
     answerWrong(controller, round);
     const last = panel.feedback[panel.feedback.length - 1];

@@ -52,7 +52,8 @@ describe('Phase 9 explainers', () => {
         for (const o of step.options.filter((x) => !x.correct)) {
           const got = explain(item, i, o.id);
           const want = KEY_OF[o.misconception as string];
-          expect(got?.key ?? null, `${item.story.params?.a} ${o.misconception}`).toBe(want ?? null);
+          const said = want ? [want] : [null, 'slipShouldShrink', 'slipShouldGrow'];
+          expect(said, `${item.story.params?.a} ${o.misconception}`).toContain(got?.key ?? null);
           if (want) {
             seen.add(want);
             expect(got?.params?.n).toBe(item.story.params?.n);
