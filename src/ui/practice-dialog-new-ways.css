@@ -90,7 +90,7 @@
 /* The bank's rows stand at the button height too: left to stretch, they
    shrank when the remark opened and Xong under them moved up. */
 #dialog-content#dialog-content:has(> .daily-steps--viet3) .kit-step-card .kit-sort .kit-sort__bank {
-  grid-auto-rows: var(--v3-button);
+  grid-auto-rows: minmax(var(--v3-button), max-content);
 }
 
 /* On a tablet or a computer Xong stands beside the bank, as it does held
@@ -108,4 +108,19 @@
     min-width: 0;
     padding-inline: 2px;
   }
+}
+
+/* The box may stand nearer the window's edge, so what opens in it has room
+   below and the answers do not move up. */
+#dialog:has(> #dialog-content > .daily-steps--viet3) {
+  --edge: 4px;
+}
+
+/* Cards and group names in the box stand in tighter lines, so a word of two
+   syllables on two lines does not stretch the board past the window. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-sort
+  :is(.kit-sort__card, .kit-sort__name) {
+  line-height: 1.05;
 }
