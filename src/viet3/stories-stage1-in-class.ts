@@ -41,8 +41,8 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       },
       {
         ask: 'Về sau, Nam đặt cốc đậu ở đâu?',
-        right: 'cạnh cửa sổ',
-        wrong: ['trên bàn cô giáo', 'ngoài sân trường'],
+        right: 'cạnh cửa sổ lớp',
+        wrong: ['ngoài hiên lớp', 'góc vườn trường'],
         told: [9, 10],
       },
     ],
@@ -62,7 +62,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       {
         ask: 'Nam học được điều gì về cách tưới cây?',
         right: 'Đất khô thì mới tưới.',
-        wrong: ['Tưới càng nhiều càng tốt.', 'Giờ ra chơi nào cũng tưới.'],
+        wrong: ['Hai ngày tưới một lần.', 'Chỉ tưới vào buổi sáng.'],
         told: [8, 9],
       },
     ],
@@ -179,7 +179,7 @@ export const STORIES_IN_CLASS: readonly ReadingText[] = [
       {
         ask: 'Ngăn tủ cũng dán giấy màu để làm gì?',
         right: 'để biết sách nào cất vào đó',
-        wrong: ['để tủ sách trông đẹp hơn', 'để che những chỗ bị xước'],
+        wrong: ['để biết ngăn nào còn trống', 'để mỗi tổ nhớ ngăn của mình'],
         told: [8, 10],
       },
       {

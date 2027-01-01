@@ -90,7 +90,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       {
         ask: 'Cả nhà Bảo An định đi đâu?',
         right: 'về quê thăm bà',
-        wrong: ['ra chợ mua cam', 'tới chỗ bố làm'],
+        wrong: ['ra bến xe đón bà', 'sang nhà bác chơi'],
         told: [1, 2],
       },
       {
@@ -147,7 +147,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
       ],
       [
         'Chuyện đang đến đoạn hay nhất thì đèn trong nhà sáng lại.',
-        'Thu Hà chạy ra tắt đèn để nghe nốt phần cuối.',
+        'Thu Hà chạy ra tắt đèn điện để nghe nốt phần cuối.',
       ],
     ],
     plain: [
@@ -167,10 +167,10 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
     ],
     deep: [
       {
-        ask: 'Việc nào xảy ra trước tiên?',
-        right: 'Bố bật đèn pin.',
-        wrong: ['Em bé nín khóc.', 'Cả nhà kể chuyện.'],
-        told: [3, 4],
+        ask: 'Vừa mất điện, việc gì xảy ra trước tiên?',
+        right: 'Em bé khóc ré lên.',
+        wrong: ['Bố bật đèn pin.', 'Mẹ thắp ngọn nến.'],
+        told: [1, 2],
       },
       {
         ask: 'Vì sao em bé hết khóc?',
@@ -179,7 +179,7 @@ export const STORIES_AT_HOME: readonly ReadingText[] = [
         told: [6, 7],
       },
       {
-        ask: 'Vì sao Thu Hà tắt đèn khi đã có điện?',
+        ask: 'Có điện rồi, vì sao Thu Hà tắt đèn điện?',
         right: 'Bạn ấy muốn nghe hết chuyện.',
         wrong: ['Bạn ấy muốn đi ngủ sớm.', 'Bạn ấy muốn dỗ em bé.'],
         told: [10, 11],

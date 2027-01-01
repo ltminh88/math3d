@@ -53,15 +53,15 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
         told: [5, 6],
       },
       {
-        ask: 'Bố buông tay, vì sao Tú vẫn đạp tiếp?',
-        right: 'Tú không biết bố đã buông.',
-        wrong: ['Tú muốn đuổi kịp Hà.', 'Bố bảo Tú cứ đạp tiếp.'],
-        told: [8, 9],
+        ask: 'Tú biết bố đã buông tay khi nào?',
+        right: 'khi đã tới gốc bàng',
+        wrong: ['khi nghe Hà reo lên', 'khi nghe bố gọi to'],
+        told: [9, 10],
       },
       {
-        ask: 'Việc nào xảy ra sau cùng?',
-        right: 'Tú chỉ cho em của Hà tập.',
-        wrong: ['Bố tháo hai bánh phụ.', 'Tú đạp tới gốc bàng.'],
+        ask: 'Biết đi xe rồi, Tú làm gì?',
+        right: 'chỉ cho em của Hà tập',
+        wrong: ['rủ Hà đạp xe đi chơi', 'đạp xe về khoe với mẹ'],
         told: [10, 11],
       },
     ],
@@ -114,13 +114,13 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
       {
         ask: 'Vì sao Hải Yến không cho Bình trèo cây?',
         right: 'Cành cây dễ gãy.',
-        wrong: ['Cây ở xa quá.', 'Cây có nhiều gai.'],
+        wrong: ['Thân cây rất trơn.', 'Trên cây có tổ ong.'],
         told: [4, 5],
       },
       {
         ask: 'Hai bạn thử cách nào đầu tiên?',
-        right: 'giật dây',
-        wrong: ['thả lỏng dây', 'ngồi chờ gió'],
+        right: 'giật sợi dây',
+        wrong: ['rung cành cây', 'lấy sào khều'],
         told: [6, 7],
       },
       {
@@ -176,10 +176,10 @@ export const STORIES_OUTDOORS: readonly ReadingText[] = [
     ],
     deep: [
       {
-        ask: 'Việc nào xảy ra trước trận gió lớn?',
-        right: 'Sóc đào hố giấu hạt dẻ.',
-        wrong: ['Sóc đào tìm lại hạt dẻ.', 'Các bạn mang củ quả sang.'],
-        told: [2, 4],
+        ask: 'Trận gió lớn thổi tới khi nào?',
+        right: 'ngay đêm hôm ấy',
+        wrong: ['mấy hôm sau', 'đầu mùa đông'],
+        told: [3, 4],
       },
       {
         ask: 'Vì sao sóc không tìm lại được hết hạt dẻ?',

@@ -174,19 +174,19 @@ export const STORIES_AROUND_THE_CORNER: readonly ReadingText[] = [
       {
         ask: 'Vì sao Chi lạc mẹ?',
         right: 'Chi mải xem con rối.',
-        wrong: ['Mẹ mải mua đồ chơi.', 'Chi chạy đi tìm bạn.'],
+        wrong: ['Chi mải xem đu quay.', 'Chi mải chọn bóng bay.'],
         told: [3, 4],
       },
       {
         ask: 'Nhớ lời mẹ dặn, Chi đã làm gì?',
         right: 'đứng yên một chỗ',
-        wrong: ['gọi mẹ thật to', 'chạy ra cổng hội chợ'],
+        wrong: ['ra cổng chờ mẹ', 'tìm chú bảo vệ'],
         told: [5, 6],
       },
       {
         ask: 'Cô cho Chi đứng cao lên để làm gì?',
         right: 'để mẹ dễ nhìn thấy Chi',
-        wrong: ['để Chi xem rối cho rõ', 'để Chi nói vào loa'],
+        wrong: ['để Chi khỏi bị xô ngã', 'để Chi nói vào loa'],
         told: [8, 9],
       },
     ],

@@ -38,7 +38,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       {
         ask: 'Sáng thứ Hai, chiếc ô nằm ở đâu?',
         right: 'trên bàn của Bình',
-        wrong: ['trong cặp của Hà', 'ở ngay cửa lớp'],
+        wrong: ['trong ngăn bàn Bình', 'trên ghế của Bình'],
         told: [10, 11],
       },
     ],
@@ -50,9 +50,9 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
         told: [5, 6],
       },
       {
-        ask: 'Chiều hôm đó, việc nào xảy ra sau cùng?',
-        right: 'Hà che ô về nhà mình.',
-        wrong: ['Hai bạn cùng về nhà Bình.', 'Bình đưa ô cho Hà.'],
+        ask: 'Tan học, hai bạn đi đâu trước?',
+        right: 'về nhà Bình',
+        wrong: ['về nhà Hà', 'ra bến xe'],
         told: [8, 9],
       },
       { ask: 'Ai viết tấm thiệp?', right: 'Hà', wrong: ['Bình', 'cô giáo'], told: [10, 11] },
@@ -103,15 +103,15 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
     ],
     deep: [
       {
-        ask: 'Việc nào xảy ra ngay trước khi Bình vào sân?',
-        right: 'Nam phải ra ngoài.',
-        wrong: ['Đội bạn đá phạt đền.', 'Bình ôm gọn quả bóng.'],
+        ask: 'Bình vào sân lúc nào?',
+        right: 'giữa trận đấu',
+        wrong: ['lúc mới bắt đầu', 'gần hết trận'],
         told: [4, 5],
       },
       {
-        ask: 'Lúc vào sân, Bình thấy thế nào?',
-        right: 'rất hồi hộp',
-        wrong: ['rất tự tin', 'rất thoải mái'],
+        ask: 'Lúc vào sân, Bình hồi hộp ra sao?',
+        right: 'Tim cậu đập thình thịch.',
+        wrong: ['Hai chân cậu run run.', 'Hai tay cậu ướt mồ hôi.'],
         told: [4, 5],
       },
       {
@@ -169,7 +169,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       {
         ask: 'Vì sao nhóm không đổi người đóng nàng mây?',
         right: 'Không ai khác mặc vừa áo.',
-        wrong: ['Không ai khác muốn diễn.', 'Hải Yến không chịu đổi.'],
+        wrong: ['Không ai khác biết múa.', 'Ai cũng đã có vai rồi.'],
         told: [4, 5],
       },
       {
@@ -181,7 +181,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       {
         ask: 'Khi nào khán giả hiểu ra mọi chuyện?',
         right: 'lúc hai bạn ra chào',
-        wrong: ['lúc nàng mây bay lượn', 'trước lúc mở màn'],
+        wrong: ['lúc cô giáo kể lại', 'lúc cả nhóm chụp ảnh'],
         told: [10, 11],
       },
     ],

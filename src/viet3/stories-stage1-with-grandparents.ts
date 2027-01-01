@@ -53,9 +53,9 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
         told: [2, 3],
       },
       {
-        ask: 'Vì sao bà đưa tờ giấy ra xa rồi lại gần?',
-        right: 'Bà cố nhìn cho rõ chữ.',
-        wrong: ['Bà tìm chỗ cất tờ giấy.', 'Bà muốn khoe tờ giấy.'],
+        ask: 'Vì sao bà không đọc được tờ giấy?',
+        right: 'Chữ trên giấy nhỏ quá.',
+        wrong: ['Bà để quên kính ở quê.', 'Đèn trong nhà tối quá.'],
         told: [5, 6],
       },
       {
@@ -114,7 +114,7 @@ export const STORIES_WITH_GRANDPARENTS: readonly ReadingText[] = [
       {
         ask: 'Vì sao buổi sáng Lan không thấy ốc sên?',
         right: 'Chúng chỉ ra ngoài ban đêm.',
-        wrong: ['Ông đã bắt hết chúng.', 'Chúng ở vườn nhà khác.'],
+        wrong: ['Chúng nấp dưới các lá cải.', 'Chúng vùi mình trong đất.'],
         told: [3, 4],
       },
       {
