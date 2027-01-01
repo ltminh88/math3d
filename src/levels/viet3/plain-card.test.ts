@@ -51,6 +51,7 @@ describe('the card of a question without a text', () => {
 
   it('lets short words stand side by side, and goes by the longest answer', () => {
     expect(choiceOf(['ngủ', 'nghỉ ngơi', 'ghế']).dataset.answers).toBe('words');
+    expect(choiceOf(['ngủ', 'nghiêng về', 'ghế']).dataset.answers).toBe('phrases');
     expect(choiceOf(['ngủ', 'nghỉ ngơi', 'con nghé nhỏ']).dataset.answers).toBe('phrases');
     expect(choiceOf(['Vâng ạ.', 'ngủ', 'con nghé nhỏ']).dataset.answers).toBe('sentences');
     expect(choiceOf(['Ai đó?', 'ngủ']).dataset.answers).toBe('sentences');

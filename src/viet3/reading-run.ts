@@ -49,11 +49,11 @@ export function planReadingRun(
   return metLongestAgo(rng, texts, textMetAt)
     .slice(0, TEXTS)
     .flatMap((text) =>
-      four(text).map((question) => ({
+      four(text).map((question, at) => ({
         skillId,
         tier,
         factKey,
-        item: readingItem(rng, stage, tier, text, question),
+        item: { ...readingItem(rng, stage, tier, text, question), opensText: at === 0 },
       })),
     );
 }

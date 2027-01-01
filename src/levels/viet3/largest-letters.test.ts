@@ -6,8 +6,9 @@ import { useLargestLetters } from './largest-letters';
 /** A box 600 px high; every pixel of the letters makes its text 25 px longer. */
 function box(most: number, least: number, growth = 25, height = 600) {
   const given: number[] = [];
+  const sheet = { '--most': most, '--least': least };
   vi.stubGlobal('getComputedStyle', () => ({
-    getPropertyValue: (name: string) => ` ${name === '--most' ? most : least}px`,
+    getPropertyValue: (name: keyof typeof sheet) => ` ${sheet[name]}px`,
   }));
   const element = {
     clientHeight: height,
@@ -22,7 +23,7 @@ function box(most: number, least: number, growth = 25, height = 600) {
       },
     },
   };
-  return { element: element as unknown as HTMLElement, given };
+  return { element: element as unknown as HTMLElement, given, sheet };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -47,10 +48,14 @@ describe('the letters of a text', () => {
   });
 
   it('change without losing the place in a text that scrolls', () => {
-    const { element } = box(28, 22, 60);
+    const { element, sheet } = box(28, 22, 60);
     useLargestLetters(element);
-    element.scrollTop = element.scrollHeight / 2;
+    const before = element.scrollHeight;
+    element.scrollTop = before / 2;
+    // The device is turned, and its other window has smaller letters for a long text.
+    sheet['--least'] = 18;
     useLargestLetters(element);
+    expect(element.scrollHeight).toBeLessThan(before);
     expect(element.scrollTop).toBe(element.scrollHeight / 2);
   });
 });

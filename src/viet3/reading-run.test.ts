@@ -96,6 +96,18 @@ describe('a run of a reading stage', () => {
     },
   );
 
+  it('asks them in the order the table has them, which is the order of the text', () => {
+    const order = ['Ai?', 'Ở đâu?', 'Cái gì?', 'Vì sao?', 'Việc nào trước?', 'Học được gì?'];
+    for (const tier of [1, 2, 3] as const)
+      for (let seed = 1; seed <= 50; seed++) {
+        const items = run(seed, { tier });
+        for (const four of [items.slice(0, 4), items.slice(4)]) {
+          const places = asked(four).map((ask) => order.indexOf(String(ask)));
+          expect(places, `seed ${seed}`).toEqual([...places].sort((a, b) => a - b));
+        }
+      }
+  });
+
   it('asks every question of a text sooner or later', () => {
     for (const tier of [1, 2, 3] as const) {
       const met = new Set<unknown>();

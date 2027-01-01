@@ -11,6 +11,8 @@ export type ReadingItem = Grade1Item & {
   readonly text: ReadingText;
   /** The sentences that tell it, counted from 1: the second hint marks them. */
   readonly told: ReadingQuestion['told'];
+  /** The text is still to be read: the first question a run asks about it. */
+  readonly opensText?: boolean;
 };
 
 export const isReadingItem = (item: ReasoningItem): item is ReadingItem => 'told' in item;

@@ -1,9 +1,9 @@
 // When the hint offers itself: after ten quiet seconds. A Vietnamese question is read first, and its
-// quiet begins only when a beginner can have read it; a maths question has no time to read. The
+// quiet begins only when the child can have read it; a maths question has no time to read. The
 // hint button itself can be pressed at any moment.
 
 import { type HintState, shouldOfferHint } from '../../learning/hint-ladder';
-import { vietStepReadingMs } from '../../learning/viet1-reading-time';
+import { stepReadingMs } from '../../learning/reading-time';
 import type { ReasoningItem } from '../../reasoning/reasoning-types';
 
 export class HintWait {
@@ -12,7 +12,7 @@ export class HintWait {
 
   /** A step has opened, and nothing of it is read yet. */
   stepOpens(item: ReasoningItem, stepIndex: number): void {
-    this.quietMs = -vietStepReadingMs(item, stepIndex);
+    this.quietMs = -stepReadingMs(item, stepIndex);
   }
 
   /** The child did something: the quiet begins anew, what is left to read stays. */
