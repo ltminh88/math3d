@@ -85,7 +85,7 @@ export const STORIES_AFTER_LESSONS: readonly ReadingText[] = [
       {
         ask: 'Ngồi trên ghế, Bình làm gì?',
         right: 'ghi lại các cú sút',
-        wrong: ['hò reo cổ vũ', 'vẽ các bạn đá bóng'],
+        wrong: ['hò reo cho đội nhà', 'vẽ các bạn đá bóng'],
         told: [2, 3],
       },
       {
