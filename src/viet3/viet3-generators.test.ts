@@ -167,3 +167,21 @@ describe('the fingerprint of a grade-3 question', () => {
     expect(itemSignature(turned)).toBe(itemSignature(item));
   });
 });
+
+describe('a stage 3 run', () => {
+  it('never asks about the same sentence twice, at any step', () => {
+    for (const box of [1, 3, 5])
+      for (let seed = 1; seed <= 300; seed++) {
+        const learning = {
+          stats: () => ({ 'sk:viet3-stage3': { box, correct: 1, wrong: 0, seen: [] } }),
+          rng: mulberry32(seed * 17 + box),
+        } as unknown as LevelLearning;
+        const asked = planStageRun(learning, 8, ['viet3-stage3']).map(({ item }) =>
+          String((item as Viet3Item).numbers ?? '').replace(/[.?!]$/, ''),
+        );
+        expect(new Set(asked).size, `box ${box} seed ${seed}: ${asked.join(' | ')}`).toBe(
+          asked.length,
+        );
+      }
+  });
+});

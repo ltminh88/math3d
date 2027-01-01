@@ -95,7 +95,9 @@ describe('a sentence written in three ways', () => {
         const words = about.split(' ');
         return one.split(' ').flatMap((word, at) => (word === words[at] ? [] : [at]));
       });
-      expect(others.map((at) => at.length)).toEqual([1, 1]);
+      expect(others.map((at) => at.length).sort()).toSatisfy((lengths: number[]) =>
+        lengths.every((n) => n === 1 || n === 2),
+      );
       expect(others[0]).not.toEqual(others[1]);
     }
     expect(new Set(all.map(({ about }) => about)).size).toBe(sentences.length);
@@ -114,4 +116,22 @@ it('tells the rule where there is one, and never where there is none', () => {
     );
     if (last.includes('chỉ đứng trước')) expect(last).toContain(`Chữ ${long} chỉ`);
   }
+});
+
+describe('which sentence is spelled right', () => {
+  it('does not give itself away as the one most like the other two', () => {
+    let alike = 0;
+    const all = dealt(rightSentence);
+    for (const { step } of all) {
+      const shown = printed(step, true).concat(printed(step, false));
+      const shared = (a: string, b: string): number =>
+        a.split(' ').filter((word, at) => word === b.split(' ')[at]).length;
+      const scores = shown.map((one) =>
+        shown.filter((other) => other !== one).reduce((sum, other) => sum + shared(one, other), 0),
+      );
+      if (scores[0] === Math.max(...scores) && scores.filter((n) => n === scores[0]).length === 1)
+        alike++;
+    }
+    expect(alike / all.length).toBeLessThanOrEqual(0.5);
+  });
 });

@@ -100,7 +100,13 @@ export function fillLetters(rng: Rng): Viet3Question {
 export function rightSentence(rng: Rng): Viet3Question {
   const { pair, first, second, other, fill } = sentenceWithGaps(rng);
   const about = fill(first, second);
-  const written = [about, fill(other(first), second), fill(first, other(second))];
+  // Three wrong sentences, two taken: with only the two one-place-wrong ones, the right
+  // sentence was always the one most like the other two, and gave itself away.
+  const wrong = shuffle(rng, [
+    fill(other(first), second),
+    fill(first, other(second)),
+    fill(other(first), other(second)),
+  ]).slice(0, 2);
   return {
     kind: 'right-sentence',
     about,
@@ -108,7 +114,7 @@ export function rightSentence(rng: Rng): Viet3Question {
     step: {
       kind: 'choice',
       prompt: NO_PROMPT,
-      options: shuffle(rng, written).map((text) => ({
+      options: shuffle(rng, [about, ...wrong]).map((text) => ({
         id: text,
         label: sentence(text),
         correct: text === about,
