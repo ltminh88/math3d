@@ -1,6 +1,6 @@
 # Sáu test cũ: nội dung sửa từng dòng
 
-Đi cùng [plan.md](plan.md). Chưa áp dụng; chờ duyệt. Dòng bắt đầu bằng `-` là dòng cũ, `+` là dòng mới.
+Đi cùng [plan.md](plan.md). Đã duyệt và áp dụng. Dòng bắt đầu bằng `-` là dòng cũ, `+` là dòng mới.
 
 ```diff
 diff --git a/src/levels/market/market-round-controller.test.ts b/src/levels/market/market-round-controller.test.ts
