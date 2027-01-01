@@ -1,0 +1,9 @@
+/* A plain card in a window over 700 wide and under 760 high: four phrase
+   answers in one column stood past the foot of the card at 704x670, so the
+   answers step down and keep well over the 56px a target needs here. */
+@media (min-width: 701px) and (max-height: 760px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    --g1-answer: 72px;
+  }
+}

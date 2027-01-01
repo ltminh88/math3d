@@ -1,8 +1,7 @@
-// Measuring one card of stage 2 where it stands, in a stage shell or the practice box:
-// nothing scrolls or covers words, the sentence stands once across the card, every word
-// of it is one size, cards and group names keep their size, and every target is big
-// enough with room around it. Returns the faults and where the buttons stand, so a
-// caller can say whether a hint or a wrong answer moved one.
+// Measuring one card of stage 2 where it stands, in the stage or the practice box:
+// nothing scrolls or covers words, the sentence stands once across the card in one
+// size, and every target is big enough with room around it. Returns the faults and
+// where the buttons stand, so a caller can say whether anything moved one.
 import type { Page } from '@playwright/test';
 import { outsideFaults } from './viet3-stage2-outside';
 

@@ -7,7 +7,13 @@ import type { Viet3Item } from '../../src/viet3/viet3-item';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { type Press, presser } from './two-profiles-stand-in';
 import { type Language, openViet3 } from './viet3-open-the-subject';
-import { longestOfEachKind, practiceDraws, type Shell, shellFor } from './viet3-stage2-draws';
+import {
+  longestOfEachKind,
+  practiceDraws,
+  type Shell,
+  shellFor,
+  WINDOWS,
+} from './viet3-stage2-draws';
 import { measureCard, movedFaults } from './viet3-stage2-measure';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
@@ -15,35 +21,6 @@ test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'desktop-chromium', 'sets its own window sizes');
 });
-
-/** The ranges of the plan at their ends and middles, and four more windows. */
-const WINDOWS: readonly (readonly [number, number])[] = [
-  [360, 592],
-  [390, 700],
-  [430, 932],
-  [360, 932],
-  [430, 592],
-  [640, 340],
-  [740, 390],
-  [844, 430],
-  [932, 340],
-  [932, 430],
-  [744, 694],
-  [834, 1000],
-  [1024, 810],
-  [1194, 1180],
-  [1366, 694],
-  [1366, 1180],
-  [438, 670],
-  [570, 900],
-  [704, 1194],
-  [438, 1194],
-  [704, 670],
-  [375, 647],
-  [360, 616],
-  [694, 748],
-  [748, 720],
-];
 
 /** Play one card through its states by real taps, measuring each; returns the faults. */
 async function playCard(

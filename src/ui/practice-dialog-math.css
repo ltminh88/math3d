@@ -24,6 +24,9 @@
   #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) {
     grid-template-columns: minmax(0, 1fr);
   }
+  #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) .kit-step-card__steps {
+    grid-column: 1;
+  }
   /* The words stay in sight while the steps beside them scroll. */
   #dialog-content .kit-step-card__story {
     position: sticky;
@@ -180,5 +183,13 @@
   }
   #dialog-content:has(> .daily-steps):has(.feedback:not(:empty)) > .daily-next {
     margin-top: 4px;
+  }
+}
+
+/* In a wide, tall window the sorting board's Xong is a 56px target, as in
+   the stage; the dialog's own button size would keep it at 44. */
+@media (min-width: 701px) and (min-height: 560px) {
+  #dialog-content .kit-sort .kit-match__done {
+    min-height: 56px;
   }
 }

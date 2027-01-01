@@ -3,6 +3,7 @@
 import type { Grade1StageScene } from '../math1/grade1-stage-scene';
 import { VIET_CARD } from '../viet1/viet1-card';
 import './viet3-plain-card.css';
+import './viet3-plain-card-low.css';
 
 /** Words stand side by side, a phrase has a row of its own, and a sentence, or the cards of one,
     the whole width of the card. */
