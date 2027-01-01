@@ -212,6 +212,8 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
       answer(false);
       await frame();
       measure('wrong, hints open');
+      // The place just tapped rests 400ms after a wrong answer.
+      await new Promise((resolve) => setTimeout(resolve, 450));
       answer(true);
       await frame();
       const next = panel.querySelector<HTMLElement>('.numberfort-next');

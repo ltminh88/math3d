@@ -1,0 +1,47 @@
+/* The two new ways to answer in the practice dialog: a sentence tapped in
+   its words and a board of cards sorted into groups. */
+@media (max-height: 520px) {
+  /* A sentence tapped in and a board of cards span the dialog under the
+     command: in the right-hand column a group's cards were 35px wide. */
+  #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dialog-content .kit-step-card:has(.kit-sort, .kit-in-text) .kit-step-card__steps {
+    grid-column: 1;
+  }
+  /* Xong stands beside the bank, as on an upright phone: under it, the board
+     and an open hint together stood past the dialog and the hint lay over
+     Xong. */
+  #dialog-content .kit-step-card .kit-sort {
+    grid-template-areas: "groups groups" "bank done";
+    grid-template-columns: minmax(0, 1fr) 64px;
+  }
+  #dialog-content .kit-step-card .kit-sort .kit-match__done {
+    min-width: 0;
+    padding-inline: 2px;
+  }
+}
+
+/* In a wide, tall window the sorting board's Xong is a 56px target, as in
+   the stage; the dialog's own button size would keep it at 44. */
+@media (min-width: 701px) and (min-height: 560px) {
+  #dialog-content .kit-sort .kit-match__done {
+    min-height: 56px;
+  }
+}
+
+/* A sentence tapped in or a board of cards in a tall enough window: the hint
+   and the remark keep their room from the start, so the centred dialog does
+   not grow and carry the words away from the finger when they arrive. */
+@media (min-width: 560px) and (min-height: 600px) {
+  #dialog-content:has(.kit-sort, .kit-in-text) > .daily-hint-area {
+    display: block;
+    min-height: 44px;
+  }
+  #dialog-content:has(.kit-sort, .kit-in-text) > .daily-hint-area[hidden] {
+    visibility: hidden;
+  }
+  #dialog-content:has(.kit-sort, .kit-in-text) > .feedback {
+    min-height: 44px;
+  }
+}

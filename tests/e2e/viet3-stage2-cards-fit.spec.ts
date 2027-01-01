@@ -157,7 +157,16 @@ for (const language of ['vi', 'en'] as const)
           );
           await expect(page.locator('.viet1-panel .kit-step').first()).toBeVisible();
         }
-        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await page.evaluate(async () => {
+          // The Vietnamese subset loads only when a Vietnamese card first
+          // shows; load it before measuring, or the first window is
+          // measured in a fallback font.
+          await Promise.all([
+            document.fonts.load('700 20px Nunito', 'nấu nướng mênh mông'),
+            document.fonts.load('700 20px "Baloo 2"', 'nấu nướng mênh mông'),
+          ]);
+          await document.fonts.ready;
+        });
         const items = longestOfEachKind();
         expect(items.map((item) => item.kind).sort()).toEqual(
           ['odd-word', 'sort-words', 'two-in-sentence', 'word-in-sentence', 'word-kind'].sort(),
@@ -165,7 +174,7 @@ for (const language of ['vi', 'en'] as const)
         const draws = practiceDraws();
         expect(draws).toHaveLength(3);
         const faults: string[] = [];
-        for (const [width, height] of WINDOWS.slice(part * 6, part * 6 + 6)) {
+        for (const [width, height] of WINDOWS.slice(part * 7, part * 7 + 7)) {
           await page.setViewportSize({ width, height });
           const walks =
             where === 'stage'

@@ -1,4 +1,4 @@
-// The cards the stage-2 fit spec plays: the longest of every kind in the stage, and
+// The cards the stage-2 fit spec plays: the widest-worded of every kind in the stage, and
 // the first practice draw of each new way, with the shell each is shown in.
 import type { Page } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
@@ -11,14 +11,41 @@ export interface Shell {
   show(): Promise<void>;
 }
 
-/** One of every kind stage 2 asks, the longest of four hundred draws each. */
+/** The widest word an item puts on a button, in rough letter widths: the
+    word that overflows first is the one to measure, not the longest JSON.
+    A phrase answer gets a wider button than a word answer, so it counts
+    for less. */
+function widestWord(item: Viet3Item): number {
+  const step = item.steps[0];
+  const words =
+    step?.kind === 'choice' || step?.kind === 'multi'
+      ? step.options.map((one) => one.label.params?.sentence ?? one.label.text ?? one.id)
+      : step?.kind === 'match'
+        ? step.left.map((one) => one.params?.sentence ?? one.text ?? '')
+        : [];
+  const width = (word: string) =>
+    [...word].reduce(
+      (sum, letter) =>
+        sum + (letter === 'm' || letter === 'w' ? 0.92 : letter === ' ' ? 0.28 : 0.55),
+      0,
+    );
+  const widest = Math.max(0, ...words.map(width));
+  return words.some((word) => word.length > 9) ? widest * 0.4 : widest;
+}
+
+/** One of every kind stage 2 asks, the widest-worded of four hundred draws each. */
 export function longestOfEachKind(): Viet3Item[] {
   const byKind = new Map<string, Viet3Item>();
   for (const tier of [1, 2] as const)
     for (let seed = 1; seed <= 400; seed++) {
       const item = viet3ItemForStage(2, mulberry32(seed * 31 + tier), tier);
       const held = byKind.get(item.kind);
-      if (!held || JSON.stringify(item).length > JSON.stringify(held).length)
+      if (
+        !held ||
+        widestWord(item) > widestWord(held) ||
+        (widestWord(item) === widestWord(held) &&
+          JSON.stringify(item).length > JSON.stringify(held).length)
+      )
         byKind.set(item.kind, item);
     }
   return [...byKind.values()];
@@ -96,4 +123,7 @@ export const WINDOWS: readonly (readonly [number, number])[] = [
   [667, 375],
   [740, 360],
   [812, 375],
+  [744, 1109],
+  [768, 1000],
+  [1080, 786],
 ];

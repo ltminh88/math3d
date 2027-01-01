@@ -10,3 +10,39 @@
     min-height: 70px;
   }
 }
+
+/* Word answers in a window 701-800 wide: the widest word of stage 2
+   ("mênh mông") stood wider than its button, which never wraps. Narrower
+   padding and letters a step down keep every word inside, never under
+   22px, or 20px in a window under 760 high. */
+@media (min-width: 701px) and (max-width: 800px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
+    [data-answers="words"]
+    .kit-choices
+    button {
+    padding-inline: 4px;
+    font-size: 22px;
+  }
+}
+@media (min-width: 701px) and (max-width: 800px) and (min-height: 900px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers])
+    [data-answers="words"]
+    .kit-choices
+    button {
+    font-size: 26px;
+  }
+}
+/* English choice answers a step down in the same widths, so
+   "exclamation mark (!)" stands inside its button. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has(
+      [data-answers]
+    ):lang(en)
+    .kit-choices
+    button {
+    font-size: var(--viet-sentence-button);
+  }
+}
