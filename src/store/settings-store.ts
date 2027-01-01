@@ -3,8 +3,9 @@ import { type QuickCheckState, sanitizeQuickCheckByProfile } from './quick-check
 
 export type QualityTier = 'auto' | 'low' | 'medium' | 'high';
 
-/** Which welcome button the child picked last: the 3D world, or the English home. */
-export type PlayMode = 'game' | 'english';
+/** Which welcome button the child picked last: the 3D world, or the page of stages at one of its
+ * subjects. */
+export type PlayMode = 'game' | 'english' | 'viet3';
 
 export interface Settings {
   lang: 'vi' | 'en';
@@ -55,6 +56,7 @@ export interface SettingsStore {
 }
 
 const QUALITY: readonly QualityTier[] = ['auto', 'low', 'medium', 'high'];
+const PLAY_MODES: readonly PlayMode[] = ['game', 'english', 'viet3'];
 
 /** Keeps only valid, correctly typed fields; anything else falls back to the default. */
 export function sanitizeSettings(raw: unknown): Settings {
@@ -70,7 +72,7 @@ export function sanitizeSettings(raw: unknown): Settings {
     qualityTier: QUALITY.find((q) => q === r.qualityTier) ?? d.qualityTier,
     music: bool(r.music, d.music),
     questCollapsed: bool(r.questCollapsed, d.questCollapsed),
-    playMode: r.playMode === 'game' || r.playMode === 'english' ? r.playMode : d.playMode,
+    playMode: PLAY_MODES.find((mode) => mode === r.playMode) ?? d.playMode,
     quickCheckAt:
       typeof r.quickCheckAt === 'number' && Number.isFinite(r.quickCheckAt)
         ? r.quickCheckAt

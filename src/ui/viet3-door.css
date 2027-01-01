@@ -1,0 +1,43 @@
+/* Two subjects behind two doors of one row, under the door to the village. The row is as high as the
+   one door was, so the card keeps its height: half a door has no room for the picture of a book
+   beside the words, and a long name takes two lines. */
+.start-doors {
+  --door: 70px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.start-doors .play-button {
+  justify-content: center;
+  min-height: var(--door);
+  margin-top: 0;
+  padding: 8px 10px;
+  line-height: 1.15;
+  text-align: center;
+}
+.start-doors .play-button svg {
+  display: none;
+}
+.start-doors__grade {
+  white-space: nowrap;
+}
+@media (max-width: 700px), (max-height: 780px) and (min-width: 701px) {
+  .start-doors {
+    --door: 62px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .start-doors {
+    --door: 56px;
+  }
+  .start-doors .play-button {
+    font-size: 16px;
+  }
+}
+/* The narrowest phones. */
+@media (max-width: 340px) {
+  .start-doors .play-button {
+    font-size: 15px;
+  }
+}

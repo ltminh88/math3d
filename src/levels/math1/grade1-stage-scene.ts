@@ -16,7 +16,7 @@ import { panelCover } from '../shared/panel-cover';
 import type { ReasoningRoundPlan } from '../shared/reasoning-round-slot';
 import '../shared/level-zoom.css';
 import { buttonWithNumber } from './button-with-number';
-import { createRunVoice } from './math1-run-voice';
+import { createRunVoice, SILENT_RUN } from './math1-run-voice';
 import { math1Strings } from './math1-strings';
 import '../numberfort/numberfort-level.css';
 import '../numberfort/numberfort-small-upright.css';
@@ -37,8 +37,9 @@ export interface Grade1StageScene {
   readonly rounds: ReasoningRoundPlan[];
   /** Extra class beside `math1-panel`, for the subject's own sheet. */
   readonly panelClass?: string;
-  readonly aloud: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
-  readonly stepAloud: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
+  /** What is read to the child, and when the next step comes up. Absent: a child who reads alone. */
+  readonly aloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
+  readonly stepAloud?: (item: ReasoningRoundPlan['item'], stepIndex: number) => string;
   readonly installHook?: (controller: NumberfortRoundController) => () => void;
   readonly onRoundShown?: (card: HTMLElement, plan: ReasoningRoundPlan) => void;
 }
@@ -73,7 +74,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
     view.setArea({ ...size, ...panelCover(canvas, cover?.getBoundingClientRect()) });
   };
 
-  const voice = createRunVoice(ctx.disposer.signal, own.aloud);
+  const voice = own.aloud ? createRunVoice(ctx.disposer.signal, own.aloud) : SILENT_RUN;
   const readAloud = (text: string): void => {
     ctx.announce(text);
     voice.remark(text);
@@ -90,7 +91,7 @@ export function startGrade1Stage(ctx: LevelContext, own: Grade1StageScene): Leve
         // Only what the card says of an answer it had to show; praise stays unread.
         voice.over(panel.panel.querySelector('.feedback.gentle')?.textContent ?? '');
       },
-      nextStepAloud: (stepIndex) => (c.plan ? own.stepAloud(c.plan.item, stepIndex) : ''),
+      nextStepAloud: (stepIndex) => (c.plan && own.stepAloud?.(c.plan.item, stepIndex)) || '',
       onLevelDone(earned, stars) {
         voice.end();
         ctx.finished?.();

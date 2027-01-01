@@ -21,6 +21,13 @@ export function openEnglishHome(): void {
     .catch(() => showToast(th('homeLoadFailed')));
 }
 
+/** The same page, opened at grade-3 Vietnamese. */
+export function openViet3Home(): void {
+  void import('./english/english-home')
+    .then((m) => m.startEnglishHome('viet3'))
+    .catch(() => showToast(th('viet3LoadFailed')));
+}
+
 /** Takes the open English home away; the welcome menu comes in its place. */
 export async function leaveEnglishHome(): Promise<void> {
   const home = await import('./english/english-home');

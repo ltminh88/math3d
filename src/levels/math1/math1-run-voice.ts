@@ -15,6 +15,9 @@ export interface RunVoice {
   end(): void;
 }
 
+/** A run without a loudspeaker. */
+export const SILENT_RUN: RunVoice = { ask() {}, remark() {}, over() {}, end() {} };
+
 export function createRunVoice(
   signal: AbortSignal,
   aloud: (item: ReasoningItem, stepIndex: number) => string = questionAloud,

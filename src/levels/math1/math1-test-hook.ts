@@ -36,11 +36,12 @@ declare global {
   interface Window {
     __math1?: Math1TestHook;
     __viet1?: Math1TestHook;
+    __viet3?: Math1TestHook;
   }
 }
 
 export interface StageTestHookOptions {
-  readonly windowKey: '__math1' | '__viet1';
+  readonly windowKey: '__math1' | '__viet1' | '__viet3';
   readonly level: string;
   readonly skills: readonly string[];
 }

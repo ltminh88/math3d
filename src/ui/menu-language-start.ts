@@ -9,7 +9,7 @@ import { closeDialog } from './dialog';
 import { th } from './english/english-home-strings';
 import { gameState, getWorld } from './game-state';
 import { refreshHud } from './hud';
-import { byId, icon } from './icons';
+import { byId } from './icons';
 import { placePlayerAtLastArea } from './last-area-game-hooks';
 import {
   englishHomeOpen,
@@ -17,11 +17,13 @@ import {
   leaveEnglishHome,
   mathAllowed,
   openEnglishHome,
+  openViet3Home,
 } from './learner-landing';
 import { closeMap, drawMinimap } from './map-overlay';
 import { saveAvatar, saveGameMeta } from './progress-sync';
 import { openSaveCodeImport } from './save-code-dialog';
 import { showToast } from './toast-and-persist';
+import { addViet3Door, doorWords } from './viet3-door';
 import { updateCurrentArea } from './world-labels';
 
 /** Leaves the menu: starts music, activates the world and shows the HUD. */
@@ -91,9 +93,10 @@ export function refreshModeButtons(): void {
   const mode = appSettings.get().playMode;
   // The English button's label comes from the home strings, so it translates in en mode
   // (the legacy translator's table is golden-guarded and takes no new entries).
-  byId('play-english').innerHTML = `${th('title')} ${icon('book')}`;
+  byId('play-english').innerHTML = doorWords(th('title'));
   byId('play').classList.toggle('selected', mode === 'game');
   byId('play-english').classList.toggle('selected', mode === 'english');
+  document.getElementById('play-viet3')?.classList.toggle('selected', mode === 'viet3');
 }
 
 export function wireMenu(): void {
@@ -105,6 +108,7 @@ export function wireMenu(): void {
   byId('play').onclick = () => whenStoreReady('play', startAdventure);
   // English mode is its own lazy chunk (openEnglishHome): the world is never activated here.
   byId('play-english').onclick = () => whenStoreReady('play-english', openEnglishHome);
+  addViet3Door(() => whenStoreReady('play-viet3', openViet3Home));
   refreshModeButtons();
   for (const avatar of ['boy', 'girl'] as const satisfies readonly Avatar[]) {
     byId(avatar).onclick = () =>
