@@ -2,6 +2,8 @@
 // board with cards to put in order. Imported only by *.test.ts.
 import { SmallElement } from './small-dom-for-tests';
 
+type Listener = Parameters<SmallElement['addEventListener']>[1];
+
 /** How high a card is. */
 export const ROW = 56;
 
@@ -16,19 +18,40 @@ export class BoardElement extends SmallElement {
   /** The finger is on it. */
   pressed = false;
   scrollTop = 0;
-  /** How many are told of what happens to it, until they no longer want to be. */
-  listening = 0;
+  /** Who is told of what happens to it, until they no longer want to be. */
+  private readonly told = new Set<{ type: string; listener: Listener; capture: boolean }>();
+  get listening(): number {
+    return this.told.size;
+  }
   override addEventListener(
     type: string,
-    listener: Parameters<SmallElement['addEventListener']>[1],
-    { signal }: { signal?: AbortSignal } = {},
+    listener: Listener,
+    { signal, capture = false }: { signal?: AbortSignal; capture?: boolean } = {},
   ): void {
-    super.addEventListener(type, listener);
-    this.listening += 1;
+    if (!capture) super.addEventListener(type, listener);
+    const one = { type, listener, capture };
+    this.told.add(one);
     signal?.addEventListener('abort', () => {
       super.removeEventListener(type, listener);
-      this.listening -= 1;
+      this.told.delete(one);
     });
+  }
+  private tell(type: string, target: SmallElement, captures: boolean): void {
+    for (const { listener, ...one } of [...this.told])
+      if (one.type === type && one.capture === captures) listener({ target, detail: 0 });
+  }
+  /** The boxes around it, the outermost first. */
+  private get around(): BoardElement[] {
+    const home = this.parentElement;
+    return home instanceof BoardElement ? [...home.around, home] : [];
+  }
+  dispatchEvent({ type }: Event): boolean {
+    for (const box of [...this.around, this].reverse()) box.tell(type, this, false);
+    return true;
+  }
+  override click(): void {
+    for (const box of [...this.around, this]) box.tell('click', this, true);
+    super.click();
   }
   override querySelector(selector: string): SmallElement | null {
     if (selector !== ':active') return super.querySelector(selector);

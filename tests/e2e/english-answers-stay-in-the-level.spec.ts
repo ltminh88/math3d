@@ -43,6 +43,9 @@ const FORMS: readonly (readonly [stage: number, slot: EnglishScriptSlot])[] = [
   [9, { skillId: 'en-lwb-spell', kind: 'order-words' }],
 ];
 
+/** A question never comes nearer to the remark below than this, in px. */
+const AIR = 8;
+
 interface Places {
   readonly buttons: Readonly<Record<string, number>>;
   /** What is left of the room for questions below this one, in px. */
@@ -98,7 +101,7 @@ test('no answer moves when an English question in a level is answered wrong', as
   const nothingLeft = new Set<string>();
   const compare = (what: string, earlier: readonly Places[], now: Places) => {
     const moves = movesOf(what, earlier, now);
-    if (now.spare > 1) faults.push(...moves);
+    if (now.spare > AIR + 1) faults.push(...moves);
     else if (moves.length > 0) nothingLeft.add(what);
   };
   for (const size of WINDOWS) {

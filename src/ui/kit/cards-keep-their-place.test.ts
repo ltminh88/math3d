@@ -3,18 +3,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BoardElement, lyingIn, ROW } from './board-dom-for-tests';
 import { cardBank } from './cards-keep-their-place';
+import { whenPutRight } from './put-right';
 import type { SmallElement } from './small-dom-for-tests';
 
-/** What the box of a question around the board is told, and what it finds then. */
-const box = vi.hoisted(() => ({ looksAgain: () => {}, asksAnew: () => {} }));
-vi.mock('../question-box-stays-put', () => ({
-  questionBoxLooksAgain: () => box.looksAgain(),
-  questionBoxAsksAnew: () => box.asksAnew(),
-}));
+/** What the box of a question around the board finds when the device has been turned. */
+const box = vi.hoisted(() => ({ asksAnew: () => {} }));
+vi.mock('../question-box-stays-put', () => ({ questionBoxAsksAnew: () => box.asksAnew() }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  Object.assign(box, { looksAgain: () => {}, asksAnew: () => {} });
+  Object.assign(box, { asksAnew: () => {} });
 });
 
 const html = (el: SmallElement) => el as unknown as HTMLElement;
@@ -60,11 +58,8 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
   const watching = new Map<SmallElement, { tell: () => void; to: Watch }>();
   /** Sizes the board has changed itself and that whoever watches the page would hear of. */
   let heardOfItself = 0;
-  /** Whether it has changed one since the box around it was last told to look again. */
+  /** Whether it has changed one since whoever holds the question was last asked to put it right. */
   let untold = false;
-  box.looksAgain = () => {
-    untold = false;
-  };
   vi.stubGlobal(
     'MutationObserver',
     class {
@@ -149,6 +144,12 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
   // Around everything that scrolls, something may stick out as it likes.
   const window = new BoardElement('html');
   window.append(page);
+  /** Somebody holds the question in its place, whatever has pushed it. */
+  let held = false;
+  whenPutRight(html(window), () => {
+    untold = false;
+    if (held) pushed = 0;
+  });
   Object.defineProperty(window, 'clientHeight', { value: 400 });
   Object.defineProperty(window, 'scrollHeight', { value: 900 });
   /** What is in the panel is so much higher than the panel, courtesies aside. */
@@ -222,7 +223,14 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
   };
   return {
     drawn: () => nextFrame.splice(0).forEach((then) => void then()),
-    up: (i: number, slot = slots.children.findIndex((one) => one.children.length === 0)) =>
+    /** The child taps a card, and it goes up. */
+    up: (i: number, slot = slots.children.findIndex((one) => one.children.length === 0)) => {
+      const card = cards[i] as BoardElement;
+      card.onclick = () => kept.lend(html(card), html(slots.children[slot] as SmallElement));
+      card.click();
+    },
+    /** A hint puts the card there. */
+    hintPuts: (i: number, slot: number) =>
       kept.lend(html(cards[i] as SmallElement), html(slots.children[slot] as SmallElement)),
     back: (i: number) => kept.takeBack(html(cards[i] as SmallElement)),
     close: () => kept.closeUp(),
@@ -251,6 +259,13 @@ function board(names: readonly string[], slotCount = names.length, dots = 1) {
     push: (px: number) => {
       pushed = px;
       opens('a remark', panel);
+    },
+    /** A script changes the remark and goes on: nobody has heard of that yet. */
+    pushUnheard: (px: number) => {
+      pushed = px;
+    },
+    hold: () => {
+      held = true;
     },
     /** In a card of fixed rows something begins `px` below the top of the board, whatever the board
      * does: a button in the panel or wherever `where` says. */
@@ -363,7 +378,7 @@ describe('the bank of an ordering board', () => {
   it('leaves no second room when a hint moves a card from one slot to another', () => {
     const b = board(['A', 'B', 'C']);
     b.up(0);
-    b.up(0, 2);
+    b.hintPuts(0, 2);
     expect(b.lying()).toBe('· B C');
     b.back(0);
     expect(b.lying()).toBe('A B C');
@@ -405,6 +420,22 @@ describe('the row of slots above it', () => {
     b.comeBack();
     b.drawn();
     expect(b.row()).toBe(`${34 + 4 * LINE}px`);
+  });
+
+  it('or by the first tap, which takes hold of the board at once, or a hint', () => {
+    const b = board(['A', 'B', 'a name on two lines'], 2);
+    b.up(0);
+    b.up(1);
+    expect(b.row()).toBe('78px');
+    b.push(30);
+    expect([b.risen(), b.heights()]).toEqual([0, [ROW - 30, ROW - 30]]);
+    const late = board(['A']);
+    late.up(0);
+    late.push(30);
+    expect([late.risen(), late.heights()]).toEqual([0, [ROW - 30]]);
+    const hinted = board(['A', 'a name on two lines']);
+    hinted.hintPuts(0, 0);
+    expect(hinted.row()).toBe('78px');
   });
 
   it('is measured once: the first frame finds it as the first taps have left it', async () => {
@@ -475,7 +506,8 @@ describe('both give way', () => {
     b.drawn();
     b.tooHighBy(-5, 'step');
     b.up(0);
-    expect([b.rooms().length, b.rowHigh()]).toEqual([0, 34 + LINE]);
+    // With the cards closed up, 5 px are left for the slots.
+    expect([b.rooms().length, b.rowHigh()]).toEqual([0, 34 + LINE + 5]);
   });
 
   it('to words that open under the board in a card of fixed rows, where nothing scrolls, with air between', () => {
@@ -669,7 +701,7 @@ describe('both give way', () => {
     expect(b.heardOfItself()).toBe(0);
   });
 
-  it('and the box of a question is told of them, for it does not hear of them either', () => {
+  it('and whoever holds the question is asked to put it right, for nobody hears of them', () => {
     const b = board(['A', 'B', 'C']);
     b.drawn();
     expect(b.untold()).toBe(false);
@@ -822,6 +854,32 @@ describe('the cards in the slots stay under the finger', () => {
     expect([b.risen(), b.row(), b.heights()]).toEqual([0, '56px', [ROW]]);
     b.up(1);
     expect([b.risen(), b.row(), b.heights()]).toEqual([0, '78px', [ROW - LINE, ROW - LINE]]);
+  });
+
+  it('when a hint says something and moves a card in one go: the question is put right first', () => {
+    const b = board(['A', 'B', 'C']);
+    b.drawn();
+    b.up(0);
+    b.hold();
+    b.pushUnheard(30);
+    b.hintPuts(1, 1);
+    expect([b.risen(), b.heights()]).toEqual([0, [ROW, ROW]]);
+  });
+
+  it('where a tap on a card has found them, not where a hint is halfway through with its work', () => {
+    const b = board(['A', 'B', 'a name on two lines'], 2);
+    b.drawn();
+    for (const i of [0, 1]) b.up(i);
+    // A long remark: the empty row gives way.
+    b.open(-LINE - ROW + 13);
+    expect([b.row(), b.heights()]).toEqual(['78px', [ROW - 13, ROW - 13]]);
+    // The hint sends a card back, so the slots have to give way, and puts the other one right.
+    b.back(1);
+    expect(b.row()).toBe('65px');
+    b.hintPuts(0, 1);
+    // Only then the remark is gone.
+    b.open(-1000);
+    expect([b.risen(), b.row(), b.heights()]).toEqual([0, '78px', [ROW]]);
   });
 
   it('wherever the panel is scrolled to: that is no push', () => {

@@ -4,7 +4,7 @@
 // from where the child taps, the empty room gives way, no more of it than is missing: first whole
 // empty rows of the bank, the lowest first, for only the button under them moves then; after them
 // the room above the cards.
-import { questionBoxLooksAgain } from '../question-box-stays-put';
+import { putRight } from './put-right';
 import { liesOnTheNext, sticksOutOf } from './sticks-out';
 
 /** Where a card of the bank lay, as high as the card was: in the words of the page, which the room
@@ -44,7 +44,9 @@ export function boxesAround(part: HTMLElement, view: Window): HTMLElement[] {
   return boxes.slice(0, upTo);
 }
 
+/** Where the board stands once whoever holds its question has put that right. */
 export function standOf({ slots, bank }: Pick<RoomyBoard, 'slots' | 'bank'>): Stand {
+  putRight(bank);
   let scrolled = 0;
   for (let box = bank.parentElement; box; box = box.parentElement) scrolled += box.scrollTop;
   const [{ top }, { bottom }] = [slots.getBoundingClientRect(), bank.getBoundingClientRect()];
@@ -52,10 +54,8 @@ export function standOf({ slots, bank }: Pick<RoomyBoard, 'slots' | 'bank'>): St
 }
 
 /** How far the slots have risen, or what lies under the bank has sunk. */
-function movedFrom(stood: Stand, board: RoomyBoard): number {
-  const now = standOf(board);
-  return Math.max(stood.top - now.top, now.bottom - stood.bottom);
-}
+const movedFrom = (stood: Stand, now: Stand): number =>
+  Math.max(stood.top - now.top, now.bottom - stood.bottom);
 
 /** The rows of the bank in which no card lies any more, the lowest first. */
 function emptyRows({ bank, rooms }: Pick<RoomyBoard, 'bank' | 'rooms'>): (readonly Room[])[] {
@@ -97,9 +97,9 @@ export function giveWay(board: RoomyBoard, view: Window): boolean {
   const tooHigh = () => Math.max(liesOn(), ...boxes.map(sticksOutOf));
   let air = 0;
   const lacking = () => {
-    questionBoxLooksAgain();
+    const now = standOf(board);
     if (liesOn() > 1) air = AIR;
-    return Math.max(tooHigh(), liesOn() + air, stood ? movedFrom(stood, board) : 0);
+    return Math.max(tooHigh(), liesOn() + air, stood ? movedFrom(stood, now) : 0);
   };
 
   // All of it first: what a long hint has taken comes back with a short one.

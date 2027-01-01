@@ -4,6 +4,8 @@
 // what happened before, so that a device turned and turned back shows it where it was, give or take
 // a few pixels.
 
+import { whenPutRight } from './kit/put-right';
+
 const heightOf = (box: HTMLElement): number => Number.parseFloat(getComputedStyle(box).height);
 
 /** The height of the box as it asks, without the remark and the hints that have opened in it. */
@@ -21,13 +23,7 @@ function heightAsking(box: HTMLElement): number {
 }
 
 /** The box of the question that is asked now. */
-let held: { settle(): void; turned(): void; letGo(): void } | null = null;
-
-/** For whoever changes the height of something in the box by its style alone, which the box does
- * not watch: the empty rooms of an ordering board do (rooms-give-way.ts). */
-export function questionBoxLooksAgain(): void {
-  held?.settle();
-}
+let held: { turned(): void; letGo(): void } | null = null;
 
 /** For a board that lies differently in another window: the box has measured itself there before
  * the board was laid anew. */
@@ -82,6 +78,7 @@ export function holdQuestionBox(box: HTMLElement, bodyHtml: string): void {
     box.addEventListener(type, touch, { capture: true, signal });
   // Mostly the tap itself opens something; a board that takes its time is seen to right after.
   box.addEventListener('click', settle, { signal });
+  whenPutRight(box, settle, signal);
   const changed = new MutationObserver(settle);
   changed.observe(box, { attributeFilter: ['class', 'hidden'], childList: true, subtree: true });
   addEventListener('resize', turned, { signal });
@@ -90,5 +87,5 @@ export function holdQuestionBox(box: HTMLElement, bodyHtml: string): void {
     changed.disconnect();
     box.style.removeProperty('--opened');
   };
-  held = { settle, turned, letGo };
+  held = { turned, letGo };
 }

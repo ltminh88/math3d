@@ -144,11 +144,17 @@ export function cardBank(bank: HTMLElement, slots: HTMLElement, doc: Document): 
   };
   queueMicrotask(wake);
   view?.requestAnimationFrame(wake);
+  // The child finds the board where it stands at its tap on a card. A hint that moves one is halfway
+  // through with its work then, and nobody has seen the board like that.
+  const inHand = () => {
+    wake();
+    stood = standOf({ slots, bank });
+  };
+  if (view) bank.addEventListener('click', inHand, { capture: true });
 
   return {
     lend(card, slot) {
       wake();
-      if (view) stood = standOf({ slots, bank });
       if (view && card.parentElement === bank) leaveRoom(card, view);
       slot.appendChild(card);
       look();

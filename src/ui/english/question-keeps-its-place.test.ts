@@ -1,5 +1,6 @@
 // An English question that was touched stays where it stood while remarks, hints and meanings open.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { putRight } from '../kit/put-right';
 import { keepQuestionsInPlace } from './question-keeps-its-place';
 
 /** What the layout does, in px of the screen: the question stands in the middle of its room, on an
@@ -52,7 +53,7 @@ const roomNow = (): number => {
 };
 
 /** The empty room that is asked for above the question and below it; the sheet gives no more of it
-    than is free. */
+    than is free, and what is asked for below comes first. */
 let asksFor = new Map<string, string>();
 let writes = 0;
 const style = {
@@ -63,11 +64,13 @@ const style = {
     unheard += 1;
   },
 };
-const givenTo = (side: 'above' | 'below'): number =>
-  Math.min(
-    Math.max(0, roomNow() - layout.height),
-    Number.parseFloat(asksFor.get(`--room-${side}`) ?? '0'),
-  );
+const askedFor = (side: 'above' | 'below'): number =>
+  Number.parseFloat(asksFor.get(`--room-${side}`) ?? '0');
+const given = (): { above: number; below: number } => {
+  const free = Math.max(0, roomNow() - layout.height);
+  const below = Math.min(free, askedFor('below'));
+  return { above: Math.min(free - below, askedFor('above')), below };
+};
 
 class Question {
   isConnected = true;
@@ -75,7 +78,7 @@ class Question {
    * in none at all, or in one that is dissolved so that a button can stand among those lines. */
   constructor(private readonly answersLie: 'in a box' | 'bare' | 'dissolved' = 'in a box') {}
   private top(): number {
-    const [above, below] = [givenTo('above'), givenTo('below')];
+    const { above, below } = given();
     const over = roomNow() - layout.height - above - below;
     const middle = layout.stands.includes('center') ? over / 2 : 0;
     return layout.room + above + middle - layout.scrolled;
@@ -244,7 +247,7 @@ describe('an English question in a level', () => {
   it('stays when the whole panel grows upwards for a taller board', () => {
     start();
     touch();
-    resize({ room: 20, roomHeight: 480, height: 300 });
+    resize({ room: 20, roomHeight: 480, height: 290 });
     expect(answersAt()).toBe(ANSWERS_AS_ASKED);
   });
 
@@ -253,11 +256,23 @@ describe('an English question in a level', () => {
     touch();
     say(24);
     change({ height: 320 });
-    // The room ends at 476 px now, so the question can start at 156 px at the lowest.
-    expect(answersAt()).toBe(156 + 50);
+    // The room ends at 476 px now, and 8 px of it stay free: an emoji is higher than its line and
+    // sticks out under the question. So that can start at 148 px at the lowest.
+    expect(answersAt()).toBe(148 + 50);
+    change({ height: 373 });
+    expect(answersAt()).toBe(100 + 50);
     // Too high for its room, it sticks out above and below as it does without a remark.
     change({ height: 460 });
     expect(answersAt()).toBe(100 + (376 - 460) / 2 + 50);
+  });
+
+  it('is put right at once for a board in it that is about to measure where it stands', () => {
+    start();
+    touch();
+    words = [saying('A card is in its place now.')];
+    layout.remark = 24;
+    putRight(root as unknown as HTMLElement);
+    expect(answersAt()).toBe(ANSWERS_AS_ASKED);
   });
 
   it('sinks by what its room lacks above, never over the heading', () => {
@@ -322,7 +337,7 @@ describe('an English question in a level', () => {
       turn(sideways, { room: 40, roomHeight: 300 });
       // 40 + (300 - 200) / 2, and the lines above the answers.
       expect(answersAt()).toBe(140);
-      change({ height: 220 });
+      change({ height: 215 });
       expect(answersAt()).toBe(140);
       turn(upright, { room: 100, roomHeight: 400, height: 200 });
       expect(answersAt()).toBe(ANSWERS_AS_ASKED);

@@ -8,6 +8,8 @@
   flex: 1 1 0px;
   max-height: var(--room-above, 0px);
 }
+/* What is asked for below comes first: an emoji may stick out there. */
 .english-run__item::after {
+  flex-grow: 1000;
   max-height: var(--room-below, 0px);
 }
