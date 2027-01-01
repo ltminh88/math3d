@@ -6,6 +6,10 @@ import type { PromptRef } from '../reasoning/reasoning-types';
 import { viet3SkillId } from './viet3-stages';
 
 export type Viet3Kind =
+  | 'word-kind'
+  | 'word-in-sentence'
+  | 'odd-word'
+  | 'two-in-sentence'
   | 'sentence-kind'
   | 'end-mark'
   | 'order-sentence'

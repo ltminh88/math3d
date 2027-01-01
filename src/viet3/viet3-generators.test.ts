@@ -78,7 +78,7 @@ describe.each(STAGES)('stage %i', (stage) => {
     for (const item of all) {
       const step = item.steps[0];
       const refs: PromptRef[] =
-        step?.kind === 'choice'
+        step?.kind === 'choice' || step?.kind === 'multi'
           ? step.options.map(({ label }) => label)
           : step?.kind === 'order'
             ? [...step.tiles]
