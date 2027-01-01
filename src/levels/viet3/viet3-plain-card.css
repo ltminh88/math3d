@@ -187,3 +187,13 @@
     font-size: 28px;
   }
 }
+
+/* A window over 700 wide and under 760 high: the card takes the height there
+   is, or a board of cards and its hint row stand past the foot of the card. */
+@media (min-width: 701px) and (max-height: 760px) and (min-aspect-ratio: 43 / 50) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    top: 16px;
+    height: calc(100% - 32px);
+  }
+}

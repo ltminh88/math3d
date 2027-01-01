@@ -40,7 +40,7 @@
   /* A long word with no space in it breaks rather than running over its card. */
   overflow-wrap: anywhere;
 }
-.kit-sort__name {
+.kit-sort .kit-sort__group .kit-sort__name {
   width: 100%;
   /* Room for a group name on two lines, so every group's places start level. */
   min-height: calc(2.4em + 8px);
@@ -132,11 +132,11 @@
     line-height: 1.1;
   }
 
-  .kit-sort__name {
+  .kit-sort .kit-sort__group .kit-sort__name {
     min-height: calc(2.2em + 2px);
   }
 
-  .kit-sort__name:lang(en) {
+  .kit-sort .kit-sort__group .kit-sort__name:lang(en) {
     min-height: calc(3.3em + 2px);
   }
 
@@ -146,7 +146,7 @@
   }
 
   .kit-sort__place,
-  .kit-sort__bank .kit-sort__card {
+  .kit-sort .kit-sort__bank .kit-sort__card {
     min-height: 46px;
   }
 
@@ -172,7 +172,7 @@
   }
 
   .kit-sort__place,
-  .kit-sort__bank .kit-sort__card {
+  .kit-sort .kit-sort__bank .kit-sort__card {
     min-height: 52px;
   }
 }
@@ -185,14 +185,14 @@
     font-size: 22px;
   }
 
-  .kit-sort__name,
-  .kit-sort__card,
+  .kit-sort .kit-sort__group .kit-sort__name,
+  .kit-sort .kit-sort__bank .kit-sort__card,
   .kit-sort__place,
   .kit-sort .kit-match__done {
     min-height: 56px;
   }
 
-  .kit-sort__name {
+  .kit-sort .kit-sort__group .kit-sort__name {
     min-height: calc(2.4em + 8px);
   }
 }
