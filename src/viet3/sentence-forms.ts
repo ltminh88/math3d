@@ -33,8 +33,9 @@ const SENTENCES: Readonly<Record<EndMark, readonly string[]>> = {
   '!': CALLS,
 };
 
-/** The marks that are surely wrong there. A full stop and an exclamation mark may change places
-    after somebody has called out, so those two are never held against each other. */
+/** The marks wrong-mark may print where another belongs. A full stop and an exclamation mark
+    may change places after somebody has called out, so wrong-mark never holds those two
+    against each other; end-mark still offers all three. */
 const WRONG_MARKS: Readonly<Record<EndMark, readonly EndMark[]>> = {
   '.': ['?'],
   '?': ['.', '!'],
@@ -67,7 +68,7 @@ export function endMark(rng: Rng): Viet3Question {
   const text = pick(rng, SENTENCES[right]);
   return {
     kind: 'end-mark',
-    about: text,
+    about: `${text}${right}`,
     story: { key: 'endMark', params: { sentence: text } },
     step: {
       kind: 'choice',
@@ -138,7 +139,7 @@ export function wrongMark(rng: Rng): Viet3Question {
   const printed = pick(rng, WRONG_MARKS[wrongAt]);
   return {
     kind: 'wrong-mark',
-    about: text,
+    about: `${text}${wrongAt}`,
     story: { key: 'wrongMark' },
     step: {
       kind: 'choice',

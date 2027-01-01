@@ -85,8 +85,27 @@ describe('a reading stage', () => {
     expect(h.panes).toEqual([]);
   });
 
-  it('keeps the screen on as long as the level lasts', () => {
-    start();
-    expect(h.kept).toEqual([life.signal]);
+  it('keeps the screen on while reading, and lets go at the card at the end', () => {
+    const stage = start();
+    expect(h.kept).toHaveLength(1);
+    expect(h.kept[0]?.aborted).toBe(false);
+    stage.onRunDone?.();
+    expect(h.kept[0]?.aborted).toBe(true);
+  });
+
+  it('lets the screen go when the child leaves in the middle', () => {
+    const leaving = new AbortController();
+    const stage = readingStage(
+      {
+        stage: 1,
+        ui: { querySelector: () => hints },
+        disposer: leaving,
+        learning: { stats: () => ({}), rng: mulberry32(3) },
+      } as unknown as LevelContext,
+      STAGE1_STORIES,
+    );
+    expect(stage).toBeDefined();
+    leaving.abort();
+    expect(h.kept[0]?.aborted).toBe(true);
   });
 });

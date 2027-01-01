@@ -1,9 +1,9 @@
 ---
 title: "Tiếng Việt lớp 3"
 description: "18 chặng đọc hiểu, từ, câu, dấu câu và chính tả theo thứ tự tuần học; mọi bài đọc và câu hỏi tự viết"
-status: pending
+status: in-progress
 created: 2026-12-31
-updated: "2026-12-31T08:45:38+07:00"
+updated: "2027-01-02T03:14:47+07:00"
 ---
 
 # Tiếng Việt lớp 3
@@ -58,7 +58,7 @@ khoảng một nghìn bảy trăm câu hỏi khác nhau.
 
 | Đợt | Làm gì | Trạng thái | File |
 |---|---|---|---|
-| 1 | Nền và khối 1, mở cho trẻ chơi | pending | [phase-01](phase-01-nen-va-khoi-1.md) |
+| 1 | Nền và khối 1, mở cho trẻ chơi | đang làm: bốn chặng đầu đã viết, còn đóng | [phase-01](phase-01-nen-va-khoi-1.md) |
 | 2 | Khối 2 | pending | [phase-02](phase-02-khoi-2.md) |
 | 3 | Khối 3 | pending | [phase-03](phase-03-khoi-3.md) |
 | 4 | Khối 4 | pending | [phase-04](phase-04-khoi-4.md) |
@@ -66,6 +66,8 @@ khoảng một nghìn bảy trăm câu hỏi khác nhau.
 | 6 | Soát chung | pending | [phase-06](phase-06-soat-va-mo.md) |
 
 ## Ba câu hỏi
+
+Đã chốt ngày 01/01/2027: cả ba theo phương án a.
 
 1. Vào môn từ đâu?
    a) (khuyên) Màn hình đầu của người chơi lớp 3 có hai nút chung một hàng dưới nút "Bắt đầu phiêu lưu": "Tiếng Anh lớp 1" và "Tiếng Việt lớp 3"; bấm là vào thẳng, trong trang vẫn có hàng nút đổi môn. Người chơi thấy ngay cả hai môn.
