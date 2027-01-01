@@ -20,16 +20,20 @@ const multipleOf5In = (rng: Rng, lo: number, hi: number) =>
 const onOneDay = (rng: Rng, warmth: number, lo: number, hi: number): number =>
   Math.min(hi, Math.max(lo, Math.round(lo + warmth * (hi - lo)) + randInt(rng, -2, 2)));
 
-/** One value per place on one and the same day, each inside its own range, all distinct. Two equal
- * values move apart by a degree, up on a cold day and down on a warm one: never out of the range. */
+/** One value per place on one and the same day, each inside its own range. Two places are at least
+ * 2 °C apart, so that no single mark decides which one is hotter: a value too near to another one
+ * gives way to the nearest free one. Every range is 15 wide or more and two other places block six
+ * values at the most, so there is always a free one. */
 const distinctPerPlace = (rng: Rng, places: readonly string[]): number[] => {
   const warmth = rng();
   const values: number[] = [];
   for (const place of places) {
     const [lo, hi] = PLACE_TEMP[place] ?? [5, 40];
-    let v = onOneDay(rng, warmth, lo, hi);
-    while (values.includes(v)) v += warmth < 0.5 ? 1 : -1;
-    values.push(v);
+    const wished = onOneDay(rng, warmth, lo, hi);
+    const free = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)
+      .filter((v) => values.every((other) => Math.abs(other - v) >= 2))
+      .sort((a, b) => Math.abs(a - wished) - Math.abs(b - wished));
+    values.push(free[0] ?? wished);
   }
   return values;
 };

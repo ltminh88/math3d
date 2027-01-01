@@ -102,7 +102,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'meas-mm-convert': '3d1ff3e1',
   'meas-gram': '335e6c68',
   'meas-ml': '24cd8ba3',
-  'meas-temperature': '992b00e5',
+  'meas-temperature': 'eea96364',
   'meas-perimeter-polygon': 'ed3c1269',
   'meas-perimeter-rect': '82a9528a',
   'meas-perimeter-square': '990f4673',
@@ -117,7 +117,7 @@ export const CATALOG_SEED_PINS: Readonly<Record<string, string>> = {
   'wp-divide-then-sub': '21f0580b', // owner-range table: named child holds at most 40
   'meas-gram-calc': '4fbf7b0e',
   'meas-ml-calc': 'f6a8f7fe',
-  'meas-temperature-compare': 'b69aea98',
+  'meas-temperature-compare': '60862728',
   'meas-area-equal': '6c2906d0',
   'meas-kg-read': '1e3376e5', // new skill: whole kilograms on a dial scale
   'num-read-write-1000': 'f319fda4',
