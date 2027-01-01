@@ -188,9 +188,9 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
           for (const i of right ? rightAt : [wrongAt]) click(words[i]);
           click(row.querySelector('.kit-multi__done'));
         } else if (step.kind === 'match') {
+          // An earlier wrong try leaves every group full: empty them all first.
+          for (const placed of row.querySelectorAll('.kit-sort__place [data-left]')) click(placed);
           for (const [card, group] of step.pairs.entries()) {
-            const placed = row.querySelector(`.kit-sort__place [data-left="${card}"]`);
-            if (placed) click(placed);
             click(row.querySelector(`[data-left="${card}"]`));
             click(row.querySelector(`[data-right="${right ? group : (group + 1) % 3}"]`));
           }

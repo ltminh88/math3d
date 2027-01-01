@@ -162,7 +162,8 @@ for (const language of ['vi', 'en'] as const)
           // shows; load it before measuring, or the first window is
           // measured in a fallback font.
           await Promise.all([
-            document.fonts.load('700 20px Nunito', 'nấu nướng mênh mông'),
+            document.fonts.load('400 20px Nunito', 'nấu nướng mênh mông'),
+              document.fonts.load('700 20px Nunito', 'nấu nướng mênh mông'),
             document.fonts.load('700 20px "Baloo 2"', 'nấu nướng mênh mông'),
           ]);
           await document.fonts.ready;
