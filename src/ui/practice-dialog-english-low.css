@@ -63,7 +63,7 @@
   (max-height: 601px) and (min-width: 701px) and (max-width: 1100px) and (orientation: landscape) {
   #dialog:has(> #dialog-content > .daily-steps .english-widget) {
     bottom: env(safe-area-inset-bottom);
-    max-height: calc(100dvh - 8px - env(safe-area-inset-bottom));
+    --edge: calc(4px + env(safe-area-inset-bottom) / 2);
   }
 }
 /* The tracing pad is the tallest form: 7 px did not fit on an iPhone 844x390. */

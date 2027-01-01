@@ -7,6 +7,7 @@ import { type DialogKind, gameState, getWorld } from './game-state';
 import { byId } from './icons';
 import { restDoubleTaps } from './kit/next-step-rests';
 import { closeMap } from './map-overlay';
+import { holdQuestionBox, letQuestionBoxGo } from './question-box-stays-put';
 import { finishQuizOnClose } from './quiz-answer';
 
 /** Shows `bodyHtml` under a translated `<h2 id="dialog-title">`, closing the map first. */
@@ -38,6 +39,7 @@ export function openDialog(title: string, bodyHtml: string, kind: DialogKind): v
     // meant for the number pad and turn Enter into "close".
     content.focus({ preventScroll: true });
   }
+  holdQuestionBox(dialog, bodyHtml);
 }
 
 export function closeDialog(): void {
@@ -55,7 +57,10 @@ export function wireDialog(): void {
   restDoubleTaps(byId('world-map'));
   const topbar = document.querySelector<HTMLElement>('.topbar');
   if (topbar) restDoubleTaps(topbar);
-  byId('dialog').addEventListener('close', () => {
+  const dialog = byId<HTMLDialogElement>('dialog');
+  dialog.addEventListener('close', () => {
+    // The browser tells of it late: another question may have been opened meanwhile.
+    if (!dialog.open) letQuestionBoxGo();
     if (gameState.dialogKind === 'quiz') finishQuizOnClose();
     const world = getWorld();
     world.paused = gameState.mapOpen;

@@ -28,7 +28,7 @@
    changes; taller and portrait screens keep the roomy layout. */
 @media (max-height: 520px) and (orientation: landscape) {
   #dialog:has(.answers) {
-    max-height: calc(100dvh - 12px);
+    --edge: 6px;
     padding: 8px 20px;
   }
   #dialog:has(.answers) .dialog-close {

@@ -60,6 +60,14 @@
   }
 }
 @media (max-height: 460px) {
+  /* Four numbers to put in order lie in one row. In two there was no height to keep a room for
+     every card that had gone up, and the others jumped across the box. */
+  #dialog-content#dialog-content:has(> .daily-steps--grade1)
+    .kit-order__bank:has(> :nth-child(4))
+    .kit-order__tile {
+    flex-basis: 70px;
+    min-width: min-content;
+  }
   /* The round close button hangs over the upper right corner: without a picture on the
      left the answers end beside it, the clock's hour buttons included. Drawn answers need
      the whole width and start below the button instead. */

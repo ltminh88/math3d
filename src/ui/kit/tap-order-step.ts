@@ -3,6 +3,7 @@
 // tile is a real <button>, so touch and keyboard play the same way. A wrong
 // order stays in the slots for the child to rearrange.
 import { announce } from './aria-announcer';
+import { cardBank } from './cards-keep-their-place';
 import { tkm } from './step-kit-order-match-strings';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
@@ -31,6 +32,7 @@ export function createTapOrderStep(
   element.className = 'kit-order';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', tkm('orderCue'));
+  element.dataset.doubleTap = 'board';
   const slots = doc.createElement('div');
   slots.className = 'kit-order__slots';
   slots.setAttribute('role', 'group');
@@ -39,6 +41,7 @@ export function createTapOrderStep(
   bank.className = 'kit-order__bank';
   bank.setAttribute('role', 'group');
   bank.setAttribute('aria-label', tkm('orderBank'));
+  const kept = cardBank(bank, slots, doc);
 
   const done = createUiButton({ label: tk('ok'), onClick: () => onDone(sequence()) }, doc);
   done.classList.add('kit-order__done');
@@ -53,19 +56,19 @@ export function createTapOrderStep(
     done.disabled = disabled || sequence().length !== slotCount;
   };
 
-  /** One tap moves the tile: bank -> first empty slot, slot -> back to the bank. */
+  /** One tap moves the tile: bank -> first empty slot, slot -> back to its place in the bank. */
   const toggleTile = (tile: HTMLButtonElement) => {
     if (disabled) return;
     tile.classList.remove('wrong');
     const label = tile.textContent ?? '';
     const inSlot = tile.parentElement?.classList.contains('kit-order__slot') ?? false;
     if (inSlot) {
-      bank.appendChild(tile);
+      kept.takeBack(tile);
       announce(tkm('returned', { label }), doc);
     } else {
       const empty = [...slots.children].find((s) => s.childElementCount === 0);
       if (!empty) return;
-      empty.appendChild(tile);
+      kept.lend(tile, empty as HTMLElement);
       announce(tkm('placed', { label }), doc);
     }
     refreshDone();
