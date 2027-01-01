@@ -66,3 +66,23 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* The board's cards and names stand at the box's button height, as the other
+   answers there do: at the stage's two-line height the board and the remark
+   after a wrong Xong together outgrew a short phone window, and Xong moved. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-sort
+  :is(.kit-sort__card, .kit-sort__name, .kit-sort__place) {
+  min-height: var(--v3-button);
+}
+
+/* Xong stands at the box's button height and no taller: stretched to the
+   bank's row it shrank when the remark after a wrong answer opened. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-sort
+  .kit-match__done {
+  align-self: start;
+  height: var(--v3-button);
+}
