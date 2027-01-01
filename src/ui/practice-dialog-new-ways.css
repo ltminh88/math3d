@@ -86,3 +86,26 @@
   align-self: start;
   height: var(--v3-button);
 }
+
+/* The bank's rows stand at the button height too: left to stretch, they
+   shrank when the remark opened and Xong under them moved up. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3) .kit-step-card .kit-sort .kit-sort__bank {
+  grid-auto-rows: var(--v3-button);
+}
+
+/* On a tablet or a computer Xong stands beside the bank, as it does held
+   sideways: under it, the board with hints and the remark open outgrew the
+   room below the box and the whole board moved up. */
+@media (min-width: 701px) and (min-height: 560px) {
+  #dialog-content#dialog-content:has(> .daily-steps--viet3) .kit-step-card .kit-sort {
+    grid-template-areas: "groups groups" "bank done";
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
+  #dialog-content#dialog-content:has(> .daily-steps--viet3)
+    .kit-step-card
+    .kit-sort
+    .kit-match__done {
+    min-width: 0;
+    padding-inline: 2px;
+  }
+}
