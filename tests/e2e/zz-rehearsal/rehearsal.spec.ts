@@ -403,7 +403,39 @@ async function enterStage(page: Page, stage: number): Promise<void> {
 }
 async function answerDailyFast(page: Page): Promise<void> {
   const steps = await page.evaluate(() => window.__daily?.steps() ?? null);
-  if (!steps) throw new Error('daily question with no steps (quiz fact?)');
+  if (!steps) {
+    // An English item: the island hook says what is right, taps answer it.
+    const expected = await page.evaluate(() => window.__game?.island.currentAnswer());
+    if (!expected) throw new Error('daily question with no steps and no english answer');
+    if (
+      expected.kind === 'listen-pick-picture' ||
+      expected.kind === 'letter-pick' ||
+      expected.kind === 'fill-pattern'
+    )
+      await tap(page.locator('.english-choice-grid .english-choice').nth(expected.index));
+    else if (expected.kind === 'match-pairs') {
+      for (const pair of expected.pairs) {
+        await tap(
+          page
+            .locator('.english-pair-column')
+            .nth(0)
+            .getByRole('button', { name: pair.word, exact: true }),
+        );
+        await tap(
+          page
+            .locator('.english-pair-column')
+            .nth(1)
+            .getByRole('button', { name: pair.word, exact: true }),
+        );
+      }
+    } else if (expected.kind === 'order-words') {
+      for (const word of expected.words)
+        await tap(page.getByRole('button', { name: word, exact: true }));
+      await tap(page.locator('.english-check'));
+    } else throw new Error(`english daily kind ${expected.kind}`);
+    await expect(page.locator('#dialog-content .daily-next')).toBeVisible();
+    return;
+  }
   for (const [index, step] of steps.entries()) {
     const row = page.locator('#dialog-content .daily-steps .kit-step').nth(index);
     if (step.kind === 'number') {
