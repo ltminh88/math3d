@@ -1,5 +1,5 @@
 // A grade-3 Vietnamese question in the practice box, the longest real question of each
-// kind of stages 2-4, opened one by one in the box itself: just asked, with three hints
+// kind of stages 2-4 and 6, opened one by one in the box itself: just asked, with three hints
 // open, answered wrong with the hints open, and done, in both languages. The letters a
 // child reads keep the plan's floor, buttons keep theirs and stand apart, nothing
 // scrolls and no words lie over a button. Every state is proved reached before it is
@@ -40,7 +40,7 @@ function measure(
         if (content.scrollWidth > content.clientWidth + 1) faults.push(`${at}scrolls sideways`);
         const sizeOf = (el: Element): number => Number.parseFloat(getComputedStyle(el).fontSize);
         for (const one of all(
-          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback, .kit-in-text__sentence, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
+          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback, .kit-in-text__sentence, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done, .kit-match__left, .kit-match__right',
           content,
         )) {
           if (one.getClientRects().length === 0 || !one.textContent?.trim()) continue;
@@ -50,7 +50,7 @@ function measure(
             );
         }
         const buttons = all(
-          '.kit-choices button, .kit-order__tile, .kit-order__done, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
+          '.kit-choices button, .kit-order__tile, .kit-order__done, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done, .kit-match__left, .kit-match__right',
           content,
         ).filter((button) => button.getClientRects().length > 0);
         // The words around a tapped word and the word in its box are one size.
@@ -150,6 +150,8 @@ function measure(
           all('.kit-multi__done', row)[0]?.click();
         } else if (step.kind === 'match') {
           for (const placed of all('.kit-sort__place [data-left]', row)) placed.click();
+          // A board of words joined to words: a paired word unties its pair when tapped.
+          for (const paired of all('.kit-match__left.paired', row)) paired.click();
           for (const [card, group] of step.pairs.entries()) {
             all(`[data-left="${card}"]`, row)[0]?.click();
             all(
@@ -221,6 +223,19 @@ for (const language of ['vi', 'en'] as const)
     }) => {
       await page.setViewportSize({ width, height });
       await open(page, language);
-      const faults = await measure(page, width, height, questions());
+      const faults = await measure(page, width, height, questions([2, 3, 4]));
       expect(faults, `${language} ${width}x${height}`).toEqual([]);
+    });
+
+// Stage 6 stands in its own test: with it folded in, the tall windows ran past
+// three minutes on this machine.
+for (const language of ['vi', 'en'] as const)
+  for (const [width, height] of SIZES)
+    test(`grade-3 vietnamese stage 6 practice box fits ${language} ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, language);
+      const faults = await measure(page, width, height, questions([6]));
+      expect(faults, `stage 6 ${language} ${width}x${height}`).toEqual([]);
     });

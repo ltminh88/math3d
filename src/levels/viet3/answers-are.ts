@@ -9,8 +9,7 @@ const SIDE_BY_SIDE = 9;
 
 export function answersAre(card: HTMLElement): AnswersAre {
   // A sentence tapped in place, a board of cards to sort and a board of words to join take
-  // the whole width under
-  // the command, as a sentence to read does.
+  // the whole width under the command, as a sentence to read does.
   if (card.querySelector('.kit-in-text, .kit-sort, .kit-match')) return 'sentences';
   const answers = [...card.querySelectorAll(ANSWERS)].map((one) => (one.textContent ?? '').trim());
   if (answers.some((text) => /[.?!]$/.test(text))) return 'sentences';

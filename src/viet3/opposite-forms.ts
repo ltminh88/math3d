@@ -5,6 +5,7 @@ import { NO_PROMPT } from '../grade1/grade1-item';
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import type { PromptRef } from '../reasoning/reasoning-types';
 import {
+  CROSSED,
   OPPOSITES,
   type OppositePair,
   oppositeSentencePieces,
@@ -22,10 +23,15 @@ const options = (rng: Rng, right: string, wrong: readonly string[]) =>
     correct: text === right,
   }));
 
-/** No word of one pair means nearly the same as a word of the other. */
+const crossed = new Set(CROSSED.flatMap(([one, other]) => [`${one}|${other}`, `${other}|${one}`]));
+
+/** No word of one pair means nearly the same as a word of the other, or its reverse. */
 const clearOf = (one: OppositePair, other: OppositePair): boolean => {
   const mine = [one.a, one.b, one.nearA, one.nearB];
-  return mine.every((text) => text !== other.a && text !== other.b);
+  return (
+    mine.every((text) => text !== other.a && text !== other.b) &&
+    !crossed.has(`${one.a}|${other.a}`)
+  );
 };
 
 export function matchOpposites(rng: Rng): Viet3Question {
@@ -59,9 +65,9 @@ export function oppositeOf(rng: Rng): Viet3Question {
   const right = givenFirst ? pair.b : pair.a;
   const near = givenFirst ? pair.nearA : pair.nearB;
   // The other wrong word is about the same thing, so only the meaning tells it apart.
-  const others = OPPOSITES.filter((one) => one !== pair && one.topic === pair.topic).flatMap(
-    (one) => [one.a, one.b],
-  );
+  const others = OPPOSITES.filter(
+    (one) => one !== pair && one.topic === pair.topic && clearOf(one, pair) && clearOf(pair, one),
+  ).flatMap((one) => [one.a, one.b]);
   const other = pick(
     rng,
     others.filter(

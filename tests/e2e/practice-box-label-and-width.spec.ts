@@ -94,7 +94,6 @@ const WIDTH_CASES = [
   { skillId: 'add-sub-match', lang: 'vi', frame: { width: 1133, height: 720 } },
   { skillId: 'add-sub-match', lang: 'en', frame: { width: 1194, height: 810 } },
   { skillId: 'money-pick-notes', lang: 'vi', frame: { width: 782, height: 796 } },
-  { skillId: 'viet3-stage6', lang: 'vi', frame: { width: 1194, height: 810 } },
 ] as const;
 
 for (const { skillId, lang, frame } of WIDTH_CASES) {
@@ -106,11 +105,9 @@ for (const { skillId, lang, frame } of WIDTH_CASES) {
           localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' }));
       });
     await page.setViewportSize(frame);
-    await openDailyWith(page, skillId, skillId.startsWith('viet3-'));
+    await openDailyWith(page, skillId);
     const asking = await dialogWidth(page);
-    // A grade-3 Vietnamese box stands 560 px in a tall window; the wide maths box, over 700.
-    if (skillId.startsWith('viet3-')) expect(asking, 'the viet3 box while asking').toBe(560);
-    else expect(asking, 'the wide box while asking').toBeGreaterThan(700);
+    expect(asking, 'the wide box while asking').toBeGreaterThan(700);
     expect(await overflow(page), 'no scroll while asking').toBeLessThanOrEqual(1);
     const steps = await page.evaluate(() => window.__daily?.steps() ?? null);
     if (!steps) throw new Error('daily steps missing');

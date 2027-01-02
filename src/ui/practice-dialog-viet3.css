@@ -23,10 +23,22 @@
     font-size: var(--v3-letter);
     font-weight: 800;
   }
-  & :is(.kit-choices, .kit-order, .kit-order__bank, .kit-order__slots) {
+  & :is(.kit-choices, .kit-order, .kit-order__bank, .kit-order__slots),
+  & :is(.kit-match, .kit-match__columns, .kit-match__column) {
     gap: var(--v3-gap);
   }
-  & :is(.kit-choices button, .kit-order__tile, .kit-order__done) {
+  /* A board of words joined to words: both columns are answers, the pair number stands
+     inside its card, and neither column may push the box sideways. */
+  & .kit-match__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  & :is(.kit-match__left, .kit-match__right) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  & :is(.kit-choices button, .kit-order__tile, .kit-order__done),
+  & :is(.kit-match__left, .kit-match__right, .kit-match__done) {
     min-height: var(--v3-button);
     font-size: var(--v3-letter);
     font-weight: 800;

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../learning/seeded-rng';
 import type { ChoiceOption, ReasoningStep } from '../reasoning/reasoning-types';
 import { matchOpposites, oppositeInBlank, oppositeOf, oppositesInSentence } from './opposite-forms';
-import { OPPOSITES, plainOppositeSentence, tappableWords } from './opposites-stage6';
+import { CROSSED, OPPOSITES, plainOppositeSentence, tappableWords } from './opposites-stage6';
 import type { Viet3Question } from './viet3-item';
 import { renderViet3Prompt as render } from './viet3-strings';
 
@@ -111,6 +111,49 @@ describe('two words tapped in their sentence', () => {
   });
 });
 
+describe('pairs a child could cross', () => {
+  const crossedWith = (first: string): string[] =>
+    CROSSED.flatMap(([one, other]) => (one === first ? [other] : other === first ? [one] : []));
+
+  it('never stand on one board, nor lend each other the second wrong button', () => {
+    for (const { step } of dealt(matchOpposites)) {
+      if (step.kind !== 'match') throw new Error('not a match');
+      const firsts = step.left.map(render);
+      for (const first of firsts)
+        for (const other of crossedWith(first))
+          expect(firsts, `${first}/${other}`).not.toContain(other);
+    }
+    for (const { about, step } of dealt(oppositeOf)) {
+      const pair = pairOf(about) as (typeof OPPOSITES)[number];
+      const near = [pair.nearA, pair.nearB];
+      const other = labels(step, false).find((word) => !near.includes(word)) as string;
+      const otherPair = OPPOSITES.find((one) => one.a === other || one.b === other);
+      expect(crossedWith(pair.a), `${pair.a} lent by ${otherPair?.a}`).not.toContain(otherPair?.a);
+    }
+  });
+
+  it('still leave every question two words of its topic for the second wrong button', () => {
+    const clearOf = (one: (typeof OPPOSITES)[number], other: (typeof OPPOSITES)[number]) =>
+      [one.a, one.b, one.nearA, one.nearB].every((word) => word !== other.a && word !== other.b) &&
+      !crossedWith(one.a).includes(other.a);
+    for (const pair of OPPOSITES)
+      for (const [given, right, near] of [
+        [pair.a, pair.b, pair.nearA],
+        [pair.b, pair.a, pair.nearB],
+      ] as const) {
+        const candidates = OPPOSITES.filter(
+          (one) =>
+            one !== pair && one.topic === pair.topic && clearOf(one, pair) && clearOf(pair, one),
+        )
+          .flatMap((one) => [one.a, one.b])
+          .filter(
+            (word) => Math.abs(word.length - right.length) <= 6 && word !== near && word !== given,
+          );
+        expect(candidates.length, given).toBeGreaterThanOrEqual(2);
+      }
+  });
+});
+
 describe('every question of the stage', () => {
   const forms: readonly [string, Form][] = [
     ['match-opposites', matchOpposites],
@@ -174,5 +217,20 @@ describe('every question of the stage', () => {
     }
     for (const [token, { seen, right }] of tokens)
       if (seen >= 100) expect(right / seen, token).toBeLessThanOrEqual(0.5);
+  });
+
+  it('cannot be guessed by a button sharing no syllable with the question', () => {
+    const questions = [...dealt(oppositeOf, 2000), ...dealt(oppositeInBlank, 2000)];
+    const syllables = (text: string) => new Set(text.toLowerCase().match(/[\p{L}]+/gu) ?? []);
+    let score = 0;
+    for (const { story, step } of questions) {
+      const prompt = syllables(render(story));
+      const apart = optionsOf(step).filter(
+        (option) => ![...syllables(render(option.label))].some((one) => prompt.has(one)),
+      );
+      expect(apart.length).toBeGreaterThan(0);
+      score += apart.filter((option) => option.correct).length / apart.length;
+    }
+    expect(score / questions.length).toBeLessThanOrEqual(0.5);
   });
 });

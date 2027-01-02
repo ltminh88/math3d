@@ -1,7 +1,7 @@
 // The table of stage 6: 48 pairs of words with opposite meanings, each with one sentence —
 // half to fill, half to tap the two words in — and no pair that could be read two ways.
 import { describe, expect, it } from 'vitest';
-import { OPPOSITES, plainOppositeSentence, tappableWords } from './opposites-stage6';
+import { CROSSED, OPPOSITES, plainOppositeSentence, tappableWords } from './opposites-stage6';
 
 const blank = OPPOSITES.filter((pair) => pair.sentence.includes('___'));
 const tap = OPPOSITES.filter((pair) => !pair.sentence.includes('___'));
@@ -13,6 +13,18 @@ describe('the opposite pairs of stage 6', () => {
     const words = OPPOSITES.flatMap(wordsOf);
     expect(new Set(words).size).toBe(96);
     for (const pair of OPPOSITES) expect(pair.a, pair.a).not.toBe(pair.b);
+  });
+
+  it('name crossed pairs by the first words of two different real pairs', () => {
+    const firsts = OPPOSITES.map((pair) => pair.a);
+    for (const [one, other] of CROSSED) {
+      expect(firsts, one).toContain(one);
+      expect(firsts, other).toContain(other);
+      expect(one).not.toBe(other);
+    }
+    expect(new Set(CROSSED.map(([one, other]) => [one, other].sort().join('|'))).size).toBe(
+      CROSSED.length,
+    );
   });
 
   it('each say what they are about, at least two pairs to a topic', () => {
