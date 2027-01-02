@@ -92,9 +92,14 @@ const measure = (page: Page, label: string): Promise<Measure> =>
             owner: (n.parentElement as HTMLElement).closest('button'),
           });
     }
-    const buttons = [...run.querySelectorAll('button')].filter(
-      (b) => b.getClientRects().length > 0,
-    );
+    // The leave button of the level stands beside the panel, in the corner the question leaves free.
+    const leave = document.querySelector('.level-leave');
+    const [corner, box] = [leave?.getBoundingClientRect(), panel.getBoundingClientRect()];
+    if (!corner || (corner.right > box.left && corner.bottom > box.top))
+      faults.push(`${where}: the leave button is missing or stands on the panel`);
+    const buttons = [...run.querySelectorAll('button'), leave]
+      .filter((b) => b !== null)
+      .filter((b) => b.getClientRects().length > 0);
     const overlap = (a: DOMRect, b: DOMRect) =>
       Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
       Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
@@ -137,13 +142,16 @@ async function wrongLine(page: Page, press: Press): Promise<void> {
   await press(cells.nth(to));
 }
 
-test('the word search fits a phone held sideways, in every state', async ({ page }, info) => {
-  await pinDraws(page);
-  const press = presser(info);
-  await enterLookLevel(page, press, 16);
-  const faults: string[] = [];
-  const cdp = await page.context().newCDPSession(page);
-  for (const size of SIZES) {
+for (const size of SIZES) {
+  const name = `${size.width}x${size.height}`;
+  test(`the word search fits a phone held sideways, in every state, ${name}`, async ({
+    page,
+  }, info) => {
+    await pinDraws(page);
+    const press = presser(info);
+    await enterLookLevel(page, press, 16);
+    const faults: string[] = [];
+    const cdp = await page.context().newCDPSession(page);
     await page.setViewportSize(size);
     await cdp.send('Emulation.setSafeAreaInsetsOverride', {
       insets:
@@ -152,7 +160,7 @@ test('the word search fits a phone held sideways, in every state', async ({ page
           : { left: 0, right: 0, bottom: 0 },
     });
     for (const stage of [4, 13]) {
-      const at = `${size.width}x${size.height} stage${stage}`;
+      const at = `${name} stage${stage}`;
       const run = page.locator('#english-test-run .english-run');
       const ask = async () => {
         await askInLevelPanel(page, [SLOT], stage);
@@ -166,35 +174,41 @@ test('the word search fits a phone held sideways, in every state', async ({ page
       await ask();
       const asking = await measure(page, `${at} asking`);
       faults.push(...asking.faults);
-      // The longest toast covers no word, cell or button.
+      // The longest toast covers no word, cell or button, and starts right of the notch.
       await page.evaluate((text) => {
         const toast = document.getElementById('toast') as HTMLElement;
         toast.textContent = text;
         toast.hidden = false;
       }, TOAST);
       await page.waitForTimeout(700);
-      const toastFaults = await page.evaluate((where) => {
-        const toast = document.getElementById('toast') as HTMLElement;
-        toast.hidden = false;
-        const t = toast.getBoundingClientRect();
-        if (t.width === 0) return [`${where}: toast not shown`];
-        const out: string[] = [];
-        for (const el of document.querySelectorAll(
-          '#english-test-run .english-ws-word, #english-test-run .english-ws-cell, #english-test-run button',
-        )) {
-          const r = el.getBoundingClientRect();
-          if (
-            Math.min(t.right, r.right) - Math.max(t.left, r.left) > 2 &&
-            Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top) > 2
-          )
-            out.push(
-              `${where}: toast ${Math.round(t.left)},${Math.round(t.top)}-${Math.round(t.right)},${Math.round(t.bottom)} covers ${el.className} ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`,
-            );
-        }
-        toast.hidden = true;
+      const notch = 'notch' in size ? size.notch : 0;
+      const toastFaults = await page.evaluate(
+        ([where, notch]) => {
+          const toast = document.getElementById('toast') as HTMLElement;
+          toast.hidden = false;
+          const t = toast.getBoundingClientRect();
+          if (t.width === 0) return [`${where}: toast not shown`];
+          const out: string[] = [];
+          if (t.left < notch)
+            out.push(`${where}: toast starts at ${Math.round(t.left)}px, notch ${notch}px`);
+          for (const el of document.querySelectorAll(
+            '#english-test-run .english-ws-word, #english-test-run .english-ws-cell, #english-test-run button',
+          )) {
+            const r = el.getBoundingClientRect();
+            if (
+              Math.min(t.right, r.right) - Math.max(t.left, r.left) > 0 &&
+              Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top) > 0
+            )
+              out.push(
+                `${where}: toast ${Math.round(t.left)},${Math.round(t.top)}-${Math.round(t.right)},${Math.round(t.bottom)} covers ${el.className} ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`,
+              );
+          }
+          toast.hidden = true;
 
-        return [...new Set(out)];
-      }, `${at} toast`);
+          return [...new Set(out)];
+        },
+        [`${at} toast`, notch] as const,
+      );
       faults.push(...toastFaults);
       // A wrong line, with its remark.
       await wrongLine(page, press);
@@ -202,10 +216,10 @@ test('the word search fits a phone held sideways, in every state', async ({ page
       faults.push(...(await measure(page, `${at} wrong`)).faults);
       // A hint.
       const hint = run.locator('.english-hint');
-      if ((await hint.isVisible()) && (await hint.isEnabled())) {
-        await press(hint);
-        faults.push(...(await measure(page, `${at} hint`)).faults);
-      }
+      await expect(hint).toBeVisible();
+      await expect(hint).toBeEnabled();
+      await press(hint);
+      faults.push(...(await measure(page, `${at} hint`)).faults);
       // Done: every word found, the word buttons where they stood asking.
       await ask();
       await solve(page, press);
@@ -223,6 +237,6 @@ test('the word search fits a phone held sideways, in every state', async ({ page
       await expect(run.locator('.english-next')).toBeVisible();
       faults.push(...(await measure(page, `${at} out of tries`)).faults);
     }
-  }
-  expect(faults).toEqual([]);
-});
+    expect(faults).toEqual([]);
+  });
+}

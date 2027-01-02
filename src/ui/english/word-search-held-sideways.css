@@ -1,8 +1,8 @@
 /* The word search on a phone held sideways. Seven letters of 45 px make a board 315 px high: beside
    the guide and the zoom buttons the panel has no room for it, so the board scrolled, and the words
-   to find stood under it, out of sight. Here the panel takes the whole window. The letters stand at
-   its right; the leave button, the instruction, the words, the remark and the buttons stand in one
-   column to the left of them, and nothing scrolls. */
+   to find stood under it, out of sight. Here the question takes the whole window but the corner of
+   the leave button. The letters stand at its right; the instruction, the words, the remark and the
+   buttons stand in one column to the left of them, and nothing scrolls. */
 @media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
     max-height: 520px
   ) and (orientation: landscape) {
@@ -11,10 +11,21 @@
       .english-widget[data-kind="word-search"]
     ) {
     top: 2px;
-    bottom: max(2px, calc(var(--safe-bottom, 0px) - 14px));
-    left: calc(8px + var(--notch-left, 0px));
+    bottom: max(2px, var(--safe-bottom, 0px));
+    /* It ends beside the leave button, and neither lies on the other. Under the button the question
+       goes on to the left edge of the window, on its own ground. */
+    left: calc(168px + var(--notch-left, 0px));
     padding: 0 8px;
-    overflow: hidden;
+    overflow: visible;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    & .english-run {
+      left: -160px;
+      clip-path: polygon(160px 0, 100% 0, 100% 100%, 0 100%, 0 52px, 160px 52px);
+      border-radius: var(--radius-lg);
+    }
   }
   .level-layer:has(.english-panel--asking .english-widget[data-kind="word-search"]) {
     /* Both would stand under the panel. */
@@ -23,15 +34,15 @@
     }
     & .level-leave {
       top: 6px;
-      z-index: 8;
     }
   }
   /* A message of the level waits above the buttons, where a remark would stand: in its usual place it
      covered the words to find. */
   .game-shell.in-level:has(.english-panel--asking .english-widget[data-kind="word-search"]) .toast {
     top: auto;
-    bottom: calc(52px + max(2px, calc(var(--safe-bottom, 0px) - 14px)));
-    left: calc(16px + var(--notch-left, 0px));
+    /* It stands outside .level-layer, where the amounts of the notch are not known. */
+    bottom: calc(52px + max(2px, env(safe-area-inset-bottom, 0px)));
+    left: calc(16px + max(0px, calc(env(safe-area-inset-left, 0px) - 12px)));
     width: auto;
     max-width: 272px;
     padding: 8px 12px;
@@ -48,8 +59,8 @@
     &:has(.english-ws-grid > :last-child:nth-child(36)) {
       --ws-board: 270px;
     }
-    /* The leave button of the level stands at the left of the first row, over the panel; the title
-       gives it the place. */
+    /* The leave button of the level stands at the left of the first row; the title gives it the
+       place. */
     & > .english-run__header {
       z-index: 1;
       display: grid;
