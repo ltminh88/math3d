@@ -73,6 +73,17 @@ describe('the sentences of stage 2', () => {
     for (const [kind, at] of places) expect(at.size, kind).toBeGreaterThanOrEqual(2);
   });
 
+  it('let no kind stand first or last in over half of the first list', () => {
+    for (const kind of WORD_KINDS) {
+      const first = ONE_OF_EACH.filter((marked) => markedWords(marked)[0]?.kind === kind).length;
+      const last = ONE_OF_EACH.filter(
+        (marked) => markedWords(marked)[markedWords(marked).length - 1]?.kind === kind,
+      ).length;
+      expect(first, `${kind} first`).toBeLessThanOrEqual(12);
+      expect(last, `${kind} last`).toBeLessThanOrEqual(12);
+    }
+  });
+
   it('have two of some kind in the second, among four to six words', () => {
     for (const marked of TWO_OF_A_KIND) {
       const all = markedWords(marked).length;

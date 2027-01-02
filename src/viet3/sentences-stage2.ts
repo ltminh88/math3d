@@ -4,13 +4,13 @@ import type { WordKind } from './words-stage2';
 
 /** One word of each kind, in changing places: a child who taps by place alone is often wrong. */
 export const ONE_OF_EACH: readonly string[] = [
-  '{Ngựa} [phi] rất (nhanh).',
-  '{Gió} [thổi] (nhè nhẹ).',
-  '{Vịt con} [bơi] (chầm chậm).',
-  '{Hoạ mi} [hót] thật (trong trẻo).',
-  '{Bà ngoại} [cười] (hiền hậu).',
+  '(Nhanh) thật, {ngựa} đang [phi]!',
+  '[Thổi] (nhè nhẹ) thôi nhé, {gió}!',
+  '[Bơi] (chầm chậm) nhé, {vịt con}!',
+  '(Trong trẻo) thật, {hoạ mi} đang [hót]!',
+  '(Hiền hậu) thật, {bà ngoại} đang [cười]!',
   '{Cô giáo} [nói] rất (dịu dàng).',
-  '{Học trò} [lắng nghe] (chăm chú).',
+  '[Lắng nghe] (chăm chú) nhé, {học trò}!',
   '{Cánh diều} [bay] (cao vút).',
   '{Đoàn tàu} [chạy] (êm ru).',
   '{Bánh xe} [lăn] (đều đều).',

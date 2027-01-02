@@ -89,6 +89,22 @@ function measure(
             else if (Math.max(dx, dy) < 7.5 && dx > -8 && dy > -8)
               faults.push(`${at}buttons ${Math.max(dx, dy).toFixed(1)} px apart`);
           }
+        // The empty places of the sorting board stand in level rows across
+        // the three groups, whatever height a group's name takes.
+        const groups = all('.kit-sort__group', content);
+        if (groups.length > 1 && all('.kit-sort__place [data-left]', content).length === 0) {
+          const rows = groups.map((group) =>
+            all('.kit-sort__place', group).map((place) => place.getBoundingClientRect().top),
+          );
+          for (let row = 0; row < Math.max(...rows.map((tops) => tops.length)); row++) {
+            const tops = rows.map((one) => one[row] as number);
+            const spread = Math.max(...tops) - Math.min(...tops);
+            if (spread > 0.5)
+              faults.push(
+                `${at}sorting places in row ${row + 1} stand ${spread.toFixed(1)} px apart in height`,
+              );
+          }
+        }
         // No line of words lies over a button it does not stand in.
         const parts = all(
           '.kit-step-card__story, .viet1-word-line, .daily-hint-area, .feedback',
@@ -160,6 +176,9 @@ function measure(
         const rows = () => all('#dialog-content .kit-step');
         const done = (i: number) => rows()[i]?.classList.contains('kit-step--done') === true;
         look(`${at}asked: `);
+        const askedWidth = (
+          document.querySelector('#dialog') as HTMLElement
+        ).getBoundingClientRect().width;
         const hint = document.querySelector('.daily-hint') as HTMLButtonElement;
         for (let rung = 0; rung < 3 && !hint.disabled; rung++) hint.click();
         await settle();
@@ -180,6 +199,13 @@ function measure(
         await settle();
         if (!done(0)) faults.push(`${at}never finished`);
         look(`${at}done: `);
+        // The box keeps the width it asked in: finishing does not shrink it.
+        const doneWidth = (document.querySelector('#dialog') as HTMLElement).getBoundingClientRect()
+          .width;
+        if (Math.abs(doneWidth - askedWidth) > 0.5)
+          faults.push(
+            `${at}box was ${Math.round(askedWidth)} px wide when asked, ${Math.round(doneWidth)} px when done`,
+          );
       }
       return faults;
     },
