@@ -241,8 +241,8 @@ for (const stage of [2, 3, 4, 8])
     }, info) => {
       const press = presser(info);
       await openViet3(page, press, 'vi');
-      // Stages 2 to 4 wait for a star on the page, stage 8 for stars on the seven before
-      // it; seed the stars, then go straight in.
+      // Seed a star on every stage before the one measured, so the list keeps running
+      // when more stages are written; then go straight in.
       await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1, 1, 1, 1, 1]));
       expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), stage)).toBe(
         'entered',

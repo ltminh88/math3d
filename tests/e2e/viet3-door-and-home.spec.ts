@@ -1,6 +1,7 @@
 // The door to grade-3 Vietnamese and its page of stages. Without the test flag neither child
 // sees anything new; with it, the older child goes in by the door and finds the written stages.
 import { test } from '@playwright/test';
+import { VIET3_WRITTEN_STAGES } from '../../src/viet3/viet3-readiness';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE1_NAME, GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
 
@@ -61,13 +62,22 @@ for (const [width, height] of [
       await expect(card).toBeVisible();
       await expect(card).toBeDisabled();
     }
-    // Stage 8 is the first written stage of its block: its card stands in the folded
-    // block, open once the block is unfolded.
-    const stage8 = page.locator('#english-home .english-home-card[data-stage="8"]');
-    await expect(stage8).toBeHidden();
-    await press(page.locator('.english-home-block-header', { hasText: 'Miêu tả và so sánh' }));
-    await expect(stage8).toBeVisible();
-    await expect(stage8).toBeEnabled();
+    // The written stages of the second block stand in the folded block: the smallest
+    // of them is open once the block is unfolded, the rest wait for a star.
+    const written = VIET3_WRITTEN_STAGES.filter((stage) => stage >= 5 && stage <= 8);
+    const [first, ...rest] = written;
+    const cardOf = (stage: number) =>
+      page.locator(`#english-home .english-home-card[data-stage="${stage}"]`);
+    if (first !== undefined) {
+      await expect(cardOf(first)).toBeHidden();
+      await press(page.locator('.english-home-block-header', { hasText: 'Miêu tả và so sánh' }));
+      await expect(cardOf(first)).toBeVisible();
+      await expect(cardOf(first)).toBeEnabled();
+      for (const stage of rest) {
+        await expect(cardOf(stage)).toBeVisible();
+        await expect(cardOf(stage)).toBeDisabled();
+      }
+    }
     // No stage past the written ones is offered as playable.
     for (const stage of [5, 9, 13, 17]) {
       const card = page.locator(`#english-home .english-home-card[data-stage="${stage}"]`);
