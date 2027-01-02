@@ -163,3 +163,22 @@
     }
   }
 }
+
+/* A missing letter and a missing word: after the last miss the remark stood in four short lines
+   beside the used-up hint, the right answer was cut at the edge and its meaning out of sight. */
+@media (min-width: 640px) and (max-width: 739px) and (max-height: 379px) and (
+    orientation: landscape
+  ) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden])):has(
+      .english-widget:is([data-kind="letter-pick"], [data-kind="fill-pattern"])
+    ) {
+    .english-hint {
+      display: none;
+    }
+    > .english-feedback {
+      font-size: 14px;
+      line-height: 1.2;
+    }
+  }
+}

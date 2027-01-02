@@ -145,7 +145,7 @@
 
   .english-panel--asking
     .english-widget[data-kind="match-pairs"]:has(.english-gloss:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr) 150px;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 150px);
     column-gap: 12px;
     align-items: start;
   }
