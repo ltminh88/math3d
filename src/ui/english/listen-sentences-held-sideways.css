@@ -77,31 +77,7 @@
   }
 }
 
-/* Once the answer stands the hint button has no work left: the remark takes its place and the
-   meanings get the room. */
-@media (min-width: 640px) and (max-width: 739px) and (min-height: 360px) and (
-    max-height: 379px
-  ) and (orientation: landscape) {
-  .english-panel--asking
-    .english-run:has(.english-next:not([hidden])):has(
-      .english-widget[data-kind="listen-choose-sentence"]
-    ) {
-    padding-block: 4px;
-    row-gap: 0;
-    .english-hint {
-      display: none;
-    }
-    > .english-feedback {
-      font-size: 13px;
-      line-height: 1.15;
-    }
-    .english-run__item .english-widget[data-kind="listen-choose-sentence"] > .english-gloss {
-      font-size: 13px;
-      line-height: 1.2;
-    }
-  }
-}
-
+/* Once the answer stands the meanings need the last pixels between the rows. */
 @media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
     max-height: 379px
   ) and (orientation: landscape) {

@@ -1,8 +1,8 @@
 // "Listen, then choose the sentence" on a phone held sideways, 640-1000 px
 // wide and 360-520 px high: the Listen button stands beside the instruction
 // instead of on a row of its own, so nothing scrolls while asking, after a
-// wrong try or once solved, the meanings stay inside the panel, and the
-// sentence buttons keep one height (at least 44 px) from asking to solved.
+// wrong try, once the answer is told or solved, the meanings stay inside the
+// panel, and the sentence buttons keep one height (at least 44 px) throughout.
 import { type Page, test } from '@playwright/test';
 import { askInLevelPanel, enterLookLevel, pinDraws } from './english-run-in-level-panel';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -20,18 +20,44 @@ const FRAMES: Array<[number, number, [number, number, number]]> = [
   [932, 430, [59, 59, 21]],
   [1000, 520, [0, 0, 0]],
 ];
-const CASES = [
-  ...[4, 7, 11, 18].map((stage) => ({
-    skillId: 'en-look-listen-sentence' as const,
-    kind: 'listen-choose-sentence' as const,
+const KIND = 'listen-choose-sentence' as const;
+interface Case {
+  slot: { skillId: 'en-look-listen-sentence' | 'en-listen-sentence'; kind: typeof KIND };
+  stage: number;
+  /** Asked from the book itself, not from the workbook. */
+  book?: 'cec' | 'look';
+}
+// Stages whose sentences can always be asked with two wrong ones beside them.
+const CASES: Case[] = [
+  ...[4, 7, 11].map((stage) => ({
+    slot: { skillId: 'en-look-listen-sentence' as const, kind: KIND },
     stage,
   })),
   ...[10, 13, 16, 18].map((stage) => ({
-    skillId: 'en-listen-sentence' as const,
-    kind: 'listen-choose-sentence' as const,
+    slot: { skillId: 'en-listen-sentence' as const, kind: KIND },
     stage,
   })),
+  // The longest sentences and meanings of the two books: the first to scroll when a rule is missing.
+  { slot: { skillId: 'en-listen-sentence', kind: KIND }, stage: 28, book: 'cec' },
+  { slot: { skillId: 'en-look-listen-sentence', kind: KIND }, stage: 39, book: 'look' },
 ];
+
+/** Asks a question of a book in the level's panel, as `askInLevelPanel` does for the workbook. */
+async function askFromBook(page: Page, { slot, stage, book }: Case): Promise<void> {
+  await page.evaluate(
+    ([asked, bookIn, st]) => {
+      window.__game?.island.startScript(bookIn ?? 'cec', [asked], 1, st);
+      const layer = document.querySelector('.level-layer');
+      const el = document.getElementById('english-test-run');
+      if (!layer || !el) throw new Error('level layer or test run missing');
+      for (const panel of layer.querySelectorAll('.look-panel')) if (panel !== el) panel.remove();
+      el.className = 'look-panel glass english-panel--asking';
+      el.style.cssText = 'z-index: 10000';
+      layer.appendChild(el);
+    },
+    [slot, book, stage] as const,
+  );
+}
 
 type Reading = { problems: string[]; heights: number[] };
 
@@ -82,64 +108,78 @@ async function read(page: Page, label: string, solved: boolean): Promise<Reading
   );
 }
 
-async function clickChoice(page: Page, wrong: boolean): Promise<void> {
-  await page.evaluate((wrongIn) => {
-    // biome-ignore lint/suspicious/noExplicitAny: test probe reads the answer key
-    const exp = window.__game?.island.currentAnswer() as any;
-    const choices = [
-      ...document.querySelectorAll<HTMLButtonElement>('#english-test-run .english-choice'),
-    ];
-    const index = wrongIn ? choices.findIndex((_, i) => i !== exp.index) : exp.index;
-    choices[index]?.click();
-  }, wrong);
+/** Clicks the right sentence, or the wrong one that is `nth` in the row of wrong ones. */
+async function clickChoice(page: Page, wrong: boolean, nth = 0): Promise<void> {
+  await page.evaluate(
+    ([wrongIn, nthIn]) => {
+      // biome-ignore lint/suspicious/noExplicitAny: test probe reads the answer key
+      const exp = window.__game?.island.currentAnswer() as any;
+      const choices = [
+        ...document.querySelectorAll<HTMLButtonElement>('#english-test-run .english-choice'),
+      ];
+      const others = choices.filter((_, i) => i !== exp.index);
+      (wrongIn ? others[nthIn % others.length] : choices[exp.index])?.click();
+    },
+    [wrong, nth] as const,
+  );
 }
 
-for (const lang of ['vi', 'en']) {
-  test(`listen sentences fit sideways phones ${lang}`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'mobile-pixel', 'sideways phone frames set here');
-    test.setTimeout(SLOW_TEST_MS * 2);
-    if (lang === 'en')
-      await page.addInitScript(() =>
-        localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
-      );
-    await pinDraws(page);
-    await enterLookLevel(page, presser(info), 16);
-    const problems: string[] = [];
-    const cdp = await page.context().newCDPSession(page);
-    for (const [w, h, [left, right, bottom]] of FRAMES) {
-      await page.setViewportSize({ width: w, height: h });
+for (const [width, height, [left, right, bottom]] of FRAMES)
+  for (const lang of ['vi', 'en'])
+    test(`listen sentences fit a phone held sideways, ${width}x${height} ${lang}`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'mobile-pixel', 'sideways phone frames set here');
+      test.setTimeout(SLOW_TEST_MS);
+      if (lang === 'en')
+        await page.addInitScript(() =>
+          localStorage.setItem('math3d.settings', JSON.stringify({ lang: 'en' })),
+        );
+      await pinDraws(page);
+      await enterLookLevel(page, presser(info), 16);
+      await page.setViewportSize({ width, height });
+      const cdp = await page.context().newCDPSession(page);
       await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left, right, bottom } });
+      const run = page.locator('#english-test-run');
+      const problems: string[] = [];
       for (const c of CASES) {
-        const label = `${w}x${h} ${c.skillId} stage ${c.stage}`;
-        await askInLevelPanel(page, [c], c.stage);
-        await expect(page.locator('#english-test-run .english-choice').first()).toBeVisible();
+        const label = `${c.book ?? 'workbook'} ${c.slot.skillId} stage ${c.stage}`;
+        const ask = async () => {
+          // A child who knows the kind already gets three sentences instead of two.
+          await page.evaluate(
+            (key) => window.__game?.seedFactStats({ [key]: { box: 3 } }),
+            `sk:${c.slot.skillId}`,
+          );
+          if (c.book) await askFromBook(page, c);
+          else await askInLevelPanel(page, [c.slot], c.stage);
+          await expect(run.locator('.english-choice')).toHaveCount(3);
+        };
+        await ask();
         const asking = await read(page, `${label} asking`, false);
-        problems.push(...asking.problems);
         await clickChoice(page, true);
-        await page.waitForTimeout(60);
-        problems.push(...(await read(page, `${label} wrong`, false)).problems);
-        await askInLevelPanel(page, [c], c.stage);
-        await expect(page.locator('#english-test-run .english-choice').first()).toBeVisible();
+        await expect(run.locator('.english-feedback')).not.toBeEmpty();
+        const states = [asking, await read(page, `${label} wrong`, false)];
+        // The third miss tells the answer. A sentence just pressed rests a moment before it counts.
+        for (const miss of [1, 2]) {
+          await page.waitForTimeout(450);
+          await clickChoice(page, true, miss);
+        }
+        await expect(run.locator('.english-next')).toBeVisible();
+        states.push(await read(page, `${label} told`, true));
+        await ask();
         await clickChoice(page, false);
-        await expect(page.locator('#english-test-run .english-next')).toBeVisible();
-        const solved = await read(page, `${label} solved`, true);
-        problems.push(...solved.problems);
-        asking.heights.forEach((height, i) => {
-          const after = solved.heights[i] ?? 0;
-          if (Math.abs(after - height) > 2)
-            problems.push(
-              `${label} sentence button ${i} height ${Math.round(height)} asking, ${Math.round(after)} solved`,
-            );
+        await expect(run.locator('.english-next')).toBeVisible();
+        states.push(await read(page, `${label} solved`, true));
+        states.forEach((state, at) => {
+          problems.push(...state.problems);
+          state.heights.forEach((h, i) => {
+            const before = asking.heights[i] ?? 0;
+            if (Math.abs(h - before) > 2)
+              problems.push(
+                `${label} sentence button ${i} height ${Math.round(before)} asking, ${Math.round(h)} ${['', 'after a miss', 'told', 'solved'][at]}`,
+              );
+          });
         });
       }
-    }
-    await cdp.send('Emulation.setSafeAreaInsetsOverride', {
-      insets: { left: 0, right: 0, bottom: 0 },
+      expect(problems).toEqual([]);
     });
-    const kinds = ['scrolls', 'not beside Listen', 'meanings outside', 'px high', 'height'];
-    const summary = kinds
-      .map((k) => `${k}: ${problems.filter((p) => p.includes(k)).length}`)
-      .join(', ');
-    expect(problems, `${summary}\n${problems.slice(0, 40).join('\n')}`).toEqual([]);
-  });
-}
