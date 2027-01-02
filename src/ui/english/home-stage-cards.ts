@@ -3,7 +3,7 @@
 // of the English cards beside them. When a stage is open is the level's own
 // rule (`stagePrereq`).
 import { homeLevel } from '../../levels/shared/home-levels';
-import { nextStage } from '../../levels/shared/level-stages';
+import { stageStatus } from '../../levels/shared/level-stages';
 import { groupStages } from '../../levels/shared/stage-blocks';
 import { stageProgressFor } from '../../levels/shared/stage-progress-for';
 import type { LearnerKind } from '../../store/save-schema';
@@ -25,10 +25,11 @@ export function homeStageBlocks(
   const level = homeLevel(plan.levelId);
   if (!level?.allowed(learner)) return [];
   const progress = stageProgressFor(level.definition, { [plan.levelId]: { stageStars } });
-  const next = plan.ready(nextStage(progress)) ? nextStage(progress) : progress.stages;
-  const cards = Array.from({ length: progress.stages }, (_, index) => index + 1)
-    .filter((stage) => plan.ready(stage))
-    .map((stage) => stageCard(progress, stage, plan.stageName(stage), next));
+  const ready = Array.from({ length: progress.stages }, (_, index) => index + 1).filter(plan.ready);
+  // The page points at a stage the child can play: the first open one without a star, and when
+  // every one of them has a star, the last one. A stage still to come never is the next one.
+  const next = ready.find((stage) => stageStatus(progress, stage) === 'open') ?? ready.at(-1) ?? 1;
+  const cards = ready.map((stage) => stageCard(progress, stage, plan.stageName(stage), next));
   return groupStages(progress.stages, plan.blockStarts, progress)
     .map((block) => ({
       ...block,
