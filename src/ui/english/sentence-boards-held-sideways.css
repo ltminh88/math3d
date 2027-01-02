@@ -1,0 +1,197 @@
+/* Sentence-builder and spelling on a phone held sideways (640-1000 wide,
+   320-430 tall): the picture, the status line and the check button share
+   the first row, the slots keep a full-width row of their own, and the
+   word or letter cards keep one row under them. Stacked the old way —
+   picture, slots, a wrapped bank, then check — the board was taller than
+   the item row and the check button sat below the edge of the frame.
+   The status line keeps its place while hidden, and the board is anchored
+   to the top of its row, so neither the check button nor the cards jump
+   when the feedback or the status line appears. Outside this range of
+   windows nothing here applies. */
+@media (min-width: 640px) and (max-width: 1000px) and (min-height: 320px) and (
+    max-height: 430px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    > .english-run__item:has(> .english-widget:is([data-kind="sentence-builder"], .english-spell)) {
+    justify-content: flex-start;
+  }
+
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is([data-kind="sentence-builder"], .english-spell) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+    margin-top: clamp(0px, calc((100dvh - 320px) * 0.35), 40px);
+
+    & > .english-cue {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 13px;
+      line-height: 1.2;
+      text-align: left;
+    }
+    & > .english-listen {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+    & > .english-widget__body {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4px 8px;
+    }
+    & > .english-gloss {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    /* One board shape for both kinds: picture and check on the first row
+       (the sentence-builder's status line between them), slots, then cards. */
+    & :is(.english-sb-picture, .english-spell__picture):not([hidden]) {
+      grid-area: picture;
+      width: 48px;
+      height: 44px;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      & img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      & .english-picture-emoji {
+        font-size: 40px;
+        line-height: 1.1;
+      }
+    }
+    & .english-check {
+      grid-area: check;
+      min-width: 104px;
+      min-height: 44px;
+      padding-inline: 10px;
+      font-size: 18px;
+    }
+    & .english-slots {
+      grid-area: slots;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 2px;
+      gap: 4px;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+    }
+    & .english-slot {
+      flex: 1 1 44px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    & .english-bank {
+      grid-area: bank;
+      width: 100%;
+      min-height: 44px;
+      gap: 4px;
+      justify-content: center;
+    }
+    & .english-tile {
+      min-width: 44px;
+      min-height: 44px;
+      padding-inline: 6px;
+      font-size: 16px;
+    }
+    /* A card standing in a slot is no taller than the slot row: the board
+       measures that row with copies of the bank cards in the slots. */
+    & .english-slot .english-tile {
+      min-height: 44px;
+      padding-block: 0;
+    }
+  }
+
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-builder"]
+    .english-widget__body {
+    grid-template-areas:
+      "picture status check"
+      "slots slots slots"
+      "bank bank bank";
+  }
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="sentence-builder"]
+    .english-sb-status {
+    grid-area: status;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: left;
+    /* The status line keeps its row while hidden, so the board does not
+       move when it appears after a wrong check. */
+    &[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+  }
+
+  .english-panel--asking .english-run .english-run__item .english-widget.english-spell {
+    /* Spelling keeps its listen button in a row of its own above the
+       board, so it takes no top margin. */
+    margin-top: 0;
+    & .english-widget__body {
+      grid-template-areas:
+        "picture . check"
+        "slots slots slots"
+        "bank bank bank";
+    }
+    & .english-bank .english-tile {
+      flex: 0 0 44px;
+      padding-inline: 0;
+    }
+  }
+}
+
+/* Taller sideways phones have room for a larger board. */
+@media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
+    max-height: 430px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget:is([data-kind="sentence-builder"], .english-spell) {
+    & .english-widget__body {
+      gap: 6px 10px;
+    }
+    & :is(.english-sb-picture, .english-spell__picture):not([hidden]) {
+      height: 52px;
+    }
+    & .english-check {
+      min-height: 52px;
+      font-size: 20px;
+    }
+    & .english-slots {
+      min-height: 56px;
+    }
+    & .english-slot {
+      min-height: 52px;
+    }
+    & .english-bank {
+      min-height: 52px;
+    }
+    & .english-tile {
+      min-height: 52px;
+    }
+    & .english-slot .english-tile {
+      min-height: 52px;
+    }
+  }
+}
