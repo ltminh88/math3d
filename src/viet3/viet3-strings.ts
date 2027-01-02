@@ -9,7 +9,7 @@ import { wordKindWords } from './word-kind-words';
 
 export const viet3Words = defineBlockWords('viet3-questions', {
   vi: {
-    onceMore: 'Đọc lại đề bài thật chậm nhé!',
+    onceMore: 'Đọc lại đề bài thật kĩ nhé!',
     ...readingWords.vi,
     ...wordKindWords.vi,
     ...sentenceWords.vi,
