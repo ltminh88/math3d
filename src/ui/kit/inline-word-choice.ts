@@ -15,6 +15,9 @@ export interface InlineWordChoiceOptions {
   choices: readonly Choice[];
   /** Several words may be chosen, then "Xong"; otherwise one tap answers. */
   multi: boolean;
+  /** Exactly this many words must be chosen before "Xong" lights, when the
+   * command names a number ("Tìm hai từ …"). */
+  need?: number;
   onChoose: (choice: Choice) => void;
   onDone: (selectedIds: string[]) => void;
 }
@@ -38,7 +41,7 @@ export function createInlineWordChoice(
   options: InlineWordChoiceOptions,
   doc: Document = document,
 ): InlineWordChoice {
-  const { pieces, choices, multi } = options;
+  const { pieces, choices, multi, need } = options;
   const places = pieces.filter((piece): piece is number => typeof piece === 'number');
   const everyWordOnce =
     choices.length >= 2 &&
@@ -57,7 +60,7 @@ export function createInlineWordChoice(
   element.className = multi ? 'kit-multi kit-in-text' : 'kit-choices kit-in-text';
   element.dataset.doubleTap = 'board';
   element.setAttribute('role', 'group');
-  element.setAttribute('aria-label', tk(multi ? 'pickMany' : 'choices'));
+  element.setAttribute('aria-label', tk(multi ? 'pickTwoWords' : 'choices'));
   const sentence = doc.createElement('p');
   sentence.className = 'kit-in-text__sentence';
   element.appendChild(sentence);
@@ -74,7 +77,9 @@ export function createInlineWordChoice(
       button.setAttribute('aria-pressed', String(selected.includes(id)));
       button.disabled = disabled;
     }
-    if (done) done.disabled = disabled || selected.length === 0;
+    if (done)
+      done.disabled =
+        disabled || (need === undefined ? selected.length === 0 : selected.length !== need);
   };
 
   const tap = (choice: Choice) => {

@@ -184,8 +184,9 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
             wanted.splice(at, 1);
             return [i];
           });
-          const wrongAt = step.all.findIndex((_, i) => !rightAt.includes(i));
-          for (const i of right ? rightAt : [wrongAt]) click(words[i]);
+          // Xong waits for exactly two words, so a wrong try picks two wrong ones.
+          const wrongAt = step.all.flatMap((_, i) => (rightAt.includes(i) ? [] : [i]));
+          for (const i of right ? rightAt : wrongAt.slice(0, 2)) click(words[i]);
           click(row.querySelector('.kit-multi__done'));
         } else if (step.kind === 'match') {
           // An earlier wrong try leaves every group full: empty them all first.

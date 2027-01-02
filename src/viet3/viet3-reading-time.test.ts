@@ -115,8 +115,8 @@ describe('the time to read a question of grade 3', () => {
     // "Từ sau chỉ gì?", a word of two syllables, and three answers of two.
     expect(readingMs(item)).toBe((4 + 2 + 6) * MS);
     setLanguage('en');
-    // "What kind of word is this?", the word, and "a person or thing", "an action", "a quality".
-    expect(readingMs(item)).toBe((6 + 2 + 8) * MS);
+    // "What kind of word is this?", the word, and "someone or something", "an action", "a quality".
+    expect(readingMs(item)).toBe((6 + 2 + 7) * MS);
   });
 
   it('is part of the pace: a long story answered at the speed of a reader is known well', () => {

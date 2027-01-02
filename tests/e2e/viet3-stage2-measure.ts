@@ -125,9 +125,14 @@ export async function measureCard(
       const targets = host.querySelectorAll<HTMLElement>(
         '.kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-choices button, .kit-multi__done, .kit-match__done',
       );
+      // A word tapped in its sentence stands in a .kit-choices row too, but
+      // it is a target of its own: the wide-window height and the gap rule
+      // below are for it as for a card, not for an ordinary choice button.
+      const plainChoice = (one: HTMLElement) =>
+        one.matches('.kit-choices button') && !one.matches('.kit-in-text__word');
       for (const one of targets) {
         const r = one.getBoundingClientRect();
-        const tall = wide && !one.matches('.kit-choices button') ? 55.5 : 43.5;
+        const tall = wide && !plainChoice(one) ? 55.5 : 43.5;
         if (r.height < tall || r.width < 43.5)
           faults.push(
             `${kind}: "${one.textContent?.trim().slice(0, 24)}" is ${Math.round(r.width)}x${Math.round(r.height)}px`,
@@ -149,7 +154,7 @@ export async function measureCard(
           }
         }
       }
-      const spaced = targetList.filter((one) => !one.matches('.kit-choices button'));
+      const spaced = targetList.filter((one) => !plainChoice(one));
       spaced.forEach((one, i) => {
         const a = one.getBoundingClientRect();
         for (const other of spaced.slice(i + 1)) {
@@ -157,7 +162,7 @@ export async function measureCard(
           const dx = Math.max(b.left - a.right, a.left - b.right);
           const dy = Math.max(b.top - a.bottom, a.top - b.bottom);
           const gap = dx > 0 && dy > 0 ? Math.hypot(dx, dy) : Math.max(dx, dy);
-          if (gap > 0.5 && gap < 7.5)
+          if (gap < 7.5)
             faults.push(
               `${kind}: "${one.textContent?.trim().slice(0, 16)}" stands ${gap.toFixed(1)}px from "${other.textContent?.trim().slice(0, 16)}"`,
             );

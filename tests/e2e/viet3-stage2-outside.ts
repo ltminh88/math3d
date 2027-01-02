@@ -43,7 +43,11 @@ export function outsideFaults(kind: string): string[] {
   return faults;
 }
 
-/** Faults for buttons that moved between two measures, matched by their words in order. */
+/**
+ * Faults for buttons that moved between two measures, matched by their words:
+ * a card that has left the bank shifts every button after it in the list, so
+ * matching by place in the list would skip the very buttons that moved.
+ */
 export function movedFaults(
   kind: string,
   when: string,
@@ -51,11 +55,13 @@ export function movedFaults(
   after: Measured['places'],
 ): string[] {
   const faults: string[] = [];
-  after.forEach((one, i) => {
-    const was = before[i];
-    if (!was || was.text !== one.text) return;
+  const waiting = new Map<string, Measured['places']>();
+  for (const one of before) waiting.set(one.text, [...(waiting.get(one.text) ?? []), one]);
+  for (const one of after) {
+    const was = waiting.get(one.text)?.shift();
+    if (!was) continue;
     if (one.box.some((place, j) => Math.abs(place - (was.box[j] as number)) > 1.5))
       faults.push(`${kind}: "${one.text.slice(0, 24)}" moved ${when}`);
-  });
+  }
   return faults;
 }

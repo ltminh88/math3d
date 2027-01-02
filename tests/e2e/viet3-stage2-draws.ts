@@ -12,9 +12,7 @@ export interface Shell {
 }
 
 /** The widest word an item puts on a button, in rough letter widths: the
-    word that overflows first is the one to measure, not the longest JSON.
-    A phrase answer gets a wider button than a word answer, so it counts
-    for less. */
+    word that overflows first is the one to measure, not the longest JSON. */
 function widestWord(item: Viet3Item): number {
   const step = item.steps[0];
   const words =
@@ -29,11 +27,20 @@ function widestWord(item: Viet3Item): number {
         sum + (letter === 'm' || letter === 'w' ? 0.92 : letter === ' ' ? 0.28 : 0.55),
       0,
     );
-  const widest = Math.max(0, ...words.map(width));
-  return words.some((word) => word.length > 9) ? widest * 0.4 : widest;
+  return Math.max(0, ...words.map(width));
 }
 
-/** One of every kind stage 2 asks, the widest-worded of four hundred draws each. */
+/** How much of a card an item fills: a sentence tapped in its words fills it
+    by its whole length, so the longest sentence of the kind is the one to
+    measure; the other kinds fill it by their widest word. */
+function fills(item: Viet3Item): number {
+  const step = item.steps[0];
+  return (step?.kind === 'choice' || step?.kind === 'multi') && step.inText
+    ? String(item.numbers).length
+    : widestWord(item);
+}
+
+/** One of every kind stage 2 asks, the fullest of four hundred draws each. */
 export function longestOfEachKind(): Viet3Item[] {
   const byKind = new Map<string, Viet3Item>();
   for (const tier of [1, 2] as const)
@@ -42,9 +49,8 @@ export function longestOfEachKind(): Viet3Item[] {
       const held = byKind.get(item.kind);
       if (
         !held ||
-        widestWord(item) > widestWord(held) ||
-        (widestWord(item) === widestWord(held) &&
-          JSON.stringify(item).length > JSON.stringify(held).length)
+        fills(item) > fills(held) ||
+        (fills(item) === fills(held) && JSON.stringify(item).length > JSON.stringify(held).length)
       )
         byKind.set(item.kind, item);
     }

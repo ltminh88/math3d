@@ -106,6 +106,8 @@ describe('two words of a kind', () => {
       expect(render(story)).not.toContain(about);
       expect(tappedIn(step)).toBe(about);
       expect(printed(step, true)).toEqual(right);
+      // The command asks for two words, so Xong waits for exactly two.
+      if (step.kind === 'multi') expect(step.pick).toBe(2);
       expect(optionsOf(step).map(({ label }) => render(label))).toEqual(
         markedWords(marked).map(({ text }) => text),
       );
@@ -128,14 +130,16 @@ describe('sorting words into the three groups', () => {
       const cards = step.left.map(render);
       expect(cards).toHaveLength(6);
       expect(new Set(cards).size).toBe(cards.length);
-      // A run asks about a set of cards once, in whatever order they lie.
-      expect(about).toBe([...cards].sort().join(' | '));
+      // A run asks about one theme once: two boards in a run never share a
+      // theme, so they never share most of their cards either.
+      expect(Object.keys(WORDS_BY_THEME)).toContain(about);
+      for (const card of cards) expect(table.get(card)?.theme).toBe(about);
       cards.forEach((card, at) => {
         expect(table.get(card)?.kind, card).toBe(WORD_KINDS[step.pairs[at] as number]);
       });
       for (const kind of WORD_KINDS)
         expect(step.pairs.filter((one) => WORD_KINDS[one] === kind)).toHaveLength(2);
-      dealtSets.add(about);
+      dealtSets.add([...cards].sort().join(' | '));
     }
     expect(dealtSets.size).toBeGreaterThanOrEqual(48);
   });

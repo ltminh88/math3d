@@ -81,7 +81,8 @@ export function wordInSentence(rng: Rng): Viet3Question {
 }
 
 export function sortWords(rng: Rng): Viet3Question {
-  const words = WORDS_BY_THEME[pick(rng, THEMES)];
+  const theme = pick(rng, THEMES);
+  const words = WORDS_BY_THEME[theme];
   // Two cards for every group, as the command says: the board never grows.
   const dealt = WORD_KINDS.flatMap((kind, group) =>
     shuffle(rng, words[kind])
@@ -91,10 +92,9 @@ export function sortWords(rng: Rng): Viet3Question {
   const cards = shuffle(rng, dealt);
   return {
     kind: 'sort-words',
-    about: cards
-      .map(({ text }) => text)
-      .sort()
-      .join(' | '),
+    // A run asks about a theme once, so two boards in a run never share a
+    // theme and never share most of their cards.
+    about: theme,
     story: { key: 'sortWords' },
     step: {
       kind: 'match',
@@ -148,6 +148,7 @@ export function twoInSentence(rng: Rng): Viet3Question {
       prompt: NO_PROMPT,
       options: optionsOf(marked, asked),
       inText: sentencePieces(marked),
+      pick: 2,
     },
     hints: [hint(MEANS[asked]), hint('hintTheOther')],
   };

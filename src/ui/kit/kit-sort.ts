@@ -80,10 +80,6 @@ export function createKitSort(
       name.disabled = disabled;
     }
   };
-  const clearWrong = () => {
-    for (const button of [...cards, ...names]) button.classList.remove('wrong');
-  };
-
   const takeBack = (i: number) => {
     pairs[i] = null;
     kept.takeBack(cards[i] as HTMLButtonElement);
@@ -92,7 +88,8 @@ export function createKitSort(
 
   const tapCard = (i: number) => {
     if (disabled) return;
-    clearWrong();
+    // A wrong mark stays on its card until that card itself is tapped.
+    cards[i]?.classList.remove('wrong');
     if (pairs[i] !== null) takeBack(i);
     else if (inHand === i) inHand = null;
     else {
@@ -109,7 +106,6 @@ export function createKitSort(
       announce(tkm('groupFull', { group: right[j] as string }), doc);
       return;
     }
-    clearWrong();
     const i = inHand;
     inHand = null;
     pairs[i] = j;
@@ -122,6 +118,11 @@ export function createKitSort(
   for (const [j, label] of right.entries()) {
     const box = doc.createElement('div');
     box.className = 'kit-sort__group';
+    // The frame takes taps like a button does, so the double-tap guard
+    // remembers a tap on an empty place (next-step-rests.ts).
+    box.dataset.tapTarget = '';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', label);
     const name = createUiButton({ label, variant: 'secondary', onClick: () => tapGroup(j) }, doc);
     name.classList.add('kit-sort__name');
     name.dataset.right = String(j);
@@ -158,10 +159,10 @@ export function createKitSort(
   return {
     element,
     markWrong(wrong) {
-      for (const { left: i, right: j } of wrong) {
-        cards[i]?.classList.add('wrong');
-        names[j]?.classList.add('wrong');
-      }
+      // Only the cards are wrong, never the group names they were sorted
+      // into; this Xong's marks replace the last one's.
+      for (const card of cards) card.classList.remove('wrong');
+      for (const { left: i } of wrong) cards[i]?.classList.add('wrong');
     },
     setDisabled: (value) => {
       disabled = value;

@@ -13,7 +13,7 @@ const choices = [
 ];
 const pieces = ['Con ', 0, ' ngủ, con ', 2, ' chạy qua ', 1, '.'] as const;
 
-function mount(multi = false) {
+function mount(multi = false, need?: number) {
   const page = openSmallPage();
   const chosen: string[] = [];
   const done: string[][] = [];
@@ -22,6 +22,7 @@ function mount(multi = false) {
       pieces,
       choices,
       multi,
+      ...(need === undefined ? {} : { need }),
       onChoose: (choice) => chosen.push(choice.id),
       onDone: (ids) => done.push([...ids]),
     },
@@ -90,6 +91,21 @@ describe('a word tapped in its sentence', () => {
     widget.reset();
     expect(word('cat').getAttribute('aria-pressed')).toBe('false');
     expect(doneButton?.disabled).toBe(true);
+  });
+
+  it('lights Xong only when exactly the words asked for are chosen', () => {
+    const { root, word } = mount(true, 2);
+    const doneButton = root.querySelector('.kit-multi__done');
+    expect(root.getAttribute('aria-label')).toBe('Chọn hai từ');
+    expect(doneButton?.disabled).toBe(true);
+    word('cat').click();
+    expect(doneButton?.disabled).toBe(true);
+    word('dog').click();
+    expect(doneButton?.disabled).toBe(false);
+    word('table').click();
+    expect(doneButton?.disabled).toBe(true);
+    word('table').click();
+    expect(doneButton?.disabled).toBe(false);
   });
 
   it('refuses a sentence that does not carry every word exactly once', () => {

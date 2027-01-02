@@ -81,13 +81,13 @@ describe('the sorting board guards', () => {
     expect(card(1).parentElement?.classList.contains('kit-sort__bank')).toBe(true);
   });
 
-  it('a wrong Xong marks the group name wrong too', () => {
+  it('a wrong Xong marks the card, not its group name', () => {
     const { widget, card, group } = mountSort();
     card(0).click();
     group(1).click();
     widget.markWrong([{ left: 0, right: 1 }]);
     expect(card(0).classList.contains('wrong')).toBe(true);
-    expect(group(1).classList.contains('wrong')).toBe(true);
+    expect(group(1).classList.contains('wrong')).toBe(false);
     expect(group(0).classList.contains('wrong')).toBe(false);
   });
 

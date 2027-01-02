@@ -58,6 +58,9 @@ export type ReasoningStep =
        * plain text (spaces and punctuation included, nothing added between pieces), a number
        * piece is the index in `options` of a word the child can tap where it stands. */
       readonly inText?: readonly (string | number)[];
+      /** Exactly this many options must be chosen before "Xong" lights, when
+       * the command names a number; without it, any one choice lights it. */
+      readonly pick?: number;
     }
   /** Đúng / Sai about `statement`; when false and `fix` is set, a number step asks the right value. */
   | {

@@ -76,6 +76,7 @@ export function createStepWidget(
         pieces: step.inText,
         choices: choices(step),
         multi: step.kind === 'multi',
+        ...(step.kind === 'multi' && step.pick !== undefined ? { need: step.pick } : {}),
         onChoose: (c) => {
           const before = host.currentStep();
           submit(c.id);

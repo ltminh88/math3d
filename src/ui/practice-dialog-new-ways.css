@@ -150,3 +150,24 @@
     min-height: max(var(--v3-button), calc(2.1em + 6px));
   }
 }
+
+/* On a narrow window a grade-3 Vietnamese question opens more below its
+   answers than the usual remark: a two-line hint and the remark together
+   stand some 84px tall, and the end-mark sentence in English jumps too.
+   Room for all of it is kept below the box from the start, so nothing
+   already on the card moves up when it opens. */
+@media (max-width: 700px) {
+  #dialog#dialog:has(> #dialog-content > .daily-steps--viet3) {
+    --opens: 140px;
+  }
+}
+
+/* An empty place stands as high as the two-line card that will fill it:
+   at the button height alone, every row filled pushed Xong and the bank
+   some 4px further down. */
+#dialog-content#dialog-content:has(> .daily-steps--viet3)
+  .kit-step-card
+  .kit-sort
+  .kit-sort__place {
+  min-height: max(var(--v3-button), calc(2.1em + 6px));
+}

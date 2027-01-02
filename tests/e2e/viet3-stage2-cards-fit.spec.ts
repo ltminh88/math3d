@@ -70,7 +70,11 @@ async function playCard(
       const after = await measure('wrong');
       faults.push(...movedFaults(item.kind, 'for a wrong answer', before.places, after));
     } else if (item.kind === 'two-in-sentence') {
-      await press(answerButton(wrongAt));
+      // Xong waits for exactly two words: two wrong ones hand it in wrong.
+      const wrong =
+        step?.kind === 'multi' ? step.options.flatMap((one, i) => (one.correct ? [] : [i])) : [];
+      await press(answerButton(wrong[0] as number));
+      await press(answerButton(wrong[1] as number));
       const before = await measureCard(page, shell.root, item.kind, item.numbers as string);
       await press(at('.kit-multi__done'));
       const after = await measure('wrong');

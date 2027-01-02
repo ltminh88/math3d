@@ -121,6 +121,40 @@ describe('sorting cards into groups', () => {
     expect(card(0).classList.contains('wrong')).toBe(false);
   });
 
+  it('marks only the wrong cards, never their group names, and keeps each mark until that card is tapped', () => {
+    const { widget, card, group, sort } = mount();
+    sort(0, 1);
+    sort(1, 0);
+    sort(2, 0);
+    widget.markWrong([
+      { left: 0, right: 1 },
+      { left: 1, right: 0 },
+    ]);
+    expect(card(0).classList.contains('wrong')).toBe(true);
+    expect(card(1).classList.contains('wrong')).toBe(true);
+    expect(group(0).classList.contains('wrong')).toBe(false);
+    expect(group(1).classList.contains('wrong')).toBe(false);
+    // Tapping one wrong card back leaves the other marked; so does sorting
+    // another card, and tapping a card still in the bank.
+    card(0).click();
+    expect(card(1).classList.contains('wrong')).toBe(true);
+    card(3).click();
+    expect(card(1).classList.contains('wrong')).toBe(true);
+    group(1).click();
+    expect(card(1).classList.contains('wrong')).toBe(true);
+    // The next wrong Xong replaces the marks with its own.
+    widget.markWrong([{ left: 3, right: 1 }]);
+    expect(card(1).classList.contains('wrong')).toBe(false);
+    expect(card(3).classList.contains('wrong')).toBe(true);
+  });
+
+  it('names each group frame for a screen reader, so a sorted card is read in its group', () => {
+    const { root } = mount();
+    const frames = root.querySelectorAll('.kit-sort__group');
+    expect(frames.map((one) => one.getAttribute('role'))).toEqual(['group', 'group']);
+    expect(frames.map((one) => one.getAttribute('aria-label'))).toEqual(right);
+  });
+
   it('the whole frame of a group takes the card in hand, not only its name', () => {
     const { root, card } = mount();
     card(0).click();

@@ -144,8 +144,9 @@ function measure(
             wanted.splice(at, 1);
             return [i];
           });
-          const wrongAt = words.findIndex((_, i) => !rightAt.includes(i));
-          for (const i of right ? rightAt : [wrongAt]) words[i]?.click();
+          // Xong waits for exactly two words, so a wrong try picks two wrong ones.
+          const wrongAt = words.flatMap((_, i) => (rightAt.includes(i) ? [] : [i]));
+          for (const i of right ? rightAt : wrongAt.slice(0, 2)) words[i]?.click();
           all('.kit-multi__done', row)[0]?.click();
         } else if (step.kind === 'match') {
           for (const placed of all('.kit-sort__place [data-left]', row)) placed.click();
