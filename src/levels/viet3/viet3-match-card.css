@@ -1,0 +1,29 @@
+/* A board of words joined to words, as stage 6 asks: both columns are words, where the grade-1
+   board joins a word to a picture and sets the picture side at 56 px. Words stand at the size
+   of an answer, may break between syllables, and neither column may push the card sideways. */
+.level-layer
+.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+  & .kit-match__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  & :is(.kit-match__left, .kit-match__right) {
+    min-width: 0;
+    font-size: var(--viet-answer);
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  /* The pair number stands inside its word card, not over its corner. */
+  & .kit-match__pair-no {
+    top: 2px;
+    right: 2px;
+  }
+}
+@media (max-width: 700px), (max-height: 559px) and (max-width: 1100px) {
+  .level-layer
+    .viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel.viet1-panel:has([data-answers]) {
+    & :is(.kit-match__left, .kit-match__right) {
+      padding-inline: 6px;
+    }
+  }
+}

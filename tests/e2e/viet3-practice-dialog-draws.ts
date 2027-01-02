@@ -19,9 +19,9 @@ export const SIZES = [
 ] as const;
 
 /** One of every kind a stage asks, at both steps, the longest of many draws each. */
-export function questions(): [string, number, number][] {
+export function questions(stages: readonly number[] = [2, 3, 4, 6]): [string, number, number][] {
   const byKind = new Map<string, { length: number; question: [string, number, number] }>();
-  for (const stage of [2, 3, 4])
+  for (const stage of stages)
     for (const tier of [1, 2] as const)
       for (let seed = 1; seed <= 400; seed++) {
         const item = viet3ItemForStage(stage, mulberry32(seed), tier);
@@ -30,13 +30,14 @@ export function questions(): [string, number, number][] {
         if (!held || length > held.length)
           byKind.set(item.kind, { length, question: [`viet3-stage${stage}`, seed, tier] });
       }
+  const drawn = [...byKind.values()].map(({ question }) => question);
   // The two order questions that used to scroll and cover a button.
-  return [...byKind.values()]
-    .map(({ question }) => question)
-    .concat([
-      ['viet3-stage3', 168, 2],
-      ['viet3-stage3', 173, 2],
-    ]);
+  return stages.includes(3)
+    ? drawn.concat([
+        ['viet3-stage3', 168, 2],
+        ['viet3-stage3', 173, 2],
+      ])
+    : drawn;
 }
 
 export async function open(page: Page, language: 'vi' | 'en'): Promise<void> {

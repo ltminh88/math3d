@@ -2,6 +2,7 @@
 // has none: its questions belong to a text (reading-run.ts).
 import { pick, type Rng } from '../learning/seeded-rng';
 import type { SkillTier } from '../learning/skill-tiers';
+import { matchOpposites, oppositeInBlank, oppositeOf, oppositesInSentence } from './opposite-forms';
 import { endMark, orderSentence, sentenceKind, whichSentence, wrongMark } from './sentence-forms';
 import { fillLetters, rightSentence, rightSpelling, wrongSpelling } from './spelling-forms';
 import { makeViet3Item, type Viet3Item, type Viet3Question } from './viet3-item';
@@ -22,6 +23,10 @@ const FORMS: Readonly<Record<number, readonly [first: readonly Form[], later: re
   4: [
     [rightSpelling, wrongSpelling],
     [fillLetters, rightSentence],
+  ],
+  6: [
+    [matchOpposites, oppositeOf],
+    [oppositeInBlank, oppositesInSentence],
   ],
 };
 

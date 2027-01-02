@@ -1,4 +1,4 @@
-// The plain cards of stages 2, 3 and 4: no card scrolls and no words are covered, across the
+// The plain cards of stages 2, 3, 4 and 6: no card scrolls and no words are covered, across the
 // windows of the plan, at four moments of each card: asking, every hint open, a wrong answer
 // with the hints open, and solved. The words tapped in their sentence and the cards sorted
 // into groups of stage 2 are included.
@@ -189,8 +189,11 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
           for (const i of right ? rightAt : wrongAt.slice(0, 2)) click(words[i]);
           click(row.querySelector('.kit-multi__done'));
         } else if (step.kind === 'match') {
-          // An earlier wrong try leaves every group full: empty them all first.
+          // An earlier wrong try leaves every group full: empty them all first. On a board of
+          // words joined to words, tapping a joined word unjoins it.
           for (const placed of row.querySelectorAll('.kit-sort__place [data-left]')) click(placed);
+          if (!row.querySelector('.kit-sort'))
+            for (const joined of row.querySelectorAll('.kit-match__left.paired')) click(joined);
           for (const [card, group] of step.pairs.entries()) {
             click(row.querySelector(`[data-left="${card}"]`));
             click(row.querySelector(`[data-right="${right ? group : (group + 1) % 3}"]`));
@@ -228,12 +231,15 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
   }, items);
 }
 
-for (const stage of [2, 3, 4])
+for (const stage of [2, 3, 4, 6])
   test(`stage ${stage} cards neither scroll nor cover their words`, async ({ page }, info) => {
     const press = presser(info);
     await openViet3(page, press, 'vi');
-    // Stages 2 to 4 wait for a star on the page; seed the stars, then go straight in.
-    await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1]));
+    // Later stages wait for a star on the page; seed the stars, then go straight in.
+    await page.evaluate(
+      (stars) => window.__game?.seedStageProgress('viet3', stars),
+      Array.from({ length: stage - 1 }, () => 1),
+    );
     expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), stage)).toBe(
       'entered',
     );
