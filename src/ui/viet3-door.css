@@ -9,12 +9,16 @@
   margin-top: 10px;
 }
 .start-doors .play-button {
-  justify-content: center;
+  /* The words flow as words, so a long name breaks between the subject and its grade. */
+  display: block;
   min-height: var(--door);
   margin-top: 0;
   padding: 8px 10px;
   line-height: 1.15;
   text-align: center;
+}
+.start-doors .play-button + .play-button {
+  margin-top: 0;
 }
 .start-doors .play-button svg {
   display: none;
