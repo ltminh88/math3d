@@ -107,7 +107,7 @@ test('a maths stage comes back to the maths tab with its stars', async ({ page }
   expect(errors).toEqual([]);
 });
 
-test('the grade-3 child has no tabs, not even right after the younger one', async ({
+test('the grade-3 child has the tabs of its own two subjects, right after the younger one too', async ({
   page,
 }, info) => {
   const press = presser(info);
@@ -123,7 +123,7 @@ test('the grade-3 child has no tabs, not even right after the younger one', asyn
   await expect(page.locator('#welcome')).toBeVisible();
   await press(page.locator('#play-english'));
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect(page.locator('.home-subject-tab')).toHaveCount(0);
+  await expect(page.locator('.home-subject-tab')).toHaveText(['Tiếng Anh', 'Tiếng Việt']);
   await expect(page.locator('.english-home-title')).toHaveText('Tiếng Anh lớp 1');
   await expect(cards(page)).toHaveCount(49);
 });
