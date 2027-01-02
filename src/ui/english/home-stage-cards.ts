@@ -25,7 +25,9 @@ export function homeStageBlocks(
   const level = homeLevel(plan.levelId);
   if (!level?.allowed(learner)) return [];
   const progress = stageProgressFor(level.definition, { [plan.levelId]: { stageStars } });
-  const ready = Array.from({ length: progress.stages }, (_, index) => index + 1).filter(plan.ready);
+  const ready = Array.from({ length: progress.stages }, (_, index) => index + 1).filter((stage) =>
+    plan.ready(stage),
+  );
   // The page points at a stage the child can play: the first open one without a star, and when
   // every one of them has a star, the last one. A stage still to come never is the next one.
   const next = ready.find((stage) => stageStatus(progress, stage) === 'open') ?? ready.at(-1) ?? 1;
