@@ -188,6 +188,10 @@ the head tooling and requires them to be equal. PR label `parity-change` skips i
   that names `math1` drops that level and imports the rest. Skill stats of grade 1 (`g1-…`)
   travel in `k` like every other skill, in whichever version export writes; an app that does
   not know an id drops it.
+  **M3D12** (`save-code-v12-payload.ts`) and **M3D13** (`save-code-v13-payload.ts`) go on the
+  same way with the slots `viet1` (grade-1 Vietnamese) and `viet3` (grade-3 Vietnamese): each is
+  written only when its slot has stars, carries every older slot and `rl` when there are any, and
+  is a `version` error when it claims the version without them.
 - Reward log: meta `reward-log:<profileId>` (no IndexedDB version bump), newest first, at most
   52 entries (the cut drops `used` oldest first, then `given`; `pending` only past 52 undelivered;
   a purchase clamps its time to the decoder's range and refuses an id outside the grammar); written with the E debit in the purchase transaction, one status step per

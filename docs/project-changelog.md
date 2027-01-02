@@ -1,5 +1,20 @@
 # Project changelog
 
+## 2027-01-02 — Grade-3 Vietnamese: the first four stages are written, not open yet
+
+- A new subject for the older child, with a page of its own and a second door beside "Tiếng Anh
+  lớp 1" on the start screen. Neither child sees any of it until a stage is listed in
+  `VIET3_READY_STAGES`, which is still empty.
+- Stage 1 is reading: eighteen short stories of our own, 117–138 syllables each, with six questions
+  to a story; a run takes two stories and asks four questions about each. The story stays beside the
+  question, and it alone scrolls where a window is too small for it.
+- Stages 2–4 ask short questions: words for things, actions and qualities, three kinds of sentences
+  and their end marks, and letters that are easily mixed up (c/k, g/gh, ng/ngh, tr/ch, s/x).
+- Once a stage is open, the daily practice deals at most four Vietnamese questions out of fifteen,
+  none of them from a reading stage, and the parents' progress tab counts the subject.
+- The stars of the new subject travel in a save code of their own, `M3D13`, written only when there
+  are any. From this version on the daily practice passes over a skill it does not know.
+
 ## 2027-01-02 — A wrong answer in grade-3 maths is told which slip it is
 
 - A wrong button of a maths question now says what went wrong, such as "with both kinds of signs,
