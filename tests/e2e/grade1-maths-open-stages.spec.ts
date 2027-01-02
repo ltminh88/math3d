@@ -120,6 +120,6 @@ test('the older child has no maths tab', async ({ page }, info) => {
   await expect(page.locator('#welcome')).toBeVisible();
   await press(page.locator('#play-english'));
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect(page.locator('.home-subject-tab')).toHaveCount(0);
+  await expect(page.locator('.home-subject-tab')).toHaveText(['Tiếng Anh', 'Tiếng Việt']);
   await expect(tab(page, 'Toán')).toHaveCount(0);
 });

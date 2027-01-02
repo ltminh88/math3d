@@ -6,7 +6,7 @@
 export const VIET3_WRITTEN_STAGES: readonly number[] = [1, 2, 3, 4, 8];
 
 /** Stages a child may play. */
-export const VIET3_READY_STAGES: readonly number[] = [];
+export const VIET3_READY_STAGES: readonly number[] = [1, 2, 3, 4];
 
 declare global {
   var __VIET3_READY__: unknown;

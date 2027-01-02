@@ -10,14 +10,14 @@ test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
 });
 
-test('without the flag there is no door', async ({ page }, info) => {
+test('the door stands there without the flag', async ({ page }, info) => {
   const press = presser(info);
   await openAs(page, GRADE3_NAME);
-  await expect(page.locator('#play-viet3')).toHaveCount(0);
-  // The English page of this child carries no row of subjects without the flag.
+  await expect(page.locator('#play-viet3')).toBeVisible();
+  // The English page of this child carries the row of its two subjects without the flag too.
   await press(page.locator('#play-english'));
   await expect(page.locator('#english-home')).toBeVisible();
-  await expect(page.locator('.home-subject-tab')).toHaveCount(0);
+  await expect(page.locator('.home-subject-tab')).toHaveText(['Tiếng Anh', 'Tiếng Việt']);
 });
 
 for (const flag of [false, true])
