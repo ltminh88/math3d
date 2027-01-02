@@ -19,7 +19,11 @@ export type Viet3Kind =
   | 'right-spelling'
   | 'wrong-spelling'
   | 'fill-letters'
-  | 'right-sentence';
+  | 'right-sentence'
+  | 'sentence-purpose'
+  | 'which-purpose'
+  | 'mark-in-blank'
+  | 'fits-the-moment';
 
 export type Viet3Item = Grade1Item & { readonly kind: Viet3Kind };
 

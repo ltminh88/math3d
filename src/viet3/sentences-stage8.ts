@@ -146,22 +146,22 @@ const moment = (text: string): Moment => {
 };
 
 export const MOMENTS: readonly Moment[] = [
-  'Em chưa biết bây giờ là mấy giờ.|Bây giờ là mấy giờ rồi ạ?|Hãy cất đồng hồ vào hộp nhé!|Ôi, chiếc đồng hồ đẹp quá!',
+  'Em chưa biết bây giờ là mấy giờ.|Bây giờ là mấy giờ rồi ạ?|Bạn cất đồng hồ vào hộp nhé!|Ôi, chiếc đồng hồ đẹp quá!',
   'Em không biết cặp của ai ở đây.|Chiếc cặp này là của ai thế?|Hãy treo cặp lên móc nhé!|Chà, chiếc cặp này mới thật!',
   'Em muốn biết mai lớp học bài gì.|Ngày mai lớp mình học bài gì?|Hãy mở quyển sách này ra nhé!|Ôi, bài học hôm nay hay quá!',
   'Em chưa rõ vì sao sân còn ướt.|Vì sao sân trường còn ướt thế?|Hãy lau bảng thật sạch nhé!|Chà, bông hoa này thơm quá!',
-  'Em không biết thư viện ở đâu.|Thư viện của trường ở đâu ạ?|Hãy vào thư viện đọc sách nhé!|Ôi, thư viện này rộng quá!',
+  'Em không biết thư viện ở đâu.|Thư viện của trường ở đâu ạ?|Bạn vào thư viện đọc sách nhé!|Ôi, thư viện này rộng quá!',
   'Em muốn biết bạn thích quả nào.|Bạn thích ăn quả nào nhất?|Hãy rửa quả táo này nhé!|Chà, quả cam này ngọt thật!',
   'Em muốn nhắc bạn đi chậm trên sân ướt.|Bạn hãy đi chậm thôi nhé!|Vì sao sân trường ướt thế nhỉ?|Ôi, sân trường ướt quá đi!',
   'Em muốn nhờ bạn đóng cửa sổ lại.|Bạn đóng cửa sổ lại giúp mình nhé!|Cửa sổ này mở từ bao giờ thế?|Ôi, gió qua cửa sổ này mát quá!',
-  'Em muốn nhắc cả lớp xếp hàng.|Cả lớp hãy xếp hàng ngay ngắn nhé!|Ai đứng đầu hàng hôm nay thế?|Chà, hàng của lớp mình dài thật!',
+  'Em muốn nhắc cả lớp xếp hàng.|Cả lớp hãy xếp hàng ngay ngắn nhé!|Bạn có đứng ở đầu hàng không?|Chà, hàng của lớp mình dài thật!',
   'Em muốn khuyên bạn đội mũ khi nắng.|Trời nắng, bạn hãy đội mũ nhé!|Bạn để chiếc mũ ở đâu thế?|Ôi, chiếc mũ này đẹp quá!',
   'Em muốn bảo em bé nói khẽ lại.|Em hãy nói khẽ một chút nhé!|Vì sao em bé khóc thế nhỉ?|Chà, em bé cười tươi quá!',
   'Em muốn nhắc bạn rửa tay trước ăn.|Bạn hãy rửa tay trước khi ăn nhé!|Bồn rửa tay ở chỗ nào thế nhỉ?|Ôi, nước rửa tay ở đây mát quá!',
   'Em muốn khen tranh bạn vừa vẽ.|Tranh của bạn vẽ đẹp quá!|Bạn vẽ bức tranh này khi nào?|Hãy treo tranh lên tường nhé!',
-  'Em thấy cầu vồng và muốn reo lên.|Ôi, cầu vồng đẹp quá đi!|Cầu vồng hiện lên khi nào thế?|Hãy ngắm cầu vồng một lúc nhé!',
+  'Em thấy cầu vồng và muốn reo lên.|Ôi, cầu vồng đẹp quá đi!|Cầu vồng hiện lên khi nào thế?|Bạn ngắm cầu vồng nhé!',
   'Em muốn khen món bánh bà làm.|Bánh bà làm ngon tuyệt quá!|Bà làm bánh này từ bao giờ ạ?|Hãy cất bánh vào hộp nhé!',
   'Em ngạc nhiên vì quả bí rất to.|Chà, quả bí này to thật đấy!|Quả bí này nặng bao nhiêu thế?|Đừng lăn quả bí ra sân nhé!',
   'Em vui vì đội mình vừa thắng.|Hoan hô, đội mình thắng rồi!|Đội mình thắng mấy trận rồi?|Hãy cất quả bóng vào hộp nhé!',
-  'Em muốn khen bạn hát rất hay.|Bạn hát hay quá đi thôi!|Bạn học hát từ bao giờ thế?|Hãy hát lại bài ấy nhé!',
+  'Em muốn khen bạn hát rất hay.|Bạn hát hay quá đi thôi!|Bạn học hát từ bao giờ thế?|Bạn hãy hát lại bài ấy nhé!',
 ].map(moment);
