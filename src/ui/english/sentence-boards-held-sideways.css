@@ -86,7 +86,9 @@
     & .english-slots {
       grid-area: slots;
       width: 100%;
-      min-height: 48px;
+      /* The board keeps its measured slot-row height inline, and measured
+         before it stands in this frame that can be a wrapped, taller row. */
+      min-height: 48px !important;
       padding: 0 2px;
       gap: 4px;
       flex-wrap: nowrap;
@@ -166,7 +168,6 @@
     }
   }
 }
-
 @media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
     max-height: 430px
   ) and (orientation: landscape) {
@@ -190,7 +191,7 @@
       font-size: 20px;
     }
     & .english-slots {
-      min-height: 56px;
+      min-height: 56px !important;
     }
     & :is(.english-slot, .english-bank, .english-tile) {
       min-height: 52px;
