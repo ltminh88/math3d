@@ -5,6 +5,11 @@
 import { trr } from '../levels/shared/reasoning-round-strings';
 import { td } from './daily-practice-strings';
 
+/** The badge a skill item wears: grade-3 Vietnamese names its subject, the rest the challenge. */
+export function skillBadgeText(skillId: string): string {
+  return skillId.startsWith('viet3-') ? `📖 ${trr('viet3Badge')}` : `🧠 ${trr('badge')}`;
+}
+
 /** Body HTML for the item: an already-counted note, the badge, the scene picture host, and the step-card host. */
 export function skillItemHtml(
   index: number,

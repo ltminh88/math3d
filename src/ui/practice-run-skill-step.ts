@@ -7,7 +7,7 @@
 import type { FactKey } from '../learning/fact-key';
 import type { QuestionOutcome } from '../learning/session-recorder';
 import { itemFingerprint } from '../practice/item-fingerprint';
-import { mountSkillItem, skillItemHtml, skillPlan } from './daily-skill-item';
+import { mountSkillItem, skillBadgeText, skillItemHtml, skillPlan } from './daily-skill-item';
 import { openDialog } from './dialog';
 import type { PracticeRunState } from './practice-run';
 import { runItemNote } from './practice-run-types';
@@ -55,7 +55,7 @@ export function renderSkillItemStep(
   run.shown.push(fp);
   run.lastRun.record(fp);
   run.plan = plan;
-  const badge = exam?.badges?.[run.index];
+  const badge = exam?.badges?.[run.index] ?? skillBadgeText(skillId);
   openDialog(
     title,
     skillItemHtml(

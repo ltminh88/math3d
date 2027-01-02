@@ -93,14 +93,16 @@ Plan: `plans/261229-1400-vietnamese-grade1/`, approved by the author on 2026-12-
 a third tab, opened block by block. All of them are open on main: stages 1–12 since 2026-12-30
 (#490, #492–#495, #497, #499), stages 13–24 since 2026-12-31 (#502). The daily practice deals at most
 seven maths and five Vietnamese questions out of fifteen, the rest English. Open: a look on the real
-iPad (does a Vietnamese voice speak in the installed app?), and a practice test for the end of
-term 1, approved by the author on 2026-12-31 and now being built
-(`plans/261230-2230-vietnamese-practice-test-term-1/`).
+iPad (does a Vietnamese voice speak in the installed app?). Its practice test for the end of term 1
+(`plans/261230-2230-vietnamese-practice-test-term-1/`) is on main since 2026-12-31 (#507).
 
 ## Vietnamese for the grade-3 child
 
-Chosen by the author on 2026-12-31 as the next big piece. Its plan is being written; nothing is built
-before the author approves it.
+Plan: `plans/261231-0825-vietnamese-grade3/`, approved by the author on 2027-01-01: 18 stages in five
+blocks, opened block by block. On main since 2027-01-02, still closed: the page, the door, the save
+slot and the four stages of block 1 (#518), the daily practice and the parents' progress (#521).
+Next: two more ways to answer in stage 2 (tap a word in its sentence, sort words into groups), then
+block 1 opens. By the plan, block 2 is written once the child has played block 1.
 
 ## Toán 3 KNTT: đủ dạng bài (math)
 

@@ -93,7 +93,9 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
 - **Daily practice**: at most 3 English items per run (for the grade-1 child the whole
   set but at most 7 items of grade-1 maths and at most 5 of grade-1 Vietnamese
   (`DAILY_VIET1_MAX`), spread among the English ones), only once
-  the island is unlocked; Look items join only when the Look gate is open. Daily items
+  the island is unlocked; Look items join only when the Look gate is open. The grade-3
+  child's set holds at most 4 questions of grade-3 Vietnamese (`DAILY_VIET3_MAX`), none
+  from a reading stage. A skill this version does not know never joins. Daily items
   are dynamically imported, so the English widgets, speaker and CSS stay out of the
   daily dialog's chunk until the first English item.
 
@@ -121,6 +123,13 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   `VIET1_WRITTEN_STAGES` (`src/viet1/viet1-readiness.ts`); one level, `viet1`,
   entered from the third tab of the grade-1 child's page once a stage is listed in
   `VIET1_READY_STAGES`. See `docs/vietnamese-grade-1.md`.
+- **Grade-3 Vietnamese** (`src/viet3/`, `src/levels/viet3/`): 18 stages planned in five
+  blocks; `VIET3_READY_STAGES` and `VIET3_WRITTEN_STAGES` (`src/viet3/viet3-readiness.ts`)
+  work as above. One level, `viet3`, entered from the second door on the grade-3 child's
+  start screen (`src/ui/viet3-door.ts`) or the row of subjects on the home page, once a
+  stage is open. A reading stage (`src/viet3/reading-stages.ts`) asks four questions in a
+  row about each of two texts; the text stands beside the question and only its pane
+  scrolls (`src/levels/viet3/text-pane.ts`).
 - **Reading aloud** (`src/ui/kit/question-voice.ts`, `question-speaker.ts`): grade-1 questions,
   hints and remarks are read by a voice that lives on the device, never by one that sends the
   words away; a Vietnamese question reads its command alone, never the word to read
@@ -136,7 +145,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   both sit in the child's `wallet` and on the HUD. Cosmetics cost T; the "Phần thưởng
   thật" shelf (`src/shop/real-rewards.ts`) costs E, one reward per week. A bought reward
   goes into the reward log (waiting → given → used up), each step behind the device-wide
-  parent PIN; the log travels in save code M3D9 (and in M3D10 and M3D11, where `rl` is
+  parent PIN; the log travels in save code M3D9 (and in M3D10 to M3D13, where `rl` is
   optional).
 
 ## The rest of the app
@@ -168,7 +177,7 @@ Progress is shared between the modes: `levelProgress.island`, the sticker book a
   (IndexedDB); settings have one source, `src/store/app-settings.ts`. Save codes
   export the newest version (`M3D8`, `M3D9` when the child has a reward log, `M3D10` when
   look-ex has stars, `M3D11` when grade-1 maths has stars, `M3D12` when grade-1
-  Vietnamese has stars); shipped
+  Vietnamese has stars, `M3D13` when grade-3 Vietnamese has stars); shipped
   versions never change format. Four small device-only stores sit beside it in
   `localStorage`, outside save codes, the outbox and Supabase: `math3d.runStarts`
   (`src/learning/run-start-seed.ts`, start count per scope, so a re-entered run deals a

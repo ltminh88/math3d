@@ -13,6 +13,7 @@ import type { PromptRef, ReasoningStep } from '../../reasoning/reasoning-types';
 import { createBuildSyllableStep } from './build-syllable-step';
 import { createChoiceButtons } from './choice-buttons';
 import { createClockSetter } from './clock-setter';
+import { createInlineWordChoice } from './inline-word-choice';
 import { createMultiSelectButtons } from './multi-select-buttons';
 import { createNumberPad } from './number-pad';
 import { createTapMatchStep } from './tap-match-step';
@@ -68,6 +69,28 @@ export function createStepWidget(
       doc,
     );
     return pad;
+  }
+  if ((step.kind === 'choice' || step.kind === 'multi') && step.inText) {
+    const widget = createInlineWordChoice(
+      {
+        pieces: step.inText,
+        choices: choices(step),
+        multi: step.kind === 'multi',
+        ...(step.kind === 'multi' && step.pick !== undefined ? { need: step.pick } : {}),
+        onChoose: (c) => {
+          const before = host.currentStep();
+          submit(c.id);
+          if (host.currentStep() === before) widget.markWrong(c.id);
+        },
+        onDone: (ids) => {
+          const before = host.currentStep();
+          submit(ids);
+          if (host.currentStep() === before) widget.reset();
+        },
+      },
+      doc,
+    );
+    return widget;
   }
   if (step.kind === 'choice') {
     const widget = createChoiceButtons(
@@ -138,6 +161,7 @@ export function createStepWidget(
         if (host.currentStep() === before) match.markWrong(wrongPairs(step, pairs));
       },
       doc,
+      step.groups ? { groups: true } : undefined,
     );
     return match;
   }

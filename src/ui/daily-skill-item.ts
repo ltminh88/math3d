@@ -25,14 +25,14 @@ import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { mountItemPicture } from './daily-item-picture';
 import { td } from './daily-practice-strings';
 import { dailyItemSpoken, dailyStepAloud, mountDailySpeaker } from './daily-skill-voice';
-import { markDailyStepsSubject } from './daily-steps-subject-mark';
+import { announcedBadgeText, markDailyStepsSubject } from './daily-steps-subject-mark';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { announce } from './kit/aria-announcer';
 import { setExpressionText } from './kit/expression-spans';
 import { createStepCard } from './kit/step-card';
 
-export { skillItemHtml } from './daily-skill-item-html';
+export { skillBadgeText, skillItemHtml } from './daily-skill-item-html';
 export { skillPlan } from './skill-item-plan';
 
 export interface DailySkillCallbacks {
@@ -159,7 +159,7 @@ export function mountSkillItem(
   stepsHost.append(card.element);
   const spoken = dailyItemSpoken(plan.skillId);
   const vietnamese = plan.skillId.startsWith('viet1-');
-  markDailyStepsSubject(stepsHost, card.element, plan.skillId, spoken);
+  markDailyStepsSubject(stepsHost, card.element, plan.skillId, spoken, plan.item);
   const speaker = mountDailySpeaker(
     plan.skillId,
     plan.item,
@@ -189,7 +189,7 @@ export function mountSkillItem(
     cb.onNext();
   });
   leaveButton.addEventListener('click', () => cb.onLeave());
-  announce(`${spoken ? '' : trr('badge')} ${story?.textContent ?? ''}`.trim());
+  announce(`${announcedBadgeText(plan.skillId, exam, spoken)} ${story?.textContent ?? ''}`.trim());
   return {
     destroy: () => {
       speaker?.stop();

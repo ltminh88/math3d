@@ -1,14 +1,28 @@
-// The four ways stage 2 asks what a word stands for: one word by itself, the word of a kind in a
-// sentence, the word of another kind among four, and the two words of a kind in a sentence.
+// The ways stage 2 asks what a word stands for: one word by itself, the word of a kind tapped
+// where it stands in its sentence, cards sorted into the three groups, the word of another kind
+// among four, and the two words of a kind tapped in their sentence.
 import { NO_PROMPT } from '../grade1/grade1-item';
 import { pick, type Rng, shuffle } from '../learning/seeded-rng';
 import type { PromptRef } from '../reasoning/reasoning-types';
-import { markedWords, ONE_OF_EACH, plainSentence, TWO_OF_A_KIND } from './sentences-stage2';
+import {
+  markedWords,
+  ONE_OF_EACH,
+  plainSentence,
+  sentencePieces,
+  TWO_OF_A_KIND,
+} from './sentences-stage2';
 import type { Viet3Question } from './viet3-item';
 import { type Theme, WORD_KINDS, WORDS_BY_THEME, type WordKind } from './words-stage2';
 
 const THEMES = Object.keys(WORDS_BY_THEME) as Theme[];
 const LABELS = { thing: 'kindThing', action: 'kindAction', quality: 'kindQuality' } as const;
+// On the sorting board the group names stand in narrow boxes, so English
+// keeps them to one short word each.
+const GROUP_LABELS = {
+  thing: 'groupThing',
+  action: 'groupAction',
+  quality: 'groupQuality',
+} as const;
 const FIND = { thing: 'findThing', action: 'findAction', quality: 'findQuality' } as const;
 const FIND_TWO = { thing: 'twoThings', action: 'twoActions', quality: 'twoQualities' } as const;
 const MEANS = { thing: 'hintThing', action: 'hintAction', quality: 'hintQuality' } as const;
@@ -55,9 +69,42 @@ export function wordInSentence(rng: Rng): Viet3Question {
   return {
     kind: 'word-in-sentence',
     about: text,
-    story: { key: FIND[asked], params: { sentence: text } },
-    step: { kind: 'choice', prompt: NO_PROMPT, options: optionsOf(marked, asked) },
+    story: { key: FIND[asked] },
+    step: {
+      kind: 'choice',
+      prompt: NO_PROMPT,
+      options: optionsOf(marked, asked),
+      inText: sentencePieces(marked),
+    },
     hints: [hint(MEANS[asked]), hint(ASKS[asked])],
+  };
+}
+
+export function sortWords(rng: Rng): Viet3Question {
+  const theme = pick(rng, THEMES);
+  const words = WORDS_BY_THEME[theme];
+  // Two cards for every group, as the command says: the board never grows.
+  const dealt = WORD_KINDS.flatMap((kind, group) =>
+    shuffle(rng, words[kind])
+      .slice(0, 2)
+      .map((text) => ({ text, group })),
+  );
+  const cards = shuffle(rng, dealt);
+  return {
+    kind: 'sort-words',
+    // A run asks about a theme once, so two boards in a run never share a
+    // theme and never share most of their cards.
+    about: theme,
+    story: { key: 'sortWords' },
+    step: {
+      kind: 'match',
+      prompt: NO_PROMPT,
+      left: cards.map(({ text }) => word(text)),
+      right: WORD_KINDS.map((kind) => ({ label: { key: GROUP_LABELS[kind] } })),
+      pairs: cards.map(({ group }) => group),
+      groups: true,
+    },
+    hints: [hint('hintEachWord'), hint('hintThreeKinds')],
   };
 }
 
@@ -95,8 +142,14 @@ export function twoInSentence(rng: Rng): Viet3Question {
   return {
     kind: 'two-in-sentence',
     about: text,
-    story: { key: FIND_TWO[asked], params: { sentence: text } },
-    step: { kind: 'multi', prompt: NO_PROMPT, options: optionsOf(marked, asked) },
+    story: { key: FIND_TWO[asked] },
+    step: {
+      kind: 'multi',
+      prompt: NO_PROMPT,
+      options: optionsOf(marked, asked),
+      inText: sentencePieces(marked),
+      pick: 2,
+    },
     hints: [hint(MEANS[asked]), hint('hintTheOther')],
   };
 }

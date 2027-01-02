@@ -66,8 +66,9 @@ const PAGES: Readonly<Record<HomeSubject, () => HomeSubjectPage>> = {
     cardsGroup: th('mathsCardsGroup'),
     blocks: mathHomeBlocks(activeLearner(), starsOf(GRADE1_MATHS_LEVEL)),
     blockTitle: mathBlockName,
-    // Broken after its hyphen, "One-step" left "One-" on a line of its own.
-    nameOf: ({ name }) => name.replace(/-/g, '\u2011'),
+    // Broken after its hyphen, "One-step" left "One-" on a line of its own;
+    // a range like 1–100 breaks after its dash the same way.
+    nameOf: ({ name }) => name.replace(/-/g, '\u2011').replaceAll('–', '\u2060–\u2060'),
     enter: enterMathsStage,
   }),
   vietnamese: () => ({

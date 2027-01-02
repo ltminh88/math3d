@@ -82,7 +82,9 @@ describe.each(STAGES)('stage %i', (stage) => {
           ? step.options.map(({ label }) => label)
           : step?.kind === 'order'
             ? [...step.tiles]
-            : [];
+            : step?.kind === 'match'
+              ? [...step.left, ...step.right.map(({ label }) => label)]
+              : [];
       expect(refs.length, itemSignature(item)).toBeGreaterThanOrEqual(3);
       const lines = refs.map(render);
       expect(new Set(lines).size, lines.join(' | ')).toBe(lines.length);

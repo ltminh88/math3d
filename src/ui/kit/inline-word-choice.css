@@ -1,0 +1,92 @@
+/* A word tapped in its sentence (inline-word-choice.ts). The sentence is one
+   paragraph; each tappable word stands in the line at the size of the words
+   around it, in a box tall enough for a finger. The margins around a word are
+   half the least gap between two targets, so words on one line and words on
+   lines one under another both keep that gap, and the line height leaves the
+   same room for a line with no tappable word in it. Choosing or marking a word
+   paints it only: nothing in the sentence moves. The doubled classes and the
+   host scopes outweigh the sheets that lay ordinary answers out in rows. */
+.kit-step-card .kit-in-text.kit-in-text,
+.level-layer .kit-step-card .kit-in-text.kit-in-text,
+#dialog-content .kit-step-card .kit-in-text.kit-in-text {
+  display: block;
+}
+
+/* Every word of the sentence one size. A stage card sets its own size over this
+   fallback (viet3-plain-card.css). */
+.kit-step-card .kit-in-text__sentence {
+  margin: 0;
+  font-size: 20px;
+  line-height: 52px;
+}
+
+/* The word and the punctuation that belongs to it wrap together or not at all. */
+.kit-step-card .kit-in-text__unit {
+  white-space: nowrap;
+}
+
+/* Punctuation pulled against the word's box, over the margin that keeps targets apart. */
+.kit-step-card .kit-in-text__mark {
+  margin-left: -4px;
+}
+.kit-step-card .kit-in-text__mark--opening {
+  margin-left: 0;
+  margin-right: -4px;
+}
+
+.kit-step-card .kit-in-text .kit-in-text__word,
+.level-layer .kit-step-card .kit-in-text .kit-in-text__word,
+#dialog-content .kit-step-card .kit-in-text .kit-in-text__word {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 4px;
+  padding: 9px 7px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  background: rgb(127 127 127 / 12%);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.25;
+  text-align: center;
+  vertical-align: baseline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kit-step-card .kit-in-text__word[aria-pressed="true"] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  background: rgb(127 127 127 / 30%);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kit-step-card .kit-in-text .kit-multi__done {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+/* A window wider than 700 and taller than 559: a taller target, 56px, and
+   lines spaced to match. */
+@media (min-width: 701px) and (min-height: 560px) {
+  .kit-step-card .kit-in-text__sentence {
+    line-height: 64px;
+  }
+
+  .kit-step-card .kit-in-text .kit-in-text__word,
+  .level-layer .kit-step-card .kit-in-text .kit-in-text__word,
+  #dialog-content .kit-step-card .kit-in-text .kit-in-text__word {
+    min-width: 56px;
+    min-height: 56px;
+    padding: 13px 9px;
+  }
+
+  .kit-step-card .kit-in-text .kit-multi__done {
+    min-height: 56px;
+  }
+}

@@ -5,14 +5,14 @@ import type { SkillTier } from '../learning/skill-tiers';
 import { endMark, orderSentence, sentenceKind, whichSentence, wrongMark } from './sentence-forms';
 import { fillLetters, rightSentence, rightSpelling, wrongSpelling } from './spelling-forms';
 import { makeViet3Item, type Viet3Item, type Viet3Question } from './viet3-item';
-import { oddWord, twoInSentence, wordInSentence, wordKind } from './word-kind-forms';
+import { oddWord, sortWords, twoInSentence, wordInSentence, wordKind } from './word-kind-forms';
 
 type Form = (rng: Rng) => Viet3Question;
 
 /** The ways a stage asks: first those of the first step, then those of the two after it. */
 const FORMS: Readonly<Record<number, readonly [first: readonly Form[], later: readonly Form[]]>> = {
   2: [
-    [wordKind, wordInSentence],
+    [wordKind, wordInSentence, sortWords],
     [oddWord, twoInSentence],
   ],
   3: [

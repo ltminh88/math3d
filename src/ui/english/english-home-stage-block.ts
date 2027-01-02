@@ -3,6 +3,8 @@
 // the cards inside. The current block opens on load; a locked card past the
 // legacy stages shows the 2-star hint. DOM only; grouping stays pure in
 // english-home-stage-cards.ts.
+import { englishStageDisplayName } from '../../english/english-stage-display-name';
+import { getLanguage } from '../../i18n/i18n';
 import type { EnglishHomeBlock, EnglishHomeCard } from './english-home-stage-cards';
 import { th } from './english-home-strings';
 
@@ -17,7 +19,8 @@ export interface EnglishHomeBlockView {
   readonly nameOf?: (card: EnglishHomeCard) => string;
 }
 
-const lettersOf = (card: EnglishHomeCard): string => th('stageName', { name: card.name });
+const lettersOf = (card: EnglishHomeCard): string =>
+  englishStageDisplayName(card.name, getLanguage());
 
 /** One stage card button — the same markup the flat home rendered before 2A. */
 function cardButton(
