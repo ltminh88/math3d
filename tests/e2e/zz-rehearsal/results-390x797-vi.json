@@ -1,0 +1,32 @@
+{
+  "frame": {
+    "w": 390,
+    "h": 797,
+    "lang": "vi"
+  },
+  "faults": [
+    {
+      "journey": "a",
+      "screen": "viet3 home",
+      "kind": "short-button",
+      "detail": "button#english-home-menu.text-button.english-home-menu \"Về menu\" 43px < 44"
+    }
+  ],
+  "notes": [
+    "a door text: \"Tiếng Việt lớp 3\"",
+    "a reading swipe: scrollTop 0 -> 110 (overflow 110px)",
+    "a stage 1: stars=1 line=\"Chặng 1 · 1 sao\"",
+    "a coins 0 -> 44",
+    "journey a finished",
+    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
+    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
+    "b stage 2 replay: 0/8 questions identical to previous run; stars 3 -> 3",
+    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
+    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
+    "b stage 3 replay: 0/8 questions identical to previous run; stars 3 -> 3",
+    "b stage 4: stars=3 line=\"Chặng 4 · 3 sao\"",
+    "b stage 4: stars=3 line=\"Chặng 4 · 3 sao\"",
+    "b stage 4 replay: 0/8 questions identical to previous run; stars 3 -> 3",
+    "journey b finished"
+  ]
+}

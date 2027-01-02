@@ -6,48 +6,336 @@
   },
   "faults": [
     {
-      "journey": "a",
-      "screen": "start screen",
-      "kind": "short-button",
-      "detail": "button#learn-welcome.text-button \"Khám phá bảng cửu chương\" 46px < 56"
-    },
-    {
-      "journey": "a",
-      "screen": "start screen",
-      "kind": "short-button",
-      "detail": "button#import-save-code.text-button \"Nhập mã lưu\" 46px < 56"
-    },
-    {
-      "journey": "a",
+      "journey": "d",
       "screen": "viet3 home",
       "kind": "short-button",
       "detail": "button.english-home-block-header \"Truyện, từ và câu0/4 chặng · 0\" 44px < 56"
     },
     {
-      "journey": "a",
+      "journey": "d",
       "screen": "viet3 home",
       "kind": "short-button",
       "detail": "button#english-home-menu.text-button.english-home-menu \"Về menu\" 45px < 56"
     },
     {
-      "journey": "b",
+      "journey": "d",
       "screen": "journey",
       "kind": "journey-broke",
-      "detail": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.viet3-panel .kit-step, .viet1-panel .kit-step').first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.viet3-panel .kit-step, .viet1-panel .kit-step').first() with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('.viet3-pan"
+      "detail": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#open-daily')\nExpected: visible\nReceived: hidden\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('#open-daily') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('#open-daily')\u001b[22m\n\u001b[2m    63 × locator resolved to <button type=\"button\" id=\"open-daily\" aria-label=\"Luy"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button#english-home-daily.secondary.english-home-tool \"Luyện tập hôm nay\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button#english-home-shop.secondary.english-home-tool \"Cửa hàng\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Bảng chữ cái0/8 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 20/7 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 30/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 40/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 50/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 60/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 70/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Khối 80/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Số đến 100/6 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Cộng, trừ trong 100/6 chặng · \" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Số đến 1000/5 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Cộng, trừ trong 1000/4 chặng ·\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Hình và vị trí0/4 chặng · 0 sa\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Toán",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Độ dài và thời gian0/4 chặng ·\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Âm và dấu0/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Vần0/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Vần khó0/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Câu0/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Truyện và đoạn văn0/4 chặng · \" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 tab Tiếng Việt",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Đọc hiểu0/4 chặng · 0 sao▾\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.home-subject-tab \"Tiếng Anh\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.home-subject-tab \"Toán\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.home-subject-tab \"Tiếng Việt\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button#english-home-daily.secondary.english-home-tool \"Luyện tập hôm nay\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button#english-home-shop.secondary.english-home-tool \"Cửa hàng\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Âm và dấu0/4 chặng · 0 sao▾\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-card.next \"Chặng 1A, B, C☆☆☆\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 2M, N, G☆☆☆\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 3R, S, T☆☆☆\" covered by div#dialog-content."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 4Lá khô☆☆☆\" covered by div#dialog-content."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Vần0/4 chặng · 0 sao▾\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Vần khó0/4 chặng · 0 sao▾\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Câu0/4 chặng · 0 sao▾\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Truyện và đoạn văn0/4 chặng · \" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.english-home-block-header \"Đọc hiểu0/4 chặng · 0 sao▾\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "covered",
+      "detail": "button.secondary.english-home-tool.english-home-term-test \"Thi thử cuối học kì 110 câu · \" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 daily",
+      "kind": "short-button",
+      "detail": "button#close-dialog.dialog-close \"\" 44px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "covered",
+      "detail": "button.home-subject-tab \"Tiếng Anh\" covered by div#dialog-content."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 3R, S, T☆☆☆\" covered by div.progress-summary"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 4Lá khô☆☆☆\" covered by div.progress-summary"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "covered",
+      "detail": "button.secondary.english-home-tool.english-home-term-test \"Thi thử cuối học kì 110 câu · \" covered by button#save-now.secondary.wide"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#toggle-sound.switch \"\" 28px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#toggle-music.switch \"\" 28px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#try-voice.secondary \"Nghe thử giọng đọc\" 45px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#toggle-read-aloud.switch \"\" 28px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#return-menu.text-button.centered \"Về màn hình chính\" 45px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 settings",
+      "kind": "short-button",
+      "detail": "button#reset-progress.text-button.danger.centered \"Chơi lại từ đầu\" 46px < 56"
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 progress",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 3R, S, T☆☆☆\" covered by dialog#dialog."
+    },
+    {
+      "journey": "f",
+      "screen": "grade1 progress",
+      "kind": "covered",
+      "detail": "button.english-home-card \"Chặng 4Lá khô☆☆☆\" covered by dialog#dialog."
     }
   ],
   "notes": [
-    "a door text: \"Tiếng Việt lớp 3\"",
-    "a reading swipe: scrollTop 0 -> 0 (overflow 0px)",
-    "a stage 1: stars=1 line=\"Chặng 1 · 1 sao\"",
-    "a coins 0 -> 44",
-    "journey a finished",
-    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
-    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
-    "b stage 2 replay: 0/8 questions identical to previous run; stars 3 -> 3",
-    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
-    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
-    "b stage 3 replay: 0/8 questions identical to previous run; stars 3 -> 3",
-    "b stage 4: stars=3 line=\"Chặng 4 · 3 sao\""
+    "d stage 1: stars=3 line=\"Chặng 1 · 3 sao\"",
+    "d stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
+    "d stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
+    "d stage 4: stars=3 line=\"Chặng 4 · 3 sao\"",
+    "f grade1 tabs: [Tiếng Anh | Toán | Tiếng Việt]",
+    "journey f finished"
   ]
 }

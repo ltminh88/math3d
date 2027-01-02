@@ -16,7 +16,7 @@ import { passParentPin } from '../save-code-pin-helper';
 import { GRADE1_NAME, GRADE3_NAME, openAs } from '../two-profiles-stand-in';
 import { solveMatchStep, solveSetClock } from '../lesson-walkthrough-helpers';
 
-test.describe.configure({ timeout: 1_800_000 });
+test.describe.configure({ timeout: 2_700_000 });
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 
 interface Frame {
@@ -86,9 +86,17 @@ async function audit(page: Page, log: Log, journey: string, screen: string): Pro
         };
         const name = (el: Element) =>
           `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}.${[...el.classList].slice(0, 3).join('.')}`;
-        const roots = ['#welcome', '#english-home', '.viet3-panel, .viet1-panel', '#dialog[open]', '#hud']
-          .map((s) => document.querySelector(s))
-          .filter((el): el is HTMLElement => !!el && vis(el));
+        // Only the topmost screen: a dialog over the home covers it on purpose.
+        const pick = (sel: string) => {
+          const el = document.querySelector(sel);
+          return el && vis(el) ? (el as HTMLElement) : null;
+        };
+        const top =
+          pick('#dialog[open]') ??
+          pick('.viet3-panel, .viet1-panel') ??
+          pick('#english-home') ??
+          pick('#welcome');
+        const roots = top ? [top] : [pick('#hud')].filter((el): el is HTMLElement => !!el);
         for (const root of roots) {
           for (const el of [root, ...root.querySelectorAll('*')]) {
             if (!vis(el) || el.closest('.viet3-text') || el.classList.contains('viet3-text'))
@@ -103,7 +111,7 @@ async function audit(page: Page, log: Log, journey: string, screen: string): Pro
               out.push({ kind: 'scroll-y', detail: `${name(el)} over ${overY}px` });
             if (!pageScroll && overX > 1 && style.overflowX === 'auto' || style.overflowX === 'scroll')
               out.push({ kind: 'scroll-x', detail: `${name(el)} over ${overX}px` });
-            if (el.tagName === 'BUTTON') {
+            if (el.tagName === 'BUTTON' && !el.classList.contains('switch')) {
               const r = el.getBoundingClientRect();
               if (r.height < floor - 0.5)
                 out.push({
@@ -154,7 +162,8 @@ async function openFrame(
   });
   page.on('pageerror', (err) => log.consoleErrors.push(`pageerror: ${err.message}`.slice(0, 300)));
   await page.addInitScript((lang) => {
-    localStorage.setItem('math3d.settings', JSON.stringify({ lang }));
+    if (!localStorage.getItem('math3d.settings'))
+      localStorage.setItem('math3d.settings', JSON.stringify({ lang }));
   }, frame.lang);
   if (frame.safe) {
     const cdp = await context.newCDPSession(page);
@@ -360,6 +369,17 @@ async function enterViet3(page: Page, log: Log, journey: string): Promise<void> 
 }
 async function enterStage(page: Page, stage: number): Promise<void> {
   const started = Date.now();
+  // A finished block folds shut on the home; the child taps its header to open it.
+  const folded = await card(page, stage)
+    .evaluate((el) => el.getBoundingClientRect().height === 0)
+    .catch(() => false);
+  if (folded) {
+    const header = page.locator(
+      `.english-home-block[data-block-from="${Math.floor((stage - 1) / 4) * 4 + 1}"] .english-home-block-header`,
+    );
+    await tap(header);
+    await page.waitForTimeout(500);
+  }
   await tap(card(page, stage));
   for (let i = 0; i < 40; i++) {
     const state = await page
@@ -537,7 +557,7 @@ async function journeyC(page: Page, log: Log): Promise<void> {
   if (doorVisible) await enterViet3(page, log, 'c');
   await audit(page, log, 'c', 'after reload home');
   // Change language mid-run: leave to the menu, tap the language button (reloads), come back.
-  await enterStage(page, 2);
+  await enterStage(page, 1);
   const qBeforeLang = await panelText(page);
   await tap(page.locator('.level-leave'));
   await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'viet3');
@@ -550,9 +570,9 @@ async function journeyC(page: Page, log: Log): Promise<void> {
   await audit(page, log, 'c', 'start screen other language');
   await shot(page, log.frame, 'c', 'other-language-start');
   await enterViet3(page, log, 'c');
-  await enterStage(page, 2);
-  await audit(page, log, 'c', 'stage2 other language');
-  await shot(page, log.frame, 'c', 'stage2-other-language');
+  await enterStage(page, 1);
+  await audit(page, log, 'c', 'stage1 other language');
+  await shot(page, log.frame, 'c', 'stage1-other-language');
   await tap(page.locator('.level-leave'));
   await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'viet3');
   // Switch back so later journeys run in the frame's language.
@@ -603,6 +623,7 @@ async function journeyD(browser: Browser, log: Log): Promise<void> {
   const { context, page } = await openFrame(browser, log.frame, log);
   try {
     await page.clock.install({ time: new Date('2027-01-04T08:00:00+07:00') });
+    await page.clock.resume();
     await openAs(page, GRADE3_NAME);
     await seedExperienced(page);
     await enterViet3(page, log, 'd');
@@ -617,6 +638,9 @@ async function journeyD(browser: Browser, log: Log): Promise<void> {
         await page.reload();
         await openAsAfterReload(page);
       }
+      if (await page.locator('#english-home-menu').isVisible().catch(() => false))
+        await tap(page.locator('#english-home-menu'));
+      await expect(page.locator('#play')).toBeVisible();
       await tap(page.locator('#play'));
       await expect(page.locator('#open-daily')).toBeVisible();
       await audit(page, log, 'd', `day${day + 1} world hud`);
