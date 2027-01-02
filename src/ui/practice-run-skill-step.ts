@@ -55,9 +55,7 @@ export function renderSkillItemStep(
   run.shown.push(fp);
   run.lastRun.record(fp);
   run.plan = plan;
-  const badge =
-    exam?.badges?.[run.index] ??
-    (skillId.startsWith('viet3-') ? skillBadgeText(skillId) : undefined);
+  const badge = exam?.badges?.[run.index] ?? skillBadgeText(skillId);
   openDialog(
     title,
     skillItemHtml(

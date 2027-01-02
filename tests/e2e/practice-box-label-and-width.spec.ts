@@ -84,6 +84,7 @@ for (const lang of ['vi', 'en'] as const) {
     await expect(announced).not.toContainText(
       lang === 'vi' ? 'Thử thách suy luận' : 'Thinking challenge',
     );
+    await expect(announced).not.toContainText('📖');
   });
 }
 
@@ -92,6 +93,7 @@ const WIDTH_CASES = [
   { skillId: 'choose-all-correct', lang: 'en', frame: { width: 1133, height: 720 } },
   { skillId: 'add-sub-match', lang: 'vi', frame: { width: 1133, height: 720 } },
   { skillId: 'add-sub-match', lang: 'en', frame: { width: 1194, height: 810 } },
+  { skillId: 'money-pick-notes', lang: 'vi', frame: { width: 782, height: 796 } },
 ] as const;
 
 for (const { skillId, lang, frame } of WIDTH_CASES) {
