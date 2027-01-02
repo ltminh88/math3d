@@ -25,6 +25,7 @@ import { playableSteps } from '../reasoning/reasoning-step-answers';
 import { mountItemPicture } from './daily-item-picture';
 import { td } from './daily-practice-strings';
 import { dailyItemSpoken, dailyStepAloud, mountDailySpeaker } from './daily-skill-voice';
+import { markDailyStepsSubject } from './daily-steps-subject-mark';
 import { gameState } from './game-state';
 import { byId } from './icons';
 import { announce } from './kit/aria-announcer';
@@ -157,9 +158,8 @@ export function mountSkillItem(
   });
   stepsHost.append(card.element);
   const spoken = dailyItemSpoken(plan.skillId);
-  if (spoken) stepsHost.classList.add('daily-steps--grade1');
   const vietnamese = plan.skillId.startsWith('viet1-');
-  if (vietnamese) stepsHost.classList.add('daily-steps--viet1');
+  markDailyStepsSubject(stepsHost, card.element, plan.skillId, spoken);
   const speaker = mountDailySpeaker(
     plan.skillId,
     plan.item,
