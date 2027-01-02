@@ -11,7 +11,7 @@ export const wordKindWords = {
     findThing: 'Từ nào chỉ sự vật?',
     findAction: 'Từ nào chỉ hoạt động?',
     findQuality: 'Từ nào chỉ đặc điểm?',
-    hintThing: 'Từ chỉ sự vật gọi tên người, vật, cỏ hoa, sông núi, thời tiết.',
+    hintThing: 'Từ chỉ sự vật gọi tên người, con vật, đồ vật hay cảnh vật.',
     hintAction: 'Từ chỉ hoạt động cho biết người hay vật làm gì.',
     hintQuality: 'Từ chỉ đặc điểm cho biết người, vật hay việc ấy thế nào.',
     hintAskThing: 'Thử hỏi: Câu nói về ai, con gì hay cái gì nhỉ?',

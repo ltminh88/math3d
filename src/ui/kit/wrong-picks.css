@@ -9,6 +9,15 @@
   background: #f6d9d9;
 }
 
+/* A choice stays marked until its step is done, so the child sees what was tried. The cross stands in
+   the corner and moves nothing; it is painted, because a written one would be read out as part of
+   the button's name. */
+:is(.kit-choices, .kit-verdict) button.wrong,
+.kit-sort__card.wrong,
+.kit-in-text__word.wrong {
+  position: relative;
+}
+
 /* A sorted card and a word tapped in its sentence wear the same red: these
    selectors stand deeper than the pair tints of kit-sort.css and the dialog
    sheet that grounds a word in grey, in the stage and in the practice box
@@ -21,15 +30,8 @@
   outline-color: #c05050;
 }
 
-/* A choice stays marked until its step is done, so the child sees what was tried. The cross stands in
-   the corner and moves nothing; it is painted, because a written one would be read out as part of
-   the button's name. */
-:is(.kit-choices, .kit-verdict) button.wrong,
-.kit-sort__card.wrong,
-.kit-in-text__word.wrong {
-  position: relative;
-}
-
+/* The cross stands in the corner and moves nothing; it is painted, because a
+   written one would be read out as part of the button's name. */
 :is(.kit-choices, .kit-verdict) button.wrong::after,
 .kit-sort__card.wrong::after,
 .kit-in-text__word.wrong::after {

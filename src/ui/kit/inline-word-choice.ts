@@ -60,7 +60,10 @@ export function createInlineWordChoice(
   element.className = multi ? 'kit-multi kit-in-text' : 'kit-choices kit-in-text';
   element.dataset.doubleTap = 'board';
   element.setAttribute('role', 'group');
-  element.setAttribute('aria-label', tk(multi ? 'pickTwoWords' : 'choices'));
+  element.setAttribute(
+    'aria-label',
+    tk(need === 2 ? 'pickTwoWords' : multi ? 'pickMany' : 'choices'),
+  );
   const sentence = doc.createElement('p');
   sentence.className = 'kit-in-text__sentence';
   element.appendChild(sentence);
