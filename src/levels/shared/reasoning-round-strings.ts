@@ -7,6 +7,7 @@ import { TIME_HINT_STRINGS } from './time-hint-strings';
 export const trr = defineStrings('reasoningRound', {
   vi: {
     badge: 'Thử thách suy luận',
+    viet3Badge: 'Tiếng Việt',
     hint: 'Gợi ý',
     wrong: 'Chưa đúng rồi, bạn thử lại nhé. Bấm Gợi ý nếu cần!',
     wrongUnderHint: 'Chưa đúng rồi, bạn thử lại nhé.',
@@ -89,6 +90,7 @@ export const trr = defineStrings('reasoningRound', {
   },
   en: {
     badge: 'Thinking challenge',
+    viet3Badge: 'Vietnamese',
     hint: 'Hint',
     wrong: 'Not quite, try again. Press Hint if you need it!',
     wrongUnderHint: 'Not quite, try again.',

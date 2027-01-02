@@ -155,3 +155,13 @@
     min-height: 44px;
   }
 }
+
+/* The wide box outlives the answer frame: a multi/match item is marked
+   wide when the box is built (daily-steps--wide), so at tablet heights
+   the dialog keeps the 880 px it asked in after the last step and once
+   done, instead of shrinking to 560 px under the player's eyes. */
+@media (min-width: 701px) and (min-height: 661px) and (max-height: 900px) {
+  #dialog:has(> #dialog-content > .daily-steps--wide) {
+    width: min(880px, calc(100vw - 32px));
+  }
+}
