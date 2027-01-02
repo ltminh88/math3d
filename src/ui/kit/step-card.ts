@@ -12,7 +12,7 @@ import { announce } from './aria-announcer';
 import { setExpressionText } from './expression-spans';
 import { pressedPlace, restAfterStepChange } from './next-step-rests';
 import { fillNextBlank } from './pattern-story-blanks';
-import { answerText } from './step-answer-text';
+import { drawAnswerLine, spokenAnswerText } from './step-answer-text';
 import { createStepWidget, type StepWidget } from './step-card-widget';
 import { forgetStep, revealStep } from './step-scroll';
 import { tk } from './ui-kit-strings';
@@ -86,15 +86,12 @@ export function createStepCard(
     else widget?.destroy();
     widget = null;
     row.classList.add('kit-step--done');
-    const done = doc.createElement('span');
-    done.className = 'kit-step__answer';
-    setExpressionText(done, answerText(step, renderPrompt), doc, '✓\u00a0');
-    row.appendChild(done);
+    row.appendChild(drawAnswerLine(step, renderPrompt, doc));
     if (item.skillId.startsWith('pattern-')) {
       storyText = fillNextBlank(storyText, step);
       setExpressionText(story, storyText, doc);
     }
-    announce(tk('stepDone', { answer: answerText(step, renderPrompt) }), doc);
+    announce(tk('stepDone', { answer: spokenAnswerText(step, renderPrompt) }), doc);
     index += 1;
     if (index < steps.length) showStep();
     else options.onComplete();

@@ -155,7 +155,8 @@ export function restDoubleTaps(screen: HTMLElement): void {
         wake();
         last = null;
       }
-      const button = (event.target as Element).closest?.('button, a[href]') ?? null;
+      const button =
+        (event.target as Element).closest?.('button, a[href], [data-tap-target]') ?? null;
       const twin = last && pauseAfter(last, at, cameDown) <= last.rests ? last : null;
       if (!button) {
         // The map takes taps on its picture. What is no button is never pressed twice on purpose.

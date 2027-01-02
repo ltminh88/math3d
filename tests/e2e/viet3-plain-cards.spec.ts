@@ -1,7 +1,7 @@
 // The plain cards of stages 2, 3 and 4: no card scrolls and no words are covered, across the
 // windows of the plan, at four moments of each card: asking, every hint open, a wrong answer
-// with the hints open, and solved. The "tap two words of a kind" form of stage 2 is left out on
-// purpose: it is still being made a new way to answer, and it still scrolls on an iPad.
+// with the hints open, and solved. The words tapped in their sentence and the cards sorted
+// into groups of stage 2 are included.
 import { type Page, test } from '@playwright/test';
 import { mulberry32 } from '../../src/learning/seeded-rng';
 import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
@@ -37,7 +37,6 @@ function longestOfEachKind(stage: number): Viet3Item[] {
   for (const tier of [1, 2] as const)
     for (let seed = 1; seed <= 400; seed++) {
       const item = viet3ItemForStage(stage, mulberry32(seed * 31 + tier), tier);
-      if (item.kind === 'two-in-sentence') continue;
       const held = byKind.get(item.kind);
       if (!held || JSON.stringify(item).length > JSON.stringify(held).length)
         byKind.set(item.kind, item);
@@ -54,6 +53,8 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
           steps: (
             | { kind: 'choice'; index: number; count: number }
             | { kind: 'order'; answer: number[] }
+            | { kind: 'multi'; ids: string[]; all: string[] }
+            | { kind: 'match'; pairs: number[] }
           )[];
           hintRung: number;
         };
@@ -173,8 +174,29 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
         if (!step || !row) return;
         if (step.kind === 'choice') {
           const index = right ? step.index : step.index === 0 ? 1 : 0;
-          click(row.querySelectorAll('.kit-choices button')[index]);
-        } else {
+          click(row.querySelectorAll('.kit-choices button, .kit-in-text__word')[index]);
+        } else if (step.kind === 'multi') {
+          const words = row.querySelectorAll('.kit-in-text__word');
+          const wanted = [...step.ids];
+          const rightAt = step.all.flatMap((id, i) => {
+            const at = wanted.indexOf(id);
+            if (at < 0) return [];
+            wanted.splice(at, 1);
+            return [i];
+          });
+          // Xong waits for exactly two words, so a wrong try picks two wrong ones.
+          const wrongAt = step.all.flatMap((_, i) => (rightAt.includes(i) ? [] : [i]));
+          for (const i of right ? rightAt : wrongAt.slice(0, 2)) click(words[i]);
+          click(row.querySelector('.kit-multi__done'));
+        } else if (step.kind === 'match') {
+          // An earlier wrong try leaves every group full: empty them all first.
+          for (const placed of row.querySelectorAll('.kit-sort__place [data-left]')) click(placed);
+          for (const [card, group] of step.pairs.entries()) {
+            click(row.querySelector(`[data-left="${card}"]`));
+            click(row.querySelector(`[data-right="${right ? group : (group + 1) % 3}"]`));
+          }
+          click(row.querySelector('.kit-match__done'));
+        } else if (step.kind === 'order') {
           for (const tile of row.querySelectorAll('.kit-order__slot .kit-order__tile')) click(tile);
           const order = right ? step.answer : [...step.answer].reverse();
           for (const tile of order) click(row.querySelector(`[data-tile="${tile}"]`));
@@ -193,6 +215,8 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
       answer(false);
       await frame();
       measure('wrong, hints open');
+      // The place just tapped rests 400ms after a wrong answer.
+      await new Promise((resolve) => setTimeout(resolve, 450));
       answer(true);
       await frame();
       const next = panel.querySelector<HTMLElement>('.numberfort-next');

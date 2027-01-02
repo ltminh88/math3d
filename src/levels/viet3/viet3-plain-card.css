@@ -29,6 +29,13 @@
     font-size: var(--viet-join);
     line-height: 1.25;
   }
+  /* Every word of a sentence tapped in one size, the word in its box and the words around
+     it, and the settled sentence alike: the size of a sentence on a button. */
+  & .kit-in-text__sentence,
+  & .kit-in-text .kit-in-text__word,
+  & .kit-step--done .kit-step__answer:has(.kit-step__answer-word) {
+    font-size: var(--viet-sentence-button);
+  }
 }
 
 /* Upright phones: two cards to a row, and the places over them alike. */

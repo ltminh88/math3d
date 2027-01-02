@@ -4,8 +4,8 @@
 // closed no Vietnamese question joins the sitting.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { answerDailyQuestion } from './play-part-of-a-run';
 import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
+import { answerDailyVietnamese } from './viet3-answer-by-taps';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS });
@@ -39,7 +39,7 @@ async function playSitting(page: Page): Promise<string[]> {
   for (let i = 0; i < total; i++) {
     await expect.poll(async () => (await daily(page))?.index).toBe(i);
     asked.push((await daily(page))?.skillId ?? '');
-    await answerDailyQuestion(page);
+    await answerDailyVietnamese(page);
     await content.locator('.daily-next').tap();
   }
   await expect(content).toContainText('Xong rồi!');

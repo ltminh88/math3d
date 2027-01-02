@@ -2,60 +2,61 @@
 // kind: {thing}, [action], (quality). The words left plain only hold a sentence together.
 import type { WordKind } from './words-stage2';
 
-/** One word of each kind, in changing places: a child who taps by place alone is often wrong. */
+/** One word of each kind, every order of the three kinds four times: no place gives a kind away. */
 export const ONE_OF_EACH: readonly string[] = [
-  '{Ngựa} [phi] rất (nhanh).',
-  '{Gió} [thổi] (nhè nhẹ).',
-  '{Vịt con} [bơi] (chầm chậm).',
-  '{Hoạ mi} [hót] thật (trong trẻo).',
-  '{Bà ngoại} [cười] (hiền hậu).',
   '{Cô giáo} [nói] rất (dịu dàng).',
-  '{Học trò} [lắng nghe] (chăm chú).',
   '{Cánh diều} [bay] (cao vút).',
   '{Đoàn tàu} [chạy] (êm ru).',
   '{Bánh xe} [lăn] (đều đều).',
   '{Chú thỏ} (nhút nhát) đang [chạy trốn].',
-  '{Bầy ong} (chăm chỉ) đang [làm việc].',
   '{Dòng suối} (trong vắt) [chảy] mãi.',
   '{Chiếc lá} (vàng) [rơi] xuống.',
-  '{Chú voi} (to lớn) đang [tắm].',
-  '{Cậu bé} (lễ phép) [cúi chào].',
   '{Chú rùa} (chậm chạp) [đi] về.',
-  '{Chú hề} (vui nhộn) đang [nhảy múa].',
-  '[Bay] (cao) lên nào, {diều} ơi!',
   '[Chạy] (nhanh) lên, {các bạn} ơi!',
   '[Hát] (to) lên nhé, {cả lớp}!',
   '[Đi] (khẽ) thôi nhé, {mèo con}!',
-  '[Lăn] (nhẹ) thôi, {bóng} ơi!',
   '[Viết] (cẩn thận) nhé, {em trai}!',
+  '[Xếp] {sách vở} (gọn gàng) nhé!',
+  '[Đọc] {bài} (chậm rãi) nhé!',
+  '[Giữ] {bóng} (chặt) nhé!',
+  '[Quét] {sân} (sạch) nhé!',
+  '(Khẽ) thôi, {em bé} đang [ngủ].',
+  '(Nhanh) lên, {xe buýt} đang [đến]!',
+  '(Đẹp) thật, {đàn cò} đang [bay]!',
+  '(Cẩn thận) nhé, {xe} đang [lùi]!',
+  '(Chăm chỉ) [học] {bài} nhé!',
+  '(Cẩn thận) [cầm] {cốc} nhé!',
+  '(Lễ phép) [chào] {ông bà} nhé!',
+  '(Nhẹ nhàng) [đặt] {sách} xuống nhé!',
 ];
 
-/** Two words of a kind, and no third one of it, among four to six to choose from. */
+/** Two words of a kind, and no third one of it, among four to six to choose from, the pair
+ * standing in changing places for every kind. */
 export const TWO_OF_A_KIND: readonly string[] = [
   '{Mẹ} [nấu] {cơm}, {bố} [rửa] {rau}.',
-  '{Ông} [tưới] {cây}, {bà} [quét] {sân}.',
-  '{Thỏ} [nhảy] trên {cỏ}, {sóc} [leo] lên {cây}.',
-  '{Chị} [gấp] {quần áo}, {em} [cất] {đồ chơi}.',
-  '{Cô giáo} [giảng] {bài}, {cả lớp} [lắng nghe].',
-  '{Cậu bé} [ném] {bóng}, {chú chó} [chạy] theo.',
-  '{Bé gái} vừa [hát] vừa [múa] rất (dẻo).',
-  '{Mưa} [rơi], {gió} [thổi].',
+  '[Tưới] {cây} và [quét] {sân} nhé!',
   '{Trời} (xanh), {nắng} (vàng).',
-  '{Mẹ} [mua] {quả dưa} (to) và (ngọt).',
-  '{Bà} [đan] {chiếc khăn} (dài) và (ấm).',
-  '{Ông} [trồng] {hàng cây} (cao) và (thẳng).',
   '{Chú mèo} có {bộ lông} (trắng) và (mượt).',
-  '{Em} [đi] trên {con đường} (nhỏ) và (quanh co).',
-  '{Cô} [khen] {bạn Hà} (chăm chỉ) và (thật thà).',
-  '{Hai chị em} [dọn] {căn phòng} (nhỏ) thật (sạch sẽ).',
-  '{Bé} [ôm] {gấu bông} (mềm mại).',
+  '[Xếp] (gọn gàng) {sách} và {vở} nhé!',
+  '{Bé} [ôm] (chặt) {gấu bông}.',
+  '[Đi] (nhẹ), [nói] (khẽ) nhé!',
+  '[Mua] {quả dưa} (to) và (ngọt) nhé!',
+  '{Bé gái} vừa [hát] vừa [múa] rất (dẻo).',
+  '[Đọc] {sách} và [kể] {truyện} nhé!',
+  '{Cô giáo} [giảng] {bài}, {cả lớp} [lắng nghe].',
+  '{Quả cam} (to) và {quả quýt} (nhỏ) [lăn] xuống.',
+  '[Đọc] (chậm rãi) và [viết] (cẩn thận) nhé!',
+  '{Ông} [ngắm] {hàng cây} (cao) và (thẳng).',
+  '[Giữ] {bóng} (chặt) và [chạy] (nhanh) nhé!',
   '{Con sóc} (nhỏ) [ôm] {hạt dẻ}.',
-  '{Cô y tá} (ân cần) [chăm sóc] {em bé}.',
-  '{Chú ong} (chăm chỉ) [hút] {mật}.',
-  '{Ông nội} (cẩn thận) [sửa] {xe đạp}.',
-  '{Đàn cá} (nhỏ) [bơi] quanh {thuyền}.',
-  '{Bạn Tú} (khéo léo) [gấp] {thuyền giấy}.',
-  '{Gà mái} [ấp] {trứng} rất (khéo).',
+  '{Mưa} [rơi], {gió} [thổi].',
+  '[Xếp] {sách vở} (gọn gàng) và [quét] {sân} (sạch sẽ) nhé!',
+  '{Bà} [đan] {chiếc khăn} (dài) và (ấm).',
+  '[Hát] (to) và [múa] (dẻo) nhé, {cả lớp}!',
+  '{Em} [đi] trên {con đường} (nhỏ) và (quanh co).',
+  '{Cậu bé} [ném] {bóng}, {chú chó} [chạy] theo.',
+  '(Khẽ) thôi, {mẹ} đang [ru] {em}!',
+  '[Dọn] {căn phòng} (nhỏ) thật (sạch sẽ) nhé!',
 ];
 
 export interface MarkedWord {
@@ -77,3 +78,21 @@ export const markedWords = (marked: string): MarkedWord[] =>
         ? { text: action, kind: 'action' }
         : { text: quality as string, kind: 'quality' },
   );
+
+/** The sentence in pieces for tapping in place: plain text as written, and the place of each
+ * marked word among the marked words where it stands. Joined with those words, it is the
+ * sentence exactly. */
+export function sentencePieces(marked: string): readonly (string | number)[] {
+  const pieces: (string | number)[] = [];
+  let at = 0;
+  let place = 0;
+  for (const match of marked.matchAll(MARKS)) {
+    const start = match.index as number;
+    if (start > at) pieces.push(marked.slice(at, start));
+    pieces.push(place);
+    place += 1;
+    at = start + match[0].length;
+  }
+  if (at < marked.length) pieces.push(marked.slice(at));
+  return pieces;
+}

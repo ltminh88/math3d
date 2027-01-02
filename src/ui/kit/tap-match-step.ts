@@ -3,6 +3,7 @@
 // only — every tile is a real <button>, so touch and keyboard play the same
 // way. A wrong pair flashes after "Xong" and stays playable.
 import { announce } from './aria-announcer';
+import { createKitSort } from './kit-sort';
 import { tkm } from './step-kit-order-match-strings';
 import { createUiButton } from './ui-button';
 import { tk } from './ui-kit-strings';
@@ -17,13 +18,17 @@ export interface TapMatchStep {
 
 /** 2–4 pairs (narrow phones wrap the columns; more would overflow). `left`
  * and `right` must have equal lengths — the widget throws otherwise, so a
- * generator (3A's add-sub-match) must emit equal sides. */
+ * generator (3A's add-sub-match) must emit equal sides. With `groups`, `right`
+ * names 2–3 groups and `left` holds 4–6 cards to sort into them instead
+ * (kit-sort.ts), the same number for every group. */
 export function createTapMatchStep(
   left: readonly string[],
   right: readonly string[],
   onDone: (pairs: number[]) => void,
   doc: Document = document,
+  options?: { groups?: true },
 ): TapMatchStep {
+  if (options?.groups) return createKitSort(left, right, onDone, doc);
   if (left.length < 2 || left.length > 4 || left.length !== right.length) {
     throw new RangeError(
       `createTapMatchStep needs 2-4 equal sides, got left ${left.length}, right ${right.length}`,

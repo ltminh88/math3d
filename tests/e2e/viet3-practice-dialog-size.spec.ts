@@ -3,62 +3,16 @@
 // open, answered wrong with the hints open, and done, in both languages. The letters a
 // child reads keep the plan's floor, buttons keep theirs and stand apart, nothing
 // scrolls and no words lie over a button. Every state is proved reached before it is
-// measured. The "tap two words of a kind" form is left out: it is still being made.
+// measured.
 import { type Page, test } from '@playwright/test';
-import { mulberry32 } from '../../src/learning/seeded-rng';
-import { viet3ItemForStage } from '../../src/viet3/viet3-generators';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
-import { GRADE3_NAME, openAs } from './two-profiles-stand-in';
+import { open, questions, SIZES } from './viet3-practice-dialog-draws';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
 test.beforeEach(({ page: _page }, info) => {
   test.skip(info.project.name !== 'tablet-landscape', 'sets its own window sizes');
 });
-
-const SIZES = [
-  [1194, 810],
-  [1024, 744],
-  [834, 1170],
-  [744, 1109],
-  [704, 786],
-  [375, 667],
-  [390, 797],
-  [360, 592],
-  [740, 360],
-  [844, 390],
-  [667, 375],
-] as const;
-
-/** One of every kind a stage asks, at both steps, the longest of many draws each. */
-function questions(): [string, number, number][] {
-  const byKind = new Map<string, { length: number; question: [string, number, number] }>();
-  for (const stage of [2, 3, 4])
-    for (const tier of [1, 2] as const)
-      for (let seed = 1; seed <= 400; seed++) {
-        const item = viet3ItemForStage(stage, mulberry32(seed), tier);
-        if (item.kind === 'two-in-sentence') continue;
-        const length = JSON.stringify(item).length;
-        const held = byKind.get(item.kind);
-        if (!held || length > held.length)
-          byKind.set(item.kind, { length, question: [`viet3-stage${stage}`, seed, tier] });
-      }
-  // The two order questions that used to scroll and cover a button.
-  return [...byKind.values()]
-    .map(({ question }) => question)
-    .concat([
-      ['viet3-stage3', 168, 2],
-      ['viet3-stage3', 173, 2],
-    ]);
-}
-
-async function open(page: Page, language: 'vi' | 'en'): Promise<void> {
-  await page.addInitScript((lang) => {
-    Object.assign(globalThis, { __VIET3_READY__: true });
-    localStorage.setItem('math3d.settings', JSON.stringify({ lang }));
-  }, language);
-  await openAs(page, GRADE3_NAME);
-}
 
 function measure(
   page: Page,
@@ -86,7 +40,7 @@ function measure(
         if (content.scrollWidth > content.clientWidth + 1) faults.push(`${at}scrolls sideways`);
         const sizeOf = (el: Element): number => Number.parseFloat(getComputedStyle(el).fontSize);
         for (const one of all(
-          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback',
+          '.kit-step-card__story, .viet1-word-line, .kit-choices button, .kit-order__tile, .daily-hint-area, .feedback, .kit-in-text__sentence, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
           content,
         )) {
           if (one.getClientRects().length === 0 || !one.textContent?.trim()) continue;
@@ -96,9 +50,16 @@ function measure(
             );
         }
         const buttons = all(
-          '.kit-choices button, .kit-order__tile, .kit-order__done',
+          '.kit-choices button, .kit-order__tile, .kit-order__done, .kit-in-text__word, .kit-sort__card, .kit-sort__name, .kit-multi__done, .kit-match__done',
           content,
         ).filter((button) => button.getClientRects().length > 0);
+        // The words around a tapped word and the word in its box are one size.
+        for (const sentence of all('.kit-in-text__sentence', content))
+          for (const word of all('.kit-in-text__word', sentence))
+            if (Math.abs(sizeOf(word) - sizeOf(sentence)) > 0.01)
+              faults.push(
+                `${at}"${word.textContent?.trim()}" is ${sizeOf(word)} px in a ${sizeOf(sentence)} px sentence`,
+              );
         for (const button of buttons) {
           const rect = button.getBoundingClientRect();
           if (rect.height < buttonFloor - 0.5)
@@ -128,6 +89,22 @@ function measure(
             else if (Math.max(dx, dy) < 7.5 && dx > -8 && dy > -8)
               faults.push(`${at}buttons ${Math.max(dx, dy).toFixed(1)} px apart`);
           }
+        // The empty places of the sorting board stand in level rows across
+        // the three groups, whatever height a group's name takes.
+        const groups = all('.kit-sort__group', content);
+        if (groups.length > 1 && all('.kit-sort__place [data-left]', content).length === 0) {
+          const rows = groups.map((group) =>
+            all('.kit-sort__place', group).map((place) => place.getBoundingClientRect().top),
+          );
+          for (let row = 0; row < Math.max(...rows.map((tops) => tops.length)); row++) {
+            const tops = rows.map((one) => one[row] as number);
+            const spread = Math.max(...tops) - Math.min(...tops);
+            if (spread > 0.5)
+              faults.push(
+                `${at}sorting places in row ${row + 1} stand ${spread.toFixed(1)} px apart in height`,
+              );
+          }
+        }
         // No line of words lies over a button it does not stand in.
         const parts = all(
           '.kit-step-card__story, .viet1-word-line, .daily-hint-area, .feedback',
@@ -155,9 +132,32 @@ function measure(
           const named = (button: HTMLElement) =>
             button.textContent?.trim() === step.label.trim() ||
             button.getAttribute('aria-label')?.trim() === step.label.trim();
-          all('.kit-choices button', row)
+          all('.kit-choices button, .kit-in-text__word', row)
             .find((button) => named(button) === right)
             ?.click();
+        } else if (step.kind === 'multi') {
+          const words = all('.kit-in-text__word', row);
+          const wanted = [...step.ids];
+          const rightAt = words.flatMap((word, i) => {
+            const at = wanted.indexOf(word.textContent?.trim() ?? '');
+            if (at < 0) return [];
+            wanted.splice(at, 1);
+            return [i];
+          });
+          // Xong waits for exactly two words, so a wrong try picks two wrong ones.
+          const wrongAt = words.flatMap((_, i) => (rightAt.includes(i) ? [] : [i]));
+          for (const i of right ? rightAt : wrongAt.slice(0, 2)) words[i]?.click();
+          all('.kit-multi__done', row)[0]?.click();
+        } else if (step.kind === 'match') {
+          for (const placed of all('.kit-sort__place [data-left]', row)) placed.click();
+          for (const [card, group] of step.pairs.entries()) {
+            all(`[data-left="${card}"]`, row)[0]?.click();
+            all(
+              `[data-right="${right ? group : (group + 1) % step.right.length}"]`,
+              row,
+            )[0]?.click();
+          }
+          all('.kit-match__done', row)[0]?.click();
         } else if (step.kind === 'order') {
           for (const tile of all('.kit-order__slots .kit-order__tile', row)) tile.click();
           const order = right ? step.answer : [...step.answer].reverse();
@@ -177,6 +177,9 @@ function measure(
         const rows = () => all('#dialog-content .kit-step');
         const done = (i: number) => rows()[i]?.classList.contains('kit-step--done') === true;
         look(`${at}asked: `);
+        const askedWidth = (
+          document.querySelector('#dialog') as HTMLElement
+        ).getBoundingClientRect().width;
         const hint = document.querySelector('.daily-hint') as HTMLButtonElement;
         for (let rung = 0; rung < 3 && !hint.disabled; rung++) hint.click();
         await settle();
@@ -191,10 +194,19 @@ function measure(
         if (!done(0) && !feedback?.textContent?.trim())
           faults.push(`${at}wrong answer left no mark`);
         look(`${at}wrong: `);
+        // The place just tapped rests 400ms after a wrong answer.
+        await new Promise((resolve) => setTimeout(resolve, 450));
         if (!done(0)) answer(rows()[0] as HTMLElement, step, true);
         await settle();
         if (!done(0)) faults.push(`${at}never finished`);
         look(`${at}done: `);
+        // The box keeps the width it asked in: finishing does not shrink it.
+        const doneWidth = (document.querySelector('#dialog') as HTMLElement).getBoundingClientRect()
+          .width;
+        if (Math.abs(doneWidth - askedWidth) > 0.5)
+          faults.push(
+            `${at}box was ${Math.round(askedWidth)} px wide when asked, ${Math.round(doneWidth)} px when done`,
+          );
       }
       return faults;
     },
