@@ -1,0 +1,27 @@
+/* On a tablet a child's finger finds every row of the page: as high as an answer button. Only where
+   the whole page still fits without scrolling. */
+@media (orientation: landscape) and (min-width: 700px) and (max-width: 1279px) and (
+    min-height: 720px
+  ),
+  (orientation: landscape) and (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px),
+  (orientation: portrait) and (min-width: 701px) and (min-height: 1140px) {
+  .english-home :is(.english-home-block-header, .english-home-tool, .english-home-menu) {
+    min-height: 56px;
+  }
+}
+/* Two columns leave room to spare: a finger that lands beside a card hits nothing else. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1279px) and (
+    min-height: 720px
+  ),
+  (orientation: landscape) and (min-width: 1280px) and (max-width: 1400px) and (min-height: 850px) {
+  .english-home .english-home-block-cards {
+    gap: 8px;
+    margin-top: 8px;
+  }
+}
+/* Upright the eight blocks stand one below the other. */
+@media (orientation: portrait) and (min-width: 701px) and (min-height: 1140px) {
+  .english-home .english-home-cards {
+    gap: 10px;
+  }
+}

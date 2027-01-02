@@ -18,6 +18,7 @@ import { returnToMenu } from '../menu-language-start';
 import { connectedStore } from '../progress-sync';
 import './english-home.css';
 import './english-home-landscape.css';
+import './home-rows-on-tablets.css';
 import './english-home-clear-of-the-top-bar.css';
 import { renderEnglishHomeLearnerTools } from './english-home-learner-tools';
 import { renderEnglishHomeBlock } from './english-home-stage-block';

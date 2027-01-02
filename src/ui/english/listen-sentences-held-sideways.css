@@ -1,0 +1,90 @@
+/* Sentences to choose after listening, on a phone held sideways. The loudspeaker had a row of its
+   own between the instruction and the sentences and took 50 px: at 740x360 the last sentence was
+   cut in 20 of 35 questions, at 640x360 by up to 58 px, and once the answer stood the meanings lay
+   under the edge. It stands beside the instruction here. Under 360 px high the kind fitted before
+   and keeps its old layout. */
+@media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
+    max-height: 520px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="listen-choose-sentence"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+    > .english-cue {
+      grid-column: 1;
+      grid-row: 1;
+      margin: 0;
+    }
+    > .english-listen {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    > .english-widget__body {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    > .english-gloss {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+  }
+}
+
+/* On the narrowest of them three sentences of two or three lines each still passed the edge. The
+   buttons are as compact before the answer as after it, so none changes its height. */
+@media (min-width: 640px) and (max-width: 739px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="listen-choose-sentence"]
+    > .english-widget__body
+    > .english-choice-grid {
+    gap: 4px 8px;
+    > .english-choice {
+      height: auto;
+      min-height: 48px;
+      padding-block: 3px;
+    }
+  }
+}
+
+@media (min-width: 640px) and (max-width: 699px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run
+    .english-run__item
+    .english-widget[data-kind="listen-choose-sentence"] {
+    > .english-cue {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    > .english-widget__body > .english-choice-grid > .english-choice {
+      padding-inline: 8px;
+    }
+  }
+  .english-panel--asking
+    .english-run:has(.english-widget[data-kind="listen-choose-sentence"])
+    > .english-feedback {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+
+/* Once the answer stands the meanings need the last pixels between the rows. */
+@media (min-width: 640px) and (max-width: 1000px) and (min-height: 360px) and (
+    max-height: 379px
+  ) and (orientation: landscape) {
+  .english-panel--asking
+    .english-run:has(.english-next:not([hidden]))
+    .english-run__item
+    .english-widget[data-kind="listen-choose-sentence"] {
+    row-gap: 2px;
+  }
+}
