@@ -336,12 +336,6 @@
       "detail": "button.text-button.daily-leave \"Dừng lại\" 45px < 56"
     },
     {
-      "journey": "d",
-      "screen": "journey",
-      "kind": "journey-broke",
-      "detail": "Error: daily question with no steps (quiz fact?)"
-    },
-    {
       "journey": "f",
       "screen": "grade1 home",
       "kind": "short-button",
@@ -527,6 +521,12 @@
     "d stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
     "d stage 4: stars=3 line=\"Chặng 4 · 3 sao\"",
     "f grade1 tabs: [Tiếng Anh | Toán | Tiếng Việt]",
-    "journey f finished"
+    "journey f finished",
+    "d day 1: total=15 viet=2 (viet3-stage2,viet3-stage3) english=3 maths=10",
+    "d day 2: total=15 viet=2 (viet3-stage4,viet3-stage2) english=2 maths=11",
+    "d day 2: 0 prompts identical to previous day",
+    "d day 3: total=15 viet=2 (viet3-stage4,viet3-stage3) english=3 maths=10",
+    "d day 3: 0 prompts identical to previous day",
+    "journey d finished"
   ]
 }
