@@ -1,5 +1,5 @@
 // A grade-3 Vietnamese question in the practice box, the longest real question of each
-// kind of stages 2-4, opened one by one in the box itself: just asked, with three hints
+// kind of stages 2-4 and 8, opened one by one in the box itself: just asked, with three hints
 // open, answered wrong with the hints open, and done, in both languages. The letters a
 // child reads keep the plan's floor, buttons keep theirs and stand apart, nothing
 // scrolls and no words lie over a button. Every state is proved reached before it is
@@ -214,13 +214,17 @@ function measure(
   );
 }
 
+// Half the questions a test, taking every other one: the whole list took over three
+// minutes at the tall windows.
 for (const language of ['vi', 'en'] as const)
   for (const [width, height] of SIZES)
-    test(`grade-3 vietnamese practice box fits ${language} ${width}x${height}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await open(page, language);
-      const faults = await measure(page, width, height, questions());
-      expect(faults, `${language} ${width}x${height}`).toEqual([]);
-    });
+    for (const part of [0, 1])
+      test(`grade-3 vietnamese practice box fits ${language} ${width}x${height}, part ${part + 1}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height });
+        await open(page, language);
+        const asked = questions().filter((_, at) => at % 2 === part);
+        const faults = await measure(page, width, height, asked);
+        expect(faults, `${language} ${width}x${height}`).toEqual([]);
+      });

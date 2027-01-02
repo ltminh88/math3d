@@ -1,4 +1,4 @@
-// The plain cards of stages 2, 3 and 4: no card scrolls and no words are covered, across the
+// The plain cards of stages 2, 3, 4 and 8: no card scrolls and no words are covered, across the
 // windows of the plan, at four moments of each card: asking, every hint open, a wrong answer
 // with the hints open, and solved. The words tapped in their sentence and the cards sorted
 // into groups of stage 2 are included.
@@ -27,7 +27,10 @@ const WINDOWS = [
   [740, 360],
   [640, 360],
   [412, 839],
+  [412, 700],
+  [375, 762],
   [375, 667],
+  [360, 736],
   [360, 640],
 ] as const;
 
@@ -228,24 +231,31 @@ async function faultsOf(page: Page, items: readonly Viet3Item[]): Promise<string
   }, items);
 }
 
-for (const stage of [2, 3, 4])
-  test(`stage ${stage} cards neither scroll nor cover their words`, async ({ page }, info) => {
-    const press = presser(info);
-    await openViet3(page, press, 'vi');
-    // Stages 2 to 4 wait for a star on the page; seed the stars, then go straight in.
-    await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1]));
-    expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), stage)).toBe(
-      'entered',
-    );
-    await expect(page.locator('.viet1-panel .kit-step').first()).toBeVisible();
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const items = longestOfEachKind(stage);
-    expect(items.length).toBeGreaterThan(2);
-    const faults: string[] = [];
-    for (const [width, height] of WINDOWS) {
-      await page.setViewportSize({ width, height });
-      const found = await faultsOf(page, items);
-      faults.push(...found.map((fault) => `${width}x${height}, ${fault}`));
-    }
-    expect(faults).toEqual([]);
-  });
+// One test for half the windows: the whole list took over three minutes a stage.
+const HALVES = [WINDOWS.slice(0, 8), WINDOWS.slice(8)] as const;
+
+for (const stage of [2, 3, 4, 8])
+  for (const [half, windows] of HALVES.entries())
+    test(`stage ${stage} cards neither scroll nor cover their words, windows ${half + 1}`, async ({
+      page,
+    }, info) => {
+      const press = presser(info);
+      await openViet3(page, press, 'vi');
+      // Stages 2 to 4 wait for a star on the page, stage 8 for stars on the seven before
+      // it; seed the stars, then go straight in.
+      await page.evaluate(() => window.__game?.seedStageProgress('viet3', [1, 1, 1, 1, 1, 1, 1]));
+      expect(await page.evaluate((n) => window.__game?.enterHomeLevel('viet3', n), stage)).toBe(
+        'entered',
+      );
+      await expect(page.locator('.viet1-panel .kit-step').first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const items = longestOfEachKind(stage);
+      expect(items.length).toBeGreaterThan(2);
+      const faults: string[] = [];
+      for (const [width, height] of windows) {
+        await page.setViewportSize({ width, height });
+        const found = await faultsOf(page, items);
+        faults.push(...found.map((fault) => `${width}x${height}, ${fault}`));
+      }
+      expect(faults).toEqual([]);
+    });

@@ -1,5 +1,5 @@
 // The door to grade-3 Vietnamese and its page of stages. Without the test flag neither child
-// sees anything new; with it, the older child goes in by the door and finds four stages.
+// sees anything new; with it, the older child goes in by the door and finds the written stages.
 import { test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
 import { GRADE1_NAME, GRADE3_NAME, openAs, presser } from './two-profiles-stand-in';
@@ -54,14 +54,21 @@ for (const [width, height] of [
     expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(height + 0.5);
     await press(door);
     await expect(page.locator('#english-home')).toHaveAttribute('data-subject', 'viet3');
-    // The first stage is open; the next three wait for a star, as in every subject.
+    // The first stage is open; the next written ones of its block wait for a star.
     await expect(page.locator('#english-home .english-home-card[data-stage="1"]')).toBeEnabled();
     for (const stage of [2, 3, 4]) {
       const card = page.locator(`#english-home .english-home-card[data-stage="${stage}"]`);
       await expect(card).toBeVisible();
       await expect(card).toBeDisabled();
     }
-    // No stage past the written four is offered as playable.
+    // Stage 8 is the first written stage of its block: its card stands in the folded
+    // block, open once the block is unfolded.
+    const stage8 = page.locator('#english-home .english-home-card[data-stage="8"]');
+    await expect(stage8).toBeHidden();
+    await press(page.locator('.english-home-block-header', { hasText: 'Miêu tả và so sánh' }));
+    await expect(stage8).toBeVisible();
+    await expect(stage8).toBeEnabled();
+    // No stage past the written ones is offered as playable.
     for (const stage of [5, 9, 13, 17]) {
       const card = page.locator(`#english-home .english-home-card[data-stage="${stage}"]`);
       if ((await card.count()) > 0) await expect(card).toBeDisabled();

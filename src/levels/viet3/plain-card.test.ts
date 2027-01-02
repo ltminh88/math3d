@@ -49,6 +49,22 @@ describe('the card of a question without a text', () => {
     });
   });
 
+  it('knows how much room the answers of stage 8 take', () => {
+    const marks = new Map<string, Set<string | undefined>>();
+    for (const tier of TIERS)
+      for (const seed of SEEDS) {
+        const item = viet3ItemForStage(8, mulberry32(seed), tier);
+        const mark = shown(item).dataset.answers;
+        marks.set(item.kind, (marks.get(item.kind) ?? new Set()).add(mark));
+      }
+    expect(Object.fromEntries([...marks].map(([kind, seen]) => [kind, [...seen]]))).toEqual({
+      'sentence-purpose': ['words'],
+      'which-purpose': ['sentences'],
+      'mark-in-blank': ['phrases'],
+      'fits-the-moment': ['sentences'],
+    });
+  });
+
   it('gives a sentence tapped in, and a board of cards, the whole width of stage 2', () => {
     const marks = new Map<string, Set<string | undefined>>();
     for (const tier of TIERS)

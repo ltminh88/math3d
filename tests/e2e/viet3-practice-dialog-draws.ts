@@ -12,6 +12,9 @@ export const SIZES = [
   [704, 786],
   [375, 667],
   [390, 797],
+  [412, 700],
+  [375, 762],
+  [360, 736],
   [360, 592],
   [740, 360],
   [844, 390],
@@ -21,7 +24,7 @@ export const SIZES = [
 /** One of every kind a stage asks, at both steps, the longest of many draws each. */
 export function questions(): [string, number, number][] {
   const byKind = new Map<string, { length: number; question: [string, number, number] }>();
-  for (const stage of [2, 3, 4])
+  for (const stage of [2, 3, 4, 8])
     for (const tier of [1, 2] as const)
       for (let seed = 1; seed <= 400; seed++) {
         const item = viet3ItemForStage(stage, mulberry32(seed), tier);
