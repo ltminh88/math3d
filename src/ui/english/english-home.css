@@ -101,6 +101,16 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* A phone held sideways: four cards leave each one 73–86px and "Chặng 10"
+   breaks in two. Three to a row in this band only; outside it, no change.
+   The grade-3 Vietnamese page keeps its own two columns (home-viet3-page.css). */
+@media (orientation: landscape) and (min-width: 700px) and (max-width: 880px) and (
+    max-height: 520px
+  ) {
+  .english-home-block-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .english-home-card {
   min-height: 88px;
   display: flex;

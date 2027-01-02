@@ -3,8 +3,10 @@
 // mounted for the whole run — the run's widgets live inside it, and the done card
 // replaces them when the run resolves — so the panel is always there to be seen.
 // Recovered classes: glass, question-intro.
+import { englishStageDisplayName } from '../../english/english-stage-display-name';
 import type { EnglishItemKind } from '../../english/english-types';
 import { tc } from '../../i18n/common-strings';
+import { getLanguage } from '../../i18n/i18n';
 import { bandMediaQuery } from '../shared/english-level-framing';
 import { ISLAND_BAND_MIN_HEIGHT } from './island-band';
 import type { IslandStrings } from './island-strings';
@@ -65,7 +67,11 @@ export class IslandPanel {
 
   /** Shows the stage line for a run ("Chặng 3/{total} · Chữ I–L"). */
   showStage(stage: number, block: string, total: number): void {
-    this.title.textContent = this.cs('stageName', { n: stage, total, block });
+    this.title.textContent = this.cs('stageName', {
+      n: stage,
+      total,
+      block: englishStageDisplayName(block, getLanguage()),
+    });
   }
 
   say(text: string): void {
