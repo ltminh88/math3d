@@ -24,7 +24,10 @@ const FORMS: Readonly<Record<number, readonly [first: readonly Form[], later: re
     [rightSpelling, wrongSpelling],
     [fillLetters, rightSentence],
   ],
-  8: [[sentencePurpose], [whichPurpose, markInBlank, fitsTheMoment]],
+  8: [
+    [sentencePurpose, whichPurpose],
+    [whichPurpose, markInBlank, fitsTheMoment],
+  ],
 };
 
 /** Pure and deterministic for a seeded `rng`; throws for a stage without such questions. */

@@ -3,6 +3,7 @@ import { mulberry32 } from '../learning/seeded-rng';
 import type { ChoiceOption, PromptRef, ReasoningStep } from '../reasoning/reasoning-types';
 import { fitsTheMoment, markInBlank, sentencePurpose, whichPurpose } from './purpose-forms';
 import { purposeWords } from './purpose-words';
+import { sentenceWords } from './sentence-words';
 import { MARK_SENTENCES, MOMENTS, PURPOSE_SENTENCES } from './sentences-stage8';
 import type { Viet3Question } from './viet3-item';
 
@@ -23,7 +24,9 @@ const word = (ref: PromptRef | undefined): string => String(ref?.params?.sentenc
 const labelOf = ({ label }: ChoiceOption): string =>
   label.key === 'sentence'
     ? word(label)
-    : (purposeWords.vi[label.key as keyof typeof purposeWords.vi] ?? label.key);
+    : (purposeWords.vi[label.key as keyof typeof purposeWords.vi] ??
+      sentenceWords.vi[label.key as keyof typeof sentenceWords.vi] ??
+      label.key);
 
 const kindOf = new Map(
   PURPOSE_SENTENCES.map(({ kind, text }) => [`${text}${kind === 'question' ? '?' : '!'}`, kind]),
@@ -84,8 +87,14 @@ describe('the mark in the gap', () => {
     const counts = new Map<string, number>();
     for (const { story, step } of dealt(markInBlank)) {
       const mark = markOf.get(word(story)) as string;
-      expect(labelOf(rightOf(step))).toBe(mark);
-      expect(optionsOf(step).map(labelOf).sort()).toEqual([',', '.', ':']);
+      const labels = { ':': 'dấu hai chấm (:)', ',': 'dấu phẩy (,)', '.': 'dấu chấm (.)' };
+      expect(labelOf(rightOf(step))).toBe(labels[mark as keyof typeof labels]);
+      // The three marks keep their places, named as at the end of a sentence.
+      expect(optionsOf(step).map(labelOf)).toEqual([
+        'dấu hai chấm (:)',
+        'dấu phẩy (,)',
+        'dấu chấm (.)',
+      ]);
       expect(step.kind === 'choice' && word(step.solved)).toBe(
         word(story).replace(' ___ ', `${mark} `),
       );
@@ -174,5 +183,19 @@ describe('guessing', () => {
       });
       expect(guessed, `the word "${one}"`).toBeLessThanOrEqual(0.5);
     }
+  });
+  it('pays no more than half the time to pick the sentence sharing most words with the moment', () => {
+    let credit = 0;
+    const all = dealt(fitsTheMoment);
+    for (const { story, step } of all) {
+      const moment = new Set(tokens(String(story.params?.moment)));
+      const scores = optionsOf(step).map(
+        (one) => tokens(labelOf(one)).filter((token) => moment.has(token)).length,
+      );
+      const best = Math.max(...scores);
+      const tied = scores.filter((score) => score === best).length;
+      if (scores[optionsOf(step).findIndex(({ correct }) => correct)] === best) credit += 1 / tied;
+    }
+    expect(credit / all.length).toBeLessThanOrEqual(0.5);
   });
 });

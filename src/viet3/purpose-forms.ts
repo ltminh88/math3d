@@ -21,6 +21,7 @@ const LABELS = {
   exclamatory: 'purposeExclamatory',
 } as const;
 const MARKS: readonly MiddleMark[] = [':', ',', '.'];
+const MARK_LABELS = { ':': 'colonMark', ',': 'commaMark', '.': 'fullStop' } as const;
 
 const hint = (key: string): PromptRef => ({ key });
 const sentence = (text: string): PromptRef => ({ key: 'sentence', params: { sentence: text } });
@@ -105,9 +106,11 @@ export function markInBlank(rng: Rng): Viet3Question {
     step: {
       kind: 'choice',
       prompt: NO_PROMPT,
-      options: shuffle(rng, MARKS).map((one) => ({
+      // The three marks keep their places and carry their names, as at the end of a
+      // sentence in stage 3: a comma alone on a button is too small to tell apart.
+      options: MARKS.map((one) => ({
         id: one,
-        label: sentence(one),
+        label: { key: MARK_LABELS[one] },
         correct: one === mark,
       })),
       solved: sentence(whole),

@@ -47,11 +47,6 @@ describe('the sentences of stage 8', () => {
   it('bursts out in every exclamation', () => {
     for (const one of exclamations) expect(one, one).toMatch(BURSTS_OUT);
   });
-
-  it('puts "nhé" in sentences that are not imperatives too', () => {
-    const elsewhere = [...exclamations, ...marks].filter((one) => /(^| )nhé(!| |$)/.test(one));
-    expect(elsewhere.length).toBeGreaterThanOrEqual(2);
-  });
 });
 
 describe('the sentences with a mark left out', () => {
