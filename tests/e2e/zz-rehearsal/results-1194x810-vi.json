@@ -1,0 +1,53 @@
+{
+  "frame": {
+    "w": 1194,
+    "h": 810,
+    "lang": "vi"
+  },
+  "faults": [
+    {
+      "journey": "a",
+      "screen": "start screen",
+      "kind": "short-button",
+      "detail": "button#learn-welcome.text-button \"Khám phá bảng cửu chương\" 46px < 56"
+    },
+    {
+      "journey": "a",
+      "screen": "start screen",
+      "kind": "short-button",
+      "detail": "button#import-save-code.text-button \"Nhập mã lưu\" 46px < 56"
+    },
+    {
+      "journey": "a",
+      "screen": "viet3 home",
+      "kind": "short-button",
+      "detail": "button.english-home-block-header \"Truyện, từ và câu0/4 chặng · 0\" 44px < 56"
+    },
+    {
+      "journey": "a",
+      "screen": "viet3 home",
+      "kind": "short-button",
+      "detail": "button#english-home-menu.text-button.english-home-menu \"Về menu\" 45px < 56"
+    },
+    {
+      "journey": "b",
+      "screen": "journey",
+      "kind": "journey-broke",
+      "detail": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.viet3-panel .kit-step, .viet1-panel .kit-step').first()\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.viet3-panel .kit-step, .viet1-panel .kit-step').first() with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('.viet3-pan"
+    }
+  ],
+  "notes": [
+    "a door text: \"Tiếng Việt lớp 3\"",
+    "a reading swipe: scrollTop 0 -> 0 (overflow 0px)",
+    "a stage 1: stars=1 line=\"Chặng 1 · 1 sao\"",
+    "a coins 0 -> 44",
+    "journey a finished",
+    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
+    "b stage 2: stars=3 line=\"Chặng 2 · 3 sao\"",
+    "b stage 2 replay: 0/8 questions identical to previous run; stars 3 -> 3",
+    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
+    "b stage 3: stars=3 line=\"Chặng 3 · 3 sao\"",
+    "b stage 3 replay: 0/8 questions identical to previous run; stars 3 -> 3",
+    "b stage 4: stars=3 line=\"Chặng 4 · 3 sao\""
+  ]
+}
