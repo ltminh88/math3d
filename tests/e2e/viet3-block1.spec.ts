@@ -75,21 +75,22 @@ async function playStage(page: Page, press: Press, stage: number): Promise<void>
   await expect.poll(() => coins(page)).toBeGreaterThan(before);
 }
 
-test('the two doors stand in one row at every window, both languages', async ({ browser }) => {
-  test.setTimeout(SLOW_TEST_MS * 4);
-  const windows = [
-    [1194, 834],
-    [834, 1194],
-    [844, 390],
-    [740, 360],
-    [667, 375],
-    [412, 839],
-    [390, 797],
-    [375, 667],
-    [360, 592],
-  ] as const;
-  const faults: string[] = [];
-  for (const lang of ['vi', 'en'] as const)
+for (const lang of ['vi', 'en'] as const)
+  test(`the two doors stand in one row at every window (${lang})`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'tablet-landscape', 'the test opens every window itself');
+    test.setTimeout(SLOW_TEST_MS * 4);
+    const windows = [
+      [1194, 834],
+      [834, 1194],
+      [844, 390],
+      [740, 360],
+      [667, 375],
+      [412, 839],
+      [390, 797],
+      [375, 667],
+      [360, 592],
+    ] as const;
+    const faults: string[] = [];
     for (const [width, height] of windows) {
       const context = await browser.newContext({
         locale: 'vi-VN',
@@ -136,13 +137,16 @@ test('the two doors stand in one row at every window, both languages', async ({ 
               out.push(
                 `"${button.textContent?.trim()}" words ${Math.round(line.left - rect.left)}/${Math.round(rect.right - line.right)} from the sides`,
               );
-          const grade = button.querySelector('.start-doors__grade')?.getBoundingClientRect();
-          if (grade && lines.length > 1) {
-            const own = lines.some(
-              (l) => Math.abs(l.left - grade.left) <= 1 && Math.abs(l.width - grade.width) <= 1,
-            );
-            if (!own) out.push(`"${button.textContent?.trim()}" breaks inside the subject name`);
+          // The name of the subject itself, without its grade: never on two lines.
+          const tops = new Set<number>();
+          for (const node of button.childNodes) {
+            if (node.nodeType !== Node.TEXT_NODE) continue;
+            const words = document.createRange();
+            words.selectNodeContents(node);
+            for (const l of words.getClientRects()) if (l.width > 1) tops.add(Math.round(l.top));
           }
+          if (tops.size > 1)
+            out.push(`"${button.textContent?.trim()}" breaks inside the subject name`);
         }
         const card = document.querySelector('#welcome') as HTMLElement;
         if (card.scrollHeight - card.clientHeight > 1) out.push('the card scrolls');
@@ -151,8 +155,8 @@ test('the two doors stand in one row at every window, both languages', async ({ 
       faults.push(...found.map((f) => `${lang} ${width}x${height}: ${f}`));
       await context.close();
     }
-  expect(faults).toEqual([]);
-});
+    expect(faults).toEqual([]);
+  });
 
 test('the older child opens block 1 stage by stage', async ({ page }, info) => {
   const press = presser(info);
