@@ -1,6 +1,8 @@
-// The stage page on a phone held sideways: in the 700–880 wide, ≤520 high
+// The stage page on a phone held sideways: in the 700–960 wide, ≤520 high
 // band the stage number stands on one line and a stage name breaks only
-// between words, in both languages, locked cards included. The maths and
+// between words, in both languages, locked cards included. A big phone's
+// notch eats the side margins, so the band runs to 960 and the notched
+// windows are measured with their safe-area insets set. The maths and
 // grade-1 Vietnamese pages share the same card grid, so they are measured too.
 import { type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS } from './legacy-live-save-fixtures';
@@ -99,6 +101,27 @@ for (const lang of ['vi', 'en'] as const)
     await page.evaluate(() => {
       for (const style of document.querySelectorAll('style'))
         if (style.textContent?.includes('0.012em')) style.remove();
+    });
+    // With a notch: the side insets narrow the page, so even a 956 wide
+    // phone leaves four columns too little room for the stage number.
+    const cdp = await page.context().newCDPSession(page);
+    for (const [width, height, side] of [
+      [812, 375, 50],
+      [844, 390, 47],
+      [896, 414, 48],
+      [932, 430, 59],
+      [956, 440, 62],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+        insets: { left: side, right: side, bottom: 21 },
+      });
+      faults.push(
+        ...(await measure(page)).map((f) => `${lang} english notch ${width}x${height}: ${f}`),
+      );
+    }
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+      insets: { left: 0, right: 0, bottom: 0 },
     });
     // The maths and grade-1 Vietnamese pages share the grid.
     for (const subject of ['maths', 'vietnamese'] as const) {
