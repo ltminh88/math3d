@@ -23,8 +23,10 @@ const WINDOWS = [
 
 /** Opens every block of the stage page, then measures every card on it. */
 async function measure(page: Page): Promise<string[]> {
-  for (const header of await page.locator('.english-home-block-header').all())
-    if ((await header.getAttribute('aria-expanded')) === 'false') await header.click();
+  // Opened by script: two quick real taps on the same spot are one tap to the game.
+  await page.locator('.english-home-block-header[aria-expanded="false"]').evaluateAll((headers) => {
+    for (const header of headers) (header as HTMLElement).click();
+  });
   await page.waitForTimeout(80);
   return page.evaluate(async () => {
     await document.fonts.ready;
