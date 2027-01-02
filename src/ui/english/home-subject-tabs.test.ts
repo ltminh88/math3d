@@ -40,6 +40,7 @@ describe('who has two subjects', () => {
 
 describe('the tabs of the two subjects', () => {
   it('leaves the page as it was while no maths stage is ready, and for the grade-3 child', () => {
+    vi.stubGlobal('__VIET3_READY__', false);
     for (const other of [{ stageReady: false }, { mathInVillage: true }]) {
       Object.assign(child, { mathInVillage: false, stageReady: true }, other);
       render('english');
@@ -75,6 +76,7 @@ describe('the tabs of the two subjects', () => {
   });
 
   it('goes away without a trace when a child without the tabs opens the page', () => {
+    vi.stubGlobal('__VIET3_READY__', false);
     render('maths');
     child.mathInVillage = true;
     render('english');

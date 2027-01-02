@@ -5,9 +5,9 @@
 // machine, and the daily sitting asks Vietnamese questions but never a reading one.
 import { type Locator, type Page, test } from '@playwright/test';
 import { expect, SLOW_TEST_MS, waitDialogSettled } from './legacy-live-save-fixtures';
-import { answerDailyQuestion } from './play-part-of-a-run';
 import { passParentPin } from './save-code-pin-helper';
 import { GRADE1_NAME, GRADE3_NAME, openAs, type Press, presser } from './two-profiles-stand-in';
+import { answerDailyVietnamese, sortIntoGroups } from './viet3-answer-by-taps';
 
 test.use({ locale: 'vi-VN', contextOptions: { reducedMotion: 'reduce' } });
 test.describe.configure({ timeout: SLOW_TEST_MS * 2 });
@@ -46,7 +46,8 @@ async function answerRight(page: Page, press: Press): Promise<void> {
     } else if (step.kind === 'order') {
       for (const tile of step.answer) await press(row.locator(`[data-tile="${tile}"]`));
       await press(row.locator('.kit-order__done'));
-    } else throw new Error(`a ${step.kind} question in block 1`);
+    } else if (step.kind === 'match') await sortIntoGroups(row, step.pairs);
+    else throw new Error(`a ${step.kind} question in block 1`);
     await expect
       .poll(
         async () =>
@@ -256,7 +257,7 @@ test('the daily sitting asks vietnamese, never a reading question', async ({ pag
   for (let i = 0; i < total; i++) {
     await expect.poll(async () => page.evaluate(() => window.__daily?.state()?.index)).toBe(i);
     asked.push((await page.evaluate(() => window.__daily?.state()?.skillId)) ?? '');
-    await answerDailyQuestion(page);
+    await answerDailyVietnamese(page);
     await press(page.locator('#dialog-content .daily-next'));
   }
   const vietnamese = asked.filter((id) => id.startsWith('viet3-'));
